@@ -8591,3 +8591,352 @@ select::picker-icon {
   .quiz-likert { gap: 6px; margin-bottom: 12px; }
   .quiz-card .quiz-likert .quiz-likert-btn { padding: 8px 12px; min-height: 44px; }
 }
+
+
+/* =========================================================================
+ * Expanded Quiz Suite & 25-Family AI Model Match Panel (Monograph 1A)
+ * ========================================================================= */
+.ai-match-panel {
+  margin: 28px 0 32px;
+  padding: 20px 22px;
+  background: var(--well, #ece5d8);
+  border: 1px solid var(--border, #cfc6b6);
+  border-top: 2px solid var(--ink, #1c1a17);
+  border-radius: 3px;
+}
+.ai-match-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  color: var(--accent-text, #8f351b);
+}
+.ai-match-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink, #1c1a17);
+}
+.ai-match-sub {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted, #655e54);
+}
+.ai-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.ai-match-card {
+  padding: 14px 16px;
+  background: var(--surface, #f8f4ec);
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+}
+.ai-match-card.is-top {
+  border-top: 2px solid var(--accent, #9c3b1f);
+}
+.ai-match-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.ai-match-rank {
+  font-weight: 600;
+  color: var(--accent-text, #8f351b);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ai-match-sim {
+  font-weight: 600;
+  color: var(--ink, #1c1a17);
+}
+.ai-match-name {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink, #1c1a17);
+  text-decoration: underline;
+  text-decoration-color: var(--border, #cfc6b6);
+  text-underline-offset: 3px;
+}
+.ai-match-name:hover {
+  color: var(--accent-text, #8f351b);
+  text-decoration-color: var(--accent, #9c3b1f);
+}
+.ai-match-meta {
+  margin: 4px 0 6px;
+  font-size: 0.8rem;
+  color: var(--muted, #655e54);
+}
+.ai-match-stats {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text, #2b2823);
+  font-variant-numeric: tabular-nums;
+}
+.ai-match-opposite {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, #cfc6b6);
+  font-size: 0.9rem;
+  color: var(--text, #2b2823);
+}
+.ai-match-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted, #655e54);
+}
+
+/* Scenario options, A/B reply pairs, output well & challenge states */
+.nq-dim-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text, #8f351b);
+}
+.nq-ab-instruction {
+  margin: 4px 0 14px;
+  font-size: 0.94rem;
+  color: var(--muted, #655e54);
+}
+.scenario-opt-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.scenario-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--surface, #f8f4ec);
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+  color: var(--text, #2b2823);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.scenario-opt-btn:hover:not(:disabled) {
+  border-color: var(--ink, #1c1a17);
+  background: var(--well, #ece5d8);
+}
+.scenario-opt-btn.selected {
+  border-color: var(--accent, #9c3b1f);
+  background: var(--accent-wash, #efdccf);
+}
+.scenario-opt-btn.is-correct {
+  border-color: var(--green, #3e5a4c);
+  background: var(--green-wash, #e3ebe4);
+}
+.scenario-opt-btn.is-wrong {
+  border-color: var(--accent, #9c3b1f);
+  background: var(--accent-wash, #efdccf);
+}
+.scenario-opt-num {
+  flex: 0 0 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink, #1c1a17);
+}
+.ab-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+.ab-choice-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  text-align: left;
+  background: var(--surface, #f8f4ec);
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+  color: var(--text, #2b2823);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.ab-choice-btn:hover {
+  border-color: var(--ink, #1c1a17);
+  background: var(--well, #ece5d8);
+}
+.ab-choice-btn.selected {
+  border-color: var(--accent, #9c3b1f);
+  background: var(--accent-wash, #efdccf);
+}
+.ab-badge {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text, #8f351b);
+}
+.ab-reply-text {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.nq-controls-row {
+  margin: 14px 0;
+}
+.nq-select-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink, #1c1a17);
+}
+.nq-select {
+  padding: 8px 12px;
+  min-height: 40px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  background: var(--surface, #f8f4ec);
+  color: var(--ink, #1c1a17);
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+}
+.nq-output-well {
+  margin: 16px 0 24px;
+  padding: 16px 18px;
+  background: var(--well, #ece5d8);
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+}
+.nq-output-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted, #655e54);
+}
+.nq-output-pre {
+  margin: 0;
+  padding: 14px;
+  max-height: 360px;
+  overflow: auto;
+  background: var(--surface, #f8f4ec);
+  border: 1px solid var(--border-soft, #dfd8ca);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text, #2b2823);
+}
+.nq-score-item {
+  padding: 14px 16px;
+  border: 1px solid var(--border, #cfc6b6);
+  background: var(--surface, #f8f4ec);
+  border-radius: 2px;
+}
+.quiz-page .score-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 20px;
+  display: grid;
+  gap: 10px;
+}
+.nq-score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-family: var(--font-sans);
+}
+.nq-score-val {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.nq-score-val.is-pass { color: var(--green, #3e5a4c); }
+.nq-score-val.is-miss { color: var(--accent-text, #8f351b); }
+.nq-score-sub {
+  margin: 4px 0 8px;
+  font-size: 0.88rem;
+  color: var(--muted, #655e54);
+}
+.nq-facet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 14px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin: 12px 0 18px;
+}
+.nq-budget-badge {
+  padding: 10px 14px;
+  background: var(--well, #ece5d8);
+  border-left: 3px solid var(--green, #3e5a4c);
+  font-size: 0.92rem;
+  color: var(--text, #2b2823);
+}
+.challenge-feedback {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #cfc6b6);
+  border-radius: 2px;
+  font-size: 0.94rem;
+}
+.challenge-feedback.is-pass {
+  border-left: 3px solid var(--green, #3e5a4c);
+  background: var(--green-wash, #e3ebe4);
+}
+.challenge-feedback.is-miss {
+  border-left: 3px solid var(--accent, #9c3b1f);
+  background: var(--accent-wash, #efdccf);
+}
+.challenge-verdict {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--ink, #1c1a17);
+}
+.challenge-cite {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+.nq-faq {
+  max-width: 760px;
+  margin: 44px 0 24px;
+}
+@media (max-width: 720px) {
+  .ab-choice-grid { grid-template-columns: 1fr; }
+}

@@ -2,7 +2,7 @@
   "name": "AgentTune tuning library",
   "description": "Machine catalog of all AgentTune personality tuning files. Fetch a tuning's `md` URL (text/markdown, CORS-enabled) and install per its YAML front-matter. Full agent protocol: /llms.txt.",
   "protocol_version": 1,
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "license": "MIT",
   "site": "https://agent-tune.com",
   "upstream": "https://github.com/bernardjhuang/agenttune",
@@ -36,6 +36,41 @@
       "id": "big-five",
       "page": "https://agent-tune.com/tests/big-five",
       "spec_md": "https://agent-tune.com/tests/big-five.md"
+    },
+    {
+      "id": "hexaco",
+      "page": "https://agent-tune.com/tests/hexaco",
+      "spec_md": "https://agent-tune.com/tests/hexaco.md"
+    },
+    {
+      "id": "which-ai-matches-you",
+      "page": "https://agent-tune.com/tests/which-ai-matches-you",
+      "spec_md": "https://agent-tune.com/tests/which-ai-matches-you.md"
+    },
+    {
+      "id": "muse-soul-quiz",
+      "page": "https://agent-tune.com/tests/muse-soul-quiz",
+      "spec_md": "https://agent-tune.com/tests/muse-soul-quiz.md"
+    },
+    {
+      "id": "ai-communication-style",
+      "page": "https://agent-tune.com/tests/ai-communication-style",
+      "spec_md": "https://agent-tune.com/tests/ai-communication-style.md"
+    },
+    {
+      "id": "coding-agent-style",
+      "page": "https://agent-tune.com/tests/coding-agent-style",
+      "spec_md": "https://agent-tune.com/tests/coding-agent-style.md"
+    },
+    {
+      "id": "pushback-conflict-style",
+      "page": "https://agent-tune.com/tests/pushback-conflict-style",
+      "spec_md": "https://agent-tune.com/tests/pushback-conflict-style.md"
+    },
+    {
+      "id": "ai-slop-sycophancy-challenge",
+      "page": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge",
+      "spec_md": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge.md"
     }
   ],
   "count": 43,

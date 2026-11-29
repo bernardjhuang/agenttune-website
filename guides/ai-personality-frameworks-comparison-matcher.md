@@ -117,6 +117,10 @@ No. Bare four-letter labels push models toward caricatures or clichés. Concrete
 
 ## Keep going.
 
+- [6-Factor Test: Free HEXACO-60 Personality Test (IPIP public domain)](https://agent-tune.com/tests/hexaco)
+- [Model Matcher: Which AI Model Matches Your Style? (2 min)](https://agent-tune.com/tests/which-ai-matches-you)
+- [A/B Diagnostic: AI Communication Style Quiz (no human typology)](https://agent-tune.com/tests/ai-communication-style)
+- [Benchmark Quiz: AI Slop & Sycophancy Benchmark Challenge (8 rounds)](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 - [Factor Forensics: The AI Big One: 63.6% Factor Collapse & MTMM Validity Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Tool: Communication Preferences Builder (no personality test)](https://agent-tune.com/tools/communication-preferences-builder)
 - [Tool: Custom Instructions Generator (all 43 templates)](https://agent-tune.com/tools/custom-instructions-generator)

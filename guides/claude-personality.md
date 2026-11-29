@@ -304,6 +304,8 @@ Compare the same tasks in fresh chats before and after one instruction change. K
 
 ## Keep going.
 
+- [Model Matcher: Which AI Model Matches Your Style? (25-Family Atlas)](https://agent-tune.com/tests/which-ai-matches-you)
+- [A/B Diagnostic: AI Communication Style Quiz (12 reply pairs)](https://agent-tune.com/tests/ai-communication-style)
 - [Interactive Tuner: 6-Slider AI Personality Tuner (export for Claude, ChatGPT & Muse)](https://agent-tune.com/tools/custom-instructions-generator)
 - [Migration: Claude Styles are being retired and migrated to Skills](https://agent-tune.com/guides/claude-styles-to-skills-migration)
 - [Research: The five-model questionnaire study](https://agent-tune.com/research/ai-personality-five-models-2026)

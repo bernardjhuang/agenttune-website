@@ -215,6 +215,8 @@ In ~/.claude/output-styles/ for every project, or .claude/output-styles/ inside 
 
 ## Keep going.
 
+- [Coding Quiz: Coding Agent Style Quiz (build CLAUDE.md in 2 min)](https://agent-tune.com/tests/coding-agent-style)
+- [Benchmark Quiz: AI Slop & Sycophancy Benchmark Challenge (8 rounds)](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 - [Guide: How to change Claude's personality](https://agent-tune.com/guides/claude-personality)
 - [Guide: AGENTS.md and Cursor rules: add a personality](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 - [Tool: Free CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator)

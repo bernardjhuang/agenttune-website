@@ -77,6 +77,8 @@ DISC tunes workplace pace and action bias (Dominance, Influence, Steadiness, Con
 
 ## Keep going.
 
+- [6-Factor Test: Free HEXACO-60 Test (adds Honesty-Humility)](https://agent-tune.com/tests/hexaco)
+- [A/B Diagnostic: AI Communication Style Quiz (12 A/B reply pairs)](https://agent-tune.com/tests/ai-communication-style)
 - [Forensics Audit: The AI Big One: 63.6% Factor Collapse & Campbell–Fiske MTMM Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Entropy Forensics: Crystalline vs. Fluid AI Minds: 27.7× Persona Entropy Divide](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 - [Tests: MBTI test (OEJTS) — free, ~5 min](https://agent-tune.com/tests/mbti)

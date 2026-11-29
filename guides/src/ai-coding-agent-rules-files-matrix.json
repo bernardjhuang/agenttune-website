@@ -73,6 +73,11 @@
   ],
   "related": [
     {
+      "kicker": "Coding Quiz",
+      "label": "Coding Agent Style Quiz (CLAUDE.md / AGENTS.md / Cursor)",
+      "href": "/tests/coding-agent-style"
+    },
+    {
       "kicker": "Cursor",
       "label": "Cursor Agent Mode & .cursor/rules/*.mdc complete guide",
       "href": "/guides/cursor-rules-copilot-gemini-md"

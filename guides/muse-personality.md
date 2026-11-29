@@ -252,6 +252,8 @@ There is a free tier with a usage limit that refreshes. Paid plans are Power at 
 
 ## Keep going.
 
+- [Interactive Quiz: Meta Muse Soul.md Persona Quiz (90 sec)](https://agent-tune.com/tests/muse-soul-quiz)
+- [Model Matcher: Which AI Model Matches Your Style? (2 min)](https://agent-tune.com/tests/which-ai-matches-you)
 - [Free browser tool: Review a memory export locally](https://agent-tune.com/tools/ai-memory-reviewer)
 - [Guide: Meta Muse, explained](https://agent-tune.com/guides/what-is-meta-muse)
 - [Model profile: Muse Spark — personality profile](https://agent-tune.com/models/muse-spark)

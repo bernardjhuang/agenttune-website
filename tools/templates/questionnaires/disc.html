@@ -206,6 +206,8 @@
       </div>
 
 
+      <div id="ai-model-match-slot" hidden></div>
+
       <div class="quiz-result-next">
         <h3>Stack another system</h3>
         <p class="muted">Compare your DISC style with <a href="/research/ai-disc-personalities">25 AI model families on DISC</a> and <a href="/models/">all 25 model profiles</a>, or take another test:</p>
@@ -295,7 +297,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all five tests</a></span>
+      <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 
   </div>
@@ -306,6 +308,7 @@
   <script src="/integrations.js" fetchpriority="low"></script>
   <script src="/quiz-utils.js" fetchpriority="low"></script>
   <script src="/resources/scoring/score.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>
   <script>
   (function() {
     const ITEMS = __ITEMS__;
@@ -388,6 +391,16 @@
       const version = ++state.resultVersion;
       $("quiz-runner").hidden = true; $("quiz-result").hidden = false;
       const r = computeResult(state.answers);
+      if (window.AgentTuneModelMatch && $("ai-model-match-slot")) {
+        window.AgentTuneModelMatch.loadBaselines().then(models => {
+          if (!models.length) return;
+          window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareDisc(r.scores, models), {
+            heading: "Your DISC scores vs. 25 tested AI model families",
+            atlasLabel: "AI DISC Atlas",
+            atlasHref: "/research/ai-disc-personalities"
+          });
+        });
+      }
 
       const maximum = Math.max(...Object.values(r.scores));
       const tied = Object.keys(r.scores).filter(k => r.scores[k] === maximum);

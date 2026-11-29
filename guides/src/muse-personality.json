@@ -164,6 +164,16 @@
   ],
   "related": [
     {
+      "kicker": "Interactive Quiz",
+      "label": "Meta Muse Soul.md Persona Quiz (90 sec)",
+      "href": "/tests/muse-soul-quiz"
+    },
+    {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (2 min)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
       "kicker": "Free browser tool",
       "label": "Review a memory export locally",
       "href": "/tools/ai-memory-reviewer"

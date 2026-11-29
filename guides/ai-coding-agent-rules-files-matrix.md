@@ -99,6 +99,7 @@ Use the AgentTune Instruction Converter & Merger: it wraps your communication pr
 
 ## Keep going.
 
+- [Coding Quiz: Coding Agent Style Quiz (CLAUDE.md / AGENTS.md / Cursor)](https://agent-tune.com/tests/coding-agent-style)
 - [Cursor: Cursor Agent Mode & .cursor/rules/*.mdc complete guide](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
 - [Tool: Instruction Converter & Merger (preserves repo rules)](https://agent-tune.com/tools/instruction-converter)
 - [Examples: CLAUDE.md examples by stack & team workflow](https://agent-tune.com/guides/claude-code-personality)

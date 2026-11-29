@@ -94,6 +94,11 @@
   ],
   "related": [
     {
+      "kicker": "Interactive Quiz",
+      "label": "Build a custom Soul.md in 90 seconds (Muse Quiz)",
+      "href": "/tests/muse-soul-quiz"
+    },
+    {
       "kicker": "Free browser tool",
       "label": "Edit and merge your Muse Soul.md",
       "href": "/tools/muse-soul-md-editor"

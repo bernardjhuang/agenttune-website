@@ -78,6 +78,16 @@
   ],
   "related": [
     {
+      "kicker": "A/B Diagnostic",
+      "label": "AI Communication Style Quiz (12 A/B pairs · ≤1,500 chars)",
+      "href": "/tests/ai-communication-style"
+    },
+    {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (2 min)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
       "kicker": "Voice Mode",
       "label": "ChatGPT Voice Mode voices (all 9 voices: Sol, Cove, Maple, Vale) & tone",
       "href": "/guides/chatgpt-voice-mode-voices-personality"

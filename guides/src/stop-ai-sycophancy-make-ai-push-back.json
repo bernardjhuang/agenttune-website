@@ -72,6 +72,21 @@
   ],
   "related": [
     {
+      "kicker": "Pushback Quiz",
+      "label": "Standalone AI Pushback & Conflict Style Quiz (1 min)",
+      "href": "/tests/pushback-conflict-style"
+    },
+    {
+      "kicker": "Benchmark Quiz",
+      "label": "AI Slop & Sycophancy Benchmark Challenge (8 rounds)",
+      "href": "/tests/ai-slop-sycophancy-challenge"
+    },
+    {
+      "kicker": "6-Factor Test",
+      "label": "Free HEXACO-60 Test (Honesty-Humility vs. 25 AIs)",
+      "href": "/tests/hexaco"
+    },
+    {
       "kicker": "2×2 Benchmark",
       "label": "Sycophancy vs. False Contrarianism: 256-Probe Pushback Study",
       "href": "/research/ai-sycophancy-vs-false-contrarianism-benchmark"

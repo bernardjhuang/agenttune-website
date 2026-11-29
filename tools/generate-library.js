@@ -1479,6 +1479,13 @@ const STATIC_PAGES = [
   { route: "/tests/disc", file: "tests/disc.html", changefreq: "monthly", priority: "0.8" },
   { route: "/tests/attachment", file: "tests/attachment.html", changefreq: "monthly", priority: "0.8" },
   { route: "/tests/big-five", file: "tests/big-five.html", changefreq: "monthly", priority: "0.8" },
+  { route: "/tests/hexaco", file: "tests/hexaco.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/which-ai-matches-you", file: "tests/which-ai-matches-you.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/muse-soul-quiz", file: "tests/muse-soul-quiz.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/ai-communication-style", file: "tests/ai-communication-style.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/coding-agent-style", file: "tests/coding-agent-style.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/tests/pushback-conflict-style", file: "tests/pushback-conflict-style.html", changefreq: "monthly", priority: "0.8" },
+  { route: "/tests/ai-slop-sycophancy-challenge", file: "tests/ai-slop-sycophancy-challenge.html", changefreq: "monthly", priority: "0.8" },
   { route: "/research/what-personality-type-is-chatgpt", file: "research/what-personality-type-is-chatgpt.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/", file: "guides/index.html", changefreq: "weekly", priority: "0.9", comment: "Guides hub" },
   { route: "/guides/how-to-give-your-ai-a-personality", file: "guides/how-to-give-your-ai-a-personality.html", changefreq: "monthly", priority: "0.8", comment: "Guides" },
@@ -1566,7 +1573,7 @@ const STATIC_PAGES = [
   }))
 ];
 
-const TEST_IDS = ["mbti", "enneagram", "disc", "attachment", "big-five"];
+const TEST_IDS = ["mbti", "enneagram", "disc", "attachment", "big-five", "hexaco", "which-ai-matches-you", "muse-soul-quiz", "ai-communication-style", "coding-agent-style", "pushback-conflict-style", "ai-slop-sycophancy-challenge"];
 
 function writeSitemap(typePages) {
   const manifest = loadLastmodManifest();

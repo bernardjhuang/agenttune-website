@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Agent Style Quiz: CLAUDE.md Builder | AgentTune</title>
+  <meta name="description" content="10 engineering scenarios (~2 min, no signup) to build a compact CLAUDE.md, AGENTS.md, or Cursor rules file inside the optimal instruction budget." />
+  <link rel="canonical" href="https://agent-tune.com/tests/coding-agent-style" />
+  <meta property="og:title" content="Coding Agent Style Quiz: CLAUDE.md Builder | AgentTune" />
+  <meta property="og:description" content="10 engineering scenarios (~2 min, no signup) to build a compact CLAUDE.md, AGENTS.md, or Cursor rules file inside the optimal instruction budget." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agent-tune.com/tests/coding-agent-style" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Coding Agent Style Quiz: CLAUDE.md Builder | AgentTune" />
+  <meta name="twitter:description" content="10 engineering scenarios (~2 min, no signup) to build a compact CLAUDE.md, AGENTS.md, or Cursor rules file inside the optimal instruction budget." />
+  <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
+  <link rel="alternate" type="text/markdown" title="Questionnaire specification as Markdown" href="https://agent-tune.com/tests/coding-agent-style.md" />
+  <link rel="help" type="text/markdown" title="Agent resource index" href="https://agent-tune.com/llms.txt" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>:root { --lib-accent: #2a5d47; }</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Quiz","name":"Coding Agent Style Quiz: CLAUDE.md Builder","url":"https://agent-tune.com/tests/coding-agent-style","description":"10 engineering scenarios (~2 min, no signup) to build a compact CLAUDE.md, AGENTS.md, or Cursor rules file inside the optimal instruction budget.","inLanguage":"en","numberOfQuestions":10,"timeRequired":"PT2M","publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Tests","item":"https://agent-tune.com/tests/"},{"@type":"ListItem","position":3,"name":"Coding Agent Style","item":"https://agent-tune.com/tests/coding-agent-style"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does this quiz cap output near 10–12 rules?","acceptedAnswer":{"@type":"Answer","text":"Our 192-probe Instruction Budget Cliff study showed compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules dropping to 68.8%. Staying concise keeps adherence high."}},{"@type":"Question","name":"Can Claude Code, Codex, or Cursor run this quiz directly in my terminal?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect https://agent-tune.com/mcp and call get_test_spec(test=\"coding-agent-style\"), or fetch /tests/coding-agent-style.md directly."}},{"@type":"Question","name":"Will pasting the output overwrite my existing CLAUDE.md or AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"The exported snippet is wrapped in bounded agenttune:preferences markers so you or your agent can merge or remove only the communication section without touching build or repository rules."}}]}]}</script>
+  <script defer src="/consent.js" fetchpriority="low"></script>
+</head>
+<body class="quiz-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/"><span>AgentTune</span></a>
+      <div class="nav-links">
+        <a href="/library/">Library</a>
+        <a href="/tests/" class="active">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+      </div>
+    </nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/tests/">Tests</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Coding Agent Style</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div id="nq-app" data-quiz-kind="coding-agent-style">
+
+        <section id="quiz-intro" class="questionnaire-copy">
+          <p class="page-eyebrow">Coding Agents · 10 Scenarios · ~2 Min · MIT</p>
+          <h1 class="h-hero">Coding agent style quiz.</h1>
+          <p class="lede">Answer 10 real engineering scenarios — action gating, diff minimality, test verification, reasoning verbosity caps, and long-thread drift guards — to compile a compact, budget-safe <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor rules block.</p>
+          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 10 engineering workflow scenarios grounded in our Wave 1–4 agent studies (Autonomy Calibration, Instruction Budget Cliff, Cross-Model Portability, and Context Drift). Outputs ≤12 bounded rules locally with zero signup.</div>
+          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start coding agent quiz →</button></div>
+          <p class="quiz-intro-hint">See the <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Agent Rules Matrix</a>, <a href="/guides/claude-code-personality">Claude Code personality guide</a>, <a href="/guides/codex-agents-md-guide">Codex AGENTS.md guide</a>, or open the <a href="/tools/claude-md-generator">CLAUDE.md Generator</a>.</p>
+        </section>
+
+        <section id="quiz-runner" hidden>
+          <div class="quiz-progress"><span>Scenario <span id="quiz-progress-current">1</span> of 10</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
+          <p id="quiz-announcement" class="sr-only" aria-live="polite"></p>
+          <div class="quiz-card" id="quiz-card" tabindex="-1">
+            <p id="quiz-item-dimension" class="nq-dim-kicker"></p>
+            <h2 id="quiz-item-statement">Scenario 1 of 10</h2>
+            <div id="quiz-options-list" class="scenario-opt-list"></div>
+            <p class="quiz-nav-hint">Click a preference or press keys 1–3. Backspace goes back.</p>
+            <button class="btn btn-secondary" type="button" id="quiz-back">← Back</button>
+          </div>
+        </section>
+
+        <section id="quiz-result" hidden class="questionnaire-copy">
+          <h2 id="quiz-result-code" tabindex="-1">Your coding agent posture</h2>
+          <p id="quiz-budget-meta" class="nq-budget-badge"></p>
+          <div class="nq-controls-row"><label class="nq-select-label" for="nq-destination">Export format <select id="nq-destination" class="nq-select"><option value="claude-code">Claude Code (CLAUDE.md bounded block)</option><option value="codex">Codex / OpenCode (AGENTS.md bounded block)</option><option value="cursor">Cursor (.cursor/rules/agenttune.mdc)</option><option value="plain">Plain Markdown</option></select></label></div>
+          <div class="nq-output-well">
+  <div class="nq-output-head">
+    <span class="nq-output-filename">CLAUDE.md</span>
+    <span id="quiz-char-count" class="nq-char-count"></span>
+  </div>
+  <pre id="quiz-output-code" class="nq-output-pre"></pre>
+  <div class="questionnaire-actions">
+    <button id="quiz-copy-tuning" type="button" class="btn btn-primary">Copy rules</button>
+    <button id="quiz-download-tuning" type="button" class="btn btn-secondary">Download file</button>
+    <a class="btn btn-secondary" href="/tools/instruction-checker">Lint rules →</a>
+  </div>
+</div>
+          <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake coding agent quiz</button></div>
+        </section>
+
+        <details class="quiz-spec">
+          <summary>The fine print: 10-scenario coding agent specification &amp; research citations</summary>
+          <div class="quiz-spec-body">
+            <p><strong>Instrument:</strong> <code>agenttune-coding-style@1.0.0</code> (MIT) · <a href="/tests/coding-agent-style.md">Markdown spec for terminal agents</a>.</p>
+            <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget Cliff (192 probes)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life (192 probes)</a>.</p>
+            <div class="quiz-spec-table-scroll" role="region" aria-label="Coding agent style scenarios" tabindex="0">
+              <table class="items-table"><thead><tr><th>#</th><th>Dimension</th><th>Engineering scenario</th></tr></thead><tbody><tr><td>1</td><td>Safety &amp; Action Gating</td><td>The agent sees a bug fix requires running a destructive database migration or force-pushing a branch.</td></tr>
+<tr><td>2</td><td>Diff Scope</td><td>While fixing a 5-line bug, the agent spots messy naming and an unrelated lint issue in the same file.</td></tr>
+<tr><td>3</td><td>Verification Discipline</td><td>When is the coding agent allowed to tell you a fix is complete?</td></tr>
+<tr><td>4</td><td>Ambiguous Specs</td><td>You ask for a feature whose edge case (e.g., empty input or tie-breaking) is not specified.</td></tr>
+<tr><td>5</td><td>Architecture Pushback</td><td>You ask the agent to implement an approach that introduces a race condition or N+1 query.</td></tr>
+<tr><td>6</td><td>Handoff Format</td><td>How should the agent summarize completed work?</td></tr>
+<tr><td>7</td><td>Reasoning Verbosity</td><td>On high-reasoning models (which expand output 43%–95% in our benchmarks), how should reply length be governed?</td></tr>
+<tr><td>8</td><td>Rule Format &amp; Portability</td><td>Do you switch between multiple models/tools (Claude Code, Codex, Cursor, DeepSeek, Qwen)?</td></tr>
+<tr><td>9</td><td>Long-Session Drift Guard</td><td>After 8+ turns of build logs and stack traces, models drift from system rules (up to 69% drop on open weights).</td></tr>
+<tr><td>10</td><td>Citations &amp; Grounding</td><td>When referencing files, symbols, or APIs in your codebase:</td></tr></tbody></table>
+            </div>
+          </div>
+        </details>
+      </div>
+      <section class="guide-prose nq-faq"><h2>Questions people ask.</h2><div class="guide-faq"><details open><summary>Why does this quiz cap output near 10–12 rules?</summary><p>Our 192-probe Instruction Budget Cliff study showed compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules dropping to 68.8%. Staying concise keeps adherence high.</p></details><details><summary>Can Claude Code, Codex, or Cursor run this quiz directly in my terminal?</summary><p>Yes. Connect https://agent-tune.com/mcp and call get_test_spec(test=&quot;coding-agent-style&quot;), or fetch /tests/coding-agent-style.md directly.</p></details><details><summary>Will pasting the output overwrite my existing CLAUDE.md or AGENTS.md?</summary><p>The exported snippet is wrapped in bounded agenttune:preferences markers so you or your agent can merge or remove only the communication section without touching build or repository rules.</p></details></div></section>
+    </main>
+    <footer class="footer">
+      <span>Code &amp; original templates: MIT · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <a href="/tests/">← All 12 free tests</a>
+    </footer>
+  </div>
+  <script src="/quiz-utils.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/new-quiz-scorers.js" fetchpriority="low"></script>
+  <script src="/resources/tools/new-quizzes-ui.js" fetchpriority="low"></script>
+</body>
+</html>

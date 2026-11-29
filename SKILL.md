@@ -19,10 +19,10 @@ Connect any Streamable HTTP MCP client to **`https://agent-tune.com/mcp`** (no A
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-### Read-Only MCP Tools (12 Tools, v1.5.0)
+### Read-Only MCP Tools (12 Tools, v1.6.0)
 1. `list_tunings` (`{ system?: "mbti" | "enneagram" | "disc" | "attachment" | "ocean" }`): Lists all 43 MIT communication templates with slugs, one-line summaries, and URLs.
 2. `get_tuning` (`{ system, slug }`): Returns the clean Markdown rules in `structuredContent.body` and YAML metadata in `structuredContent.metadata_markdown`. Install **only** `body`.
-3. `get_test_spec` (`{ test: "mbti" | "enneagram" | "disc" | "attachment" | "big-five" }`): Returns questions, answer scales, and local scoring rules. **Keep user answers local**—never send user answers to AgentTune.
+3. `get_test_spec` (`{ test: "mbti" | "enneagram" | "disc" | "attachment" | "big-five" | "hexaco" | "which-ai-matches-you" | "muse-soul-quiz" | "ai-communication-style" | "coding-agent-style" | "pushback-conflict-style" | "ai-slop-sycophancy-challenge" }`): Returns questions, answer scales, and local scoring rules for any of the 12 tests. **Keep user answers local**—never send user answers to AgentTune.
 4. `list_resources` (`{ kind?: "guide" | "research" | "model" | "hub", query?: string }`): Searches all 54 setup guides, all 36 empirical AI psychology studies (12 Personality Atlas studies + Waves 1–4, 2023–2026), all 25 model-family personality profiles, and directory hubs (including `/models/`).
 5. `get_resource` (`{ id }`): Fetches the clean Markdown mirror of any guide, research study, model profile, or directory hub (`models-hub`, etc.).
 6. `get_free_tools` (`{}`): Lists the 8 local `window.AgentTuneTools` text-processing instruments (paired with the 2 interactive template generators at `/tools/` — 10 free browser tools total).
@@ -44,13 +44,20 @@ claude mcp add --transport http agenttune https://agent-tune.com/mcp
 - **Body-only Markdown for any template:** `https://agent-tune.com/resources/tunings/{system}/{slug}.md`
   - Examples: `/resources/tunings/mbti/intj.md`, `/resources/tunings/disc/d-dominance.md`, `/resources/tunings/enneagram/5-investigator.md`, `/resources/tunings/attachment/secure.md`, `/resources/tunings/ocean/conscientiousness-high.md`
 - **Platform destination registry (`v2026-09-25.1`):** `https://agent-tune.com/resources/platforms.json`
-- **Local JS scorer:** `https://agent-tune.com/resources/scoring/score.js` + `https://agent-tune.com/resources/scoring/questions.json`
+- **Local JS scorers & 25-family baselines:** `https://agent-tune.com/resources/scoring/score.js`, `https://agent-tune.com/resources/scoring/new-quiz-scorers.js`, `https://agent-tune.com/resources/scoring/ai-model-match.js`, `https://agent-tune.com/resources/scoring/model-baselines.json`, and `https://agent-tune.com/resources/scoring/questions.json`
   - Exact `instrumentId` values:
     - MBTI (32 items, OEJTS): `agenttune-mbti-legacy` (`1.0.0`)
     - Enneagram (36 items, OEPS): `agenttune-enneagram-legacy` (`1.0.0`)
     - DISC (16 items, ODAT): `agenttune-disc-legacy` (`1.0.0`)
     - Attachment (36 items, ECR-R, 1–7 scale): `agenttune-attachment-legacy` (`1.0.0`)
     - Big Five / OCEAN (50 items, IPIP-50): `agenttune-ipip50` (`1.0.0`)
+    - HEXACO-60 (60 items, public-domain IPIP proxy): `agenttune-ipip-hexaco60` (`1.0.0`)
+    - Which AI Matches You (10 items): `agenttune-ai-match` (`1.0.0`)
+    - Meta Muse / OpenClaw Soul.md Quiz (8 items): `agenttune-muse-soul` (`1.0.0`)
+    - AI Communication Style (12 A/B pairs): `agenttune-comm-style` (`1.0.0`)
+    - Coding Agent Style (10 scenarios): `agenttune-coding-style` (`1.0.0`)
+    - Pushback & Conflict Style (5 items): `agenttune-pushback-style` (`1.0.0`)
+    - AI Slop & Sycophancy Challenge (8 rounds): `agenttune-slop-challenge` (`1.0.0`)
 
 ## 3. Safe Installation Rules for Agents
 

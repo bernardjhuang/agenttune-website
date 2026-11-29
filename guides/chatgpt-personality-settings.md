@@ -113,6 +113,8 @@ Preset modes adjust phrasing gently but rarely suppress RLHF closing habits on t
 
 ## Keep going.
 
+- [A/B Diagnostic: AI Communication Style Quiz (12 A/B pairs · ≤1,500 chars)](https://agent-tune.com/tests/ai-communication-style)
+- [Model Matcher: Which AI Model Matches Your Style? (2 min)](https://agent-tune.com/tests/which-ai-matches-you)
 - [Voice Mode: ChatGPT Voice Mode voices (all 9 voices: Sol, Cove, Maple, Vale) & tone](https://agent-tune.com/guides/chatgpt-voice-mode-voices-personality)
 - [Interactive Tuner: 6-Slider AI Personality Tuner → 1,500-char ChatGPT prompt](https://agent-tune.com/tools/custom-instructions-generator)
 - [Comparison: ChatGPT vs Claude default personality (benchmark data)](https://agent-tune.com/guides/chatgpt-vs-claude-personality)

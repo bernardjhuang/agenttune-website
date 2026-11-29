@@ -408,6 +408,7 @@ Yes. Choose by the behavior you want: shorter answers, exploratory discussion, e
 
 ## Keep going.
 
+- [Interactive Quiz: Build a custom Soul.md in 90 seconds (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Free browser tool: Edit and merge your Muse Soul.md](https://agent-tune.com/tools/muse-soul-md-editor)
 - [Guide: Meta Muse, explained](https://agent-tune.com/guides/what-is-meta-muse)
 - [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)

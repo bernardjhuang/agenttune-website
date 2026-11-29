@@ -212,6 +212,8 @@
       </div>
 
 
+      <div id="ai-model-match-slot" hidden></div>
+
       <div class="quiz-result-next">
         <h3>Stack another system</h3>
         <p class="muted">Compare your coordinates with <a href="/research/ai-attachment-styles">25 AI model families on Attachment</a> and <a href="/models/">all 25 model profiles</a>, or take another test:</p>
@@ -342,7 +344,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all five tests</a></span>
+      <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 
   </div>
@@ -353,6 +355,7 @@
   <script src="/integrations.js" fetchpriority="low"></script>
   <script src="/quiz-utils.js" fetchpriority="low"></script>
   <script src="/resources/scoring/score.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>
   <script>
   (function() {
     // 36 ECR-R items — 18 anxiety + 18 avoidance, with reverse-score flags
@@ -442,6 +445,16 @@
       const version = ++state.resultVersion;
       $("quiz-runner").hidden = true; $("quiz-result").hidden = false;
       const r = computeResult(state.answers);
+      if (window.AgentTuneModelMatch && $("ai-model-match-slot")) {
+        window.AgentTuneModelMatch.loadBaselines().then(models => {
+          if (!models.length) return;
+          window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareAttachment(r.anxiety, r.avoidance, models), {
+            heading: "Your Attachment coordinates vs. 25 tested AI model families",
+            atlasLabel: "AI Attachment Atlas",
+            atlasHref: "/research/ai-attachment-styles"
+          });
+        });
+      }
       const meta = STYLE_META[r.style];
 
       $("quiz-result-code").textContent = meta.name;

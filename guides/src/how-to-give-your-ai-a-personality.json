@@ -69,6 +69,21 @@
   ],
   "related": [
     {
+      "kicker": "A/B Diagnostic",
+      "label": "AI Communication Style Quiz (12 A/B reply pairs)",
+      "href": "/tests/ai-communication-style"
+    },
+    {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (25 families)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
+      "kicker": "6-Factor Test",
+      "label": "Free HEXACO-60 Personality Test (Honesty-Humility)",
+      "href": "/tests/hexaco"
+    },
+    {
       "kicker": "Free browser tool",
       "label": "Build your how-to-work-with-me card",
       "href": "/tools/how-to-work-with-me"

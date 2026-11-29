@@ -54,6 +54,16 @@
   ],
   "related": [
     {
+      "kicker": "6-Factor Test",
+      "label": "Free HEXACO-60 Test (adds Honesty-Humility)",
+      "href": "/tests/hexaco"
+    },
+    {
+      "kicker": "A/B Diagnostic",
+      "label": "AI Communication Style Quiz (12 A/B reply pairs)",
+      "href": "/tests/ai-communication-style"
+    },
+    {
       "kicker": "Forensics Audit",
       "label": "The AI Big One: 63.6% Factor Collapse & Campbell–Fiske MTMM Audit",
       "href": "/research/ai-big-one-factor-collapse-mtmm-audit"

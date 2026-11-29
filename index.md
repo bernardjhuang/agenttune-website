@@ -101,10 +101,23 @@ Questionnaire scores reflect how a model answers human survey questions in fresh
 
 [Inspect all 36 studies & raw datasets →](https://agent-tune.com/research) · [All 25 model profiles →](https://agent-tune.com/models/) · [Reproduction scripts →](https://agent-tune.com/guides/reproduce-ai-personality-research)
 
-## § 03Five open questionnaires, scored in your browser.
+## § 03Twelve free local tests, built for AI tuning.
 
-Unsure which communication profile fits how you work? Take any open inventory locally — zero tracking of your answers, tie-preserving results, and an editable export block. Compare all five on the [Tests hub](https://agent-tune.com/tests/).
+Start with a 1–3 minute AI-native quiz to match your style against 25 tested models or draft a `Soul.md` / `CLAUDE.md`, or take any of six open personality tests with live AI comparison. Browse all 12 on the [Tests hub](https://agent-tune.com/tests/).
 
+[Which AI Model Matches You? (2 min) →](https://agent-tune.com/tests/which-ai-matches-you)
+[AI Communication Style (12 A/B pairs) →](https://agent-tune.com/tests/ai-communication-style)
+[Meta Muse Soul.md Quiz (90 sec) →](https://agent-tune.com/tests/muse-soul-quiz)
+[Coding Agent Style (CLAUDE.md) →](https://agent-tune.com/tests/coding-agent-style)
+[Pushback & Conflict Style (1 min) →](https://agent-tune.com/tests/pushback-conflict-style)
+[AI Slop & Sycophancy Challenge →](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
+
+[IPIP-60
+
+### HEXACO-60
+
+60 items · ~7 min
+Honesty-Humility + 5 →](https://agent-tune.com/tests/hexaco)
 [OEJTS 1.2
 
 ### MBTI

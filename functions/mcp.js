@@ -24,11 +24,21 @@ const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 const SERVER_INFO = {
   name: "agenttune",
   title: "AgentTune — portable communication preferences & empirical AI psychology for agents",
-  version: "1.5.0"
+  version: "1.6.0"
 };
 
 const SYSTEMS = ["mbti", "enneagram", "disc", "attachment", "ocean"];
-const TESTS = ["mbti", "enneagram", "disc", "attachment", "big-five"];
+const LEGACY_TESTS = ["mbti", "enneagram", "disc", "attachment", "big-five"];
+const EXPANDED_TESTS = {
+  hexaco: { instrumentId: "agenttune-ipip-hexaco60", instrumentVersion: "1.0.0", evidenceStatus: "public_domain_questionnaire_not_diagnostic" },
+  "which-ai-matches-you": { instrumentId: "agenttune-ai-match", instrumentVersion: "1.0.0", evidenceStatus: "empirical_atlas_matcher_mit" },
+  "muse-soul-quiz": { instrumentId: "agenttune-muse-soul", instrumentVersion: "1.0.0", evidenceStatus: "editorial_preference_quiz_mit" },
+  "ai-communication-style": { instrumentId: "agenttune-comm-style", instrumentVersion: "1.0.0", evidenceStatus: "ai_native_ab_diagnostic_mit" },
+  "coding-agent-style": { instrumentId: "agenttune-coding-style", instrumentVersion: "1.0.0", evidenceStatus: "research_backed_coding_quiz_mit" },
+  "pushback-conflict-style": { instrumentId: "agenttune-pushback-style", instrumentVersion: "1.0.0", evidenceStatus: "calibrated_pushback_quiz_mit" },
+  "ai-slop-sycophancy-challenge": { instrumentId: "agenttune-slop-challenge", instrumentVersion: "1.0.0", evidenceStatus: "empirical_benchmark_challenge_mit" }
+};
+const TESTS = [...LEGACY_TESTS, ...Object.keys(EXPANDED_TESTS)];
 const DESTINATION_IDS = core.destinations.map((d) => d.id);
 const GOALS = [
   "directness",
@@ -41,7 +51,7 @@ const GOALS = [
   "coding"
 ];
 
-const INSTRUCTIONS = `AgentTune provides editable communication preferences (43 MIT templates), 54 setup guides, 5 local personality questionnaires, 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 36 empirical AI psychology studies across Waves 1–4 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_tunings and get_tuning to retrieve a template. get_tuning returns the original Markdown as text plus a structured body with provenance; apply only the body, not metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 54 setup guides, all 36 empirical research studies (including the 12 Personality Atlas studies), all 25 model-family personality profiles, and directory hubs (including /models/); get_test_spec returns current availability and, only for an available instrument, its versioned scoring instructions. Keep answers local and report ties or missing responses explicitly.
+const INSTRUCTIONS = `AgentTune provides editable communication preferences (43 MIT templates), 54 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. IPIP-HEXACO-60 + 6 AI-native diagnostics: which-ai-matches-you, ai-communication-style, muse-soul-quiz, coding-agent-style, pushback-conflict-style, ai-slop-sycophancy-challenge), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 36 empirical AI psychology studies across Waves 1–4 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_tunings and get_tuning to retrieve a template. get_tuning returns the original Markdown as text plus a structured body with provenance; apply only the body, not metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 54 setup guides, all 36 empirical research studies (including the 12 Personality Atlas studies), all 25 model-family personality profiles, and directory hubs (including /models/); get_test_spec returns current availability and, for any of the 12 tests, its versioned items and scoring specification. Keep answers local and report ties or missing responses explicitly.
 
 When installation is requested, follow https://agent-tune.com/resources/install-protocol.md and the shared platform registry. Preserve existing files and permissions. Explicit user preferences resolve conflicts; no personality system automatically takes precedence. Mark the added block with agenttune:preferences:start and agenttune:preferences:end. Confirm saved text by rereading it, then separately evaluate several fresh tasks without repeating the target style. A single matching greeting does not prove compliance. Undo removes only the added block. Templates have no demonstrated general performance benefit.`;
 
@@ -97,7 +107,7 @@ const TOOLS = [
     name: "get_test_spec",
     title: "Get questionnaire availability and specification",
     description:
-      "Fetch a complete questionnaire specification for mbti (32 items), enneagram (36), disc (16), attachment (36) or big-five (50). All five are available, with exact instrument/version IDs, response anchors and strict scoring instructions. The first four preserve the legacy AgentTune adaptations; instrument-specific source terms apply. Administer only when requested, keep responses local, preserve ties, and let users review any suggested communication preferences before installation.",
+      "Fetch a complete questionnaire or AI-native quiz specification for any of AgentTune's 12 local tests: classic personality instruments (mbti, enneagram, disc, attachment, big-five, hexaco) or AI-native diagnostics (which-ai-matches-you, ai-communication-style, muse-soul-quiz, coding-agent-style, pushback-conflict-style, ai-slop-sycophancy-challenge). Administer only when requested, keep responses local, preserve ties, and let users review any suggested rules before installation.",
     inputSchema: {
       type: "object",
       properties: {
@@ -254,6 +264,22 @@ async function getTestSpec(env, request, args) {
   const test = args && args.test;
   if (!TESTS.includes(test)) {
     return toolText(`Unknown test "${test}". Valid tests: ${TESTS.join(", ")}.`, true);
+  }
+  if (Object.hasOwn(EXPANDED_TESTS, test)) {
+    const meta = EXPANDED_TESTS[test];
+    const md = await (await asset(env, request, `/tests/${test}.md`)).text();
+    return structured({
+      test,
+      status: "available",
+      available: true,
+      instrument_id: meta.instrumentId,
+      instrument_version: meta.instrumentVersion,
+      canonical_url: "https://agent-tune.com/tests/" + test,
+      markdown_url: "https://agent-tune.com/tests/" + test + ".md",
+      body: md,
+      revision: SERVER_INFO.version,
+      evidence_status: meta.evidenceStatus
+    }, md);
   }
   const rightsResponse=await asset(env,request,'/resources/content/instrument-rights.json');
   if(!rightsResponse.ok)return toolText('Questionnaire availability could not be verified.',true);

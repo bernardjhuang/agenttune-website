@@ -85,6 +85,7 @@ Aim for 15 to 35 concise lines (~600 to 1,800 characters). Checkable behavioral 
 
 ## Keep going.
 
+- [Interactive Quiz: OpenClaw & Muse SOUL.md Persona Quiz (90 sec)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Templates: 20 Meta Muse Soul.md templates (portable to OpenClaw)](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Interactive Tuner: 6-Slider AI Personality Tuner → Soul.md export](https://agent-tune.com/tools/custom-instructions-generator)
 - [Matrix: CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)

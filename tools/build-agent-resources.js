@@ -57,7 +57,7 @@ const HUB_ENTRIES=[
   ['research-hub','research.html','research.md','https://agent-tune.com/research','https://agent-tune.com/research.md','AI Psychology Research Hub (36 Studies)'],
   ['guides-hub','guides/index.html','guides/index.md','https://agent-tune.com/guides/','https://agent-tune.com/guides/index.md','AI Personality Guides (54 Setups)'],
   ['library-hub','library/index.html','library/index.md','https://agent-tune.com/library/','https://agent-tune.com/library/index.md','Tuning Template Library (43 Templates)'],
-  ['tests-hub','tests/index.html','tests/index.md','https://agent-tune.com/tests/','https://agent-tune.com/tests/index.md','Personality Tests Hub (5 Instruments)'],
+  ['tests-hub','tests/index.html','tests/index.md','https://agent-tune.com/tests/','https://agent-tune.com/tests/index.md','Free AI & Personality Tests Hub (12 Local Tests)'],
   ['tools-hub','tools/index.html','tools/index.md','https://agent-tune.com/tools/','https://agent-tune.com/tools/index.md','Free AI Instruction Tools (10 Tools)']
 ];
 for(const [id,htmlRel,mdRel,url,mdUrl,fallbackTitle] of HUB_ENTRIES){
@@ -140,21 +140,22 @@ const atlasLinks=[
 
 const llmsTxt=`# AgentTune
 
-> 43 MIT communication preference templates, 54 platform setup guides, 5 open personality tests, 10 browser tools, 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 36 empirical AI psychology studies.
+> 43 MIT communication preference templates, 54 setup guides, 12 free local tests (6 personality surveys incl. HEXACO-60 + 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 36 empirical AI psychology studies.
 
-Originals and code are MIT-licensed; questionnaire adaptations follow upstream source terms. Templates are optional communication rules, not diagnoses. Reading a resource does not authorize editing user files; ask first and use \`<!-- agenttune:preferences:start -->\` markers. Any HTML page supports \`Accept: text/markdown\` negotiation or a \`.md\` mirror URL.
+Originals and code are MIT-licensed; legacy questionnaire adaptations follow upstream source terms. Templates are optional communication rules, not diagnoses. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Any HTML page supports \`Accept: text/markdown\` or a \`.md\` mirror URL.
 
 ## Machine & MCP Endpoints
-- [MCP Server (v1.5.0, Streamable HTTP, 12 read-only tools)](https://agent-tune.com/mcp): \`list_tunings\`, \`get_tuning\`, \`get_test_spec\`, \`list_resources\`, \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth required.
+- [MCP Server (v1.6.0, Streamable HTTP, 12 read-only tools)](https://agent-tune.com/mcp): \`list_tunings\`, \`get_tuning\`, \`get_test_spec\` (all 12 tests), \`list_resources\`, \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth required.
 - [Agent Skill Manifest (SKILL.md)](https://agent-tune.com/SKILL.md): Concise workflows, exact local scoring IDs, and bounded-marker merge rules.
 - [MCP Server Card](https://agent-tune.com/.well-known/mcp/server-card.json): Discovery metadata and capability declaration.
 - [Agent Research Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json): Single-fetch synthesis of 15 behavioral & psychometric studies with IF/THEN system-prompt rules and verified recipes.
-- [25-Family Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json): Normalized cross-checkpoint index across 6 surveys + [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv).
+- [25-Family Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json): Normalized cross-checkpoint index across 6 surveys + [Compact Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) + [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv).
 - [Tuning Catalog JSON (43 templates)](https://agent-tune.com/library/index.json) · [Resources Catalog JSON](https://agent-tune.com/resources/catalog.json) · [Platform Registry](https://agent-tune.com/resources/platforms.json) · [Install Protocol](https://agent-tune.com/resources/install-protocol.md)
 - [Hub Markdown Mirrors](https://agent-tune.com/models/index.md): [Home](/index.md), [About](/about.md), [Models](/models/index.md), [Research](/research.md), [Guides](/guides/index.md), [Library](/library/index.md), [Tests](/tests/index.md), [Tools](/tools/index.md).
 
-## Interactive Questionnaires & Tools
-- [Tests Hub](https://agent-tune.com/tests/): Local browser scoring for [MBTI (OEJTS)](https://agent-tune.com/tests/mbti), [Enneagram (OEPS)](https://agent-tune.com/tests/enneagram), [DISC (ODAT)](https://agent-tune.com/tests/disc), [Attachment (ECR-R)](https://agent-tune.com/tests/attachment), and [Big Five (IPIP-50)](https://agent-tune.com/tests/big-five).
+## Interactive Quizzes, Questionnaires & Tools (12 Local Tests + 10 Tools)
+- [AI-Native Quizzes (MIT)](https://agent-tune.com/tests/): [Which AI Matches You](/tests/which-ai-matches-you), [AI Communication Style (A/B)](/tests/ai-communication-style), [Meta Muse Soul.md Quiz](/tests/muse-soul-quiz), [Coding Agent Style](/tests/coding-agent-style), [Pushback & Conflict Style](/tests/pushback-conflict-style), and [AI Slop & Sycophancy Challenge](/tests/ai-slop-sycophancy-challenge).
+- [6 Open Personality Tests](https://agent-tune.com/tests/): [HEXACO-60](/tests/hexaco), [MBTI](/tests/mbti), [Enneagram](/tests/enneagram), [DISC](/tests/disc), [Attachment](/tests/attachment), and [Big Five](/tests/big-five) — all compare live against 25 tested AI families.
 - [Free Browser Tools](https://agent-tune.com/tools/): 8 local text utilities + [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) and [CLAUDE.md Generator](https://agent-tune.com/tools/claude-md-generator).
 
 ## 25 Model Profiles & 12 Personality Atlas Studies
@@ -185,7 +186,7 @@ write('llms.txt',llmsTxt);
 
 const fullDirectoryDoc=`# AgentTune (Full Documentation)
 
-> Editable communication preference templates (43 MIT-licensed Markdown files across MBTI, Enneagram, DISC, Attachment, and Big Five/OCEAN + 120+ platform & open-weight templates), 54 setup guides, 5 open personality questionnaires, 10 free browser tools (8 local text utilities + 2 template generators), 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 36 empirical AI psychology studies (12 Personality Atlas studies, 10,000+ psychometric sheets, 32 historical checkpoints from 2023–2026, and 4,000+ behavioral probes) for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
+> Editable communication preference templates (43 MIT-licensed Markdown files across MBTI, Enneagram, DISC, Attachment, and Big Five/OCEAN + 120+ platform & open-weight templates), 54 setup guides, 12 free local quizzes & personality questionnaires (6 psychometric surveys incl. HEXACO-60 + 6 AI-native diagnostics), 10 free browser tools (8 local text utilities + 2 template generators), 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 36 empirical AI psychology studies (12 Personality Atlas studies, 10,000+ psychometric sheets, 32 historical checkpoints from 2023–2026, and 4,000+ behavioral probes) for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
 
 ## Key Empirical Research Findings (All 36 Studies)
 - [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full 36-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.

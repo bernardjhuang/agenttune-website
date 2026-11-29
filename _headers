@@ -128,6 +128,41 @@
   Access-Control-Allow-Origin: *
   Link: <https://agent-tune.com/tests/big-five>; rel="canonical"
   X-Robots-Tag: noindex
+/tests/hexaco.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/hexaco>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/which-ai-matches-you.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/which-ai-matches-you>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/muse-soul-quiz.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/muse-soul-quiz>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/ai-communication-style.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/ai-communication-style>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/coding-agent-style.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/coding-agent-style>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/pushback-conflict-style.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/pushback-conflict-style>; rel="canonical"
+  X-Robots-Tag: noindex
+/tests/ai-slop-sycophancy-challenge.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://agent-tune.com/tests/ai-slop-sycophancy-challenge>; rel="canonical"
+  X-Robots-Tag: noindex
 
 # Tuning markdown mirrors → canonical = the library type page + noindex
 /library/mbti/intj.md

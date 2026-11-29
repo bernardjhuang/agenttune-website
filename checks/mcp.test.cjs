@@ -89,14 +89,23 @@ test('MCP free tools discovery returns the public catalog in both structured and
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.5.0 tools check/convert/build instructions, query model profiles, compare models, and recommend rules cleanly',async()=>{
+test('MCP 1.6.0 tools check/convert/build instructions, query model profiles, compare models, recommend rules, and serve all 12 test specs',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.5.0');
+  assert.equal(init.result.serverInfo.version,'1.6.0');
   const get405=await (await call(null,{method:'GET'})).text();
   assert.doesNotMatch(get405,/specimen_00|permission_to_overwrite/);
 
   const tools=(await (await call(rpc('tools/list'))).json()).result.tools;
   assert.ok(!tools.some(t=>['memoryRows','classify','redact'].includes(t.name)));
+
+  for(const slug of ['hexaco','which-ai-matches-you','muse-soul-quiz','ai-communication-style','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge']){
+    const spec=(await (await call(rpc('tools/call',{name:'get_test_spec',arguments:{test:slug}}))).json()).result;
+    assert.ok(!spec.isError,slug);
+    assert.equal(spec.structuredContent.available,true,slug);
+    assert.equal(spec.structuredContent.test,slug);
+    assert.ok(spec.structuredContent.body.length>200,slug);
+    conforms(tools.find(t=>t.name==='get_test_spec').outputSchema,spec.structuredContent);
+  }
 
   const chk=await (await call(rpc('tools/call',{name:'check_instructions',arguments:{text:'Always be concise.\nAlways be concise.'}}))).json();
   assert.ok(!chk.result.isError);

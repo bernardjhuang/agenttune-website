@@ -27,7 +27,7 @@
       "title": "CLAUDE.md vs AGENTS.md vs .cursorrules & .windsurf/rules",
       "url": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix",
       "markdown": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md",
-      "revision": "f2dbfafb3c3f",
+      "revision": "9d4edd983744",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -57,7 +57,7 @@
       "title": "MBTI vs Enneagram vs DISC vs Big Five for AI (Matcher)",
       "url": "https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher",
       "markdown": "https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher.md",
-      "revision": "d5a85edc6095",
+      "revision": "51fea839954a",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-17"
     },
@@ -117,7 +117,7 @@
       "title": "ChatGPT Personality Settings: Modes & Instructions (2026)",
       "url": "https://agent-tune.com/guides/chatgpt-personality-settings",
       "markdown": "https://agent-tune.com/guides/chatgpt-personality-settings.md",
-      "revision": "ddf7d5661ac2",
+      "revision": "680cb3fd50d8",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -147,7 +147,7 @@
       "title": "Claude Code Personality: /output-style & CLAUDE.md Guide",
       "url": "https://agent-tune.com/guides/claude-code-personality",
       "markdown": "https://agent-tune.com/guides/claude-code-personality.md",
-      "revision": "c0fda30f4ce4",
+      "revision": "a32cc28e06e1",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -157,7 +157,7 @@
       "title": "Change Claude's Personality: Settings & 7 Prompts (2026)",
       "url": "https://agent-tune.com/guides/claude-personality",
       "markdown": "https://agent-tune.com/guides/claude-personality.md",
-      "revision": "1be8a32888b7",
+      "revision": "027eeebd864b",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-27"
     },
@@ -187,7 +187,7 @@
       "title": "OpenAI Codex AGENTS.md Guide: 32 KiB Limit & Overrides",
       "url": "https://agent-tune.com/guides/codex-agents-md-guide",
       "markdown": "https://agent-tune.com/guides/codex-agents-md-guide.md",
-      "revision": "a6bab6da2538",
+      "revision": "3258fda8fba5",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-17"
     },
@@ -317,7 +317,7 @@
       "title": "Grok Bot Characters: 16 Copy-Paste Personality Profiles",
       "url": "https://agent-tune.com/guides/grokbot-personality",
       "markdown": "https://agent-tune.com/guides/grokbot-personality.md",
-      "revision": "df1ce2647199",
+      "revision": "309495382bc5",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-23"
     },
@@ -327,7 +327,7 @@
       "title": "How to Give Your AI a Personality: 6 Copy-Paste Prompts",
       "url": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality",
       "markdown": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md",
-      "revision": "0182bb6a6e4d",
+      "revision": "fdb6f9b3ba48",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -347,7 +347,7 @@
       "title": "MBTI vs Big Five: Which Works Better for AI?",
       "url": "https://agent-tune.com/guides/mbti-vs-big-five-for-ai",
       "markdown": "https://agent-tune.com/guides/mbti-vs-big-five-for-ai.md",
-      "revision": "0e3f1d3b0922",
+      "revision": "c7f3c930ef84",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -417,7 +417,7 @@
       "title": "Meta Muse Soul.md Guide: Customize Character & Personality",
       "url": "https://agent-tune.com/guides/muse-personality",
       "markdown": "https://agent-tune.com/guides/muse-personality.md",
-      "revision": "15ec6bfdc2a7",
+      "revision": "86eb744181c0",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -427,7 +427,7 @@
       "title": "Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples",
       "url": "https://agent-tune.com/guides/muse-soul-md-templates",
       "markdown": "https://agent-tune.com/guides/muse-soul-md-templates.md",
-      "revision": "37cea9eb7d29",
+      "revision": "6af216186b0a",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-23"
     },
@@ -477,7 +477,7 @@
       "title": "OpenClaw SOUL.md, IDENTITY.md & USER.md Templates + Builder",
       "url": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md",
       "markdown": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md",
-      "revision": "fb541bc90072",
+      "revision": "6f0ae7a98dfc",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-20"
     },
@@ -527,7 +527,7 @@
       "title": "How to Make AI Push Back & Stop Agreeing With You (2026)",
       "url": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back",
       "markdown": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md",
-      "revision": "f4a49d70a845",
+      "revision": "387de31d6f2b",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -1155,7 +1155,7 @@
       "title": "AgentTune: Free AI Custom Instructions, CLAUDE.md & Soul.md",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "8d36a155025e",
+      "revision": "683f2ee67ca7",
       "evidence_status": "hub_directory"
     },
     {
@@ -1206,10 +1206,10 @@
     {
       "id": "tests-hub",
       "kind": "hub",
-      "title": "Free Personality Tests: MBTI, Enneagram, Big Five, DISC",
+      "title": "Free AI & Personality Tests: HEXACO, MBTI, DISC",
       "url": "https://agent-tune.com/tests/",
       "markdown": "https://agent-tune.com/tests/index.md",
-      "revision": "03b9741c3878",
+      "revision": "5c381a2919e3",
       "evidence_status": "hub_directory"
     },
     {
