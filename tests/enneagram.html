@@ -249,6 +249,8 @@
       </div>
 
 
+      <div id="ai-model-match-slot" hidden></div>
+
       <div class="quiz-result-next">
         <h2>Stack another system for a different perspective</h2>
         <p class="muted">Take another test and layer a second tuning onto your agent, or <a href="/research/ai-enneagram-personalities">compare your score against 25 AI model families</a> and <a href="/models/">all 25 model profiles</a>.</p>
@@ -383,7 +385,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all five tests</a></span>
+      <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 
   </div>
@@ -394,6 +396,7 @@
   <script src="/integrations.js" fetchpriority="low"></script>
   <script src="/quiz-utils.js" fetchpriority="low"></script>
   <script src="/resources/scoring/score.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>
   <script>
   (function() {
     // 36 OEPS items — 4 per type, in type order (T1 = 1-4, T2 = 5-8, ..., T9 = 33-36)
@@ -501,6 +504,16 @@
       $("quiz-runner").hidden = true;
       $("quiz-result").hidden = false;
       const r = computeResult(state.answers);
+      if (window.AgentTuneModelMatch && $("ai-model-match-slot")) {
+        window.AgentTuneModelMatch.loadBaselines().then(models => {
+          if (!models.length) return;
+          window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareEnneagram(r.scores, models), {
+            heading: "Your Enneagram scores vs. 25 tested AI model families",
+            atlasLabel: "AI Enneagram Atlas",
+            atlasHref: "/research/ai-enneagram-personalities"
+          });
+        });
+      }
 
       const maximum = Math.max(...Object.values(r.scores));
       const tied = Object.keys(r.scores).filter(k => r.scores[k] === maximum);

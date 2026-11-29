@@ -101,6 +101,16 @@
   ],
   "related": [
     {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (25-Family Atlas)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
+      "kicker": "A/B Diagnostic",
+      "label": "AI Communication Style Quiz (12 reply pairs)",
+      "href": "/tests/ai-communication-style"
+    },
+    {
       "kicker": "Interactive Tuner",
       "label": "6-Slider AI Personality Tuner (export for Claude, ChatGPT & Muse)",
       "href": "/tools/custom-instructions-generator"

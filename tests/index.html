@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Personality Tests: MBTI, Enneagram, Big Five, DISC</title>
-  <meta name="description" content="Five free personality tests — MBTI, Big Five, Enneagram, DISC, Attachment. Each returns a tuning file for your AI. Scored in your browser, no signup." />
-  <meta property="og:title" content="Free Personality Tests: MBTI, Enneagram, Big Five, DISC" />
-  <meta property="og:description" content="Five tests. Each returns a tuning file for your AI agent. Same model, now tuned to how you think." />
+  <title>Free AI &amp; Personality Tests: HEXACO, MBTI, DISC</title>
+  <meta name="description" content="12 free local tests — AI Model Match, Communication Style, Muse Soul.md, Coding Agent, HEXACO-60, MBTI, Big Five, DISC, Enneagram &amp; Attachment. No email." />
+  <meta property="og:title" content="Free AI &amp; Personality Tests: HEXACO, MBTI, DISC" />
+  <meta property="og:description" content="12 browser-scored tests with zero email gate. Compare against 25 AI model families and export copy-paste instructions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/tests/" />
   <meta property="og:site_name" content="AgentTune" />
@@ -15,52 +15,54 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
+  <meta property="og:image:alt" content="AgentTune — free local AI and personality tests." />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Personality Tests: MBTI, Enneagram, Big Five, DISC" />
-  <meta name="twitter:description" content="Five tests. Each returns a tuning file for your AI agent." />
+  <meta name="twitter:title" content="Free AI &amp; Personality Tests: HEXACO, MBTI, DISC" />
+  <meta name="twitter:description" content="12 free browser-scored tests: AI Model Match, Communication Style, Muse Soul.md, Coding Agent, HEXACO-60, MBTI, Big Five, DISC, Enneagram &amp; Attachment." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
-  <meta name="twitter:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
+  <meta name="twitter:image:alt" content="AgentTune — free local AI and personality tests." />
 
-  <!-- Canonical -->
   <link rel="canonical" href="https://agent-tune.com/tests/" />
+  <link rel="help" type="text/markdown" title="Agent resource index" href="https://agent-tune.com/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Section index as Markdown" href="https://agent-tune.com/tests/index.md" />
 
-  <!-- AI-content discovery -->
-  <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
-  <link rel="alternate" type="text/markdown" title="LLM full content" href="https://agent-tune.com/llms-full.txt" />
-
-  <!-- JSON-LD: ItemList of 5 tests -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AgentTune Tests",
+    "name": "AgentTune Free AI & Personality Tests",
     "url": "https://agent-tune.com/tests/",
-    "description": "Five self-contained personality tests an AI agent can administer to a user inline. MBTI, Enneagram, DISC, Attachment, Big Five.",
+    "description": "12 self-contained local tests an AI agent or browser user can run with no email or signup: 6 AI-native diagnostics and 6 open personality questionnaires.",
     "mainEntity": {
       "@type": "ItemList",
-      "numberOfItems": 5,
+      "numberOfItems": 12,
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "url": "https://agent-tune.com/tests/mbti",       "name": "MBTI (OEJTS)"},
-        {"@type": "ListItem", "position": 2, "url": "https://agent-tune.com/tests/enneagram",  "name": "Enneagram (OEPS)"},
-        {"@type": "ListItem", "position": 3, "url": "https://agent-tune.com/tests/disc",       "name": "DISC (ODAT)"},
-        {"@type": "ListItem", "position": 4, "url": "https://agent-tune.com/tests/attachment", "name": "Attachment (ECR-R)"},
-        {"@type": "ListItem", "position": 5, "url": "https://agent-tune.com/tests/big-five",   "name": "Big Five (IPIP-50)"}
+        {"@type": "ListItem", "position": 1,  "url": "https://agent-tune.com/tests/which-ai-matches-you",          "name": "Which AI Model Matches Your Style?"},
+        {"@type": "ListItem", "position": 2,  "url": "https://agent-tune.com/tests/ai-communication-style",        "name": "AI Communication Style Quiz (12 A/B Pairs)"},
+        {"@type": "ListItem", "position": 3,  "url": "https://agent-tune.com/tests/muse-soul-quiz",                "name": "Meta Muse Soul.md Persona Quiz"},
+        {"@type": "ListItem", "position": 4,  "url": "https://agent-tune.com/tests/coding-agent-style",            "name": "Coding Agent Style Quiz (CLAUDE.md)"},
+        {"@type": "ListItem", "position": 5,  "url": "https://agent-tune.com/tests/pushback-conflict-style",       "name": "AI Pushback & Conflict Style Quiz"},
+        {"@type": "ListItem", "position": 6,  "url": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge",  "name": "AI Slop & Sycophancy Benchmark Challenge"},
+        {"@type": "ListItem", "position": 7,  "url": "https://agent-tune.com/tests/hexaco",                        "name": "HEXACO-60 (IPIP Public-Domain Proxy)"},
+        {"@type": "ListItem", "position": 8,  "url": "https://agent-tune.com/tests/disc",                          "name": "DISC (ODAT)"},
+        {"@type": "ListItem", "position": 9,  "url": "https://agent-tune.com/tests/mbti",                          "name": "MBTI (OEJTS 1.2)"},
+        {"@type": "ListItem", "position": 10, "url": "https://agent-tune.com/tests/enneagram",                     "name": "Enneagram (OEPS)"},
+        {"@type": "ListItem", "position": 11, "url": "https://agent-tune.com/tests/big-five",                      "name": "Big Five (IPIP-50)"},
+        {"@type": "ListItem", "position": 12, "url": "https://agent-tune.com/tests/attachment",                    "name": "Attachment (ECR-R)"}
       ]
     }
   }
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Tests"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are all 12 AgentTune quizzes free without email or signup?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every quiz and questionnaire scores locally in your browser tab with no account wall, email gate, or server-side answer storage."}},{"@type":"Question","name":"Which quiz is fastest if I just want custom AI instructions or a Soul.md?","acceptedAnswer":{"@type":"Answer","text":"Use the 1-minute Pushback & Conflict Style quiz, the 90-second Meta Muse Soul.md quiz, or the 2-minute Which AI Model Matches Your Style quiz. For coding agents, try the 2-minute Coding Agent Style quiz."}},{"@type":"Question","name":"Do the classic personality tests compare my scores against tested AI models?","acceptedAnswer":{"@type":"Answer","text":"Yes. All six open personality tests (HEXACO-60, Big Five, MBTI, DISC, Enneagram, and Attachment) compare your raw self-report vector live against all 25 tested AI model families from our Personality Atlas."}},{"@type":"Question","name":"Can ChatGPT, Claude, or Cursor run these tests in chat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every test has a clean .md specification and is exposed via get_test_spec on our zero-auth MCP server at https://agent-tune.com/mcp so any agent can administer it locally."}}]}</script>
 
   <script defer src="/consent.js"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Tests"}]}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -69,10 +71,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <nav class="nav" aria-label="Primary">
-      <a class="brand" href="/">
-        <svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg>
-        <span>AgentTune</span>
-      </a>
+      <a class="brand" href="/"><span>AgentTune</span></a>
       <div class="nav-links">
         <a href="/library/">Library</a>
         <a href="/tests/" class="active">Tests</a>
@@ -80,7 +79,6 @@
         <a href="/models/">Models</a>
         <a href="/guides/">Guides</a>
         <a href="/tools/custom-instructions-generator">Generator</a>
-        <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </nav>
 
@@ -93,134 +91,214 @@
     <main id="main" tabindex="-1">
 
     <section class="hero">
-      <p class="page-eyebrow">Interactive Tests · Scored Locally</p>
-      <h1 class="h-hero h-research-hero">Free personality tests, built for AI tuning.</h1>
+      <p class="page-eyebrow">12 Free Interactive Tests · Scored Locally · No Email</p>
+      <h1 class="h-hero h-research-hero">Free AI &amp; personality tests, scored locally.</h1>
       <p class="lede">
-        Take a 3–7 minute browser-scored questionnaire to export a matching AI communication block. No email or signup required. Want to skip tests? <a href="/tools/custom-instructions-generator">Pick preferences directly</a> or open the <a href="/guides/ai-personality-frameworks-comparison-matcher">20-second system matcher</a>.
+        Start with a 1–3 minute AI-native quiz to match your style against <a href="/models/">25 tested AI model families</a> or generate a <code>Soul.md</code> / <code>CLAUDE.md</code>, or take one of six open personality tests with live AI comparison. Want to skip tests? <a href="/tools/custom-instructions-generator">Pick preferences directly</a> or open the <a href="/guides/ai-personality-frameworks-comparison-matcher">20-second system matcher</a>.
       </p>
-      <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> All five questionnaires run locally in your browser tab with no email or signup, preserve exact ties instead of forcing a single type, and compare cleanly against <a href="/models/">25 tested AI model families</a> (see the <a href="/guides/ai-personality-glossary">AI personality glossary</a> for key terms).</div>
+      <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> All 12 tests run locally in your browser with no email or signup, preserve exact ties instead of forcing labels, compare cleanly against <a href="/models/">25 tested AI model families</a>, and ship as clean <code>.md</code> specs + MCP <code>get_test_spec</code> protocols for agents.</div>
     </section>
 
-    <div class="test-catalog-grid">
-      <a href="/tests/mbti" class="test-catalog-card" style="border-top-color: #5b4dc0;">
-        <span class="test-catalog-source" style="color: #5b4dc0;">Communication · 5 min</span>
-        <div class="test-catalog-name">MBTI tuning</div>
-        <div class="test-catalog-stats">Communication style · 16 templates</div>
-        <p class="test-catalog-desc">Best for setting big-picture vs. step-by-step explanations and logic vs. people focus. 32 word-pair questions (OEJTS 1.2).</p>
-        <span class="test-catalog-link" style="color: #5b4dc0;">Take the MBTI test →</span>
-      </a>
-
-      <a href="/tests/enneagram" class="test-catalog-card" style="border-top-color: #246f48;">
-        <span class="test-catalog-source" style="color: #246f48;">Motivation · 5 min</span>
-        <div class="test-catalog-name">Enneagram tuning</div>
-        <div class="test-catalog-stats">Core motivation · 9 templates</div>
-        <p class="test-catalog-desc">Best for tuning how directly your AI challenges weak assumptions or frames critique. 36 questions (OEPS adaptation), returns Type 1–9 + wing.</p>
-        <span class="test-catalog-link" style="color: #246f48;">Take the Enneagram test →</span>
-      </a>
-
-      <a href="/tests/disc" class="test-catalog-card" style="border-top-color: #855b1c;">
-        <span class="test-catalog-source" style="color: #855b1c;">Work style · 3 min</span>
-        <div class="test-catalog-name">DISC tuning</div>
-        <div class="test-catalog-stats">Workplace style · 4 templates</div>
-        <p class="test-catalog-desc">The fastest test on the site (16 questions, ODAT). Best for decision speed, brevity, and team collaboration habits.</p>
-        <span class="test-catalog-link" style="color: #855b1c;">Take the DISC test →</span>
-      </a>
-
-      <a href="/tests/attachment" class="test-catalog-card" style="border-top-color: #914d59;">
-        <span class="test-catalog-source" style="color: #914d59;">Relationships · 5 min</span>
-        <div class="test-catalog-name">Attachment tuning</div>
-        <div class="test-catalog-stats">Check-in &amp; tone · 4 templates</div>
-        <p class="test-catalog-desc">Best for calibrating check-in frequency, autonomy boundaries, and how gently critiques are delivered. 36 questions (ECR-R).</p>
-        <span class="test-catalog-link" style="color: #914d59;">Take the Attachment test →</span>
-      </a>
-
-      <a href="/tests/big-five" class="test-catalog-card" style="border-top-color: #3160a7;">
-        <span class="test-catalog-source" style="color: #3160a7;">Five traits · 7 min</span>
-        <div class="test-catalog-name">Big Five (OCEAN)</div>
-        <div class="test-catalog-stats">Trait dimensions · 10 templates</div>
-        <p class="test-catalog-desc">Best when you want to adjust one specific trait (like High Openness or Low Extraversion) without a full persona label. 50 questions (IPIP-50).</p>
-        <span class="test-catalog-link" style="color: #3160a7;">Take the Big Five test →</span>
-      </a>
-    </div>
-
-    <section style="margin-top: 32px;" aria-labelledby="atlas-compare-heading">
-      <p class="page-eyebrow">25-Family Personality Atlas</p>
-      <h2 class="h-sub" id="atlas-compare-heading">Compare your scores against 25 tested AI model families.</h2>
-      <p style="max-width: 72ch; color: var(--muted, #5c564e); margin-top: 6px;">See how frontier and open-weight models score on the exact same surveys—plus our 24-item HEXACO Honesty-Humility benchmark across <a href="/models/">all 25 model profiles</a> and <a href="/research/ai-personality-rankings">overall rankings</a>:</p>
-      <p style="margin-top: 10px; line-height: 1.8;"><a href="/research/ai-mbti-personalities">AI MBTI Atlas</a> · <a href="/research/ai-enneagram-personalities">AI Enneagram Atlas</a> · <a href="/research/ai-disc-personalities">AI DISC Atlas</a> · <a href="/research/ai-attachment-styles">AI Attachment Atlas</a> · <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a> · <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a></p>
-    </section>
-
-    <section style="margin-top: 44px;" aria-labelledby="archetype-matchers-heading">
-      <p class="page-eyebrow">Interactive Matchers &amp; Voice Filters</p>
-      <h2 class="h-sub" id="archetype-matchers-heading">Align pushback, coaching style &amp; bounded character voice.</h2>
-      <div class="hub-intent-strip" style="margin-top: 16px;">
-        <a class="hub-intent-card" href="/guides/stop-ai-sycophancy-make-ai-push-back">
-          <span class="hub-intent-kicker">Conflict &amp; Pushback Quiz</span>
-          <span class="hub-intent-title">Pushback &amp; Anti-Sycophancy Matcher</span>
-          <span class="hub-intent-desc">Dial candidate critique and Red-Team structure matched to tested LLM baselines.</span>
+    <section aria-labelledby="ai-native-quizzes-heading">
+      <p class="page-eyebrow">§ 01 · AI-Native Quizzes &amp; Diagnostics (1–3 Min · 100% MIT)</p>
+      <h2 class="h-sub" id="ai-native-quizzes-heading">Match an AI model, draft rules, or test your prompt instincts.</h2>
+      <div class="test-catalog-grid">
+        <a href="/tests/which-ai-matches-you" class="test-catalog-card" style="border-top-color: #9c3b1f;">
+          <span class="test-catalog-source" style="color: #8f351b;">Model Matcher · 2 min · 10 items</span>
+          <div class="test-catalog-name">Which AI Model Matches You?</div>
+          <div class="test-catalog-stats">Ranked against 25 AI model families</div>
+          <p class="test-catalog-desc">Match your communication vector against Claude, GPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4 &amp; Mistral, plus copy-paste delta rules.</p>
+          <span class="test-catalog-link" style="color: #8f351b;">Find my AI model match →</span>
         </a>
-        <a class="hub-intent-card" href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">
-          <span class="hub-intent-kicker">3-Layer Voice Mixer</span>
-          <span class="hub-intent-title">85/15 Character Voice Combos</span>
-          <span class="hub-intent-desc">Combine a disciplined core with TARS, J.A.R.V.I.S., Sherlock, Kim Kitsuragi, or Feynman wit without LARP bloat.</span>
+
+        <a href="/tests/ai-communication-style" class="test-catalog-card" style="border-top-color: #2c5282;">
+          <span class="test-catalog-source" style="color: #2c5282;">A/B Reply Pairs · 3 min · 12 pairs</span>
+          <div class="test-catalog-name">AI Communication Style</div>
+          <div class="test-catalog-stats">6 axes · zero human typology labels</div>
+          <p class="test-catalog-desc">Pick between 12 side-by-side real AI replies to map answer order, pushback, autonomy, density, tone &amp; framing with tie preservation.</p>
+          <span class="test-catalog-link" style="color: #2c5282;">Take A/B style quiz →</span>
         </a>
-        <a class="hub-intent-card" href="/guides/socratic-feynman-ai-tutor-coaching-prompts">
-          <span class="hub-intent-kicker">Learning &amp; Reasoning</span>
-          <span class="hub-intent-title">Socratic &amp; Feynman Coaching Prompts</span>
-          <span class="hub-intent-desc">14 tutoring, differential-diagnosis &amp; rubber-duck coaching prompts with calibrated candor.</span>
+
+        <a href="/tests/muse-soul-quiz" class="test-catalog-card" style="border-top-color: #9c3b1f;">
+          <span class="test-catalog-source" style="color: #8f351b;">Meta Muse &amp; OpenClaw · 90 sec · 8 items</span>
+          <div class="test-catalog-name">Meta Muse Soul.md Quiz</div>
+          <div class="test-catalog-stats">Ready-to-paste Soul.md / SOUL.md</div>
+          <p class="test-catalog-desc">Pick 8 concrete behavior habits — openings, pushback, resourcefulness, wit &amp; privacy boundaries — to build a clean Soul.md file.</p>
+          <span class="test-catalog-link" style="color: #8f351b;">Build my Soul.md →</span>
+        </a>
+
+        <a href="/tests/coding-agent-style" class="test-catalog-card" style="border-top-color: #2a5d47;">
+          <span class="test-catalog-source" style="color: #2a5d47;">Coding Agents · 2 min · 10 scenarios</span>
+          <div class="test-catalog-name">Coding Agent Style Quiz</div>
+          <div class="test-catalog-stats">Budget-safe CLAUDE.md / AGENTS.md</div>
+          <p class="test-catalog-desc">Calibrate action gating, diff scope, test verification, reasoning caps &amp; drift guards inside the optimal ≤15-rule compliance budget.</p>
+          <span class="test-catalog-link" style="color: #2a5d47;">Build coding rules →</span>
+        </a>
+
+        <a href="/tests/pushback-conflict-style" class="test-catalog-card" style="border-top-color: #843d4c;">
+          <span class="test-catalog-source" style="color: #843d4c;">Anti-Sycophancy · 1 min · 5 items</span>
+          <div class="test-catalog-name">Pushback &amp; Conflict Style</div>
+          <div class="test-catalog-stats">Calibrated candor + 85/15 voice</div>
+          <p class="test-catalog-desc">Set how directly your AI challenges weak ideas and coaches through flaws without triggering the 37.5% false-contrarianism trap.</p>
+          <span class="test-catalog-link" style="color: #843d4c;">Calibrate pushback →</span>
+        </a>
+
+        <a href="/tests/ai-slop-sycophancy-challenge" class="test-catalog-card" style="border-top-color: #7a5219;">
+          <span class="test-catalog-source" style="color: #7a5219;">Benchmark Challenge · 3 min · 8 rounds</span>
+          <div class="test-catalog-name">AI Slop &amp; Sycophancy Challenge</div>
+          <div class="test-catalog-stats">Scored test + tailored fix rules</div>
+          <p class="test-catalog-desc">Test your prompt instincts against 8 published Wave 1–4 empirical studies with instant reveals and a fix block for traps you miss.</p>
+          <span class="test-catalog-link" style="color: #7a5219;">Start 8-round challenge →</span>
         </a>
       </div>
     </section>
 
-    <section style="margin-top: 44px;">
+    <section style="margin-top: 44px;" aria-labelledby="psychometric-tests-heading">
+      <p class="page-eyebrow">§ 02 · Six Open Personality Questionnaires (Live 25-Model Comparison)</p>
+      <h2 class="h-sub" id="psychometric-tests-heading">Take the exact same six surveys we ran across 25 AI families.</h2>
+      <div class="test-catalog-grid">
+        <a href="/tests/hexaco" class="test-catalog-card" style="border-top-color: #9c3b1f;">
+          <span class="test-catalog-source" style="color: #8f351b;">Six factors · 7 min · Public domain</span>
+          <div class="test-catalog-name">HEXACO-60 (IPIP)</div>
+          <div class="test-catalog-stats">Honesty-Humility + 5 traits · 24 facets</div>
+          <p class="test-catalog-desc">Adds Honesty-Humility (sincerity, modesty, anti-flattery) on a 1.00–5.00 scale. Compares live against 25 tested AI model families.</p>
+          <span class="test-catalog-link" style="color: #8f351b;">Take the HEXACO-60 test →</span>
+        </a>
+
+        <a href="/tests/disc" class="test-catalog-card" style="border-top-color: #7a5219;">
+          <span class="test-catalog-source" style="color: #7a5219;">Work style · 3 min</span>
+          <div class="test-catalog-name">DISC tuning</div>
+          <div class="test-catalog-stats">Workplace style · 4 templates</div>
+          <p class="test-catalog-desc">Fastest psychometric test (16 questions, ODAT). Best for decision speed, brevity, blends &amp; team workflow habits.</p>
+          <span class="test-catalog-link" style="color: #7a5219;">Take the DISC test →</span>
+        </a>
+
+        <a href="/tests/mbti" class="test-catalog-card" style="border-top-color: #4b4099;">
+          <span class="test-catalog-source" style="color: #4b4099;">Communication · 5 min</span>
+          <div class="test-catalog-name">MBTI tuning</div>
+          <div class="test-catalog-stats">Communication style · 16 templates</div>
+          <p class="test-catalog-desc">Best for big-picture vs. step-by-step explanations and logic vs. people focus. 32 word-pair items (OEJTS 1.2) with tie preservation.</p>
+          <span class="test-catalog-link" style="color: #4b4099;">Take the MBTI test →</span>
+        </a>
+
+        <a href="/tests/enneagram" class="test-catalog-card" style="border-top-color: #2a5d47;">
+          <span class="test-catalog-source" style="color: #2a5d47;">Motivation · 5 min</span>
+          <div class="test-catalog-name">Enneagram tuning</div>
+          <div class="test-catalog-stats">Core motivation · 9 templates</div>
+          <p class="test-catalog-desc">Tunes how directly your AI challenges weak assumptions or frames critique. 36 items (OEPS), returns Type 1–9, wing &amp; exact ties.</p>
+          <span class="test-catalog-link" style="color: #2a5d47;">Take the Enneagram test →</span>
+        </a>
+
+        <a href="/tests/big-five" class="test-catalog-card" style="border-top-color: #2c5282;">
+          <span class="test-catalog-source" style="color: #2c5282;">Five traits · 7 min · Public domain</span>
+          <div class="test-catalog-name">Big Five (IPIP-50)</div>
+          <div class="test-catalog-stats">Continuous traits · 10 templates</div>
+          <p class="test-catalog-desc">Adjust one specific trait (like High Openness or Low Agreeableness) without a fixed persona label. 50 public-domain IPIP items.</p>
+          <span class="test-catalog-link" style="color: #2c5282;">Take the Big Five test →</span>
+        </a>
+
+        <a href="/tests/attachment" class="test-catalog-card" style="border-top-color: #843d4c;">
+          <span class="test-catalog-source" style="color: #843d4c;">Relationships · 5 min</span>
+          <div class="test-catalog-name">Attachment tuning</div>
+          <div class="test-catalog-stats">Check-in &amp; tone · 4 templates</div>
+          <p class="test-catalog-desc">Calibrates check-in frequency, autonomy boundaries, and critique cushioning. 36 items (ECR-R) on 1–7 anxiety &amp; avoidance axes.</p>
+          <span class="test-catalog-link" style="color: #843d4c;">Take the Attachment test →</span>
+        </a>
+      </div>
+    </section>
+
+    <section style="margin-top: 36px;" aria-labelledby="atlas-compare-heading">
+      <p class="page-eyebrow">25-Family Personality Atlas</p>
+      <h2 class="h-sub" id="atlas-compare-heading">Compare your scores against 25 tested AI model families.</h2>
+      <p style="max-width: 72ch; color: var(--muted, #655e54); margin-top: 6px;">Every classic questionnaire above computes a live local comparison against our 87-checkpoint Atlas across <a href="/models/">all 25 model profiles</a> and <a href="/research/ai-personality-rankings">overall rankings</a>:</p>
+      <p style="margin-top: 10px; line-height: 1.8;"><a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a> · <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a> · <a href="/research/ai-mbti-personalities">AI MBTI Atlas</a> · <a href="/research/ai-enneagram-personalities">AI Enneagram Atlas</a> · <a href="/research/ai-disc-personalities">AI DISC Atlas</a> · <a href="/research/ai-attachment-styles">AI Attachment Atlas</a></p>
+    </section>
+
+    <section style="margin-top: 44px;" aria-labelledby="compare-all-heading">
       <p class="page-eyebrow">Which test to pick</p>
-      <h2 class="h-sub">Five open questionnaires side by side.</h2>
+      <h2 class="h-sub" id="compare-all-heading">All 12 free local tests side by side.</h2>
       <div class="guide-table-wrap">
         <table>
           <thead>
             <tr>
               <th scope="col">Test</th>
-              <th scope="col">Instrument</th>
+              <th scope="col">Instrument &amp; License</th>
               <th scope="col">Items &amp; time</th>
-              <th scope="col">What it measures</th>
               <th scope="col">Best used for</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <th scope="row"><a href="/tests/which-ai-matches-you">Which AI Matches You?</a></th>
+              <td>AgentTune Atlas Matcher (MIT)</td>
+              <td>10 items · ~2 min</td>
+              <td>Ranking 24 non-abstaining AI families + copy-paste delta instructions</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/ai-communication-style">AI Communication Style</a></th>
+              <td>A/B Reply Pairs (MIT)</td>
+              <td>12 pairs · ~3 min</td>
+              <td>Mapping 6 concrete reply habits without human typology labels</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/muse-soul-quiz">Meta Muse Soul.md Quiz</a></th>
+              <td>Soul.md Persona Builder (MIT)</td>
+              <td>8 items · ~90 sec</td>
+              <td>Generating a ready-to-paste Meta Muse <code>Soul.md</code> or OpenClaw <code>SOUL.md</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/coding-agent-style">Coding Agent Style Quiz</a></th>
+              <td>Autonomy &amp; Rules Builder (MIT)</td>
+              <td>10 scenarios · ~2 min</td>
+              <td>Compiling a lean ≤15-rule <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor <code>.mdc</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/pushback-conflict-style">Pushback &amp; Conflict Style</a></th>
+              <td>Calibrated Candor Matcher (MIT)</td>
+              <td>5 items · ~1 min</td>
+              <td>Anti-sycophancy pushback + optional 85/15 voice without false contrarianism</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/ai-slop-sycophancy-challenge">AI Slop &amp; Sycophancy Challenge</a></th>
+              <td>Wave 1–4 Benchmark Quiz (MIT)</td>
+              <td>8 rounds · ~3 min</td>
+              <td>Testing prompt instincts against empirical studies + copying tailored fix rules</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/hexaco">HEXACO-60</a></th>
+              <td>IPIP-HEXACO-60 (Public domain)</td>
+              <td>60 items · ~7 min</td>
+              <td>Honesty-Humility + 5 traits (24 facets) compared against 25 AI families</td>
+            </tr>
+            <tr>
               <th scope="row"><a href="/tests/disc">DISC</a></th>
-              <td>ODAT (Open DISC)</td>
+              <td>ODAT adaptation</td>
               <td>16 items · ~3 min</td>
-              <td>Dominance, Influence, Steadiness, Conscientiousness + blend</td>
-              <td>Decision pacing, directness &amp; team workflow rules (<a href="/guides/disc-ai-prompts">DISC blends &amp; prompts</a> · <a href="/research/ai-disc-personalities">25-family DISC Atlas</a>)</td>
+              <td>Decision pacing, directness &amp; team workflow rules (<a href="/guides/disc-ai-prompts">DISC guide</a>)</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/tests/mbti">MBTI</a></th>
+              <td>OEJTS 1.2 adaptation</td>
+              <td>32 pairs · ~5 min</td>
+              <td>Big-picture vs. step-by-step explanations (<a href="/guides/open-personality-tests">OEJTS spec</a>)</td>
             </tr>
             <tr>
               <th scope="row"><a href="/tests/enneagram">Enneagram</a></th>
               <td>OEPS-36 adaptation</td>
               <td>36 items · ~5 min</td>
-              <td>9 core motivations (1–9), adjacent wing &amp; exact tie list</td>
-              <td>Feedback framing &amp; pushback tolerance (<a href="/guides/enneagram-ai-prompts">9-type &amp; wing prompts</a> · <a href="/research/ai-enneagram-personalities">25-family Enneagram Atlas</a>)</td>
+              <td>Feedback framing &amp; pushback tolerance (<a href="/guides/enneagram-ai-prompts">Enneagram guide</a>)</td>
             </tr>
             <tr>
-              <th scope="row"><a href="/tests/mbti">MBTI</a></th>
-              <td>OEJTS 1.2</td>
-              <td>32 pairs · ~5 min</td>
-              <td>E/I, S/N, T/F, J/P axis scores with tied axes left open</td>
-              <td>Big-picture vs step-by-step explanations (<a href="/guides/open-personality-tests">OEJTS scoring spec</a> · <a href="/research/ai-mbti-personalities">25-family MBTI Atlas</a>)</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/tests/big-five">Big Five (OCEAN)</a></th>
-              <td>IPIP-50</td>
-              <td>50 items · ~6 min</td>
-              <td>Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism</td>
-              <td>Continuous trait nuance without hard type labels (<a href="/guides/mbti-vs-big-five-for-ai">OCEAN prompts</a> · <a href="/research/ai-big-five-personalities">Big Five Atlas</a> · <a href="/research/ai-hexaco-personalities">HEXACO Atlas</a>)</td>
+              <th scope="row"><a href="/tests/big-five">Big Five</a></th>
+              <td>IPIP-50 (Public domain)</td>
+              <td>50 items · ~7 min</td>
+              <td>Continuous trait nuance without hard type labels (<a href="/guides/mbti-vs-big-five-for-ai">Big Five guide</a>)</td>
             </tr>
             <tr>
               <th scope="row"><a href="/tests/attachment">Attachment</a></th>
               <td>ECR-R adaptation</td>
               <td>36 items · ~5 min</td>
-              <td>Anxiety &amp; avoidance dimensions → 4 relational styles</td>
-              <td>Critique cushioning &amp; reassurance cadence (<a href="/guides/how-to-give-your-ai-a-personality">tuning guide</a> · <a href="/research/ai-attachment-styles">25-family Attachment Atlas</a>)</td>
+              <td>Critique cushioning &amp; reassurance cadence (<a href="/guides/how-to-give-your-ai-a-personality">tuning guide</a>)</td>
             </tr>
           </tbody>
         </table>
@@ -229,15 +307,14 @@
     </section>
 
     <section style="margin-top: 40px;">
-      <span class="pill">For AI agents &amp; developers</span>
-      <h2 class="h-sub">The fine print: how an AI agent can run these tests in chat.</h2>
+      <p class="page-eyebrow">For AI agents &amp; developers</p>
+      <h2 class="h-sub">How an AI agent can run any of these 12 tests in chat.</h2>
       <ol class="steps-list" style="font-size: 16px; line-height: 1.6; max-width: 760px;">
-        <li><strong>Ask your user</strong> whether they want a questionnaire or prefer to choose communication preferences directly. Do not infer a type.</li>
-        <li><strong>Open the matching test page</strong> on this site (or fetch the equivalent Markdown from <code>tests/&lt;test&gt;.md</code> in the GitHub repo).</li>
-        <li><strong>Present the items to your user.</strong> Default to bulk-paste delivery — show all items at once and ask for the response numbers in one reply.</li>
-        <li><strong>Use the <a href="/resources/scoring/README.md">local scorer</a> or scoring algorithm</strong> on the test page. Don't reveal scoring while administering — it biases responses.</li>
-        <li><strong>Fetch the matching tuning file</strong> from the repo using the path indicated in the test's output section.</li>
-        <li><strong>Apply the tuning</strong> only when the user requests installation. Preserve existing instructions and permissions. Follow the <a href="/resources/install-protocol.md">installation protocol</a>; explicit preferences resolve conflicts.</li>
+        <li><strong>Ask your user</strong> whether they want an AI-native diagnostic (such as <code>ai-communication-style</code> or <code>coding-agent-style</code>) or a classic personality questionnaire. Do not infer a type.</li>
+        <li><strong>Fetch the specification</strong> via MCP <code>get_test_spec(test="...")</code> at <code>https://agent-tune.com/mcp</code> or fetch clean Markdown at <code>/tests/&lt;slug&gt;.md</code>.</li>
+        <li><strong>Present items in one bulk reply</strong> and ask for numbered choices locally. Never send personal answers to AgentTune.</li>
+        <li><strong>Score deterministically</strong> using <a href="/resources/scoring/README.md"><code>score.js</code></a>, <a href="/resources/scoring/new-quiz-scorers.js"><code>new-quiz-scorers.js</code></a>, or the exact algorithm in the <code>.md</code> spec. Preserve ties openly.</li>
+        <li><strong>Confirm before saving</strong> any resulting rules into <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>Soul.md</code>, or app settings, following the <a href="/resources/install-protocol.md">installation protocol</a>.</li>
       </ol>
     </section>
 
@@ -245,28 +322,30 @@
       <h2>Questions people ask.</h2>
       <div class="guide-faq">
         <details open>
-          <summary>Are all five AgentTune personality tests free without email or signup?</summary>
-          <p>Yes. Every questionnaire (DISC, Enneagram, MBTI OEJTS, Big Five IPIP-50, and Attachment ECR-R) runs locally in your browser tab with no account wall, email gate, or server-side answer storage.</p>
+          <summary>Are all 12 AgentTune quizzes free without email or signup?</summary>
+          <p>Yes. Every quiz and questionnaire scores locally in your browser tab with no account wall, email gate, or server-side answer storage.</p>
         </details>
         <details>
-          <summary>Which free personality test is fastest if I just want custom AI instructions?</summary>
-          <p>The 16-item DISC assessment (ODAT) takes ~3 minutes and is the fastest questionnaire, or you can skip testing completely and use the 5-System Matcher or Communication Preferences Builder.</p>
+          <summary>Which quiz is fastest if I just want custom AI instructions or a Soul.md?</summary>
+          <p>Use the 1-minute <a href="/tests/pushback-conflict-style">Pushback &amp; Conflict Style quiz</a>, the 90-second <a href="/tests/muse-soul-quiz">Meta Muse Soul.md quiz</a>, or the 2-minute <a href="/tests/which-ai-matches-you">Which AI Model Matches Your Style quiz</a>. For coding agents, try the 2-minute <a href="/tests/coding-agent-style">Coding Agent Style quiz</a>.</p>
         </details>
         <details>
-          <summary>What happens when a test score ties between two types or axes?</summary>
-          <p>Exact ties are preserved and reported openly rather than broken arbitrarily by array order, so you can compare the tied communication templates directly.</p>
+          <summary>Do the classic personality tests compare my scores against tested AI models?</summary>
+          <p>Yes. All six open personality tests (HEXACO-60, Big Five, MBTI, DISC, Enneagram, and Attachment) compare your raw self-report vector live against all 25 tested AI model families from our Personality Atlas.</p>
+        </details>
+        <details>
+          <summary>Can ChatGPT, Claude, or Cursor run these tests in chat?</summary>
+          <p>Yes. Every test has a clean <code>.md</code> specification and is exposed via <code>get_test_spec</code> on our zero-auth MCP server at <code>https://agent-tune.com/mcp</code> so any agent can administer it locally.</p>
         </details>
       </div>
     </section>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are all five AgentTune personality tests free without email or signup?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every questionnaire (DISC, Enneagram, MBTI OEJTS, Big Five IPIP-50, and Attachment ECR-R) runs locally in your browser tab with no account wall, email gate, or server-side answer storage."}},{"@type":"Question","name":"Which free personality test is fastest if I just want custom AI instructions?","acceptedAnswer":{"@type":"Answer","text":"The 16-item DISC assessment (ODAT) takes ~3 minutes and is the fastest questionnaire, or you can skip testing completely and use the 5-System Matcher or Communication Preferences Builder."}},{"@type":"Question","name":"What happens when a test score ties between two types or axes?","acceptedAnswer":{"@type":"Answer","text":"Exact ties are preserved and reported openly rather than broken arbitrarily by array order, so you can compare the tied communication templates directly."}}]}</script>
-
-    <p class="quiet-agent-row">Specs &amp; local scorer: <a href="/resources/scoring/questions.json">questions.json</a> · <a href="/resources/scoring/score.js">score.js</a> · <a href="/tests/mbti.md">mbti.md</a> · <a href="/tests/big-five.md">big-five.md</a> · <a href="/guides/reproduce-ai-personality-research">Reproduce Guide →</a></p>
-    <p class="quiz-source">All five questionnaires are available. These self-report exercises are not diagnoses. <a href="/resources/content/THIRD_PARTY_NOTICES.md">Instrument-specific sources and terms</a> apply separately from template licenses.</p>
+    <p class="quiet-agent-row">Specs &amp; local scorers: <a href="/resources/scoring/questions.json">questions.json</a> · <a href="/resources/scoring/model-baselines.json">model-baselines.json</a> · <a href="/resources/scoring/score.js">score.js</a> · <a href="/resources/scoring/new-quiz-scorers.js">new-quiz-scorers.js</a> · <a href="/tests/hexaco.md">hexaco.md</a> · <a href="/tests/ai-communication-style.md">ai-communication-style.md</a> · <a href="/guides/reproduce-ai-personality-research">Reproduce Guide →</a></p>
+    <p class="quiz-source">All 12 local quizzes and questionnaires are free and non-diagnostic. Original AI-native quizzes and code are MIT licensed; <a href="/resources/content/THIRD_PARTY_NOTICES.md">instrument-specific sources and terms</a> apply separately to legacy psychometric adaptations.</p>
 </main>
     <footer class="footer">
-      <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>Five tests · 43 tunings · five systems.</span>
+      <span>Templates &amp; AI-native quizzes: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>12 free tests · 43 tunings · 25 AI model families.</span>
     </footer>
 
   </div>

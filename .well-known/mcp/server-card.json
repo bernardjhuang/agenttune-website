@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.agent-tune/agenttune",
-  "description": "25 AI model personality profiles (87 primary checkpoints across 6 surveys incl. HEXACO), 36 empirical AI psychology studies, 54 setup guides, 43 MIT preference templates, 5 open local personality tests, SKILL.md, and 12 read-only MCP tools (including live instruction linting, format conversion & model comparison).",
-  "version": "1.5.0",
+  "description": "25 AI model personality profiles (87 primary checkpoints across 6 surveys incl. HEXACO), 36 empirical AI psychology studies, 54 setup guides, 43 MIT preference templates, 12 free local tests & AI-native quizzes, SKILL.md, and 12 read-only MCP tools (including live instruction linting, format conversion & model comparison).",
+  "version": "1.6.0",
   "websiteUrl": "https://agent-tune.com",
   "repository": {
     "url": "https://github.com/bernardjhuang/agenttune",

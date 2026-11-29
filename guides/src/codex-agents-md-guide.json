@@ -71,6 +71,11 @@
   ],
   "related": [
     {
+      "kicker": "Coding Quiz",
+      "label": "Coding Agent Style Quiz (build AGENTS.md in 2 min)",
+      "href": "/tests/coding-agent-style"
+    },
+    {
       "kicker": "Guide",
       "label": "How to give GPT-6 Astra a personality",
       "href": "/guides/astra-personality"

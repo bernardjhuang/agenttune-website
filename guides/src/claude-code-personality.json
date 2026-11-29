@@ -112,6 +112,16 @@
   ],
   "related": [
     {
+      "kicker": "Coding Quiz",
+      "label": "Coding Agent Style Quiz (build CLAUDE.md in 2 min)",
+      "href": "/tests/coding-agent-style"
+    },
+    {
+      "kicker": "Benchmark Quiz",
+      "label": "AI Slop & Sycophancy Benchmark Challenge (8 rounds)",
+      "href": "/tests/ai-slop-sycophancy-challenge"
+    },
+    {
       "kicker": "Guide",
       "label": "How to change Claude's personality",
       "href": "/guides/claude-personality"

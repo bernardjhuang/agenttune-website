@@ -397,6 +397,8 @@ xAI's docs say Cursor manages model selection and there is no model picker. They
 
 ## Keep going.
 
+- [Model Matcher: Which AI Model Matches Your Style? (2 min)](https://agent-tune.com/tests/which-ai-matches-you)
+- [Pushback Quiz: AI Pushback & Conflict Style Quiz (1 min)](https://agent-tune.com/tests/pushback-conflict-style)
 - [Library: All 43 tuning files](https://agent-tune.com/library/)
 - [Tests: Find your type — free MBTI test](https://agent-tune.com/tests/mbti)
 - [Voice Mode: Grok Voice Mode voices (Ara, Rex, Sal, Eve, Leo) & Expressive Mode](https://agent-tune.com/guides/grok-personality-settings)

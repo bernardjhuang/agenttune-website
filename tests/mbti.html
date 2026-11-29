@@ -282,6 +282,8 @@
       </div>
 
 
+      <div id="ai-model-match-slot" hidden></div>
+
       <!-- Next steps -->
       <div class="quiz-result-next">
         <h2>Stack another system for a different perspective</h2>
@@ -401,7 +403,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all five tests</a></span>
+      <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 
   </div>
@@ -412,6 +414,7 @@
   <script src="/integrations.js" fetchpriority="low"></script>
   <script src="/quiz-utils.js" fetchpriority="low"></script>
   <script src="/resources/scoring/score.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>
   <script>
   (function() {
     // ==================================================
@@ -606,6 +609,22 @@
       $("quiz-result").hidden = false;
       const result = computeType(state.answers);
       const { type, axes } = result;
+      if (window.AgentTuneModelMatch && $("ai-model-match-slot")) {
+        const axisDiffs = {
+          "I-E": axes.EI.I - axes.EI.E,
+          "N-S": axes.SN.N - axes.SN.S,
+          "T-F": axes.TF.T - axes.TF.F,
+          "J-P": axes.JP.J - axes.JP.P
+        };
+        window.AgentTuneModelMatch.loadBaselines().then(models => {
+          if (!models.length) return;
+          window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareMbti(axisDiffs, models), {
+            heading: "Your MBTI axis scores vs. 25 tested AI model families",
+            atlasLabel: "AI MBTI Atlas",
+            atlasHref: "/research/ai-mbti-personalities"
+          });
+        });
+      }
       const version = ++state.resultVersion;
       state.currentTuning = "";
       const meta = type ? TYPE_META[type] : {

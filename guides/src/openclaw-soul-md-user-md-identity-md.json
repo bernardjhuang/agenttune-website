@@ -75,6 +75,11 @@
   ],
   "related": [
     {
+      "kicker": "Interactive Quiz",
+      "label": "OpenClaw & Muse SOUL.md Persona Quiz (90 sec)",
+      "href": "/tests/muse-soul-quiz"
+    },
+    {
       "kicker": "Templates",
       "label": "20 Meta Muse Soul.md templates (portable to OpenClaw)",
       "href": "/guides/muse-soul-md-templates"

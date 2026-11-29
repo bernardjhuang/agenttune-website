@@ -74,6 +74,26 @@
   ],
   "related": [
     {
+      "kicker": "6-Factor Test",
+      "label": "Free HEXACO-60 Personality Test (IPIP public domain)",
+      "href": "/tests/hexaco"
+    },
+    {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (2 min)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
+      "kicker": "A/B Diagnostic",
+      "label": "AI Communication Style Quiz (no human typology)",
+      "href": "/tests/ai-communication-style"
+    },
+    {
+      "kicker": "Benchmark Quiz",
+      "label": "AI Slop & Sycophancy Benchmark Challenge (8 rounds)",
+      "href": "/tests/ai-slop-sycophancy-challenge"
+    },
+    {
       "kicker": "Factor Forensics",
       "label": "The AI Big One: 63.6% Factor Collapse & MTMM Validity Audit",
       "href": "/research/ai-big-one-factor-collapse-mtmm-audit"

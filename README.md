@@ -13,12 +13,12 @@ Everything on the site is free (all paid products were retired in July 2026):
 - **36 Empirical Research Studies ([`/research`](https://agent-tune.com/research)):** Longitudinal Waves 1–4 plus the 12-page Personality Atlas, `.md` mirrors, and raw JSON/CSV downloads.
 - **54 Practical Setup Guides ([`/guides/`](https://agent-tune.com/guides/)):** Copy-paste custom instructions and config guides for ChatGPT, Claude, Gemini, Grok, Muse, Codex, Cursor, DeepSeek, Notion AI, NotebookLM, and OpenRouter.
 - **43 Tuning Templates ([`/library/`](https://agent-tune.com/library/)):** Generated from the pinned `vendor/agenttune-content/` bundle across MBTI, Enneagram, DISC, Attachment, and OCEAN/Big Five.
-- **5 Free Personality Tests ([`/tests/`](https://agent-tune.com/tests/)) & 10 Browser Tools ([`/tools/`](https://agent-tune.com/tools/)):** Local browser questionnaires + interactive custom-instruction builders and prompt comparators.
+- **12 Free Quizzes & Personality Tests ([`/tests/`](https://agent-tune.com/tests/)) & 10 Browser Tools ([`/tools/`](https://agent-tune.com/tools/)):** 6 open psychometric questionnaires (HEXACO-60, MBTI, Enneagram, DISC, Attachment, Big Five) with live 25-model AI comparison + 6 MIT AI-native diagnostics (Which AI Matches You, AI Communication Style A/B, Meta Muse Soul.md Quiz, Coding Agent Style, Pushback & Conflict Style, and AI Slop & Sycophancy Challenge).
 
 ## Stack
 
 - **Static HTML + CSS + vanilla JS** — deterministic content generators outputting `184+` HTML pages and a public-only `dist/` deployment bundle
-- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.5.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
+- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.6.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
 - **Discovery & agent specs** — curated `llms.txt` (`<= 10 KB`), `llms-full.txt`, `SKILL.md`, `.well-known/mcp/server-card.json`, `resources/catalog.json`, content-hash `sitemap.xml` (`tools/lastmod-manifest.json`), and 1:1 `.md` article mirrors
 
 ## Project layout

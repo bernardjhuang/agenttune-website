@@ -206,6 +206,8 @@
       </div>
 
 
+      <div id="ai-model-match-slot" hidden></div>
+
       <div class="quiz-result-next">
         <h3>Stack another system</h3>
         <p class="muted">Compare your DISC style with <a href="/research/ai-disc-personalities">25 AI model families on DISC</a> and <a href="/models/">all 25 model profiles</a>, or take another test:</p>
@@ -310,7 +312,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all five tests</a></span>
+      <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 
   </div>
@@ -321,6 +323,7 @@
   <script src="/integrations.js" fetchpriority="low"></script>
   <script src="/quiz-utils.js" fetchpriority="low"></script>
   <script src="/resources/scoring/score.js" fetchpriority="low"></script>
+  <script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>
   <script>
   (function() {
     const ITEMS = [{"text":"I put people under pressure.","type":"D"},{"text":"I have a strong need for power.","type":"D"},{"text":"I try to outdo others.","type":"D"},{"text":"I am always on the look out for ways to make money.","type":"D"},{"text":"I enjoy being part of a loud crowd.","type":"I"},{"text":"I want strangers to love me.","type":"I"},{"text":"I joke around a lot.","type":"I"},{"text":"I make lots of noise.","type":"I"},{"text":"I hesitate to criticize other people's ideas.","type":"S"},{"text":"I value cooperation over competition.","type":"S"},{"text":"I just want everyone to be equal.","type":"S"},{"text":"I seldom toot my own horn.","type":"S"},{"text":"I am emotionally reserved.","type":"C"},{"text":"I read the fine print.","type":"C"},{"text":"I love order and regularity.","type":"C"},{"text":"My first reaction to an idea is to see its flaws.","type":"C"}];
@@ -410,6 +413,16 @@
       const version = ++state.resultVersion;
       $("quiz-runner").hidden = true; $("quiz-result").hidden = false;
       const r = computeResult(state.answers);
+      if (window.AgentTuneModelMatch && $("ai-model-match-slot")) {
+        window.AgentTuneModelMatch.loadBaselines().then(models => {
+          if (!models.length) return;
+          window.AgentTuneModelMatch.renderComparisonPanel($("ai-model-match-slot"), window.AgentTuneModelMatch.compareDisc(r.scores, models), {
+            heading: "Your DISC scores vs. 25 tested AI model families",
+            atlasLabel: "AI DISC Atlas",
+            atlasHref: "/research/ai-disc-personalities"
+          });
+        });
+      }
 
       const maximum = Math.max(...Object.values(r.scores));
       const tied = Object.keys(r.scores).filter(k => r.scores[k] === maximum);

@@ -88,6 +88,7 @@ Codex builds its instruction chain once when a session or run starts. Start a ne
 
 ## Keep going.
 
+- [Coding Quiz: Coding Agent Style Quiz (build AGENTS.md in 2 min)](https://agent-tune.com/tests/coding-agent-style)
 - [Guide: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
 - [Model profile: GPT Astra — 6 checkpoints across the Personality Atlas](https://agent-tune.com/models/gpt-astra)
 - [Model profile: GPT Sol — 4 checkpoints & tuning notes](https://agent-tune.com/models/gpt-sol)

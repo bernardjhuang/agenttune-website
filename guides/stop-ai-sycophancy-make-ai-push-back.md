@@ -97,6 +97,9 @@ The Low Agreeableness Big Five tuning, the DISC Dominance (D) tuning, and the En
 
 ## Keep going.
 
+- [Pushback Quiz: Standalone AI Pushback & Conflict Style Quiz (1 min)](https://agent-tune.com/tests/pushback-conflict-style)
+- [Benchmark Quiz: AI Slop & Sycophancy Benchmark Challenge (8 rounds)](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
+- [6-Factor Test: Free HEXACO-60 Test (Honesty-Humility vs. 25 AIs)](https://agent-tune.com/tests/hexaco)
 - [2×2 Benchmark: Sycophancy vs. False Contrarianism: 256-Probe Pushback Study](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 - [Longitudinal Study: Historical Evolution of AI Personalities (2023–2026): 32 Checkpoints](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 - [Research: Why AI models score high on Agreeableness and Openness](https://agent-tune.com/research/ai-big-five-item-level-comparison)

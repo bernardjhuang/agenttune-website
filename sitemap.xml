@@ -181,7 +181,7 @@
     <loc>https://agent-tune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <!-- Research synthesis -->
@@ -204,7 +204,7 @@
     <loc>https://agent-tune.com/tests/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <!-- Individual test pages -->
@@ -212,35 +212,84 @@
     <loc>https://agent-tune.com/tests/mbti</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/enneagram</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/disc</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/attachment</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/big-five</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/hexaco</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/which-ai-matches-you</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/muse-soul-quiz</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/ai-communication-style</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/coding-agent-style</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/pushback-conflict-style</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/ai-slop-sycophancy-challenge</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -263,7 +312,7 @@
     <loc>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -277,7 +326,7 @@
     <loc>https://agent-tune.com/guides/claude-personality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -291,7 +340,7 @@
     <loc>https://agent-tune.com/guides/claude-code-personality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -305,21 +354,21 @@
     <loc>https://agent-tune.com/guides/grokbot-personality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/guides/muse-soul-md-templates</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/guides/muse-personality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -333,7 +382,7 @@
     <loc>https://agent-tune.com/guides/mbti-vs-big-five-for-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -460,7 +509,7 @@
     <loc>https://agent-tune.com/guides/codex-agents-md-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -488,7 +537,7 @@
     <loc>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -517,7 +566,7 @@
     <loc>https://agent-tune.com/guides/chatgpt-personality-settings</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -552,7 +601,7 @@
     <loc>https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -566,7 +615,7 @@
     <loc>https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <!-- Interactive tool & voice guides -->
@@ -574,7 +623,7 @@
     <loc>https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>

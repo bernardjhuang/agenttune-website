@@ -122,6 +122,9 @@ Edit it; that's the design. The type is a starting hypothesis and the file is pl
 
 ## Keep going.
 
+- [A/B Diagnostic: AI Communication Style Quiz (12 A/B reply pairs)](https://agent-tune.com/tests/ai-communication-style)
+- [Model Matcher: Which AI Model Matches Your Style? (25 families)](https://agent-tune.com/tests/which-ai-matches-you)
+- [6-Factor Test: Free HEXACO-60 Personality Test (Honesty-Humility)](https://agent-tune.com/tests/hexaco)
 - [Free browser tool: Build your how-to-work-with-me card](https://agent-tune.com/tools/how-to-work-with-me)
 - [Research: Exploratory research and methodology limits](https://agent-tune.com/research)
 - [Tests: Take a free five-minute personality test](https://agent-tune.com/tests/)

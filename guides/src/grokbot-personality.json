@@ -144,6 +144,16 @@
   ],
   "related": [
     {
+      "kicker": "Model Matcher",
+      "label": "Which AI Model Matches Your Style? (2 min)",
+      "href": "/tests/which-ai-matches-you"
+    },
+    {
+      "kicker": "Pushback Quiz",
+      "label": "AI Pushback & Conflict Style Quiz (1 min)",
+      "href": "/tests/pushback-conflict-style"
+    },
+    {
       "kicker": "Library",
       "label": "All 43 tuning files",
       "href": "/library/"
