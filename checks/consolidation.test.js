@@ -174,6 +174,17 @@ test('redirects are direct with zero 2-hop chains and retired source files & lin
     assert.equal(sources.has(dst), false, `2-hop redirect chain detected: ${src} -> ${dst}`);
   }
 
+  // Cloudflare Pages places every rule after the first dynamic (* or /:) rule into its 100-rule dynamic table.
+  const isDynamic = (src) => src.includes('*') || src.includes('/:');
+  const firstDynIdx = rules.findIndex(([src]) => isDynamic(src));
+  if (firstDynIdx !== -1) {
+    const trailingStatic = rules.slice(firstDynIdx).filter(([src]) => !isDynamic(src));
+    assert.deepEqual(trailingStatic, [], `Static _redirects rules must appear before wildcard/dynamic rules (found ${trailingStatic.length} after ${rules[firstDynIdx][0]})`);
+    assert.ok(rules.length - firstDynIdx <= 100, `Cloudflare Pages dynamic redirect limit exceeded: ${rules.length - firstDynIdx} > 100`);
+  }
+  const staticCount = firstDynIdx === -1 ? rules.length : firstDynIdx;
+  assert.ok(staticCount <= 2000, `Cloudflare Pages static redirect limit exceeded: ${staticCount} > 2000`);
+
   const retiredSet = new Set(RETIRED_ROUTES.flatMap(r => [r, `${r}.md`]));
   for (const rel of walkHtml(DIST)) {
     const html = read(path.join(DIST, rel));

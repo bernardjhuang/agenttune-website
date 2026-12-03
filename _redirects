@@ -49,9 +49,6 @@
 /pricing.md  /  301
 /developers  /  301
 /developers.md  /  301
-/pro/*  /  301
-/dev/*  /  301
-/me/*  /  301
 
 # Legacy & Phase C consolidated model profile routes → canonical /models/* (301, zero 2-hop chains)
 /research/claude-opus-5-5-personality  /models/claude-opus  301
@@ -190,3 +187,8 @@
 /guides/agents-md-templates.md  /guides/codex-agents-md-guide.md  301
 /guides/chatgpt-voice-mode-voices-personality  /guides/chatgpt-personality-settings  301
 /guides/chatgpt-voice-mode-voices-personality.md  /guides/chatgpt-personality-settings.md  301
+
+# Wildcard/dynamic redirects — MUST stay at bottom so static rules stay out of Cloudflare Pages' 100-dynamic-rule cap
+/pro/*  /  301
+/dev/*  /  301
+/me/*  /  301
