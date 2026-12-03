@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Reference · Coding Agent Rules
 
 # CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.

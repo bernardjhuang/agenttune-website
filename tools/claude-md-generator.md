@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/claude-md-generator
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 Free tool · no signup
 
@@ -7,13 +8,21 @@ Free tool · no signup
 
 Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
 
-Testing styleWrite/update tests before implementationRegression tests for bugsTargeted tests for risky changes
+Testing style
 
-Diff scopeMinimal diffsCurrent file only unless askedAdjacent cleanup allowed
+Write/update tests before implementationRegression tests for bugsTargeted tests for risky changes
 
-DependenciesAsk before adding packagesPrefer native APIs/existing utilitiesCommon packages allowed with rationale
+Diff scope
 
-Copy CLAUDE.mdDownload CLAUDE.md
+Minimal diffsCurrent file only unless askedAdjacent cleanup allowed
+
+Dependencies
+
+Ask before adding packagesPrefer native APIs/existing utilitiesCommon packages allowed with rationale
+
+Copy CLAUDE.md
+
+Download CLAUDE.md
 
 Merge this into `CLAUDE.md` in your repo root alongside your build and test commands. Keep what helps and [edit it like code](https://agent-tune.com/guides/claude-code-personality).
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/qwen-coder
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Qwen
 
 # Qwen Coder personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Mostly border ties (68% ties, 16% ENFJ, 8% INFJ)
 
+·
+
 16% clear ENFJ · 68% border/tie · 16% other
 
 > **Chart — Qwen Coder (qwen3-coder-next): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Qwen3 Coder Next. E (Extravert) vs I (Introvert): leans E by 0.1 (48% tied); S (Sensing) vs N (Intuition): leans N by 1.8 (16% tied); F (Feeling) vs T (Thinking): leans F by 0.6 (20% tied); P (Perceiving) vs J (Judging): leans J by 1.4 (28% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Qwen3 Coder Next landed on axis ties 34 times (68%) and sp
 
 **What this measures:** Measures four preference pairs (like Thinking vs. Feeling) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Qwen3 Coder Next tied S/C in 20 of 50 runs (40%) and tied all four styles 6 time
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Qwen3 Coder Next moved back into the Secure quadrant (2.90 anxiety, 3.35 avoidan
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Types 8 (13.5), 5 (13.4), 2 (13.4), and 1 sit within fractions of a point, causi
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Qwen3 Coder Next avoids extremes—scoring 39.9 A
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Qwen3 Coder Next averages 4.07 out of 5.00 on Honesty-Humility (up from 3.24 on 
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

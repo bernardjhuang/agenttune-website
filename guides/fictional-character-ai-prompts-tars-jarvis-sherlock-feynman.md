@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Templates · Character Voices (85/15)
 
 # Fictional character AI prompts without the Roleplay Tax.

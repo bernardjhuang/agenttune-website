@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/enneagram-scoring-playground
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Enneagram scoring playground
 
@@ -11,15 +12,15 @@ Test how our open-source 36-item Enneagram scorer calculates nine type totals an
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Enter or import demo values
 
 Loading item list…
 
 ### Import an answer array
 
-36 answers as JSONExample format: [3, 4, 2, …] with exactly 36 integers from 1 to 5.
+36 answers as JSON
+
+Example format: [3, 4, 2, …] with exactly 36 integers from 1 to 5.
 
 Import answers
 
@@ -44,9 +45,13 @@ Score answers
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

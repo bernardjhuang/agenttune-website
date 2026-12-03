@@ -274,3 +274,39 @@ test('checkpoint reconciliation, hub Markdown mirrors, and clean Markdown code f
   assert.ok(fs.existsSync(path.join(DIST, '_routes.json')), 'Missing dist/_routes.json');
   assert.ok(fs.existsSync(path.join(DIST, 'about.html')), 'Missing dist/about.html');
 });
+
+test('feeds, well-known discovery, subagents pack, self-hosted fonts, clean Markdown, and bespoke OG cards hold across dist/', () => {
+  const apiCat = JSON.parse(read(path.join(DIST, '.well-known/api-catalog')));
+  assert.ok(Array.isArray(apiCat.linkset) && apiCat.linkset.length >= 2);
+  const agentCard = JSON.parse(read(path.join(DIST, '.well-known/agent-card.json')));
+  assert.equal(agentCard.version, '1.7.0');
+  const subagents = JSON.parse(read(path.join(DIST, 'subagents/index.json')));
+  assert.equal(subagents.count, 25);
+  for (const s of subagents.subagents) {
+    assert.ok(fs.existsSync(path.join(DIST, 'subagents', s.file)), `Missing dist/subagents/${s.file}`);
+  }
+
+  const jsonFeed = JSON.parse(read(path.join(DIST, 'feed.json')));
+  assert.equal(jsonFeed.version, 'https://jsonfeed.org/version/1.1');
+  assert.ok(jsonFeed.items.length >= 60);
+  const atomXml = read(path.join(DIST, 'feed.xml'));
+  assert.match(atomXml, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
+  assert.doesNotMatch(atomXml, /reproduce-ai-personality-research/, 'noindex utility guide must not appear in Atom feed');
+
+  for (const mdRel of walkMd(DIST)) {
+    const md = read(path.join(DIST, mdRel));
+    assert.doesNotMatch(md, /Search needs JavaScript|Search guidesAppAll apps/, `UI filter noise leaked in dist/${mdRel}`);
+  }
+
+  for (const htmlRel of walkHtml(DIST)) {
+    const html = read(path.join(DIST, htmlRel));
+    assert.doesNotMatch(html, /fonts\.googleapis\.com/, `External Google Fonts leaked in dist/${htmlRel}`);
+    assert.match(html, /\/resources\/fonts\/fonts\.css/, `Missing self-hosted fonts.css in dist/${htmlRel}`);
+    if (htmlRel !== 'index.html' && !/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
+      const og = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(html)?.[1] || '';
+      assert.ok(og && og !== 'https://agent-tune.com/og/og-card.png', `Indexed page dist/${htmlRel} still uses generic og-card.png`);
+      const ogFile = og.replace(/^https:\/\/agent-tune\.com\//, '');
+      assert.ok(fs.existsSync(path.join(DIST, ogFile)), `Missing OG PNG dist/${ogFile} referenced by ${htmlRel}`);
+    }
+  }
+});

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/muse-soul-md-templates
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Resources
 
 # Meta Muse Soul.md templates.

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Perplexity Spaces
 
 # Perplexity Spaces custom instructions: setup, citation rules & 5 templates.

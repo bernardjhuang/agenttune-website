@@ -29,6 +29,24 @@
     if (pre) pre.textContent = text || '';
   }
 
+  function ensureShareSummaryButton(getSummaryText) {
+    const copyBtn = $('quiz-copy-tuning');
+    if (!copyBtn || !copyBtn.parentElement) return;
+    let shareBtn = $('quiz-share-summary');
+    if (!shareBtn) {
+      shareBtn = el('button', 'btn btn-secondary', 'Copy shareable result');
+      shareBtn.type = 'button';
+      shareBtn.id = 'quiz-share-summary';
+      copyBtn.parentElement.appendChild(shareBtn);
+    }
+    shareBtn.onclick = function () {
+      const txt = typeof getSummaryText === 'function' ? getSummaryText() : '';
+      if (!txt || !window.ATQuiz) return;
+      window.ATQuiz.copyTuning(txt, shareBtn);
+      if (window.atTrack) window.atTrack('quiz_share');
+    };
+  }
+
   function bindCopyDownload(getText, filenameFn, copyId, dlId, mime) {
     const copyBtn = $(copyId || 'quiz-copy-tuning');
     const dlBtn = $(dlId || 'quiz-download-tuning');
@@ -383,8 +401,14 @@
         if (!state.shareCode) return;
         const url = window.location.origin + window.location.pathname + '#m=' + state.shareCode;
         window.ATQuiz.copyTuning(url, shareBtn);
+        if (window.atTrack) window.atTrack('quiz_share');
       });
     }
+    ensureShareSummaryButton(function () {
+      const headline = ($('quiz-result-code') && $('quiz-result-code').textContent) || 'My AI style match';
+      const url = window.location.origin + window.location.pathname + (state.shareCode ? '#m=' + state.shareCode : '');
+      return headline + ' — tested across 25 AI model families on AgentTune: ' + url;
+    });
 
     $('quiz-restart').addEventListener('click', function () {
       advance.cancel();
@@ -525,6 +549,10 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, config.filename);
+    ensureShareSummaryButton(function () {
+      const headline = ($('quiz-result-code') && $('quiz-result-code').textContent) || document.title;
+      return headline + ' — free local AI tuning quiz on AgentTune: ' + window.location.origin + window.location.pathname;
+    });
 
     $('quiz-restart').addEventListener('click', function () {
       advance.cancel();
@@ -654,6 +682,10 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, 'agenttune-communication-style.md');
+    ensureShareSummaryButton(function () {
+      const axes = Array.from(document.querySelectorAll('#quiz-result-scores .nq-score-top strong')).slice(0, 3).map(function (n) { return n.textContent; }).join(' · ');
+      return 'My AI Communication Style (' + axes + ') — 12 A/B pair diagnostic on AgentTune: ' + window.location.origin + window.location.pathname;
+    });
     $('quiz-restart').addEventListener('click', function () {
       advance.cancel();
       state.currentIndex = 0;
@@ -795,6 +827,10 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, 'agenttune-anti-slop-rules.md');
+    ensureShareSummaryButton(function () {
+      const tier = ($('quiz-result-code') && $('quiz-result-code').textContent) || 'Completed';
+      return 'AI Slop & Sycophancy Challenge: ' + tier + ' — try the 8-round benchmark quiz: ' + window.location.origin + window.location.pathname;
+    });
     $('quiz-restart').addEventListener('click', function () {
       state.currentIndex = 0;
       state.answers = new Array(total).fill(null);

@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/communication-preferences-builder
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Communication preferences builder
 
@@ -11,11 +12,21 @@ Pick how much detail, warmth, and pushback you want from your AI. Review the pla
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Choose your preferences
 
-How much detail?Brief, with room to expandAnswer plus useful reasoningDetailed explanations and examplesToneDirect and plainWarm and calmNeutral and professionalFormatAdapt to the taskShort paragraphsBullets and stepsFeedbackCandid challenges with evidenceGentle concerns and alternativesTradeoffs and a recommendationClarifying questionsAsk when it changes the resultClarify the key ambiguity earlyAnything else? (optional)Include working preferences, not passwords or private account details.
+How much detail?
+
+Brief, with room to expandAnswer plus useful reasoningDetailed explanations and examplesTone
+
+Direct and plainWarm and calmNeutral and professionalFormat
+
+Adapt to the taskShort paragraphsBullets and stepsFeedback
+
+Candid challenges with evidenceGentle concerns and alternativesTradeoffs and a recommendationClarifying questions
+
+Ask when it changes the resultClarify the key ambiguity earlyAnything else? (optional)
+
+Include working preferences, not passwords or private account details.
 
 Where will you use it?
 
@@ -23,9 +34,13 @@ Build my instructions
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

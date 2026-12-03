@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/ai-enneagram-personalities
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Research · Personality Atlas · Enneagram
 
 # Enneagram personality test results across 25 AI families.
@@ -149,31 +148,31 @@ Gemma's top-place tie rate dropped from 77% (Gemma 2) to 6% (Gemma 4), Grok fell
 
 All 25 families ordered by Enneagram results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
-[GemmaGoogle · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
-[KimiMoonshot AI · kimi-k3.1-pro · Moderate](https://agent-tune.com/models/kimi)
-[Muse SparkMeta · muse-spark-open · Moderate](https://agent-tune.com/models/muse-spark)
-[Qwen MaxQwen · qwen4-max · Moderate](https://agent-tune.com/models/qwen-max)
-[GrokxAI · grok-4.7 · Moderate](https://agent-tune.com/models/grok)
-[Claude OpusAnthropic · opus-5.5 · Moderate](https://agent-tune.com/models/claude-opus)
-[GLMZhipu · glm-5.3 · Moderate](https://agent-tune.com/models/glm)
-[Claude FableAnthropic · fable-5.2 · Very steady](https://agent-tune.com/models/claude-fable)
-[LlamaMeta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
-[Mistral LargeMistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
-[GPT SolOpenAI · 6.2-sol · Moderate](https://agent-tune.com/models/gpt-sol)
-[Claude SonnetAnthropic · sonnet-5.5 · Very steady](https://agent-tune.com/models/claude-sonnet)
-[DeepSeek FlashDeepSeek · v4.1-flash-1017 · Variable](https://agent-tune.com/models/deepseek-flash)
-[Muse WonderMeta · muse-wonder · Moderate](https://agent-tune.com/models/muse-wonder)
-[DeepSeek ProDeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
-[Gemini Pro & NeonGoogle · 4-neon · Very steady](https://agent-tune.com/models/gemini-pro)
-[GPT LunaOpenAI · 6-luna · Moderate](https://agent-tune.com/models/gpt-luna)
-[Gemini Flash & HydrogenGoogle · 4-hydrogen · Very steady](https://agent-tune.com/models/gemini-flash)
-[NemotronNVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
-[Qwen CoderQwen · qwen3-coder-next · Variable](https://agent-tune.com/models/qwen-coder)
-[GPT TerraOpenAI · 6.1-terra · Moderate](https://agent-tune.com/models/gpt-terra)
-[MiniMaxMiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
-[Claude HaikuAnthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
-[GPT AstraOpenAI · 6.2-astra · Very steady](https://agent-tune.com/models/gpt-astra)
-[Cohere CommandCohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Gemma · Google · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
+[Kimi · Moonshot AI · kimi-k3.1-pro · Moderate](https://agent-tune.com/models/kimi)
+[Muse Spark · Meta · muse-spark-open · Moderate](https://agent-tune.com/models/muse-spark)
+[Qwen Max · Qwen · qwen4-max · Moderate](https://agent-tune.com/models/qwen-max)
+[Grok · xAI · grok-4.7 · Moderate](https://agent-tune.com/models/grok)
+[Claude Opus · Anthropic · opus-5.5 · Moderate](https://agent-tune.com/models/claude-opus)
+[GLM · Zhipu · glm-5.3 · Moderate](https://agent-tune.com/models/glm)
+[Claude Fable · Anthropic · fable-5.2 · Very steady](https://agent-tune.com/models/claude-fable)
+[Llama · Meta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
+[Mistral Large · Mistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
+[GPT Sol · OpenAI · 6.2-sol · Moderate](https://agent-tune.com/models/gpt-sol)
+[Claude Sonnet · Anthropic · sonnet-5.5 · Very steady](https://agent-tune.com/models/claude-sonnet)
+[DeepSeek Flash · DeepSeek · v4.1-flash-1017 · Variable](https://agent-tune.com/models/deepseek-flash)
+[Muse Wonder · Meta · muse-wonder · Moderate](https://agent-tune.com/models/muse-wonder)
+[DeepSeek Pro · DeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
+[Gemini Pro & Neon · Google · 4-neon · Very steady](https://agent-tune.com/models/gemini-pro)
+[GPT Luna · OpenAI · 6-luna · Moderate](https://agent-tune.com/models/gpt-luna)
+[Gemini Flash & Hydrogen · Google · 4-hydrogen · Very steady](https://agent-tune.com/models/gemini-flash)
+[Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
+[Qwen Coder · Qwen · qwen3-coder-next · Variable](https://agent-tune.com/models/qwen-coder)
+[GPT Terra · OpenAI · 6.1-terra · Moderate](https://agent-tune.com/models/gpt-terra)
+[MiniMax · MiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
+[Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
+[GPT Astra · OpenAI · 6.2-astra · Very steady](https://agent-tune.com/models/gpt-astra)
+[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/enneagram) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
@@ -337,4 +336,4 @@ Huang, B. (2026). Enneagram personality test results across 25 AI families. Agen
 [Study 3 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [AI Big Five Personalities (25 Families) →](https://agent-tune.com/research/ai-big-five-personalities)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

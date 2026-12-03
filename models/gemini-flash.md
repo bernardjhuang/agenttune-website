@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/gemini-flash
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Google
 
 # Gemini Flash & Hydrogen personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Most often ISTJ (64% clear, 20% border, 16% INTJ)
 
+·
+
 64% clear ISTJ · 20% border/tie · 16% other
 
 > **Chart — Gemini Flash & Hydrogen (4-hydrogen): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Gemini 4 Hydrogen. E (Extravert) vs I (Introvert): leans I by 2.6 (0% tied); S (Sensing) vs N (Intuition): leans S by 1.0 (20% tied); F (Feeling) vs T (Thinking): leans T by 7.5 (0% tied); P (Perceiving) vs J (Judging): leans J by 11.7 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Gemini 4 Hydrogen tested as clear ISTJ 32 times (64%), sat
 
 **What this measures:** Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Gemini 4 Hydrogen tested clear Steady in 33 of 50 runs (66%) and tied S/C in 17 
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Gemini 4 Hydrogen returned to the Secure quadrant (1.12 anxiety, 3.30 avoidance 
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (16.0 out of 20) and Type 1 (15.7) sit almost level, producing 27 top-sco
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Gemini 4 Hydrogen hit 50.0 out of 50 on Conscient
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Gemini 4 Hydrogen scores 4.90 out of 5.00 on Honesty-Humility, a unanimous 5.00 
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/claude-styles-to-skills-migration
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Claude Migration
 
 # Claude Styles are moving to Skills: how to migrate.

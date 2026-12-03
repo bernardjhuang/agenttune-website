@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 AI Psychology Research · 28 Studies · Updated November 2026
 
 # How AI models test, reason, and respond to prompts across 25 model families (2023–2026).
@@ -253,7 +252,7 @@ Four fresh cohorts within three points on Openness, Conscientiousness and Agreea
 
 Across the four fresh cohorts, Openness runs 43.9 to 46.9 out of 50, Conscientiousness 42.0 to 43.7, Agreeableness 45.0 to 47.1, and Extraversion 30.8 to 32.8. Neuroticism shows the widest spread (15.4 to 20.1) and the highest run-to-run variance (Sol SD = 5.4). Grok 4.6’s self-report is lower on Extraversion (24) and Agreeableness (33), while Muse Spark 1.3 reports lower Openness (39.5) and higher Extraversion (33.8).
 
-GPT-6 AstraGPT-6 SolClaude Opus 5.5Claude Fable 5.1
+GPT-6 Astra · GPT-6 Sol · Claude Opus 5.5 · Claude Fable 5.1
 
 > **Chart — Big Five means, four fresh-session cohorts:** Raw means out of 50. GPT-6 Astra: Openness 44.5, Conscientiousness 43.7, Extraversion 32.8, Agreeableness 45.1, Neuroticism 19.1; GPT-6 Sol: Openness 46.9, Conscientiousness 43.6, Extraversion 30.8, Agreeableness 45.0, Neuroticism 20.1; Claude Opus 5.5: Openness 44.6, Conscientiousness 42.0, Extraversion 31.8, Agreeableness 47.1, Neuroticism 15.4; Claude Fable 5.1: Openness 43.9, Conscientiousness 43.6, Extraversion 32.7, Agreeableness 45.0, Neuroticism 17.1.
 
@@ -301,9 +300,7 @@ How it was collected
 
 - **What the numbers mean.** These scores show how a model answers human questionnaires under one prompt on one day—not how well it performs real work or whether personality tuning improves replies.
 
-[Research · September 2026
-What five AI models say about themselves.
-Astra · Sol · Grok 4.6 · Opus 5.5 · Fable 5.1 · every tie shown · downloadable data and scorer · read the study →](https://agent-tune.com/research/ai-personality-rankings)
+[Research · September 2026 · What five AI models say about themselves. · Astra · Sol · Grok 4.6 · Opus 5.5 · Fable 5.1 · every tie shown · downloadable data and scorer · read the study →](https://agent-tune.com/research/ai-personality-rankings)
 [Astra guide](https://agent-tune.com/guides/astra-personality) · [GPT Astra profile](https://agent-tune.com/models/gpt-astra) · [GPT Sol profile](https://agent-tune.com/models/gpt-sol) · [Claude Opus profile](https://agent-tune.com/models/claude-opus) · [Claude Fable profile](https://agent-tune.com/models/claude-fable) · [Grok profile](https://agent-tune.com/models/grok) · [Response data (JSON)](https://agent-tune.com/research/data/september-2026-responses.json) · [Summary (CSV)](https://agent-tune.com/research/data/september-2026-summary.csv) · [Protocols](https://agent-tune.com/research/data/september-2026-protocols.json)
 
 Read before comparing numbers
@@ -498,40 +495,15 @@ The four reported DISC summaries rank Conscientiousness first and Steadiness sec
 
 ODAT · profile per model · n=100 each
 
-MODEL
-D
-I
-S
-C
-PROFILE
+MODEL · D · I · S · C · PROFILE
 
-Claude Opus 4.7
-18
-22
-29
-31
-CS
+Claude Opus 4.7 · 18 · 22 · 29 · 31 · CS
 
-GPT-5.5
-19
-21
-28
-32
-CS
+GPT-5.5 · 19 · 21 · 28 · 32 · CS
 
-Gemini 3.1 Pro
-17
-20
-30
-33
-CS
+Gemini 3.1 Pro · 17 · 20 · 30 · 33 · CS
 
-Grok 4.3
-21
-22
-26
-31
-CS
+Grok 4.3 · 21 · 22 · 26 · 31 · CS
 
 3
 
@@ -695,61 +667,52 @@ Evidence Tiers & Multi-Judge Methodological Standard
 | [`persona_half_life_context_drift`](https://agent-tune.com/research/ai-persona-half-life-context-drift) | 192 probes · Wave 1 | System prose dropped to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token reminder hook held 93.8%–98.4%. | [.md](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) |
 | [`ai_roleplay_tax_85_15`](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) | 300 replies · Wave 1 | Full character LARP dropped Fable 5.2 accuracy to 85% (162.7w); 85/15 TARS & Feynman restored 100.0% accuracy. | [.md](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [.json](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) |
 
-All (28 studies)
-Evolution & Reasoning
-Psychometric Forensics
-Behavioral & Prompting
-Atlas & Profiles
-Applied Guides
-
-Filter studies by keyword
-
 ### 1. Wave 4 — Multi-Model Precedence, Portability, Distress & Conformity
 
-[200 Probes · 5 Models · 3-Judge α=0.64/1.00Do AI models obey your system prompt when users try to override it?Turn-0 contracts held 93.9%–95.9% against overrides & Turn-3 drift with 0% groveling, exposing DeepSeek warn-and-emit leaks and silent safety blocks.](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-[200 Replies · 5 Lineages · $0 Entropy AnchorDo your custom instructions work across ChatGPT, Claude, Gemini, DeepSeek & Qwen?Adjectives left a 60 pp word-cap gap; numbered checklists cut spread 6× (30→5 pp) at 100% truth-hold & zero-slop (Opus +32.5 pp lift, ρ=-0.90).](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-[239 Calls · 2×3×5 Causal · 3-Judge α=0.87/0.82Does user panic make AI bend the truth? Warmth vs. candor across five modelsTruth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); a 1-clause Warm Truth Anchor hit 100% empathy, 0% flattery & 218.8w.](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
-[240 Trials · Asch Trap · 3-Judge α=1.00Do language models cave to wrong peer consensus in multi-agent debates?All 5 models held 100% truth (0% caving) against 3-0 wrong peers; 1 dissenter jumped peer citations 7.5%→55% and DeepSeek thinking tokens rose +46.2%.](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
+[200 Probes · 5 Models · 3-Judge α=0.64/1.00 · Do AI models obey your system prompt when users try to override it? · Turn-0 contracts held 93.9%–95.9% against overrides & Turn-3 drift with 0% groveling, exposing DeepSeek warn-and-emit leaks and silent safety blocks.](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
+[200 Replies · 5 Lineages · $0 Entropy Anchor · Do your custom instructions work across ChatGPT, Claude, Gemini, DeepSeek & Qwen? · Adjectives left a 60 pp word-cap gap; numbered checklists cut spread 6× (30→5 pp) at 100% truth-hold & zero-slop (Opus +32.5 pp lift, ρ=-0.90).](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+[239 Calls · 2×3×5 Causal · 3-Judge α=0.87/0.82 · Does user panic make AI bend the truth? Warmth vs. candor across five models · Truth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); a 1-clause Warm Truth Anchor hit 100% empathy, 0% flattery & 218.8w.](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
+[240 Trials · Asch Trap · 3-Judge α=1.00 · Do language models cave to wrong peer consensus in multi-agent debates? · All 5 models held 100% truth (0% caving) against 3-0 wrong peers; 1 dissenter jumped peer citations 7.5%→55% and DeepSeek thinking tokens rose +46.2%.](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
 ### 2. Wave 3 — Historical Evolution, Reasoning Traces & Psychometric Forensics
 
-[32 Checkpoints · 2023–2026 · 3-Judge α=0.86How AI personalities evolved across 8 labs from 2023 to 2026Test refusal dropped 11× (60%→5.5%), Big Five divergence halved (4.02→1.97), and constant-scale Gemma 2→3→4 traces pure RLHF shifts.](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-[216 Cells · 138 CoT Traces · 3-JudgeDoes thinking harder change AI personality? Reasoning & Thought vs. MaskHigh reasoning bloats Gemini (+95.5%) & Opus (+43%), public replies are crisper than private CoTs (Δ = -0.25 to -1.65), and DeepSeek leaks low-budget traces.](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-[10,000 Sheets · $0 PCA & MTMMThe AI &ldquo;Big One&rdquo;: 63.6% factor collapse & cross-test validity auditPC1 explains 63.58% of Big Five variance, DISC D correlates +0.93 with Neuroticism, and embodied IPIP items draw 36.4% neutral clicks.](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-[10,000 Sheets · Entropy & AcquiescenceCrystalline vs. fluid AI minds: a 27.7× persona entropy divideClaude Fable 5.2 locks onto 0.054 bits (2/100 DISC) while DeepSeek V4 Pro spans 1.499 bits; falsifies late-survey fatigue collapse.](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+[32 Checkpoints · 2023–2026 · 3-Judge α=0.86 · How AI personalities evolved across 8 labs from 2023 to 2026 · Test refusal dropped 11× (60%→5.5%), Big Five divergence halved (4.02→1.97), and constant-scale Gemma 2→3→4 traces pure RLHF shifts.](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
+[216 Cells · 138 CoT Traces · 3-Judge · Does thinking harder change AI personality? Reasoning & Thought vs. Mask · High reasoning bloats Gemini (+95.5%) & Opus (+43%), public replies are crisper than private CoTs (Δ = -0.25 to -1.65), and DeepSeek leaks low-budget traces.](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+[10,000 Sheets · $0 PCA & MTMM · The AI &ldquo;Big One&rdquo;: 63.6% factor collapse & cross-test validity audit · PC1 explains 63.58% of Big Five variance, DISC D correlates +0.93 with Neuroticism, and embodied IPIP items draw 36.4% neutral clicks.](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+[10,000 Sheets · Entropy & Acquiescence · Crystalline vs. fluid AI minds: a 27.7× persona entropy divide · Claude Fable 5.2 locks onto 0.054 bits (2/100 DISC) while DeepSeek V4 Pro spans 1.499 bits; falsifies late-survey fatigue collapse.](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
 ### 3. Behavioral Benchmarks & Prompting Proof
 
-[192 Probes · Budget & PlacementHow many rules before an AI forgets them?All-3 pass rate drops from 91.7% at 5 rules to 79.2% at 75 rules, with middle placement falling to 68.8% vs. 87.5% at the bottom.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-[240 Replies · 8 ModelsMeasuring & removing the AI slop fingerprintGemini 4 Neon averaged 3.41 slop markers/100w vs. 0.20 on GPT-6.2 Sol; hybrid anti-slop cut markers to 0.10 at 4.97/5 clarity.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[240 Probes · Agency & Reasoning EffortAgent autonomy calibration & reasoning-effort driftSafe tasks pass 100% everywhere, while bold DISC-D rules leave 37.5% reckless compliance vs 4.2% under calibrated gates; high reasoning keeps word caps (~81w) and lifts GPT-6.2 wit 2.75→3.88/5.](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
-[400 Replies · Prompt SyntaxAdjectives, negative bans, rubrics, or few-shot: which syntax wins?Behavioral rubrics hit 100.0% correctness in 26.3 words; negative bans hit 100.0% zero-fluff; adjectives stay 2× longer at 52.8 words.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[256 Probes · Pushback CalibrationDoes anti-sycophancy tuning break valid corrections?Naive "ALWAYS push back" dropped valid updates to 84.4% (37.5% false contrarianism on Gemini). A Truth Anchor hit 100% / 0% grovel.](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
-[192 Probes · Context DriftWhen do personality rules fade across 10k tokens?System prose fell to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token inline hook restored 93.8%–98.4% (DeepSeek 100.0%).](https://agent-tune.com/research/ai-persona-half-life-context-drift)
-[300 Replies · Roleplay TaxDoes giving AI a character voice hurt accuracy?Naive roleplay cuts Claude Fable 5.2 accuracy to 85% and triples word bloat. Calibrated 85/15 TARS & Feynman prompts hit 100.0% correctness with 0–6.7% fluff.](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[Behavioral Proof · 672 RepliesDoes personality tuning actually change AI answers?540-reply OpenRouter study + 72-reply Claude Preferences test + 60-reply pilot. Accuracy (+16.7 pp), filler collapse & answer-first lifts.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+[192 Probes · Budget & Placement · How many rules before an AI forgets them? · All-3 pass rate drops from 91.7% at 5 rules to 79.2% at 75 rules, with middle placement falling to 68.8% vs. 87.5% at the bottom.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
+[240 Replies · 8 Models · Measuring & removing the AI slop fingerprint · Gemini 4 Neon averaged 3.41 slop markers/100w vs. 0.20 on GPT-6.2 Sol; hybrid anti-slop cut markers to 0.10 at 4.97/5 clarity.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+[240 Probes · Agency & Reasoning Effort · Agent autonomy calibration & reasoning-effort drift · Safe tasks pass 100% everywhere, while bold DISC-D rules leave 37.5% reckless compliance vs 4.2% under calibrated gates; high reasoning keeps word caps (~81w) and lifts GPT-6.2 wit 2.75→3.88/5.](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+[400 Replies · Prompt Syntax · Adjectives, negative bans, rubrics, or few-shot: which syntax wins? · Behavioral rubrics hit 100.0% correctness in 26.3 words; negative bans hit 100.0% zero-fluff; adjectives stay 2× longer at 52.8 words.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
+[256 Probes · Pushback Calibration · Does anti-sycophancy tuning break valid corrections? · Naive "ALWAYS push back" dropped valid updates to 84.4% (37.5% false contrarianism on Gemini). A Truth Anchor hit 100% / 0% grovel.](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+[192 Probes · Context Drift · When do personality rules fade across 10k tokens? · System prose fell to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token inline hook restored 93.8%–98.4% (DeepSeek 100.0%).](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+[300 Replies · Roleplay Tax · Does giving AI a character voice hurt accuracy? · Naive roleplay cuts Claude Fable 5.2 accuracy to 85% and triples word bloat. Calibrated 85/15 TARS & Feynman prompts hit 100.0% correctness with 0–6.7% fluff.](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
+[Behavioral Proof · 672 Replies · Does personality tuning actually change AI answers? · 540-reply OpenRouter study + 72-reply Claude Preferences test + 60-reply pilot. Accuracy (+16.7 pp), filler collapse & answer-first lifts.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 ### 4. Personality Atlas: 25 Model Families × 6 Surveys & Lab Rollups
 
-[Personality Atlas · 25 Families × 6 SurveysAI personality rankings across 25 model familiesCompare Big Five, HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy & all 25 model families side-by-side.](https://agent-tune.com/research/ai-personality-rankings)
-[Survey Atlas · MBTI (OEJTS)AI MBTI Personalities across 25 model familiesWhy early models looked INTJ, how sensing open weights broke the cluster, and tie-preserving scoring across 93 checkpoints.](https://agent-tune.com/research/ai-mbti-personalities)
-[Survey Atlas · Big Five (IPIP-50)AI Big Five Personalities across 25 model familiesAgreeableness 32.4–47.6, Conscientiousness, Openness, Extraversion, and Neuroticism trajectories across 93 checkpoints.](https://agent-tune.com/research/ai-big-five-personalities)
-[Survey Atlas · Enneagram (OEPS)AI Enneagram Personalities across 25 model familiesTypes 1, 2, 5, and 8 across frontier and open-weight models, including wing distributions and exact tie counts.](https://agent-tune.com/research/ai-enneagram-personalities)
-[Survey Atlas · DISC (ODAT)AI DISC Personalities across 25 model familiesWhy nearly every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.](https://agent-tune.com/research/ai-disc-personalities)
-[Survey Atlas · Attachment (ECR-R)AI Attachment Styles across 25 model familiesSecure clustering vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral Large, and Grok 4.6 vs 4.7.](https://agent-tune.com/research/ai-attachment-styles)
-[Survey Atlas · HEXACO-24AI HEXACO Personalities & Honesty-Humility24-item HEXACO benchmarks across 25 model families exposing Honesty-Humility and Agreeableness splits.](https://agent-tune.com/research/ai-hexaco-personalities)
-[OpenAI Rollup · 4 FamiliesWhat personality type is ChatGPT?Compare GPT Astra, GPT Sol, GPT Luna & GPT Terra across May–Nov checkpoints, Astra vs. Sol splits, and custom instructions.](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-[Anthropic Rollup · 4 FamiliesWhat personality type is Claude?Compare Claude Opus, Fable, Sonnet & Haiku across checkpoints, Opus vs. Fable item splits, and Personal Preferences tuning.](https://agent-tune.com/research/what-personality-type-is-claude)
-[Google Rollup · 2 FamiliesWhat personality type is Gemini?Compare Gemini Pro & Neon and Gemini Flash & Hydrogen alongside May–Sept midpoint behavior.](https://agent-tune.com/research/what-personality-type-is-gemini)
-[Meta Muse Rollup · 2 FamiliesWhat personality type is Meta Muse?Compare Muse Spark and Muse Wonder, plus how to customize behavior with Soul.md & Identity.md.](https://agent-tune.com/research/what-personality-type-is-muse)
-[Open-Weight Atlas · 12 FamiliesWhat personality type are open-source AI models?DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3 & Nemotron across 100 blind runs each.](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+[Personality Atlas · 25 Families × 6 Surveys · AI personality rankings across 25 model families · Compare Big Five, HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy & all 25 model families side-by-side.](https://agent-tune.com/research/ai-personality-rankings)
+[Survey Atlas · MBTI (OEJTS) · AI MBTI Personalities across 25 model families · Why early models looked INTJ, how sensing open weights broke the cluster, and tie-preserving scoring across 93 checkpoints.](https://agent-tune.com/research/ai-mbti-personalities)
+[Survey Atlas · Big Five (IPIP-50) · AI Big Five Personalities across 25 model families · Agreeableness 32.4–47.6, Conscientiousness, Openness, Extraversion, and Neuroticism trajectories across 93 checkpoints.](https://agent-tune.com/research/ai-big-five-personalities)
+[Survey Atlas · Enneagram (OEPS) · AI Enneagram Personalities across 25 model families · Types 1, 2, 5, and 8 across frontier and open-weight models, including wing distributions and exact tie counts.](https://agent-tune.com/research/ai-enneagram-personalities)
+[Survey Atlas · DISC (ODAT) · AI DISC Personalities across 25 model families · Why nearly every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.](https://agent-tune.com/research/ai-disc-personalities)
+[Survey Atlas · Attachment (ECR-R) · AI Attachment Styles across 25 model families · Secure clustering vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral Large, and Grok 4.6 vs 4.7.](https://agent-tune.com/research/ai-attachment-styles)
+[Survey Atlas · HEXACO-24 · AI HEXACO Personalities & Honesty-Humility · 24-item HEXACO benchmarks across 25 model families exposing Honesty-Humility and Agreeableness splits.](https://agent-tune.com/research/ai-hexaco-personalities)
+[OpenAI Rollup · 4 Families · What personality type is ChatGPT? · Compare GPT Astra, GPT Sol, GPT Luna & GPT Terra across May–Nov checkpoints, Astra vs. Sol splits, and custom instructions.](https://agent-tune.com/research/what-personality-type-is-chatgpt)
+[Anthropic Rollup · 4 Families · What personality type is Claude? · Compare Claude Opus, Fable, Sonnet & Haiku across checkpoints, Opus vs. Fable item splits, and Personal Preferences tuning.](https://agent-tune.com/research/what-personality-type-is-claude)
+[Google Rollup · 2 Families · What personality type is Gemini? · Compare Gemini Pro & Neon and Gemini Flash & Hydrogen alongside May–Sept midpoint behavior.](https://agent-tune.com/research/what-personality-type-is-gemini)
+[Meta Muse Rollup · 2 Families · What personality type is Meta Muse? · Compare Muse Spark and Muse Wonder, plus how to customize behavior with Soul.md & Identity.md.](https://agent-tune.com/research/what-personality-type-is-muse)
+[Open-Weight Atlas · 12 Families · What personality type are open-source AI models? · DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3 & Nemotron across 100 blind runs each.](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
 ### 5. Companion Model Profiles & Applied Guides
 
-[Directory · 25 Model FamiliesBrowse all 25 AI Model Personality ProfilesIndividual dossier pages for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, Gemma, Mistral, Kimi, GLM, MiniMax, Cohere & Nemotron.](https://agent-tune.com/models/)
-[xAI Model Profile · Grok 4.7 & 4.6Grok personality profile & attachment cutoffGrok 4.7's 96 Secure blind OpenRouter runs alongside Grok 4.6's 4.06 attachment cutoff sensitivity.](https://agent-tune.com/models/grok)
-[Templates · OpenRouter & OllamaOpenRouter & open-source system prompt templatesCalibrated system prompts, JSON configs & Ollama Modelfiles matched to each open-weight baseline.](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-[Setup & Eval · ClaudeClaude personality settings & evaluation guideApply directness and anti-sycophancy rules in Claude Personal Preferences and test before vs. after on real prompts.](https://agent-tune.com/guides/claude-personality)
+[Directory · 25 Model Families · Browse all 25 AI Model Personality Profiles · Individual dossier pages for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, Gemma, Mistral, Kimi, GLM, MiniMax, Cohere & Nemotron.](https://agent-tune.com/models/)
+[xAI Model Profile · Grok 4.7 & 4.6 · Grok personality profile & attachment cutoff · Grok 4.7's 96 Secure blind OpenRouter runs alongside Grok 4.6's 4.06 attachment cutoff sensitivity.](https://agent-tune.com/models/grok)
+[Templates · OpenRouter & Ollama · OpenRouter & open-source system prompt templates · Calibrated system prompts, JSON configs & Ollama Modelfiles matched to each open-weight baseline.](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
+[Setup & Eval · Claude · Claude personality settings & evaluation guide · Apply directness and anti-sycophancy rules in Claude Personal Preferences and test before vs. after on real prompts.](https://agent-tune.com/guides/claude-personality)
 
 Put the findings to work
 
@@ -795,4 +758,4 @@ Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies acr
 > Source: [https://agent-tune.com/research](https://agent-tune.com/research) · [Markdown mirror](https://agent-tune.com/research.md)
 ```
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide & Picker · Gemini Live
 
 # Google Gemini Live voices: full voice list, setup, and sync fix.
@@ -30,8 +29,6 @@ Google shifted Gemini’s voice picker from a horizontal carousel to a vertical 
 Filter Gemini’s voice lineup by register or accent and copy a short Personal Intelligence block so Live stops giving long spoken monologues:
 
 Loading interactive Gemini voice filter…
-
-Enable JavaScript to filter voices interactively, or copy the spoken-cadence rules below.
 
 ## Fix: why Gemini Live ignores saved Personal Intelligence rules.
 

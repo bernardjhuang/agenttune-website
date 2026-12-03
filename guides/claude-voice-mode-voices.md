@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/claude-voice-mode-voices
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Claude Voice Mode
 
 # How to change Claude’s voice on mobile, web, and desktop.
@@ -25,8 +24,6 @@ By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-t
 | Rounded | Full, grounded British-accented cadence | Editorial critique and natural spoken dialogue |
 
 Loading interactive Claude voice & tone matcher…
-
-Enable JavaScript to use the interactive Claude voice matcher, or copy the spoken-tone rules below.
 
 ## Fix robotic Voice Mode replies with 3 Personal Preference rules.
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/gemini-gems-system-instructions-templates
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Gemini
 
 # Gemini Gems, Saved Info, and GEMINI.md templates.

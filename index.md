@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 AI Personality Research · Free Custom Instructions & Tests
 
 # How AI models actually behave—and clear rules to make yours work better.
@@ -40,10 +39,13 @@ Where to paste your rules, exact character limits, how project and global settin
 Our blind tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro show that short, specific action rules ("lead with your recommendation," "challenge a weak premise with evidence") cut filler and lift accuracy—while stacking more than 10–15 rules causes models to drop rules buried in the middle. Pick a preset below to compare the difference live.
 
 Direct Advisor
+
 Anti-Sycophancy Auditor
+
 Structured Coach
 
 Editable instruction rules
+
 Lead with your recommendation.
 Explain the main reason and practical trade-offs.
 Use a short list only when comparing discrete options.
@@ -53,9 +55,9 @@ Follow my current prompt when it differs.
 
 Optimal budget (6 rules) — high compliance without lost-in-the-middle decay.
 
-6 rules · 233 chars
-
+6 rules · 233 chars ·
 Copy block
+
 [Customize in generator →](https://agent-tune.com/tools/custom-instructions-generator)
 
 “I’m feeling stuck on a project. What should I do?” — default assistant vs. rule-calibrated reply
@@ -104,42 +106,12 @@ Start with a 1–3 minute AI-native quiz to match your style against 25 tested m
 [Pushback & Conflict Style (1 min) →](https://agent-tune.com/tests/pushback-conflict-style)
 [AI Slop & Sycophancy Challenge →](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
-[IPIP-60
-
-### HEXACO-60
-
-60 items · ~7 min
-Honesty-Humility + 5 →](https://agent-tune.com/tests/hexaco)
-[OEJTS 1.2
-
-### MBTI
-
-32 items · ~5 min
-16 type profiles →](https://agent-tune.com/tests/mbti)
-[OEPS
-
-### Enneagram
-
-36 items · ~5 min
-9 core types →](https://agent-tune.com/tests/enneagram)
-[ODAT
-
-### DISC
-
-16 items · ~3 min
-4 style profiles →](https://agent-tune.com/tests/disc)
-[ECR-R
-
-### Attachment
-
-36 items · ~5 min
-4 relational poles →](https://agent-tune.com/tests/attachment)
-[IPIP-50
-
-### Big Five
-
-50 items · ~7 min
-10 trait poles →](https://agent-tune.com/tests/big-five)
+[IPIP-60 ### HEXACO-60 60 items · ~7 min · Honesty-Humility + 5 →](https://agent-tune.com/tests/hexaco)
+[OEJTS 1.2 ### MBTI 32 items · ~5 min · 16 type profiles →](https://agent-tune.com/tests/mbti)
+[OEPS ### Enneagram 36 items · ~5 min · 9 core types →](https://agent-tune.com/tests/enneagram)
+[ODAT ### DISC 16 items · ~3 min · 4 style profiles →](https://agent-tune.com/tests/disc)
+[ECR-R ### Attachment 36 items · ~5 min · 4 relational poles →](https://agent-tune.com/tests/attachment)
+[IPIP-50 ### Big Five 50 items · ~7 min · 10 trait poles →](https://agent-tune.com/tests/big-five)
 
 ## § 04Set up every assistant and coding agent you use.
 

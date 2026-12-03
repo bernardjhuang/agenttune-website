@@ -28,7 +28,9 @@
     if (!stripFrontMatter(tuning)) return "";
     if (targetId === "muse") return 'Update only the "How to work with me" section in Soul.md with the communication preferences below. Preserve all other content and existing permissions. Show me the resulting section.\n\n' + body;
     if (targetId === "claude-code") return "---\nname: AgentTune\ndescription: Personal communication preferences from AgentTune\nkeep-coding-instructions: true\n---\n\n" + body;
+    if (targetId === "claude-subagent") return "---\nname: agenttune\ndescription: Communication and workflow preferences from AgentTune\n---\n\n" + body;
     if (targetId === "cursor") return "---\ndescription: Communication preferences from AgentTune\nalwaysApply: true\n---\n\n" + body;
+    if (targetId === "windsurf") return "---\ntrigger: always_on\ndescription: Communication preferences from AgentTune\n---\n\n" + body;
     return body;
   }
   function destinations(modelId, onlyIds) {
@@ -51,11 +53,14 @@
     "chatgpt-projects": "chatgpt-project-instructions.md",
     "claude-personal": "claude-instructions.md",
     "claude-ai": "claude-project-instructions.md",
-    "claude-code": "CLAUDE.md",
+    "claude-md": "CLAUDE.md",
+    "claude-code": "agenttune-output-style.md",
+    "claude-subagent": "agenttune.md",
     "codex-cli": "AGENTS.md",
     "openclaw": "AGENTS.md",
     "muse": "Soul.md",
     "cursor": "agenttune.mdc",
+    "windsurf": "agenttune.md",
     "copilot": "copilot-instructions.md",
     "gemini-code-assist": "GEMINI.md",
     "gemini-gems": "gemini-gem-instructions.md",
@@ -72,7 +77,9 @@
     "sol-6": "/models/gpt-sol",
     "fable-5-1": "/models/claude-fable",
     "opus-5-5": "/models/claude-opus",
-    "grok-4-7": "/models/grok"
+    "gemini-neon": "/models/gemini-pro",
+    "grok-4-7": "/models/grok",
+    "deepseek-v4": "/models/deepseek-pro"
   };
   window.AT_INTEGRATIONS = INTEGRATIONS;
   window.AT_PROMPTS = { models: MODELS, modelFor, prompt, snippet, stripFrontMatter, destinations, modifiers: MODIFIERS, filenameFor };

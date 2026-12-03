@@ -552,20 +552,20 @@
     "lastmod": "2026-12-03"
   },
   "/library/mbti/intj": {
-    "hash": "461326c2a48a10cc",
-    "lastmod": "2026-11-27"
+    "hash": "6546c593a408f3c8",
+    "lastmod": "2026-12-03"
   },
   "/library/mbti/infj": {
-    "hash": "175652870fd4ddc4",
-    "lastmod": "2026-11-27"
+    "hash": "2daecd74a6418467",
+    "lastmod": "2026-12-03"
   },
   "/library/mbti/enfj": {
-    "hash": "7977a3553b14e464",
-    "lastmod": "2026-11-27"
+    "hash": "4ea450919f8c5c87",
+    "lastmod": "2026-12-03"
   },
   "/library/attachment/avoidant": {
-    "hash": "7f5e5c1222f75129",
-    "lastmod": "2026-11-27"
+    "hash": "bc5b51708526bba9",
+    "lastmod": "2026-12-03"
   },
   "/tests/hexaco": {
     "hash": "be965505f444a02b",
@@ -600,103 +600,103 @@
     "lastmod": "2026-12-03"
   },
   "/library/roles/backend-engineer": {
-    "hash": "3b10242590630951",
+    "hash": "50a8e55a3f35da56",
     "lastmod": "2026-12-03"
   },
   "/library/roles/frontend-engineer": {
-    "hash": "f5bc557cd70a65d2",
+    "hash": "6e4501f5fb96a6ae",
     "lastmod": "2026-12-03"
   },
   "/library/roles/full-stack-engineer": {
-    "hash": "07a8ffd96735c1dd",
+    "hash": "d000a6fc122c2cc5",
     "lastmod": "2026-12-03"
   },
   "/library/roles/system-architect": {
-    "hash": "8549867a752ad900",
+    "hash": "67be8e4f929512cc",
     "lastmod": "2026-12-03"
   },
   "/library/roles/code-reviewer": {
-    "hash": "6a8681e39a29bbc5",
+    "hash": "1585e480f7e9a4ff",
     "lastmod": "2026-12-03"
   },
   "/library/roles/qa-test-engineer": {
-    "hash": "8f56c94036b0a1ab",
+    "hash": "17d6bdcc3e0b8fe2",
     "lastmod": "2026-12-03"
   },
   "/library/roles/devops-sre-engineer": {
-    "hash": "4381a78e21880915",
+    "hash": "c602193957d9498c",
     "lastmod": "2026-12-03"
   },
   "/library/roles/security-auditor": {
-    "hash": "643e3b00ae695392",
+    "hash": "a6cc0e9bc44d6837",
     "lastmod": "2026-12-03"
   },
   "/library/roles/data-analyst": {
-    "hash": "85010375d47b82e2",
+    "hash": "39169e2eec21d62c",
     "lastmod": "2026-12-03"
   },
   "/library/roles/data-engineer": {
-    "hash": "60406873054814d1",
+    "hash": "c5120d0edc187b0b",
     "lastmod": "2026-12-03"
   },
   "/library/roles/ai-ml-engineer": {
-    "hash": "7e6d8ef8c001d9ab",
+    "hash": "3c4d5a7d3c972aff",
     "lastmod": "2026-12-03"
   },
   "/library/roles/product-manager": {
-    "hash": "6b61fd8eb80faebc",
+    "hash": "cdea76a33d221ae8",
     "lastmod": "2026-12-03"
   },
   "/library/roles/ux-product-designer": {
-    "hash": "96cc40cc3af08c1c",
+    "hash": "ce74914f11698564",
     "lastmod": "2026-12-03"
   },
   "/library/roles/project-manager": {
-    "hash": "4f318cd22f0269f5",
+    "hash": "1d6378059987b8ac",
     "lastmod": "2026-12-03"
   },
   "/library/roles/agent-orchestrator": {
-    "hash": "a81cf72a0e93fbc6",
+    "hash": "b5714ad7b2e69998",
     "lastmod": "2026-12-03"
   },
   "/library/roles/chief-of-staff": {
-    "hash": "b03f9011409e62bf",
+    "hash": "4a97bdf215464a0a",
     "lastmod": "2026-12-03"
   },
   "/library/roles/technical-writer": {
-    "hash": "1bccb4b666dc104c",
+    "hash": "e4c7bf3e507503df",
     "lastmod": "2026-12-03"
   },
   "/library/roles/content-editor": {
-    "hash": "cb77fc10ec791773",
+    "hash": "e3862372d18a53f9",
     "lastmod": "2026-12-03"
   },
   "/library/roles/growth-seo-strategist": {
-    "hash": "53665f58afcc0ed4",
+    "hash": "2c655c2afc973def",
     "lastmod": "2026-12-03"
   },
   "/library/roles/customer-support-specialist": {
-    "hash": "265a5700473c164d",
+    "hash": "2cce0e56bf0081ab",
     "lastmod": "2026-12-03"
   },
   "/library/roles/sales-strategist": {
-    "hash": "a9615ba27dfc722d",
+    "hash": "57c02eafbb901b21",
     "lastmod": "2026-12-03"
   },
   "/library/roles/research-analyst": {
-    "hash": "9e0990d1080cffa4",
+    "hash": "261d4c17074b321f",
     "lastmod": "2026-12-03"
   },
   "/library/roles/red-team-critic": {
-    "hash": "f577711954d9ac38",
+    "hash": "f604a71dd8c404f2",
     "lastmod": "2026-12-03"
   },
   "/library/roles/legal-contract-reviewer": {
-    "hash": "e0d1a3e5d529c057",
+    "hash": "0351080e21dd6fee",
     "lastmod": "2026-12-03"
   },
   "/library/roles/financial-analyst": {
-    "hash": "8ccd8875411e1895",
+    "hash": "92fc0e3a872ae07c",
     "lastmod": "2026-12-03"
   }
 }

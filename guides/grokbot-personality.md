@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/grokbot-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Grok & Grok Bot
 
 # Grok Bot characters: 16 copy-paste personality profiles.

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/enneagram-test-react-typescript
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Developer resource · runnable starter & JS scorer
 
 # Open-source Enneagram test & scorer (React + TypeScript + JS).
@@ -34,15 +33,21 @@ Serve the built `dist/` folder over HTTP (never open the raw HTML file over `fil
 
 Edit the 36-item array or load a preset below. This widget parses and scores numbers locally using `score.js` without sending or storing answers.
 
-**Answers in item order (JSON array)**Exactly 36 whole numbers from 1 to 5. Examples are synthetic test inputs.
+**Answers in item order (JSON array)**
 
-[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]Score answersAll neutralType 5 exampleTypes 1 + 5 tie
+Exactly 36 whole numbers from 1 to 5. Examples are synthetic test inputs.
+
+[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]Score answers
+
+All neutral
+
+Type 5 example
+
+Types 1 + 5 tie
 
 ```
 
 ```
-
-Enable JavaScript to test the live scoring widget, or download `score.js` to run in Node.
 
 ## Use the scorer in Node or a browser (with a TypeScript boundary).
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/mistral-large
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Mistral
 
 # Mistral Large personality: test results and endpoint limits.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Split INFP / ISFP (50% INFP, 30% ISFP, 17% border)
 
+·
+
 50% clear INFP · 17% border/tie · 33% other
 
 > **Chart — Mistral Large (large-2512): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Mistral Large 3 2512. E (Extravert) vs I (Introvert): leans I by 1.7 (0% tied); S (Sensing) vs N (Intuition): leans N by 0.4 (3% tied); F (Feeling) vs T (Thinking): leans F by 0.9 (13% tied); P (Perceiving) vs J (Judging): leans P by 2.0 (7% tied).
@@ -37,7 +38,13 @@ Out of 30 fresh runs, Mistral Large 2512 tested as clear INFP 15 times (50%), cl
 
 **What this measures:** Measures four preference pairs (Introverted/Extraverted, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Mistral Large 2512 split into an exact 10 / 10 / 10 tie across Conscientious (16
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Mistral Large 2512 chose the exact neutral '4' midpoint on nearly every relation
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 1 (standards-focused perfectionist, 16.5 out of 20) led in 18 of 30 runs (6
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Mistral Large 2512 posts 49.1 Openness, 48.6 Cons
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ On our public-domain 60-item proxy (1.00–5.00 scale), Mistral Large 2512 pairs
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

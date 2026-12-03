@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · DeepSeek
 
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.

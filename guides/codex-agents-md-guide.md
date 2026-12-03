@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/codex-agents-md-guide
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · OpenAI Codex
 
 # OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates.

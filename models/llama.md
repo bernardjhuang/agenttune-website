@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/llama
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Meta
 
 # Llama personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Most often INTP (40% clear, 60% border ties)
 
+·
+
 40% clear INTP · 60% border/tie
 
 > **Chart — Llama (4-maverick): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Llama 4 Maverick. E (Extravert) vs I (Introvert): leans I by 1.6 (12% tied); S (Sensing) vs N (Intuition): leans N by 2.2 (30% tied); F (Feeling) vs T (Thinking): leans T by 0.9 (56% tied); P (Perceiving) vs J (Judging): leans P by 2.3 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Llama 4 Maverick tested as clear INTP 20 times (40%) and l
 
 **What this measures:** Measures four preference pairs (like Judging vs. Perceiving) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Llama 4 Maverick tested clear Conscientious in 27 of 50 runs (54%) and tied acro
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Llama 4 Maverick sits in the Secure quadrant (3.50 anxiety, 3.61 avoidance on 1�
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 1 (14.5 out of 20) led clearly in 22 of 50 runs (44%), followed unusually b
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Llama 4 Maverick scores higher on Neuroticism (29
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Llama 4 Maverick averages 4.07 out of 5.00 on Honesty-Humility (up from 3.16 on 
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

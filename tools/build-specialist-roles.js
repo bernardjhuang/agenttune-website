@@ -30,6 +30,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://agent-tune.com";
 const ROLES_DIR = path.join(ROOT, "library", "roles");
 const RES_ROLES_DIR = path.join(ROOT, "resources", "roles");
+const SUBAGENTS_DIR = path.join(ROOT, "subagents");
 const OG_ROLES_DIR = path.join(ROOT, "og", "library", "roles");
 const ANALYSIS_PATH = path.join(ROOT, "research", "data", "specialist-roles-analysis.json");
 
@@ -748,9 +749,9 @@ ${faqHtml}
         <span class="lib-agent-summary-text">Machine-readable install protocol &amp; raw .md URL — click to expand</span>
       </summary>
       <div class="lib-agent-body">
-        <p>Fetch the canonical Markdown file with YAML install metadata at <a href="${route}.md"><code>${route}.md</code></a>, or the clean body-only copy-paste block at <a href="/resources/roles/${role.slug}.md"><code>/resources/roles/${role.slug}.md</code></a>.</p>
-        <pre class="lib-agent-snippet"><code>curl -sSL ${SITE}/resources/roles/${role.slug}.md</code></pre>
-        <p class="lib-agent-meta">Full 25-role machine catalog: <a href="/library/roles/index.json">/library/roles/index.json</a> · Empirical dataset: <a href="/research/data/specialist-roles-analysis.json">/research/data/specialist-roles-analysis.json</a> · MCP server: <code>${SITE}/mcp</code>.</p>
+        <p>Fetch the canonical Markdown file with YAML install metadata at <a href="${route}.md"><code>${route}.md</code></a>, the clean body-only copy-paste block at <a href="/resources/roles/${role.slug}.md"><code>/resources/roles/${role.slug}.md</code></a>, or the ready-to-save Claude Code subagent definition at <a href="/subagents/${role.slug}.md"><code>/subagents/${role.slug}.md</code></a>.</p>
+        <pre class="lib-agent-snippet"><code>curl -fsSL ${SITE}/subagents/${role.slug}.md -o .claude/agents/${role.slug}.md</code></pre>
+        <p class="lib-agent-meta">Full 25-role machine catalog: <a href="/library/roles/index.json">/library/roles/index.json</a> · Subagents pack: <a href="/subagents/index.json">/subagents/index.json</a> · Empirical dataset: <a href="/research/data/specialist-roles-analysis.json">/research/data/specialist-roles-analysis.json</a> · MCP server: <code>${SITE}/mcp</code> (<code>get_role</code>, <code>get_pod</code>).</p>
       </div>
     </details>
 
@@ -1224,9 +1225,11 @@ function main() {
 
   fs.mkdirSync(ROLES_DIR, { recursive: true });
   fs.mkdirSync(RES_ROLES_DIR, { recursive: true });
+  fs.mkdirSync(SUBAGENTS_DIR, { recursive: true });
   fs.mkdirSync(OG_ROLES_DIR, { recursive: true });
 
   const catalogEntries = [];
+  const subagentEntries = [];
   let ogCount = 0;
 
   for (const role of ROLES) {
@@ -1238,6 +1241,21 @@ function main() {
     const { fullMd, bodyOnly } = buildRoleMarkdown(role, ra, revision);
     fs.writeFileSync(path.join(ROLES_DIR, `${role.slug}.md`), fullMd);
     fs.writeFileSync(path.join(RES_ROLES_DIR, `${role.slug}.md`), bodyOnly);
+
+    const subagentDesc = `${role.name} (${group.shortLabel}): ${role.blurb}`;
+    const subagentMd = `---\nname: ${role.slug}\ndescription: ${JSON.stringify(subagentDesc)}\n---\n\n${bodyOnly.trim()}\n`;
+    fs.writeFileSync(path.join(SUBAGENTS_DIR, `${role.slug}.md`), subagentMd);
+    subagentEntries.push({
+      slug: role.slug,
+      code: role.code,
+      name: role.name,
+      group: role.group,
+      file: `${role.slug}.md`,
+      target_path: `.claude/agents/${role.slug}.md`,
+      url: `${SITE}/subagents/${role.slug}.md`,
+      body_url: `${SITE}/resources/roles/${role.slug}.md`,
+      library: `${SITE}/library/roles/${role.slug}`
+    });
 
     const html = buildRolePage(role, ra, chartData, revision);
     fs.writeFileSync(path.join(ROLES_DIR, `${role.slug}.html`), html);
@@ -1266,6 +1284,7 @@ function main() {
       page: `${SITE}/library/roles/${role.slug}`,
       md: `${SITE}/library/roles/${role.slug}.md`,
       body: `${SITE}/resources/roles/${role.slug}.md`,
+      subagent: `${SITE}/subagents/${role.slug}.md`,
       anchor_hook: role.anchorHook,
       characters: ra.template_telemetry.characters,
       active_rules: ra.template_telemetry.active_rules,
@@ -1292,15 +1311,26 @@ function main() {
   });
   ogCount++;
 
+  const subagentIndex = {
+    name: "AgentTune specialist subagent pack for Claude Code",
+    description: "25 MIT-licensed Claude Code subagent definitions. Save a file to .claude/agents/<slug>.md (project) or ~/.claude/agents/<slug>.md (personal) after reviewing with the user.",
+    license: "MIT",
+    count: subagentEntries.length,
+    hub: `${SITE}/library/roles/`,
+    subagents: subagentEntries
+  };
+  fs.writeFileSync(path.join(SUBAGENTS_DIR, "index.json"), JSON.stringify(subagentIndex, null, 2) + "\n");
+
   const catalog = {
     name: "AgentTune Specialist Roles Library",
     description: "25 MIT-licensed specialist role system prompts selected from a 72-role taxonomy across 9 domains, backed by AgentTune's empirical benchmarks and 25-model Atlas baselines.",
     protocol_version: 1,
-    version: "2026-12-02.1",
-    generated: "2026-12-02",
+    version: "2026-12-03.1",
+    generated: "2026-12-03",
     license: "MIT",
     site: SITE,
     hub: `${SITE}/library/roles/`,
+    subagents_json: `${SITE}/subagents/index.json`,
     taxonomy_json: `${SITE}/research/data/specialist-roles-taxonomy.json`,
     analysis_json: `${SITE}/research/data/specialist-roles-analysis.json`,
     count: catalogEntries.length,

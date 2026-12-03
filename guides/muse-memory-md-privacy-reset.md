@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/muse-memory-md-privacy-reset
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Meta Muse
 
 # Meta Muse Memory.md: privacy, training opt-out, and safe reset.

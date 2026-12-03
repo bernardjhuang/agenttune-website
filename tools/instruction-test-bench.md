@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/instruction-test-bench
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction test bench
 
@@ -11,15 +12,27 @@ See whether your custom instructions actually improve answers. Run the same prom
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/claude-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Set up a comparison
 
-Starter probeTask promptWhat should a good answer do?Model, version and settings (optional)Instructions being tested (optional)Included in your downloaded report.
+Starter probe
+
+Task prompt
+
+What should a good answer do?
+
+Model, version and settings (optional)
+
+Instructions being tested (optional)
+
+Included in your downloaded report.
 
 Copy task prompt
 
-Baseline answer — without the tested instructionsModified answer — with the tested instructionsCompare with hidden labels
+Baseline answer — without the tested instructions
+
+Modified answer — with the tested instructions
+
+Compare with hidden labels
 
 ## Response A
 
@@ -27,7 +40,11 @@ Baseline answer — without the tested instructionsModified answer — with the 
 
 Which response better meets your criterion? Choose before revealing the labels.
 
-Prefer APrefer BTie
+Prefer A
+
+Prefer B
+
+Tie
 
 Start another trial
 
@@ -37,9 +54,13 @@ Prepare rated trials report
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

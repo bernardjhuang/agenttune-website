@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/claude-code-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Claude Code
 
 # How to change Claude Code's personality.

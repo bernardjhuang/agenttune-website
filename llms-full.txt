@@ -237,8 +237,14 @@ Open Claude’s Settings → General → Instructions for Claude and add this bl
 ### Claude · project instructions
 Open a Claude project and add this block to its instructions. Choose Fable 5.1 or Opus 5.5 in Claude where available, then start a project chat. Claude setup guide →
 
+### Claude Code · CLAUDE.md
+Merge this bounded section into your project’s CLAUDE.md or personal ~/.claude/CLAUDE.md, preserving existing build, test, and repository rules. Claude Code setup guide →
+
 ### Claude Code · output style
 Save this as ~/.claude/output-styles/agenttune.md and select it with /output-style. If that file exists, preserve its header and other instructions; update only the marked AgentTune block. The header keeps Claude Code’s coding instructions enabled. Claude Code setup guide →
+
+### Claude Code · subagent
+Save this file in .claude/agents/agenttune.md (or browse 25 role-specific subagents on Specialist Roles →), preserving existing project agents.
 
 ### Grok · chat or Bot
 Paste this in a new Grok chat, or add it to your Grok Bot’s Description alongside its job. Select Grok 4.7 wherever your app offers it; a prompt cannot switch models. Grok Bot setup guide →
@@ -246,11 +252,14 @@ Paste this in a new Grok chat, or add it to your Grok Bot’s Description alongs
 ### Cursor · project rule
 Save this in .cursor/rules/agenttune.mdc. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.
 
+### Windsurf · workspace rule
+Save or merge this section in .windsurf/rules/agenttune.md alongside existing workspace rules. Coding rules matrix →
+
 ### GitHub Copilot · repository instructions
 Append this section to .github/copilot-instructions.md, preserving existing repository instructions. Use preferences appropriate for everyone sharing this project.
 
 ### Gemini · Gem instructions
-Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem.
+Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem. Gemini setup guide →
 
 ### Gemini CLI · GEMINI.md
 Append this section to your project’s GEMINI.md or personal ~/.gemini/GEMINI.md. Preserve existing instructions and reload the context.
@@ -262,10 +271,10 @@ Add this block to your Hermes persona alongside its role. Preserve existing inst
 Add this section to the workspace’s AGENTS.md. Keep existing identity, permissions, and task instructions.
 
 ### API · instruction text
-Send this text using OpenAI Responses instructions, Anthropic’s system field, or a Grok system message. Set the model ID separately. Include the instructions on each request where needed; this is prompt text, not a complete API request.
+Send this text using OpenAI Responses instructions, Anthropic’s system field, Gemini systemInstruction, or an OpenRouter system message. Set the model ID separately; this is prompt text, not a complete API request.
 
 ### MCP · connect AgentTune
-Run this setup command in Claude Code. For other MCP clients, add https://agent-tune.com/mcp as a remote server. Then ask your agent to find and apply your tuning. This copies a connector command, not your selected tuning.
+Run the Claude Code command below, or add {"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}} in Cursor (.cursor/mcp.json) or Claude Desktop, or run codex mcp add agenttune --url https://agent-tune.com/mcp. MCP setup guide →
 
 ## All 25 Specialist Role Template Bodies (MIT)
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · MCP & Agent-First
 
 # AgentTune MCP & portable AI preferences across every agent.

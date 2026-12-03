@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples (Box 1 + Box 2).

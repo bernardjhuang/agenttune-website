@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/gpt-sol
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · OpenAI
 
 # GPT Sol personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Most often ISTJ (60% clear, 34% on the ISTJ/INTJ border, 6% INTJ)
 
+·
+
 60% clear ISTJ · 34% border/tie · 6% other
 
 > **Chart — GPT Sol (6.2-sol): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for GPT-6.2 Sol. E (Extravert) vs I (Introvert): leans I by 1.9 (0% tied); S (Sensing) vs N (Intuition): leans S by 0.8 (34% tied); F (Feeling) vs T (Thinking): leans T by 5.1 (0% tied); P (Perceiving) vs J (Judging): leans J by 8.2 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, GPT-6.2 Sol tested as clear ISTJ 30 times (60%), sat right
 
 **What this measures:** Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ GPT-6.2 Sol tested as Steady in 49 of 50 runs (98%) with 1 S/C tie (2%) and low 
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All four versions tested Secure; GPT-6.2 Sol sits closer to the 4.00 boundary (3
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (Investigator, 15.6) won clearly in 33 of 50 runs (66%), followed closely
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, GPT-6.2 Sol balances Openness (44.0) and Agreeabl
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ GPT-6.2 Sol scores 4.80 out of 5.00 on Honesty-Humility and 4.72 out of 5.00 on 
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Research · Personality Atlas · Open-Weight Cohort
 
 # What personality types do open-weight AI models test as across 12 families?
@@ -119,18 +118,18 @@ No open-weight family achieves 0/3 AI cadence on our behavior checks: Qwen 4 Max
 
 Individual Open-Weight Cohort (12 Families) family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
-[Mistral LargeMistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
-[Qwen MaxQwen · qwen4-max · Moderate](https://agent-tune.com/models/qwen-max)
-[KimiMoonshot AI · kimi-k3.1-pro · Moderate](https://agent-tune.com/models/kimi)
-[GLMZhipu · glm-5.3 · Moderate](https://agent-tune.com/models/glm)
-[GemmaGoogle · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
-[LlamaMeta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
-[DeepSeek FlashDeepSeek · v4.1-flash-1017 · Variable](https://agent-tune.com/models/deepseek-flash)
-[Qwen CoderQwen · qwen3-coder-next · Variable](https://agent-tune.com/models/qwen-coder)
-[MiniMaxMiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
-[NemotronNVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
-[DeepSeek ProDeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
-[Cohere CommandCohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
+[Mistral Large · Mistral · large-2512 · Variable](https://agent-tune.com/models/mistral-large)
+[Qwen Max · Qwen · qwen4-max · Moderate](https://agent-tune.com/models/qwen-max)
+[Kimi · Moonshot AI · kimi-k3.1-pro · Moderate](https://agent-tune.com/models/kimi)
+[GLM · Zhipu · glm-5.3 · Moderate](https://agent-tune.com/models/glm)
+[Gemma · Google · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
+[Llama · Meta · 4-maverick · Moderate](https://agent-tune.com/models/llama)
+[DeepSeek Flash · DeepSeek · v4.1-flash-1017 · Variable](https://agent-tune.com/models/deepseek-flash)
+[Qwen Coder · Qwen · qwen3-coder-next · Variable](https://agent-tune.com/models/qwen-coder)
+[MiniMax · MiniMax · m3.1-flash · Moderate](https://agent-tune.com/models/minimax)
+[Nemotron · NVIDIA · 3.5-super-vl · Variable](https://agent-tune.com/models/nemotron)
+[DeepSeek Pro · DeepSeek · v4-pro-0813 · Variable](https://agent-tune.com/models/deepseek-pro)
+[Cohere Command · Cohere · command-a · Very steady](https://agent-tune.com/models/cohere-command)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Open-weight system prompt templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
@@ -277,4 +276,4 @@ Huang, B. (2026). What personality types do open-weight AI models test as across
 [Study 12 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [System vs. User Persona Precedence →](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

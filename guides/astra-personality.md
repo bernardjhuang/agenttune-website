@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/astra-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · GPT-6 Astra
 
 # How to give GPT-6 Astra a personality.

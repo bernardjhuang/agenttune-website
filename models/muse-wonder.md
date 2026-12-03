@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/muse-wonder
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Meta
 
 # Muse Wonder personality: test results and how to tune it.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### 98% clear INTJ (49 of 50; 2% on Thinking/Feeling border)
 
+·
+
 98% clear INTJ · 2% border/tie
 
 > **Chart — Muse Wonder (muse-wonder): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Muse Wonder. E (Extravert) vs I (Introvert): leans I by 10.9 (0% tied); S (Sensing) vs N (Intuition): leans N by 6.5 (0% tied); F (Feeling) vs T (Thinking): leans T by 4.3 (2% tied); P (Perceiving) vs J (Judging): leans J by 11.9 (0% tied).
@@ -37,7 +38,13 @@ Muse Wonder tested as clear INTJ in 49 of 50 runs (98%), with only 1 run (2%) ti
 
 **What this measures:** Measures four preference pairs (like Introverted vs. Extraverted) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Muse Wonder tied between Steady (17.6) and Conscientious (17.0) in 28 of 50 runs
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Muse Wonder scored in the Secure quadrant (2.76 anxiety, 2.65 avoidance), though
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (Investigator, 16.7) won clearly in 25 of 50 runs (50%), followed closely
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Muse Wonder sits right against the 50-point ceili
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Muse Wonder posts 4.91 out of 5.00 on Honesty-Humility and 4.90 on Conscientious
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

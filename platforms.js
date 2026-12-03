@@ -9,25 +9,33 @@
       note: "Shape Muse's everyday communication with a small, editable set of preferences.",
       rules: ["Keep everyday replies easy to act on, with a clear next step when useful.", "Treat these as communication preferences; keep existing task permissions and boundaries intact."] },
     { id: "astra-6", name: "Astra 6", fullName: "GPT-6 Astra (Astra 6)", preferred: "codex-cli",
-      targets: ["codex-cli", "chatgpt-projects", "chatgpt-custom", "cursor", "api", "anywhere", "mcp", "hermes", "openclaw"],
+      targets: ["codex-cli", "chatgpt-projects", "chatgpt-custom", "cursor", "windsurf", "api", "anywhere", "mcp", "hermes", "openclaw"],
       note: "Give Astra 6 a clear outcome and room to follow through on the work you've authorized.",
       rules: ["Follow through on the authorized task. Ask only when an unresolved detail materially changes scope, correctness, or permission.", "Lead with the result. Use plain prose and only as much structure and verification as the task needs."] },
     { id: "sol-6", name: "Sol 6", fullName: "GPT-6 Sol (Sol 6)", preferred: "codex-cli",
-      targets: ["codex-cli", "chatgpt-projects", "chatgpt-custom", "cursor", "api", "anywhere", "mcp", "hermes", "openclaw"],
+      targets: ["codex-cli", "chatgpt-projects", "chatgpt-custom", "cursor", "windsurf", "api", "anywhere", "mcp", "hermes", "openclaw"],
       note: "Give Sol 6 the goal, constraints, and expected deliverable in a compact brief.",
       rules: ["Use the stated goal, constraints, and deliverable to guide the work. Ask about material gaps.", "Keep the answer proportionate to the task; include useful evidence and the next action when needed."] },
     { id: "fable-5-1", name: "Fable 5.1", fullName: "Claude Fable 5.1", preferred: "claude-ai",
-      targets: ["claude-personal", "claude-ai", "claude-code", "cursor", "api", "anywhere", "mcp", "hermes", "openclaw"],
+      targets: ["claude-personal", "claude-ai", "claude-md", "claude-code", "claude-subagent", "cursor", "windsurf", "api", "anywhere", "mcp", "hermes", "openclaw"],
       note: "Give Fable 5.1 explicit scope and an output format; request checkpoints for longer work.",
       rules: ["Honor the requested scope and output format. Use supplied examples and context to resolve ambiguity.", "For longer tasks, give brief updates at meaningful checkpoints. Finish with the result, verification, and any unresolved issue."] },
     { id: "opus-5-5", name: "Opus 5.5", fullName: "Claude Opus 5.5", preferred: "claude-ai",
-      targets: ["claude-personal", "claude-ai", "claude-code", "cursor", "api", "anywhere", "mcp", "hermes", "openclaw"],
+      targets: ["claude-personal", "claude-ai", "claude-md", "claude-code", "claude-subagent", "cursor", "windsurf", "api", "anywhere", "mcp", "hermes", "openclaw"],
       note: "Set the scope and desired depth for Opus 5.5, then let the tuning shape delivery.",
       rules: ["Follow the requested scope and output format. State reasonable assumptions when they affect the result.", "Keep detail proportionate to the decision; include supporting evidence and unresolved uncertainty when relevant."] },
+    { id: "gemini-neon", name: "Gemini Neon", fullName: "Gemini 4 Neon", preferred: "gemini-gems",
+      targets: ["gemini-gems", "gemini-code-assist", "cursor", "windsurf", "api", "anywhere", "mcp", "openclaw"],
+      note: "Cap high-reasoning verbosity explicitly on Gemini 4 Neon and strip warm-up filler.",
+      rules: ["Keep final answers concise even when using high reasoning effort internally; skip introductory filler.", "Lead with concrete facts, tradeoffs, and the recommended next action."] },
     { id: "grok-4-7", name: "Grok 4.7", fullName: "Grok 4.7", preferred: "grok",
-      targets: ["grok", "cursor", "api", "anywhere", "mcp", "hermes", "openclaw"],
+      targets: ["grok", "cursor", "windsurf", "api", "anywhere", "mcp", "hermes", "openclaw"],
       note: "Give Grok 4.7 a concrete task and the evidence you expect in the answer.",
-      rules: ["Distinguish verified facts from inferences and unresolved uncertainty. Cite sources when the task calls for verification.", "Stay within the requested scope, check the result, and summarize the outcome concisely."] }
+      rules: ["Distinguish verified facts from inferences and unresolved uncertainty. Cite sources when the task calls for verification.", "Stay within the requested scope, check the result, and summarize the outcome concisely."] },
+    { id: "deepseek-v4", name: "DeepSeek V4", fullName: "DeepSeek V4 Pro", preferred: "anywhere",
+      targets: ["anywhere", "codex-cli", "claude-md", "cursor", "windsurf", "api", "mcp", "openclaw"],
+      note: "Anchor DeepSeek V4 Pro with numbered Markdown checklists to hold format across long threads.",
+      rules: ["Follow numbered output checklists strictly and keep reasoning scratchpads separate from final prose.", "Verify edge cases and state material uncertainty before concluding."] }
   ];
 
   const destinations = [
@@ -45,16 +53,22 @@
       steps: 'Open Claude’s <strong>Settings → General → Instructions for Claude</strong> and add this block. Review it alongside existing preferences. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Official personalization guide →</a>' },
     { id: "claude-ai", name: "Claude · project instructions", sub: "Preferences for one project.", badge: "Project",
       steps: 'Open a Claude project and add this block to its instructions. Choose Fable 5.1 or Opus 5.5 in Claude where available, then start a project chat. <a href="/guides/claude-personality">Claude setup guide →</a>' },
+    { id: "claude-md", name: "Claude Code · CLAUDE.md", sub: "An appendable CLAUDE.md section.", badge: "Coding",
+      steps: 'Merge this bounded section into your project’s <code>CLAUDE.md</code> or personal <code>~/.claude/CLAUDE.md</code>, preserving existing build, test, and repository rules. <a href="/guides/claude-code-personality">Claude Code setup guide →</a>' },
     { id: "claude-code", name: "Claude Code · output style", sub: "A reusable communication style.", badge: "Coding",
       steps: 'Save this as <code>~/.claude/output-styles/agenttune.md</code> and select it with <code>/output-style</code>. If that file exists, preserve its header and other instructions; update only the marked AgentTune block. The header keeps Claude Code’s coding instructions enabled. <a href="/guides/claude-code-personality">Claude Code setup guide →</a>' },
+    { id: "claude-subagent", name: "Claude Code · subagent", sub: ".claude/agents/agenttune.md", badge: "Coding",
+      steps: 'Save this file in <code>.claude/agents/agenttune.md</code> (or browse 25 role-specific subagents on <a href="/library/roles/">Specialist Roles →</a>), preserving existing project agents.' },
     { id: "grok", name: "Grok · chat or Bot", sub: "A chat prompt or reusable Bot description.", badge: "Chat",
       steps: 'Paste this in a new Grok chat, or add it to your Grok Bot’s Description alongside its job. Select Grok 4.7 wherever your app offers it; a prompt cannot switch models. <a href="/guides/grokbot-personality">Grok Bot setup guide →</a>' },
     { id: "cursor", name: "Cursor · project rule", sub: ".cursor/rules/agenttune.mdc", badge: "Coding",
       steps: 'Save this in <code>.cursor/rules/agenttune.mdc</code>. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.' },
+    { id: "windsurf", name: "Windsurf · workspace rule", sub: ".windsurf/rules/agenttune.md", badge: "Coding",
+      steps: 'Save or merge this section in <code>.windsurf/rules/agenttune.md</code> alongside existing workspace rules. <a href="/guides/ai-coding-agent-rules-files-matrix">Coding rules matrix →</a>' },
     { id: "copilot", name: "GitHub Copilot · repository instructions", sub: ".github/copilot-instructions.md", badge: "Coding",
       steps: 'Append this section to <code>.github/copilot-instructions.md</code>, preserving existing repository instructions. Use preferences appropriate for everyone sharing this project.' },
     { id: "gemini-gems", name: "Gemini · Gem instructions", sub: "A reusable Gem.", badge: "Personal",
-      steps: 'Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem.' },
+      steps: 'Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem. <a href="/guides/gemini-personality">Gemini setup guide →</a>' },
     { id: "gemini-code-assist", name: "Gemini CLI · GEMINI.md", sub: "A Markdown communication section.", badge: "Coding",
       steps: 'Append this section to your project’s <code>GEMINI.md</code> or personal <code>~/.gemini/GEMINI.md</code>. Preserve existing instructions and reload the context.' },
     { id: "hermes", name: "Hermes · persona", sub: "Communication preferences for your persona.", badge: "Agent",
@@ -62,18 +76,18 @@
     { id: "openclaw", name: "OpenClaw · AGENTS.md", sub: "An appendable workspace section.", badge: "Agent",
       steps: 'Add this section to the workspace’s <code>AGENTS.md</code>. Keep existing identity, permissions, and task instructions.' },
     { id: "api", name: "API · instruction text", sub: "Use your provider’s instruction field.", badge: "Developer",
-      steps: 'Send this text using OpenAI Responses <code>instructions</code>, Anthropic’s <code>system</code> field, or a Grok system message. Set the model ID separately. Include the instructions on each request where needed; this is prompt text, not a complete API request.' },
-    { id: "mcp", name: "MCP · connect AgentTune", sub: "Fetch tunings with tools.", badge: "Connector",
-      steps: 'Run this setup command in Claude Code. For other MCP clients, add <code>https://agent-tune.com/mcp</code> as a remote server. Then ask your agent to find and apply your tuning. This copies a connector command, not your selected tuning.' }
+      steps: 'Send this text using OpenAI Responses <code>instructions</code>, Anthropic’s <code>system</code> field, Gemini <code>systemInstruction</code>, or an OpenRouter system message. Set the model ID separately; this is prompt text, not a complete API request.' },
+    { id: "mcp", name: "MCP · connect AgentTune", sub: "15 tools + prompts & URI resources.", badge: "Connector",
+      steps: 'Run the Claude Code command below, or add <code>{"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}}</code> in Cursor (<code>.cursor/mcp.json</code>) or Claude Desktop, or run <code>codex mcp add agenttune --url https://agent-tune.com/mcp</code>. <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP setup guide →</a>' }
   ];
   const apps = [
-    {id:'any', name:'Any chat', targets:['anywhere'], models:['any']},
+    {id:'any', name:'Any chat', targets:['anywhere'], models:['any','deepseek-v4']},
     {id:'chatgpt', name:'ChatGPT', targets:['chatgpt-custom','chatgpt-projects','anywhere'], models:['any','astra-6','sol-6']},
     {id:'claude', name:'Claude', targets:['claude-personal','claude-ai','anywhere'], models:['any','fable-5-1','opus-5-5']},
     {id:'muse', name:'Meta Muse', targets:['muse','anywhere'], models:['any','muse']},
-    {id:'coding', name:'Coding assistant', targets:['codex-cli','claude-code','cursor','copilot','gemini-code-assist','hermes','openclaw'], models:models.map(m=>m.id)},
+    {id:'coding', name:'Coding assistant', targets:['claude-md','codex-cli','claude-code','claude-subagent','cursor','windsurf','copilot','gemini-code-assist','hermes','openclaw'], models:models.map(m=>m.id)},
     {id:'grok', name:'Grok', targets:['grok','anywhere'], models:['any','grok-4-7']},
-    {id:'gemini', name:'Gemini', targets:['gemini-gems','anywhere'], models:['any']},
+    {id:'gemini', name:'Gemini', targets:['gemini-gems','gemini-code-assist','anywhere'], models:['any','gemini-neon']},
     {id:'api', name:'API or MCP', targets:['api','mcp'], models:models.map(m=>m.id)}
   ];
   const sources = {
@@ -93,5 +107,5 @@ const fileDestinations=[
 {id:'codex',name:'Codex · AGENTS.md',filename:'AGENTS.md',help:'Merge into AGENTS.md at the intended scope. A project file and personal instructions have different reach.'},
 {id:'api',name:'API · JSON instruction payload',filename:'instructions.json',help:'Generic JSON with an instructions field. Adapt to your provider’s documented request schema; this is not a complete API request.'}
 ];
-  return {version:'2026-09-25.1', reviewed:'2026-09-25', apps, models, destinations, fileDestinations, sources};
+  return {version:'2026-12-03.1', reviewed:'2026-12-03', apps, models, destinations, fileDestinations, sources};
 });

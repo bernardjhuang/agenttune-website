@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/ai-personality-glossary
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · reference
 
 # An AI personality glossary.

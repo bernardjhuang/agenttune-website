@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Notion AI
 
 # Notion AI custom instructions and workspace agent persona templates.

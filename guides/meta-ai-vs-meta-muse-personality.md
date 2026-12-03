@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Meta AI & Meta Muse
 
 # How to change Meta AI’s personality (vs. Meta Muse).

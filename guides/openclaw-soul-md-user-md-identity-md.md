@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide & Builder · OpenClaw
 
 # OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.
@@ -14,8 +13,6 @@ By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-
 Pick an archetype, customize your agent name and working context, and switch between `SOUL.md`, `IDENTITY.md`, and `USER.md` to copy or download each file locally (everything runs in your browser tab):
 
 Loading interactive OpenClaw builder…
-
-Enable JavaScript to use the interactive 3-file builder, or copy the three starter files below.
 
 ## How SOUL.md, IDENTITY.md, USER.md, and AGENTS.md divide responsibility.
 

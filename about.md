@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/about
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 About AgentTune · Open AI Psychology & Preferences
 
 # Why we measure how AI models behave—and give away every rule block for free.

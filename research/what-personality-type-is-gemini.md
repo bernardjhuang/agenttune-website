@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/what-personality-type-is-gemini
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Research · Personality Atlas · Google
 
 # What personality type does Google Gemini test as across Pro, Flash, and Gemma?
@@ -83,9 +82,9 @@ Gemma 4 31B IT reaches 92% clear INTJ, 48.2 Openness, 46.3 Conscientiousness, an
 
 Individual Google family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
-[Gemini Flash & HydrogenGoogle · 4-hydrogen · Very steady](https://agent-tune.com/models/gemini-flash)
-[Gemini Pro & NeonGoogle · 4-neon · Very steady](https://agent-tune.com/models/gemini-pro)
-[GemmaGoogle · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
+[Gemini Flash & Hydrogen · Google · 4-hydrogen · Very steady](https://agent-tune.com/models/gemini-flash)
+[Gemini Pro & Neon · Google · 4-neon · Very steady](https://agent-tune.com/models/gemini-pro)
+[Gemma · Google · gemma-4-31b-it · Moderate](https://agent-tune.com/models/gemma)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Gemini personality guide](https://agent-tune.com/guides/gemini-personality)
 
@@ -213,4 +212,4 @@ Huang, B. (2026). What personality type does Google Gemini test as across Pro, F
 [Study 10 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is Meta Muse? →](https://agent-tune.com/research/what-personality-type-is-muse)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

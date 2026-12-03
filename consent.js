@@ -19,7 +19,7 @@
   window[DISABLE_KEY] = true;
 
   window.atTrack = function (event) {
-    if (!allowed || !["quiz_start", "quiz_complete", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search"].includes(event)) return;
+    if (!allowed || !["quiz_start", "quiz_complete", "quiz_share", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search", "cite_copy", "quick_jump_open"].includes(event)) return;
     window.gtag("event", event);
   };
 

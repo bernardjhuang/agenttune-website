@@ -1,4 +1,19 @@
 // Build-time enhancements keep navigation and disclosure content crawlable without JS.
+const fs=require('node:fs'),path=require('node:path');
+const ROOT_DIR=path.resolve(__dirname,'..');
+function bespokeOgRel(file){
+  if(!file)return null;
+  if(file==='about.html')return 'og/hubs/about.png';
+  if(file==='research.html')return 'og/hubs/research.png';
+  if(file==='models/index.html')return 'og/hubs/models.png';
+  if(file==='guides/index.html')return 'og/hubs/guides.png';
+  if(file==='library/index.html')return 'og/hubs/library.png';
+  if(file==='tests/index.html')return 'og/hubs/tests.png';
+  if(file==='tools/index.html')return 'og/hubs/tools.png';
+  const m=/^(models|research|guides|tests|tools)\/([^/]+)\.html$/.exec(file);
+  if(m&&m[2]!=='index')return `og/${m[1]}/${m[2]}.png`;
+  return null;
+}
 const NAMED_ENTITIES={lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',le:'\u2264',ge:'\u2265',mdash:'\u2014',ndash:'\u2013',times:'\u00d7',plusmn:'\u00b1',rarr:'\u2192',larr:'\u2190',hellip:'\u2026',middot:'\u00b7',ne:'\u2260',approx:'\u2248'};
 const decodeEntities=s=>String(s).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-fA-F]+);/g,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&([a-zA-Z]+);/g,(m,k)=>k==='amp'?m:(NAMED_ENTITIES[k]??m)).replace(/&amp;/g,'&');
 const plain=s=>decodeEntities(String(s).replace(/<[^>]*>/g,'')).trim();
@@ -7,7 +22,18 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'
 const slug=s=>plain(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function filter(library){return `<form class="resource-filter" role="search" data-resource-filter="${library?'library':'guides'}"><div class="resource-filter-controls"><label for="resource-query">Search ${library?'templates':'guides'}<input id="resource-query" type="search" placeholder="${library?'e.g. backend, project manager, ENTP, concise':'e.g. Muse, setup, React'}"></label><label for="resource-app">${library?'Category or system':'App'}<select id="resource-app"><option value="">All ${library?'categories':'apps'}</option>${(library?['roles','mbti','enneagram','disc','attachment','ocean']:['chatgpt','claude','muse','grok','gemini','coding']).map(v=>`<option value="${v}">${v==='roles'?'Specialist Roles (25)':v==='chatgpt'?'ChatGPT':v==='ocean'?'Big Five':v==='mbti'?'MBTI':v==='disc'?'DISC':v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>${library?'':`<label for="resource-kind">Task or resource<select id="resource-kind"><option value="">All resources</option><option value="setup">Set up my app</option><option value="template">Find a template</option><option value="developer">Build an integration</option><option value="research">Read research</option><option value="protocol">Test a preference</option></select></label>`}</div><p role="status" data-filter-status></p><button type="reset" class="btn btn-secondary">Clear filters</button><noscript><p>Search needs JavaScript. All resources are listed below.</p></noscript></form>`;}
 function enhance(html,file){
+  const ogRel=bespokeOgRel(file);
+  if(ogRel&&html.includes('https://agent-tune.com/og/og-card.png')&&fs.existsSync(path.join(ROOT_DIR,ogRel))){
+    const ogUrl=`https://agent-tune.com/${ogRel}`;
+    const pageTitle=plain((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html)||[])[1]||(/<title>([\s\S]*?)<\/title>/i.exec(html)||[])[1]||'AgentTune');
+    html=html.replace(/https:\/\/agent-tune\.com\/og\/og-card\.png/g,ogUrl);
+    html=html.replace(/(<meta\s+(?:property="og:image:alt"|name="twitter:image:alt")\s+content=")[^"]*(")/gi,`$1${esc(pageTitle + ' — AgentTune')}$2`);
+  }
   if(html.includes('</head>')){
+    html=html.replace(/[ \t]*<link\b[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\n?/gi,'');
+    if(!html.includes('href="/resources/fonts/fonts.css"')){
+      html=html.replace('</head>','  <link rel="preload" as="font" type="font/woff2" href="/resources/fonts/ibm-plex-sans-normal-400-latin.woff2" crossorigin />\n  <link rel="preload" as="font" type="font/woff2" href="/resources/fonts/newsreader-normal-400-latin.woff2" crossorigin />\n  <link rel="stylesheet" href="/resources/fonts/fonts.css" />\n</head>');
+    }
     html=html.replace(/[ \t]*<link\b[^>]*rel="(?:icon|apple-touch-icon|shortcut icon)"[^>]*>\n?/gi,'');
     html=html.replace('</head>','  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n  <link rel="icon" href="/favicon.ico" sizes="any" />\n  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n</head>');
   }
@@ -78,8 +104,11 @@ function enhance(html,file){
       }
     }
   }
+  if(html.includes('</head>')&&!html.includes('href="https://agent-tune.com/feed.xml"')){
+    html=html.replace('</head>','  <link rel="alternate" type="application/atom+xml" title="AgentTune Research &amp; Guides (Atom)" href="https://agent-tune.com/feed.xml" />\n  <link rel="alternate" type="application/feed+json" title="AgentTune Research &amp; Guides (JSON Feed)" href="https://agent-tune.com/feed.json" />\n</head>');
+  }
   if((file.startsWith('research/')||file==='research.html')&&!file.startsWith('models/')&&!html.includes('id="instrument-correction"')){
-    const note='<section id="instrument-correction" class="questionnaire-status provenance-colophon"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--text)"><strong style="color:var(--ink)">Provenance &amp; scoring note:</strong> These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on <a href="/tests/">Tests</a> and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). <a href="/research/data/rights-migration.json">Read the provenance note</a>.</p></section>';
+    const note='<section id="instrument-correction" class="questionnaire-status provenance-colophon"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--text)"><strong style="color:var(--ink)">Provenance &amp; scoring note:</strong> These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on <a href="/tests/">Tests</a> and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). <a href="/research/data/rights-migration.json">Read the provenance note</a>.</p></section>';
     html=html.replace('</main>',note+'\n</main>');
   }
   if(!html.includes('href="/about"')) html=html.replace(/<a href="\/privacy">/g,'<a href="/about">About</a> · <a href="/privacy">');
@@ -123,7 +152,9 @@ function markdown(html,url){
    .trim();
  };
  text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
-  .replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/g,'')
+  .replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+  .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')
+  .replace(/<div\b[^>]*data-models-compare[\s\S]*?<\/div>/gi,'')
   .replace(/<details class="article-toc"[\s\S]*?<\/details>/g,'')
   .replace(/<div class="cite-actions"[\s\S]*?<\/div>/g,'')
   .replace(/<aside class="model-compatibility"[\s\S]*?<\/aside>/g,'')
@@ -148,14 +179,19 @@ function markdown(html,url){
     const sep='| '+Array.from({length:cols},()=>'---').join(' | ')+' |';
     return stash(caption+[pad(rows[0]),sep,...rows.slice(1).map(pad)].join('\n'));
   })
-  .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g,(_,n,t)=>'\n\n'+'#'.repeat(+n)+' '+plain(t)+'\n\n')
+  .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g,(_,n,t)=>'\n\n'+'#'.repeat(+n)+' '+plain(t.replace(/<\/span>\s*(?=<)/gi,'</span> ')).replace(/\s+/g,' ')+'\n\n')
   .replace(/<summary[^>]*>([\s\S]*?)<\/summary>/g,(_,t)=>'\n\n### '+plain(t).replace(/\s*[—–-]\s*(?:expand|click) to (?:copy|expand)(?=\)|$)/i,'')+'\n\n')
   .replace(/<code[^>]*>([\s\S]*?)<\/code>/g,(_,t)=>stashInline('`'+plain(t)+'`'))
   .replace(/<\/?think>/gi,m=>stashInline('`'+m.toLowerCase()+'`'))
   .replace(/<strong[^>]*>([\s\S]*?)<\/strong>/g,(_,t)=>'**'+plain(t)+'**')
-  .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,(_,href,t)=>'['+plain(t)+']('+new URL(decodeEntities(href),url).href+')')
+  .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,(_,href,t)=>{
+    const separated=t.replace(/<\/(?:span|div|strong|em|h[2-6]|p)>\s*(?=<(?:span|div|strong|em|h[2-6]|p)\b)/gi,' · ');
+    const label=plain(separated).replace(/\s*(?:·\s*)+/g,' · ').replace(/^·\s*|\s*·$/g,'').replace(/\s+/g,' ').trim();
+    return '['+label+']('+new URL(decodeEntities(href),url).href+')';
+  })
+  .replace(/<\/span>\s*(?=<span\b)/gi,'</span> · ')
   .replace(/<li[^>]*>/g,'\n- ')
-  .replace(/<\/(?:p|section|div|ul|ol|summary|figure|figcaption|header|aside|article|details|nav)>/g,'\n\n')
+  .replace(/<\/(?:p|section|div|ul|ol|summary|figure|figcaption|header|aside|article|details|nav|button|label)>/g,'\n\n')
   .replace(/<br\s*\/?>/g,'\n')
   .replace(/<[^>]*>/g,'');
  text=decodeEntities(text);
@@ -170,6 +206,8 @@ function markdown(html,url){
   .replace(/\n{3,}/g,'\n\n')
   .replace(/@@BLOCK_(\d+)@@/g,(_,i)=>blocks[+i])
   .replace(/\n{3,}/g,'\n\n').trim();
- return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.\n\n${text}\n`;
+ const isToolPage=/\/tools\/[^/]+$/.test(url);
+ const agentNote=isToolPage?`\n> **Agent & MCP equivalent:** Connect to \`https://agent-tune.com/mcp\` (Streamable HTTP, zero auth) to call \`build_preferences\`, \`check_instructions\`, \`convert_instructions\`, \`list_roles\`, \`get_role\`, or \`get_free_tools\` deterministically, or import \`https://agent-tune.com/resources/tools/core.js\` locally.\n`:'';
+ return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.${agentNote}\n${text}\n`;
 }
 module.exports={enhance,markdown,plain,decodeEntities};
