@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide & Builder · NotebookLM
 
 # NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.
@@ -14,8 +13,6 @@ By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-t
 Pick your briefing format, listener level, and host tone—plus an optional priority question—to generate a clean prompt for **Studio → Audio Overview → Customize**:
 
 Loading interactive NotebookLM prompt builder…
-
-Enable JavaScript to use the interactive builder, or copy any of the 4 Audio Overview prompts below.
 
 ## Four proven Audio Overview prompt templates (plus Notebook chat rules).
 

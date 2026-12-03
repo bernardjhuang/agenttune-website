@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/reproduce-ai-personality-research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Developer guide · reproducibility
 
 # How to reproduce AgentTune’s AI self-report research

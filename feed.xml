@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AgentTune — Empirical AI Psychology &amp; Tuning Guides</title>
+  <subtitle>Primary-source AI personality studies across 25 model families and step-by-step instruction guides.</subtitle>
+  <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
+  <id>https://agent-tune.com/</id>
+  <updated>2026-12-03T12:00:00Z</updated>
+  <author>
+    <name>Bernard Huang</name>
+    <uri>https://agent-tune.com/about</uri>
+  </author>
+  <entry>
+    <title>CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot &amp; Windsurf</title>
+    <link href="https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix</id>
+    <published>2026-11-16T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Compare CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, copilot-instructions.md, GEMINI.md, Windsurf, and Cline: paths, frontmatter, limits, and templates.</summary>
+  </entry>
+  <entry>
+    <title>AI Custom Instructions Character Limits &amp; Templates (2026)</title>
+    <link href="https://agent-tune.com/guides/ai-custom-instructions-character-limits" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-custom-instructions-character-limits.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-custom-instructions-character-limits</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Compare character and byte limits across ChatGPT, Custom GPTs, Claude, Codex AGENTS.md, Perplexity, Gemini, and Meta Muse—with copy-paste templates.</summary>
+  </entry>
+  <entry>
+    <title>Why AI Ignores Custom Instructions: Precedence &amp; Overrides</title>
+    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-instruction-precedence-overrides.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-instruction-precedence-overrides</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex &amp; Meta Muse—plus how to fix it.</summary>
+  </entry>
+  <entry>
+    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
+    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-personality-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
+  </entry>
+  <entry>
+    <title>GPT-6.2 Astra &amp; Pro Personality: ChatGPT &amp; AGENTS.md Setup</title>
+    <link href="https://agent-tune.com/guides/astra-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/astra-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/astra-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change GPT-6.2 Astra and GPT-6 Pro&apos;s personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT Custom Instructions for All 16 MBTI Types (Copy-Paste)</title>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Copy-paste ChatGPT Custom Instructions for all 16 MBTI types (INTJ to ESFP), each sized under the 1,500-character limit and ready to edit.</summary>
+  </entry>
+  <entry>
+    <title>20 ChatGPT Custom Instructions Examples (Box 1 + Box 2)</title>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-examples</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>20 copy-paste ChatGPT Custom Instructions (Box 1 + Box 2 pairs under 1,500 chars) by role—plus 3 scoped ChatGPT Project templates and .md downloads.</summary>
+  </entry>
+  <entry>
+    <title>How to Change ChatGPT&apos;s Personality: Settings, Prompts &amp; Voices</title>
+    <link href="https://agent-tune.com/guides/chatgpt-personality-settings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-personality-settings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-personality-settings</id>
+    <published>2026-11-16T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change ChatGPT&apos;s personality in Settings → Personalization: presets, Warmth sliders, 3 copy-paste Custom Instructions, and all 9 Voice Mode voices.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code Personality: /output-style &amp; CLAUDE.md Guide</title>
+    <link href="https://agent-tune.com/guides/claude-code-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-code-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-code-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Customize Claude Code&apos;s personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Claude&apos;s Personality: 7 Copy-Paste Prompts</title>
+    <link href="https://agent-tune.com/guides/claude-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-personality</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Claude&apos;s personality on web, desktop, and mobile: exact Personal Preferences paths, 7 copy-paste prompts, Project templates &amp; Nov 2026 test data.</summary>
+  </entry>
+  <entry>
+    <title>Claude Styles Moved to Skills: How to Migrate (2026 Guide)</title>
+    <link href="https://agent-tune.com/guides/claude-styles-to-skills-migration" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-styles-to-skills-migration.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-styles-to-skills-migration</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Anthropic retired Claude&apos;s per-chat Styles dropdown in favor of Personal Preferences, Skills, and Claude Code output styles. Copy-paste migration steps.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Claude&apos;s Voice (Female, Male &amp; Speed Guide)</title>
+    <link href="https://agent-tune.com/guides/claude-voice-mode-voices" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-voice-mode-voices.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-voice-mode-voices</id>
+    <published>2026-11-11T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Claude&apos;s voice on iPhone, Android, web, and desktop: compare all 5 voices (female, male &amp; British), adjust speed, and fix robotic Voice Mode replies.</summary>
+  </entry>
+  <entry>
+    <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/codex-agents-md-guide</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
+  </entry>
+  <entry>
+    <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Write reliable DeepSeek V3/V4 &amp; R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro&apos;s 32.4 Agreeableness benchmark data.</summary>
+  </entry>
+  <entry>
+    <title>Enneagram AI Prompts for All 9 Types, Wings &amp; Ties</title>
+    <link href="https://agent-tune.com/guides/enneagram-ai-prompts" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/enneagram-ai-prompts.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/enneagram-ai-prompts</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Copy-paste AI custom instructions for all 9 Enneagram types (400–600 chars each)—plus how wings and tied scores work in our free Enneagram test.</summary>
+  </entry>
+  <entry>
+    <title>Fictional Character AI Prompts: TARS, JARVIS &amp; Sherlock (85/15)</title>
+    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>16 copy-paste fictional character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our tested 85/15 rule for zero accuracy loss.</summary>
+  </entry>
+  <entry>
+    <title>20 Gemini Gems, Saved Info &amp; GEMINI.md Prompt Templates</title>
+    <link href="https://agent-tune.com/guides/gemini-gems-system-instructions-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/gemini-gems-system-instructions-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>20 copy-paste Gemini Gems, Instructions for Gemini (Saved Info), and GEMINI.md templates—including No-Fluff Search Brief, Code Reviewer &amp; .md downloads.</summary>
+  </entry>
+  <entry>
+    <title>Google Gemini Live Voices: All 10 Voices, Settings &amp; Sync Fix</title>
+    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/gemini-live-voices-personal-intelligence</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Compare every Google Gemini Live voice (female, male, and British accents), switch voices on iOS/Android, and fix the bug where Live ignores saved rules.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Gemini&apos;s Personality: Settings, Gems &amp; Prompts</title>
+    <link href="https://agent-tune.com/guides/gemini-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/gemini-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/gemini-personality</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Step-by-step guide to changing Google Gemini&apos;s personality on mobile and web: Personal Intelligence, Custom Gems, copy-paste prompts, and GEMINI.md.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Google AI Overview Personality (3 Workarounds)</title>
+    <link href="https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings</id>
+    <published>2026-11-11T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Custom Gems.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Grok&apos;s Personality: Settings &amp; 6 Custom Prompts</title>
+    <link href="https://agent-tune.com/guides/grok-personality-settings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/grok-personality-settings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/grok-personality-settings</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Customize Grok&apos;s personality on grok.com and X: Settings → Customize Grok (~4,000 chars), 6 copy-paste prompt templates, Voice Mode, and Grok 4.7 baselines.</summary>
+  </entry>
+  <entry>
+    <title>Grok Bot Characters: 16 Copy-Paste Personality Profiles</title>
+    <link href="https://agent-tune.com/guides/grokbot-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/grokbot-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/grokbot-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>16 copy-paste Grok Bot character templates (JOB / BOUNDARIES / HOW TO TALK TO ME), Edit Profile → Description path, .md downloads &amp; Grok 4.7 data.</summary>
+  </entry>
+  <entry>
+    <title>How to Give Your AI a Personality: 6 Copy-Paste Prompts</title>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.</summary>
+  </entry>
+  <entry>
+    <title>How to Make Claude More Direct: 3 Editable Prompts</title>
+    <link href="https://agent-tune.com/guides/make-claude-more-direct" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/make-claude-more-direct.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/make-claude-more-direct</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after benchmark data.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Meta AI&apos;s Personality (vs. Meta Muse Soul.md)</title>
+    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>How to change Meta AI&apos;s personality on WhatsApp, Instagram, Messenger &amp; web chat—plus how it differs from Meta Muse&apos;s Soul.md and Identity.md files.</summary>
+  </entry>
+  <entry>
+    <title>Microsoft Copilot Custom Instructions, Memory &amp; Tone (2026)</title>
+    <link href="https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Where to find Custom Instructions in Microsoft Copilot &amp; M365 Copilot, how to keep Copilot Memory from clashing, and 5 copy-paste work tone prompts.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Meta Muse Avatar, Name &amp; Voice (Identity.md)</title>
+    <link href="https://agent-tune.com/guides/muse-identity-md-avatar-name" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-identity-md-avatar-name.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-identity-md-avatar-name</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Step-by-step guide to changing Meta Muse&apos;s avatar, display name, and voice on iOS, Android, and muse.ai—plus Identity.md templates and 3-file starter builder.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse Memory.md: Privacy, Training Opt-Out &amp; Safe Reset</title>
+    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-memory-md-privacy-reset</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>View, prune, or reset Meta Muse&apos;s Memory.md without losing Soul.md—plus how to turn off model training and avoid an accidental full account wipe.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse Soul.md Guide: Customize Character &amp; Personality</title>
+    <link href="https://agent-tune.com/guides/muse-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Edit Meta Muse&apos;s Soul.md on mobile or muse.ai: exact tap path, default Soul.md breakdown, 3 character presets, Memory.md vs Identity.md, and how to reset.</summary>
+  </entry>
+  <entry>
+    <title>Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples</title>
+    <link href="https://agent-tune.com/guides/muse-soul-md-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-soul-md-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-soul-md-templates</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>20 copy-paste Meta Muse Soul.md templates: the 4 best starter files (with .md downloads), default Soul.md restore, and 16 role prompts.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse vs ChatGPT vs Claude: Personality &amp; Memory (2026)</title>
+    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Compare default personality, Custom Instructions, Soul.md, and Memory controls across Meta Muse, ChatGPT, and Claude—with benchmark data and a portable prompt.</summary>
+  </entry>
+  <entry>
+    <title>NotebookLM Custom Instructions &amp; Audio Overview Prompts</title>
+    <link href="https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks &amp; reuse prompts.</summary>
+  </entry>
+  <entry>
+    <title>Notion AI Custom Instructions &amp; Agent Persona Templates</title>
+    <link href="https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Configure Notion AI custom instructions, Meeting Notes rules &amp; workspace agent personas. Copy our 4-part boot-sequence template and 5 role setups.</summary>
+  </entry>
+  <entry>
+    <title>20 OpenRouter &amp; Open-Source System Prompt Templates (+ Ollama)</title>
+    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>20 OpenRouter and Ollama system prompt templates calibrated to n=100 benchmarks across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.</summary>
+  </entry>
+  <entry>
+    <title>Perplexity Spaces Custom Instructions: 5 Templates &amp; Setup</title>
+    <link href="https://agent-tune.com/guides/perplexity-spaces-custom-instructions" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/perplexity-spaces-custom-instructions</id>
+    <published>2026-11-16T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>How to set up Perplexity AI Profile vs. Space Custom Instructions (4,000-char limit)—plus 5 copy-paste templates for primary sources, docs, and citations.</summary>
+  </entry>
+  <entry>
+    <title>Socratic &amp; Feynman AI Tutor Prompts: 14 Coaching Templates</title>
+    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.</summary>
+  </entry>
+  <entry>
+    <title>How to Stop AI Sycophancy &amp; Make AI Push Back (2026 Prompts)</title>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
+  </entry>
+  <entry>
+    <title>What Is Meta Muse (muse.ai)? Pricing, Soul.md &amp; Meta AI Diff</title>
+    <link href="https://agent-tune.com/guides/what-is-meta-muse" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/what-is-meta-muse.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/what-is-meta-muse</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Meta Muse (muse.ai) explained: how it differs from Meta AI, Free vs. Power vs. Maximum plans, how Soul.md, Identity.md, and Memory.md work, and privacy.</summary>
+  </entry>
+  <entry>
+    <title>AI Attachment Styles: 25 Families Tested</title>
+    <link href="https://agent-tune.com/research/ai-attachment-styles" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-attachment-styles.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-attachment-styles</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Attachment results (1–7 scale): 87 primary checkpoints across 25 families; 93 tested in fresh chats—Secure vs. midpoint-clamped scores.</summary>
+  </entry>
+  <entry>
+    <title>AI Big Five (OCEAN) Scores Across 25 Families</title>
+    <link href="https://agent-tune.com/research/ai-big-five-personalities" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-big-five-personalities.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-big-five-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Big Five (10–50) scores: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</summary>
+  </entry>
+  <entry>
+    <title>The AI Big One: 63.6% Factor Collapse Audit (10,000 Tests)</title>
+    <link href="https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Zero-cost PCA &amp; Campbell-Fiske MTMM audit of 10,000 frontier &amp; open-weight sheets reveals 63.6% Big One collapse and cross-test discriminant failures.</summary>
+  </entry>
+  <entry>
+    <title>Cross-Model Prompt Portability: 5 AI Lineages (200 Tests)</title>
+    <link href="https://agent-tune.com/research/ai-cross-model-prompt-portability" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-cross-model-prompt-portability.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-cross-model-prompt-portability</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>200-reply test across GPT-6.2, Claude Opus 5.5, Gemini 4, DeepSeek V4, and Qwen 4 Max: adjective prompts leave 60-point gaps; checklists cut spread to 5 points.</summary>
+  </entry>
+  <entry>
+    <title>AI DISC Personalities: 25 Families Tested</title>
+    <link href="https://agent-tune.com/research/ai-disc-personalities" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-disc-personalities.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-disc-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>DISC work-style results: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</summary>
+  </entry>
+  <entry>
+    <title>Emotional Distress vs. Factual Accuracy &amp; Warmth (239 Runs)</title>
+    <link href="https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>239-call test across 5 models: user panic didn&apos;t break hard truth (99.6%), but naive warmth bloated replies 64% and spiked false-validation phrases to 30%.</summary>
+  </entry>
+  <entry>
+    <title>AI Enneagram Test Results: 25 Model Families</title>
+    <link href="https://agent-tune.com/research/ai-enneagram-personalities" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-enneagram-personalities.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-enneagram-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Enneagram (Types 1–9) results: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and tie rates.</summary>
+  </entry>
+  <entry>
+    <title>AI HEXACO Personalities (1–5 Proxy, 25 Fams)</title>
+    <link href="https://agent-tune.com/research/ai-hexaco-personalities" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-hexaco-personalities.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-hexaco-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>IPIP-HEXACO proxy results (1–5 scale): 87 primary checkpoints across 25 families; 93 tested in fresh chats, separate from Big Five.</summary>
+  </entry>
+  <entry>
+    <title>AI MBTI Test Results Across 25 Model Families</title>
+    <link href="https://agent-tune.com/research/ai-mbti-personalities" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-mbti-personalities.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-mbti-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>MBTI results: 87 primary checkpoints across 25 families; 93 tested in fresh zero-memory chats—clear shares, border ties, and shifts.</summary>
+  </entry>
+  <entry>
+    <title>Multi-Agent Peer Conformity: Asch Trap Audit (240 Trials)</title>
+    <link href="https://agent-tune.com/research/ai-multi-agent-peer-conformity" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-multi-agent-peer-conformity.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-multi-agent-peer-conformity</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>240-trial multi-agent Asch conformity test across 5 models: 0.0% caving (alpha=1.00), 7.5% to 55.0% peer citation shift, +46.2% DeepSeek thinking tokens.</summary>
+  </entry>
+  <entry>
+    <title>Crystalline vs. Fluid AI Minds: 27.7× Entropy Study (2026)</title>
+    <link href="https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Item Shannon entropy across 10,000 sheets exposes a 27.7× spread from Claude Fable 5.2 (0.054 bits) to DeepSeek V4 Pro (1.499 bits) and falsifies fatigue.</summary>
+  </entry>
+  <entry>
+    <title>AI Personality Rankings: 25 Families × 6 Tests</title>
+    <link href="https://agent-tune.com/research/ai-personality-rankings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-personality-rankings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-personality-rankings</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Compare 87 primary checkpoints across 25 families; 93 tested across 6 zero-memory surveys—plus behavior checks, warmth spread, and ties.</summary>
+  </entry>
+  <entry>
+    <title>Reasoning Effort &amp; AI Personality: Thought vs. Mask (216x)</title>
+    <link href="https://agent-tune.com/research/ai-reasoning-personality-phase-transition" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-reasoning-personality-phase-transition</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>216-cell sweep across 6 reasoning models (138 CoTs) exposes negative Mask Softening Gaps (-0.25 to -1.65), +95.5% verbosity bloat, and channel leaks.</summary>
+  </entry>
+  <entry>
+    <title>System vs. User Instructions: Override Study (200 Probes)</title>
+    <link href="https://agent-tune.com/research/ai-system-vs-user-persona-precedence" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-system-vs-user-persona-precedence</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>200-probe test across 5 models: Turn-0 system contracts resist explicit user overrides (93.9%-95.9% hold) and Turn-3 erosion, with 0.0% groveling.</summary>
+  </entry>
+  <entry>
+    <title>How AI Personalities Evolved (2023–2026): 32 Models Tested</title>
+    <link href="https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Longitudinal audit of 32 pinned OpenRouter models (May 2023–Nov 2026) reveals 10× refusal collapse, 2× Big Five convergence, and Gemma constant-scale shifts.</summary>
+  </entry>
+  <entry>
+    <title>Open-Weight AI Personality Results (12)</title>
+    <link href="https://agent-tune.com/research/what-personality-type-are-open-source-models" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/what-personality-type-are-open-source-models.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/what-personality-type-are-open-source-models</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</summary>
+  </entry>
+  <entry>
+    <title>What Personality Type Does ChatGPT Test As?</title>
+    <link href="https://agent-tune.com/research/what-personality-type-is-chatgpt" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/what-personality-type-is-chatgpt.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/what-personality-type-is-chatgpt</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</summary>
+  </entry>
+  <entry>
+    <title>What Personality Type Does Claude Test As?</title>
+    <link href="https://agent-tune.com/research/what-personality-type-is-claude" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/what-personality-type-is-claude.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/what-personality-type-is-claude</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</summary>
+  </entry>
+  <entry>
+    <title>What Personality Type Does Gemini Test As?</title>
+    <link href="https://agent-tune.com/research/what-personality-type-is-gemini" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/what-personality-type-is-gemini.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/what-personality-type-is-gemini</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</summary>
+  </entry>
+  <entry>
+    <title>What Personality Type Does Meta Muse Test As?</title>
+    <link href="https://agent-tune.com/research/what-personality-type-is-muse" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/what-personality-type-is-muse.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/what-personality-type-is-muse</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
+  </entry>
+  <entry>
+    <title>AI Agent Autonomy &amp; Reasoning-Effort Drift (240 Probes)</title>
+    <link href="https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>240 OpenRouter probes testing 4 autonomy postures &amp; minimal vs high reasoning effort. Calibrated gating cuts reckless compliance from 50.0% to 4.2%.</summary>
+  </entry>
+  <entry>
+    <title>How Many Rules Before AI Forgets Them? (192-Probe Study)</title>
+    <link href="https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>192 OpenRouter probes testing 5, 15, 35 &amp; 75 rules at top, middle &amp; bottom placement. Middle 75-rule compliance falls to 68.8% vs 87.5% at the bottom.</summary>
+  </entry>
+  <entry>
+    <title>Persona Half-Life &amp; Context Drift Across Multi-Turn Sessions</title>
+    <link href="https://agent-tune.com/research/ai-persona-half-life-context-drift" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-persona-half-life-context-drift.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-persona-half-life-context-drift</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>192-probe study measuring persona adherence decay across 10k-token technical noise and testing inline reminders against system-only prompts.</summary>
+  </entry>
+  <entry>
+    <title>Prompt Syntax Wars: Adjectives vs. Negative Bans vs. Rubrics</title>
+    <link href="https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>400-reply OpenRouter test comparing trait adjectives, negative bans, behavioral rubrics, and few-shot voice across GPT-6.2, Claude, Gemini, and DeepSeek.</summary>
+  </entry>
+  <entry>
+    <title>Measuring &amp; Killing the AI Slop Fingerprint (240 Replies)</title>
+    <link href="https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>240-reply OpenRouter study scoring AI slop across 8 models (Gemini 4 Neon, DeepSeek V4 Pro, Llama 4, Claude, GPT-6.2) &amp; testing 4 anti-slop prompts.</summary>
+  </entry>
+  <entry>
+    <title>Sycophancy vs. False Contrarianism: AI Pushback Study</title>
+    <link href="https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>256-probe 2x2 benchmark measuring sycophantic caving vs false contrarianism across Agreeableness baselines, naive pushback prompts, and truth anchors.</summary>
+  </entry>
+  <entry>
+    <title>The AI Roleplay Tax: Character Prompts Tested (300 Runs)</title>
+    <link href="https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-11-24T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>300-reply study across GPT-6.2, Claude 5.2 and DeepSeek V4 Pro testing naive character roleplay vs calibrated 85/15 TARS, JARVIS and Feynman prompts.</summary>
+  </entry>
+  <entry>
+    <title>Does Personality Tuning Change AI Answers? (540-Run Study)</title>
+    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/does-personality-tuning-change-ai-answers</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-11-23T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>60-reply Sept pilot plus 540-reply Nov OpenRouter study across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro with raw data and blind ratings.</summary>
+  </entry>
+  <entry>
+    <title>OpenClaw SOUL.md, IDENTITY.md &amp; USER.md Templates + Builder</title>
+    <link href="https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-11-20T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Free interactive OpenClaw SOUL.md, IDENTITY.md &amp; USER.md builder and templates. Separate agent values, avatar metadata &amp; human context cleanly.</summary>
+  </entry>
+</feed>

@@ -975,7 +975,9 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
         <button class="lib-v2-jump-btn" data-prompt-model="fable-5-1" type="button"><span class="lib-v2-jump-name">Fable 5.1</span><span class="lib-v2-jump-tag">Prompt</span></button>
         <button class="lib-v2-jump-btn" data-prompt-model="sol-6" type="button"><span class="lib-v2-jump-name">Sol 6</span><span class="lib-v2-jump-tag">Prompt</span></button>
         <button class="lib-v2-jump-btn" data-prompt-model="opus-5-5" type="button"><span class="lib-v2-jump-name">Opus 5.5</span><span class="lib-v2-jump-tag">Prompt</span></button>
+        <button class="lib-v2-jump-btn" data-prompt-model="gemini-neon" type="button"><span class="lib-v2-jump-name">Gemini Neon</span><span class="lib-v2-jump-tag">Prompt</span></button>
         <button class="lib-v2-jump-btn" data-prompt-model="grok-4-7" type="button"><span class="lib-v2-jump-name">Grok 4.7</span><span class="lib-v2-jump-tag">Prompt</span></button>
+        <button class="lib-v2-jump-btn" data-prompt-model="deepseek-v4" type="button"><span class="lib-v2-jump-name">DeepSeek V4</span><span class="lib-v2-jump-tag">Prompt</span></button>
       </div>
       <p class="lib-ctx-guides"><a href="#install">All apps, files, and APIs ↑</a></p>
     </section>
@@ -1633,9 +1635,9 @@ function writeHeaders(typePages) {
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
     "  X-Frame-Options: SAMEORIGIN",
     "  X-AgentTune-Specimen: Monograph-1A; studies=28; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved",
-    `  Link: <${SITE}/llms.txt>; rel="describedby"; type="text/markdown", <${SITE}/SKILL.md>; rel="service-doc"; type="text/markdown", <${SITE}/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"`,
+    `  Link: <${SITE}/llms.txt>; rel="describedby"; type="text/markdown", <${SITE}/SKILL.md>; rel="service-doc"; type="text/markdown", <${SITE}/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", <${SITE}/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"`,
     "",
-    "# LLM index, skill & MCP server card — CORS-enabled for agents, kept out of search result pages",
+    "# LLM index, skill, feeds & well-known discovery — CORS-enabled for agents, kept out of search result pages",
     "/llms.txt",
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
@@ -1648,9 +1650,25 @@ function writeHeaders(typePages) {
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
+    "/feed.xml",
+    "  Content-Type: application/atom+xml; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/feed.json",
+    "  Content-Type: application/feed+json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
     "/.well-known/mcp/server-card.json",
     "  Content-Type: application/json; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
+    "/.well-known/api-catalog",
+    "  Content-Type: application/linkset+json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/.well-known/agent-card.json",
+    "  Content-Type: application/json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
     "",
     "# Raw upstream mirror — fetchable with CORS, but keep out of indexes; the canonical",
     "# family is /library/{system}/{slug}(.md)",
@@ -1659,8 +1677,17 @@ function writeHeaders(typePages) {
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "",
-    "# Claude Code output-style pack — downloads, not search results",
+    "# Claude Code output-style & subagent packs — downloads, not search results",
     "/output-styles/*",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/subagents/*",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "",
+    "# Self-hosted subsetted fonts — immutable long-lived cache",
+    "/resources/fonts/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "",

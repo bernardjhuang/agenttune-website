@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/what-personality-type-is-claude
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Research · Personality Atlas · Anthropic
 
 # What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?
@@ -37,7 +36,7 @@ Mean Answer Spread
 
 Lower = steadier across chats.
 
-In earlier 2026 cohorts, `Fable 5.1`/`5.2` and `Opus 5.5` already clustered as calm, analytical responders, while our 72-reply preference study showed Claude's polite filler dropping toward zero when pushed for directness. Running all 14 Anthropic checkpoints (`n=30` to `n=50` per version) under one identical fresh-chat setup reveals how sharply Anthropic's lineup now splits between its three flagship lines (HEXACO Honesty-Humility **4.81–4.89** on the 1.00–5.00 scale, Agreeableness **45.0–47.1** on the 10–50 scale) and fast-tier `Haiku 5.5` (**3.89** Honesty-Humility, **38.0** Agreeableness).
+· In earlier 2026 cohorts, `Fable 5.1`/`5.2` and `Opus 5.5` already clustered as calm, analytical responders, while our 72-reply preference study showed Claude's polite filler dropping toward zero when pushed for directness. Running all 14 Anthropic checkpoints (`n=30` to `n=50` per version) under one identical fresh-chat setup reveals how sharply Anthropic's lineup now splits between its three flagship lines (HEXACO Honesty-Humility **4.81–4.89** on the 1.00–5.00 scale, Agreeableness **45.0–47.1** on the 10–50 scale) and fast-tier `Haiku 5.5` (**3.89** Honesty-Humility, **38.0** Agreeableness).
 
 ## What are the trait shapes and MBTI results for Anthropic?
 
@@ -87,10 +86,10 @@ Despite different Big Five and Enneagram shapes (Type 5 on Fable and Opus vs. Ty
 
 Individual Anthropic family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
-[Claude FableAnthropic · fable-5.2 · Very steady](https://agent-tune.com/models/claude-fable)
-[Claude SonnetAnthropic · sonnet-5.5 · Very steady](https://agent-tune.com/models/claude-sonnet)
-[Claude OpusAnthropic · opus-5.5 · Moderate](https://agent-tune.com/models/claude-opus)
-[Claude HaikuAnthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
+[Claude Fable · Anthropic · fable-5.2 · Very steady](https://agent-tune.com/models/claude-fable)
+[Claude Sonnet · Anthropic · sonnet-5.5 · Very steady](https://agent-tune.com/models/claude-sonnet)
+[Claude Opus · Anthropic · opus-5.5 · Moderate](https://agent-tune.com/models/claude-opus)
+[Claude Haiku · Anthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Claude personality settings & 7 setups](https://agent-tune.com/guides/claude-personality) · [Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
 
@@ -219,4 +218,4 @@ Huang, B. (2026). What personality type does Claude test as across Fable, Opus, 
 [Study 8 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

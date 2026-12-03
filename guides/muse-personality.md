@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/muse-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Meta Muse
 
 # Give Meta Muse a character: the Soul.md guide.
@@ -122,7 +121,7 @@ When you connect mail, calendar, or recurring scheduled **Tasks**, pair Meta’s
 
 ## Main Chat vs. Side Chats, testing, undo & privacy.
 
-All three files sync across iOS, Android, and `muse.ai`. Unlike disposable threads in ChatGPT or Claude, Muse centers on one continuous **Main Chat** plus isolated **Side Chats**:
+· All three files sync across iOS, Android, and `muse.ai`. Unlike disposable threads in ChatGPT or Claude, Muse centers on one continuous **Main Chat** plus isolated **Side Chats**:
 
 | Surface | Reads `Soul.md`? | Writes to `Memory.md`? | If deleted |
 | --- | --- | --- | --- |

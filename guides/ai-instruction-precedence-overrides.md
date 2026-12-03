@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Reference · Precedence & Scope
 
 # Why AI ignores custom instructions: precedence, overrides & conflict fixes.

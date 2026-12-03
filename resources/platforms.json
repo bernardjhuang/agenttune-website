@@ -1,6 +1,6 @@
 {
-  "version": "2026-09-25.1",
-  "reviewed": "2026-09-25",
+  "version": "2026-12-03.1",
+  "reviewed": "2026-12-03",
   "apps": [
     {
       "id": "any",
@@ -9,7 +9,8 @@
         "anywhere"
       ],
       "models": [
-        "any"
+        "any",
+        "deepseek-v4"
       ]
     },
     {
@@ -56,9 +57,12 @@
       "id": "coding",
       "name": "Coding assistant",
       "targets": [
+        "claude-md",
         "codex-cli",
         "claude-code",
+        "claude-subagent",
         "cursor",
+        "windsurf",
         "copilot",
         "gemini-code-assist",
         "hermes",
@@ -71,7 +75,9 @@
         "sol-6",
         "fable-5-1",
         "opus-5-5",
-        "grok-4-7"
+        "gemini-neon",
+        "grok-4-7",
+        "deepseek-v4"
       ]
     },
     {
@@ -91,10 +97,12 @@
       "name": "Gemini",
       "targets": [
         "gemini-gems",
+        "gemini-code-assist",
         "anywhere"
       ],
       "models": [
-        "any"
+        "any",
+        "gemini-neon"
       ]
     },
     {
@@ -111,7 +119,9 @@
         "sol-6",
         "fable-5-1",
         "opus-5-5",
-        "grok-4-7"
+        "gemini-neon",
+        "grok-4-7",
+        "deepseek-v4"
       ]
     }
   ],
@@ -152,6 +162,7 @@
         "chatgpt-projects",
         "chatgpt-custom",
         "cursor",
+        "windsurf",
         "api",
         "anywhere",
         "mcp",
@@ -174,6 +185,7 @@
         "chatgpt-projects",
         "chatgpt-custom",
         "cursor",
+        "windsurf",
         "api",
         "anywhere",
         "mcp",
@@ -194,8 +206,11 @@
       "targets": [
         "claude-personal",
         "claude-ai",
+        "claude-md",
         "claude-code",
+        "claude-subagent",
         "cursor",
+        "windsurf",
         "api",
         "anywhere",
         "mcp",
@@ -216,8 +231,11 @@
       "targets": [
         "claude-personal",
         "claude-ai",
+        "claude-md",
         "claude-code",
+        "claude-subagent",
         "cursor",
+        "windsurf",
         "api",
         "anywhere",
         "mcp",
@@ -231,6 +249,27 @@
       ]
     },
     {
+      "id": "gemini-neon",
+      "name": "Gemini Neon",
+      "fullName": "Gemini 4 Neon",
+      "preferred": "gemini-gems",
+      "targets": [
+        "gemini-gems",
+        "gemini-code-assist",
+        "cursor",
+        "windsurf",
+        "api",
+        "anywhere",
+        "mcp",
+        "openclaw"
+      ],
+      "note": "Cap high-reasoning verbosity explicitly on Gemini 4 Neon and strip warm-up filler.",
+      "rules": [
+        "Keep final answers concise even when using high reasoning effort internally; skip introductory filler.",
+        "Lead with concrete facts, tradeoffs, and the recommended next action."
+      ]
+    },
+    {
       "id": "grok-4-7",
       "name": "Grok 4.7",
       "fullName": "Grok 4.7",
@@ -238,6 +277,7 @@
       "targets": [
         "grok",
         "cursor",
+        "windsurf",
         "api",
         "anywhere",
         "mcp",
@@ -248,6 +288,27 @@
       "rules": [
         "Distinguish verified facts from inferences and unresolved uncertainty. Cite sources when the task calls for verification.",
         "Stay within the requested scope, check the result, and summarize the outcome concisely."
+      ]
+    },
+    {
+      "id": "deepseek-v4",
+      "name": "DeepSeek V4",
+      "fullName": "DeepSeek V4 Pro",
+      "preferred": "anywhere",
+      "targets": [
+        "anywhere",
+        "codex-cli",
+        "claude-md",
+        "cursor",
+        "windsurf",
+        "api",
+        "mcp",
+        "openclaw"
+      ],
+      "note": "Anchor DeepSeek V4 Pro with numbered Markdown checklists to hold format across long threads.",
+      "rules": [
+        "Follow numbered output checklists strictly and keep reasoning scratchpads separate from final prose.",
+        "Verify edge cases and state material uncertainty before concluding."
       ]
     }
   ],
@@ -302,11 +363,25 @@
       "steps": "Open a Claude project and add this block to its instructions. Choose Fable 5.1 or Opus 5.5 in Claude where available, then start a project chat. <a href=\"/guides/claude-personality\">Claude setup guide →</a>"
     },
     {
+      "id": "claude-md",
+      "name": "Claude Code · CLAUDE.md",
+      "sub": "An appendable CLAUDE.md section.",
+      "badge": "Coding",
+      "steps": "Merge this bounded section into your project’s <code>CLAUDE.md</code> or personal <code>~/.claude/CLAUDE.md</code>, preserving existing build, test, and repository rules. <a href=\"/guides/claude-code-personality\">Claude Code setup guide →</a>"
+    },
+    {
       "id": "claude-code",
       "name": "Claude Code · output style",
       "sub": "A reusable communication style.",
       "badge": "Coding",
       "steps": "Save this as <code>~/.claude/output-styles/agenttune.md</code> and select it with <code>/output-style</code>. If that file exists, preserve its header and other instructions; update only the marked AgentTune block. The header keeps Claude Code’s coding instructions enabled. <a href=\"/guides/claude-code-personality\">Claude Code setup guide →</a>"
+    },
+    {
+      "id": "claude-subagent",
+      "name": "Claude Code · subagent",
+      "sub": ".claude/agents/agenttune.md",
+      "badge": "Coding",
+      "steps": "Save this file in <code>.claude/agents/agenttune.md</code> (or browse 25 role-specific subagents on <a href=\"/library/roles/\">Specialist Roles →</a>), preserving existing project agents."
     },
     {
       "id": "grok",
@@ -323,6 +398,13 @@
       "steps": "Save this in <code>.cursor/rules/agenttune.mdc</code>. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project."
     },
     {
+      "id": "windsurf",
+      "name": "Windsurf · workspace rule",
+      "sub": ".windsurf/rules/agenttune.md",
+      "badge": "Coding",
+      "steps": "Save or merge this section in <code>.windsurf/rules/agenttune.md</code> alongside existing workspace rules. <a href=\"/guides/ai-coding-agent-rules-files-matrix\">Coding rules matrix →</a>"
+    },
+    {
       "id": "copilot",
       "name": "GitHub Copilot · repository instructions",
       "sub": ".github/copilot-instructions.md",
@@ -334,7 +416,7 @@
       "name": "Gemini · Gem instructions",
       "sub": "A reusable Gem.",
       "badge": "Personal",
-      "steps": "Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem."
+      "steps": "Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem. <a href=\"/guides/gemini-personality\">Gemini setup guide →</a>"
     },
     {
       "id": "gemini-code-assist",
@@ -362,14 +444,14 @@
       "name": "API · instruction text",
       "sub": "Use your provider’s instruction field.",
       "badge": "Developer",
-      "steps": "Send this text using OpenAI Responses <code>instructions</code>, Anthropic’s <code>system</code> field, or a Grok system message. Set the model ID separately. Include the instructions on each request where needed; this is prompt text, not a complete API request."
+      "steps": "Send this text using OpenAI Responses <code>instructions</code>, Anthropic’s <code>system</code> field, Gemini <code>systemInstruction</code>, or an OpenRouter system message. Set the model ID separately; this is prompt text, not a complete API request."
     },
     {
       "id": "mcp",
       "name": "MCP · connect AgentTune",
-      "sub": "Fetch tunings with tools.",
+      "sub": "15 tools + prompts & URI resources.",
       "badge": "Connector",
-      "steps": "Run this setup command in Claude Code. For other MCP clients, add <code>https://agent-tune.com/mcp</code> as a remote server. Then ask your agent to find and apply your tuning. This copies a connector command, not your selected tuning."
+      "steps": "Run the Claude Code command below, or add <code>{\"mcpServers\":{\"agenttune\":{\"url\":\"https://agent-tune.com/mcp\"}}}</code> in Cursor (<code>.cursor/mcp.json</code>) or Claude Desktop, or run <code>codex mcp add agenttune --url https://agent-tune.com/mcp</code>. <a href=\"/guides/mcp-server-ai-preferences-portable-tuning\">MCP setup guide →</a>"
     }
   ],
   "fileDestinations": [

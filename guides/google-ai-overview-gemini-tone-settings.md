@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Google & Gemini
 
 # How to change Google AI Overview's personality (and 3 workarounds that actually stick).

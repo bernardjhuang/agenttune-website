@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Open-Source AI
 
 # OpenRouter and open-source AI system prompt templates.

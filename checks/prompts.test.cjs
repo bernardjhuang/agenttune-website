@@ -16,7 +16,7 @@ test("all 43 tunings retain their complete body across supported model/destinati
   const { AT_PROMPTS: p } = load();
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "library/index.json")));
   assert.equal(catalog.tunings.length, 43);
-  assert.deepEqual(Array.from(p.models, m => m.name).sort(), ["Any model", "Muse", "Astra 6", "Sol 6", "Fable 5.1", "Opus 5.5", "Grok 4.7"].sort());
+  assert.deepEqual(Array.from(p.models, m => m.name).sort(), ["Any model", "Muse", "Astra 6", "Sol 6", "Fable 5.1", "Opus 5.5", "Gemini Neon", "Grok 4.7", "DeepSeek V4"].sort());
   for (const tuning of catalog.tunings) {
     const md = fs.readFileSync(path.join(root, tuning.src), "utf8");
     const body = p.stripFrontMatter(md);
@@ -49,6 +49,9 @@ test("file formats retain valid headers without leaking source metadata", () => 
   assert.match(style, /^---\nname: AgentTune\n[\s\S]*keep-coding-instructions: true\n---\n/);
   assert.doesNotMatch(style, /id: example/);
   assert.match(p.snippet(md, "astra-6", "cursor"), /^---\ndescription: .*?\nalwaysApply: true\n---\n/);
+  assert.match(p.snippet(md, "fable-5-1", "claude-subagent"), /^---\nname: agenttune\ndescription: .*?\n---\n/);
+  assert.match(p.snippet(md, "gemini-neon", "windsurf"), /^---\ntrigger: always_on\ndescription: .*?\n---\n/);
+  assert.match(p.snippet(md, "opus-5-5", "claude-md"), /^<!-- agenttune:preferences:start -->\n/);
   assert.match(p.snippet(md, "muse", "muse"), /^Update only the "How to work with me" section in Soul\.md/);
   assert.equal(p.prompt("", "sol-6"), "");
   assert.equal(p.snippet("", "fable-5-1", "claude-code"), "");
@@ -83,7 +86,7 @@ test("all generated library shortcuts and guide controls use registered models",
   for (const t of catalog.tunings) {
     const html = fs.readFileSync(path.join(root, new URL(t.page).pathname + ".html"), "utf8");
     const shortcuts = [...html.matchAll(/data-prompt-model="([^"]+)"/g)];
-    assert.equal(shortcuts.length, 6, t.page);
+    assert.equal(shortcuts.length, p.models.length - 1, t.page);
     for (const [,id] of shortcuts) assert.ok(ids.has(id));
     assert.ok(html.includes('id="integration-deep"'));
   }

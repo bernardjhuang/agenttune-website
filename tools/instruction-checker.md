@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/instruction-checker
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction checker
 
@@ -11,21 +12,27 @@ Spot duplicate lines, contradictions, and rigid always/never rules in your promp
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Check your instructions
 
-Instructions to reviewUp to 20,000 characters. Text stays in this browser tab.
+Instructions to review
 
-Check instructionsLoad example
+Up to 20,000 characters. Text stays in this browser tab.
+
+Check instructions
+
+Load example
 
 Remove selected duplicates
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

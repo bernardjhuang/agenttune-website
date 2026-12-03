@@ -1,0 +1,50 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "AgentTune",
+  "description": "Zero-auth MCP server and open MIT library of 25 specialist role prompts (5 team pods), 43 personality communication tunings, 25 empirical AI model personality profiles (87 primary checkpoints across 6 surveys), 28 AI psychology studies, 43 setup guides, and deterministic instruction linting/conversion tools.",
+  "url": "https://agent-tune.com/mcp",
+  "preferredTransport": "MCP",
+  "provider": {
+    "organization": "AgentTune",
+    "url": "https://agent-tune.com"
+  },
+  "version": "1.7.0",
+  "documentationUrl": "https://agent-tune.com/SKILL.md",
+  "iconUrl": "https://agent-tune.com/og/logo.png",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "specialist-roles-and-pods",
+      "name": "Specialist Role System Prompts & Multi-Agent Pods",
+      "description": "Retrieve any of 25 MIT specialist role prompts (Backend Engineer, Code Reviewer, Product Manager, DevOps/SRE, Security Auditor, etc.) or 5 multi-agent pod blueprints formatted for CLAUDE.md, .claude/agents/, AGENTS.md, Cursor .mdc, or Soul.md.",
+      "tags": ["roles", "subagents", "pods", "claude-code", "codex", "cursor"]
+    },
+    {
+      "id": "personality-tunings",
+      "name": "Portable Communication Preference Tunings",
+      "description": "Browse and safely merge 43 MIT communication preference templates across MBTI, Enneagram, DISC, Attachment, and Big Five/OCEAN using non-destructive agenttune:preferences markers.",
+      "tags": ["preferences", "custom-instructions", "soul-md", "mbti", "big-five", "hexaco"]
+    },
+    {
+      "id": "model-personality-atlas",
+      "name": "25-Family AI Model Personality Atlas & Comparison",
+      "description": "Query and compare empirical Big Five, IPIP-HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy, and Track B slop metrics across 25 AI model families (87 primary checkpoints).",
+      "tags": ["benchmarks", "psychometrics", "model-comparison", "entropy", "sycophancy"]
+    },
+    {
+      "id": "instruction-lint-and-rules",
+      "name": "Instruction Linter, Converter & Empirical Rule Recommender",
+      "description": "Lint custom instructions for budget-cliff bloat and contradictions, convert across 8 platform formats, and retrieve Wave 1-4 IF/THEN prompt design rules.",
+      "tags": ["linter", "prompt-engineering", "anti-slop", "precedence"]
+    }
+  ]
+}

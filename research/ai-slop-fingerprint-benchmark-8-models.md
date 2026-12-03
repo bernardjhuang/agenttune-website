@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Agent Research · November 2026 · 240-Reply Study
 
 # Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models.
@@ -191,4 +190,4 @@ Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier 
 [Study 22 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Agent Autonomy & Reasoning Effort →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

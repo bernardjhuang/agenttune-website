@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/what-is-meta-muse
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Meta Muse
 
 # What is Meta Muse? How it works, plans, and the three files.

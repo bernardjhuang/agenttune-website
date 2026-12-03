@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/deepseek-pro
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · DeepSeek
 
 # DeepSeek Pro personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Most often INTP (32% clear, 30% ties, 38% other)
 
+·
+
 32% clear INTP · 30% border/tie · 38% other
 
 > **Chart — DeepSeek Pro (v4-pro-0813): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for DeepSeek V4 Pro 0813. E (Extravert) vs I (Introvert): leans I by 4.9 (10% tied); S (Sensing) vs N (Intuition): leans N by 0.9 (22% tied); F (Feeling) vs T (Thinking): leans T by 4.4 (10% tied); P (Perceiving) vs J (Judging): leans P by 0.3 (14% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, DeepSeek V4 Pro 0813 tested as clear INTP 16 times (32%), 
 
 **What this measures:** Measures four preference pairs (like Thinking vs. Feeling) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ DeepSeek V4 Pro 0813 tied S/C in 21 of 50 runs (42%) and tied all four styles 4 
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All five DeepSeek Pro checkpoints averaged in the Secure quadrant; V4 Pro 0813 l
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (17.3 out of 20) led clearly in 15 of 50 runs (30%) and Type 1 (17.0) led
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, V4 Pro 0813 pairs very low Extraversion (19.5) an
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ DeepSeek V4 Pro 0813 averages 4.58 out of 5.00 on Honesty-Humility (up from 3.51
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

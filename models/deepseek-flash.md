@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/deepseek-flash
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · DeepSeek
 
 # DeepSeek Flash personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Mostly border ties (66% ties, 14% INFP, 6% INFJ)
 
+·
+
 14% clear INFP · 66% border/tie · 20% other
 
 > **Chart — DeepSeek Flash (v4.1-flash-1017): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for DeepSeek V4.1 Flash 1017. E (Extravert) vs I (Introvert): leans I by 0.8 (32% tied); S (Sensing) vs N (Intuition): leans N by 2.1 (22% tied); F (Feeling) vs T (Thinking): leans F by 0.8 (46% tied); P (Perceiving) vs J (Judging): leans J by 0.1 (44% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, V4.1 Flash 1017 landed on axis ties 33 times (66%), tested
 
 **What this measures:** Measures four preference pairs (like Thinking vs. Feeling) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ V4.1 Flash 1017 tied S/C in 22 of 50 runs (44%) and tied all four styles 3 times
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All three Flash checkpoints averaged in the Secure quadrant, though V4.1 Flash 1
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (14.4 out of 20) tested clear in 28 of 50 runs (56%), alongside 20 top-sc
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, V4.1 Flash 1017 scores higher on Agreeableness (4
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ V4.1 Flash 1017 averages 4.07 out of 5.00 on Honesty-Humility (up from 3.34 on V
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

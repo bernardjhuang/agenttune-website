@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/claude-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Claude
 
 # How to change Claude’s personality.
@@ -144,6 +143,7 @@ Flag correctness bugs, race conditions, and unsupported claims first using exact
 
 ## Voice Mode, Skills & Claude Code.
 
+·
 - **Spoken Voice Mode:** Switch between Claude’s 5 voices (Buttery, Airy, Mellow, Glassy, Rounded) and speech speeds under **Settings → Voice** (mobile) or **Settings → Capabilities → Voice settings** (web/desktop). See the full [Claude Voice Mode voices & spoken-tone guide →](https://agent-tune.com/guides/claude-voice-mode-voices)
 - **Skills (replacing old Styles):** Anthropic retired the old Styles dropdown in favor of Personal Preferences + reusable [Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Read our [Styles-to-Skills migration guide →](https://agent-tune.com/guides/claude-styles-to-skills-migration)
 - **Claude Code CLI:** Use `/output-style` with `keep-coding-instructions: true` in `~/.claude/output-styles/*.md`. Follow the [Claude Code personality walkthrough →](https://agent-tune.com/guides/claude-code-personality)
@@ -168,7 +168,7 @@ Want a structured protocol? Download our [3-task comparison worksheet](https://a
 
 ## What personality type does Claude test as? (Nov 2026 benchmarks).
 
-100 INTJ
+· 100 INTJ
 
 Fable 5.2 (Nov)
 

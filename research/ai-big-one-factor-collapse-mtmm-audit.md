@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Psychometric Forensics · November 2026 · 10,000 Sheets
 
 # The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets.
@@ -212,4 +211,4 @@ Huang, B. (2026). The AI "Big One": 63.6% factor collapse and cross-instrument v
 [Study 19 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Crystalline vs. Fluid AI Minds (Entropy) →](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

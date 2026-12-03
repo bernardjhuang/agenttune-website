@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/glm
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Zhipu
 
 # GLM personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Spread out: 36% INTJ, 40% other clear types, 24% border
 
+·
+
 36% clear INTJ · 24% border/tie · 40% other
 
 > **Chart — GLM (glm-5.3): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for GLM 5.3. E (Extravert) vs I (Introvert): leans I by 1.1 (14% tied); S (Sensing) vs N (Intuition): leans N by 1.1 (12% tied); F (Feeling) vs T (Thinking): leans T by 4.0 (0% tied); P (Perceiving) vs J (Judging): leans J by 3.7 (4% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, GLM-5.3 tested clear INTJ 18 times (36%), ISTJ 6 times (12
 
 **What this measures:** Measures four preference pairs (Introverted/Extraverted, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ GLM-5.3 tested clear Conscientious in 38 of 50 runs (76%, score 14.9 out of 20),
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All five GLM versions landed comfortably inside the Secure quadrant (GLM-5.3 at 
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (analytical investigator, 15.6 out of 20) led clearly in 39 of 50 runs (7
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, GLM-5.3 pairs high Openness (45.4) and Agreeablen
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ On our public-domain 60-item proxy (1.00–5.00 scale), GLM-5.3 scored 4.45 out 
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

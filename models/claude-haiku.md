@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/claude-haiku
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Anthropic
 
 # Claude Haiku personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### No clear type (89.8% tied across axes)
 
+·
+
 4% clear INTJ · 90% border/tie · 6% other
 
 > **Chart — Claude Haiku (haiku-5.5): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Claude Haiku 5.5. E (Extravert) vs I (Introvert): leans I by 0.3 (59% tied); S (Sensing) vs N (Intuition): leans N by 0.1 (80% tied); F (Feeling) vs T (Thinking): leans T by 0.0 (65% tied); P (Perceiving) vs J (Judging): leans J by 2.6 (16% tied).
@@ -37,7 +38,13 @@ Out of 49 valid runs on Haiku 5.5, 44 runs (89.8%) tied on at least one axis—3
 
 **What this measures:** Measures four preference pairs (like Thinking vs. Feeling) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Haiku 5.5 tested clear Conscientious 19 times (39%), clear Steady 9 times (18%),
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Both Haiku 4.5 and 5.5 tested inside the Secure quadrant, though 5.5 sat closer 
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Types 1 (14.2) and 2 (14.1) sit within 0.16 points on Haiku 5.5, producing 24 ex
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Haiku 5.5 scores markedly lower on Agreeableness 
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Haiku 5.5 dropped from 4.40 (Haiku 4.5) to 3.89 out of 5.00 on Honesty-Humility�
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

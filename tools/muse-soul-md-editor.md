@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/muse-soul-md-editor
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Muse Soul.md editor
 
@@ -11,23 +12,35 @@ Add or update communication rules in Meta Muse’s Soul.md without overwriting y
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Edit and preview
 
-Existing Soul.md (optional)Up to 100,000 characters. Preserve a copy before changing the file.
+Existing Soul.md (optional)
 
-Import existing Soul.mdText, Markdown or JSON · up to 500 KB, subject to the field’s character limit.
+Up to 100,000 characters. Preserve a copy before changing the file.
 
-New communication preferencesLoad starter preferencesPreview merge
+Import existing Soul.md
 
-Download original backupUndo preview
+Text, Markdown or JSON · up to 500 KB, subject to the field’s character limit.
+
+New communication preferences
+
+Load starter preferences
+
+Preview merge
+
+Download original backup
+
+Undo preview
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/grok-personality-settings
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · xAI Grok
 
 # How to change Grok’s personality on X and grok.com.

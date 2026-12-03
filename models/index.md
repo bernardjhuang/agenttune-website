@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Empirical Model Directory · Fresh-Chat Testing
 
 # How 25 AI model families answer standard personality tests.
@@ -32,17 +31,6 @@ Side-by-Side Tray
 Use Compare buttons or ?compare=slug1,slug2 URLs.
 
 ## Filter & compare model families.
-
-All (25)
-Proprietary
-Open-weight
-Very steady
-Moderate
-Variable
-
-Filter model families by keyword
-
-Filtering and interactive comparison require JavaScript. All active profiles and metrics appear in the static table below.
 
 **Compare selected families (max 3)**
 Clear comparison

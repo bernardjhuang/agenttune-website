@@ -1,4 +1,4 @@
-/* Cloudflare Pages middleware: Markdown content negotiation (Accept: text/markdown) + Vary: Accept */
+/* Cloudflare Pages middleware: Markdown content negotiation (Accept: text/markdown) + Vary: Accept + token headers */
 'use strict';
 
 function parseAcceptQuality(acceptHeader, mime) {
@@ -56,11 +56,15 @@ export async function onRequest(context) {
     const mdPath = candidateMarkdownPath(url.pathname);
     if (mdPath) {
       const mdUrl = new URL(mdPath, url.origin);
-      const mdRes = await env.ASSETS.fetch(new Request(mdUrl.toString(), { method }));
+      const mdRes = await env.ASSETS.fetch(new Request(mdUrl.toString(), { method: 'GET' }));
       if (mdRes.ok) {
+        const buf = await mdRes.arrayBuffer();
+        const approxTokens = Math.max(1, Math.ceil(buf.byteLength / 4));
         const headers = withVaryAccept(mdRes.headers);
         headers.set('content-type', 'text/markdown; charset=utf-8');
-        return new Response(method === 'HEAD' ? null : mdRes.body, {
+        headers.set('content-location', mdPath);
+        headers.set('x-markdown-tokens', String(approxTokens));
+        return new Response(method === 'HEAD' ? null : buf, {
           status: mdRes.status,
           statusText: mdRes.statusText,
           headers

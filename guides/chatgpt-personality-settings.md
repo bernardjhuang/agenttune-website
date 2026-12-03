@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/chatgpt-personality-settings
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · OpenAI ChatGPT
 
 # How to change ChatGPT's personality: presets, Custom Instructions, and Voice Mode.

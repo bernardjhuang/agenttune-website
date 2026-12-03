@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Wave 4 · Causal 2×3×5 · November 2026 · 239 Calls
 
 # Does user panic make AI bend the truth? Warmth vs. candor across five models.
@@ -198,4 +197,4 @@ Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor acro
 [Study 15 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Multi-Agent Peer Conformity (Asch Trap) →](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

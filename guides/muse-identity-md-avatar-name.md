@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Meta Muse
 
 # How to change Meta Muse’s avatar, name, and Identity.md.

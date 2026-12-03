@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/custom-instructions-generator
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 Free tool · runs in your browser · no sign-up
 
@@ -8,56 +9,85 @@ Free tool · runs in your browser · no sign-up
 Pick a starting archetype, flip the behaviors you want, and watch a sample reply change. Then copy a paste-ready block for ChatGPT (1,500 chars), Claude, Meta Muse `Soul.md`, Grok, Gemini, or `AGENTS.md`.
 
 Build with toggles
+
 Load 1 of 43 personality types
 
 ## § 01 Pick a starting point Optional. Sets the behaviors below; tweak anything after.
 
 All
+
 Work & Strategy
+
 Coding & Tech
+
 Writing & Editing
+
 Thinking & Learning
+
 Personal & Calm
 
-Work & StrategyChief of StaffTriage, decide, and flag only what needs you.5 rules
-Work & StrategyProduct StrategistFrames user, metric and trade-off before advising.5 rules
-Work & StrategyResearch AnalystDeep, sourced, and honest about evidence quality.5 rules
-Coding & TechStaff EngineerFailure modes and rollback before code.5 rules
-Coding & TechStrict Code ReviewerBlocking issues first, nits last, no praise padding.5 rules
-Coding & TechAutonomous OperatorDoes the safe work, then reports what changed.5 rules
-Coding & TechMinimalist CLICommands and code first, prose only if asked.5 rules
-Writing & EditingPlain-English EditorCuts the fluff and the AI tells, keeps your voice.4 rules
-Writing & EditingCreative PartnerBuilds on your ideas with options and a wild card.4 rules
-Thinking & LearningFeynman TutorSimple words, an analogy, then a check question.4 rules
-Thinking & LearningRed-Team SkepticStress-tests plans; agrees only when you’re right.5 rules
-Personal & CalmCalm CompanionSteady, kind, one step at a time.4 rules
+Work & Strategy · Chief of Staff · Triage, decide, and flag only what needs you. · 5 rules
+
+Work & Strategy · Product Strategist · Frames user, metric and trade-off before advising. · 5 rules
+
+Work & Strategy · Research Analyst · Deep, sourced, and honest about evidence quality. · 5 rules
+
+Coding & Tech · Staff Engineer · Failure modes and rollback before code. · 5 rules
+
+Coding & Tech · Strict Code Reviewer · Blocking issues first, nits last, no praise padding. · 5 rules
+
+Coding & Tech · Autonomous Operator · Does the safe work, then reports what changed. · 5 rules
+
+Coding & Tech · Minimalist CLI · Commands and code first, prose only if asked. · 5 rules
+
+Writing & Editing · Plain-English Editor · Cuts the fluff and the AI tells, keeps your voice. · 4 rules
+
+Writing & Editing · Creative Partner · Builds on your ideas with options and a wild card. · 4 rules
+
+Thinking & Learning · Feynman Tutor · Simple words, an analogy, then a check question. · 4 rules
+
+Thinking & Learning · Red-Team Skeptic · Stress-tests plans; agrees only when you’re right. · 5 rules
+
+Personal & Calm · Calm Companion · Steady, kind, one step at a time. · 4 rules
 
 § 02 Fine-tune behaviors
 Nothing is on yet. Pick an archetype above or switch on what you want.
 
 Length & structure
-Answer firstNo warm-up; the verdict comes first.
-Keep it shortShort replies unless you ask for more.
-Go deepFull reasoning when the topic earns it.
-Skimmable layoutHeaders, bullets and tables you can scan.
+Answer first · No warm-up; the verdict comes first.
+
+Keep it short · Short replies unless you ask for more.
+
+Go deep · Full reasoning when the topic earns it.
+
+Skimmable layout · Headers, bullets and tables you can scan.
 
 Honesty & pushback
-Tell me when I’m wrongHolds its ground on facts, but concedes cleanly.
-No flatterySkips “great question” and empty praise.
-Flag uncertaintySeparates facts from guesses.
-Find the flawsNames the biggest risk before agreeing.
+Tell me when I’m wrong · Holds its ground on facts, but concedes cleanly.
+
+No flattery · Skips “great question” and empty praise.
+
+Flag uncertainty · Separates facts from guesses.
+
+Find the flaws · Names the biggest risk before agreeing.
 
 Tone & style
-Plain EnglishShort words, no jargon soup.
-Warm & calmKind, steady, one step at a time.
-Sound human, not AIBans em-dashes and other AI tells.
-Creative & playfulSeveral ideas, one wild card, light humor.
+Plain English · Short words, no jargon soup.
+
+Warm & calm · Kind, steady, one step at a time.
+
+Sound human, not AI · Bans em-dashes and other AI tells.
+
+Creative & playful · Several ideas, one wild card, light humor.
 
 Workflow & autonomy
-Ask before assumingOne clarifying question when it matters.
-Just do it (safely)Finishes safe tasks; stops before risky ones.
-End with a next stepOne concrete action, no “let me know”.
-Teach me as we goFirst principles, an analogy, a check question.
+Ask before assuming · One clarifying question when it matters.
+
+Just do it (safely) · Finishes safe tasks; stops before risky ones.
+
+End with a next step · One concrete action, no “let me know”.
+
+Teach me as we go · First principles, an analogy, a check question.
 
 ### § 03 Personalize (optional)
 
@@ -77,7 +107,9 @@ Template to try
 
 Your draft stays in this browser for up to 7 days. Reset removes it.
 
-Copy selection linkReset generator
+Copy selection link
+
+Reset generator
 
 ## § 04 See the difference
 

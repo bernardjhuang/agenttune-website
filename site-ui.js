@@ -400,27 +400,45 @@
   else{selectNode(src);if(status){status.setAttribute('data-error','true');status.textContent='Clipboard unavailable — the citation is selected; press Ctrl/Cmd+C.';}}
  });
 
- // ---- Quick-jump palette: "/" or Cmd/Ctrl+K outside editable fields ----
- const ROUTES=[
-  ['Hub','Home','/'],['Hub','Research archive (36 studies)','/research'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Template library (43)','/library/'],['Hub','Platform guides','/guides/'],['Hub','Personality tests','/tests/'],['Hub','Free tools','/tools/'],
-  ['Model','Claude Fable — model profile','/models/claude-fable'],['Model','Claude Haiku — model profile','/models/claude-haiku'],['Model','Claude Opus — model profile','/models/claude-opus'],['Model','Claude Sonnet — model profile','/models/claude-sonnet'],['Model','Cohere Command — model profile','/models/cohere-command'],['Model','DeepSeek Flash — model profile','/models/deepseek-flash'],['Model','DeepSeek Pro — model profile','/models/deepseek-pro'],['Model','Gemini Flash & Hydrogen — model profile','/models/gemini-flash'],['Model','Gemini Pro & Neon — model profile','/models/gemini-pro'],['Model','Gemma — model profile','/models/gemma'],['Model','GLM — model profile','/models/glm'],['Model','GPT Astra — model profile','/models/gpt-astra'],['Model','GPT Luna — model profile','/models/gpt-luna'],['Model','GPT Sol — model profile','/models/gpt-sol'],['Model','GPT Terra — model profile','/models/gpt-terra'],['Model','Grok — model profile','/models/grok'],['Model','Kimi — model profile','/models/kimi'],['Model','Llama — model profile','/models/llama'],['Model','MiniMax — model profile','/models/minimax'],['Model','Mistral Large — model profile','/models/mistral-large'],['Model','Muse Spark — model profile','/models/muse-spark'],['Model','Muse Wonder — model profile','/models/muse-wonder'],['Model','Nemotron — model profile','/models/nemotron'],['Model','Qwen Coder — model profile','/models/qwen-coder'],['Model','Qwen Max — model profile','/models/qwen-max'],
+ // ---- Quick-jump palette: "/" or Cmd/Ctrl+K or [data-open-cmdk] ----
+ const CORE_ROUTES=[
+  ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive (28 studies)','/research'],['Hub','Platform setup guides (39 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
   ['Tool','Custom instructions generator','/tools/custom-instructions-generator'],['Tool','CLAUDE.md & AGENTS.md generator','/tools/claude-md-generator'],['Tool','Communication preferences builder','/tools/communication-preferences-builder'],['Tool','Instruction checker','/tools/instruction-checker'],['Tool','Instruction converter & merger','/tools/instruction-converter'],['Tool','Instruction test bench','/tools/instruction-test-bench'],['Tool','Muse Soul.md editor','/tools/muse-soul-md-editor'],['Tool','AI memory export reviewer','/tools/ai-memory-reviewer'],['Tool','How to work with me card','/tools/how-to-work-with-me'],['Tool','Enneagram scoring playground','/tools/enneagram-scoring-playground'],
-  ['Test','MBTI-style test (OEJTS)','/tests/mbti'],['Test','Enneagram test (OEPS)','/tests/enneagram'],['Test','DISC test (ODAT)','/tests/disc'],['Test','Attachment test (ECR-R)','/tests/attachment'],['Test','Big Five test (IPIP-50)','/tests/big-five'],
-  ['Study','System vs. user persona precedence','/research/ai-system-vs-user-persona-precedence'],['Study','Cross-model prompt portability (5 lineages)','/research/ai-cross-model-prompt-portability'],['Study','Emotional distress warmth vs. truth trade-off','/research/ai-distress-warmth-truth-tradeoff'],['Study','Multi-agent peer conformity (Asch trap)','/research/ai-multi-agent-peer-conformity'],['Study','The AI Big One: 63.6% factor collapse','/research/ai-big-one-factor-collapse-mtmm-audit'],['Study','Crystalline vs. fluid minds: persona entropy','/research/ai-persona-entropy-crystalline-vs-fluid-minds'],['Study','Reasoning–personality phase transition','/research/ai-reasoning-personality-phase-transition'],['Study','Historical evolution of AI personalities 2023–2026','/research/historical-evolution-of-ai-personalities-2023-2026'],['Study','Agent autonomy & reasoning-effort drift','/research/ai-agent-autonomy-over-asking-vs-reasoning-effort'],['Study','Instruction budget cliff','/research/ai-instruction-budget-cliff-lost-in-the-middle'],['Study','Prompt syntax wars','/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot'],['Study','Sycophancy vs. false contrarianism','/research/ai-sycophancy-vs-false-contrarianism-benchmark'],['Study','Persona half-life & context drift','/research/ai-persona-half-life-context-drift'],['Study','AI slop fingerprint (8 models)','/research/ai-slop-fingerprint-benchmark-8-models'],['Study','The AI roleplay tax','/research/ai-roleplay-tax-fictional-character-prompts'],['Study','AI personality rankings (25 model families)','/research/ai-personality-rankings'],['Atlas','AI MBTI personalities (25 families)','/research/ai-mbti-personalities'],['Atlas','AI Enneagram personalities (25 families)','/research/ai-enneagram-personalities'],['Atlas','AI Big Five personalities (25 families)','/research/ai-big-five-personalities'],['Atlas','AI DISC personalities (25 families)','/research/ai-disc-personalities'],['Atlas','AI Attachment styles (25 families)','/research/ai-attachment-styles'],['Atlas','AI HEXACO personalities (25 families)','/research/ai-hexaco-personalities'],['Study','Does personality tuning change answers?','/research/does-personality-tuning-change-ai-answers'],['Study','Why AI chooses neutral answers','/research'],['Study','MBTI tie-breaking inflation','/research/ai-mbti-personalities'],['Study','Big Five item-level comparison','/research/ai-big-five-personalities'],['Study','Personality repeatability','/research'],['Study','Five models take five tests','/research/ai-personality-rankings'],['Study','What personality type is ChatGPT?','/research/what-personality-type-is-chatgpt'],['Study','What personality type is Claude?','/research/what-personality-type-is-claude'],['Study','What personality type is Gemini?','/research/what-personality-type-is-gemini'],['Study','What personality type is Muse?','/research/what-personality-type-is-muse'],['Study','Open-source model personality types','/research/what-personality-type-are-open-source-models'],['Study','Astra vs Sol: 100-run data','/research/what-personality-type-is-chatgpt'],['Study','Opus vs Fable: question level','/research/what-personality-type-is-claude'],['Study','Opus MBTI 100× simulation','/research/ai-mbti-personalities'],
-  ['Agent','llms.txt (machine index)','/llms.txt'],['Agent','Library index.json','/library/index.json'],['Agent','Free tools catalog.json','/resources/tools/catalog.json']
+  ['Quiz','Which AI model matches you? (2 min)','/tests/which-ai-matches-you'],['Quiz','AI communication style (12 A/B pairs)','/tests/ai-communication-style'],['Quiz','Meta Muse Soul.md quiz (90 sec)','/tests/muse-soul-quiz'],['Quiz','Coding agent style (CLAUDE.md & AGENTS.md)','/tests/coding-agent-style'],['Quiz','Pushback & conflict style (1 min)','/tests/pushback-conflict-style'],['Quiz','AI slop & sycophancy challenge (8 rounds)','/tests/ai-slop-sycophancy-challenge'],
+  ['Test','HEXACO-60 personality test (IPIP-60)','/tests/hexaco'],['Test','MBTI-style test (OEJTS)','/tests/mbti'],['Test','Enneagram test (OEPS)','/tests/enneagram'],['Test','DISC test (ODAT)','/tests/disc'],['Test','Attachment test (ECR-R)','/tests/attachment'],['Test','Big Five test (IPIP-50)','/tests/big-five'],
+  ['Agent','llms.txt (machine index)','/llms.txt'],['Agent','SKILL.md (agent skill & MCP docs)','/SKILL.md'],['Agent','Specialist roles catalog (roles/index.json)','/library/roles/index.json'],['Agent','Subagents pack (subagents/index.json)','/subagents/index.json'],['Agent','Personality tunings catalog (library/index.json)','/library/index.json'],['Agent','Atom feed (feed.xml)','/feed.xml'],['Agent','JSON feed (feed.json)','/feed.json']
  ];
- let tunings=null;
- function loadTunings(){
-  if(tunings)return Promise.resolve(tunings);
-  return fetch('/library/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{tunings:[]}).then(d=>{
-   tunings=(d.tunings||[]).map(t=>{let path=t.page||'';try{path=new URL(t.page,location.origin).pathname;}catch{}return ['Template',t.code+' · '+t.name+' ('+String(t.system||'').toUpperCase()+')',path,t.blurb||''];});
-   return tunings;
-  }).catch(()=>(tunings=[]));
+ let dynamicRoutes=null;
+ function loadDynamicRoutes(){
+  if(dynamicRoutes)return Promise.resolve(dynamicRoutes);
+  const kindLabel={role:'Role',model:'Model',research:'Study',guide:'Guide'};
+  return Promise.all([
+   fetch('/resources/catalog.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]})),
+   fetch('/library/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{tunings:[]}).catch(()=>({tunings:[]}))
+  ]).then(([cat,lib])=>{
+   const seen=new Set(CORE_ROUTES.map(r=>r[2]));
+   const rows=[];
+   (cat.resources||[]).forEach(r=>{
+    if(r.kind==='hub')return;
+    let p=r.url||'';try{p=new URL(r.url,location.origin).pathname;}catch{}
+    if(!p||seen.has(p))return;
+    seen.add(p);
+    rows.push([kindLabel[r.kind]||'Page',r.title||r.id,p,r.id||'']);
+   });
+   (lib.tunings||[]).forEach(t=>{
+    let p=t.page||'';try{p=new URL(t.page,location.origin).pathname;}catch{}
+    if(!p||seen.has(p))return;
+    seen.add(p);
+    rows.push(['Template',t.code+' · '+t.name+' ('+String(t.system||'').toUpperCase()+')',p,t.blurb||'']);
+   });
+   dynamicRoutes=rows;
+   return rows;
+  }).catch(()=>(dynamicRoutes=[]));
  }
  let dlg=null,input=null,list=null,items=[],active=0,lastFocus=null;
  function build(){
   dlg=document.createElement('dialog');dlg.className='cmdk-dialog';dlg.setAttribute('aria-label','Quick jump');
-  dlg.innerHTML='<label for="cmdk-input">Jump to a page</label><input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to a study, template, test or tool…" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"><ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Results"></ul><div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>';
+  dlg.innerHTML='<label for="cmdk-input">Jump to a page</label><input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search 25 roles, 25 models, 28 studies, 39 guides, 43 tunings, 12 quizzes…" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"><ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Results"></ul><div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>';
   document.body.appendChild(dlg);
   input=dlg.querySelector('input');list=dlg.querySelector('ul');
   input.addEventListener('input',render);
@@ -434,10 +452,10 @@
  function score(entry,words){const hay=(entry[1]+' '+entry[2]+' '+(entry[3]||'')+' '+entry[0]).toLowerCase();let s=0;for(const w of words){const i=hay.indexOf(w);if(i<0)return -1;s+=i===0?3:(entry[1].toLowerCase().includes(w)?2:1);}return s;}
  function render(){
   const q=input.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
-  const pool=ROUTES.concat(tunings||[]);
-  items=(words.length?pool.map(e=>[score(e,words),e]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):pool.filter(e=>e[0]==='Hub'||e[0]==='Tool').slice(0,10)).slice(0,30);
+  const pool=CORE_ROUTES.concat(dynamicRoutes||[]);
+  items=(words.length?pool.map(e=>[score(e,words),e]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):pool.filter(e=>e[0]==='Hub'||e[0]==='Tool'||e[0]==='Quiz').slice(0,12)).slice(0,30);
   active=0;list.textContent='';
-  if(!items.length){const li=document.createElement('li');li.className='cmdk-empty';li.setAttribute('role','presentation');li.textContent='No match for “'+input.value.trim()+'”. Try a model, framework or type code (e.g. INTJ, Fable, sycophancy).';list.appendChild(li);input.removeAttribute('aria-activedescendant');return;}
+  if(!items.length){const li=document.createElement('li');li.className='cmdk-empty';li.setAttribute('role','presentation');li.textContent='No match for “'+input.value.trim()+'”. Try a role, model, framework, or topic (e.g. backend, INTJ, Opus, Soul.md, sycophancy).';list.appendChild(li);input.removeAttribute('aria-activedescendant');return;}
   items.forEach((e,i)=>{const li=document.createElement('li');li.className='cmdk-item';li.id='cmdk-opt-'+i;li.setAttribute('role','option');const a=document.createElement('a');a.href=e[2];a.tabIndex=-1;const k=document.createElement('span');k.className='cmdk-item-kind';k.textContent=e[0];const t=document.createElement('span');t.textContent=e[1];a.append(k,t);li.appendChild(a);li.addEventListener('mousemove',()=>{if(active!==i){active=i;mark();}});list.appendChild(li);});
   mark();
  }
@@ -447,10 +465,14 @@
   if(!dlg)build();
   if(dlg.open)return;
   lastFocus=document.activeElement;input.value='';render();dlg.showModal();input.focus();
-  loadTunings().then(()=>{if(dlg.open)render();});
+  loadDynamicRoutes().then(()=>{if(dlg.open)render();});
   if(window.atTrack)window.atTrack('quick_jump_open');
  }
  window.ATQuickJump={open:openPalette};
+ document.addEventListener('click',e=>{
+  const trigger=e.target&&e.target.closest?e.target.closest('[data-open-cmdk]'):null;
+  if(trigger){e.preventDefault();openPalette();}
+ });
 
  // ---- Instrument calibration ping (type "calibrate" outside inputs, or window.agentTune.calibrate()) ----
  const FINDINGS=[
@@ -525,8 +547,8 @@
   setText('[data-diag-requested]',req.length>80?req.slice(0,77)+'…':req);
   function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return prev[n];}
   const seg=(location.pathname.toLowerCase().replace(/\.html?$/,'').replace(/\/+$/,'').split('/').pop()||'').slice(0,80);
-  loadTunings().then(t=>{
-   const pool=ROUTES.filter(r=>r[2].startsWith('/')&&!/\.(txt|json)$/.test(r[2])).concat(t);
+  loadDynamicRoutes().then(t=>{
+   const pool=CORE_ROUTES.filter(r=>r[2].startsWith('/')&&!/\.(txt|json|xml)$/.test(r[2])).concat(t);
    let best=null,bd=Infinity;
    for(const r of pool){const last=r[2].replace(/\/+$/,'').split('/').pop()||'home';const d=lev(seg,last.toLowerCase());if(d<bd){bd=d;best=r;}}
    if(!best||!seg)return;
@@ -536,5 +558,35 @@
    const conf=bd<=2?'moderate':bd<=5?'low':'very low';
    setText('[data-diag-verdict]','hallucinated route; confidence '+conf+', n = 1');
   });
+ }
+
+ // ---- Progressive WebMCP (navigator.modelContext) for browser-native AI agents ----
+ if(typeof navigator!=='undefined'&&navigator.modelContext&&typeof navigator.modelContext.registerTool==='function'){
+  try{
+   navigator.modelContext.registerTool({
+    name:'agenttune_search_catalog',
+    description:'Search AgentTune’s 25 specialist roles, 43 personality tunings, 25 model profiles, 28 AI psychology studies, and 43 setup guides.',
+    inputSchema:{type:'object',properties:{query:{type:'string',description:'Search keyword (e.g., backend-engineer, claude-opus, sycophancy, INTJ).'}},required:['query']},
+    annotations:{readOnlyHint:true},
+    async execute(args){
+     const q=String((args&&args.query)||'').trim().toLowerCase();
+     const rows=CORE_ROUTES.concat(await loadDynamicRoutes());
+     const hits=rows.filter(r=>(r[0]+' '+r[1]+' '+r[2]+' '+(r[3]||'')).toLowerCase().includes(q)).slice(0,15).map(r=>({kind:r[0],title:r[1],url:new URL(r[2],location.origin).href}));
+     return {content:[{type:'text',text:JSON.stringify({count:hits.length,results:hits},null,2)}]};
+    }
+   });
+   navigator.modelContext.registerTool({
+    name:'agenttune_get_role',
+    description:'Fetch the clean MIT Markdown body for one of AgentTune’s 25 specialist role system prompts.',
+    inputSchema:{type:'object',properties:{slug:{type:'string',description:'Specialist role slug (e.g., backend-engineer, code-reviewer, product-manager).'}},required:['slug']},
+    annotations:{readOnlyHint:true},
+    async execute(args){
+     const slug=String((args&&args.slug)||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+     const res=await fetch('/resources/roles/'+slug+'.md',{credentials:'same-origin'});
+     if(!res.ok)return {isError:true,content:[{type:'text',text:'Unknown role slug. Browse /library/roles/index.json for valid slugs.'}]};
+     return {content:[{type:'text',text:await res.text()}]};
+    }
+   });
+  }catch{}
  }
 })();

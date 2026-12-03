@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Templates · Coaching & Learning Modes
 
 # Socratic, Feynman & differential-diagnosis AI coaching prompts.

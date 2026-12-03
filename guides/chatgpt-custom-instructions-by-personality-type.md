@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · ChatGPT
 
 # ChatGPT custom instructions for every MBTI personality type.

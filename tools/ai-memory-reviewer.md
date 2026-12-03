@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/ai-memory-reviewer
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / AI memory export reviewer
 
@@ -11,25 +12,33 @@ Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. 
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/muse-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Load and review a memory export
 
-Memory exportUp to 500,000 characters and 500 extracted entries. Import only what you need to review.
+Memory export
 
-Import a text fileText, Markdown or JSON · up to 500 KB, subject to the field’s character limit.
+Up to 500,000 characters and 500 extracted entries. Import only what you need to review.
+
+Import a text file
+
+Text, Markdown or JSON · up to 500 KB, subject to the field’s character limit.
 
 Review entries
 
-Uncheck exact duplicatesRedact common patterns
+Uncheck exact duplicates
+
+Redact common patterns
 
 Prepare selected entries
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 Clear this tool’s text and history
 

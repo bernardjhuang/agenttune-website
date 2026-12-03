@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Anti-Sycophancy
 
 # How to make AI push back and stop agreeing with you.

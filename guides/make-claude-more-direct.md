@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/make-claude-more-direct
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Claude
 
 # How to make Claude more direct.

@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/muse-spark
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Meta
 
 # Muse Spark personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Leans ISTJ (46% clear, 38% tied across axes)
 
+·
+
 46% clear ISTJ · 38% border/tie · 16% other
 
 > **Chart — Muse Spark (muse-spark-open): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Muse Spark Open. E (Extravert) vs I (Introvert): leans I by 3.4 (6% tied); S (Sensing) vs N (Intuition): leans S by 3.4 (22% tied); F (Feeling) vs T (Thinking): leans T by 2.6 (14% tied); P (Perceiving) vs J (Judging): leans J by 3.3 (18% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Muse Spark Open tested clear ISTJ 23 times (46%), split ac
 
 **What this measures:** Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Muse Spark Open split nearly evenly between Conscientious (18 of 50), Steady (15
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All four versions tested inside the Secure quadrant, though 1.2 through open ans
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 1 (Reformer, 14.9) won clearly in 45 of 50 runs (90%) on Muse Spark Open, f
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Muse Spark Open posts the highest Neuroticism (23
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Muse Spark Open drops to 4.39 out of 5.00 on Honesty-Humility and 4.04 on Agreea
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

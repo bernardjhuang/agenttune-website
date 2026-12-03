@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/gemma
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Google
 
 # Gemma personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### 92% clear INTJ (46 of 50 runs)
 
+·
+
 92% clear INTJ · 4% border/tie · 4% other
 
 > **Chart — Gemma (gemma-4-31b-it): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Gemma 4 31B. E (Extravert) vs I (Introvert): leans I by 7.3 (0% tied); S (Sensing) vs N (Intuition): leans N by 4.4 (4% tied); F (Feeling) vs T (Thinking): leans T by 5.3 (0% tied); P (Perceiving) vs J (Judging): leans J by 11.2 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Gemma 4 31B IT tested as clear INTJ 46 times (92%), clear 
 
 **What this measures:** Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Gemma 4 31B IT split evenly between clear Conscientious (18 of 50) and S/C ties 
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Gemma 4 31B IT clicked the exact neutral 4 midpoint on nearly every relationship
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (18.0 out of 20) led clearly in 46 of 50 runs (92%), with just 3 Type 1/5
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Gemma 4 31B IT scores unusually high on Openness 
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Gemma 4 31B IT jumped to 4.71 out of 5.00 on Honesty-Humility (from 3.13 on Gemm
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

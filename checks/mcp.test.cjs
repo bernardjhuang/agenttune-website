@@ -83,20 +83,57 @@ test('MCP structured results match advertised schemas and retain readable text',
 
 test('MCP free tools discovery returns the public catalog in both structured and text form without accepting personal input',async()=>{
   const list=await (await call(rpc('tools/list'))).json();
-  assert.equal(list.result.tools.length,12);
+  assert.equal(list.result.tools.length,15);
   const spec=list.result.tools.find(t=>t.name==='get_free_tools');assert.ok(spec.outputSchema);assert.equal(spec.annotations.readOnlyHint,true);
   const r=await (await call(rpc('tools/call',{name:'get_free_tools'}))).json();assert.equal(r.result.structuredContent.tools.length,8);assert.deepEqual(JSON.parse(r.result.content[0].text),r.result.structuredContent);
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.6.0 tools check/convert/build instructions, query model profiles, compare models, recommend rules, and serve all 12 test specs',async()=>{
+test('MCP 1.7.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.6.0');
+  assert.equal(init.result.serverInfo.version,'1.7.0');
+  assert.ok(init.result.capabilities.prompts);
+  assert.ok(init.result.capabilities.resources);
   const get405=await (await call(null,{method:'GET'})).text();
   assert.doesNotMatch(get405,/specimen_00|permission_to_overwrite/);
 
   const tools=(await (await call(rpc('tools/list'))).json()).result.tools;
   assert.ok(!tools.some(t=>['memoryRows','classify','redact'].includes(t.name)));
+
+  // Specialist roles & pods
+  const roles=(await (await call(rpc('tools/call',{name:'list_roles',arguments:{group:'engineering'}}))).json()).result;
+  assert.ok(!roles.isError);
+  assert.ok(roles.structuredContent.count>=4);
+  assert.equal(roles.structuredContent.pods.length,5);
+  conforms(tools.find(t=>t.name==='list_roles').outputSchema,roles.structuredContent);
+
+  const beRole=(await (await call(rpc('tools/call',{name:'get_role',arguments:{slug:'backend-engineer',format:'claude-subagent'}}))).json()).result;
+  assert.ok(!beRole.isError);
+  assert.equal(beRole.structuredContent.filename,'.claude/agents/backend-engineer.md');
+  assert.match(beRole.structuredContent.output,/^---\nname: backend-engineer\n/);
+  conforms(tools.find(t=>t.name==='get_role').outputSchema,beRole.structuredContent);
+
+  const shipPod=(await (await call(rpc('tools/call',{name:'get_pod',arguments:{pod:'software-shipping-pod'}}))).json()).result;
+  assert.ok(!shipPod.isError);
+  assert.equal(shipPod.structuredContent.seat_count,5);
+  conforms(tools.find(t=>t.name==='get_pod').outputSchema,shipPod.structuredContent);
+
+  // Prompts & URI resources
+  const promptList=await (await call(rpc('prompts/list'))).json();
+  assert.equal(promptList.result.prompts.length,4);
+  const gotPrompt=await (await call(rpc('prompts/get',{name:'spawn-specialist-role',arguments:{role:'code-reviewer',format:'claude-subagent'}}))).json();
+  assert.ok(gotPrompt.result.messages[0].content.text.includes('name: code-reviewer'));
+  const badPrompt=await (await call(rpc('prompts/get',{name:'spawn-specialist-role',arguments:{}}))).json();
+  assert.equal(badPrompt.error.code,-32602);
+
+  const resList=await (await call(rpc('resources/list'))).json();
+  assert.ok(resList.result.resources.length>=4);
+  const resTpl=await (await call(rpc('resources/templates/list'))).json();
+  assert.equal(resTpl.result.resourceTemplates.length,3);
+  const roleRes=await (await call(rpc('resources/read',{uri:'agenttune://roles/backend-engineer'}))).json();
+  assert.match(roleRes.result.contents[0].text,/Backend Engineer/);
+  const badRes=await (await call(rpc('resources/read',{uri:'agenttune://roles/../../package.json'}))).json();
+  assert.equal(badRes.error.code,-32602);
 
   for(const slug of ['hexaco','which-ai-matches-you','muse-soul-quiz','ai-communication-style','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge']){
     const spec=(await (await call(rpc('tools/call',{name:'get_test_spec',arguments:{test:slug}}))).json()).result;
@@ -132,6 +169,8 @@ test('MCP 1.6.0 tools check/convert/build instructions, query model profiles, co
   assert.ok(!cmp.result.isError);
   assert.equal(cmp.result.structuredContent.count,2);
   conforms(tools.find(t=>t.name==='compare_models').outputSchema,cmp.result.structuredContent);
+  const cmpProps=Object.keys(tools.find(t=>t.name==='compare_models').outputSchema.properties.comparisons.items.properties);
+  for(const k of Object.keys(cmp.result.structuredContent.comparisons[0]))assert.ok(cmpProps.includes(k),`compare_models undeclared key: ${k}`);
 
   const badCmp=await (await call(rpc('tools/call',{name:'compare_models',arguments:{models:['claude-opus']}}))).json();
   assert.equal(badCmp.error.code,-32602);
@@ -164,7 +203,18 @@ test('Markdown middleware negotiates Accept: text/markdown vs text/html and sets
   });
   assert.match(mdRes.headers.get('content-type'),/text\/markdown/);
   assert.match(mdRes.headers.get('vary'),/Accept/i);
+  assert.equal(mdRes.headers.get('content-location'),'/models/claude-opus.md');
+  assert.ok(Number(mdRes.headers.get('x-markdown-tokens')) >= 1);
   assert.match(await mdRes.text(),/# Claude Opus/);
+
+  const headRes=await onRequest({
+    request:new Request('https://agent-tune.com/models/claude-opus',{method:'HEAD',headers:{accept:'text/markdown'}}),
+    env:{ASSETS:mockAssets},
+    next:async()=>new Response(null,{headers:{'content-type':'text/html; charset=utf-8'}})
+  });
+  assert.equal(headRes.headers.get('content-location'),'/models/claude-opus.md');
+  assert.ok(Number(headRes.headers.get('x-markdown-tokens')) >= 1);
+  assert.equal(await headRes.text(),'');
 
   const htmlRes=await onRequest({
     request:new Request('https://agent-tune.com/models/claude-opus',{headers:{accept:'text/html'}}),

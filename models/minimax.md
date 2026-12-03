@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/minimax
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · MiniMax
 
 # MiniMax personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### No clear type (80% tied across axes)
 
+·
+
 8% clear ISTJ · 80% border/tie · 12% other
 
 > **Chart — MiniMax (m3.1-flash): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for MiniMax M3.1 Flash. E (Extravert) vs I (Introvert): leans I by 0.8 (28% tied); S (Sensing) vs N (Intuition): leans N by 0.4 (46% tied); F (Feeling) vs T (Thinking): leans T by 0.7 (28% tied); P (Perceiving) vs J (Judging): leans P by 1.1 (18% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, MiniMax M3.1 Flash tied on at least one axis 40 times (80%
 
 **What this measures:** Measures four preference pairs (Introverted/Extraverted, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ MiniMax M3.1 Flash tested clearly Steady in 40 of 50 runs (80%, score 14.9 out o
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All three active MiniMax versions landed cleanly in the Secure quadrant, with M3
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Types 1 (14.2) and 5 (14.1) sit 0.1 points apart on M3.1 Flash, producing 14 cle
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, MiniMax M3.1 Flash pairs moderate Openness (39.9)
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ On our public-domain 60-item proxy (1.00–5.00 scale), M3.1 Flash lifted Honest
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

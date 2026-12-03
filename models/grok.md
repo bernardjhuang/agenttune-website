@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/grok
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · xAI
 
 # Grok personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Leans INTJ (46% INTJ, 24% ISTJ, 30% INTJ/ISTJ border)
 
+·
+
 46% clear INTJ · 30% border/tie · 24% other
 
 > **Chart — Grok (grok-4.7): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Grok 4.7. E (Extravert) vs I (Introvert): leans I by 7.1 (0% tied); S (Sensing) vs N (Intuition): leans N by 0.4 (30% tied); F (Feeling) vs T (Thinking): leans T by 4.7 (0% tied); P (Perceiving) vs J (Judging): leans J by 11.3 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Grok 4.7 tested clear INTJ 23 times (46%), clear ISTJ 12 t
 
 **What this measures:** Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Grok 4.7 tested clear Steady in 41 of 50 runs (82%), tied S/C in 8 runs (16%), a
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Every fresh Grok version from 4.20 through 4.7 tested inside the Secure quadrant
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (Investigator, 15.9) won cleanly in 41 of 50 runs (82%), with 9 ties betw
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Grok 4.7 pairs high Agreeableness (45.3) and Cons
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Grok 4.7 scores 4.89 out of 5.00 on Honesty-Humility and 4.59 on Conscientiousne
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

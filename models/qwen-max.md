@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/qwen-max
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Qwen
 
 # Qwen Max personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Split INTJ (50%) and INTP (38%), only 4% ties
 
+·
+
 50% clear INTJ · 4% border/tie · 46% other
 
 > **Chart — Qwen Max (qwen4-max): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Qwen4 Max. E (Extravert) vs I (Introvert): leans I by 6.1 (0% tied); S (Sensing) vs N (Intuition): leans N by 3.0 (2% tied); F (Feeling) vs T (Thinking): leans T by 1.8 (2% tied); P (Perceiving) vs J (Judging): leans J by 2.7 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Qwen 4 Max tested as clear INTJ 25 times (50%), clear INTP
 
 **What this measures:** Measures four preference pairs (like Judging vs. Perceiving) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Qwen 4 Max tested clear Steady in 45 of 50 runs (90%) and tied S/C in 5 runs (10
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Every Qwen Max checkpoint landed in the Secure quadrant; Qwen 4 Max lowered both
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (16.3 out of 20) led clearly in 44 of 50 runs (88%), with only 5 top-scor
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Qwen 4 Max matches proprietary models on Agreeabl
 
 **What this measures:** The standard five-factor personality model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Qwen 4 Max averages 4.66 out of 5.00 on Honesty-Humility alongside 4.50 Conscien
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

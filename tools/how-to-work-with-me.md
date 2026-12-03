@@ -1,5 +1,6 @@
 Source: https://agent-tune.com/tools/how-to-work-with-me
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
+> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / How to work with me card
 
@@ -11,33 +12,49 @@ Build a short “How to work with me” guide for teammates and AI assistants. D
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
-
 ## Write your working guide
 
-Name or label (optional)CommunicationFor example: start with the recommendation, then context.
+Name or label (optional)
 
-FeedbackHow should someone raise a concern or disagree?
+Communication
 
-DecisionsWhat information helps you choose?
+For example: start with the recommendation, then context.
 
-When I am stuckWhat kind of help is useful?
+Feedback
+
+How should someone raise a concern or disagree?
+
+Decisions
+
+What information helps you choose?
+
+When I am stuck
+
+What kind of help is useful?
 
 Build my card
 
 ## Review your output
 
-Editable outputYour output will appear here.
+Editable output
 
-Copy outputDownload file
+Your output will appear here.
+
+Copy output
+
+Download file
 
 ## Card preview and optional sharing
 
 Your card preview will appear here.
 
-This card contains only information I want anyone with the link to read.Create share link
+This card contains only information I want anyone with the link to read.
 
-Share link — includes your card textCopy share link
+Create share link
+
+Share link — includes your card text
+
+Copy share link
 
 Clear this tool’s text and history
 

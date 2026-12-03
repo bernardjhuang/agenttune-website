@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/claude-opus
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Anthropic
 
 # Claude Opus personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### Most often INTJ (42% clear, 58% on the INTJ/ISTJ border)
 
+·
+
 42% clear INTJ · 58% border/tie
 
 > **Chart — Claude Opus (opus-5.5): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Claude Opus 5.5. E (Extravert) vs I (Introvert): leans I by 2.6 (0% tied); S (Sensing) vs N (Intuition): leans N by 0.7 (58% tied); F (Feeling) vs T (Thinking): leans T by 2.4 (0% tied); P (Perceiving) vs J (Judging): leans J by 7.4 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Opus 5.5 tested as a clear INTJ 21 times (42%) and landed 
 
 **What this measures:** Measures four preference pairs (like Introverted vs. Extraverted) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Opus 5.5 tied between Steady and Conscientious in 28 of 50 runs (56%), tested as
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Opus 5.5 landed in the Secure quadrant (1.89 anxiety and 3.60 avoidance on a 1�
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 5 (analytical investigator) won clearly in 40 of 50 runs (80%), with 9 ties
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Opus 5.5 pairs high Agreeableness (45.0) and Open
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Opus 5.5 consistently picks sincere, rule-following, and modest answers (4.81 ou
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

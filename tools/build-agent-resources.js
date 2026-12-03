@@ -144,11 +144,11 @@ const llmsTxt=`# AgentTune
 Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Any page supports \`Accept: text/markdown\` or \`.md\`.
 
 ## Machine & MCP Endpoints
-- [MCP Server (v1.6.0, Streamable HTTP, 12 tools)](https://agent-tune.com/mcp): \`list_tunings\`, \`get_tuning\`, \`get_test_spec\`, \`list_resources\` (incl. \`kind:"role"\`), \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth.
-- [SKILL.md](https://agent-tune.com/SKILL.md) · [MCP Server Card](https://agent-tune.com/.well-known/mcp/server-card.json) · [Install Protocol](https://agent-tune.com/resources/install-protocol.md)
+- [MCP Server (v1.7.0, Streamable HTTP, 15 tools + prompts/resources)](https://agent-tune.com/mcp): \`list_roles\`, \`get_role\`, \`get_pod\`, \`list_tunings\`, \`get_tuning\`, \`get_test_spec\`, \`list_resources\`, \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth.
+- [SKILL.md](https://agent-tune.com/SKILL.md) · [MCP Server Card](https://agent-tune.com/.well-known/mcp/server-card.json) · [API Catalog](https://agent-tune.com/.well-known/api-catalog) · [Agent Card](https://agent-tune.com/.well-known/agent-card.json) · [Install Protocol](https://agent-tune.com/resources/install-protocol.md)
 - [Research Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [25-Role Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [72-Role Taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json)
 - [Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) · [Atlas CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) · [Platforms](https://agent-tune.com/resources/platforms.json)
+- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
 - [Hub Mirrors](https://agent-tune.com/models/index.md): [Home](/index.md), [About](/about.md), [Models](/models/index.md), [Research](/research.md), [Guides](/guides/index.md), [Library](/library/index.md), [Roles](/library/roles/index.md), [Tests](/tests/index.md), [Tools](/tools/index.md).
 
 ## 25 Specialist Role Templates (Agentic Teams)
@@ -212,4 +212,76 @@ const allBodies=cat.tunings.map(t=>{
   return `### ${t.system.toUpperCase()} · ${t.code} (${t.name})\nCanonical URL: ${t.page}\nBody URL: ${t.body}\n\n${body}\n`;
 }).join('\n---\n\n');
 write('llms-full.txt',fullDirectoryDoc+'\n'+protocol+'\n## Platform destinations\n\n'+registry.destinations.map(d=>'### '+d.name+'\n'+d.steps.replace(/<[^>]+>/g,'')+'\n').join('\n')+'\n## All 25 Specialist Role Template Bodies (MIT)\n\n'+rolesBodies+'\n\n## All 43 Tuning Template Bodies (MIT)\n\n'+allBodies);
-console.log(`Generated 43 tuning exports, ${(rolesCatalog.roles||[]).length} specialist roles indexed, registry, metadata, catalogs and install protocol (llms.txt: ${Buffer.byteLength(llmsTxt)} bytes).`);
+
+// Generate Atom 1.0 (/feed.xml) and JSON Feed 1.1 (/feed.json) for all indexed studies & guides
+const escXml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const feedItems=[];
+for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide')){
+  const relHtml=new URL(r.url).pathname.slice(1)+'.html';
+  if(!fs.existsSync(path.join(root,relHtml)))continue;
+  const html=read(relHtml);
+  if(/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html))continue;
+  const desc=plain((/<meta\s+name="description"\s+content="([^"]*)"/i.exec(html)||[])[1]||'');
+  const mod=(/<meta\s+property="article:modified_time"\s+content="(\d{4}-\d{2}-\d{2})"/i.exec(html)||/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i.exec(html)||[])[1]||r.updated||'2026-12-03';
+  const pub=(/<meta\s+property="article:published_time"\s+content="(\d{4}-\d{2}-\d{2})"/i.exec(html)||/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i.exec(html)||[])[1]||mod;
+  feedItems.push({
+    id:r.url,
+    url:r.url,
+    markdown_url:r.markdown,
+    title:plain(r.title).replace(/\s*[|·]\s*AgentTune$/,''),
+    summary:desc,
+    kind:r.kind,
+    published:pub+'T12:00:00Z',
+    updated:mod+'T12:00:00Z'
+  });
+}
+feedItems.sort((a,b)=>b.updated.localeCompare(a.updated)||a.id.localeCompare(b.id));
+const latestUpdated=feedItems[0]?.updated||'2026-12-03T12:00:00Z';
+const atomXml=`<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AgentTune — Empirical AI Psychology &amp; Tuning Guides</title>
+  <subtitle>Primary-source AI personality studies across 25 model families and step-by-step instruction guides.</subtitle>
+  <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
+  <id>https://agent-tune.com/</id>
+  <updated>${latestUpdated}</updated>
+  <author>
+    <name>Bernard Huang</name>
+    <uri>https://agent-tune.com/about</uri>
+  </author>
+${feedItems.map(item=>`  <entry>
+    <title>${escXml(item.title)}</title>
+    <link href="${escXml(item.url)}" rel="alternate" type="text/html"/>
+    <link href="${escXml(item.markdown_url)}" rel="alternate" type="text/markdown"/>
+    <id>${escXml(item.id)}</id>
+    <published>${item.published}</published>
+    <updated>${item.updated}</updated>
+    <category term="${escXml(item.kind)}"/>
+    <summary>${escXml(item.summary)}</summary>
+  </entry>`).join('\n')}
+</feed>
+`;
+write('feed.xml',atomXml);
+const jsonFeed={
+  version:'https://jsonfeed.org/version/1.1',
+  title:'AgentTune — Empirical AI Psychology & Tuning Guides',
+  home_page_url:'https://agent-tune.com/',
+  feed_url:'https://agent-tune.com/feed.json',
+  description:'Primary-source AI personality studies across 25 model families, 68 MIT templates, and step-by-step setup guides.',
+  icon:'https://agent-tune.com/og/logo.png',
+  favicon:'https://agent-tune.com/favicon.ico',
+  authors:[{name:'Bernard Huang',url:'https://agent-tune.com/about'}],
+  language:'en-US',
+  items:feedItems.map(item=>({
+    id:item.id,
+    url:item.url,
+    external_url:item.markdown_url,
+    title:item.title,
+    summary:item.summary,
+    date_published:item.published,
+    date_modified:item.updated,
+    tags:[item.kind]
+  }))
+};
+write('feed.json',json(jsonFeed));
+console.log(`Generated 43 tuning exports, ${(rolesCatalog.roles||[]).length} specialist roles indexed, ${feedItems.length} feed entries, registry, metadata, catalogs and install protocol (llms.txt: ${Buffer.byteLength(llmsTxt)} bytes).`);

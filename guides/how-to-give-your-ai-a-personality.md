@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Getting started
 
 # How to give your AI a personality.

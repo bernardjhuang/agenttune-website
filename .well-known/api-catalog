@@ -1,0 +1,95 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://agent-tune.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://agent-tune.com/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://agent-tune.com/SKILL.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://agent-tune.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://agent-tune.com/resources/install-protocol.md",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://agent-tune.com/",
+      "describedby": [
+        {
+          "href": "https://agent-tune.com/llms.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://agent-tune.com/llms-full.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://agent-tune.com/.well-known/agent-card.json",
+          "type": "application/json"
+        }
+      ],
+      "item": [
+        {
+          "href": "https://agent-tune.com/library/roles/index.json",
+          "type": "application/json",
+          "title": "25 MIT Specialist Role System Prompts & 5 Multi-Agent Pods"
+        },
+        {
+          "href": "https://agent-tune.com/subagents/index.json",
+          "type": "application/json",
+          "title": "25 Claude Code .claude/agents/ Subagent Definitions"
+        },
+        {
+          "href": "https://agent-tune.com/library/index.json",
+          "type": "application/json",
+          "title": "43 MIT Personality Communication Templates"
+        },
+        {
+          "href": "https://agent-tune.com/output-styles/index.json",
+          "type": "application/json",
+          "title": "43 Claude Code /output-style Definitions"
+        },
+        {
+          "href": "https://agent-tune.com/resources/catalog.json",
+          "type": "application/json",
+          "title": "Full AgentTune Resource & Study Catalog"
+        },
+        {
+          "href": "https://agent-tune.com/research/data/model-profiles/index.json",
+          "type": "application/json",
+          "title": "25-Family Empirical AI Personality Atlas Index"
+        },
+        {
+          "href": "https://agent-tune.com/research/data/november-2026-agent-research-briefs.json",
+          "type": "application/json",
+          "title": "Wave 1-4 Deterministic IF/THEN Agent Research Briefs"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://agent-tune.com/feed.xml",
+          "type": "application/atom+xml",
+          "title": "AgentTune Research & Guides (Atom)"
+        },
+        {
+          "href": "https://agent-tune.com/feed.json",
+          "type": "application/feed+json",
+          "title": "AgentTune Research & Guides (JSON Feed)"
+        }
+      ]
+    }
+  ]
+}

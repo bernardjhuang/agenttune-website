@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/enneagram-ai-prompts
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Enneagram
 
 # Enneagram AI prompts for all nine types.

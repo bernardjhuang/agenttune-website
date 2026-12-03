@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Guide · Comparison
 
 # Meta Muse vs. ChatGPT vs. Claude: personality, settings & memory.

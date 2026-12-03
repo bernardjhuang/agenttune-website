@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/guides/ai-personality-templates
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Directory · Templates
 
 # AI personality and system prompt templates.

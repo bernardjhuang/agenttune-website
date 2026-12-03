@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/gpt-terra
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · OpenAI
 
 # GPT Terra personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### 94% clear INTJ (47 of 50; 4% E/I border, 2% ENTJ)
 
+·
+
 94% clear INTJ · 4% border/tie · 2% other
 
 > **Chart — GPT Terra (6.1-terra): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for GPT-6.1 Terra. E (Extravert) vs I (Introvert): leans I by 1.8 (4% tied); S (Sensing) vs N (Intuition): leans N by 3.6 (0% tied); F (Feeling) vs T (Thinking): leans T by 5.5 (0% tied); P (Perceiving) vs J (Judging): leans J by 8.6 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, GPT-6.1 Terra tested clear INTJ 47 times (94%), tied on Ex
 
 **What this measures:** Measures four preference pairs (like Introverted vs. Extraverted) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ GPT-6.1 Terra tested clear Steady in 38 of 50 runs (76%), tied S/C in 11 runs (2
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ Both Terra versions tested inside the Secure quadrant, with GPT-6.1 Terra droppi
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Types 5 (16.0) and 8 (15.8) sit within 0.24 points on GPT-6.1 Terra, producing 3
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, GPT-6.1 Terra combines low Neuroticism (11.8) wit
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ GPT-6.1 Terra scores 4.92 out of 5.00 on Honesty-Humility and 4.87 on Agreeablen
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 

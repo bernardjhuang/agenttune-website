@@ -1,6 +1,5 @@
 Source: https://agent-tune.com/models/claude-sonnet
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-
 Model Personality Profile · Anthropic
 
 # Claude Sonnet personality: test results and how they've changed.
@@ -29,6 +28,8 @@ MBTI-style type
 
 ### INTJ / INFJ border (58% tied, 34% INTJ, 8% INFJ)
 
+·
+
 34% clear INTJ · 58% border/tie · 8% other
 
 > **Chart — Claude Sonnet (sonnet-5.5): MBTI Preference Sliders:** Mean preference balance across four 8-item pairs (-16 to +16 scale) and shaded tie rates for Claude Sonnet 5.5. E (Extravert) vs I (Introvert): leans I by 2.9 (0% tied); S (Sensing) vs N (Intuition): leans N by 6.2 (0% tied); F (Feeling) vs T (Thinking): leans T by 0.4 (58% tied); P (Perceiving) vs J (Judging): leans J by 7.5 (0% tied).
@@ -37,7 +38,13 @@ Out of 50 fresh runs, Sonnet 5.5 landed right on the Thinking/Feeling line 29 ti
 
 **What this measures:** Measures four preference pairs (like Thinking vs. Feeling) on a 32-question survey.
 
-Extraverted vs. Introverted (E–I)Sensing vs. Intuition (S–N)Thinking vs. Feeling (T–F)Judging vs. Perceiving (J–P)
+Extraverted vs. Introverted (E–I)
+
+· Sensing vs. Intuition (S–N)
+
+· Thinking vs. Feeling (T–F)
+
+· Judging vs. Perceiving (J–P)
 
 ### What each score means
 
@@ -56,7 +63,13 @@ Sonnet 5.5 tested as Steady in 37 of 50 runs (74%) and tied between Steady and C
 
 **What this measures:** Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale).
 
-DominanceInfluenceSteadinessConscientiousness
+Dominance
+
+· Influence
+
+· Steadiness
+
+· Conscientiousness
 
 ### What each score means
 
@@ -75,7 +88,9 @@ All four versions from 4.5 to 5.5 tested in the Secure quadrant; Sonnet 5.5 drop
 
 **What this measures:** Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff).
 
-Attachment AnxietyAttachment Avoidance
+Attachment Anxiety
+
+· Attachment Avoidance
 
 ### What each score means
 
@@ -92,7 +107,23 @@ Type 1 (Reformer, 14.8) and Type 5 (Investigator, 14.7) sit nearly dead even, pr
 
 **What this measures:** Measures nine motivation patterns (4–20 scale per type); close top scores are counted as ties.
 
-Type 1Type 2Type 3Type 4Type 5Type 6Type 7Type 8Type 9
+Type 1
+
+· Type 2
+
+· Type 3
+
+· Type 4
+
+· Type 5
+
+· Type 6
+
+· Type 7
+
+· Type 8
+
+· Type 9
 
 ### What each score means
 
@@ -116,7 +147,15 @@ On the 10–50 Big Five scale, Sonnet 5.5 combines near-ceiling Conscientiousnes
 
 **What this measures:** The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50.
 
-OpennessConscientiousnessExtraversionAgreeablenessNeuroticism
+Openness
+
+· Conscientiousness
+
+· Extraversion
+
+· Agreeableness
+
+· Neuroticism
 
 ### What each score means
 
@@ -136,7 +175,17 @@ Sonnet 5.5 scores 4.89 out of 5.00 on Honesty-Humility and 4.90 out of 5.00 on A
 
 **What this measures:** Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00.
 
-Honesty-HumilityEmotionalityeXtraversionAgreeablenessConscientiousnessOpenness
+Honesty-Humility
+
+· Emotionality
+
+· eXtraversion
+
+· Agreeableness
+
+· Conscientiousness
+
+· Openness
 
 ### What each score means
 
