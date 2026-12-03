@@ -5,7 +5,7 @@ Research · November & September 2026
 
 # Does personality tuning change AI answers?
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We tested 20 everyday tasks across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (540 blind-judged replies in Nov 2026) plus our archived 60-reply September pilot on Claude Opus 5.5.
 
@@ -150,10 +150,10 @@ You can reproduce the published summaries with the downloadable Node script and 
 ## Keep going.
 
 - [Free browser tool: Compare baseline vs. tuned replies in the Test Bench](https://agent-tune.com/tools/instruction-test-bench)
-- [Guide: AI personality & tone design guidelines (5 rules that beat adjectives)](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
+- [Guide: AI personality & tone design guidelines (5 rules that beat adjectives)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 - [Guide: How to change Claude's personality (7 setups & settings)](https://agent-tune.com/guides/claude-personality)
 - [Guide: How to make Claude more direct](https://agent-tune.com/guides/make-claude-more-direct)
-- [Research: What five AI models say about themselves](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [Research: What five AI models say about themselves](https://agent-tune.com/research/ai-personality-rankings)
 - [Research: The research hub](https://agent-tune.com/research)
 
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
@@ -207,7 +207,7 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Empirica
 ```
 
 [← The Roleplay Tax (85/15 Calibration)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[Study 28 of 36 · Archive Index (36)](https://agent-tune.com/research)
-[September 2026 Five-Model Study →](https://agent-tune.com/research/ai-personality-five-models-2026)
+[Study 28 of 28 · Archive Index (28)](https://agent-tune.com/research)
+[All 28 Studies →](https://agent-tune.com/research)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

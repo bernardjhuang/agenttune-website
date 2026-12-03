@@ -5,7 +5,7 @@ Model Personality Profile · Cohere
 
 # Cohere Command personality: near-total neutral midpoint abstention.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/cohere-command.md) · [JSON](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/cohere-command.md) · [JSON](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was quarantined after 142 malformed-JSON and refusal errors left only 4 valid runs.
 
@@ -202,7 +202,7 @@ Practical rules tailored to **Cohere Command**. Keep system instructions short (
 - Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.
 - Expect Command R+ 08-2024 to occasionally contradict subtle negative/positive phrasing constraints unless you state positive do-this rules directly.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=cohere-command) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=cohere-command) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -476,16 +476,16 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [AI Neutral Answers Study](https://agent-tune.com/research/ai-neutral-answers)
+- [AI Neutral Answers Study](https://agent-tune.com/research)
 
 - [Crystalline vs. Fluid AI Minds (Entropy Study)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
 ## Keep going.
 
-- [Study: AI Neutral Answers & Midpoint Clamping](https://agent-tune.com/research/ai-neutral-answers)
+- [Study: AI Neutral Answers & Midpoint Clamping](https://agent-tune.com/research)
 - [Peer: Claude Haiku model profile](https://agent-tune.com/models/claude-haiku)
 - [Peer: Kimi model profile](https://agent-tune.com/models/kimi)
-- [Tool: Customize Cohere Command instructions](https://agent-tune.com/tools/custom-instructions-generator?model=cohere-command&target=api)
+- [Tool: Customize Cohere Command instructions](https://agent-tune.com/tools/custom-instructions-generator#model=cohere-command&target=api)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

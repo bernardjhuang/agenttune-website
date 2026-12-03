@@ -5,7 +5,7 @@ Model Personality Profile · Google
 
 # Gemini Pro & Neon personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gemini-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gemini-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see whether quiz answers match how each version replies.
 
@@ -208,7 +208,7 @@ Practical rules tailored to **Gemini Pro & Neon**. Keep system instructions shor
 - Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt—middle-buried rules slipped on formatting in 25% of probes.
 - Put personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini (formerly Saved info), use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=gemini-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -533,7 +533,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 - [Peer: Gemini Flash & Hydrogen model profile](https://agent-tune.com/models/gemini-flash)
 - [Peer: Claude Sonnet model profile](https://agent-tune.com/models/claude-sonnet)
 - [Guide: How to change Gemini's personality](https://agent-tune.com/guides/gemini-personality)
-- [Tool: Customize Gemini instructions](https://agent-tune.com/tools/custom-instructions-generator?model=gemini-pro&target=gemini-gems)
+- [Tool: Customize Gemini instructions](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-pro&target=gemini-gems)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

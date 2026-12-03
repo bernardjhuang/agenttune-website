@@ -3,32 +3,32 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Reference · Coding Agent Rules
 
-# CLAUDE.md vs. AGENTS.md vs. .cursorrules, Windsurf & Cline: complete matrix.
+# CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Use AGENTS.md as your shared repo rules file across tools (Codex CLI reads up to 32 KiB by default, and Cursor, Cline, and Copilot read it too). Pair it with tool-specific repo files where needed—CLAUDE.md for Claude Code, .cursor/rules/*.mdc for Cursor, .windsurf/rules/*.md for Windsurf, .clinerules/ for Cline, .github/copilot-instructions.md for Copilot, and GEMINI.md for Gemini CLI. Keep your personal tone preferences in your own home-folder config.
+**Quick answer:** Use AGENTS.md as your shared repo rules file across tools (Codex CLI caps combined AGENTS.md files at 32 KiB; Cursor, Cline, and Copilot read it too). Add tool-specific files only where needed—CLAUDE.md for Claude Code, .cursor/rules/*.mdc with alwaysApply/globs frontmatter for Cursor, .github/copilot-instructions.md for Copilot, GEMINI.md for Gemini CLI, .windsurf/rules/*.md for Windsurf, and .clinerules/ for Cline.
 
 ## Complete repository rules matrix across 7 coding agents.
 
-| Coding agent | Primary repo file(s) | User / global scope | Size / load notes | Deep-dive guide |
+| Coding agent | Primary repo file(s) | User / global scope | Size & frontmatter notes | Details |
 | --- | --- | --- | --- | --- |
-| Claude Code | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/*.md` | `~/.claude/CLAUDE.md` & `~/.claude/output-styles/` | Supports modular `@path` imports; nested dir loading on read | [CLAUDE.md examples →](https://agent-tune.com/guides/claude-code-personality) |
-| OpenAI Codex CLI | `AGENTS.md`, `AGENTS.override.md` | `~/.codex/AGENTS.md` (`~/.codex/config.toml`) | Default `project_doc_max_bytes` = 32 KiB combined | [AGENTS.md guide →](https://agent-tune.com/guides/codex-agents-md-guide) |
-| Cursor | `.cursor/rules/*.mdc` (legacy `.cursorrules`) | Cursor Settings → Rules for AI | `alwaysApply`, `globs`, or Agent Requested descriptions | [Cursor Agent Mode guide →](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md) |
-| Windsurf (Cascade) | `.windsurf/rules/*.md` (legacy `.windsurfrules`) | Windsurf Global Rules | Modular Markdown files per concern; supports always-on & glob rules | [Windsurf & Cline guide →](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
-| Cline (VS Code) | `.clinerules/` (or `.cline/rules/`) | Cline Global Rules / Custom Instructions | Natively detects `.windsurfrules` and `.cursorrules` too | [Windsurf & Cline guide →](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
-| GitHub Copilot | `.github/copilot-instructions.md` & `.github/instructions/*.instructions.md` | IDE user instructions | Path-scoped frontmatter via `applyTo` globs | [Cursor/Copilot/Gemini →](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md) |
-| Gemini Code Assist / CLI | `GEMINI.md` (project root & subdirs) | `~/.gemini/GEMINI.md` | Hierarchical context loading along working tree | [Gemini setup guide →](https://agent-tune.com/guides/gemini-personality) |
+| Claude Code | `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/*.md` | `~/.claude/CLAUDE.md` & `~/.claude/output-styles/` | Modular `@path` imports; nested dir load | [CLAUDE.md guide →](https://agent-tune.com/guides/claude-code-personality) |
+| OpenAI Codex CLI | `AGENTS.md`, `AGENTS.override.md` | `~/.codex/AGENTS.md` | 32 KiB combined cap (`project_doc_max_bytes`) | [AGENTS.md guide →](https://agent-tune.com/guides/codex-agents-md-guide) |
+| Cursor | `.cursor/rules/*.mdc` (legacy `.cursorrules`) | Cursor Settings → Rules for AI | YAML `alwaysApply`, `globs`, `description` | [Cursor .mdc syntax ↓](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix#cursor-copilot-gemini-formats) |
+| GitHub Copilot | `.github/copilot-instructions.md` & `.github/instructions/*.instructions.md` | VS Code / IDE user instructions | Plain Markdown; optional `applyTo` globs | [Copilot snippet ↓](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix#cursor-copilot-gemini-formats) |
+| Gemini CLI / Code Assist | `GEMINI.md` (root & subdirs) | `~/.gemini/GEMINI.md` | Plain Markdown; hierarchical load | [Gemini guide →](https://agent-tune.com/guides/gemini-personality) |
+| Windsurf (Cascade) | `.windsurf/rules/*.md` (legacy `.windsurfrules`) | Windsurf Global Rules | Modular always-on & glob Markdown rules | [Windsurf & Cline ↓](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix#windsurf-cline-templates-builder) |
+| Cline (VS Code) | `.clinerules/` (or `.cline/rules/`) | Cline Global Rules | Auto-reads legacy `.windsurfrules` & `.cursorrules` | [Cline workflow ↓](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix#windsurf-cline-templates-builder) |
 
 ## How to keep one single source of truth across tools without drift.
 
-Two simple habits prevent conflicting rules across coding agents:
+Two simple habits keep multi-agent repos clean:
 
-- **Keep shared repo rules in `AGENTS.md`:** Put build commands, test runners, protected directories, and commit rules in `AGENTS.md`. Keep `CLAUDE.md` short with an `@AGENTS.md` import plus any Claude-specific notes.
-- **Keep personal tone in user-global files:** Do not commit personal verbosity or tone preferences to the team repo. Save personal style in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or a gitignored `CLAUDE.local.md`.
+- **Keep shared repo rules in `AGENTS.md`:** Put build commands, test runners, protected directories, and commit rules in root `AGENTS.md`. Keep `CLAUDE.md` short with an `@AGENTS.md` import plus any Claude-only notes.
+- **Keep personal tone in user-global files:** Never commit personal verbosity or tone preferences to the team repo. Put personal communication style in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, Cursor's Rules for AI, or a gitignored `CLAUDE.local.md`.
 
-Starter communication block for personal global coding-agent files (~360 characters):
+Portable starter block for personal global coding-agent files (~360 chars):
 
 ```markdown
 ## Personal Engineering Communication Style
@@ -39,22 +39,47 @@ Starter communication block for personal global coding-agent files (~360 charact
 - Ask before refactoring unrelated files or changing public APIs.
 ```
 
-## What to leave out of coding-agent rules files (and the 32 KiB fine print).
+## Cursor .mdc attachment modes, GitHub Copilot, and GEMINI.md.
 
-- **Secrets & credentials:** Never put API keys, tokens, or connection strings in instruction files.
-- **Rules a linter already enforces:** If Prettier, Ruff, or ESLint enforces formatting automatically, delete the prose duplicate so the agent keeps its context budget for architectural constraints.
-- **Novel-length docs:** OpenAI Codex CLI stops reading `AGENTS.md` files once the combined chain hits `project_doc_max_bytes` (32 KiB default in `~/.codex/config.toml`). Keep root files under 100–250 lines and move file-specific rules into glob files (`.cursor/rules/*.mdc`, `.claude/rules/*.md`, `.windsurf/rules/*.md`).
-- **Role-play costumes:** Vague persona lines fade quickly; checkable rules like &ldquo;state assumptions before editing files&rdquo; persist across long agent loops.
+### Cursor: .cursor/rules/*.mdc (replaces legacy .cursorrules)
 
-Merge your communication preferences safely without touching repo build commands using our [Instruction Converter & Merger](https://agent-tune.com/tools/instruction-converter) or generate ready-to-paste files in our [interactive Coding Rules Builder](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix).
+| Rule mode | YAML frontmatter | When loaded | Best used for |
+| --- | --- | --- | --- |
+| Always | `alwaysApply: true` | Every Agent & Chat turn | Core test commands, diff boundaries & tone |
+| Auto Attached | `globs: ["src/api/**/*.ts"]`, `alwaysApply: false` | Matching file in context | API schemas, SQL migrations, UI conventions |
+| Agent Requested | `description: "..."`, `alwaysApply: false` | Agent pulls when relevant | Release checklists, deployment steps |
+| Manual | No `globs`, `alwaysApply: false` | Invoked via `@rule-name` | Occasional migrations or strict audit passes |
 
-## Windsurf (.windsurf/rules) & Cline (.clinerules) templates + live builder.
+```markdown
+---
+description: Direct engineering communication & verification rules
+alwaysApply: true
+---
 
-Move beyond single legacy `.windsurfrules` files by splitting Cascade rules under `.windsurf/rules/*.md` and Cline Plan/Act gates under `.clinerules/*.md` (note: Cline also auto-reads legacy `.windsurfrules` and `.cursorrules`):
+- Show the minimal diff or command first, followed by a brief note on non-obvious choices.
+- Flag breaking changes, edge cases, or missing tests in one sentence before editing.
+- Ask only when ambiguity changes a public interface or data model.
+```
+
+### GitHub Copilot (.github/copilot-instructions.md) & GEMINI.md
+
+Copilot reads `.github/copilot-instructions.md` across VS Code, JetBrains, and GitHub.com (and supports path-scoped `applyTo` globs under `.github/instructions/*.instructions.md`). Gemini CLI and Code Assist read `~/.gemini/GEMINI.md` globally plus project `GEMINI.md` in the working tree—both use plain Markdown with no required frontmatter:
+
+```markdown
+## Communication & review style
+
+- Lead with the proposed fix or root cause before explaining background context.
+- Prefer small, targeted diffs over unrelated refactors.
+- State assumptions explicitly when test coverage or types are incomplete.
+```
+
+## Windsurf (.windsurf/rules), Cline (.clinerules) & interactive rules builder.
+
+Split Cascade rules under `.windsurf/rules/*.md` and Cline Plan/Act gates under `.clinerules/*.md` (Cline also auto-reads legacy `.windsurfrules` and `.cursorrules`), or generate a ready-to-paste file for any of the 7 agents below:
 
 Loading interactive coding-agent rules builder…
 
-### Cline Plan & Act Workflow (.clinerules/workflow.md) & migration
+### Cline Plan & Act Workflow (.clinerules/workflow.md)
 
 ```markdown
 # Cline Plan & Act Rules
@@ -63,44 +88,53 @@ Loading interactive coding-agent rules builder…
 - State blocking bugs first; skip filler intros.
 ```
 
-```
-mkdir -p .clinerules && cp .windsurfrules .clinerules/windsurf-rules.md
-```
+## What to leave out of coding-agent rules files (and the 32 KiB cap).
+
+- **Secrets & credentials:** Never put API keys, tokens, or connection strings in instruction files.
+- **Rules a linter already enforces:** If Prettier, Ruff, or ESLint handles formatting automatically, delete the prose duplicate so the agent preserves context budget for architectural constraints.
+- **Novel-length docs:** OpenAI Codex CLI stops reading `AGENTS.md` once the combined chain hits `project_doc_max_bytes` (32 KiB default). Keep root files under 100–250 lines and move path-specific rules into glob files (`.cursor/rules/*.mdc`, `.claude/rules/*.md`, `.windsurf/rules/*.md`).
+- **Role-play costumes:** Vague persona adjectives fade fast; checkable rules like &ldquo;state assumptions before editing files&rdquo; hold up across long agent loops.
+
+Need a fuller project starter? Try our [CLAUDE.md & Coding Rules Generator](https://agent-tune.com/tools/claude-md-generator) or test your rules for contradictions in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
 ## Questions people ask.
 
+### Did .cursor/rules/*.mdc replace .cursorrules in Cursor?
+
+Yes. Cursor uses modular .cursor/rules/*.mdc files with YAML frontmatter (description, globs, and alwaysApply: true/false) so teams can separate always-on rules from path-scoped globs.
+
 ### Does Cursor read AGENTS.md or only .cursor/rules?
 
-Cursor natively uses .cursor/rules/*.mdc (and legacy .cursorrules) for project rules alongside AGENTS.md compatibility in newer agent workflows. Keeping AGENTS.md canonical and referencing or syncing concise Cursor rules prevents drift.
+Cursor natively uses .cursor/rules/*.mdc alongside AGENTS.md compatibility in newer agent workflows. Keeping AGENTS.md canonical and keeping Cursor .mdc files focused on glob-scoped rules prevents drift.
 
-### Should personal personality instructions be committed into repo AGENTS.md?
+### Should personal tone rules be committed into repo AGENTS.md or CLAUDE.md?
 
-Keep repo-committed AGENTS.md and CLAUDE.md focused on build commands, code style, security constraints, and tests. Place personal communication preferences in global user files (~/.claude/CLAUDE.md, ~/.codex/AGENTS.md) or gitignored CLAUDE.local.md.
+No. Keep repo-committed AGENTS.md and CLAUDE.md focused on build commands, test runners, security constraints, and architecture. Save personal tone in ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.gemini/GEMINI.md, Cursor Rules for AI, or a gitignored CLAUDE.local.md.
 
 ### What happens if AGENTS.md exceeds 32 KiB in Codex CLI?
 
-Codex CLI stops loading additional AGENTS.md bytes past project_doc_max_bytes (default 32 KiB), which can silently cut off nested directory rules unless split cleanly or raised intentionally in ~/.codex/config.toml.
-
-### How do I merge my AgentTune style into an existing CLAUDE.md without deleting repo commands?
-
-Use the AgentTune Instruction Converter & Merger: it wraps your communication preferences in labeled HTML comment markers and preserves every existing line outside those markers.
+Codex CLI stops loading additional AGENTS.md bytes past project_doc_max_bytes (32 KiB default), which silently truncates nested directory rules unless you trim the files or raise the limit in ~/.codex/config.toml.
 
 ## What changed.
+
+- December 3, 2026 Consolidated Cursor .cursor/rules/*.mdc frontmatter modes, GitHub Copilot .github/copilot-instructions.md, and GEMINI.md snippets into the 7-agent matrix.
 
 - November 16, 2026 First published with side-by-side matrix covering CLAUDE.md, AGENTS.md, .cursorrules/.mdc, copilot-instructions.md, and GEMINI.md.
 
 ## Sources.
 
-- [AgentTune: Codex CLI AGENTS.md Guide](https://agent-tune.com/guides/codex-agents-md-guide)
+- [GitHub Docs: Adding repository custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot)
 
-- [AgentTune: Windsurf .windsurf/rules & Cline .clinerules Guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+- [Claude Code Docs: Output styles & CLAUDE.md](https://code.claude.com/docs/en/output-styles)
 
-- [AgentTune: Cursor Agent Mode & .cursor/rules/*.mdc Guide](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
+- [ChatGPT & Codex Docs: AGENTS.md configuration](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 ## Keep going.
 
+- [Generator: CLAUDE.md & Coding Rules Generator (all 7 agents)](https://agent-tune.com/tools/claude-md-generator)
 - [Coding Quiz: Coding Agent Style Quiz (CLAUDE.md / AGENTS.md / Cursor)](https://agent-tune.com/tests/coding-agent-style)
-- [Cursor: Cursor Agent Mode & .cursor/rules/*.mdc complete guide](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
-- [Tool: Instruction Converter & Merger (preserves repo rules)](https://agent-tune.com/tools/instruction-converter)
-- [Examples: CLAUDE.md examples by stack & team workflow](https://agent-tune.com/guides/claude-code-personality)
-- [Guide: OpenAI Codex AGENTS.md & config.toml limits](https://agent-tune.com/guides/codex-agents-md-guide)
+- [Claude Code: CLAUDE.md examples & /output-style setup](https://agent-tune.com/guides/claude-code-personality)
+- [Codex CLI: OpenAI Codex AGENTS.md guide: 32 KiB limit & templates](https://agent-tune.com/guides/codex-agents-md-guide)
+- [Model profile: Claude Opus — coding & IDE baseline](https://agent-tune.com/models/claude-opus)
+- [Model profile: GPT Astra — Codex & execution baseline](https://agent-tune.com/models/gpt-astra)
+- [Model profile: Qwen Coder — open-weight coding profile](https://agent-tune.com/models/qwen-coder)

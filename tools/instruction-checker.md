@@ -9,9 +9,7 @@ Free · No signup · Browser only
 
 Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
-
-**Quick answer:** Find duplicate rules and wording worth revising. Runs locally in your browser tab with zero signup. Grounded in [25 tested AI model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
 This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
 
@@ -53,11 +51,11 @@ No. This tool runs deterministic text checks in your browser. Always review the 
 
 ## Go further
 
-[AI personality, tone & verbosity rules that work](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[How to give your AI a personality (rules that stick)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
 
-- [Communication preferences builder](https://agent-tune.com/tools/communication-preferences-builder) — Create instructions without taking a personality test.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor) — Safely add communication preferences to Muse Soul.md.
-- [Instruction test bench](https://agent-tune.com/tools/instruction-test-bench) — Compare real answers before and after an instruction change.
 
 ## The fine print: research notes & developer API
 

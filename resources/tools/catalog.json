@@ -15,7 +15,7 @@
       "name": "Instruction checker",
       "url": "https://agent-tune.com/tools/instruction-checker",
       "description": "Check ChatGPT Custom Instructions, Claude rules, CLAUDE.md or AGENTS.md for duplicate lines, contradictions and overbroad always/never prompts.",
-      "guide": "https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines"
+      "guide": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     },
     {
       "id": "soul",

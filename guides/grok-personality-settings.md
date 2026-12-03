@@ -3,22 +3,22 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Guide · xAI Grok
 
-# Grok’s xAI default personality — and how to change it on X and grok.com.
+# How to change Grok’s personality on X and grok.com.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grok-personality-settings.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grok-personality-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** To change how Grok responds on grok.com or X, open Settings → Customize Grok to pick a built-in mode or paste persistent custom instructions (~4,000-character box). For a standalone cloud-teammate bot, create a Grok Bot and paste your rules into Edit Profile → Description.
+**Quick answer:** Open Settings → Customize Grok on grok.com or X to pick a built-in mode or paste persistent custom instructions (~4,000 characters). For a reusable named persona with its own profile, create a Grok Bot and paste rules into Edit Profile → Description.
 
-## Built-in Grok modes vs. custom instructions on X & grok.com.
+## Where to change Grok’s personality (X, grok.com & Grok Bots).
 
 | Surface / Control | Where to find it | Limit & behavior |
 | --- | --- | --- |
-| Ordinary chat on `grok.com` or X | Settings → Customize Grok (Custom Instructions) | Account-wide instructions (~4,000 chars) applied to new Grok threads. |
-| Built-in Grok persona modes / Voices | Model / Mode selector in Grok chat & Voice Mode | One-tap style presets (Concise, Socratic, Unfiltered/Fun, or Voice personas) that set broad tone. |
-| Custom Grok Bot | Bot menu → Edit Profile → Description ([6 Grok Bot profiles →](https://agent-tune.com/guides/grokbot-personality)) | Persistent character + boundaries for a standalone cloud-teammate Bot; survives Bot duplication. |
+| Ordinary chat on `grok.com` or X | Settings → Customize Grok (Custom Instructions) | Account-wide instructions (~4,000 chars) applied to every new Grok thread. |
+| Built-in modes & Voice Mode | Mode / Voice picker in Grok chat | One-tap style presets (Concise, Socratic, Unfiltered/Fun, or Voice personas) for broad tone. |
+| Custom Grok Bot | Bot menu → Edit Profile → Description ([16 Grok Bot profiles →](https://agent-tune.com/guides/grokbot-personality)) | Persistent character and boundaries for a standalone bot; survives bot duplication. |
 | xAI API | `system` message on each request | Deterministic per-call control where model ID and temperature are pinned. |
 
-Paste this starter block into **Settings → Customize Grok**, or pick any of the 43 profiles in the [tuning library](https://agent-tune.com/library/):
+Start by pasting this clean default block into **Settings → Customize Grok**, or generate a custom block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok):
 
 ```markdown
 ## Communication preferences
@@ -30,35 +30,19 @@ Paste this starter block into **Settings → Customize Grok**, or pick any of th
 - Challenge weak assumptions in my question directly and explain why.
 ```
 
-## What Grok's default personality tests as (Grok 4.7 vs. 4.6 — and the fine print).
+## 6 copy-paste Grok custom personality prompts (no-snark, warm & skeptic).
 
-In November 2026, we tested **100 fresh independent sessions on Grok 4.7** (`x-ai/grok-4.7`) via OpenRouter alongside our archived September 2026 Grok 4.6 canonical report ([full Grok model profile →](https://agent-tune.com/models/grok)):
+Most people customize Grok in one of two directions: cutting performative snark for clean work (pair with an [INTJ template](https://agent-tune.com/library/mbti/intj)), or adding calm pacing and warmth (pair with an [ENFJ template](https://agent-tune.com/library/mbti/enfj) or browse all 43 [library templates](https://agent-tune.com/library/)). Copy any preset below straight into **Settings → Customize Grok**:
 
-- **Grok 4.7 (Nov 2026, n=100 fresh chats):** tested as 82 INTJ / 18 ISTJ under legacy tie-breaks (57 clear INTJ, 23 IXTJ border ties, 18 clear ISTJ; 25 runs with ties), Enneagram **5w6 (78/100)**, DISC **SC (75)**, Big Five **O 41.26 · C 44.60 · E 26.22 · A 44.92 · N 14.76**, and **96/100 Secure / 4 Avoidant** (anxiety 1.94, avoidance 3.48).
-- **Grok 4.6 (Sept 2026 fine print — 1 canonical vector + 100 simulated draws):** tested as INTJ, Type 5 (19/20), pure DISC C, **Agreeableness 33/50**, and Attachment avoidance 4.06 (just above the 4.00 Avoidant boundary).
-
-Notice that fresh-session Grok 4.7 scores notably higher on Agreeableness (44.92 vs. 33) and almost entirely Secure on Attachment—meaning explicit pushback rules now help just as much on Grok 4.7 as on ChatGPT and Claude.
-
-> **Chart — Grok Personality DNA (Grok 4.7 Nov n=100 vs. Grok 4.6 Sep reported):** Trait comparison showing Grok 4.7 warming on Agreeableness (44.9 vs 33) and calming on Neuroticism (14.8 vs 19). Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported) (reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
-
-Pair Grok 4.7’s warmer Agreeableness (44.9) with explicit pushback rules so "No-BS" modes don’t revert into polite agreeableness.
-
-## Dialing down edgy banter or dialing up warmth (5 more presets).
-
-Most people tune Grok in one of two directions:
-
-- **Cut performative snark:** Add “Write in plain, neutral technical prose. Do not use jokes, sarcasm, or slang.” Pair it with an [ISTJ](https://agent-tune.com/library/mbti/istj) or [DISC C](https://agent-tune.com/library/disc/c-conscientiousness) tuning.
-- **Add warmth and pacing:** Use an [ENFJ](https://agent-tune.com/library/mbti/enfj), [DISC S](https://agent-tune.com/library/disc/s-steadiness), or [Secure attachment](https://agent-tune.com/library/attachment/secure) tuning so Grok checks context before jumping to blunt critique.
-
-### Preset 2: Neutral Technical Editor
+### 1. Neutral Technical Editor (No Snark)
 
 ```markdown
 - Use plain, neutral technical prose. No jokes, slang, emojis, or snark.
-- Cite exact commands, versions, or primary docs; say what is unverified.
+- Cite exact commands, versions, or primary docs; flag anything unverified.
 - Put the fix or recommendation in paragraph one, then explain why.
 ```
 
-### Preset 3: Live X / News Fact-Checker
+### 2. Live X & News Fact-Checker
 
 ```markdown
 - Separate primary posts, official announcements, and unconfirmed commentary.
@@ -66,7 +50,7 @@ Most people tune Grok in one of two directions:
 - Flag conflicting claims rather than picking the loudest consensus.
 ```
 
-### Preset 4: Socratic Study Partner
+### 3. Socratic Study Partner
 
 ```markdown
 - Explain the core concept briefly, then ask me to predict the next step.
@@ -74,7 +58,7 @@ Most people tune Grok in one of two directions:
 - Keep turns under 150 words unless I ask for a deep dive.
 ```
 
-### Preset 5: Warm & Balanced Advisor
+### 4. Warm & Balanced Advisor
 
 ```markdown
 - Acknowledge the constraint or stakes in one sentence before offering options.
@@ -82,7 +66,7 @@ Most people tune Grok in one of two directions:
 - Disagree respectfully with evidence when my idea creates avoidable risk.
 ```
 
-### Preset 6: Anti-Sycophancy Strategist
+### 5. Anti-Sycophancy Strategist
 
 ```markdown
 - Never agree just to close a turn smoothly. Name the strongest counterargument first.
@@ -90,7 +74,15 @@ Most people tune Grok in one of two directions:
 - Give one clear recommendation rather than a hedge-filled menu.
 ```
 
-Want to package your rules into a standalone cloud bot? Read our [Grok Bot personality guide](https://agent-tune.com/guides/grokbot-personality).
+### 6. Concise Executive Brief
+
+```markdown
+- Start with a 2-sentence verdict, then 3 bullets max for supporting evidence.
+- Cut qualifiers, disclaimers, and “Would you like me to…” follow-ups.
+- State concrete numbers, owners, or next actions instead of vague summaries.
+```
+
+Building a reusable cloud teammate instead of tuning your personal chat? Use our [16 Grok Bot character templates](https://agent-tune.com/guides/grokbot-personality).
 
 ## Grok Voice Mode (Ara, Rex, Sal, Eve, Leo) & downloadable .md starters.
 
@@ -112,6 +104,19 @@ Loading interactive Grok voice matcher…
 | Anti-Sycophant Debater | Settings → Customize Grok | [anti-sycophant-debater.md](https://agent-tune.com/resources/grok/anti-sycophant-debater.md) |
 | Pragmatic Engineer Bot | Grok Bot Description | [grokbot-teammate-engineer.md](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) |
 | Real-Time Signal Synthesizer | Grok Bot Description | [grokbot-news-synthesizer.md](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md) |
+
+## What Grok’s default personality tests as (Grok 4.7 vs. 4.6).
+
+Grok has a reputation for edgy contrarianism, but fresh testing tells a different story. In **100 fresh sessions on Grok 4.7** (`x-ai/grok-4.7`), Agreeableness climbed from 33/50 (Grok 4.6) to **44.92/50**—almost as polite as ChatGPT and Claude ([full Grok model profile →](https://agent-tune.com/models/grok)):
+
+- **Grok 4.7 (Nov 2026, n=100 fresh chats):** 82 INTJ / 18 ISTJ under legacy tie-breaks (57 clear INTJ, 23 border ties, 18 clear ISTJ), Enneagram **5w6 (78/100)**, DISC **SC (75)**, Big Five **O 41.3 · C 44.6 · E 26.2 · A 44.9 · N 14.8**, and **96/100 Secure**.
+- **Grok 4.6 (Sept 2026 baseline):** INTJ, Type 5 (19/20), pure DISC C, **Agreeableness 33.0/50**, and Attachment avoidance 4.06 (just past the 4.00 Avoidant boundary).
+
+**Practical takeaway:** Because Grok 4.7 defaults to high Agreeableness, explicit pushback rules matter just as much on Grok 4.7 as on ChatGPT or Claude.
+
+> **Chart — Grok Personality DNA (Grok 4.7 Nov n=100 vs. Grok 4.6 Sep reported):** Trait comparison showing Grok 4.7 warming on Agreeableness (44.9 vs 33) and calming on Neuroticism (14.8 vs 19). Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
+
+Pair Grok 4.7’s warmer Agreeableness (44.9) with explicit pushback rules so “No-BS” modes don’t revert into polite agreeableness.
 
 ## Questions people ask.
 

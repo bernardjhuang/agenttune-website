@@ -163,7 +163,7 @@
     {
       "mode": "High neutral-midpoint rates and 68%-100% MBTI tie rates across coding checkpoints",
       "evidence": "Under model-profiles-v1, qwen-2.5-coder-32b-instruct hit 83.5% neutral answers (80.0% MBTI ties, 83.3% DISC ties, 4.03 Avoidant clamp), qwen3-coder-flash hit 64.3% neutrality (100% MBTI/DISC/Enneagram ties), and qwen3-coder-next retained 35.3% neutrality with 68.0% MBTI ties and 1.043-bit Fluid B5 H_MM.",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     },
     {
       "mode": "Lower baseline Conscientiousness (38.0/50) and Honesty-Humility (4.07/5) vs generalist Qwen Max",
@@ -203,7 +203,7 @@
     },
     {
       "label": "AI Neutral Answers Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     },
     {
       "label": "OpenRouter Open-Source System Prompt Templates",
@@ -229,7 +229,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Qwen Coder instructions",
-      "href": "/tools/custom-instructions-generator?model=qwen-coder&target=api"
+      "href": "/tools/custom-instructions-generator#model=qwen-coder&target=api"
     }
   ]
 }

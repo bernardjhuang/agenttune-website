@@ -5,7 +5,7 @@ Agent Research · November 2026 · 192-Probe Study
 
 # The Instruction Budget Cliff: how many rules before your AI forgets them?
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 192 controlled tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to measure what happens when your system prompt grows from 5 rules to 75 rules—and why rules buried in the middle get forgotten first.
 
@@ -186,7 +186,7 @@ Huang, B. (2026). The Instruction Budget Cliff: how many rules before your AI fo
 ```
 
 [← Crystalline vs. Fluid AI Minds (Entropy)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-[Study 21 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 21 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [AI Slop Fingerprint Benchmark →](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

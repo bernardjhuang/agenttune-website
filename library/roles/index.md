@@ -3,9 +3,7 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 # 25 Specialist Role templates for your agentic team.
 
-We mapped 72 common AI specialist roles across 9 functional domains, scored every role for adoption, multi-agent leverage, and default LLM failure risk, and built MIT-licensed copy-paste contracts for the top 25—each grounded in AgentTune's empirical research.
-
-**Quick answer:** Every role page gives you a compact 7–8 rule Markdown contract (mean 1299.4 chars, 0 linter warnings, fits ChatGPT's 1,500-char limit as well as `CLAUDE.md`, `AGENTS.md`, Cursor `.mdc`, and Meta Muse `Soul.md`), an 18-token anti-drift anchor hook, a before/after demo, and 25-model empirical baseline data.
+We mapped 72 common AI specialist roles across 9 functional domains and built MIT-licensed copy-paste contracts for the top 25—each a compact 7–8 rule block (mean 1299.4 chars, 0 lint warnings) that fits ChatGPT, Claude, `CLAUDE.md`, `AGENTS.md`, Cursor, and Meta Muse `Soul.md`.
 
 [Browse Top 25 roles ↓](https://agent-tune.com/library/roles/#engineering)
 [Multi-agent team pods ↓](https://agent-tune.com/library/roles/#blueprints)
@@ -217,7 +215,7 @@ Original empirical audit
 
 ## How we designed and audited all 25 role contracts.
 
-Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our [36-study research archive](https://agent-tune.com/research):
+Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our [28-study research archive](https://agent-tune.com/research):
 
 - **Behavioral rubric syntax over persona fluff:** Our [Prompt Syntax Wars (n = 400)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) and [Roleplay Tax (n = 300)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.
 

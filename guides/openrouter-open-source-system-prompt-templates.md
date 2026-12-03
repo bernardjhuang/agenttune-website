@@ -5,25 +5,29 @@ Guide · Open-Source AI
 
 # OpenRouter and open-source AI system prompt templates.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Select your open-weight model in the interactive matcher below to get a ready-to-paste system prompt, OpenRouter API JSON payload, or Ollama Modelfile calibrated to that model's measured quirks (like Llama 4 preambles, DeepSeek verbosity, or Gemma 4 high agreeableness).
+**Quick answer:** Pick your open-weight model in the interactive matcher below to copy a system prompt, OpenRouter API JSON payload, or Ollama Modelfile tuned for that model's baseline quirks (Llama 4 JSON preambles, DeepSeek verbosity, Qwen 4 sycophancy, or reasoning-token truncation).
+
+## Interactive OpenRouter & Ollama system prompt matcher.
 
 ## Quick pick: Starter downloads for top open-weight models.
 
 | Open-Weight Model Family | OpenRouter ID & License | Key Calibration Antidote | Download / Jump |
 | --- | --- | --- | --- |
 | DeepSeek V4 Pro / V4.1 Flash | `deepseek/deepseek-v4-pro-0813` · MIT | Lock answer-first & flag missing file evidence upfront | [View prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#1-deepseek-v4-pro-and-flash) · [Download .md](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) |
-| Qwen 4 Max & Qwen 3.8 27B | `qwen/qwen4-max` · Apache-2.0 / Qwen | Enforce direct pushback, zero filler & Ollama `Modelfile` | [View prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [Modelfile](https://agent-tune.com/resources/openrouter/Modelfile.qwen3.8-27b) |
+| Qwen 4 Max (OpenRouter) | `qwen/qwen4-max` · Flagship MoE | Counter high Agreeableness (47.6) with strict premise pushback | [View prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [Download .md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
+| Qwen 3.8 27B (Local Ollama) | `qwen3.8:27b` · Apache-2.0 | Offline local coding + temperature & 32k context `Modelfile` | [View Modelfile](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [Modelfile](https://agent-tune.com/resources/openrouter/Modelfile.qwen3.8-27b) |
 | Llama 4 Maverick & Scout | `meta-llama/llama-4-maverick` · Llama 4 | Suppress 'Sure! Here is JSON' preambles & curb agreement | [View prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#3-llama-4-maverick-and-scout) · [Download .md](https://agent-tune.com/resources/openrouter/llama-4-maverick-system-prompt.md) |
-| Qwen 4 Max System File | `qwen/qwen4-max` · Flagship MoE | Strict JSON bounds & adversarial premise checks | [View prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [Download .md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
-| All 12 Open-Weight Models | Mistral Large, GLM-5.3, Kimi K2.7, MiniMax, Gemma 4, Nemotron | Full copy-paste blocks + OpenRouter & Ollama recipes | [Jump to 16 configs ↓](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#sixteen-more-open-source-model-prompts) |
+| Templates 4–20 | Mistral Large, GLM-5.3, Kimi K2.7, MiniMax, Gemma 4, Nemotron, API JSON | Copy-paste blocks + OpenRouter fallback & Ollama recipes | [Jump to templates 4–20 ↓](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#sixteen-more-open-source-model-prompts) |
+
+## Why one prompt doesn't fit every open-weight model (n = 100 data).
+
+Across 12 open-weight models tested via OpenRouter, Agreeableness spans more than 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. High-agreeableness models need explicit pushback rules; blunt models mainly need format and unknown-fact guardrails:
 
 > **Chart — 12 Open-Weight Models Ranked by Agreeableness (/50, n = 100 Each):** Shows huge spread across open-source models on OpenRouter—from warm Qwen 4 Max (47.6) down to skeptical DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
 
 Why one system prompt does not fit every open-weight model: Qwen 4 Max and Nemotron 3 sit above the proprietary sycophancy ceiling, whereas DeepSeek V4 Pro (32.4) and Llama 4 Scout (35.8) need less anti-flattery forcing.
-
-## Interactive OpenRouter & Ollama system prompt matcher.
 
 ## 1. DeepSeek V4 Pro & V4.1 Flash (OpenRouter / API).
 
@@ -36,7 +40,7 @@ Why one system prompt does not fit every open-weight model: Qwen 4 Max and Nemot
 - For tool or code tasks, cite exact file paths, commands, and observed test outputs verbatim.
 ```
 
-[Download DeepSeek V4 Pro prompt (.md)](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) · [DeepSeek Chat & API setup guide →](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
+[Download DeepSeek V4 Pro prompt (.md)](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) · [DeepSeek XML & API guide →](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
 
 ## 2. Qwen 4 Max & Local Qwen 3.8 27B (Modelfile + API).
 
@@ -71,7 +75,7 @@ You are a concise, technically rigorous local assistant.
 
 [Download Llama 4 Maverick prompt (.md)](https://agent-tune.com/resources/openrouter/llama-4-maverick-system-prompt.md)
 
-## Sixteen more OpenRouter & open-weight model templates.
+## Templates 4–20: Mistral, GLM, Kimi, Gemma, Ollama & OpenRouter JSON.
 
 ### 4. Mistral Large 2512 — Enterprise Crisp Brief
 

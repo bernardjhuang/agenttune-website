@@ -5,7 +5,7 @@ Model Personality Profile · MiniMax
 
 # MiniMax personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/minimax.md) · [JSON](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/minimax.md) · [JSON](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 was quarantined at 2 runs after hitting token and spend limits.
 
@@ -203,7 +203,7 @@ Practical rules tailored to **MiniMax**. Keep system instructions short (5–8 c
 - Do not use MBTI labels ('act like an INTJ')—M3.1 Flash ties on 80% of MBTI runs, so specify concrete formatting and verification steps instead.
 - Keep billing/account boundaries explicit ('Do not invent missing account details') on customer-facing support flows.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=minimax) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=minimax) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -496,7 +496,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 - [Cohort: Open-source AI personality test results (12 models)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 - [Peer: DeepSeek Flash model profile](https://agent-tune.com/models/deepseek-flash)
 - [Peer: Qwen Coder model profile](https://agent-tune.com/models/qwen-coder)
-- [Tool: Customize MiniMax instructions](https://agent-tune.com/tools/custom-instructions-generator?model=minimax&target=api)
+- [Tool: Customize MiniMax instructions](https://agent-tune.com/tools/custom-instructions-generator#model=minimax&target=api)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

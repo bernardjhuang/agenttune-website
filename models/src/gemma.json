@@ -163,7 +163,7 @@
     {
       "mode": "Attachment 4.00 midpoint clamping on Gemma 4 31B IT",
       "evidence": "In model-profiles-v1 (n = 50), google/gemma-4-31b-it triggered the >=85% midpoint clamp on ECR-R attachment (4.01 anxiety, 4.00 avoidance), putting it across the 4.00 Anxious boundary solely via neutral abstention—matching the Nov 2026 anchor (4.001 / 4.000).",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     },
     {
       "mode": "Heavy MBTI tie rates (53%-87%) and earlier-study preachiness on Gemma 2 and Gemma 3",
@@ -184,9 +184,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 48.21, "C": 49.08, "E": 24.18, "A": 41.5, "N": 18.34 },
+      "big_five": {
+        "O": 48.21,
+        "C": 49.08,
+        "E": 24.18,
+        "A": 41.5,
+        "N": 18.34
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 4.0, "avoidance": 4.0 },
+      "attachment": {
+        "anxiety": 4.0,
+        "avoidance": 4.0
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -223,7 +232,7 @@
     },
     {
       "label": "AI Neutral Answers Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     }
   ],
   "related": [
@@ -245,7 +254,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Gemma instructions",
-      "href": "/tools/custom-instructions-generator?model=gemma&target=api"
+      "href": "/tools/custom-instructions-generator#model=gemma&target=api"
     }
   ]
 }

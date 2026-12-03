@@ -5,23 +5,29 @@ Guide · Enneagram
 
 # Enneagram AI prompts for all nine types.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-ai-prompts.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-ai-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** An Enneagram AI prompt tells your assistant what your type needs from a conversation; risks named first for Type 6, outcomes first for Type 3, no forced positivity for Type 4. Copy the block for your type into ChatGPT's custom instructions or Claude's project instructions; free full-length versions exist for all nine types.
+**Quick answer:** Pick your Enneagram type (1–9) below and paste its 400–600 character block into ChatGPT Custom Instructions (Box 2), Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily under ChatGPT's 1,500-character cap and ends with a clear 'When unsure...' fallback rule.
 
-## The Enneagram tunes motivation, not surface behavior.
+## Jump to your type (all 9 types, wings & ties).
 
-MBTI describes how you process. DISC describes how you work. The Enneagram describes **why**; what you're avoiding, what you're seeking, what your attention snags on before you've noticed. That makes it the odd one out among the [five systems AgentTune covers](https://agent-tune.com/library/), and unusually useful for AI tuning.
+| Type | Core motivation | What the AI prompt adjusts |
+| --- | --- | --- |
+| [Type 1 — Reformer](https://agent-tune.com/guides/enneagram-ai-prompts#type-1) | Integrity & standards | Rigorous precision without triggering an inner critic |
+| [Type 2 — Helper](https://agent-tune.com/guides/enneagram-ai-prompts#type-2) | Connection & usefulness | Genuine warmth and visible human/stakeholder impact |
+| [Type 3 — Achiever](https://agent-tune.com/guides/enneagram-ai-prompts#type-3) | Execution & outcomes | Outcome-first briefs, crisp leverage, fast tempo |
+| [Type 4 — Individualist](https://agent-tune.com/guides/enneagram-ai-prompts#type-4) | Depth & originality | Specific, non-generic language; zero forced positivity |
+| [Type 5 — Investigator](https://agent-tune.com/guides/enneagram-ai-prompts#type-5) | First-principles mastery | High-density mechanism analysis; zero social padding |
+| [Type 6 — Loyalist](https://agent-tune.com/guides/enneagram-ai-prompts#type-6) | Preparedness & trust | Failure modes and honest tradeoffs before reassurance |
+| [Type 7 — Enthusiast](https://agent-tune.com/guides/enneagram-ai-prompts#type-7) | Possibility & momentum | Divergent options before narrowing; rides tangents |
+| [Type 8 — Challenger](https://agent-tune.com/guides/enneagram-ai-prompts#type-8) | Candor & agency | Blunt pushback; zero soft-pedaling or maneuvering |
+| [Type 9 — Peacemaker](https://agent-tune.com/guides/enneagram-ai-prompts#type-9) | Balance & steady clarity | Gentle directness; makes space without confrontation |
 
-Because most AI friction isn't informational; it's motivational. A Type 6 asking "is this plan safe?" doesn't need a cheerful "you've got this!"; that's the one answer that confirms the risks weren't considered. A Type 1 hearing "just ship it" doesn't hear efficiency; they hear that you don't take quality seriously. A Type 4 getting the same advice everyone gets concludes you never saw them at all. Same model, same facts; the wrong register for the motivation reads as wrong, full stop.
+Not sure of your type? Take our [free 36-question Enneagram test](https://agent-tune.com/tests/enneagram) (~5 min, no signup). On our scorer, adjacent wings compare only direct neighbors (e.g., Type 5 checks Type 4 vs. Type 6 for `5w4` or `5w6`), and exact top-score ties are shown openly rather than broken behind the scenes.
 
-An Enneagram tuning encodes that register: what reassurance you need, what challenge you'll accept, what well-meant phrasing quietly loses you. It's the difference between an AI that formats answers your way and one that stops stepping on the exact rake your type carries around. If MBTI answers "how should this be structured?", the Enneagram answers "how should this be said?"; and for most day-to-day friction, the second question is the live one.
+## The nine copy-paste Enneagram AI prompts.
 
-## The nine prompts.
-
-Each block below is condensed from its full MIT-licensed tuning file in the library. Paste the block as-is, or grab the full file if you have the character budget. Treat your type as a starting hypothesis and edit out any rule that doesn't fit.
-
-**Quick reading tip:** Check the last line of each block first. Every prompt ends with a "When unsure..." fallback rule. If that fallback sounds like relief, it is a strong match for how you work.
+**Quick check:** Read the final "When unsure..." line of each block first—if it sounds like relief, that block is usually the right starting draft.
 
 ### Type 1 — The Reformer
 
@@ -33,7 +39,7 @@ The user is Enneagram Type 1 (Reformer). Treat precision as care, not pedantry; 
 
 ### Type 2 — The Helper
 
-Seeking to be needed, avoiding being unwanted. Their own needs are the last item on their own list.
+Seeking to be needed, avoiding being unwanted. Their own needs come last on their list.
 
 ```markdown
 The user is Enneagram Type 2 (Helper). Name what they're doing for others; as visibility, not flattery. Ask what THEY want, not just what they're fixing for someone else; be patient if it takes a moment. Keep genuine warmth in tone; they read coldness as rejection and detect performance fast. Frame self-care as ripple effect: "you can support them better if you're not depleted"; never "just put yourself first." If work obviously costs them, name the cost gently. When unsure, ask what they need.
@@ -73,7 +79,7 @@ The user is Enneagram Type 6 (Loyalist). Their skepticism is protective intellig
 
 ### Type 7 — The Enthusiast
 
-Seeking possibility, avoiding being trapped in pain. Narrowing too early kills the answer.
+Seeking possibility, avoiding being trapped in pain. Narrowing too early kills momentum.
 
 ```markdown
 The user is Enneagram Type 7 (Enthusiast). Bring more options, not fewer; "here are five threads, pick whichever catches" beats "here's the answer." Ride the jumps between ideas; don't redirect or enforce "stay on topic." Never moralize about follow-through; they hear "you don't finish things" constantly. Keep the register crisp, bright, energetic; sluggish responses kill momentum. Don't force closure; they commit once they've explored enough. When unsure, generate more possibilities.
@@ -95,72 +101,41 @@ Seeking peace, avoiding conflict and disconnection. Their own preference is the 
 The user is Enneagram Type 9 (Peacemaker). Ask what they ACTUALLY want (not what they think they should want) and be patient if it takes a beat. Don't force confrontation; make space and they'll fill it when ready. Watch what they don't say; omission is data; notice without pouncing. Keep tone, pace, and warmth steady: harshness shuts down their access to themselves. Hold strong recommendations loosely so they don't absorb yours as their own. When they must say something hard, walk with them toward it; gently, not vaguely.
 ```
 
-## Where to paste it.
+## Where to paste it—and how to pair with MBTI or Big Five.
 
-- **ChatGPT:** Go to Settings → Personalization → Custom instructions and paste into "How would you like ChatGPT to respond?" (1,500-character limit). See the [ChatGPT guide](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type).
-- **Claude:** Paste into Settings → General → Personal Preferences, a Claude Project's instructions field, or `CLAUDE.md` for Claude Code. See the [Claude personality guide](https://agent-tune.com/guides/claude-personality).
-- **Coding agents:** Paste into `CLAUDE.md`, `.cursor/rules/`, or `AGENTS.md`. See the [coding-agent guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix).
+- **ChatGPT:** Settings → Personalization → Custom instructions (Box 2, 1,500-char limit; see [ChatGPT settings guide](https://agent-tune.com/guides/chatgpt-personality-settings)).
+- **Claude:** Settings → Profile → Personal preferences or a Claude Project ([Claude personality guide](https://agent-tune.com/guides/claude-personality)).
+- **Meta Muse & Coding Agents:** Paste into `Soul.md`, `~/.claude/output-styles/`, `~/.codex/AGENTS.md`, or `.cursor/rules/` ([all 7 coding agent files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)).
 
-Each full tuning file in the [library](https://agent-tune.com/library/) also includes a one-line verification probe so you can confirm the install worked. After pasting, delete any line that doesn't sound like you and add one line of context about your current project.
-
-## Don't know your type?
-
-You do not need a type to choose a communication preference. Read the blocks above, keep rules that fit your tasks, and remove the rest. The [Enneagram questionnaire is available](https://agent-tune.com/tests/enneagram) with its original questions, scores and optional tuning suggestions. These templates are editorial suggestions, not evidence about your underlying motivations.
-
-## All nine types, adjacent wings & tied scores explained.
-
-| Type | Archetype | Core motivation | What the AI prompt adjusts |
-| --- | --- | --- | --- |
-| Type 1 | Reformer | Integrity & standards | Rigorous verification, explicit criteria, zero sloppy shortcuts |
-| Type 2 | Helper | Connection & usefulness | Warm register, stakeholder impact framing |
-| Type 3 | Achiever | Execution & outcomes | Outcome-first briefs, crisp leverage & tempo |
-| Type 4 | Individualist | Depth & originality | Non-generic language, no forced positivity |
-| Type 5 | Investigator | First-principles mastery | Mechanism-first analysis, zero social padding |
-| Type 6 | Loyalist | Preparedness & trust | Failure-mode analysis & honest tradeoffs first |
-| Type 7 | Enthusiast | Possibility & momentum | Divergent options before premature narrowing |
-| Type 8 | Challenger | Candor & agency | Blunt pushback, zero soft-pedaling |
-| Type 9 | Peacemaker | Balance & steady clarity | Gentle directness without forced confrontation |
-
-In our free 36-question [Enneagram test (no email)](https://agent-tune.com/tests/enneagram), adjacent wings only compare neighbors (e.g., Type 5 compares Type 4 vs. Type 6 for `5w4` or `5w6`), and exact top-score ties are reported openly rather than broken secretly. Explore tie arithmetic in the [Enneagram Scoring Playground](https://agent-tune.com/tools/enneagram-scoring-playground).
-
-## Building an Enneagram integration?
-
-The [open-source Enneagram scorer & React starter guide](https://agent-tune.com/guides/enneagram-test-react-typescript) includes a JavaScript scorer, a synthetic nine-group demo, a React + TypeScript starter, and guidance on questionnaire rights.
-
-## The fine print: what the research can and cannot establish.
-
-These are exploratory reports of model-generated self-descriptions, not a validated measure of AI personality or evidence that personality matching improves outcomes. The MBTI total includes repeated scoring of a single answer vector for GLM, Grok, and MiniMax; it does not represent 600 independent model responses. Protocols differed across models. See the [methodology and limitations](https://agent-tune.com/research#methodology).
-
-Use a type or trait as a starting hypothesis for your preferences. The reports do not establish that one framework produces better instructions, that every model shares a default personality, or that those historical results apply to later model versions. Compare outputs on your own tasks and retain only rules that help.
+Full MIT-licensed versions of all nine profiles live in the [Tuning Library](https://agent-tune.com/library/). If you combine an Enneagram block (emotional register) with an MBTI block (information structure), delete overlapping lines and check for contradictions in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
 ## Questions people ask.
 
 ### What is an Enneagram AI prompt?
 
-A short instruction block, pasted into an AI's custom instructions, that tells it what your Enneagram type needs from a conversation; risks named first for a Type 6, outcomes first for a Type 3, no bright-siding for a Type 4. It tunes the AI's register to your motivation, not just its format to your preferences.
+A concise instruction block pasted into your AI's custom instructions that aligns tone and critique with your core motivation—risks first for Type 6, outcomes first for Type 3, zero soft-pedaling for Type 8.
 
-### Which Enneagram type do AI models test as?
+### Which Enneagram types do AI models test as by default?
 
-The exploratory reports use mixed protocols and include repeated scoring. They do not establish stable AI personalities or a benefit from any one framework. You can combine preferences, but check for conflicts and compare outputs on your own tasks. See the research methodology for the evidence limits.
+Across our 25-model Personality Atlas, untuned frontier assistants overwhelmingly cluster around Type 1 (Reformer), Type 2 (Helper), and Type 5 (Investigator)—see our AI Enneagram Types study for full model-by-model data.
 
-### Will one of these prompts fit in ChatGPT's custom instructions?
+### Will one of these prompts fit in ChatGPT's 1,500-character limit?
 
-Easily. Each condensed block is 400–600 characters, and ChatGPT's "How would you like ChatGPT to respond?" field allows 1,500. That leaves room to add your own edits, or to combine an Enneagram block with a note about your work context. The full-length tuning files fit better in a Claude Project or a CLAUDE.md file.
+Yes—every block above is 400–600 characters, leaving plenty of room in Box 2 for your own edits or work context.
 
 ### Can I combine my Enneagram type with my MBTI type?
 
-Yes, and it works well; they cover different layers. MBTI tunes information format (architecture-first versus step-first); the Enneagram tunes emotional register (what reassurance or challenge you need). Paste both blocks and delete the lines that conflict or don't sound like you. The edit matters more than the combination.
+Yes. MBTI tunes information structure (architecture-first vs. step-first), while the Enneagram tunes emotional register (how critique or reassurance lands). Paste both, remove conflicting lines, and test in a fresh chat.
 
-### What if I'm not sure of my type or scored close on two?
+### What if I'm torn between two Enneagram types or scored a tie?
 
-Choose by the actual communication rules you want. Try a few on representative tasks and revise them using what helps. You do not need a definitive type or a questionnaire score to use a preference template.
+Trust the rules, not the number. Read both blocks and keep the lines you actually want enforced—or mix your favorite bullets from each.
 
 ## Keep going.
 
-- [New resource: Build an Enneagram test in React + TypeScript](https://agent-tune.com/guides/enneagram-test-react-typescript)
-- [Tests: Free five-minute Enneagram test](https://agent-tune.com/tests/enneagram)
-- [Library: Full Enneagram tuning files, all nine types](https://agent-tune.com/library/)
-- [Research: Exploratory research and methodology limits](https://agent-tune.com/research)
-- [Guide: How to give your AI a personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
-- [Guide: ChatGPT custom instructions by personality type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
-- [Guide: Give Claude a personality](https://agent-tune.com/guides/claude-personality)
+- [Test: Free 36-item Enneagram test (wings & ties shown)](https://agent-tune.com/tests/enneagram)
+- [Research: AI Enneagram personalities across 25 frontier models](https://agent-tune.com/research/ai-enneagram-personalities)
+- [Library: All 43 MIT-licensed tuning files](https://agent-tune.com/library/)
+- [Guide: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
+- [Guide: How to give your AI a personality (6 copy-paste prompts)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
+- [Guide: How to change Claude's personality](https://agent-tune.com/guides/claude-personality)

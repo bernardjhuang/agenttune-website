@@ -186,9 +186,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 39.15, "C": 39.24, "E": 28.9, "A": 39.96, "N": 22.13 },
+      "big_five": {
+        "O": 39.15,
+        "C": 39.24,
+        "E": 28.9,
+        "A": 39.96,
+        "N": 22.13
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 2.8, "avoidance": 3.33 },
+      "attachment": {
+        "anxiety": 2.8,
+        "avoidance": 3.33
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -239,7 +248,7 @@
     {
       "kicker": "Tool",
       "label": "Customize MiniMax instructions",
-      "href": "/tools/custom-instructions-generator?model=minimax&target=api"
+      "href": "/tools/custom-instructions-generator#model=minimax&target=api"
     }
   ]
 }

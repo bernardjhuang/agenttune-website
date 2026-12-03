@@ -1,41 +1,41 @@
 {
   "slug": "perplexity-spaces-custom-instructions",
   "published": "2026-11-16",
-  "updated": "2026-11-17",
-  "title": "Perplexity Spaces Custom Instructions: Prompts & Setup",
-  "description": "Compare Perplexity Profile Bio vs Space AI Prompt custom instructions with 5 copy-paste Space templates for academic synthesis, citations & tech review.",
+  "updated": "2026-12-03",
+  "title": "Perplexity Spaces Custom Instructions: 5 Templates & Setup",
+  "description": "How to set up Perplexity AI Profile vs. Space Custom Instructions (4,000-char limit)—plus 5 copy-paste templates for primary sources, docs, and citations.",
   "pill": "Guide · Perplexity Spaces",
-  "h1": "Perplexity Spaces custom instructions: profile settings, citation rules, and 5 templates.",
-  "dek": "Tune how Perplexity searches, weighs primary sources, and structures answers globally in Profile AI or per workspace inside Spaces.",
-  "lede": "Perplexity pairs live web search and uploaded files with AI summaries. Left on its default settings, it can lean on secondary SEO blogs or pad answers with generic intro paragraphs. You can fix both using Perplexity’s two instruction boxes: your account-wide <strong>AI Profile</strong> for everyday tone, and per-workspace <strong>Space Custom Instructions</strong> for source quality and citations.",
-  "answer": "Set your everyday tone and formatting rules in Perplexity Settings → AI Profile, and set source-quality rules (primary docs first, publication dates, conflict reporting, and table schemas) inside each Space's Custom Instructions box.",
+  "h1": "Perplexity Spaces custom instructions: setup, citation rules & 5 templates.",
+  "dek": "Control how Perplexity ranks primary sources, handles conflicting citations, and formats answers globally in AI Profile or per workspace in Spaces.",
+  "lede": "Perplexity pairs live web search and uploaded files with AI synthesis. Left on default settings, it often leans on SEO blogs or pads answers with generic intros. You can fix both using Perplexity’s two instruction boxes: your account-wide <strong>AI Profile</strong> for everyday tone, and per-workspace <strong>Space Custom Instructions</strong> (up to 4,000 characters) for source quality and citation rules.",
+  "answer": "Set everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).",
   "promptModel": "any",
   "promptDestination": "anywhere",
   "sections": [
     {
       "id": "profile-vs-spaces",
       "h2": "Global AI Profile vs. Perplexity Spaces instructions.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Setting location</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Scope</th><th scope=\"col\">What works best here</th></tr></thead><tbody><tr><th scope=\"row\">Global AI Profile</th><td><strong>Settings → AI Profile</strong></td><td>Account-wide across general searches</td><td>Role context, plain prose preference, citation density, and no filler intros</td></tr><tr><th scope=\"row\">Space Custom Instructions</th><td><strong>Spaces → [Your Space] → Instructions</strong></td><td>Threads &amp; files inside that Space</td><td>Source authority rules, date filters, and comparison table schemas</td></tr><tr><th scope=\"row\">Space Knowledge Files + Web toggle</th><td>Space sidebar (Files &amp; Web Search toggles)</td><td>Retrieval mix inside that Space</td><td>Restricting answers to uploaded PDFs/notes or combining them with live web search</td></tr></tbody></table></div><p>Because Perplexity synthesizes live search snippets, rules that tell it <em>how to handle conflicting or missing sources</em> improve answers far more than vague tone adjectives.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Setting location</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Scope &amp; limit</th><th scope=\"col\">What works best here</th></tr></thead><tbody><tr><th scope=\"row\">Global AI Profile</th><td><strong>Settings → AI Profile</strong></td><td>Account-wide across general searches</td><td>Role context, plain prose preference, citation density, and no filler intros</td></tr><tr><th scope=\"row\">Space Custom Instructions</th><td><strong>Spaces → [Your Space] → Instructions</strong></td><td>Threads inside that Space (≤4,000 chars)</td><td>Source authority rules, date filters, and comparison table schemas</td></tr><tr><th scope=\"row\">Space Files &amp; Web toggle</th><td>Space sidebar (Files &amp; Web toggles)</td><td>Retrieval mix inside that Space</td><td>Restricting answers to uploaded PDFs/notes or blending with live web search</td></tr></tbody></table></div><p>Because Perplexity synthesizes live search snippets, rules that tell it <em>how to handle conflicting or missing sources</em> improve answers far more than vague tone adjectives.</p>"
     },
     {
       "id": "five-space-templates",
       "h2": "5 copy-paste Perplexity Space Custom Instructions templates.",
-      "html": "<h3>1. Verified Evidence &amp; Citation-First Baseline (Great for General Profile too)</h3><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"anywhere\">## Search &amp; Synthesis Rules\n\n- Prioritize primary documentation, peer-reviewed papers, standards bodies, and official changelogs over blog rewrites or SEO listicles.\n- Always include publication or last-updated dates next to time-sensitive claims.\n- Lead with a 2-sentence direct verdict, then show key evidence with inline citations.\n- When sources disagree or evidence is missing, summarize the conflict explicitly instead of forcing consensus.</div><h3>2. Technical Documentation &amp; API Verifier</h3><div class=\"guide-snippet\">## Scope: Software &amp; APIs\n\n- Restrict syntax, CLI flags, and SDK recommendations to current official docs; ignore deprecated snippets.\n- Cite the exact doc page and version number for every command or configuration key.\n- Highlight breaking changes or platform-specific caveats (macOS vs Linux, client vs server) upfront.</div><h3>3. Competitive Market &amp; Pricing Matrix Builder</h3><div class=\"guide-snippet\">## Output Schema: Product Comparison\n\n- Summarize differences in a comparison table first (Vendor, Model/Tier, Current Price, Hard Limits, Verified Date).\n- Flag any unverified or behind-sales-wall pricing as &ldquo;Not publicly listed&rdquo; rather than estimating.\n- Keep qualitative commentary strictly proportional to cited user or benchmark evidence.</div><h3>4. Peer-Reviewed Clinical &amp; Science Reader</h3><div class=\"guide-snippet\">## Scientific Rigor Rules\n\n- Distinguish randomized controlled trials, observational cohorts, preprints, and press releases in every summary.\n- State sample size (n), comparator group, and major limitations alongside headline effect sizes.\n- Never extrapolate animal or in-vitro findings into human clinical advice.</div><h3>5. Local Code &amp; File-Grounded Space</h3><div class=\"guide-snippet\">## File-First Grounding\n\n- Check uploaded Space files before pulling external web context.\n- Quote file names or headings when referencing internal policies, briefs, or research exports.\n- Ask for clarification before assuming missing figures across uploaded tables.</div>"
+      "html": "<h3>1. Verified Evidence &amp; Citation-First Baseline (Great for AI Profile too)</h3><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"anywhere\">## Search &amp; Synthesis Rules\n\n- Prioritize primary documentation, peer-reviewed papers, standards bodies, and official changelogs over blog rewrites or SEO listicles.\n- Always include publication or last-updated dates next to time-sensitive claims.\n- Lead with a 2-sentence direct verdict, then show key evidence with inline citations.\n- When sources disagree or evidence is missing, summarize the conflict explicitly instead of forcing consensus.</div><h3>2. Technical Documentation &amp; API Verifier</h3><div class=\"guide-snippet\">## Scope: Software &amp; APIs\n\n- Restrict syntax, CLI flags, and SDK recommendations to current official docs; ignore deprecated snippets.\n- Cite the exact doc page and version number for every command or configuration key.\n- Highlight breaking changes or platform-specific caveats (macOS vs Linux, client vs server) upfront.</div><h3>3. Competitive Market &amp; Pricing Matrix Builder</h3><div class=\"guide-snippet\">## Output Schema: Product Comparison\n\n- Summarize differences in a comparison table first (Vendor, Model/Tier, Current Price, Hard Limits, Verified Date).\n- Flag any unverified or behind-sales-wall pricing as &ldquo;Not publicly listed&rdquo; rather than estimating.\n- Keep qualitative commentary strictly proportional to cited user or benchmark evidence.</div><h3>4. Peer-Reviewed Clinical &amp; Science Reader</h3><div class=\"guide-snippet\">## Scientific Rigor Rules\n\n- Distinguish randomized controlled trials, observational cohorts, preprints, and press releases in every summary.\n- State sample size (n), comparator group, and major limitations alongside headline effect sizes.\n- Never extrapolate animal or in-vitro findings into human clinical advice.</div><h3>5. Local Code &amp; File-Grounded Space</h3><div class=\"guide-snippet\">## File-First Grounding\n\n- Check uploaded Space files before pulling external web context.\n- Quote file names or headings when referencing internal policies, briefs, or research exports.\n- Ask for clarification before assuming missing figures across uploaded tables.</div>"
     },
     {
       "id": "reducing-retrieval-drift",
       "h2": "Three tweaks that cut Perplexity fluff and stale citations.",
-      "html": "<ul><li><strong>Ban unverified extrapolation:</strong> Add <em>“If no authoritative source confirms a number or date, write ‘Not verified in retrieved sources.’”</em></li><li><strong>Surface disagreements between sources:</strong> Require Perplexity to list conflicts rather than smoothing them over (<a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">see anti-sycophancy rules</a>).</li><li><strong>Reuse your ChatGPT or Claude tone rules:</strong> Convert your existing prompt via the <a href=\"/tools/instruction-converter\">Instruction Converter</a> or pick a profile from the <a href=\"/library/\">43-template library</a>.</li></ul>"
+      "html": "<ul><li><strong>Ban unverified extrapolation:</strong> Add <em>“If no authoritative source confirms a number or date, write ‘Not verified in retrieved sources.’”</em></li><li><strong>Surface source disagreements:</strong> Require Perplexity to name conflicts rather than smoothing them over (<a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">anti-sycophancy rules →</a>).</li><li><strong>Keep rules concise:</strong> Check your Space instructions for bloat or contradictions in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>, or build a custom tone block in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</li></ul>"
     }
   ],
   "faq": [
     {
       "q": "Where do I put custom instructions in Perplexity Spaces?",
-      "a": "Open any Space, select its Instructions box in the Space setup/panel, and paste your search-scoping, source-priority, and output-formatting rules. Those rules automatically apply to new threads started inside that Space."
+      "a": "Open any Space, select its Instructions box in the Space settings panel (up to 4,000 characters), and paste your source-priority and formatting rules. They apply automatically to new threads inside that Space."
     },
     {
       "q": "Do Space instructions override Perplexity AI Profile settings?",
-      "a": "Space instructions narrow the task and retrieval behavior inside that workspace, while your global AI Profile sets overall user background and general preferences across threads."
+      "a": "Space instructions narrow task and retrieval behavior inside that workspace, while your global AI Profile sets overall user background and general preferences across threads."
     },
     {
       "q": "How do I stop Perplexity from citing weak SEO listicles?",
@@ -43,10 +43,14 @@
     },
     {
       "q": "Can I use MBTI, DISC, or Enneagram tunings in Perplexity?",
-      "a": "Yes—copy any communication style rule set from our library and combine it with Space-specific citation rules so you control both epistemic rigor and writing cadence."
+      "a": "Yes—combine any concise communication style block from our library with Space-specific citation rules so you control both epistemic rigor and writing cadence."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-03",
+      "note": "Added the 4,000-character Space instructions cap to the setup table and updated tool links."
+    },
     {
       "date": "2026-11-16",
       "note": "First published covering Perplexity Profile AI vs Space Custom Instructions and 5 templates tuned for primary-source retrieval."
@@ -54,24 +58,24 @@
   ],
   "sources": [
     {
-      "label": "AgentTune: Turn Working Preferences Into AI Instructions",
+      "label": "AgentTune: How to Give Your AI a Personality",
       "href": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     },
     {
-      "label": "AgentTune Tool: Instruction Converter & Merger",
-      "href": "https://agent-tune.com/tools/instruction-converter"
+      "label": "AgentTune: AI Custom Instructions Character Limits (2026)",
+      "href": "https://agent-tune.com/guides/ai-custom-instructions-character-limits"
     }
   ],
   "related": [
     {
-      "kicker": "Guide",
-      "label": "AI instruction precedence & overrides",
-      "href": "/guides/ai-instruction-precedence-overrides"
+      "kicker": "Tool",
+      "label": "Instruction Checker (catch conflicting rules)",
+      "href": "/tools/instruction-checker"
     },
     {
-      "kicker": "Tool",
-      "label": "Instruction Converter & Merger",
-      "href": "/tools/instruction-converter"
+      "kicker": "Reference",
+      "label": "AI custom instructions character limits & templates",
+      "href": "/guides/ai-custom-instructions-character-limits"
     },
     {
       "kicker": "Guide",
@@ -80,8 +84,8 @@
     },
     {
       "kicker": "Comparison",
-      "label": "ChatGPT vs Claude personality benchmarks",
-      "href": "/guides/chatgpt-vs-claude-personality"
+      "label": "Meta Muse vs ChatGPT vs Claude: personality & memory",
+      "href": "/guides/muse-vs-chatgpt-vs-claude-personality"
     },
     {
       "kicker": "Guide & Builder",

@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Mistral</p>
         <h1 class="h-hero h-research-hero">Mistral Large personality: test results and endpoint limits.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~19 min read</span> · <a href="/models/mistral-large.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/mistral-large.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~19 min read</span> · <a href="/models/mistral-large.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/mistral-large.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We attempted to test four Mistral Large releases (the original Mistral Large, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 completed all 30 runs cleanly; the other three versions triggered budget and truncation quarantines.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Mistral Large 2512 most often tested as INFP (50% clear, 15 of 30) alongside ISFP (30% clear, 9 of 30) and trait-border ties (17%, 5 of 30), so it does not clear the margin for a single headline label.</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of Mistral Large</h2>
         <p>Practical rules tailored to <strong>Mistral Large</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Prefer mistralai/mistral-large-2512 for fast structured JSON or extraction workloads—Mistral Large 2407 and Large 4.0 burn 4,000+ internal reasoning tokens and can time out or exhaust max_tokens.</li><li>Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.</li><li>Put strict bullet or word ceilings in your system prompt—high Conscientiousness (48.6/50) and Openness (49.1/50) otherwise encourage expansive explanations.</li><li>Expect temporary rate-limit retries (HTTP 429) under burst concurrency on Mistral Large 2512; keep request concurrency modest and add exponential backoff.</li><li>Tell the model to cite exact uploaded files, dates, and constraints rather than smoothing over gaps.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=mistral-large">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=mistral-large">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -434,7 +434,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Cohort</span>Open-source AI personality test results (12 models)</a>
           <a href="/models/muse-wonder"><span class="guide-related-kicker">Peer</span>Muse Wonder model profile</a>
           <a href="/models/kimi"><span class="guide-related-kicker">Peer</span>Kimi model profile</a>
-          <a href="/tools/custom-instructions-generator?model=mistral-large&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Mistral Large instructions</a>
+          <a href="/tools/custom-instructions-generator#model=mistral-large&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Mistral Large instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

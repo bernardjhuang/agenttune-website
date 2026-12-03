@@ -11,8 +11,6 @@ See whether your custom instructions actually improve answers. Run the same prom
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/claude-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-**Quick answer:** Compare real answers before and after an instruction change. Runs locally in your browser tab with zero signup. Grounded in [25 tested AI model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
-
 This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
 
 ## Set up a comparison
@@ -73,9 +71,9 @@ The local JSON download includes your task prompt, evaluation criteria, tested i
 
 [How to change Claude’s personality & test what sticks](https://agent-tune.com/guides/claude-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
 
-- [Communication preferences builder](https://agent-tune.com/tools/communication-preferences-builder) — Create instructions without taking a personality test.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-- [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor) — Safely add communication preferences to Muse Soul.md.
 
 ## The fine print: research notes & developer API
 

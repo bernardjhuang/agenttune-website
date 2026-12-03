@@ -93,5 +93,6 @@
     }
   ],
   "promptModel": "any",
-  "promptDestination": "mcp"
+  "promptDestination": "mcp",
+  "noindex": true
 }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reproduce AgentTune's AI Personality Studies &amp; Datasets</title>
   <meta name="description" content="Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA." />
+  <meta name="robots" content="noindex, follow" />
 
   <meta property="og:title" content="How to reproduce AgentTune’s AI self-report research" />
   <meta property="og:description" content="Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA." />
@@ -73,7 +74,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Developer guide · reproducibility</p>
         <h1 class="h-hero h-research-hero">How to reproduce AgentTune’s AI self-report research</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/reproduce-ai-personality-research.md">Markdown (.md)</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/reproduce-ai-personality-research.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
         
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Download the frozen JSON and CSV files from /research/data/, then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset (including the 63.58% single-factor PCA, Campbell-Fiske MTMM matrix, and 0.054 to 1.499 bits Shannon entropy) at $0.00 API cost.</div>
       </section>
@@ -148,7 +149,7 @@ node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your gene
       <section>
         <h2>Sources.</h2>
         <ul class="guide-sources">
-          <li><a href="/research/ai-personality-five-models-2026" target="_blank" rel="noopener">September 2026 study: protocols and limitations</a></li>
+          <li><a href="/research/ai-personality-rankings" target="_blank" rel="noopener">September 2026 study: protocols and limitations</a></li>
           <li><a href="/research/data/september-2026-responses.json" target="_blank" rel="noopener">Frozen raw answers (JSON)</a></li>
           <li><a href="/research/data/september-2026-instruments.json" target="_blank" rel="noopener">Frozen questionnaire items and keys</a></li>
           <li><a href="/research/data/content-analysis.cjs" target="_blank" rel="noopener">Reanalysis code (CommonJS)</a></li>
@@ -162,7 +163,7 @@ node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your gene
         <div class="guide-related">
           <a href="/research/ai-big-one-factor-collapse-mtmm-audit"><span class="guide-related-kicker">Wave 3 Forensics</span>The AI Big One: 63.6% Factor Collapse &amp; MTMM Audit</a>
           <a href="/research/historical-evolution-of-ai-personalities-2023-2026"><span class="guide-related-kicker">Wave 3 Longitudinal</span>Historical Evolution of AI Personalities (2023–2026)</a>
-          <a href="/research/ai-personality-five-models-2026"><span class="guide-related-kicker">Continue reading</span>Read the September five-model study</a>
+          <a href="/research/ai-personality-rankings"><span class="guide-related-kicker">Continue reading</span>Read the September five-model study</a>
           <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">Continue reading</span>Crystalline vs. Fluid AI Minds: 27.7× Entropy Spread</a>
           <a href="/guides/ai-personality-glossary"><span class="guide-related-kicker">Reference</span>AI personality glossary: 32 terms explained</a>
         </div>

@@ -5,7 +5,7 @@ Guide · reference
 
 # An AI personality glossary.
 
-By Bernard Huang · Updated November 17, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-personality-glossary.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 17, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-personality-glossary.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** A tuning file is a short Markdown list of communication rules you paste into an AI’s settings so it matches how you work. Every product names that setting differently: Custom Instructions in ChatGPT, Personal Preferences in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.
 
@@ -81,7 +81,7 @@ Facts and preferences an assistant saves about you across chats. Audit or clean 
 
 ### Instrument
 
-A psychological questionnaire with fixed items and a published scoring key. AgentTune uses five open instruments: OEJTS (MBTI), a 36-item OEPS adaptation (Enneagram), ODAT (DISC), IPIP-50 (Big Five), and ECR-R (Attachment). See [the five open tests, explained](https://agent-tune.com/guides/open-personality-tests).
+A psychological questionnaire with fixed items and a published scoring key. AgentTune uses five open instruments: OEJTS (MBTI), a 36-item OEPS adaptation (Enneagram), ODAT (DISC), IPIP-50 (Big Five), and ECR-R (Attachment). See [the five open tests, explained](https://agent-tune.com/tests/).
 
 ### Item
 
@@ -182,5 +182,5 @@ What a scorer does when two scores are equal. AgentTune's original reporting rul
 ## Keep going.
 
 - [Guide: How to give your AI a personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
-- [Guide: The five open personality tests, explained](https://agent-tune.com/guides/open-personality-tests)
+- [Guide: The five open personality tests, explained](https://agent-tune.com/tests/)
 - [Library: All 43 tuning files](https://agent-tune.com/library/)

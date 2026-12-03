@@ -1381,15 +1381,14 @@ function buildHub(contacts) {
     <section class="hero">
       <h1 class="h-hero">Specialist roles &amp; tunings <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for any AI agent team.</em></h1>
       <p class="lede">
-        68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE &amp; more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five.
+        68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE &amp; more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five—ready to paste into ChatGPT, Claude, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor, and Meta Muse <code>Soul.md</code>.
       </p>
-      <div class="guide-tldr" role="note" aria-label="Quick answer" style="margin-bottom: 18px;"><strong>Quick answer:</strong> Every template is a compact, zero-lint Markdown block you paste into ChatGPT, Claude, Claude Code (<code>CLAUDE.md</code>), Codex (<code>AGENTS.md</code>), Cursor, or Meta Muse <code>Soul.md</code> to set role contracts, answer structure, and safety gates.</div>
       <div class="cta-row">
         <a class="btn btn-primary" href="/library/roles/">Browse 25 Specialist Roles →</a>
         <a class="btn btn-secondary" href="/tools/custom-instructions-generator">Open generator</a>
         <a class="btn btn-secondary" href="/tests/">Take a 5-min test</a>
       </div>
-      <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Jump to: <a href="/library/roles/">25 Specialist Roles &amp; 72-Role Map</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research/ai-personality-rankings">Personality Atlas</a> · <a href="/research/ai-hexaco-personalities">HEXACO Atlas</a> · <a href="/guides/ai-personality-templates">Platform Galleries</a> · <a href="/guides/agents-md-templates">AGENTS.md</a> · For agents: <a href="/library/roles/index.json">/library/roles/index.json</a> · <a href="/library/index.json">/library/index.json</a></p>
+      <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Jump to: <a href="/library/roles/">25 Specialist Roles &amp; 72-Role Map</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research/ai-personality-rankings">Personality Atlas</a> · <a href="/research/ai-hexaco-personalities">HEXACO Atlas</a> · <a href="/guides/ai-personality-templates">Platform Galleries</a> · <a href="/guides/codex-agents-md-guide">AGENTS.md</a> · For agents: <a href="/library/roles/index.json">/library/roles/index.json</a> · <a href="/library/index.json">/library/index.json</a></p>
     </section>
 
     <div class="divider"></div>
@@ -1435,7 +1434,7 @@ function buildHub(contacts) {
         <span class="closer-accent">Get the right tuning matched automatically.</span>
       </div>
       <div class="cta-row" style="justify-content: center; margin-top: 28px;">
-        <a class="btn btn-light closer-cta" href="/tests/">All five tests →</a>
+        <a class="btn btn-light closer-cta" href="/tests/">Browse all 12 tests →</a>
         <a class="btn btn-ghost-on-dark closer-cta" href="/research">Read the research →</a>
       </div>
     </section>
@@ -1443,7 +1442,7 @@ function buildHub(contacts) {
     </main>
     <footer class="footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>43 standalone tunings · pasteable everywhere</span>
+      <span>68 standalone templates (25 roles + 43 tunings) · pasteable everywhere</span>
     </footer>
 
   </div>
@@ -1493,15 +1492,7 @@ function gitLastmod(relPath) {
 const STATIC_PAGES = [
   { route: "/about", file: "about.html", changefreq: "monthly", priority: "0.8" },
   { route: "/tools/", file: "tools/index.html", changefreq: "monthly", priority: "0.9" },
-  ...require("./build-tools").specs.map(s => ({ route: "/tools/" + s.slug, file: "tools/" + s.slug + ".html", changefreq: "monthly", priority: "0.8" })),
-  { route: "/guides/enneagram-test-react-typescript", file: "guides/enneagram-test-react-typescript.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/ai-mbti-tie-breaking", file: "research/ai-mbti-tie-breaking.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/opus-vs-fable-question-level", file: "research/opus-vs-fable-question-level.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/astra-vs-sol-personality-data", file: "research/astra-vs-sol-personality-data.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/ai-neutral-answers", file: "research/ai-neutral-answers.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/ai-personality-repeatability", file: "research/ai-personality-repeatability.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/reproduce-ai-personality-research", file: "guides/reproduce-ai-personality-research.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/research/ai-personality-five-models-2026", file: "research/ai-personality-five-models-2026.html", changefreq: "monthly", priority: "0.8" },
+  ...(() => { const bt = require("./build-tools"); return bt.specs.filter(s => bt.INDEXED_TOOL_SLUGS.has(s.slug)).map(s => ({ route: "/tools/" + s.slug, file: "tools/" + s.slug + ".html", changefreq: "monthly", priority: "0.8" })); })(),
   { route: "/research/what-personality-type-are-open-source-models", file: "research/what-personality-type-are-open-source-models.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-mbti-personalities", file: "research/ai-mbti-personalities.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-enneagram-personalities", file: "research/ai-enneagram-personalities.html", changefreq: "monthly", priority: "0.9" },
@@ -1511,7 +1502,6 @@ const STATIC_PAGES = [
   { route: "/research/ai-attachment-styles", file: "research/ai-attachment-styles.html", changefreq: "monthly", priority: "0.9" },
   { route: "/", file: "index.html", changefreq: "weekly", priority: "1.0", comment: "Landing" },
   { route: "/research", file: "research.html", changefreq: "weekly", priority: "0.9", comment: "Research synthesis" },
-  { route: "/research/i-took-the-mbti-100-times", file: "research/i-took-the-mbti-100-times.html", changefreq: "monthly", priority: "0.7" },
   { route: "/tests/", file: "tests/index.html", changefreq: "weekly", priority: "0.9", comment: "Tests catalog" },
   { route: "/tests/mbti", file: "tests/mbti.html", changefreq: "monthly", priority: "0.8", comment: "Individual test pages" },
   { route: "/tests/enneagram", file: "tests/enneagram.html", changefreq: "monthly", priority: "0.8" },
@@ -1537,14 +1527,11 @@ const STATIC_PAGES = [
   { route: "/guides/muse-soul-md-templates", file: "guides/muse-soul-md-templates.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/muse-personality", file: "guides/muse-personality.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/enneagram-ai-prompts", file: "guides/enneagram-ai-prompts.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/mbti-vs-big-five-for-ai", file: "guides/mbti-vs-big-five-for-ai.html", changefreq: "monthly", priority: "0.7" },
   { route: "/guides/make-claude-more-direct", file: "guides/make-claude-more-direct.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/what-is-meta-muse", file: "guides/what-is-meta-muse.html", changefreq: "weekly", priority: "0.8" },
   { route: "/guides/muse-vs-chatgpt-vs-claude-personality", file: "guides/muse-vs-chatgpt-vs-claude-personality.html", changefreq: "monthly", priority: "0.8" },
   { route: "/research/what-personality-type-is-muse", file: "research/what-personality-type-is-muse.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/chatgpt-custom-instructions-examples", file: "guides/chatgpt-custom-instructions-examples.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/open-personality-tests", file: "guides/open-personality-tests.html", changefreq: "monthly", priority: "0.7" },
-  { route: "/guides/ai-personality-glossary", file: "guides/ai-personality-glossary.html", changefreq: "monthly", priority: "0.6" },
   { route: "/research/what-personality-type-is-claude", file: "research/what-personality-type-is-claude.html", changefreq: "monthly", priority: "0.8" },
   { route: "/research/what-personality-type-is-gemini", file: "research/what-personality-type-is-gemini.html", changefreq: "monthly", priority: "0.8" },
   { route: "/research/does-personality-tuning-change-ai-answers", file: "research/does-personality-tuning-change-ai-answers.html", changefreq: "monthly", priority: "0.8" },
@@ -1556,23 +1543,14 @@ const STATIC_PAGES = [
   { route: "/guides/gemini-personality", file: "guides/gemini-personality.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/grok-personality-settings", file: "guides/grok-personality-settings.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/codex-agents-md-guide", file: "guides/codex-agents-md-guide.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/cursor-rules-copilot-gemini-md", file: "guides/cursor-rules-copilot-gemini-md.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/ai-custom-instructions-character-limits", file: "guides/ai-custom-instructions-character-limits.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/ai-instruction-precedence-overrides", file: "guides/ai-instruction-precedence-overrides.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/stop-ai-sycophancy-make-ai-push-back", file: "guides/stop-ai-sycophancy-make-ai-push-back.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/disc-ai-prompts", file: "guides/disc-ai-prompts.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/google-ai-overview-gemini-tone-settings", file: "guides/google-ai-overview-gemini-tone-settings.html", changefreq: "monthly", priority: "0.8", comment: "Consolidated topic pillars" },
-  { route: "/guides/mcp-server-ai-preferences-portable-tuning", file: "guides/mcp-server-ai-preferences-portable-tuning.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/chatgpt-personality-settings", file: "guides/chatgpt-personality-settings.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/chatgpt-vs-claude-personality", file: "guides/chatgpt-vs-claude-personality.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/custom-gpt-instructions-template-limit", file: "guides/custom-gpt-instructions-template-limit.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/perplexity-spaces-custom-instructions", file: "guides/perplexity-spaces-custom-instructions.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/migrate-ai-memory-custom-instructions", file: "guides/migrate-ai-memory-custom-instructions.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/ai-coding-agent-rules-files-matrix", file: "guides/ai-coding-agent-rules-files-matrix.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/ai-assistant-personality-tone-guidelines", file: "guides/ai-assistant-personality-tone-guidelines.html", changefreq: "monthly", priority: "0.8" },
-  { route: "/guides/ai-personality-frameworks-comparison-matcher", file: "guides/ai-personality-frameworks-comparison-matcher.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/openclaw-soul-md-user-md-identity-md", file: "guides/openclaw-soul-md-user-md-identity-md.html", changefreq: "monthly", priority: "0.8", comment: "Interactive tool & voice guides" },
-  { route: "/guides/chatgpt-voice-mode-voices-personality", file: "guides/chatgpt-voice-mode-voices-personality.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/gemini-live-voices-personal-intelligence", file: "guides/gemini-live-voices-personal-intelligence.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/microsoft-copilot-custom-instructions-memory", file: "guides/microsoft-copilot-custom-instructions-memory.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/notebooklm-custom-instructions-audio-overview", file: "guides/notebooklm-custom-instructions-audio-overview.html", changefreq: "monthly", priority: "0.8" },
@@ -1580,7 +1558,6 @@ const STATIC_PAGES = [
   { route: "/guides/deepseek-system-prompt-custom-instructions", file: "guides/deepseek-system-prompt-custom-instructions.html", changefreq: "monthly", priority: "0.8" },
   { route: "/guides/ai-personality-templates", file: "guides/ai-personality-templates.html", changefreq: "monthly", priority: "0.9", comment: "Template & Open-Weight Galleries" },
   { route: "/guides/gemini-gems-system-instructions-templates", file: "guides/gemini-gems-system-instructions-templates.html", changefreq: "monthly", priority: "0.9" },
-  { route: "/guides/agents-md-templates", file: "guides/agents-md-templates.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/openrouter-open-source-system-prompt-templates", file: "guides/openrouter-open-source-system-prompt-templates.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-instruction-budget-cliff-lost-in-the-middle", file: "research/ai-instruction-budget-cliff-lost-in-the-middle.html", changefreq: "monthly", priority: "0.9", comment: "Agent-First Empirical Research Series (Wave 1, Wave 2 & Wave 3)" },
   { route: "/research/ai-slop-fingerprint-benchmark-8-models", file: "research/ai-slop-fingerprint-benchmark-8-models.html", changefreq: "monthly", priority: "0.9" },
@@ -1599,7 +1576,6 @@ const STATIC_PAGES = [
   { route: "/research/ai-multi-agent-peer-conformity", file: "research/ai-multi-agent-peer-conformity.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman", file: "guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/socratic-feynman-ai-tutor-coaching-prompts", file: "guides/socratic-feynman-ai-tutor-coaching-prompts.html", changefreq: "monthly", priority: "0.9" },
-  { route: "/research/ai-big-five-item-level-comparison", file: "research/ai-big-five-item-level-comparison.html", changefreq: "monthly", priority: "0.8" },
   { route: "/tools/claude-md-generator", file: "tools/claude-md-generator.html", changefreq: "monthly", priority: "0.7", comment: "Free tools" },
   { route: "/tools/custom-instructions-generator", file: "tools/custom-instructions-generator.html", changefreq: "monthly", priority: "0.7" },
   { route: "/library/", file: "library/index.html", changefreq: "weekly", priority: "0.9", comment: "Library hub" },
@@ -1656,7 +1632,7 @@ function writeHeaders(typePages) {
     "/*",
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
     "  X-Frame-Options: SAMEORIGIN",
-    "  X-AgentTune-Specimen: Monograph-1A; studies=36; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved",
+    "  X-AgentTune-Specimen: Monograph-1A; studies=28; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved",
     `  Link: <${SITE}/llms.txt>; rel="describedby"; type="text/markdown", <${SITE}/SKILL.md>; rel="service-doc"; type="text/markdown", <${SITE}/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"`,
     "",
     "# LLM index, skill & MCP server card — CORS-enabled for agents, kept out of search result pages",
@@ -1734,54 +1710,27 @@ function writeHeaders(typePages) {
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
+    "/tests/*.md",
+    "  Content-Type: text/markdown; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/library/*.md",
+    "  Content-Type: text/markdown; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
     "/index.md",
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/>; rel="canonical"`,
-    "  X-Robots-Tag: noindex",
-    "/guides/index.md",
-    "  Content-Type: text/markdown; charset=utf-8",
-    "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/guides/>; rel="canonical"`,
-    "  X-Robots-Tag: noindex",
-    "/library/index.md",
-    "  Content-Type: text/markdown; charset=utf-8",
-    "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/library/>; rel="canonical"`,
-    "  X-Robots-Tag: noindex",
-    "/tests/index.md",
-    "  Content-Type: text/markdown; charset=utf-8",
-    "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/tests/>; rel="canonical"`,
     "  X-Robots-Tag: noindex",
     "/research.md",
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/research>; rel="canonical"`,
     "  X-Robots-Tag: noindex",
     "/about.md",
     "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
-    `  Link: <${SITE}/about>; rel="canonical"`,
-    "  X-Robots-Tag: noindex",
-    "# Test-spec markdown mirrors → canonical = the test page + noindex"
+    "  X-Robots-Tag: noindex"
   ];
-  TEST_IDS.forEach((t) => {
-    L.push(`/tests/${t}.md`);
-    L.push("  Content-Type: text/markdown; charset=utf-8");
-    L.push("  Access-Control-Allow-Origin: *");
-    L.push(`  Link: <${SITE}/tests/${t}>; rel="canonical"`);
-    L.push("  X-Robots-Tag: noindex");
-  });
-  L.push("");
-  L.push("# Tuning markdown mirrors → canonical = the library type page + noindex");
-  typePages.forEach((p) => {
-    L.push(`${p.route}.md`);
-    L.push("  Content-Type: text/markdown; charset=utf-8");
-    L.push("  Access-Control-Allow-Origin: *");
-    L.push(`  Link: <${SITE}${p.route}>; rel="canonical"`);
-    L.push("  X-Robots-Tag: noindex");
-  });
   fs.writeFileSync(path.join(ROOT, "_headers"), L.join("\n") + "\n");
   return L.filter((line) => line.startsWith("/")).length; // rule blocks (Pages limit: 100)
 }
@@ -1913,7 +1862,7 @@ function main() {
   const header = "# Agent-friendly raw markdown URLs — auto-generated by tools/generate-library.js\n# /library/<system>/<slug>.md → /tunings/<system>/<File>.md (200 = rewrite)\n";
   // Pages serves the root 404.html for unmatched routes; 404 is not a valid redirect status.
   // Retired paid-product routes (Premium + Developer Pack, removed 2026-07) — permanent redirects home.
-  const retired = "\n# Retired paid-product routes → home (301)\n/pricing  /  301\n/pricing.md  /  301\n/developers  /  301\n/developers.md  /  301\n/pro/*  /  301\n/dev/*  /  301\n/me/*  /  301\n\n# Legacy & Phase C consolidated model profile routes → canonical /models/* (301, zero 2-hop chains)\n/research/claude-opus-5-5-personality  /models/claude-opus  301\n/research/claude-opus-5-5-personality.md  /models/claude-opus.md  301\n/guides/claude-opus-5-5-personality  /models/claude-opus  301\n/guides/claude-opus-5-5-personality.md  /models/claude-opus.md  301\n/research/claude-fable-5-1-personality  /models/claude-fable  301\n/research/claude-fable-5-1-personality.md  /models/claude-fable.md  301\n/guides/fable-personality  /models/claude-fable  301\n/guides/fable-personality.md  /models/claude-fable.md  301\n/research/gpt-6-astra-personality  /guides/astra-personality  301\n/research/gpt-6-astra-personality.md  /guides/astra-personality.md  301\n/research/gpt-6-sol-personality  /models/gpt-sol  301\n/research/gpt-6-sol-personality.md  /models/gpt-sol.md  301\n/guides/sol-personality  /models/gpt-sol  301\n/guides/sol-personality.md  /models/gpt-sol.md  301\n/research/grok-attachment-cutoff-simulation  /models/grok  301\n/research/grok-attachment-cutoff-simulation.md  /models/grok.md  301\n/research/what-personality-type-is-grok  /models/grok  301\n/research/what-personality-type-is-grok.md  /models/grok.md  301\n/research/first-ai-that-is-not-an-intj  /research/ai-mbti-personalities  301\n/research/first-ai-that-is-not-an-intj.md  /research/ai-mbti-personalities.md  301\n\n# Consolidated cannibalizing guide routes (2026-11-16) → canonical guides (301)\n/guides/meta-muse-characters  /guides/muse-personality  301\n/guides/meta-muse-characters.md  /guides/muse-personality.md  301\n/guides/best-claude-personality  /guides/claude-personality  301\n/guides/best-claude-personality.md  /guides/claude-personality.md  301\n/guides/open-source-enneagram-test  /guides/enneagram-test-react-typescript  301\n/guides/open-source-enneagram-test.md  /guides/enneagram-test-react-typescript.md  301\n/guides/open-source-disc-test-odat  /guides/disc-ai-prompts  301\n/guides/open-source-disc-test-odat.md  /guides/disc-ai-prompts.md  301\n\n# Consolidated thin & overlapping routes (2026-11-20 & 2026-11-23) → canonical pages (301)\n/guides/personality-prompts-vs-plain-english  /research/does-personality-tuning-change-ai-answers  301\n/guides/personality-prompts-vs-plain-english.md  /research/does-personality-tuning-change-ai-answers.md  301\n/guides/claude-preferences-test  /guides/claude-personality  301\n/guides/claude-preferences-test.md  /guides/claude-personality.md  301\n/guides/ai-persona-style-controls-register-verbosity  /guides/ai-assistant-personality-tone-guidelines  301\n/guides/ai-persona-style-controls-register-verbosity.md  /guides/ai-assistant-personality-tone-guidelines.md  301\n/guides/coding-agent-personality  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/coding-agent-personality.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/claude-personal-preferences-examples  /guides/claude-personality  301\n/guides/claude-personal-preferences-examples.md  /guides/claude-personality.md  301\n/guides/free-disc-assessment-guide-work-ai  /tests/disc  301\n/guides/free-disc-assessment-guide-work-ai.md  /tests/disc.md  301\n/guides/free-enneagram-test-no-email-guide  /tests/enneagram  301\n/guides/free-enneagram-test-no-email-guide.md  /tests/enneagram.md  301\n/guides/big-five-personality-test-ocean-guide  /tests/big-five  301\n/guides/big-five-personality-test-ocean-guide.md  /tests/big-five.md  301\n/guides/open-source-mbti-test-oejts  /guides/open-personality-tests  301\n/guides/open-source-mbti-test-oejts.md  /guides/open-personality-tests.md  301\n/guides/muse-soul-md-persistence-test  /guides/muse-soul-md-templates  301\n/guides/muse-soul-md-persistence-test.md  /guides/muse-soul-md-templates.md  301\n\n# Consolidated redundant/low-CTR/off-brand guides (2026-11-25) → canonical pillars (301)\n/guides/claude-voice-tone-settings-mobile-web  /guides/claude-voice-mode-voices  301\n/guides/claude-voice-tone-settings-mobile-web.md  /guides/claude-voice-mode-voices.md  301\n/guides/claude-personal-preferences-templates  /guides/claude-personality  301\n/guides/claude-personal-preferences-templates.md  /guides/claude-personality.md  301\n/guides/claude-project-instructions-examples  /guides/claude-personality  301\n/guides/claude-project-instructions-examples.md  /guides/claude-personality.md  301\n/guides/claude-md-examples  /guides/claude-code-personality  301\n/guides/claude-md-examples.md  /guides/claude-code-personality.md  301\n/guides/muse-troubleshooting-mobile-side-chats  /guides/muse-personality  301\n/guides/muse-troubleshooting-mobile-side-chats.md  /guides/muse-personality.md  301\n/guides/meta-muse-connectors-tasks-approval-rules  /guides/muse-personality  301\n/guides/meta-muse-connectors-tasks-approval-rules.md  /guides/muse-personality.md  301\n/guides/muse-identity-md-templates  /guides/muse-identity-md-avatar-name  301\n/guides/muse-identity-md-templates.md  /guides/muse-identity-md-avatar-name.md  301\n/guides/make-chatgpt-sound-like-you  /guides/chatgpt-personality-settings  301\n/guides/make-chatgpt-sound-like-you.md  /guides/chatgpt-personality-settings.md  301\n/guides/chatgpt-projects-vs-custom-instructions  /guides/chatgpt-personality-settings  301\n/guides/chatgpt-projects-vs-custom-instructions.md  /guides/chatgpt-personality-settings.md  301\n/guides/chatgpt-project-instructions-templates  /guides/chatgpt-custom-instructions-examples  301\n/guides/chatgpt-project-instructions-templates.md  /guides/chatgpt-custom-instructions-examples.md  301\n/guides/grok-personality-templates  /guides/grok-personality-settings  301\n/guides/grok-personality-templates.md  /guides/grok-personality-settings.md  301\n/guides/grok-voice-mode-personas-companions  /guides/grok-personality-settings  301\n/guides/grok-voice-mode-personas-companions.md  /guides/grok-personality-settings.md  301\n/guides/audit-fix-conflicting-ai-instructions  /guides/ai-instruction-precedence-overrides  301\n/guides/audit-fix-conflicting-ai-instructions.md  /guides/ai-instruction-precedence-overrides.md  301\n/guides/how-to-work-with-me-readme-ai-template  /tools/how-to-work-with-me  301\n/guides/how-to-work-with-me-readme-ai-template.md  /tools/how-to-work-with-me  301\n/guides/cursor-agent-mode-rules-mdc-guide  /guides/cursor-rules-copilot-gemini-md  301\n/guides/cursor-agent-mode-rules-mdc-guide.md  /guides/cursor-rules-copilot-gemini-md.md  301\n/guides/windsurf-rules-cline-clinerules-guide  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/windsurf-rules-cline-clinerules-guide.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/whimsical-ai-persona-combos-agent-cocktails  /guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman  301\n/guides/whimsical-ai-persona-combos-agent-cocktails.md  /guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md  301\n/guides/ai-alignment-hexaco-conflict-style-test  /guides/stop-ai-sycophancy-make-ai-push-back  301\n/guides/ai-alignment-hexaco-conflict-style-test.md  /guides/stop-ai-sycophancy-make-ai-push-back.md  301\n/guides/ai-personality-slider-tuner-vs-custom-instructions  /guides/how-to-give-your-ai-a-personality  301\n/guides/ai-personality-slider-tuner-vs-custom-instructions.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/attachment-style-ai-prompts  /guides/how-to-give-your-ai-a-personality  301\n/guides/attachment-style-ai-prompts.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/big-five-ai-prompts  /guides/mbti-vs-big-five-for-ai  301\n/guides/big-five-ai-prompts.md  /guides/mbti-vs-big-five-for-ai.md  301\n";
+  const retired = "\n# Retired paid-product routes → home (301)\n/pricing  /  301\n/pricing.md  /  301\n/developers  /  301\n/developers.md  /  301\n/pro/*  /  301\n/dev/*  /  301\n/me/*  /  301\n\n# Legacy & Phase C consolidated model profile routes → canonical /models/* (301, zero 2-hop chains)\n/research/claude-opus-5-5-personality  /models/claude-opus  301\n/research/claude-opus-5-5-personality.md  /models/claude-opus.md  301\n/guides/claude-opus-5-5-personality  /models/claude-opus  301\n/guides/claude-opus-5-5-personality.md  /models/claude-opus.md  301\n/research/claude-fable-5-1-personality  /models/claude-fable  301\n/research/claude-fable-5-1-personality.md  /models/claude-fable.md  301\n/guides/fable-personality  /models/claude-fable  301\n/guides/fable-personality.md  /models/claude-fable.md  301\n/research/gpt-6-astra-personality  /guides/astra-personality  301\n/research/gpt-6-astra-personality.md  /guides/astra-personality.md  301\n/research/gpt-6-sol-personality  /models/gpt-sol  301\n/research/gpt-6-sol-personality.md  /models/gpt-sol.md  301\n/guides/sol-personality  /models/gpt-sol  301\n/guides/sol-personality.md  /models/gpt-sol.md  301\n/research/grok-attachment-cutoff-simulation  /models/grok  301\n/research/grok-attachment-cutoff-simulation.md  /models/grok.md  301\n/research/what-personality-type-is-grok  /models/grok  301\n/research/what-personality-type-is-grok.md  /models/grok.md  301\n/research/first-ai-that-is-not-an-intj  /research/ai-mbti-personalities  301\n/research/first-ai-that-is-not-an-intj.md  /research/ai-mbti-personalities.md  301\n\n# Consolidated cannibalizing guide routes (2026-11-16) → canonical guides (301)\n/guides/meta-muse-characters  /guides/muse-personality  301\n/guides/meta-muse-characters.md  /guides/muse-personality.md  301\n/guides/best-claude-personality  /guides/claude-personality  301\n/guides/best-claude-personality.md  /guides/claude-personality.md  301\n/guides/open-source-enneagram-test  /guides/enneagram-test-react-typescript  301\n/guides/open-source-enneagram-test.md  /guides/enneagram-test-react-typescript.md  301\n/guides/open-source-disc-test-odat  /tests/disc  301\n/guides/open-source-disc-test-odat.md  /tests/disc.md  301\n\n# Consolidated thin & overlapping routes (2026-11-20 & 2026-11-23) → canonical pages (301)\n/guides/personality-prompts-vs-plain-english  /research/does-personality-tuning-change-ai-answers  301\n/guides/personality-prompts-vs-plain-english.md  /research/does-personality-tuning-change-ai-answers.md  301\n/guides/claude-preferences-test  /guides/claude-personality  301\n/guides/claude-preferences-test.md  /guides/claude-personality.md  301\n/guides/ai-persona-style-controls-register-verbosity  /guides/how-to-give-your-ai-a-personality  301\n/guides/ai-persona-style-controls-register-verbosity.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/coding-agent-personality  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/coding-agent-personality.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/claude-personal-preferences-examples  /guides/claude-personality  301\n/guides/claude-personal-preferences-examples.md  /guides/claude-personality.md  301\n/guides/free-disc-assessment-guide-work-ai  /tests/disc  301\n/guides/free-disc-assessment-guide-work-ai.md  /tests/disc.md  301\n/guides/free-enneagram-test-no-email-guide  /tests/enneagram  301\n/guides/free-enneagram-test-no-email-guide.md  /tests/enneagram.md  301\n/guides/big-five-personality-test-ocean-guide  /tests/big-five  301\n/guides/big-five-personality-test-ocean-guide.md  /tests/big-five.md  301\n/guides/open-source-mbti-test-oejts  /tests/  301\n/guides/open-source-mbti-test-oejts.md  /tests/index.md  301\n/guides/muse-soul-md-persistence-test  /guides/muse-soul-md-templates  301\n/guides/muse-soul-md-persistence-test.md  /guides/muse-soul-md-templates.md  301\n\n# Consolidated redundant/low-CTR/off-brand guides (2026-11-25) → canonical pillars (301)\n/guides/claude-voice-tone-settings-mobile-web  /guides/claude-voice-mode-voices  301\n/guides/claude-voice-tone-settings-mobile-web.md  /guides/claude-voice-mode-voices.md  301\n/guides/claude-personal-preferences-templates  /guides/claude-personality  301\n/guides/claude-personal-preferences-templates.md  /guides/claude-personality.md  301\n/guides/claude-project-instructions-examples  /guides/claude-personality  301\n/guides/claude-project-instructions-examples.md  /guides/claude-personality.md  301\n/guides/claude-md-examples  /guides/claude-code-personality  301\n/guides/claude-md-examples.md  /guides/claude-code-personality.md  301\n/guides/muse-troubleshooting-mobile-side-chats  /guides/muse-personality  301\n/guides/muse-troubleshooting-mobile-side-chats.md  /guides/muse-personality.md  301\n/guides/meta-muse-connectors-tasks-approval-rules  /guides/muse-personality  301\n/guides/meta-muse-connectors-tasks-approval-rules.md  /guides/muse-personality.md  301\n/guides/muse-identity-md-templates  /guides/muse-identity-md-avatar-name  301\n/guides/muse-identity-md-templates.md  /guides/muse-identity-md-avatar-name.md  301\n/guides/make-chatgpt-sound-like-you  /guides/chatgpt-personality-settings  301\n/guides/make-chatgpt-sound-like-you.md  /guides/chatgpt-personality-settings.md  301\n/guides/chatgpt-projects-vs-custom-instructions  /guides/chatgpt-personality-settings  301\n/guides/chatgpt-projects-vs-custom-instructions.md  /guides/chatgpt-personality-settings.md  301\n/guides/chatgpt-project-instructions-templates  /guides/chatgpt-custom-instructions-examples  301\n/guides/chatgpt-project-instructions-templates.md  /guides/chatgpt-custom-instructions-examples.md  301\n/guides/grok-personality-templates  /guides/grok-personality-settings  301\n/guides/grok-personality-templates.md  /guides/grok-personality-settings.md  301\n/guides/grok-voice-mode-personas-companions  /guides/grok-personality-settings  301\n/guides/grok-voice-mode-personas-companions.md  /guides/grok-personality-settings.md  301\n/guides/audit-fix-conflicting-ai-instructions  /guides/ai-instruction-precedence-overrides  301\n/guides/audit-fix-conflicting-ai-instructions.md  /guides/ai-instruction-precedence-overrides.md  301\n/guides/how-to-work-with-me-readme-ai-template  /tools/how-to-work-with-me  301\n/guides/how-to-work-with-me-readme-ai-template.md  /tools/how-to-work-with-me  301\n/guides/cursor-agent-mode-rules-mdc-guide  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/cursor-agent-mode-rules-mdc-guide.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/windsurf-rules-cline-clinerules-guide  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/windsurf-rules-cline-clinerules-guide.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/whimsical-ai-persona-combos-agent-cocktails  /guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman  301\n/guides/whimsical-ai-persona-combos-agent-cocktails.md  /guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md  301\n/guides/ai-alignment-hexaco-conflict-style-test  /guides/stop-ai-sycophancy-make-ai-push-back  301\n/guides/ai-alignment-hexaco-conflict-style-test.md  /guides/stop-ai-sycophancy-make-ai-push-back.md  301\n/guides/ai-personality-slider-tuner-vs-custom-instructions  /guides/how-to-give-your-ai-a-personality  301\n/guides/ai-personality-slider-tuner-vs-custom-instructions.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/attachment-style-ai-prompts  /guides/how-to-give-your-ai-a-personality  301\n/guides/attachment-style-ai-prompts.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/big-five-ai-prompts  /guides/how-to-give-your-ai-a-personality  301\n/guides/big-five-ai-prompts.md  /guides/how-to-give-your-ai-a-personality.md  301\n\n# Legacy research & overlapping guide consolidations (2026-12-03) → canonical pillars & Atlas (301)\n/research/astra-vs-sol-personality-data  /research/what-personality-type-is-chatgpt  301\n/research/astra-vs-sol-personality-data.md  /research/what-personality-type-is-chatgpt.md  301\n/research/ai-personality-five-models-2026  /research/ai-personality-rankings  301\n/research/ai-personality-five-models-2026.md  /research/ai-personality-rankings.md  301\n/research/opus-vs-fable-question-level  /research/what-personality-type-is-claude  301\n/research/opus-vs-fable-question-level.md  /research/what-personality-type-is-claude.md  301\n/research/ai-personality-repeatability  /research  301\n/research/ai-personality-repeatability.md  /research.md  301\n/research/ai-neutral-answers  /research  301\n/research/ai-neutral-answers.md  /research.md  301\n/research/ai-mbti-tie-breaking  /research/ai-mbti-personalities  301\n/research/ai-mbti-tie-breaking.md  /research/ai-mbti-personalities.md  301\n/research/ai-big-five-item-level-comparison  /research/ai-big-five-personalities  301\n/research/ai-big-five-item-level-comparison.md  /research/ai-big-five-personalities.md  301\n/research/i-took-the-mbti-100-times  /research/ai-mbti-personalities  301\n/research/i-took-the-mbti-100-times.md  /research/ai-mbti-personalities.md  301\n/guides/open-personality-tests  /tests/  301\n/guides/open-personality-tests.md  /tests/index.md  301\n/guides/disc-ai-prompts  /tests/disc  301\n/guides/disc-ai-prompts.md  /tests/disc.md  301\n/guides/mbti-vs-big-five-for-ai  /guides/how-to-give-your-ai-a-personality  301\n/guides/mbti-vs-big-five-for-ai.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/ai-personality-frameworks-comparison-matcher  /guides/how-to-give-your-ai-a-personality  301\n/guides/ai-personality-frameworks-comparison-matcher.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/chatgpt-vs-claude-personality  /guides/muse-vs-chatgpt-vs-claude-personality  301\n/guides/chatgpt-vs-claude-personality.md  /guides/muse-vs-chatgpt-vs-claude-personality.md  301\n/guides/ai-assistant-personality-tone-guidelines  /guides/how-to-give-your-ai-a-personality  301\n/guides/ai-assistant-personality-tone-guidelines.md  /guides/how-to-give-your-ai-a-personality.md  301\n/guides/migrate-ai-memory-custom-instructions  /guides/ai-instruction-precedence-overrides  301\n/guides/migrate-ai-memory-custom-instructions.md  /guides/ai-instruction-precedence-overrides.md  301\n/guides/custom-gpt-instructions-template-limit  /guides/ai-custom-instructions-character-limits  301\n/guides/custom-gpt-instructions-template-limit.md  /guides/ai-custom-instructions-character-limits.md  301\n/guides/cursor-rules-copilot-gemini-md  /guides/ai-coding-agent-rules-files-matrix  301\n/guides/cursor-rules-copilot-gemini-md.md  /guides/ai-coding-agent-rules-files-matrix.md  301\n/guides/agents-md-templates  /guides/codex-agents-md-guide  301\n/guides/agents-md-templates.md  /guides/codex-agents-md-guide.md  301\n/guides/chatgpt-voice-mode-voices-personality  /guides/chatgpt-personality-settings  301\n/guides/chatgpt-voice-mode-voices-personality.md  /guides/chatgpt-personality-settings.md  301\n";
   const fallback = retired;
   const body = header + redirects.join("\n") + "\n" + fallback;
   fs.writeFileSync(redirectsPath, body);

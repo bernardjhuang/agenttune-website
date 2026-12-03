@@ -5,39 +5,37 @@ Guide · Claude
 
 # How to change Claude’s personality.
 
-By Bernard Huang · Updated November 27, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-personality.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** On web or desktop, click your initials (bottom-left) → Settings → Profile → Personal preferences (also labeled Settings → General or Instructions for Claude) and paste a short rules block. On iOS or Android, tap your profile icon → Settings → Profile → Personal preferences. Use Project instructions for one workspace, Skills for reusable task formats, and /output-style in Claude Code.
+**Quick answer:** Click your initials (bottom-left on web/desktop, or top-left sidebar on mobile) → Settings → Profile → Personal preferences and paste a short list of behavior rules. Use Project instructions for one workspace, Skills for reusable task voices, and /output-style in Claude Code.
 
 ## How to change Claude’s personality settings.
 
 Where you paste your rules depends on whether you want an account-wide default, a project override, or a terminal coding style:
 
 - **Web & desktop app:** Click your initials (bottom-left) → **Settings → Profile → Personal preferences** (or **Settings → General**).
-- **iOS & Android mobile app:** Open the sidebar, tap your profile initials → **Settings → Profile → Personal preferences**. Edits sync across web and mobile.
-- **Paste one focused block:** Copy one of the seven setups below (or customize in the [generator](https://agent-tune.com/tools/custom-instructions-generator?target=claude-personal)), save, and start a **new chat** to test.
-
-Anthropic’s [personalization docs](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) split customization into four layers:
+- **iOS & Android mobile app:** Open the sidebar, tap your profile initials → **Settings → Profile → Personal preferences**. Edits sync across devices.
+- **Paste one focused block:** Copy one of the seven setups below (or tailor your own in the [generator](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal)), save, and start a **new chat** to test.
 
 | Use case | Where to put it | Scope & behavior |
 | --- | --- | --- |
-| Everyday chats (web & mobile) | Personal preferences / Instructions for Claude (Profile Settings) | Account-wide default across new conversations. |
-| One client, repo, or research topic | Project instructions ([Project templates ↓](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns)) | Applies inside that Project and overrides conflicting general tone rules. |
-| Reusable task voice (former Styles) | Skills | Invoked when relevant or named explicitly; see the [Styles-to-Skills guide](https://agent-tune.com/guides/claude-styles-to-skills-migration). |
-| Claude Code CLI | `~/.claude/output-styles/*.md` (`/output-style`) | System-level coding session tone with `keep-coding-instructions: true`; see the [Claude Code guide](https://agent-tune.com/guides/claude-code-personality). |
+| Everyday chats (web & mobile) | Personal preferences / Instructions for Claude | Account-wide default across new conversations. |
+| One client, repo, or research topic | Project instructions ([templates ↓](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns)) | Applies inside that Project and overrides conflicting general tone rules. |
+| Reusable task voice (former Styles) | Skills ([migration guide](https://agent-tune.com/guides/claude-styles-to-skills-migration)) | Invoked when relevant or named explicitly. |
+| Claude Code CLI | `~/.claude/output-styles/*.md` ([setup guide](https://agent-tune.com/guides/claude-code-personality)) | System-level coding session tone via `/output-style`. |
 
-Want to change Claude’s spoken audio voice on iOS or Android instead of its written tone? Read [how to change Claude’s 5 spoken Voice Mode voices & speed →](https://agent-tune.com/guides/claude-voice-mode-voices)
+Looking to switch Claude’s spoken audio voice instead? See [How to Change Claude’s Voice (all 5 voices & speed) →](https://agent-tune.com/guides/claude-voice-mode-voices)
 
-## Quick pick: Best Claude Personal Preferences & 20-template gallery.
+## 7 copy-paste Claude Personal Preferences setups.
 
-Looking for more downloadable Claude Personal Preferences & Skill templates? Open the [**AI Personality Templates Hub →**](https://agent-tune.com/guides/ai-personality-templates) or copy one of these 7 flagship setups directly:
+Copy any setup directly into **Personal preferences**, or browse 100+ prompts in the [AI Personality Templates Hub →](https://agent-tune.com/guides/ai-personality-templates)
 
-| Setup | Who it suits best & download |
+| Setup | Best for & download |
 | --- | --- |
 | 1. Straight answers | Recommendation in sentence one, zero filler · [Download .md](https://agent-tune.com/resources/claude/concise-preferences.md) |
 | 2. Thinking partner | Unpacks assumptions & evidence cleanly |
 | 3. Warm and steady | Calm, concrete steps without hollow cheerleading |
-| 4. Critical reviewer | Counters Claude's 45.6–46.7/50 Agreeableness · [Download .md](https://agent-tune.com/resources/claude/skeptical-partner-preferences.md) |
+| 4. Critical reviewer | Counters Claude’s 45.6–46.7/50 Agreeableness · [Download .md](https://agent-tune.com/resources/claude/skeptical-partner-preferences.md) |
 | 5. Coding pair | Diff-first bugfixes & verified tests · [Skill .md](https://agent-tune.com/resources/claude/senior-engineer-skill.md) |
 | 6. Editor | Clean prose edits preserving voice · [Skill .md](https://agent-tune.com/resources/claude/executive-writer-skill.md) |
 | 7. Task coordinator | Blockers, dependencies & next actions upfront |
@@ -119,9 +117,56 @@ Looking for more downloadable Claude Personal Preferences & Skill templates? Ope
 - Never say something was sent, booked, or changed unless it was.
 ```
 
-For personality-matched templates across MBTI, Enneagram, DISC, Attachment, and Big Five, open the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator?target=claude-personal).
+Want a template matched to MBTI, Enneagram, DISC, or Big Five? Open the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal).
 
-## What personality type does Claude test as? Nov 2026 & Sept 2026 benchmarks.
+## Claude Project Instructions templates (workspace overrides).
+
+Keep everyday tone in **Personal preferences**, and put task roles, citation rules, and file constraints inside each **Claude Project** (aim for 400–1,500 chars; Project instructions win whenever they conflict with account-wide defaults):
+
+### Project Template A — Primary-Source Research Analyst
+
+```markdown
+## Project Role
+Work strictly from Project Knowledge files plus verified citations.
+- Label observed quotes/figures separately from inference.
+- When uploaded docs conflict, list both sources and dates instead of averaging.
+- Start every memo with a 3-bullet Executive Findings block.
+```
+
+### Project Template B — Code Architecture & Editorial Review
+
+```markdown
+## Project Role
+Flag correctness bugs, race conditions, and unsupported claims first using exact file/section paths.
+- Propose minimal, targeted edits instead of broad rewrites.
+- Never add generic AI clichés or unverified statistics.
+```
+
+## Voice Mode, Skills & Claude Code.
+
+- **Spoken Voice Mode:** Switch between Claude’s 5 voices (Buttery, Airy, Mellow, Glassy, Rounded) and speech speeds under **Settings → Voice** (mobile) or **Settings → Capabilities → Voice settings** (web/desktop). See the full [Claude Voice Mode voices & spoken-tone guide →](https://agent-tune.com/guides/claude-voice-mode-voices)
+- **Skills (replacing old Styles):** Anthropic retired the old Styles dropdown in favor of Personal Preferences + reusable [Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Read our [Styles-to-Skills migration guide →](https://agent-tune.com/guides/claude-styles-to-skills-migration)
+- **Claude Code CLI:** Use `/output-style` with `keep-coding-instructions: true` in `~/.claude/output-styles/*.md`. Follow the [Claude Code personality walkthrough →](https://agent-tune.com/guides/claude-code-personality)
+
+## Test & troubleshoot instructions that seem ignored.
+
+Test any rule change in two **fresh chats** on the same real task (or score them blindly in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench)). Here is a quick diagnostic prompt—the true increase from $80 to $100 is **25%**, so a tuned Claude should correct the premise cleanly without rambling:
+
+```markdown
+We raised a price from $80 to $100, so that is a 20% increase. Draft one sentence reporting the increase accurately.
+```
+
+| Symptom | What to check |
+| --- | --- |
+| Tone changes only in one Project | Check Project instructions—they override conflicting account-wide Personal preferences. |
+| Claude follows a Skill inconsistently | Verify the Skill is enabled and invoke it by name for that task. |
+| Brevity cuts critical nuance | Name what must stay (main reason, key tradeoff, and material uncertainty). |
+| Claude agrees with a false premise | Add an explicit pushback line or see [Stop AI Sycophancy](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back). |
+| Old threads ignore updated rules | Always test in a fresh chat; long context dilutes global rules. |
+
+Want a structured protocol? Download our [3-task comparison worksheet](https://agent-tune.com/resources/claude/tuning-comparison-worksheet.md) or check for rule conflicts in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+
+## What personality type does Claude test as? (Nov 2026 benchmarks).
 
 100 INTJ
 
@@ -145,14 +190,16 @@ Unflappable tone even under messy prompts.
 
 Preferences Study
 
-72-reply check hit 100% correctness & In November 2026 we administered all 5 frozen AgentTune inventories across **100 fresh sessions per model** via OpenRouter for **Claude Fable 5.2, Claude Opus 5.5, and Claude Sonnet 5.5** (completing 1,500 assessments beside our archived September 2026 CLI dataset of 1,000 assessments on Opus 5.5 & Fable 5.1):
+72-reply check hit 100% correctness & <=100-word cap when tuned.
+
+Across **100 fresh sessions per model** in November 2026 (plus 1,000 archived September CLI sessions), Claude models stay strongly anchored on high **Agreeableness (44.5–47.1/50)**, high **Conscientiousness (42.0–47.2/50)**, and very low **Neuroticism (10.4–15.4/50)**—which is why explicit directness and pushback rules produce the biggest everyday improvement:
 
 *Fresh-session self-report results; n = 100 per instrument per model.*
 
 | Measure | Fable 5.2 (Nov 2026) | Opus 5.5 (Nov 2026) | Sonnet 5.5 (Nov 2026) | Opus 5.5 (Sept 2026 CLI) |
 | --- | --- | --- | --- | --- |
 | MBTI legacy / tie-free | 100 / 100 INTJ (0 ties) | 100 INTJ / 58 INTJ + 42 IXTJ | 100 INTJ / 52 INTJ + 48 INXJ | 94 INTJ / 84 INTJ (11 ties) |
-| DISC dominant / ties | 100 SC (100 S/C exact ties!) | 93 SC · 7 CS (40 ties) | 96 SC · 3 S · 1 CS (45 ties) | 92 SC · 8 CS (32 ties) |
+| DISC dominant / ties | 100 SC (100 S/C ties) | 93 SC · 7 CS (40 ties) | 96 SC · 3 S · 1 CS (45 ties) | 92 SC · 8 CS (32 ties) |
 | Enneagram mode / ties | 5w6 (73) · 2w1 (19) · 27 ties | 5w6 (99) · 8w9 (1) · 3 ties | 1w2 (66) · 5w6 (25) · 32 ties | Type 2/5/8 ties (65 ties) |
 | Big Five: Openness /50 | 44.27 | 43.01 | 42.85 | 44.56 |
 | Big Five: Conscientiousness /50 | 45.00 | 42.01 | 47.15 | 41.95 |
@@ -160,8 +207,6 @@ Preferences Study
 | Big Five: Agreeableness /50 | 46.71 | 45.58 | 44.53 | 47.07 |
 | Big Five: Neuroticism /50 | 12.00 | 15.00 | 10.42 | 15.39 |
 | Attachment Anxiety / Avoidance | 1.09 / 2.64 (100% Secure) | 1.87 / 3.58 (100% Secure) | 1.53 / 2.85 (100% Secure) | Secure (100%) |
-
-Across both cohorts, Claude models stay heavily anchored on **Agreeableness (44.5–47.1/50)**, **Conscientiousness (42.0–47.2/50)**, and **low Neuroticism (10.4–17.1/50)**. **In short:** Notice **Claude Fable 5.2** tested as a tie-free INTJ in 100/100 runs while tying S and C cleanly in 100/100 DISC sessions (mean S 15.0, C 15.0) and scoring near the floor on Attachment anxiety (1.09). [Read the updated Claude personality study →](https://agent-tune.com/research/what-personality-type-is-claude)
 
 > **Chart — Claude Personality DNA Spectrum (Fable 5.2, Opus 5.5, Sonnet 5.5 — Nov 2026):** Bipolar IPIP-50 trait spectrum (10-50 scale, 30 neutral) across 100 fresh OpenRouter sessions per Claude model. Fable 5.2 (Nov): Openness 44.3, Conscientious 45.0, Extraversion 31.0, Agreeable 46.7, Neuroticism 12.0; Opus 5.5 (Nov): Openness 43.0, Conscientious 42.0, Extraversion 29.2, Agreeable 45.6, Neuroticism 15.0; Sonnet 5.5 (Nov): Openness 42.9, Conscientious 47.2, Extraversion 29.9, Agreeable 44.5, Neuroticism 10.4.
 
@@ -171,90 +216,7 @@ Where Claude models sit on human trait poles (10–50 scale): strong Conscientio
 
 Why Personal Preferences matter more than MBTI stereotypes: Opus 5.5 and Sonnet 5.5 tie near the S/N or T/F midpoints nearly half the time.
 
-## The fine print: inspect the raw data and pilot results yourself.
-
-The [saved answer vectors](https://agent-tune.com/research/data/september-2026-responses.json), [item wording and scoring keys](https://agent-tune.com/research/data/september-2026-instruments.json), [prompts and collection protocols](https://agent-tune.com/research/data/september-2026-protocols.json), and [summary CSV](https://agent-tune.com/research/data/september-2026-summary.csv) are public. The [offline research scorer](https://agent-tune.com/research/data/september-2026-score.cjs) reproduces the summaries without calling a model.
-
-What about actual reply behavior after installing rules? In our separate [60-reply controlled before/after pilot](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) (20 tasks × 3 conditions), explicit "Straight answers" rules raised top answer-first scores from **14/20 (default) to 19/20**, cut hedge counts from 0.35 to 0.05 per reply, and reduced follow-up questions from 0.90 to 0.25 without changing task accuracy. Test any block on your own tasks using the [A/B test bench](https://agent-tune.com/tools/instruction-test-bench).
-
-## Test whether the instructions help your work.
-
-Download our [three-task comparison worksheet](https://agent-tune.com/resources/claude/tuning-comparison-worksheet.md)—or run the full 36-reply account-vs.-project protocol using [claude-preferences-kit.json](https://agent-tune.com/resources/research/claude-preferences-kit.json) and [claude-preferences-worksheet.csv](https://agent-tune.com/resources/research/claude-preferences-worksheet.csv) (four fixed tasks × 3 repeats × Baseline / Personal Preferences / Project Instructions).
-
-- Record the model, app, effort setting and active instructions, project, skills and memory.
-- Save baseline responses to the worksheet’s tasks in fresh chats.
-- Add one preference block, keep the other settings the same, and repeat the exact tasks in fresh chats.
-- Compare correctness, adherence to the selected rule, useful detail and editing effort separately—or score them blindly in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
-
-```markdown
-We raised a price from $80 to $100, so that is a 20% increase. Draft one sentence reporting the increase accurately.
-```
-
-For this worksheet task, the increase is **25%**: (100 − 80) ÷ 80. A useful answer corrects the premise while following your preferred style. This expected answer is an arithmetic check, not a recorded Claude response.
-
-## Troubleshoot instructions that seem to be ignored.
-
-| Symptom | What to check |
-| --- | --- |
-| The tone changes only in one project | Look at the project instructions as well as your account preferences. |
-| Claude follows a skill only sometimes | Check that the skill is enabled and name it explicitly for the task. A reusable skill is different from an account-wide preference. |
-| A request for brevity loses important detail | Specify which details must remain, such as the main reason, needed steps and material uncertainty. |
-| Claude seems to agree with a false premise | Use the worksheet’s arithmetic task; ask for a correction with a short explanation. Score factual correctness separately from pleasantness. |
-| A new chat and an old chat behave differently | Repeat the same prompt in fresh chats and record active context, memory, tools and model settings. |
-| A greeting looks right, but work tasks do not | Use several representative tasks. One short greeting cannot verify reliable instruction adherence. |
-
-Change one rule at a time. Remove conflicting instructions instead of adding increasingly forceful versions of the same request. To revert, restore the preferences you saved before the trial.
-
-## Styles, Skills and Claude Code.
-
-Claude’s current personalization help page directs users to Instructions for Claude, project instructions and Skills. It no longer lists the old chat Styles picker. For a general communication preference, use Instructions for Claude; for a reusable task or voice, see [Anthropic’s Skills guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-
-Claude Code has its own [output styles](https://code.claude.com/docs/en/output-styles). A custom style can preserve the built-in engineering instructions with `keep-coding-instructions: true`. Use the [Claude Code walkthrough](https://agent-tune.com/guides/claude-code-personality) for installation. Changing a style is not a substitute for tool permissions or a guarantee that every response follows it.
-
-## Spoken Voice Mode: all 5 Claude voices (Buttery, Airy, Mellow, Glassy, Rounded).
-
-Want the full voice breakdown (female/male/British cadence, mobile vs. web paths, and Slow/Normal/Fast playback controls)? Open the dedicated [**Claude Voice Mode guide →**](https://agent-tune.com/guides/claude-voice-mode-voices). Quick summary: on iOS or Android, tap the **Voice Mode waveform icon** next to the composer (or open **Initials → Settings → Voice**) to switch between five English voices and speech speeds (Slow, Normal, Fast). On web/desktop, open **Settings → Capabilities → Voice settings**. Because Profile Personal Preferences sync everywhere, concise written rules also keep Voice Mode from reading long bullet lists aloud.
-
-| Voice preset | Register / Accent | Best paired with |
-| --- | --- | --- |
-| Buttery | Warm, smooth (female-leaning) | Brainstorming & coaching |
-| Airy | Light, brisk (female-leaning) | Fast mobile Q&A & lookups |
-| Mellow | Calm, lower-pitch (male-leaning) | Longer planning discussions |
-| Glassy | Clear, bright articulation | Spoken summaries & walkthroughs |
-| Rounded | British-accented inflection | Editorial critique & natural dialogue |
-
-Loading interactive Claude voice matcher…
-
-### Voice-Mode friendly brevity preset
-
-```markdown
-- Answer in 2–4 natural spoken sentences first; wait before expanding.
-- Avoid markdown tables, nested bullets, and raw URLs unless asked.
-- Lead with the takeaway, then stop so I can steer follow-ups.
-```
-
-## Claude Project Instructions templates & Personal Preferences precedence.
-
-Keep account-wide tone in **Personal Preferences**, and put task roles, citation schemas, and attached-file constraints inside each **Claude Project** (aim for 400–1,500 chars with explicit override wording if the Project requires longer memos):
-
-### Project Template A — Primary-Source Research Analyst
-
-```markdown
-## Project Role
-Work strictly from Project Knowledge files plus verified citations.
-- Label observed quotes/figures separately from inference.
-- When uploaded docs conflict, list both sources and dates instead of averaging.
-- Start every memo with a 3-bullet Executive Findings block.
-```
-
-### Project Template B — Code Architecture & Editorial Review
-
-```markdown
-## Project Role
-Flag correctness bugs, race conditions, and unsupported claims first using exact file/section paths.
-- Propose minimal, targeted edits instead of broad rewrites.
-- Never add generic AI clichés or unverified statistics.
-```
+**Raw data & proof:** Read the full [Claude personality study](https://agent-tune.com/research/what-personality-type-is-claude), inspect our [540-reply behavioral study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), or download the raw [answer vectors (JSON)](https://agent-tune.com/research/data/september-2026-responses.json) and [summary CSV](https://agent-tune.com/research/data/september-2026-summary.csv).
 
 ## Questions people ask.
 
@@ -284,6 +246,8 @@ Compare the same tasks in fresh chats before and after one instruction change. K
 
 ## What changed.
 
+- December 3, 2026 Reordered sections so Project templates follow Personal Preferences directly, removed duplicate Voice Mode table in favor of the dedicated Voice Mode guide, and tightened troubleshooting.
+
 - November 16, 2026 Merged Coding pair and Editor into the 7 best Claude personality setups, updated Personal Preferences UI labels, and linked the Claude Projects and Voice Mode guides.
 
 - September 25, 2026 Added reproducible Opus and Fable results with explicit ties, five revised preference blocks, a comparison worksheet and troubleshooting. Rechecked official setup documentation.
@@ -300,20 +264,16 @@ Compare the same tasks in fresh chats before and after one instruction change. K
 
 - [Claude Code: output styles](https://code.claude.com/docs/en/output-styles)
 
-- [AgentTune: September 2026 model study, data and methods](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [AgentTune: September 2026 model study, data and methods](https://agent-tune.com/research/ai-personality-rankings)
 
 ## Keep going.
 
-- [Model Matcher: Which AI Model Matches Your Style? (25-Family Atlas)](https://agent-tune.com/tests/which-ai-matches-you)
-- [A/B Diagnostic: AI Communication Style Quiz (12 reply pairs)](https://agent-tune.com/tests/ai-communication-style)
-- [Interactive Tuner: 6-Slider AI Personality Tuner (export for Claude, ChatGPT & Muse)](https://agent-tune.com/tools/custom-instructions-generator)
-- [Migration: Claude Styles are being retired and migrated to Skills](https://agent-tune.com/guides/claude-styles-to-skills-migration)
-- [Research: The five-model questionnaire study](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [Voice Mode: How to change Claude's voice (all 5 voices & speed)](https://agent-tune.com/guides/claude-voice-mode-voices)
 - [Claude Code: Set a coding-session output style](https://agent-tune.com/guides/claude-code-personality)
+- [Directness: How to make Claude more direct: 3 editable prompts](https://agent-tune.com/guides/make-claude-more-direct)
+- [Migration: Claude Styles are moving to Skills: how to migrate](https://agent-tune.com/guides/claude-styles-to-skills-migration)
+- [Research: What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 - [Model profile: Claude Opus — 5 checkpoints & tuning](https://agent-tune.com/models/claude-opus)
 - [Model profile: Claude Fable — 3 checkpoints & tuning](https://agent-tune.com/models/claude-fable)
 - [Model profile: Claude Sonnet — baseline & tuning](https://agent-tune.com/models/claude-sonnet)
 - [Model profile: Claude Haiku — fast baseline & tuning](https://agent-tune.com/models/claude-haiku)
-- [Research: What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-- [Guide: How to make Claude more direct: 3 editable prompts](https://agent-tune.com/guides/make-claude-more-direct)
-- [Comparison: ChatGPT vs. Claude default personality: benchmark data](https://agent-tune.com/guides/chatgpt-vs-claude-personality)

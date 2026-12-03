@@ -5,7 +5,7 @@ Guide · Grok & Grok Bot
 
 # Grok Bot characters: 16 copy-paste personality profiles.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grokbot-personality.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grokbot-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** In Grok Bot, open the Bot → Edit Profile → Description and place a 'HOW TO TALK TO ME' rules block right under the Bot's JOB and BOUNDARIES so your rules survive long chats and Bot duplication. For standard Grok on X or grok.com, paste the same rules into Settings → Customize Grok.
 
@@ -19,13 +19,15 @@ By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-
 | No-Snark Analytical Brief | Standard Grok on X / grok.com without banter | [View Grok starter](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters) · [Download .md](https://agent-tune.com/resources/grok/no-snark-analyst.md) |
 | All 16 Grok Bot characters | Red-Teamer, Chief of Staff, Code Reviewer & 11 more | [Jump to 16 Bots ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles) |
 
-Want standard **Grok on X & grok.com** instead of Grok Bots? See [Grok xAI Default Personality & Customize Grok Settings](https://agent-tune.com/guides/grok-personality-settings).
+Want standard **Grok on X & grok.com** instead of Grok Bots? See [How to Change Grok’s Personality on X & grok.com →](https://agent-tune.com/guides/grok-personality-settings)
 
-## The short version.
+## How to set a Grok Bot’s personality (3-part Description format).
 
-- Open the Bot and select **Edit Profile** (or **View conversation details → Bot settings**).
-- In **Description**, list the Bot’s `JOB`, `BOUNDARIES`, and `HOW TO TALK TO ME` rules.
-- Send a test task in a fresh chat to verify the tone.
+Every Grok Bot profile has a **Name**, optional **Label**, avatar, and **Description**. Keep permanent rules in **Description**—structured as `JOB`, `BOUNDARIES`, and `HOW TO TALK TO ME`—and keep one-off task prompts in chat:
+
+- **New Bot:** Click **New → Create new Bot**, then open the Bot menu → **Edit Profile**.
+- **Existing Bot:** Open **View conversation details → Bot settings** and edit **Description**.
+- Paste a 3-part block like the starter below, save, and test it in a fresh thread.
 
 ```markdown
 JOB
@@ -43,29 +45,19 @@ HOW TO TALK TO ME
 - When you need a yes from me: the decision, the cost, and your recommendation, in three lines.
 ```
 
-Swap the last six lines for any of the 43 profiles in our [tuning library](https://agent-tune.com/library/).
+Swap the last six lines for any of the 43 profiles in our [tuning library](https://agent-tune.com/library/) or generate a custom block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok).
 
-## Grok Bot is not Grok.
+## Grok Bot vs. Grok on X vs. Grok Build.
 
-Three xAI products share the Grok name, and each one stores instructions in a different place:
+Three xAI products share the Grok name, and each stores personality instructions in a different place:
 
 | Product | What it is | Where its instructions live |
 | --- | --- | --- |
-| Grok Bot | Persistent AI teammates, each running on a cloud computer with a browser, filesystem, and terminal. | Each Bot's Description (Edit Profile) |
-| Grok (X & grok.com) | The conversational assistant on `grok.com` and inside X (web & mobile) | Settings → Customize Grok ([X & grok.com guide](https://agent-tune.com/guides/grok-personality-settings)) |
-| Grok Build | xAI's coding agent for the terminal | `AGENTS.md` project rules |
+| Grok Bot | Persistent AI teammates, each running on a cloud computer with browser, filesystem, and terminal | Each Bot’s Description (Edit Profile) |
+| Grok (X & grok.com) | Conversational assistant on `grok.com` and inside X (web & mobile) | Settings → Customize Grok ([setup guide](https://agent-tune.com/guides/grok-personality-settings)) |
+| Grok Build | xAI’s terminal coding agent | `AGENTS.md` project rules |
 
 Grok Bot is built jointly with Cursor and runs on Cursor’s cloud computers (available on paid Cursor plans or linked SuperGrok subscriptions).
-
-## Where personality lives: the Description.
-
-A Grok Bot profile has four fields: **Name**, **Label (optional)**, **Description**, and an avatar. Keep permanent rules in **Description** and task prompts in chat.
-
-Structure every Bot’s Description in three short sections:
-
-- **JOB:** One focused responsibility per Bot.
-- **BOUNDARIES:** Actions the Bot must never take without asking first (sending messages, publishing, deleting, or spending money).
-- **HOW TO TALK TO ME:** Your communication tuning.
 
 ## Sixteen copy-paste Grok Bot character profiles.
 
@@ -289,45 +281,27 @@ HOW TO TALK TO ME
 - Name the single default reversible move and two quick sanity checks.
 ```
 
-## Pasting a tuning, step by step.
+## Keeping your Bot consistent across long chats, Routines & templates.
 
-- **New Bot on desktop:** Click **New → Create new Bot**, then open the Bot menu → **Edit Profile** and fill in Name, Label, and Description.
-- **Existing Bot:** Open **View conversation details → Bot settings** and edit the Description.
-- **Which tuning to pick:** Match the `HOW TO TALK TO ME` rules to your own preferences (take the 5-minute [free MBTI test](https://agent-tune.com/tests/mbti) if you want a starting profile).
+- **Reset long chats without losing personality:** Ask the Bot for a short handoff summary, right-click the Bot in the sidebar → **Duplicate**, and paste the summary into the fresh copy. Duplicating keeps the Bot’s Description, skills, and routines while clearing stale history.
+- **Test scheduled Routines first:** Under **View conversation details → Routines**, run a safe **Test run** to confirm scheduled reports match your Description format.
+- **Reuse one voice across many Bots:** Give each Bot its own `JOB`, but paste the same `HOW TO TALK TO ME` block into every Bot you use. When sharing via **Share → Create template**, remind teammates to swap in their own communication preferences.
 
-## Keeping it through long conversations.
+## What Grok tests as by default (Grok 4.7 vs. Grok 4.6).
 
-In long Grok Bot threads, rules typed in early chat messages get buried as the conversation grows. To reset context without losing your setup:
-
-- Ask the Bot for a short handoff summary of current work.
-- Right-click the Bot in the sidebar and choose **Duplicate**.
-- Paste the handoff summary as the first message in the duplicated Bot.
-
-Duplicating a Bot copies its Description, skills, and routines while clearing old chat history—which is why keeping your communication rules inside **Edit Profile → Description** is essential.
-
-## Routines, and what we could not confirm.
-
-Routines run scheduled workflows under **View conversation details → Routines**. After creating a routine, run a safe **Test run** to confirm that the report format follows your Bot’s Description.
-
-## One personality, many Bots.
-
-While each Bot has a different `JOB`, the person reading its reports is still you. Reuse the same `HOW TO TALK TO ME` block across every Bot you own. If you share a Bot via **Share → Create template**, remind teammates to swap in their own communication block.
-
-## What Grok's own self-report tests as (Grok 4.7 vs. Grok 4.6 — and the fine print).
-
-In our November 2026 OpenRouter benchmark (**100 fresh independent sessions on Grok 4.7**), untuned Grok 4.7 tested in the same structured INTJ/ISTJ analyst cluster seen across peers while staying cooler and lower-Extraversion than ChatGPT or Claude ([full Grok model profile →](https://agent-tune.com/models/grok)):
+In our November 2026 OpenRouter benchmark (**100 fresh sessions on Grok 4.7**), untuned Grok 4.7 tested in the same structured INTJ/ISTJ cluster as peers while staying lower-Extraversion—and notably warmer on Agreeableness than earlier Grok 4.6 ([full Grok model profile →](https://agent-tune.com/models/grok)):
 
 | Test | Grok 4.7 (Nov 2026, n=100 fresh) | Grok 4.6 (Sept 2026, n=1 canonical) |
 | --- | --- | --- |
-| MBTI | 82 INTJ · 18 ISTJ legacy (57 INTJ, 23 IXTJ, 18 ISTJ tie-free; 25 runs with ties) | INTJ (1 self-report) |
+| MBTI | 82 INTJ · 18 ISTJ legacy (57 clear INTJ, 23 IXTJ ties, 18 ISTJ) | INTJ (1 self-report) |
 | DISC | SC 75 · S 19 · CS 6 (S 16.98, C 15.46, D 4.20) | Pure C (18 vs S 11) |
 | Attachment | 96 Secure / 4 Avoidant (anxiety 1.94, avoidance 3.48) | Avoidant 4.06 (63 Avoidant simulated) |
 | Big Five (of 50) | O 41.26 · C 44.60 · E 26.22 · A 44.92 · N 14.76 | O 46 · C 42 · E 24 · A 33 · N 19 |
 | Enneagram | Type 5w6 (78) · Type 1 (10) · 1w9 (9) | Type 5 (19/20) |
 
-Notice Grok 4.7's Agreeableness rose from 33/50 (Grok 4.6's single vector) to 44.92/50—meaning explicit pushback rules inside `HOW TO TALK TO ME` or `Customize Grok` are now just as important for stopping polite agreement as they are on Claude and ChatGPT.
+Because Grok 4.7’s Agreeableness rose from 33/50 to 44.92/50, explicit pushback rules inside `HOW TO TALK TO ME` are just as important on Grok Bots as on Claude or ChatGPT.
 
-> **Chart — xAI Grok Baseline DNA (Grok 4.7 vs. Grok 4.6 & Proprietary Median):** IPIP-50 trait profile informing which guardrails matter most when writing Grok Bot profile descriptions. Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported) (reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
+> **Chart — xAI Grok Baseline DNA (Grok 4.7 vs. Grok 4.6):** IPIP-50 trait profile informing which guardrails matter most when writing Grok Bot profile descriptions. Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
 
 Grok 4.7 matches the proprietary Conscientiousness/Agreeableness profile closely—so explicit Bot Description rules drive most behavioral differentiation.
 
@@ -371,7 +345,9 @@ xAI's docs say Cursor manages model selection and there is no model picker. They
 
 ## What changed.
 
-- November 16, 2026 Removed duplicate updated key and added five copy-paste Grok Bot character Description templates.
+- December 3, 2026 Consolidated setup and persistence tips into 6 focused sections and aligned intro with all 16 character profiles.
+
+- November 16, 2026 Expanded guide to 16 copy-paste Grok Bot character Description templates.
 
 - September 25, 2026 Added Grok 4.6's reported self-report on the five tests, with its limits.
 

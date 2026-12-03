@@ -5,7 +5,7 @@ Model Personality Profile · DeepSeek
 
 # DeepSeek Pro personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/deepseek-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/deepseek-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see how quiz answers match live replies.
 
@@ -208,7 +208,7 @@ Practical rules tailored to **DeepSeek Pro**. Keep system instructions short (5�
 - Pair any warmth or politeness request with an explicit truth-first anchor and structural anti-slop bans (no em-dashes, no 'Great question!' openers) to prevent its 70% default AI-cadence tells.
 - In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening pinned turn in a fresh thread.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=deepseek-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -536,7 +536,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 - [Peer: Muse Spark model profile](https://agent-tune.com/models/muse-spark)
 - [Peer: Kimi model profile](https://agent-tune.com/models/kimi)
 - [Guide: DeepSeek XML system prompt templates](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
-- [Tool: Customize DeepSeek instructions](https://agent-tune.com/tools/custom-instructions-generator?model=deepseek-pro&target=api)
+- [Tool: Customize DeepSeek instructions](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-pro&target=api)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

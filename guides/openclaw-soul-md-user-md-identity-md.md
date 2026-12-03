@@ -5,7 +5,7 @@ Guide & Builder · OpenClaw
 
 # OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.
 
-By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Drop SOUL.md, IDENTITY.md, and USER.md into your OpenClaw workspace root folder so boot hooks load them every session. Put your communication style and safety boundaries in SOUL.md, visual metadata (name, creature, emoji, avatar) in IDENTITY.md, and your timezone and tech stack in USER.md—then pair them with AGENTS.md for tool workflows.
 
@@ -87,6 +87,6 @@ Aim for 15 to 35 concise lines (~600 to 1,800 characters). Checkable behavioral 
 
 - [Interactive Quiz: OpenClaw & Muse SOUL.md Persona Quiz (90 sec)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Templates: 20 Meta Muse Soul.md templates (portable to OpenClaw)](https://agent-tune.com/guides/muse-soul-md-templates)
-- [Interactive Tuner: 6-Slider AI Personality Tuner → Soul.md export](https://agent-tune.com/tools/custom-instructions-generator)
+- [Generator: Custom Instructions Generator → Soul.md export](https://agent-tune.com/tools/custom-instructions-generator)
 - [Matrix: CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 - [Free browser tool: Instruction Checker — catch conflicting rules](https://agent-tune.com/tools/instruction-checker)

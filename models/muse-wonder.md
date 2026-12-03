@@ -5,7 +5,7 @@ Model Personality Profile · Meta
 
 # Muse Wonder personality: test results and how to tune it.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/muse-wonder.md) · [JSON](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/muse-wonder.md) · [JSON](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
@@ -196,7 +196,7 @@ Practical rules tailored to **Muse Wonder**. Keep system instructions short (5�
 - Keep relationship or emotional-tone instructions concrete and brief.
 - Limit top-level rules to 5 to 8 numbered bullets so priorities hold over long conversations.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=muse-wonder) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=muse-wonder) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -460,7 +460,7 @@ IPIP-50 sums 10 items per dimension (10-50), whereas our public-domain 60-item I
 - [Peer: Claude Sonnet model profile](https://agent-tune.com/models/claude-sonnet)
 - [Contrast: Muse Spark model profile](https://agent-tune.com/models/muse-spark)
 - [Guide: Muse personality & Soul.md guide](https://agent-tune.com/guides/muse-personality)
-- [Tool: Customize Muse Wonder instructions](https://agent-tune.com/tools/custom-instructions-generator?model=muse-wonder&target=muse)
+- [Tool: Customize Muse Wonder instructions](https://agent-tune.com/tools/custom-instructions-generator#model=muse-wonder&target=muse)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

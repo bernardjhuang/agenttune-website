@@ -221,8 +221,7 @@ function buildHexaco() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Six Factors · 60 Items · ~7 Min · No Email</p>
           <h1 class="h-hero">Free HEXACO-60 personality test.</h1>
-          <p class="lede">Measure Honesty-Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness with 60 public-domain IPIP items — scored locally in your browser and compared live against <a href="/research/ai-hexaco-personalities">25 tested AI model families</a>.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 60 public-domain IPIP-HEXACO statements scored on a 1.00–5.00 scale locally in your tab. Returns all 6 domain means, 24 facet averages, closest matching AI models, and copy-paste communication rules.</div>
+          <p class="lede">Measure Honesty-Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness with 60 public-domain IPIP items (1.00–5.00 scale, 24 facets) — scored locally in your browser and compared live against <a href="/research/ai-hexaco-personalities">25 tested AI model families</a>.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start HEXACO-60 test →</button></div>
           <p class="quiz-intro-hint">Tip: use keys <kbd>1</kbd>–<kbd>5</kbd> to answer fast and <kbd>Backspace</kbd> to go back. Compare AI baselines in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a> (GPT Terra leads Honesty-Humility at 4.92/5.00 vs. Claude Haiku at 3.89/5.00) or take our shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.</p>
         </section>
@@ -324,7 +323,6 @@ function buildWhichAi() {
           <p class="page-eyebrow">25-Family Atlas Matcher · 10 Items · ~2 Min · No Email</p>
           <h1 class="h-hero">Which AI model matches your style?</h1>
           <p class="lede">Answer 10 quick preference questions to see which of <a href="/models/">25 tested AI model families</a> (Claude, GPT, Gemini, Grok, Meta Muse, DeepSeek, Qwen, Llama 4, Mistral, and more) naturally align with how you work — plus copy-paste rules to tune any assistant.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 10 questions scored locally against our live 87-checkpoint Personality Atlas. Ranks proprietary and open-weight models by real survey &amp; entropy vectors and builds a ready-to-paste instruction block.</div>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Find my AI model match →</button></div>
           <p class="quiz-intro-hint">Runs 100% locally in your browser (keys <kbd>1</kbd>–<kbd>5</kbd>). Want deeper trait scores first? Try <a href="/tests/hexaco">HEXACO-60</a> or <a href="/tests/big-five">Big Five (IPIP-50)</a>.</p>
         </section>
@@ -416,7 +414,6 @@ function buildMuseSoul() {
           <p class="page-eyebrow">Meta Muse &amp; OpenClaw · 8 Questions · 90 Seconds · No Email</p>
           <h1 class="h-hero">Meta Muse Soul.md persona quiz.</h1>
           <p class="lede">Pick 8 concrete behavior choices — openings, pushback, autonomy before asking, dry wit, and privacy boundaries — to generate a clean, paste-ready <code>Soul.md</code> file tailored to how you actually use <a href="/guides/muse-personality">Meta Muse</a> or <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw</a>.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 8 scenario choices scored locally in your browser (~90 seconds). Exports a clean <code>Soul.md</code> (or OpenClaw <code>SOUL.md</code>) with explicit guest boundaries and zero personal data uploaded.</div>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Build my Soul.md →</button></div>
           <p class="quiz-intro-hint">Already have a <code>Soul.md</code>? Edit safely with diff preview in the <a href="/tools/muse-soul-md-editor">Muse Soul.md Editor</a>, browse <a href="/guides/muse-soul-md-templates">Muse Soul.md templates</a>, or inspect <a href="/research/what-personality-type-is-muse">Meta Muse's empirical personality profile</a>.</p>
         </section>
@@ -495,8 +492,7 @@ function buildCommStyle() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">AI-Native Diagnostic · 12 A/B Reply Pairs · ~3 Min · MIT</p>
           <h1 class="h-hero">AI communication style quiz.</h1>
-          <p class="lede">Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — and export paste-ready custom instructions.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 12 side-by-side A/B reply comparisons scored locally with zero email. Preserves exact 1–1 ties and compiles tested rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.</div>
+          <p class="lede">Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — with exact ties preserved and paste-ready rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start 12 A/B reply pairs →</button></div>
           <p class="quiz-intro-hint">Keys <kbd>A</kbd>/<kbd>1</kbd> or <kbd>B</kbd>/<kbd>2</kbd> advance cleanly. Grounded in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study</a> showing concrete rules outperform bare persona labels.</p>
         </section>
@@ -592,8 +588,7 @@ function buildCodingAgent() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Coding Agents · 10 Scenarios · ~2 Min · MIT</p>
           <h1 class="h-hero">Coding agent style quiz.</h1>
-          <p class="lede">Answer 10 real engineering scenarios — action gating, diff minimality, test verification, reasoning verbosity caps, and long-thread drift guards — to compile a compact, budget-safe <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor rules block.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 10 engineering workflow scenarios grounded in our Wave 1–4 agent studies (Autonomy Calibration, Instruction Budget Cliff, Cross-Model Portability, and Context Drift). Outputs ≤12 bounded rules locally with zero signup.</div>
+          <p class="lede">Answer 10 real engineering scenarios — action gating, diff minimality, test verification, reasoning verbosity caps, and long-thread drift guards — to compile a compact ≤12-rule <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor rules block.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start coding agent quiz →</button></div>
           <p class="quiz-intro-hint">See the <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Agent Rules Matrix</a>, <a href="/guides/claude-code-personality">Claude Code personality guide</a>, <a href="/guides/codex-agents-md-guide">Codex AGENTS.md guide</a>, or open the <a href="/tools/claude-md-generator">CLAUDE.md Generator</a>.</p>
         </section>
@@ -674,8 +669,7 @@ function buildPushbackStyle() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Anti-Sycophancy · 5 Questions · ~1 Min · MIT</p>
           <h1 class="h-hero">AI pushback &amp; conflict style quiz.</h1>
-          <p class="lede">Dial exactly how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally carry an 85/15 bounded voice — without falling into the false-contrarianism trap.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 5 rapid choices (~60 seconds, local scoring, no email) grounded in our 256-probe <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Sycophancy vs. False Contrarianism</a> and 300-reply <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax</a> benchmarks.</div>
+          <p class="lede">Dial how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally carry an 85/15 bounded voice — grounded in our 256-probe <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Sycophancy vs. False Contrarianism</a> and 300-reply <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax</a> studies.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Calibrate pushback style →</button></div>
           <p class="quiz-intro-hint">Read the full <a href="/guides/stop-ai-sycophancy-make-ai-push-back">Anti-Sycophancy Guide</a>, explore <a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">85/15 character voice combos</a>, or compare models in the <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a>.</p>
         </section>
@@ -753,10 +747,9 @@ function buildSlopChallenge() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Scored Benchmark Challenge · 8 Rounds · ~3 Min · No Email</p>
           <h1 class="h-hero">Can you beat our AI slop &amp; sycophancy benchmark?</h1>
-          <p class="lede">Eight rapid empirical rounds covering anti-sycophancy, AI slop fingerprints, instruction budget cliffs, negative-ban myths, roleplay tax, distress trade-offs, context drift, and cross-model portability — with instant study reveals and tailored fix rules.</p>
-          <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> 8 scored rounds backed by AgentTune's published Wave 1–4 open benchmarks. Get instant empirical explanations after each pick, then copy a fix block for any traps you missed.</div>
+          <p class="lede">Eight rapid empirical rounds covering anti-sycophancy, AI slop fingerprints, instruction budget cliffs, negative-ban myths, roleplay tax, distress trade-offs, context drift, and cross-model portability — with instant study reveals and a tailored fix block for any traps you miss.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start 8-round challenge →</button></div>
-          <p class="quiz-intro-hint">Explore all 36 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.</p>
+          <p class="quiz-intro-hint">Explore all 28 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.</p>
         </section>
 
         <section id="quiz-runner" hidden>
@@ -778,7 +771,7 @@ function buildSlopChallenge() {
           <p>Every round below links straight to the underlying AgentTune study and raw dataset. Copy the tailored fix block below to patch any traps you missed.</p>
           <ul id="quiz-result-scores" class="score-list"></ul>
           <h3>Tailored anti-slop &amp; calibration fix rules</h3>
-          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 36 studies →</a>')}
+          ${outputWellHtml('agenttune-anti-slop-rules.md', '<a class="btn btn-secondary" href="/research">Browse all 28 studies →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Play challenge again</button></div>
         </section>
 

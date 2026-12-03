@@ -165,7 +165,7 @@
     {
       "mode": "Midpoint drift & 1/50 partial refusal on 230-item elicitation",
       "evidence": "Haiku 5.5 refused 1 of 50 Track A administrations (n_valid = 49/50, 2.0% refusal rate) and posted 46.4% neutral midpoints on Big Five items (vs 21.5% on Haiku 4.5); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.41 markers/100w, down from 3/3 on 4.5).",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     }
   ],
   "tuning_checklist": [
@@ -200,7 +200,7 @@
     },
     {
       "label": "AI Neutral Answers Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     }
   ],
   "related": [
@@ -222,7 +222,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Claude Haiku instructions",
-      "href": "/tools/custom-instructions-generator?model=claude-haiku&target=claude"
+      "href": "/tools/custom-instructions-generator#model=claude-haiku&target=claude"
     }
   ]
 }

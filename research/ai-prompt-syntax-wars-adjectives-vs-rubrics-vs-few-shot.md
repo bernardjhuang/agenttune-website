@@ -5,7 +5,7 @@ Agent Research · November 2026 · 400-Reply Study
 
 # Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We graded 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to compare four ways of writing custom instructions: personality adjectives, "never" bans, behavioral checklists, and few-shot examples.
 
@@ -240,7 +240,7 @@ Huang, B. (2026). Adjectives, negative bans, rubrics, or few-shot voice: which p
 ```
 
 [← Agent Autonomy & Reasoning Effort](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
-[Study 24 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 24 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Sycophancy vs. False Contrarianism →](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

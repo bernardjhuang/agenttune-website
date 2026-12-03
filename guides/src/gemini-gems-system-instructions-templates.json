@@ -1,14 +1,14 @@
 {
   "slug": "gemini-gems-system-instructions-templates",
   "published": "2026-11-23",
-  "updated": "2026-11-23",
+  "updated": "2026-12-03",
   "title": "20 Gemini Gems, Saved Info & GEMINI.md Prompt Templates",
   "h1": "Gemini Gems, Saved Info, and GEMINI.md templates.",
-  "dek": "20 copy-paste system instruction templates for Gemini Personal Intelligence, Custom Gems (including No-Fluff Search Brief), and Gemini CLI.",
-  "description": "20 copy-paste Gemini Gems, Personal Intelligence Saved Info, and GEMINI.md templates including No-Fluff Search Brief, Coding Reviewer, and .md downloads.",
+  "dek": "20 copy-paste system instruction templates for Instructions for Gemini (Saved Info), Custom Gems, and Gemini CLI—plus 4 .md downloads.",
+  "description": "20 copy-paste Gemini Gems, Instructions for Gemini (Saved Info), and GEMINI.md templates—including No-Fluff Search Brief, Code Reviewer & .md downloads.",
   "pill": "Guide · Gemini",
-  "lede": "Google Gemini gives you three places to save instructions: account-wide <strong>Personal Intelligence (Saved Info)</strong> on <code>gemini.google.com</code> and mobile, task-specific <strong>Custom Gems</strong>, and <code>GEMINI.md</code> files for Gemini CLI &amp; Code Assist. Automatic Google Search AI Overviews don’t read Saved Info—so use our <strong>No-Fluff Search Brief Gem</strong> below when you want fast, source-checked answers.",
-  "answer": "Open Gemini → Settings → Personal Intelligence to add 3–5 concise Saved Info rules globally, or Gem Manager → New Gem for specialized workflows. Pick any of the 4 downloadable starters or 16 Gem & GEMINI.md roles below.",
+  "lede": "Google Gemini gives you three places to save instructions: account-wide <strong>Instructions for Gemini</strong> under Personal Intelligence (formerly <em>Saved info</em>), task-specific <strong>Custom Gems</strong>, and <code>GEMINI.md</code> files for Gemini CLI &amp; Code Assist. Automatic Google Search AI Overviews don’t read Saved Info—so use the <strong>No-Fluff Search Brief Gem</strong> below when you want fast, source-checked answers.",
+  "answer": "Open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) to add global rules, or Explore Gems → New Gem for specialized personas. Pick any of the 4 downloadable starters or 16 Gem & GEMINI.md roles below.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
@@ -16,7 +16,7 @@
     {
       "id": "gemini-picker-table",
       "h2": "Quick pick: Top Gemini Gems & Saved Info downloads.",
-      "html": "<div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator?target=gemini\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface &amp; Best Use</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code> — concise, zero disclaimers</td><td><a href=\"#1-saved-info-global-default\">View prompt</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief Gem</th><td><code>Custom Gem</code> — clean alternative to vague Search Overviews</td><td><a href=\"#2-no-fluff-search-brief-gem\">View Gem</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer Gem</th><td><code>Custom Gem</code> — correctness &amp; N+1 SQL bugs first</td><td><a href=\"#3-senior-code-reviewer-gem\">View Gem</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI / Code Assist</code> — repo discipline</td><td><a href=\"#4-workspace-gemini-md\">View file</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">16 more Gems &amp; Saved Info rules</th><td>Docs Synthesizer, Study Guide, SQL Tuner, Decision Brief &amp; more</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump to 16 roles ↓</a></td></tr></tbody></table></div><p>Also see <a href=\"/guides/gemini-personality\">How to Change Gemini’s Personality</a>, <a href=\"/guides/google-ai-overview-gemini-tone-settings\">Google AI Overview vs. Gemini Settings</a>, and <a href=\"/guides/gemini-live-voices-personal-intelligence\">Gemini Live Voices &amp; Personal Intelligence</a>.</p>"
+      "html": "<div id=\"at-template-gallery-meta\" data-platform=\"gemini\" data-generator=\"/tools/custom-instructions-generator#target=gemini-gems\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template</th><th scope=\"col\">Surface &amp; Best Use</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Saved Info Global Default</th><td><code>Personal Intelligence</code> — concise, zero disclaimers</td><td><a href=\"#1-saved-info-global-default\">View prompt</a> · <a href=\"/resources/gemini/saved-info-concise-default.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">No-Fluff Search Brief Gem</th><td><code>Custom Gem</code> — clean alternative to vague Search Overviews</td><td><a href=\"#2-no-fluff-search-brief-gem\">View Gem</a> · <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Senior Code Reviewer Gem</th><td><code>Custom Gem</code> — correctness &amp; N+1 SQL bugs first</td><td><a href=\"#3-senior-code-reviewer-gem\">View Gem</a> · <a href=\"/resources/gemini/gem-senior-code-reviewer.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Workspace GEMINI.md</th><td><code>Gemini CLI / Code Assist</code> — repo discipline</td><td><a href=\"#4-workspace-gemini-md\">View file</a> · <a href=\"/resources/gemini/gemini-md-workspace.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">16 more Gems &amp; Saved Info rules</th><td>Docs Synthesizer, Study Guide, SQL Tuner, Decision Brief &amp; more</td><td><a href=\"#sixteen-more-gemini-gems-and-rules\">Jump to 16 roles ↓</a></td></tr></tbody></table></div><p>Also see <a href=\"/guides/gemini-personality\">How to Change Gemini’s Personality</a>, <a href=\"/guides/google-ai-overview-gemini-tone-settings\">Google AI Overview vs. Gemini Settings</a>, and <a href=\"/guides/gemini-live-voices-personal-intelligence\">Gemini Live Voices &amp; Sync Fix</a>.</p>"
     },
     {
       "id": "1-saved-info-global-default",
@@ -50,8 +50,8 @@
       "a": "No. Google AI Overviews inside Search ignore your Gemini app Personal Intelligence rules and Custom Gems. Use a Custom Gem like the No-Fluff Search Brief Gem inside gemini.google.com when you want controlled formatting."
     },
     {
-      "q": "What is the difference between Saved Info and a Custom Gem?",
-      "a": "Saved Info (Personal Intelligence) applies globally across standard Gemini chats. Custom Gems are saved personas/workflows with longer structured system instructions that only run inside chats started with that Gem."
+      "q": "What is the difference between Instructions for Gemini (Saved Info) and a Custom Gem?",
+      "a": "Instructions for Gemini under Personal Intelligence (formerly Saved info) apply globally across standard Gemini chats. Custom Gems are saved personas and workflows with longer structured system instructions that only run inside chats started with that Gem."
     }
   ],
   "sources": [

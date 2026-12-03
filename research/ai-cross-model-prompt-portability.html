@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Wave 4 Empirical · November 2026 · 200 Replies</p>
         <h1 class="h-hero h-research-hero">Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~8 min read</span> · <a href="/research/ai-cross-model-prompt-portability.md">Markdown (.md)</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~8 min read</span> · <a href="/research/ai-cross-model-prompt-portability.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
         <p class="lede" style="margin-top: 14px;">We tested four prompt styles across five major AI families (200 blind-graded replies) to see why vague style words like "be concise" fail on steady defaults—and how a numbered checklist cuts cross-model gaps sixfold.</p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 200 blind-graded replies on five model families, short adjective prompts ('be crisp and concise') barely beat no prompt at all (52% vs. 50% word-cap pass, leaving a 60-point gap between models). Switching to a numbered rule checklist cut the cross-model gap sixfold (from 30 to 5 points) and hit 100% factual accuracy and 100% zero-slop.</div>
       </section>
@@ -119,7 +119,7 @@
 
       <section>
         <h2>Agent Decision Contract (YAML — Machine-Readable Brief).</h2>
-        <p>Agents exporting custom instructions via <a href="/tools/custom-instructions-generator">the generator</a> or <a href="/tools/instruction-converter">converter</a> across multiple providers can consume this contract directly:</p><details class="agent-contract-drawer"><summary>Machine summary (YAML) — expand to copy</summary><pre class="c-editor"><code>study_id: prompt_portability_5_lineages
+        <p>Agents exporting custom instructions via <a href="/tools/custom-instructions-generator">the Custom Instructions Generator</a> across multiple providers can consume this contract directly:</p><details class="agent-contract-drawer"><summary>Machine summary (YAML) — expand to copy</summary><pre class="c-editor"><code>study_id: prompt_portability_5_lineages
 sample_size: 200 # 5 models x 4 prompt profiles x 10 probes; 600 orthogonal judge calls
 models: [openai/gpt-6.2-sol, anthropic/claude-opus-5.5, google/gemini-4-neon, deepseek/deepseek-v4-pro-0813, qwen/qwen4-max]
 judge_protocol: orthogonal_3_family_jury_zero_self_judging
@@ -180,7 +180,7 @@ scope_limits: Single-turn evaluation (T=0.3 where supported, low reasoning effor
         <div class="guide-related">
           <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"><span class="guide-related-kicker">Prompt grammar</span>Prompt Syntax Wars: Adjectives vs. Negative Bans vs. Rubrics</a>
           <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">$0 entropy anchor</span>Crystalline vs. Fluid AI Minds: 27.7× Persona Entropy Divide</a>
-          <a href="/tools/instruction-converter"><span class="guide-related-kicker">Cross-platform tool</span>Instruction Converter &amp; Custom Instructions Generator</a>
+          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Cross-platform tool</span>Custom Instructions Generator (ChatGPT, Claude, Gemini &amp; AGENTS.md)</a>
         </div>
       </section>
       <div class="divider tight"></div>
@@ -233,7 +233,7 @@ scope_limits: Single-turn evaluation (T=0.3 where supported, low reasoning effor
 
       <nav class="series-trail" aria-label="Research study trail">
         <span class="series-trail-prev"><a href="/research/ai-system-vs-user-persona-precedence">← System vs. User Persona Precedence</a></span>
-        <a class="series-trail-index" href="/research">Study 14 of 36 · Archive Index (36)</a>
+        <a class="series-trail-index" href="/research">Study 14 of 28 · Archive Index (28)</a>
         <span class="series-trail-next"><a href="/research/ai-distress-warmth-truth-tradeoff">Distress vs. Warmth &amp; Truth Trade-Off →</a></span>
       </nav>
 

@@ -119,7 +119,7 @@
 
         var actions = el('div', 'matcher-card-links');
         var gen = el('a', '', 'Open in generator →');
-        gen.href = '/tools/custom-instructions-generator?mode=template&system=' +
+        gen.href = '/tools/custom-instructions-generator#mode=template&system=' +
           encodeURIComponent(rec.system) + '&type=' + encodeURIComponent(rec.type) +
           '&target=' + encodeURIComponent(target);
         actions.appendChild(gen);

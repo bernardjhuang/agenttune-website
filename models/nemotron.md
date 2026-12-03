@@ -5,7 +5,7 @@ Model Personality Profile · NVIDIA
 
 # Nemotron personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/nemotron.md) · [JSON](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/nemotron.md) · [JSON](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 
@@ -202,7 +202,7 @@ Practical rules tailored to **Nemotron**. Keep system instructions short (5–8 
 - On Nemotron 3 Ultra 550B, add a brief pushback instruction and word ceiling—its higher Agreeableness (43.6/50) and Conscientiousness (43.6/50) favor thorough, polite checklists.
 - Leave reasoning off on standard extraction/classification calls; all four Nemotron checkpoints ran cleanly with ~1,382–1,413 output tokens and zero reasoning bloat.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=nemotron) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=nemotron) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -498,7 +498,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [AI Neutral Answers Study](https://agent-tune.com/research/ai-neutral-answers)
+- [AI Neutral Answers Study](https://agent-tune.com/research)
 
 - [What Personality Type Are Open-Source AI Models? (12 Models Tested)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
@@ -507,7 +507,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 - [Cohort: Open-source AI personality test results (12 models)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 - [Peer: Claude Haiku model profile](https://agent-tune.com/models/claude-haiku)
 - [Peer: Qwen Coder model profile](https://agent-tune.com/models/qwen-coder)
-- [Tool: Customize Nemotron instructions](https://agent-tune.com/tools/custom-instructions-generator?model=nemotron&target=api)
+- [Tool: Customize Nemotron instructions](https://agent-tune.com/tools/custom-instructions-generator#model=nemotron&target=api)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

@@ -1,56 +1,59 @@
 {
   "slug": "ai-instruction-precedence-overrides",
   "published": "2026-11-05",
-  "updated": "2026-11-25",
-  "title": "Project vs Account Instructions: What Overrides What in AI",
-  "description": "How ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse resolve conflicts between account custom instructions, project rules, and chat.",
+  "updated": "2026-12-03",
+  "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
+  "description": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
   "pill": "Reference · Precedence & Scope",
-  "h1": "Project vs account instructions: what overrides what in AI.",
-  "dek": "When your account preferences say \"use plain prose\" and your project instructions say \"reply in a Markdown table,\" which rule wins? Here is how every major platform resolves conflicts.",
-  "lede": "AI assistants can read instructions from four places at once: account settings, saved memory, project or repo files, and your current chat message. When two rules disagree, the rule closest to your current task wins.",
-  "answer": "Across ChatGPT, OpenAI Codex, Claude, Claude Code, and Meta Muse, specific rules override broad ones. Your current chat message beats project or repo files, and project or repo files beat account-wide preferences. In ChatGPT Projects, project instructions replace global Custom Instructions inside that workspace. In OpenAI Codex, nested folder AGENTS.md files override root AGENTS.md, which overrides ~/.codex/AGENTS.md.",
+  "h1": "Why AI ignores custom instructions: precedence, overrides & conflict fixes.",
+  "dek": "When global rules, Projects, Skills, AGENTS.md, and Saved Memory disagree, the layer closest to your task wins. Here is the exact hierarchy for every major platform.",
+  "lede": "Modern AI assistants read instructions from up to four layers at once: account settings, saved memory, project or repo files, and your current prompt. When your AI suddenly ignores a saved rule, a higher-priority layer or silent contradiction is almost always overriding it. Below is the exact override order and a 5-cause fix checklist.",
+  "answer": "Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, specific scope beats broad scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. In ChatGPT Projects, Project Instructions override global Custom Instructions inside that workspace; in Codex, nested AGENTS.md files override repo root AGENTS.md and ~/.codex/AGENTS.md.",
   "sections": [
     {
+      "id": "precedence-hierarchy-table",
       "h2": "Precedence hierarchy across major AI platforms.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Lowest priority (broadest scope)</th><th scope=\"col\">Middle priority (workspace scope)</th><th scope=\"col\">Highest priority (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT (web, desktop, mobile)</th><td>Account Memory &amp; global <strong>Custom Instructions</strong></td><td><strong>Project Instructions</strong> (overrides global Custom Instructions inside that project)</td><td>Current conversation prompt</td></tr><tr><th scope=\"row\">OpenAI Codex (Astra &amp; Sol)</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code> / <code>AGENTS.override.md</code></td><td>Subdirectory <code>AGENTS.md</code> closest to working directory, then task prompt</td></tr><tr><th scope=\"row\">Claude (web, desktop, mobile)</th><td><strong>Settings → General → Personal Preferences</strong></td><td><strong>Claude Project Instructions</strong> &amp; invoked <strong>Skills</strong></td><td>Current conversation prompt</td></tr><tr><th scope=\"row\">Claude Code (CLI)</th><td>User <code>~/.claude/CLAUDE.md</code> &amp; active <code>/output-style</code></td><td>Repository <code>CLAUDE.md</code></td><td>Subdirectory <code>CLAUDE.md</code> &amp; current CLI command</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; background facts in <code>Memory.md</code></td><td>Communication rules in <code>Soul.md</code></td><td>Explicit instructions in the current chat turn</td></tr></tbody></table></div>"
-    },
-    {
-      "h2": "1. ChatGPT: Project Instructions override global Custom Instructions.",
-      "html": "<p>In ChatGPT, instructions added inside a Project apply only to that project and <strong>override your global Custom Instructions</strong>. That makes Projects ideal when you want a different persona for a specific workflow—such as keeping a warm collaborator tone globally while using a strict code-review checklist inside an engineering Project.</p><p>Watch out for one hidden conflict in ChatGPT’s global settings: the <strong>Base style and tone</strong> preset and the <strong>Characteristics</strong> sliders (Warm, Enthusiastic, Headers &amp; Lists, Emojis). If you select <em>Friendly</em> and turn up <em>Enthusiastic</em> while your text box says <em>“no openers, no exclamation marks, dry tone,”</em> the two controls fight each other. Leave Base style on <strong>Default</strong> when using written custom instructions.</p>"
-    },
-    {
-      "h2": "2. OpenAI Codex: later files in the directory chain win.",
-      "html": "<p>OpenAI Codex concatenates instruction files from outermost to innermost:</p><ol><li><code>~/.codex/AGENTS.md</code> (your personal global file)</li><li><code>&lt;repo-root&gt;/AGENTS.md</code> (the team repository file)</li><li>Nested folder <code>AGENTS.md</code> down to your current working directory</li></ol><p>Because files closer to your current folder appear later in the prompt, they win whenever two rules conflict. In any folder, an <code>AGENTS.override.md</code> file replaces the sibling <code>AGENTS.md</code> in that folder. See the <a href=\"/guides/codex-agents-md-guide\">OpenAI Codex AGENTS.md guide</a> for full details on the 32 KiB limit.</p>"
-    },
-    {
-      "h2": "3. Claude: Personal Preferences vs Projects and Skills.",
-      "html": "<p>In Claude, <strong>Personal Preferences</strong> (Settings → General) set your account-wide baseline. When you work inside a <strong>Claude Project</strong> or invoke a <strong>Skill</strong>, both layers load together. If your Personal Preferences say <em>“keep answers under 150 words in plain prose”</em> and a Skill asks for a <em>“5-section Markdown table report,”</em> Claude can hesitate unless your account rules include an explicit override line.</p><p>Every AgentTune prompt includes that override line at the top so your baseline never blocks a task:</p><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\nUse these preferences for tone, pacing, and structure. My current task, project instructions, and explicit corrections take precedence.\n\n- Lead with the direct answer or recommendation.\n- Use plain prose by default; switch to tables or lists when the task or project calls for them.\n- Skip filler intros and generic closing offers.\n- Point out flawed assumptions or missing constraints before executing a plan.</div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Lowest priority (broadest)</th><th scope=\"col\">Middle priority (workspace)</th><th scope=\"col\">Highest priority (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT (web, desktop, mobile)</th><td>Saved Memory &amp; global <strong>Custom Instructions</strong></td><td><strong>Project Instructions</strong> (overrides global Custom Instructions inside that Project)</td><td>Current conversation prompt</td></tr><tr><th scope=\"row\">OpenAI Codex (Astra &amp; Sol)</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code> / <code>AGENTS.override.md</code></td><td>Subdirectory <code>AGENTS.md</code> closest to cwd, then task prompt</td></tr><tr><th scope=\"row\">Claude (web, desktop, mobile)</th><td><strong>Settings → Profile → Personal preferences</strong></td><td><strong>Claude Project Instructions</strong> &amp; invoked <strong>Skills</strong></td><td>Current conversation prompt</td></tr><tr><th scope=\"row\">Claude Code (CLI)</th><td>User <code>~/.claude/CLAUDE.md</code> &amp; <code>/output-style</code></td><td>Repository <code>CLAUDE.md</code></td><td>Subdirectory <code>CLAUDE.md</code> &amp; current CLI command</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; background facts in <code>Memory.md</code></td><td>Communication rules in <code>Soul.md</code></td><td>Explicit instructions in the current chat turn</td></tr></tbody></table></div>"
     },
     {
       "id": "five-cause-conflict-audit",
-      "h2": "Why AI ignores instructions: 5-cause diagnostic checklist & refactor.",
-      "html": "<p>When an assistant ignores rules you saved, one of five setup conflicts is almost always responsible:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Failure mode</th><th scope=\"col\">Symptom</th><th scope=\"col\">Fast fix</th></tr></thead><tbody><tr><th scope=\"row\">1. Internal contradiction</th><td>Model swings between 1-line stubs and long essays</td><td>Paste into <a href=\"/tools/instruction-checker\">Instruction Checker</a> to remove clashing length/format rules</td></tr><tr><th scope=\"row\">2. Stale Saved Memory</th><td>Old stacks or tone notes resurface in new chats</td><td>Prune in <a href=\"/tools/ai-memory-reviewer\">AI Memory Reviewer</a></td></tr><tr><th scope=\"row\">3. Precedence shadowing</th><td>Works globally, ignored in Projects/subfolders</td><td>Check Project instructions or nested <code>AGENTS.override.md</code></td></tr><tr><th scope=\"row\">4. Silent truncation</th><td>Top rules hold; bottom rules silently drop</td><td>Stay well under caps (ChatGPT 1,500 chars; Codex 32 KiB combined)</td></tr><tr><th scope=\"row\">5. Untestable adjectives</th><td><em>“Be concise and brilliant”</em> reverts to default prose</td><td>Swap adjectives for checkable open/pushback behaviors</td></tr></tbody></table></div>"
+      "h2": "Five reasons your AI ignores custom instructions (and fast fixes).",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Failure mode</th><th scope=\"col\">Symptom</th><th scope=\"col\">Fast fix</th></tr></thead><tbody><tr><th scope=\"row\">1. Internal contradiction</th><td>Model swings between 1-line stubs and long essays</td><td>Run your rules through the <a href=\"/tools/instruction-checker\">Instruction Checker</a> to cut clashing lines</td></tr><tr><th scope=\"row\">2. Hidden preset clash</th><td>ChatGPT ignores \"dry, no intros\" rules</td><td>Leave <em>Base style and tone</em> on <strong>Default</strong> instead of <em>Friendly/Enthusiastic</em></td></tr><tr><th scope=\"row\">3. Precedence shadowing</th><td>Works globally, ignored in a Project or subfolder</td><td>Inspect Project instructions, Claude Skills, or nested <code>AGENTS.override.md</code></td></tr><tr><th scope=\"row\">4. Stale Saved Memory</th><td>Old stacks, projects, or tone notes resurface</td><td>Audit <em>Personalization → Memory</em>, Claude <em>Settings → Memory</em>, or Muse <code>Memory.md</code></td></tr><tr><th scope=\"row\">5. Silent truncation</th><td>Top rules hold; bottom rules silently drop</td><td>Stay under caps (ChatGPT 1,500 chars; Codex 32 KiB combined; <a href=\"/guides/ai-custom-instructions-character-limits\">full limits table →</a>)</td></tr></tbody></table></div>"
+    },
+    {
+      "id": "platform-override-details",
+      "h2": "How overrides behave on ChatGPT, Codex & Claude.",
+      "html": "<ul><li><strong>ChatGPT Projects override global Custom Instructions:</strong> Use global Custom Instructions for universal habits, and put specialist roles (code review, writing voice) inside a Project (up to 8,000 chars). Leave <strong>Base style</strong> on <em>Default</em> so preset sliders don't fight your Box 2 text.</li><li><strong>OpenAI Codex stacks outermost → innermost:</strong> Codex loads <code>~/.codex/AGENTS.md</code> first, then repo root <code>AGENTS.md</code>, then nested folders down to your current directory—later files win conflicts, and <code>AGENTS.override.md</code> replaces its sibling <code>AGENTS.md</code> (<a href=\"/guides/codex-agents-md-guide\">Codex AGENTS.md guide →</a>).</li><li><strong>Claude merges Personal Preferences with Projects &amp; Skills:</strong> Because both layers load together, include one explicit priority sentence at the top of your global preferences so brevity rules never block a detailed Project report or Skill:</li></ul><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\nUse these preferences for tone, pacing, and structure. My current task, project instructions, and explicit corrections take precedence.\n\n- Lead with the direct answer or recommendation.\n- Use plain prose by default; switch to tables or lists when the task or project calls for them.\n- Skip filler intros and generic closing offers.\n- Point out flawed assumptions or missing constraints before executing a plan.</div>"
+    },
+    {
+      "id": "migrating-memory-and-instructions",
+      "h2": "Migrating memory & custom instructions cleanly between AI apps.",
+      "html": "<p>Switching between ChatGPT, Claude, Gemini, or Meta Muse works best when you separate <strong>facts</strong> from <strong>behavior rules</strong> before importing:</p><ol><li><strong>Export &amp; prune facts first:</strong> Copy saved memories from ChatGPT (<em>Manage memories</em>), Claude (<em>Settings → Memory</em>), or Muse (<code>Memory.md</code>), then strip finished sprints, personal identifiers, and outdated tool versions.</li><li><strong>Keep behavior rules portable (≤1,200 chars):</strong> Paste the same 6–8 checkable communication bullets into your destination's global instructions box (ChatGPT Box 2, Claude Personal preferences, Gemini Instructions, or Muse <code>Soul.md</code>).</li><li><strong>Verify in a fresh thread:</strong> Test with one real decision prompt and one false premise in the <a href=\"/tools/instruction-test-bench\">Instruction A/B Test Bench</a> rather than greeting the model with \"hi.\"</li></ol>"
     }
   ],
   "faq": [
     {
       "q": "Do ChatGPT Project Instructions override global Custom Instructions?",
-      "a": "Yes. According to OpenAI's Help Center documentation for Projects in ChatGPT, instructions added to a Project apply only inside that project and override your account-wide Custom Instructions."
+      "a": "Yes. Instructions added to a ChatGPT Project apply inside that workspace and override conflicting account-wide Custom Instructions."
     },
     {
-      "q": "How do I stop my global brevity rules from breaking detailed project reports?",
-      "a": "Add one precedence sentence at the top of your account-wide instructions: 'Use these preferences as the default for tone and pacing; my current task and project instructions take precedence when they specify a different format or length.'"
+      "q": "How do I stop global brevity rules from breaking detailed project reports?",
+      "a": "Add one override line at the top of your account preferences: 'Use these preferences as the default for tone and pacing; my current task and project instructions take precedence when they request a different format or length.'"
     },
     {
       "q": "In OpenAI Codex, does ~/.codex/AGENTS.md override the repository's AGENTS.md?",
-      "a": "No. Codex reads ~/.codex/AGENTS.md first and the repository's AGENTS.md after it, so the repository file (and any subdirectory AGENTS.md closer to your working directory) wins conflicts."
+      "a": "No. Codex loads ~/.codex/AGENTS.md first and the repository's AGENTS.md after it, so the repo file (and any nested subdirectory AGENTS.md closer to your working directory) wins conflicts."
     },
     {
       "q": "Why is ChatGPT ignoring my custom instructions to be concise?",
-      "a": "Check two places: first, make sure you are not inside a Project whose Project Instructions override your global settings; second, check Settings, Personalization to ensure the Base style preset or Characteristics sliders (like Warm or Headers & Lists) are not contradicting your written rules."
+      "a": "Check three things: (1) whether you are inside a Project whose Project Instructions override global rules, (2) whether Settings → Personalization has Base style presets or Characteristics sliders clashing with your written rules, and (3) whether stale Saved Memories specify an older style."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-03",
+      "note": "Moved 5-cause troubleshooting table up, updated Claude Settings → Profile path, and added cross-platform memory & custom instruction migration steps."
+    },
     {
       "date": "2026-11-05",
       "note": "First published with cross-platform override rules for ChatGPT, Codex, Claude, Claude Code, and Meta Muse."
@@ -72,39 +75,34 @@
   ],
   "related": [
     {
+      "kicker": "Tool",
+      "label": "Instruction Checker (catch conflicting rules)",
+      "href": "/tools/instruction-checker"
+    },
+    {
       "kicker": "Reference",
-      "label": "AI custom instructions character limits (2026 cheat sheet)",
+      "label": "AI custom instructions character limits & templates (2026)",
       "href": "/guides/ai-custom-instructions-character-limits"
     },
     {
       "kicker": "Guide",
-      "label": "OpenAI Codex AGENTS.md guide: 32 KiB limit and overrides",
+      "label": "OpenAI Codex AGENTS.md guide: 32 KiB limit & templates",
       "href": "/guides/codex-agents-md-guide"
     },
     {
       "kicker": "Guide",
-      "label": "Claude Personal Preferences: 15 examples and where to paste",
+      "label": "How to change Claude's personality: settings & prompts",
       "href": "/guides/claude-personality"
     },
     {
       "kicker": "Guide",
-      "label": "Claude Styles are moving to Skills: how to migrate",
+      "label": "Claude Styles to Skills migration guide",
       "href": "/guides/claude-styles-to-skills-migration"
     },
     {
       "kicker": "Guide",
-      "label": "Meta Muse Memory.md, privacy, and how to reset safely",
+      "label": "Meta Muse Memory.md, privacy & safe reset",
       "href": "/guides/muse-memory-md-privacy-reset"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Notion AI custom instructions & workspace agent personas",
-      "href": "/guides/notion-ai-custom-instructions-agent-persona"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Microsoft Copilot custom instructions & Memory settings",
-      "href": "/guides/microsoft-copilot-custom-instructions-memory"
     }
   ],
   "promptModel": "any",

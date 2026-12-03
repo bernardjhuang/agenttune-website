@@ -5,9 +5,9 @@ Guide · Resources
 
 # Meta Muse Soul.md templates.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-soul-md-templates.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-soul-md-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Pick one of the four downloadable Soul.md starter templates (Concise assistant, Thinking partner, Writing editor, or Task coordinator) or any of the sixteen role blocks below. Append it as a new section at the bottom of Soul.md (or merge with automatic backup in /tools/muse-soul-md-editor), then test it on a real task.
+**Quick answer:** Pick one of the four downloadable Soul.md starter templates (Concise assistant, Thinking partner, Writing editor, or Task coordinator) or any of the sixteen role blocks below. Append it at the bottom of Soul.md—or merge safely with one-click backup in our free Soul.md editor—then test it on a real task.
 
 ## Choose a starting point.
 
@@ -364,7 +364,7 @@ Save an answer before changing the file. After adding one template, repeat the s
 | Accuracy and uncertainty | Did it preserve facts and acknowledge a material unknown? |
 | Your effort | How much editing or follow-up did you need? |
 
-Downloads: [45-turn persistence kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [45-row scoring worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv). Our [model questionnaire study](https://agent-tune.com/research/ai-personality-five-models-2026) measures self-descriptions and does not validate these templates.
+Downloads: [45-turn persistence kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [45-row scoring worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv). Our [model questionnaire study](https://agent-tune.com/research/ai-personality-rankings) measures self-descriptions and does not validate these templates.
 
 ## Change or remove a template.
 
@@ -415,5 +415,5 @@ Yes. Choose by the behavior you want: shorter answers, exploratory discussion, e
 - [Guide: Muse vs ChatGPT vs Claude: where the personality lives](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
 - [Research: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
 - [Library: Explore all 43 tuning files](https://agent-tune.com/library/)
-- [Research: What the model reports actually measure](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [Research: What the model reports actually measure](https://agent-tune.com/research/ai-personality-rankings)
 - [Identity & Characters: 16 Meta Muse character ideas & Identity.md templates](https://agent-tune.com/guides/muse-identity-md-avatar-name)

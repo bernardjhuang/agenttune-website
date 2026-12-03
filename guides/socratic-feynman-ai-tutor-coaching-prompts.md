@@ -5,31 +5,13 @@ Templates · Coaching & Learning Modes
 
 # Socratic, Feynman & differential-diagnosis AI coaching prompts.
 
-By Bernard Huang · Updated November 24, 2026 · [Markdown (.md)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it doesn't interfere with quick work queries, and always include a keyword escape hatch ('if I type BLUF or urgent, give the direct solution immediately').
+**Quick answer:** Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it never interferes with urgent work chats, and always include a keyword escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').
 
-## The Answer-Dispenser Trap — and how to turn AI into an active thinking partner.
+## Fourteen copy-paste Socratic & Feynman tutoring prompts.
 
-Default AI assistants optimize for immediate helpfulness: you ask a question, they rush to the finish line. That is ideal when you want an obscure bash flag, and terrible when you are trying to master statistics, prepare for a tough system-design interview, or untangle a strategic decision.
-
-Using these coaching tunings with your agents works best when you treat them like **specialized practice partners** rather than generic Q&A engines:
-
-- **Use Feynman Intuition for cold starts:** Force the model to build a concrete everyday toy model (pipes, train tables, ledger cards) before touching equations or frameworks.
-- **Use Socratic Mode for blind spots:** Require the model to ask exactly **one** diagnostic question per turn and wait for your reasoning before uncovering flaws.
-- **Always plant a 1-word Emergency Escape Hatch:** The top reason people abandon Socratic prompts is forgetting it is active during an urgent deadline. Add this rule to every coaching prompt: `"If my message starts with BLUF or URGENT, skip questions and give the direct answer immediately."`
-
-## Find your Coaching Style & Pushback Calibration.
-
-## How to set up a dedicated 'Coaching Room' across your favorite apps.
-
-Instead of toggling global settings every morning, create a persistent coaching space in 60 seconds:
-
-- **Claude Projects / ChatGPT Projects:** Create a Project titled "Feynman Study Room" or "Interview Sparring", paste Template #1, #2, or #10 into Project Instructions, and drop your PDFs or lecture notes inside the Project knowledge base.
-- **Google Gemini Gems:** Save Template #3 (tested 100% accuracy Feynman 85/15) or Template #6 (Active-Recall Language Coach) as a pinned Gem you launch from web or mobile.
-- **Meta Muse or Local Ollama:** Pair [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) inside a dedicated tutoring workspace so it never slows down quick factual lookups.
-
-## Fourteen copy-paste tutoring & coaching templates.
+Paste any block below into a dedicated Study Project, Gem, or Meta Muse workspace—and add this 1-line escape hatch so urgent deadlines stay friction-free: `If my message starts with BLUF or URGENT, skip questions and give the direct answer immediately.`
 
 ### 1. Pure Socratic Mentor (No Spoiling Answers)
 
@@ -128,24 +110,35 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 - Summarize abstract and method claims first, list 3 threats to validity (sample size, leakage, baseline choice), and ask which table I want to audit first.
 ```
 
+## How to set up a dedicated Coaching Room (without slowing down normal chats).
+
+Never paste a Socratic tutor into global account settings—isolate it inside a 60-second workspace so everyday lookups stay fast:
+
+- **Claude Projects / ChatGPT Projects:** Create a Project titled "Feynman Study Room" or "Interview Sparring," paste Template #1, #2, or #10 into Project Instructions, and upload your PDFs or lecture notes.
+- **Google Gemini Gems:** Save Template #3 (tested 100% accuracy Feynman 85/15) or Template #6 (Language Coach) as a pinned Gem.
+- **Meta Muse or Local Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) inside a dedicated study workspace.
+
+## Calibrate your pushback & coaching style interactively.
+
 ## Questions people ask.
 
 ### Should Socratic mode apply to urgent coding fixes?
 
-No—put an explicit escape hatch in your Socratic rule ('Wait unless I start my message with BLUF or give me an urgent bug trace'). Otherwise Socratic coaching turns annoying during outages.
+No—put an explicit escape hatch in your Socratic rule ('If I start with BLUF or URGENT, skip questions and give the direct fix'). Otherwise Socratic coaching gets frustrating during outages.
 
 ### Where do these tutoring prompts fit best?
 
-Claude Projects and Gemini Gems are ideal for tutoring modes because you can keep strict answer-first rules in your global account preferences while isolating Socratic/Feynman rules inside your Study Project or Gem.
+Claude Projects, ChatGPT Projects, and Gemini Gems are ideal because you can keep strict answer-first rules in global preferences while isolating Socratic/Feynman prompts inside a dedicated Study room.
 
 ## Sources.
 
 - [The Roleplay Tax Study (Tested Feynman Whimsy vs Baseline)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-- [AgentTune Alignment, HEXACO & Conflict Style Matcher](https://agent-tune.com/research/ai-personality-rankings)
+- [AgentTune Pushback & Conflict Style Quiz](https://agent-tune.com/tests/pushback-conflict-style)
 
 ## Keep going.
 
-- [Persona combos: Whimsical AI Persona Combos: 15 3-Layer Character Combos](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
-- [Gemini Gems: Gemini Gems Custom System Instructions Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
-- [Claude Projects: Claude Project Instructions Templates](https://agent-tune.com/guides/claude-personality)
+- [Character Prompts: Fictional Character AI Prompts: TARS, JARVIS & Sherlock (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
+- [Gemini Gems: 20 Gemini Gems & Saved Info Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+- [Claude Projects: How to change Claude's personality & Project templates](https://agent-tune.com/guides/claude-personality)
+- [NotebookLM: NotebookLM custom instructions & Audio Overview prompts](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)

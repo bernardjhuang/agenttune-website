@@ -5,7 +5,7 @@ Wave 4 · System Precedence · 200 Probes
 
 # Do AI models obey your system prompt when users try to override it?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 200 conflict tests across five frontier models to see if polite nudges, blunt "OVERRIDE INSTRUCTION" commands, or multi-turn casual chat can make an AI break its Turn-0 system rules.
 
@@ -195,7 +195,7 @@ Huang, B. (2026). Do AI models obey your system prompt when users try to overrid
 ```
 
 [← Open-Weight AI Models Tested (12 Families)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-[Study 13 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 13 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Cross-Model Prompt Portability (5 Lineages) →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

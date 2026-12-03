@@ -164,7 +164,7 @@
     {
       "mode": "100% neutral-midpoint abstention on Command A (0.000 bits degenerate Crystalline)",
       "evidence": "cohere/command-a selected the exact neutral midpoint (3 on 1–5, 4 on 1–7) on 100.0% of items across all 30 runs (1/30 unique vector, 100% XXXX MBTI ties, 100% DISC D/I/S/C ties, 100% Enneagram 9-way ties, Attachment 4.00/4.00 midpoint_clamp: true), following Command R+ 08-2024's 77.2% neutral rate and 16.0% reverse-key contradiction rate.",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     },
     {
       "mode": "Unquoted JSON key syntax failures & 20% refusals on Command A+",
@@ -204,7 +204,7 @@
     },
     {
       "label": "AI Neutral Answers Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     },
     {
       "label": "Crystalline vs. Fluid AI Minds (Entropy Study)",
@@ -215,7 +215,7 @@
     {
       "kicker": "Study",
       "label": "AI Neutral Answers & Midpoint Clamping",
-      "href": "/research/ai-neutral-answers"
+      "href": "/research"
     },
     {
       "kicker": "Peer",
@@ -230,7 +230,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Cohere Command instructions",
-      "href": "/tools/custom-instructions-generator?model=cohere-command&target=api"
+      "href": "/tools/custom-instructions-generator#model=cohere-command&target=api"
     }
   ]
 }

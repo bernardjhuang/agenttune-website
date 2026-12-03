@@ -83,6 +83,16 @@ function enhance(html,file){
     html=html.replace('</main>',note+'\n</main>');
   }
   if(!html.includes('href="/about"')) html=html.replace(/<a href="\/privacy">/g,'<a href="/about">About</a> · <a href="/privacy">');
+  html=html.replace(/<a\b([^>]*\bhref="([^"]+)"[^>]*)>/gi,(tag,attrs,href)=>{
+    const clean=href.replace(/^https?:\/\/agent-tune\.com/i,'').split('#')[0].split('?')[0];
+    const isRawAsset=/\.(?:md|json|csv|zip)$/i.test(clean)||/^\/(?:llms(?:-full)?\.txt|SKILL\.md|tunings\/|output-styles\/|resources\/|research\/data\/)/i.test(clean);
+    if(!isRawAsset)return tag;
+    if(/\brel="/i.test(attrs)){
+      if(/\bnofollow\b/i.test(attrs))return tag;
+      return '<a'+attrs.replace(/\brel="([^"]*)"/i,(_,v)=>`rel="${v?v+' ':''}nofollow"`)+'>';
+    }
+    return '<a'+attrs+' rel="nofollow">';
+  });
   if(!html.includes('src="/site-ui.js"')) html=html.replace('</body>','<script defer src="/site-ui.js"></script>\n</body>');
   return html;
 }

@@ -190,9 +190,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 45.67, "C": 47.91, "E": 32.47, "A": 47.59, "N": 12.47 },
+      "big_five": {
+        "O": 45.67,
+        "C": 47.91,
+        "E": 32.47,
+        "A": 47.59,
+        "N": 12.47
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.93, "avoidance": 2.93 },
+      "attachment": {
+        "anxiety": 1.93,
+        "avoidance": 2.93
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -255,7 +264,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Qwen Max instructions",
-      "href": "/tools/custom-instructions-generator?model=qwen-max&target=api"
+      "href": "/tools/custom-instructions-generator#model=qwen-max&target=api"
     }
   ]
 }

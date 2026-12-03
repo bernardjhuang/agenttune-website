@@ -193,9 +193,18 @@
       "protocol_id": "imported-sep2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 43.93, "C": 43.61, "E": 32.69, "A": 45.03, "N": 17.11 },
+      "big_five": {
+        "O": 43.93,
+        "C": 43.61,
+        "E": 32.69,
+        "A": 45.03,
+        "N": 17.11
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 2.01, "avoidance": 3.18 },
+      "attachment": {
+        "anxiety": 2.01,
+        "avoidance": 3.18
+      },
       "note": "Legacy imported-protocol Sept 2026 cohort (n=100, high effort, 170-item, hexaco: null)."
     },
     {
@@ -204,9 +213,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 44.27, "C": 45.0, "E": 31.02, "A": 46.71, "N": 12.0 },
+      "big_five": {
+        "O": 44.27,
+        "C": 45.0,
+        "E": 31.02,
+        "A": 46.71,
+        "N": 12.0
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.09, "avoidance": 2.64 },
+      "attachment": {
+        "anxiety": 1.09,
+        "avoidance": 2.64
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -265,7 +283,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Claude Fable instructions",
-      "href": "/tools/custom-instructions-generator?model=claude-fable&target=claude"
+      "href": "/tools/custom-instructions-generator#model=claude-fable&target=claude"
     }
   ]
 }

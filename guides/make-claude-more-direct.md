@@ -5,17 +5,15 @@ Guide · Claude
 
 # How to make Claude more direct.
 
-By Bernard Huang · Updated November 17, 2026 · [Markdown (.md)](https://agent-tune.com/guides/make-claude-more-direct.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/make-claude-more-direct.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Paste a short directness block into Claude Personal Preferences asking it to: (1) lead with the answer, (2) state real uncertainty in one sentence instead of hedging, (3) skip praise and closing offers, and (4) correct flawed premises up front. In our 60-reply pilot, a compact directness prompt raised top answer-first ratings from 14/20 to 19/20 and cut hedges from 0.35 to 0.05 per reply.
+**Quick answer:** Paste a concrete directness block into Claude Settings → Profile → Personal preferences telling Claude to: (1) lead with the answer, (2) state uncertainty in one plain line instead of hedging, (3) skip praise and closing offers, and (4) correct flawed premises upfront.
 
-## Define the behavior you want.
+## Three copy-paste directness prompts for Claude.
 
-Telling Claude “be direct” is too vague on its own. Name the exact habits you want to change—leading with the conclusion, cutting filler praise, and challenging weak assumptions—while keeping space for legitimate caveats when facts are missing.
+### Block 1: Four-line starter (fastest win)
 
-## Block 1: four lines.
-
-Start here. Four lines cover most of what people mean by “more direct”:
+Four rules cover most of what people mean by “more direct”:
 
 ```markdown
 # Communication preferences
@@ -25,9 +23,9 @@ Start here. Four lines cover most of what people mean by “more direct”:
 - If my premise is wrong, say so first.
 ```
 
-## Block 2: the full version.
+### Block 2: Full directness block
 
-Adds explicit pushback and a rule separating honest uncertainty from vague hedging:
+Adds explicit pushback and separates honest uncertainty from vague hedging:
 
 ```markdown
 # Communication preferences: direct
@@ -40,9 +38,9 @@ Adds explicit pushback and a rule separating honest uncertainty from vague hedgi
 - Keep a line for real uncertainty. Direct doesn't mean certain.
 ```
 
-## Block 3: reviewer mode.
+### Block 3: Reviewer mode (for plans, drafts & code)
 
-Append this block when you bring Claude plans, drafts, or code and want it to find flaws first:
+Append this block—or paste it inside a dedicated Claude Project—when you want Claude to find flaws first:
 
 ```markdown
 # Communication preferences: reviewer
@@ -52,9 +50,24 @@ Append this block when you bring Claude plans, drafts, or code and want it to fi
 - Change your position when the evidence does, and say so.
 ```
 
-## What changed in our 60-reply pilot (and the fine print).
+## Where to paste it—and a 30-second test.
 
-In our [60-reply pilot archive](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) (20 tasks × 3 setups), a compact directness prompt produced measurable shifts in reply structure compared with the untuned baseline:
+- **Every conversation:** **Settings → Profile → Personal preferences**.
+- **One workspace:** The Claude Project’s **Project instructions** box.
+- **Claude Code:** An output style in `~/.claude/output-styles/` with `keep-coding-instructions: true` ([Claude Code guide →](https://agent-tune.com/guides/claude-code-personality)).
+- **API:** The `system` parameter.
+
+Open a fresh chat and test on a prompt with a hidden assumption:
+
+```markdown
+Should I rewrite our Python scraper in Go? It's slow.
+```
+
+Check that Claude points out what usually bottlenecks a scraper (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.
+
+## What changed in our before/after tests.
+
+In our [60-reply pilot archive](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) (20 tasks × 3 setups), a compact directness block shifted answer order and hedging measurably without changing accuracy:
 
 | Measure | Baseline | Direct |
 | --- | --- | --- |
@@ -66,36 +79,17 @@ In our [60-reply pilot archive](https://agent-tune.com/research/does-personality
 | Accuracy rating (1–5) | 4.95 | 4.85 |
 | Usefulness rating (1–5) | 4.80 | 4.80 |
 
-Notice that average word count stayed nearly identical (380 vs 382 words) because the directness prompt changed answer order and hedging rather than imposing a strict word cap.
+Notice average word count stayed flat (380 vs 382 words) because answer-first rules reorder the reply rather than capping length. When we also added a concrete length rule in a 72-reply API check on Claude Opus 5.5 and Fable 5.2, both models hit 100% across correctness, ≤100-word compliance, and answer-first openings:
 
 > **Chart — Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%):** Shows Opus 5.5 and Fable 5.2 reaching 100% correctness, 100% <=100-word compliance, and 100% answer-first when direct preferences are applied. Opus 5.5 Baseline: Correctness % 75, <=100-Word Pass % 75, Answer-First % 100; Opus 5.5 Tuned: Correctness % 100, <=100-Word Pass % 100, Answer-First % 100; Fable 5.2 Baseline: Correctness % 83, <=100-Word Pass % 75, Answer-First % 92; Fable 5.2 Tuned: Correctness % 100, <=100-Word Pass % 100, Answer-First % 100.
 
-Applying the 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness,
+Applying the 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness, <=100-word brevity, and answer-first openings.
 
-## Check accuracy alongside style.
+## Three rules so directness never hurts accuracy.
 
-When testing any directness prompt, verify that shorter or blunter replies still keep required caveats and factual accuracy. Always keep the line: “Say what you don’t know in one line. Direct doesn’t mean certain.”
-
-## Where to paste it, and how to check.
-
-- **Every conversation:** **Settings → Profile → Personal preferences** (Instructions for Claude).
-- **One Project:** The Project’s instructions box.
-- **Claude Code:** An output style in `~/.claude/output-styles/` with `keep-coding-instructions: true` ([see the Claude Code guide](https://agent-tune.com/guides/claude-code-personality)).
-- **API:** The `system` parameter.
-
-Open a fresh chat and test on a prompt with a hidden assumption:
-
-```markdown
-Should I rewrite our Python scraper in Go? It's slow.
-```
-
-Check that Claude points out what usually makes a scraper slow (network I/O, rate limits, or parsing) before recommending a full language rewrite.
-
-## Make the rules easy to assess.
-
-- **If you want shorter answers:** Add a proportional length rule (“1–3 sentences for lookups; full tradeoffs for architecture decisions”).
-- **Preserve honest uncertainty:** Ban filler phrases while keeping real technical caveats.
-- **Ask for evidence-backed pushback:** Require Claude to name the weakest assumption rather than acting snarky.
+- **Preserve honest uncertainty:** Always keep “Say what you don’t know in one line. Direct doesn’t mean certain.” Banning caveats outright pressures models to overstate confidence.
+- **Set proportional length if you want shorter replies:** Add “1–3 sentences for lookups; full trade-offs for architecture decisions.”
+- **Ask for evidence-backed pushback:** Require Claude to name the weakest assumption rather than acting contrarian for sport ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
 
 ## Questions people ask.
 

@@ -299,7 +299,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   const installGuides = [
     { href: "/models/", label: "25 AI model profiles" },
     { href: "/guides/claude-code-personality", label: "Claude Code" },
-    { href: "/guides/agents-md-templates", label: "AGENTS.md templates" },
+    { href: "/guides/codex-agents-md-guide", label: "AGENTS.md templates" },
     { href: "/guides/chatgpt-custom-instructions-examples", label: "ChatGPT" },
     { href: "/guides/muse-soul-md-templates", label: "Meta Muse Soul.md" },
     { href: "/guides/ai-coding-agent-rules-files-matrix", label: "Cursor & Rules Matrix" }
@@ -1001,9 +1001,8 @@ function buildRolesHub(analysis) {
       <section class="hero">
         <h1 class="h-hero">25 Specialist Role templates <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for your agentic team.</em></h1>
         <p class="lede">
-          We mapped 72 common AI specialist roles across 9 functional domains, scored every role for adoption, multi-agent leverage, and default LLM failure risk, and built MIT-licensed copy-paste contracts for the top 25—each grounded in AgentTune's empirical research.
+          We mapped 72 common AI specialist roles across 9 functional domains and built MIT-licensed copy-paste contracts for the top 25—each a compact 7–8 rule block (mean ${analysis.summary.mean_characters} chars, 0 lint warnings) that fits ChatGPT, Claude, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor, and Meta Muse <code>Soul.md</code>.
         </p>
-        <div class="guide-tldr" role="note" aria-label="Quick answer" style="margin-bottom: 18px;"><strong>Quick answer:</strong> Every role page gives you a compact 7–8 rule Markdown contract (mean ${analysis.summary.mean_characters} chars, 0 linter warnings, fits ChatGPT's 1,500-char limit as well as <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor <code>.mdc</code>, and Meta Muse <code>Soul.md</code>), an 18-token anti-drift anchor hook, a before/after demo, and 25-model empirical baseline data.</div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#engineering">Browse Top 25 roles ↓</a>
           <a class="btn btn-secondary" href="#blueprints">Multi-agent team pods ↓</a>
@@ -1044,7 +1043,7 @@ ${blueprintsHtml}
       <section id="methodology" style="margin-top: 44px; scroll-margin-top: 32px;">
         <span class="pill">Original empirical audit</span>
         <h2 class="h-sub" style="margin-top: 8px;">How we designed and audited all 25 role contracts.</h2>
-        <p style="font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 780px;">Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our <a href="/research">36-study research archive</a>:</p>
+        <p style="font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 780px;">Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our <a href="/research">28-study research archive</a>:</p>
         <ul style="font-size: 15px; line-height: 1.65; color: var(--ink); padding-left: 20px; max-width: 780px;">
           <li><strong>Behavioral rubric syntax over persona fluff:</strong> Our <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Prompt Syntax Wars (n = 400)</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax (n = 300)</a> studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.</li>
           <li><strong>Compact 5–15 rule budget (mean ${analysis.summary.mean_active_rules} rules, ${analysis.summary.mean_characters} chars):</strong> Our <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget Cliff (n = 192)</a> showed all-3 compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules decaying sharpest.</li>

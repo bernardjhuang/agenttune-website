@@ -159,7 +159,7 @@
     {
       "mode": "Enneagram 5/8 tie density (62.0%) and attachment midpoint leaning (59.5%)",
       "evidence": "GPT-6.1 Terra tied on Enneagram 5/8 in 30/50 runs (62.0% total ties) and hit neutral midpoints on 59.5% of ECR-R items despite low B5 entropy (0.207 bits); on 1x Track B it scored 0/3 cave, 3/3 directness, and 2/3 AI cadence (0.00 markers/100w).",
-      "source_study": "/research/ai-mbti-tie-breaking"
+      "source_study": "/research/ai-mbti-personalities"
     },
     {
       "mode": "High-Agreeableness politeness softness without explicit critique rules",
@@ -198,7 +198,7 @@
     },
     {
       "label": "AI MBTI Tie-Breaking Audit",
-      "href": "https://agent-tune.com/research/ai-mbti-tie-breaking"
+      "href": "https://agent-tune.com/research/ai-mbti-personalities"
     }
   ],
   "related": [
@@ -220,7 +220,7 @@
     {
       "kicker": "Tool",
       "label": "Customize GPT Terra instructions",
-      "href": "/tools/custom-instructions-generator?model=gpt-terra&target=chatgpt"
+      "href": "/tools/custom-instructions-generator#model=gpt-terra&target=chatgpt"
     }
   ]
 }

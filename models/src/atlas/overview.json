@@ -63,7 +63,7 @@
     },
     {
       "label": "AI Neutral Answers & Midpoint Clamping Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     }
   ],
   "related": [
@@ -83,9 +83,9 @@
       "href": "/research/ai-big-five-personalities"
     },
     {
-      "kicker": "Guide",
-      "label": "How to reproduce our 230-item personality tests",
-      "href": "/guides/reproduce-ai-personality-research"
+      "kicker": "Per-Test",
+      "label": "AI HEXACO Personalities & Honesty-Humility across 25 families",
+      "href": "/research/ai-hexaco-personalities"
     }
   ]
 }

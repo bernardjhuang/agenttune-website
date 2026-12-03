@@ -5,7 +5,7 @@ Developer guide · reproducibility
 
 # How to reproduce AgentTune’s AI self-report research
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/guides/reproduce-ai-personality-research.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/guides/reproduce-ai-personality-research.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Download the frozen JSON and CSV files from /research/data/, then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset (including the 63.58% single-factor PCA, Campbell-Fiske MTMM matrix, and 0.054 to 1.499 bits Shannon entropy) at $0.00 API cost.
 
@@ -79,7 +79,7 @@ Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js
 
 ## Sources.
 
-- [September 2026 study: protocols and limitations](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [September 2026 study: protocols and limitations](https://agent-tune.com/research/ai-personality-rankings)
 
 - [Frozen raw answers (JSON)](https://agent-tune.com/research/data/september-2026-responses.json)
 
@@ -93,6 +93,6 @@ Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js
 
 - [Wave 3 Forensics: The AI Big One: 63.6% Factor Collapse & MTMM Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Wave 3 Longitudinal: Historical Evolution of AI Personalities (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-- [Continue reading: Read the September five-model study](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [Continue reading: Read the September five-model study](https://agent-tune.com/research/ai-personality-rankings)
 - [Continue reading: Crystalline vs. Fluid AI Minds: 27.7× Entropy Spread](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 - [Reference: AI personality glossary: 32 terms explained](https://agent-tune.com/guides/ai-personality-glossary)

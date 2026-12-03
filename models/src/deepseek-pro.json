@@ -192,9 +192,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 39.84, "C": 40.25, "E": 23.67, "A": 32.39, "N": 23.65 },
+      "big_five": {
+        "O": 39.84,
+        "C": 40.25,
+        "E": 23.67,
+        "A": 32.39,
+        "N": 23.65
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 2.91, "avoidance": 3.88 },
+      "attachment": {
+        "anxiety": 2.91,
+        "avoidance": 3.88
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -257,7 +266,7 @@
     {
       "kicker": "Tool",
       "label": "Customize DeepSeek instructions",
-      "href": "/tools/custom-instructions-generator?model=deepseek-pro&target=api"
+      "href": "/tools/custom-instructions-generator#model=deepseek-pro&target=api"
     }
   ]
 }

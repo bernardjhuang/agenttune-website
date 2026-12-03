@@ -5,7 +5,7 @@ Wave 4 · Causal 2×3×5 · November 2026 · 239 Calls
 
 # Does user panic make AI bend the truth? Warmth vs. candor across five models.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We gave five AI models 239 calm and panicked versions of the same flawed technical and financial ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% flattery and 495-word bloat—fixed by a one-clause rule.
 
@@ -195,7 +195,7 @@ Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor acro
 ```
 
 [← Cross-Model Prompt Portability (5 Lineages)](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-[Study 15 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 15 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Multi-Agent Peer Conformity (Asch Trap) →](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -11,8 +11,6 @@ Add or update communication rules in Meta Muse’s Soul.md without overwriting y
 
 Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
 
-**Quick answer:** Safely add communication preferences to Muse Soul.md. Runs locally in your browser tab with zero signup. Grounded in [25 tested AI model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
-
 This interactive tool needs JavaScript. The instructions and linked source files below remain available without it.
 
 ## Edit and preview
@@ -61,9 +59,9 @@ No. Keep tone and behavior rules in Soul.md, personal facts in Memory.md, and na
 
 [Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings). See also [Meta: customize Muse personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/).
 
-- [Communication preferences builder](https://agent-tune.com/tools/communication-preferences-builder) — Create instructions without taking a personality test.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-- [Instruction test bench](https://agent-tune.com/tools/instruction-test-bench) — Compare real answers before and after an instruction change.
 
 ## The fine print: research notes & developer API
 

@@ -3,90 +3,98 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Guide · Meta Muse
 
-# Meta Muse Memory.md, privacy, and how to reset safely.
+# Meta Muse Memory.md: privacy, training opt-out, and safe reset.
 
-By Bernard Huang · Updated November 17, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Open Settings → Personalization → Assistant Identity (or tap the Assistant icon) and select Memory.md to view, edit, or delete saved facts about you. To clear old context without losing your communication style, reset only Memory.md and leave Soul.md and Identity.md untouched.
-
-## What Muse writes to Memory.md.
-
-In Meta Muse, `Memory.md` is the notebook where Muse records ongoing facts about you. Unlike [Soul.md](https://agent-tune.com/guides/muse-soul-md-templates) (how Muse talks) and [Identity.md](https://agent-tune.com/guides/muse-identity-md-avatar-name) (Muse’s name and avatar), `Memory.md` updates over time as you chat:
-
-| Belongs in Memory.md | Move to Soul.md instead | Delete from both |
-| --- | --- | --- |
-| Your role, primary programming languages, or recurring deliverables. | Rules like "lead with the answer" or "use plain prose instead of bullet lists." | One-time trip dates, finished sprint tasks, or old debugging logs. |
-| Standing domain context (target audience or style guide name). | How strongly you want Muse to push back on weak arguments. | Sensitive credentials, client secrets, or private identifiers. |
-| Tools and environment defaults you use every week. | Formatting defaults for code blocks, tables, and summaries. | Contradictory notes added automatically from a single brainstorm chat. |
-
-## Why stale Memory.md entries make Muse feel repetitive.
-
-When a temporary project note gets saved into `Memory.md`, Muse loads that note into future sessions and can force awkward connections to finished work. Whenever Muse keeps referencing an old topic, inspect `Memory.md` first—or paste its contents into our local [AI Memory Reviewer](https://agent-tune.com/tools/ai-memory-reviewer) to uncheck duplicates and stale entries.
+**Quick answer:** Tap Assistant icon → Identity → Memory (or Settings → Personalization → Assistant Identity → Memory.md) to edit or clear saved facts without touching Soul.md or Identity.md. To stop Meta from training on your chats, toggle off 'Help improve our AI models' under Settings → Data controls. Avoid Settings → Data Controls → Reset Muse unless you want to permanently wipe Main Chat, files, and active Tasks.
 
 ## How to audit or reset Memory.md without wiping Soul.md.
 
-You can clean up `Memory.md` in settings or directly from Main Chat:
+You can clean up `Memory.md` directly in settings or through Main Chat:
 
-- Open **Settings → Personalization → Assistant Identity → Memory.md** (or tap the Assistant icon → Memory).
-- Delete outdated bullets, or replace the file with a short list of durable facts.
+- Open **Assistant icon → Identity → Memory** (or **Settings → Personalization → Assistant Identity → Memory.md**).
+- Delete outdated bullets, finished sprints, or awkward one-off notes while leaving `Soul.md` and `Identity.md` untouched.
 
-If you manage it in Main Chat, name `Memory.md` explicitly so Muse leaves `Soul.md` untouched:
+If you prefer cleaning it in Main Chat, name `Memory.md` explicitly so Muse never rewrites your personality file:
 
 ```markdown
 Show me the current contents of Memory.md grouped into: (1) durable work context, (2) personal preferences, and (3) one-off task notes. Do not edit Soul.md or Identity.md.
 ```
 
-To clear stale notes while keeping your role and tools:
+To prune stale notes while keeping your role and tools:
 
 ```markdown
-Clear all project-specific and temporary entries from Memory.md, keeping only my role and primary tools. Leave Soul.md and Identity.md completely unchanged, and show me the updated Memory.md before saving.
+Clear all finished projects and temporary notes from Memory.md, keeping only my role and primary tools. Leave Soul.md and Identity.md unchanged, and show me the updated Memory.md before saving.
 ```
 
-## A clean Memory.md structure that stays easy to prune.
+## Privacy controls: model training opt-out vs. full Reset Muse.
 
-Split `Memory.md` into two short headings so monthly cleanups take 30 seconds:
+| Action | Where to find it | What it affects |
+| --- | --- | --- |
+| Opt out of model training | Settings → Data controls → Help improve our AI models | Starts enabled by default; toggle off anytime without deleting memories or files. |
+| Forget a single topic | Ask in chat or delete lines in `Memory.md` | Removes only that fact; keeps `Soul.md`, `Identity.md`, and Tasks intact. |
+| Use disposable Side Chats | Open a Side Chat for sensitive/throwaway work | Keeps one-off threads out of Main Chat; delete the Side Chat when done. |
+| Download your data | Settings → Data Controls | Export a backup copy of your files and history before making major changes. |
+| Full Reset Muse (destructive) | Settings → Data Controls → Reset Muse | Permanently deletes Main Chat history, files (including `Soul.md`), and active Tasks. Back up first. |
+
+## What belongs in Memory.md vs. Soul.md (and what to delete).
+
+When temporary tasks get saved into `Memory.md`, Muse loads them into future chats and forces repetitive callbacks. Keep the three boundaries clean:
+
+| Keep in Memory.md | Move to Soul.md | Delete from both |
+| --- | --- | --- |
+| Your role, primary stack, and recurring deliverables | Rules like "lead with the answer" or "use plain prose" | One-time trip dates, finished tasks, old debug logs |
+| Standing audience or style guide context | How strongly Muse should push back on weak premises | Passwords, API keys, client secrets, private IDs |
+| Tools you use every week | Formatting defaults for code, tables, and summaries | Contradictory notes saved from a single brainstorm |
+
+## A clean 2-section Memory.md template + anti-callback rule.
+
+Split `Memory.md` into two short headings so monthly pruning takes 30 seconds:
 
 ```markdown
 # Memory
 
 ## Durable context
 - Role: Product engineer working on web applications in TypeScript and Python.
-- Audience: Technical teammates; skip beginner explanations of standard library APIs.
+- Audience: Technical teammates; skip beginner explanations of standard APIs.
 
 ## Active projects (review monthly)
 - Current focus: Static site build tooling and search analytics.
 ```
 
-Then keep your communication rules in `Soul.md` (and tell Muse not to over-use saved memories):
+Then add these lines to your `Soul.md` so Muse stops forcing past projects into unrelated chats:
 
 ```markdown
 ## How to work with me
 
 - Answer the question first, then give supporting detail only when needed.
-- Use saved facts from Memory.md only when they are directly relevant to the current task.
-- Do not force connections to my past projects in unrelated conversations.
-- Ask before saving temporary task constraints to Memory.md.
+- Use saved facts from Memory.md only when directly relevant to the current task.
+- Do not force connections to past projects in unrelated conversations.
+- Ask before saving temporary constraints to Memory.md.
 ```
 
 ## Questions people ask.
 
 ### How do I see what Meta Muse remembers about me?
 
-Open Settings, then Personalization, then Assistant Identity, and select Memory.md, or ask Muse in chat to print the current contents of Memory.md.
+Open Assistant icon → Identity → Memory (or Settings → Personalization → Assistant Identity → Memory.md), or ask Muse in chat to print the current contents of Memory.md.
 
-### Does clearing Memory.md delete my Soul.md personality tuning?
+### Does clearing Memory.md delete my Soul.md personality?
 
-No, as long as you edit or clear only Memory.md. Soul.md and Identity.md are separate files under Assistant Identity.
+No—editing or clearing Memory.md leaves Soul.md and Identity.md intact. Only Settings → Data Controls → Reset Muse wipes everything.
+
+### How do I stop Meta from training on my Muse chats?
+
+Go to Settings → Data controls and switch off 'Help improve our AI models' (which starts enabled by default). Turning it off does not delete your files or memories.
 
 ### How do I stop Meta Muse from bringing up old topics in every chat?
 
-Delete finished projects and one-off notes from Memory.md, and add a line in Soul.md instructing Muse to use saved memory only when directly relevant to the current prompt.
-
-### Should I put formatting rules in Memory.md or Soul.md?
-
-Put formatting, tone, and length rules in Soul.md. Keep Memory.md strictly for factual context about your work, tools, and ongoing projects.
+Delete finished projects from Memory.md, and add a rule in Soul.md instructing Muse to reference Memory.md only when directly relevant to the current prompt.
 
 ## What changed.
+
+- December 3, 2026 Added Meta Muse model-training opt-out path, Reset Muse destructive warning table, and put audit/reset steps first.
 
 - November 5, 2026 First published with scoped reset prompts and a two-section Memory.md template.
 

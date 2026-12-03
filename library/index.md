@@ -3,15 +3,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 # Specialist roles & tunings for any AI agent team.
 
-68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE & more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five.
-
-**Quick answer:** Every template is a compact, zero-lint Markdown block you paste into ChatGPT, Claude, Claude Code (`CLAUDE.md`), Codex (`AGENTS.md`), Cursor, or Meta Muse `Soul.md` to set role contracts, answer structure, and safety gates.
+68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE & more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five—ready to paste into ChatGPT, Claude, `CLAUDE.md`, `AGENTS.md`, Cursor, and Meta Muse `Soul.md`.
 
 [Browse 25 Specialist Roles →](https://agent-tune.com/library/roles/)
 [Open generator](https://agent-tune.com/tools/custom-instructions-generator)
 [Take a 5-min test](https://agent-tune.com/tests/)
 
-Jump to: [25 Specialist Roles & 72-Role Map](https://agent-tune.com/library/roles/) · [25 Model Profiles](https://agent-tune.com/models/) · [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings) · [HEXACO Atlas](https://agent-tune.com/research/ai-hexaco-personalities) · [Platform Galleries](https://agent-tune.com/guides/ai-personality-templates) · [AGENTS.md](https://agent-tune.com/guides/agents-md-templates) · For agents: [/library/roles/index.json](https://agent-tune.com/library/roles/index.json) · [/library/index.json](https://agent-tune.com/library/index.json)
+Jump to: [25 Specialist Roles & 72-Role Map](https://agent-tune.com/library/roles/) · [25 Model Profiles](https://agent-tune.com/models/) · [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings) · [HEXACO Atlas](https://agent-tune.com/research/ai-hexaco-personalities) · [Platform Galleries](https://agent-tune.com/guides/ai-personality-templates) · [AGENTS.md](https://agent-tune.com/guides/codex-agents-md-guide) · For agents: [/library/roles/index.json](https://agent-tune.com/library/roles/index.json) · [/library/index.json](https://agent-tune.com/library/index.json)
 
 Search templatesCategory or systemAll categoriesSpecialist Roles (25)MBTIEnneagramDISCAttachmentBig Five
 
@@ -377,5 +375,5 @@ Take a 3–7 minute test.
 
 Get the right tuning matched automatically.
 
-[All five tests →](https://agent-tune.com/tests/)
+[Browse all 12 tests →](https://agent-tune.com/tests/)
 [Read the research →](https://agent-tune.com/research)

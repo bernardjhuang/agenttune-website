@@ -82,16 +82,16 @@
 /guides/best-claude-personality.md  /guides/claude-personality.md  301
 /guides/open-source-enneagram-test  /guides/enneagram-test-react-typescript  301
 /guides/open-source-enneagram-test.md  /guides/enneagram-test-react-typescript.md  301
-/guides/open-source-disc-test-odat  /guides/disc-ai-prompts  301
-/guides/open-source-disc-test-odat.md  /guides/disc-ai-prompts.md  301
+/guides/open-source-disc-test-odat  /tests/disc  301
+/guides/open-source-disc-test-odat.md  /tests/disc.md  301
 
 # Consolidated thin & overlapping routes (2026-11-20 & 2026-11-23) → canonical pages (301)
 /guides/personality-prompts-vs-plain-english  /research/does-personality-tuning-change-ai-answers  301
 /guides/personality-prompts-vs-plain-english.md  /research/does-personality-tuning-change-ai-answers.md  301
 /guides/claude-preferences-test  /guides/claude-personality  301
 /guides/claude-preferences-test.md  /guides/claude-personality.md  301
-/guides/ai-persona-style-controls-register-verbosity  /guides/ai-assistant-personality-tone-guidelines  301
-/guides/ai-persona-style-controls-register-verbosity.md  /guides/ai-assistant-personality-tone-guidelines.md  301
+/guides/ai-persona-style-controls-register-verbosity  /guides/how-to-give-your-ai-a-personality  301
+/guides/ai-persona-style-controls-register-verbosity.md  /guides/how-to-give-your-ai-a-personality.md  301
 /guides/coding-agent-personality  /guides/ai-coding-agent-rules-files-matrix  301
 /guides/coding-agent-personality.md  /guides/ai-coding-agent-rules-files-matrix.md  301
 /guides/claude-personal-preferences-examples  /guides/claude-personality  301
@@ -102,8 +102,8 @@
 /guides/free-enneagram-test-no-email-guide.md  /tests/enneagram.md  301
 /guides/big-five-personality-test-ocean-guide  /tests/big-five  301
 /guides/big-five-personality-test-ocean-guide.md  /tests/big-five.md  301
-/guides/open-source-mbti-test-oejts  /guides/open-personality-tests  301
-/guides/open-source-mbti-test-oejts.md  /guides/open-personality-tests.md  301
+/guides/open-source-mbti-test-oejts  /tests/  301
+/guides/open-source-mbti-test-oejts.md  /tests/index.md  301
 /guides/muse-soul-md-persistence-test  /guides/muse-soul-md-templates  301
 /guides/muse-soul-md-persistence-test.md  /guides/muse-soul-md-templates.md  301
 
@@ -136,8 +136,8 @@
 /guides/audit-fix-conflicting-ai-instructions.md  /guides/ai-instruction-precedence-overrides.md  301
 /guides/how-to-work-with-me-readme-ai-template  /tools/how-to-work-with-me  301
 /guides/how-to-work-with-me-readme-ai-template.md  /tools/how-to-work-with-me  301
-/guides/cursor-agent-mode-rules-mdc-guide  /guides/cursor-rules-copilot-gemini-md  301
-/guides/cursor-agent-mode-rules-mdc-guide.md  /guides/cursor-rules-copilot-gemini-md.md  301
+/guides/cursor-agent-mode-rules-mdc-guide  /guides/ai-coding-agent-rules-files-matrix  301
+/guides/cursor-agent-mode-rules-mdc-guide.md  /guides/ai-coding-agent-rules-files-matrix.md  301
 /guides/windsurf-rules-cline-clinerules-guide  /guides/ai-coding-agent-rules-files-matrix  301
 /guides/windsurf-rules-cline-clinerules-guide.md  /guides/ai-coding-agent-rules-files-matrix.md  301
 /guides/whimsical-ai-persona-combos-agent-cocktails  /guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman  301
@@ -148,5 +148,45 @@
 /guides/ai-personality-slider-tuner-vs-custom-instructions.md  /guides/how-to-give-your-ai-a-personality.md  301
 /guides/attachment-style-ai-prompts  /guides/how-to-give-your-ai-a-personality  301
 /guides/attachment-style-ai-prompts.md  /guides/how-to-give-your-ai-a-personality.md  301
-/guides/big-five-ai-prompts  /guides/mbti-vs-big-five-for-ai  301
-/guides/big-five-ai-prompts.md  /guides/mbti-vs-big-five-for-ai.md  301
+/guides/big-five-ai-prompts  /guides/how-to-give-your-ai-a-personality  301
+/guides/big-five-ai-prompts.md  /guides/how-to-give-your-ai-a-personality.md  301
+
+# Legacy research & overlapping guide consolidations (2026-12-03) → canonical pillars & Atlas (301)
+/research/astra-vs-sol-personality-data  /research/what-personality-type-is-chatgpt  301
+/research/astra-vs-sol-personality-data.md  /research/what-personality-type-is-chatgpt.md  301
+/research/ai-personality-five-models-2026  /research/ai-personality-rankings  301
+/research/ai-personality-five-models-2026.md  /research/ai-personality-rankings.md  301
+/research/opus-vs-fable-question-level  /research/what-personality-type-is-claude  301
+/research/opus-vs-fable-question-level.md  /research/what-personality-type-is-claude.md  301
+/research/ai-personality-repeatability  /research  301
+/research/ai-personality-repeatability.md  /research.md  301
+/research/ai-neutral-answers  /research  301
+/research/ai-neutral-answers.md  /research.md  301
+/research/ai-mbti-tie-breaking  /research/ai-mbti-personalities  301
+/research/ai-mbti-tie-breaking.md  /research/ai-mbti-personalities.md  301
+/research/ai-big-five-item-level-comparison  /research/ai-big-five-personalities  301
+/research/ai-big-five-item-level-comparison.md  /research/ai-big-five-personalities.md  301
+/research/i-took-the-mbti-100-times  /research/ai-mbti-personalities  301
+/research/i-took-the-mbti-100-times.md  /research/ai-mbti-personalities.md  301
+/guides/open-personality-tests  /tests/  301
+/guides/open-personality-tests.md  /tests/index.md  301
+/guides/disc-ai-prompts  /tests/disc  301
+/guides/disc-ai-prompts.md  /tests/disc.md  301
+/guides/mbti-vs-big-five-for-ai  /guides/how-to-give-your-ai-a-personality  301
+/guides/mbti-vs-big-five-for-ai.md  /guides/how-to-give-your-ai-a-personality.md  301
+/guides/ai-personality-frameworks-comparison-matcher  /guides/how-to-give-your-ai-a-personality  301
+/guides/ai-personality-frameworks-comparison-matcher.md  /guides/how-to-give-your-ai-a-personality.md  301
+/guides/chatgpt-vs-claude-personality  /guides/muse-vs-chatgpt-vs-claude-personality  301
+/guides/chatgpt-vs-claude-personality.md  /guides/muse-vs-chatgpt-vs-claude-personality.md  301
+/guides/ai-assistant-personality-tone-guidelines  /guides/how-to-give-your-ai-a-personality  301
+/guides/ai-assistant-personality-tone-guidelines.md  /guides/how-to-give-your-ai-a-personality.md  301
+/guides/migrate-ai-memory-custom-instructions  /guides/ai-instruction-precedence-overrides  301
+/guides/migrate-ai-memory-custom-instructions.md  /guides/ai-instruction-precedence-overrides.md  301
+/guides/custom-gpt-instructions-template-limit  /guides/ai-custom-instructions-character-limits  301
+/guides/custom-gpt-instructions-template-limit.md  /guides/ai-custom-instructions-character-limits.md  301
+/guides/cursor-rules-copilot-gemini-md  /guides/ai-coding-agent-rules-files-matrix  301
+/guides/cursor-rules-copilot-gemini-md.md  /guides/ai-coding-agent-rules-files-matrix.md  301
+/guides/agents-md-templates  /guides/codex-agents-md-guide  301
+/guides/agents-md-templates.md  /guides/codex-agents-md-guide.md  301
+/guides/chatgpt-voice-mode-voices-personality  /guides/chatgpt-personality-settings  301
+/guides/chatgpt-voice-mode-voices-personality.md  /guides/chatgpt-personality-settings.md  301

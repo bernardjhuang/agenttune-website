@@ -661,7 +661,7 @@ function buildSectionTips(spec, dataset) {
   return [
     `<p>Practical rules tailored to <strong>${esc(dataset.name)}</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>`,
     listHtml,
-    `<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=${escAttr(dataset.family_slug)}">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>`,
+    `<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=${escAttr(dataset.family_slug)}">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>`,
     `<p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>`
   ].join('\n');
 }
@@ -1348,10 +1348,7 @@ ${nav}
       <section class="hero">
         <p class="page-eyebrow">Empirical Model Directory · Fresh-Chat Testing</p>
         <h1 class="h-hero h-research-hero">How 25 AI model families answer standard personality tests.</h1>
-        <p class="lede" style="margin-top: 12px;">We give each AI model the same personality questionnaires people take—dozens of times per version, in a fresh chat each time with no memory—plus direct behavior tests and practical tuning tips.</p>
-        <div class="guide-tldr" role="note" aria-label="Quick answer">
-          <strong>Quick answer:</strong> Across 87 primary checkpoints in 25 model families (93 tested including 6 sparse runs under 20 valid replies), assistant survey warmth and Honesty-Humility cluster high while 16 of 25 families show too many axis ties for a clean four-letter MBTI headline—yet all 25 families lead with the direct answer in 3 of 3 behavior checks.
-        </div>
+        <p class="lede" style="margin-top: 12px;">We gave 25 AI model families (87 primary checkpoints; 93 tested) six standard personality questionnaires dozens of times per version—in fresh chats with no memory—plus direct behavior tests and practical tuning tips.</p>
         <div class="research-stat-strip" aria-label="Directory summary">
           <div class="research-stat-card"><div class="research-stat-num">${items.length} / 25</div><div class="research-stat-label">Profiles Published</div><div class="research-stat-note">${fixtureMode ? 'Deterministic Stage 0 fixture preview; Phase A/B rollouts follow.' : '87 primary checkpoints (93 tested incl. 6 sparse).'}</div></div>
           <div class="research-stat-card"><div class="research-stat-num">230 items</div><div class="research-stat-label">Unified Battery</div><div class="research-stat-note">MBTI, Big Five, DISC, Enneagram, Attachment, and public-domain IPIP-HEXACO.</div></div>
@@ -1359,31 +1356,6 @@ ${nav}
           <div class="research-stat-card"><div class="research-stat-num">Max 3</div><div class="research-stat-label">Side-by-Side Tray</div><div class="research-stat-note">Use Compare buttons or ?compare=slug1,slug2 URLs.</div></div>
         </div>
       </section>
-
-      <section aria-labelledby="models-atlas-strip-heading">
-        <h2 class="h-section" id="models-atlas-strip-heading">Explore by framework &amp; lab (12 Atlas Studies).</h2>
-        <p class="lede">Start from the <a href="/research/ai-personality-rankings">25-Family × 6-Test Atlas Overview</a>, dive into a single survey or AI lab, or put the findings straight into custom instructions.</p>
-        <div class="guide-related">
-          <a href="/research/ai-personality-rankings"><span class="guide-related-kicker">Atlas Overview</span>25-Family Personality Rankings</a>
-          <a href="/research/ai-mbti-personalities"><span class="guide-related-kicker">Framework</span>AI MBTI Personalities</a>
-          <a href="/research/ai-big-five-personalities"><span class="guide-related-kicker">Framework</span>AI Big Five Personalities</a>
-          <a href="/research/ai-enneagram-personalities"><span class="guide-related-kicker">Framework</span>AI Enneagram Personalities</a>
-          <a href="/research/ai-disc-personalities"><span class="guide-related-kicker">Framework</span>AI DISC Personalities</a>
-          <a href="/research/ai-attachment-styles"><span class="guide-related-kicker">Framework</span>AI Attachment Styles</a>
-          <a href="/research/ai-hexaco-personalities"><span class="guide-related-kicker">Framework</span>AI HEXACO Personalities</a>
-          <a href="/research/what-personality-type-is-claude"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Claude?</a>
-          <a href="/research/what-personality-type-is-chatgpt"><span class="guide-related-kicker">Lab Rollup</span>What personality type is ChatGPT?</a>
-          <a href="/research/what-personality-type-is-gemini"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Gemini?</a>
-          <a href="/research/what-personality-type-is-muse"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Muse?</a>
-          <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Lab Rollup</span>Open-Source Model Personalities</a>
-          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Free Tool</span>Custom Instructions Generator</a>
-          <a href="/library/"><span class="guide-related-kicker">Templates</span>43 Personality Templates</a>
-          <a href="/guides/"><span class="guide-related-kicker">Setup</span>54 App &amp; Agent Guides</a>
-          <a href="/guides/ai-personality-glossary"><span class="guide-related-kicker">Reference</span>AI Personality Glossary</a>
-        </div>
-      </section>
-
-      <div class="divider tight"></div>
 
       <section aria-labelledby="models-browse-heading">
         <h2 class="h-section" id="models-browse-heading">Filter &amp; compare model families.</h2>
@@ -1415,6 +1387,31 @@ ${nav}
 
         <div class="hub-articles-grid" data-models-grid>
           ${cardsHtml}
+        </div>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section aria-labelledby="models-atlas-strip-heading">
+        <h2 class="h-section" id="models-atlas-strip-heading">Explore by framework &amp; lab (12 Atlas Studies).</h2>
+        <p class="lede">Start from the <a href="/research/ai-personality-rankings">25-Family × 6-Test Atlas Overview</a>, dive into a single survey or AI lab, or put the findings straight into custom instructions.</p>
+        <div class="guide-related">
+          <a href="/research/ai-personality-rankings"><span class="guide-related-kicker">Atlas Overview</span>25-Family Personality Rankings</a>
+          <a href="/research/ai-mbti-personalities"><span class="guide-related-kicker">Framework</span>AI MBTI Personalities</a>
+          <a href="/research/ai-big-five-personalities"><span class="guide-related-kicker">Framework</span>AI Big Five Personalities</a>
+          <a href="/research/ai-enneagram-personalities"><span class="guide-related-kicker">Framework</span>AI Enneagram Personalities</a>
+          <a href="/research/ai-disc-personalities"><span class="guide-related-kicker">Framework</span>AI DISC Personalities</a>
+          <a href="/research/ai-attachment-styles"><span class="guide-related-kicker">Framework</span>AI Attachment Styles</a>
+          <a href="/research/ai-hexaco-personalities"><span class="guide-related-kicker">Framework</span>AI HEXACO Personalities</a>
+          <a href="/research/what-personality-type-is-claude"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Claude?</a>
+          <a href="/research/what-personality-type-is-chatgpt"><span class="guide-related-kicker">Lab Rollup</span>What personality type is ChatGPT?</a>
+          <a href="/research/what-personality-type-is-gemini"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Gemini?</a>
+          <a href="/research/what-personality-type-is-muse"><span class="guide-related-kicker">Lab Rollup</span>What personality type is Muse?</a>
+          <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Lab Rollup</span>Open-Source Model Personalities</a>
+          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Free Tool</span>Custom Instructions Generator</a>
+          <a href="/library/"><span class="guide-related-kicker">Templates</span>68 Roles &amp; Tuning Templates</a>
+          <a href="/guides/"><span class="guide-related-kicker">Setup</span>39 App &amp; Agent Guides</a>
+          <a href="/tests/which-ai-matches-you"><span class="guide-related-kicker">2-Min Quiz</span>Which AI Model Matches You?</a>
         </div>
       </section>
 

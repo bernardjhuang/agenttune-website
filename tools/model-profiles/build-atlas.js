@@ -67,11 +67,12 @@ const LAB_SLUGS = {
 
 const LAB_COMPANIONS = {
   'what-personality-type-is-claude': [
-    { kicker: 'Companion Study', label: 'Opus vs. Fable question-level data', href: '/research/opus-vs-fable-question-level' },
+    { kicker: 'Companion Guide', label: 'Claude personality settings & 7 setups', href: '/guides/claude-personality' },
     { kicker: 'Companion Guide', label: 'Claude Code personality guide', href: '/guides/claude-code-personality' }
   ],
   'what-personality-type-is-chatgpt': [
-    { kicker: 'Companion Study', label: 'Astra vs. Sol personality data', href: '/research/astra-vs-sol-personality-data' }
+    { kicker: 'Companion Guide', label: 'ChatGPT personality settings & voices', href: '/guides/chatgpt-personality-settings' },
+    { kicker: 'Companion Guide', label: 'GPT Astra personality & directness guide', href: '/guides/astra-personality' }
   ],
   'what-personality-type-is-gemini': [
     { kicker: 'Companion Guide', label: 'Gemini personality guide', href: '/guides/gemini-personality' }
@@ -90,7 +91,7 @@ const PER_TEST_CONFIGS = [
   { key: 'big-five', slug: 'ai-big-five-personalities', testHref: '/tests/big-five', short: 'Big Five', label: 'Big Five (OCEAN)', scale: '10–50 raw sum' },
   { key: 'disc', slug: 'ai-disc-personalities', testHref: '/tests/disc', short: 'DISC', label: 'DISC Work Style', scale: '4–20 sum per style' },
   { key: 'attachment', slug: 'ai-attachment-styles', testHref: '/tests/attachment', short: 'Attachment', label: 'Attachment Style', scale: '1.00–7.00 mean' },
-  { key: 'ipip-hexaco', slug: 'ai-hexaco-personalities', testHref: '/tests/', short: 'IPIP-HEXACO', label: 'Public-Domain IPIP-HEXACO Proxy', scale: '1.00–5.00 mean' }
+  { key: 'ipip-hexaco', slug: 'ai-hexaco-personalities', testHref: '/tests/hexaco', short: 'IPIP-HEXACO', label: 'Public-Domain IPIP-HEXACO Proxy', scale: '1.00–5.00 mean' }
 ];
 
 const JARGON_RE = /\b(H_MM|Semi-crystalline|Crystalline|Fluid|Track B|BAI|Wilson|Miller-Madow)\b|zero-memory elicitation|\bprotocol\b|imported-[a-z0-9-]+-170/i;
@@ -376,9 +377,10 @@ function buildFinePrintSection({ idPrefix, families, template, testKey = null, t
   const guard = testKey && template.test_validity_guards?.[testKey]
     ? `<p><strong>Instrument Validity Note (${esc(template.test_validity_guards[testKey].scale)}):</strong> ${esc(template.test_validity_guards[testKey].note)}</p>`
     : '';
-  const points = (template.epistemic_block_4pt || []).map((pt) => (
-    `<div><strong>${esc(pt.title)}:</strong> ${esc(pt.detail)} (<a href="${esc(pt.href)}">study details</a>)</div>`
-  )).join('');
+  const points = (template.epistemic_block_4pt || []).map((pt) => {
+    const href = (idPrefix === 'overview' && pt.href === '/research/ai-personality-rankings') ? '/research/ai-hexaco-personalities' : pt.href;
+    return `<div><strong>${esc(pt.title)}:</strong> ${esc(pt.detail)} (<a href="${esc(href)}">study details</a>)</div>`;
+  }).join('');
 
   const anchorsBlock = includeAnchors ? buildImportedAnchorsHtml(families) : '';
 

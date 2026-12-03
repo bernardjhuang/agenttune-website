@@ -237,7 +237,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Gemini instructions",
-      "href": "/tools/custom-instructions-generator?model=gemini-flash&target=gemini-gems"
+      "href": "/tools/custom-instructions-generator#model=gemini-flash&target=gemini-gems"
     }
   ]
 }

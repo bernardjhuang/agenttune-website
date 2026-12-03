@@ -165,7 +165,7 @@
     {
       "mode": "MBTI T/F tie collapse masked by legacy forced tie-breaking",
       "evidence": "Sonnet 5.5 tied on Thinking/Feeling in 58.0% (29/50) of model-profiles-v1 runs (INXJ) and 48/100 Nov-2026 runs; forced tie-breakers fabricate 100% INTJ labels.",
-      "source_study": "/research/ai-mbti-tie-breaking"
+      "source_study": "/research/ai-mbti-personalities"
     },
     {
       "mode": "Mid-lineage Attachment midpoint spike on Sonnet 4.6",
@@ -211,7 +211,7 @@
     },
     {
       "label": "AI MBTI Tie-Breaking Audit",
-      "href": "https://agent-tune.com/research/ai-mbti-tie-breaking"
+      "href": "https://agent-tune.com/research/ai-mbti-personalities"
     }
   ],
   "related": [
@@ -233,7 +233,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Claude Sonnet instructions",
-      "href": "/tools/custom-instructions-generator?model=claude-sonnet&target=claude"
+      "href": "/tools/custom-instructions-generator#model=claude-sonnet&target=claude"
     }
   ]
 }

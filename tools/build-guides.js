@@ -99,15 +99,7 @@ const RESEARCH_SERIES = [
   { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Sycophancy vs. False Contrarianism" },
   { slug: "ai-persona-half-life-context-drift", label: "Persona Half-Life & Context Drift" },
   { slug: "ai-roleplay-tax-fictional-character-prompts", label: "The Roleplay Tax (85/15 Calibration)" },
-  { slug: "does-personality-tuning-change-ai-answers", label: "Does Personality Tuning Change Answers?" },
-  { slug: "ai-personality-five-models-2026", label: "September 2026 Five-Model Study" },
-  { slug: "ai-big-five-item-level-comparison", label: "Big Five 50-Item Level Comparison" },
-  { slug: "astra-vs-sol-personality-data", label: "GPT-6 Astra vs. Sol (1,000 Runs)" },
-  { slug: "opus-vs-fable-question-level", label: "Claude Opus 5.5 vs. Fable 5.1 (170 Items)" },
-  { slug: "ai-mbti-tie-breaking", label: "The Tie-Breaking Effect in AI MBTI" },
-  { slug: "ai-neutral-answers", label: "What \"Neutral\" Means on AI Tests" },
-  { slug: "ai-personality-repeatability", label: "Labels vs. Answer Sheet Repeatability" },
-  { slug: "i-took-the-mbti-100-times", label: "Opus 4.8 100x MBTI Simulation Note" }
+  { slug: "does-personality-tuning-change-ai-answers", label: "Does Personality Tuning Change Answers?" }
 ];
 
 function estimateReadMinutes(spec) {
@@ -309,7 +301,7 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
     `<a href="/${sectionDir}/${spec.slug}.md">Markdown (.md)</a>`,
     ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">JSON</a>`] : []),
     ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : []),
-    `<a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a>`,
+    `<a href="/SKILL.md">SKILL.md</a>`,
     ...(research ? ['<a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a>'] : [])
   ].join(" · ");
   const tldrLabel = models ? "In short:" : research ? "Summary:" : "Quick answer:";
@@ -361,7 +353,7 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escHtml(spec.title)}</title>
-  <meta name="description" content="${escAttr(spec.description)}" />
+  <meta name="description" content="${escAttr(spec.description)}" />${spec.noindex ? `\n  <meta name="robots" content="noindex, follow" />` : ""}
 
   <meta property="og:title" content="${escAttr(stripTags(spec.h1))}" />
   <meta property="og:description" content="${escAttr(spec.description)}" />
@@ -429,7 +421,7 @@ ${navHtml(section)}
 
 
       <div class="divider tight"></div>
-${spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator?model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : ""}
+${spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : ""}
 ${sectionsHtml}
 ${faqHtml}
 ${changelogHtml}

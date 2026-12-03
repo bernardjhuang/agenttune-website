@@ -51,7 +51,8 @@ fs.writeFileSync(path.join(ROOT,'research/data/september-2026-summary.json'),JSO
 const csv=['model,instrument,n,dimension,mean,sample_sd,min,max'];
 for(const [model,tests] of Object.entries(summary))for(const [test,x] of Object.entries(tests))for(const [dim,v] of Object.entries(x.values))csv.push([model,test,x.n,dim,v.mean,v.sd??'',v.min,v.max].join(','));
 fs.writeFileSync(path.join(ROOT,'research/data/september-2026-summary.csv'),csv.join('\n')+'\n');
-fs.writeFileSync(path.join(ROOT,'research/ai-personality-five-models-2026.html'),buildPage(spec,{published:'2026-09-25',updated:'2026-09-25'}));
+// Legacy /research/ai-personality-five-models-2026 retired via 301 → /research/ai-personality-rankings;
+// this build continues refreshing dataset summaries and the September/May archives inside research.html.
 const hub=require('./research-hub').buildHub(summary,protocols);
 const hp=path.join(ROOT,'research.html');let h=fs.readFileSync(hp,'utf8');
 if(h.includes('<!-- SEPTEMBER_RESEARCH_START -->'))h=h.replace(/<!-- SEPTEMBER_RESEARCH_START -->[\s\S]*?<!-- SEPTEMBER_RESEARCH_END -->/,()=>hub);

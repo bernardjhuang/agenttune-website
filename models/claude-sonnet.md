@@ -5,7 +5,7 @@ Model Personality Profile · Anthropic
 
 # Claude Sonnet personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-sonnet.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-sonnet.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.
 
@@ -203,7 +203,7 @@ Practical rules tailored to **Claude Sonnet**. Keep system instructions short (5
 - Tell it to state real uncertainty once and stop, rather than hedging every paragraph.
 - Keep global preference lists short (5 to 8 crisp bullets) so every rule keeps its weight.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=claude-sonnet) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=claude-sonnet) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -500,14 +500,14 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, while the public-domain 60-ite
 
 - [What Personality Type Is Claude? (Opus 5.5, Fable 5.2 & Sonnet 5.5)](https://agent-tune.com/research/what-personality-type-is-claude)
 
-- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-tie-breaking)
+- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-personalities)
 
 ## Keep going.
 
 - [Peer: Claude Opus model profile](https://agent-tune.com/models/claude-opus)
 - [Peer: GPT Sol model profile](https://agent-tune.com/models/gpt-sol)
 - [Guide: Make Claude more direct](https://agent-tune.com/guides/make-claude-more-direct)
-- [Tool: Customize Claude Sonnet instructions](https://agent-tune.com/tools/custom-instructions-generator?model=claude-sonnet&target=claude)
+- [Tool: Customize Claude Sonnet instructions](https://agent-tune.com/tools/custom-instructions-generator#model=claude-sonnet&target=claude)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

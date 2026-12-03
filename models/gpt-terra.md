@@ -5,7 +5,7 @@ Model Personality Profile · OpenAI
 
 # GPT Terra personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-terra.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-terra.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
@@ -195,7 +195,7 @@ Practical rules tailored to **GPT Terra**. Keep system instructions short (5–8
 - Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
 - State explicitly when you want brief, unpadded technical answers—higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-terra) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-terra) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -466,14 +466,14 @@ IPIP-50 sums 10 items per trait (10-50), whereas our public-domain 60-item IPIP-
 
 - [Big One Factor Collapse & MTMM Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-tie-breaking)
+- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-personalities)
 
 ## Keep going.
 
 - [Peer: GPT Sol model profile](https://agent-tune.com/models/gpt-sol)
 - [Contrast: GPT Luna model profile](https://agent-tune.com/models/gpt-luna)
 - [Guide: ChatGPT personality settings guide](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [Tool: Customize GPT Terra instructions](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-terra&target=chatgpt)
+- [Tool: Customize GPT Terra instructions](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-terra&target=chatgpt)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

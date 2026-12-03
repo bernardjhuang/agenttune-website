@@ -169,7 +169,7 @@
     {
       "mode": "Attachment midpoint clamp (4.00 / 3.97) & upstream 429 burst throttling on 2512",
       "evidence": "Mistral Large 2512 clamped at 4.00 anxiety (SD 0.00) and 3.97 avoidance (SD 0.10) on ECR-R, recorded 0.780-bit Fluid B5 H_MM (7.24 SD on Neuroticism), and hit 98 upstream HTTP 429 rate-limit retries (36.7% retry rate) across 30 valid runs.",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     }
   ],
   "tuning_checklist": [
@@ -186,9 +186,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 45.99, "C": 44.85, "E": 26.86, "A": 42.67, "N": 15.8 },
+      "big_five": {
+        "O": 45.99,
+        "C": 44.85,
+        "E": 26.86,
+        "A": 42.67,
+        "N": 15.8
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 4.0, "avoidance": 4.0 },
+      "attachment": {
+        "anxiety": 4.0,
+        "avoidance": 4.0
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -239,7 +248,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Mistral Large instructions",
-      "href": "/tools/custom-instructions-generator?model=mistral-large&target=api"
+      "href": "/tools/custom-instructions-generator#model=mistral-large&target=api"
     }
   ]
 }

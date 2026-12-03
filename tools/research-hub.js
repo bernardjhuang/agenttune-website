@@ -40,7 +40,7 @@ function card(n, color, title, source, headline, body, data) {
       <div class="finding-title">${title}</div>
       <div class="finding-source">${source}</div>
     </div>
-    <a class="finding-readlink" href="/research/ai-personality-five-models-2026">full study →</a>
+    <a class="finding-readlink" href="/research/ai-personality-rankings">full study →</a>
   </div>
   <div class="finding-msgs">
     <div class="bubble-headline">${headline}</div>
@@ -201,7 +201,7 @@ function buildHub(summary, protocols) {
   const methods = `<ul class="rh-list">
   <li><strong>Fresh sessions, published answers.</strong> Astra and Sol answered all five tests inside 100 fresh Codex sessions each. Opus 5.5 and Fable 5.1 answered one test per fresh session (500 sessions each) with test names and scoring keys hidden. All 2,000 raw answer vectors are downloadable below.</li>
   <li><strong>Reported figures.</strong> Grok 4.6 supplied one canonical answer set per test plus 100 simulated draws. Muse Spark 1.3 supplied summary counts from 100 sequential in-session runs without raw vectors. Both are marked <span class="rh-tag">reported</span>.</li>
-  <li><strong>Ties.</strong> Legacy labels broke ties toward I/N/T/J, the lowest Enneagram number, and S before C. Our updated quizzes and the <a href="/research/ai-personality-five-models-2026">five-model study</a> keep all tied axes and top types visible.</li>
+  <li><strong>Ties.</strong> Legacy labels broke ties toward I/N/T/J, the lowest Enneagram number, and S before C. Our updated quizzes and the <a href="/research/ai-personality-rankings">five-model study</a> keep all tied axes and top types visible.</li>
   <li><strong>What the numbers mean.</strong> These scores show how a model answers human questionnaires under one prompt on one day—not how well it performs real work or whether personality tuning improves replies.</li>
 </ul>`;
 
@@ -249,7 +249,7 @@ ${enneagram}
   <span class="pill">How it was collected</span>
   <h2 class="h-sub" id="september-methods">Three kinds of evidence, kept apart.</h2>
   ${methods}
-  <a class="hub-article-card" href="/research/ai-personality-five-models-2026" style="margin-top: 22px;">
+  <a class="hub-article-card" href="/research/ai-personality-rankings" style="margin-top: 22px;">
     <span class="pill" style="background: rgba(200,85,61,0.12); color: var(--accent-text, #a8482a);">Research · September 2026</span>
     <div class="hub-article-title">What five AI models say about themselves.</div>
     <div class="hub-article-meta">Astra · Sol · Grok 4.6 · Opus 5.5 · Fable 5.1 · every tie shown · downloadable data and scorer · <span class="hub-article-arrow">read the study →</span></div>

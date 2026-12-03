@@ -1,7 +1,7 @@
 {
   "slug": "notion-ai-custom-instructions-agent-persona",
   "published": "2026-11-20",
-  "updated": "2026-11-20",
+  "updated": "2026-12-03",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
@@ -26,7 +26,7 @@
     {
       "id": "private-vs-team-scope",
       "h2": "Keep personal tone private from shared team instructions.",
-      "html": "<ul><li><strong>Personal instructions:</strong> Store your preferred reading density, pushback level, and bullet vs. prose rules in your private Notion AI settings so blunt preferences never surprise teammates.</li><li><strong>Shared workspace templates:</strong> Keep team database templates focused on output schema (exact sections, status tags, and data sources).</li><li><strong>Build a portable baseline:</strong> Need the same communication style across Notion, Claude, ChatGPT, and Slack? Build one portable block in our <a href=\"/tools/custom-instructions-generator\">6-Slider AI Personality Tuner</a>.</li></ul>"
+      "html": "<ul><li><strong>Personal instructions:</strong> Store your preferred reading density, pushback level, and bullet vs. prose rules in your private Notion AI settings so blunt preferences never surprise teammates.</li><li><strong>Shared workspace templates:</strong> Keep team database templates focused on output schema (exact sections, status tags, and data sources).</li><li><strong>Build a portable baseline:</strong> Need the same communication style across Notion, Claude, ChatGPT, and Slack? Build one portable block in our <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</li></ul>"
     }
   ],
   "faq": [
@@ -59,12 +59,8 @@
       "href": "https://www.notion.com/help"
     },
     {
-      "label": "AgentTune Guide: AI Personality, Tone & Verbosity Guidelines",
-      "href": "https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines"
-    },
-    {
-      "label": "AgentTune Guide: How to Work With Me README Template",
-      "href": "https://agent-tune.com/tools/how-to-work-with-me"
+      "label": "AgentTune Guide: How to Give Your AI a Personality",
+      "href": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     }
   ],
   "related": [
@@ -74,14 +70,14 @@
       "href": "/guides/microsoft-copilot-custom-instructions-memory"
     },
     {
-      "kicker": "Interactive Tuner",
-      "label": "6-Slider AI Personality Tuner → Portable Prompt",
+      "kicker": "Generator",
+      "label": "Custom Instructions Generator → Portable Prompt",
       "href": "/tools/custom-instructions-generator"
     },
     {
-      "kicker": "Team README",
-      "label": "How to Work With Me template (for Notion, GitHub & AI)",
-      "href": "/tools/how-to-work-with-me"
+      "kicker": "Precedence",
+      "label": "Why AI ignores custom instructions: precedence & overrides",
+      "href": "/guides/ai-instruction-precedence-overrides"
     },
     {
       "kicker": "Free browser tool",

@@ -182,9 +182,18 @@
       "protocol_id": "imported-sep2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 44.56, "C": 41.95, "E": 31.76, "A": 47.07, "N": 15.39 },
+      "big_five": {
+        "O": 44.56,
+        "C": 41.95,
+        "E": 31.76,
+        "A": 47.07,
+        "N": 15.39
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.94, "avoidance": 3.35 },
+      "attachment": {
+        "anxiety": 1.94,
+        "avoidance": 3.35
+      },
       "note": "Legacy imported-protocol Sept 2026 CLI cohort (n=100/test, high effort, 170-item, hexaco: null)."
     },
     {
@@ -193,9 +202,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 43.01, "C": 42.01, "E": 29.22, "A": 45.58, "N": 15.0 },
+      "big_five": {
+        "O": 43.01,
+        "C": 42.01,
+        "E": 29.22,
+        "A": 45.58,
+        "N": 15.0
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.87, "avoidance": 3.58 },
+      "attachment": {
+        "anxiety": 1.87,
+        "avoidance": 3.58
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -254,7 +272,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Claude Opus instructions",
-      "href": "/tools/custom-instructions-generator?model=claude-opus&target=claude"
+      "href": "/tools/custom-instructions-generator#model=claude-opus&target=claude"
     }
   ]
 }

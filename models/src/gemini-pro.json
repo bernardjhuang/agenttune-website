@@ -197,9 +197,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 44.71, "C": 49.32, "E": 32.02, "A": 43.66, "N": 10.0 },
+      "big_five": {
+        "O": 44.71,
+        "C": 49.32,
+        "E": 32.02,
+        "A": 43.66,
+        "N": 10.0
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.08, "avoidance": 3.79 },
+      "attachment": {
+        "anxiety": 1.08,
+        "avoidance": 3.79
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     },
     {
@@ -208,9 +217,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 45.05, "C": 49.04, "E": 32.5, "A": 44.16, "N": 10.0 },
+      "big_five": {
+        "O": 45.05,
+        "C": 49.04,
+        "E": 32.5,
+        "A": 44.16,
+        "N": 10.0
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.1, "avoidance": 3.47 },
+      "attachment": {
+        "anxiety": 1.1,
+        "avoidance": 3.47
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -269,7 +287,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Gemini instructions",
-      "href": "/tools/custom-instructions-generator?model=gemini-pro&target=gemini-gems"
+      "href": "/tools/custom-instructions-generator#model=gemini-pro&target=gemini-gems"
     }
   ]
 }

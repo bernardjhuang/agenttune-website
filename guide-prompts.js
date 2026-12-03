@@ -70,6 +70,6 @@
   if (selector) selector.addEventListener("change", () => {
     blocks.forEach(render => render());
     const generator = document.querySelector("[data-guide-generator]");
-    if (generator) generator.href = "/tools/custom-instructions-generator?model=" + encodeURIComponent(selector.value) + "&target=" + encodeURIComponent(selector.dataset.guideTarget);
+    if (generator) generator.href = "/tools/custom-instructions-generator#model=" + encodeURIComponent(selector.value) + "&target=" + encodeURIComponent(selector.dataset.guideTarget);
   });
 })();

@@ -5,7 +5,7 @@ Research · Personality Atlas · Anthropic
 
 # What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-claude.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-claude.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 Comparing 14 versions across all 4 Anthropic model families on 6 personality surveys in fresh chats with no memory, alongside hands-on behavior checks.
 
@@ -92,7 +92,7 @@ Individual Anthropic family pages — open any family profile for version-by-ver
 [Claude OpusAnthropic · opus-5.5 · Moderate](https://agent-tune.com/models/claude-opus)
 [Claude HaikuAnthropic · haiku-5.5 · Variable](https://agent-tune.com/models/claude-haiku)
 
-**Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Opus vs. Fable question-level data](https://agent-tune.com/research/opus-vs-fable-question-level) · [Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
+**Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Claude personality settings & 7 setups](https://agent-tune.com/guides/claude-personality) · [Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
 
 ## The fine print: how we tested and what the numbers mean
 
@@ -126,7 +126,7 @@ Validity Limits & Epistemic Guardrails (4-Point Check)
 
 **MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
 
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research/ai-neutral-answers))
+**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
 
 **No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
 
@@ -150,8 +150,6 @@ No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
-- [Opus vs. Fable Question-Level Comparison](https://agent-tune.com/research/opus-vs-fable-question-level)
-
 - [AgentTune Model Profiles Directory](https://agent-tune.com/models/)
 
 ## Keep going.
@@ -162,7 +160,6 @@ No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3
 - [Model Profile: Claude Haiku test results & tuning tips](https://agent-tune.com/models/claude-haiku)
 - [Guide: How to tune Claude's default personality & directness](https://agent-tune.com/guides/claude-personality)
 - [Overview: AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-- [Companion Study: Opus vs. Fable question-level data](https://agent-tune.com/research/opus-vs-fable-question-level)
 - [Companion Guide: Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
 - [Human Test: Take the test yourself](https://agent-tune.com/tests/)
 - [Library: Browse tuning templates](https://agent-tune.com/library/)
@@ -219,7 +216,7 @@ Huang, B. (2026). What personality type does Claude test as across Fable, Opus, 
 ```
 
 [← AI Attachment Styles (25 Families)](https://agent-tune.com/research/ai-attachment-styles)
-[Study 8 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 8 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

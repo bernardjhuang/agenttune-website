@@ -579,11 +579,11 @@ injectHtmlPage('research.html', (html) => {
   if (block.includes('<!-- NOVEMBER_2026_END -->')) {
     block = block.replace(/<figure class="research-figure" data-at-chart="nov-hub-[^"]+">[\s\S]*?<\/figure>\s*/g, '');
     block = block.replace(/<!-- NOVEMBER_2026_END -->[\s\S]*$/, '');
-    block = block.replace(/(?:<\/section>\s*)+$/, '');
+    block = block.replace(/(?:<\/section>\s*)+$/, '').trimEnd();
     block += `\n${chartsMarkup}</section>\n<!-- NOVEMBER_2026_END -->\n\n<div class="divider tight"></div>\n\n`;
   } else {
     block = block.replace(/<figure class="research-figure" data-at-chart="nov-hub-[^"]+">[\s\S]*?<\/figure>\s*/g, '');
-    block = block.replace(/(?:<\/section>\s*)+$/, '') + `\n${chartsMarkup}</section>\n<!-- NOVEMBER_2026_END -->\n\n<div class="divider tight"></div>\n\n`;
+    block = block.replace(/(?:<\/section>\s*)+$/, '').trimEnd() + `\n${chartsMarkup}</section>\n<!-- NOVEMBER_2026_END -->\n\n<div class="divider tight"></div>\n\n`;
   }
   return html.replace(novBlockRe, block);
 });

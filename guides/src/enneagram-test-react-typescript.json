@@ -63,7 +63,7 @@
     },
     {
       "label": "September 2026 research: tied Enneagram results across AI models",
-      "href": "/research/ai-personality-five-models-2026"
+      "href": "/research/ai-personality-rankings"
     }
   ],
   "related": [
@@ -107,5 +107,6 @@
       "date": "2026-09-26",
       "note": "Documented the React + TypeScript architecture, keyboard accessibility, and synthetic demo inputs."
     }
-  ]
+  ],
+  "noindex": true
 }

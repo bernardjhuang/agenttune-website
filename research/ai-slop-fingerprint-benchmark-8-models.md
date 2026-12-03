@@ -5,7 +5,7 @@ Agent Research · November 2026 · 240-Reply Study
 
 # Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We graded 240 workplace writing replies across 8 AI models to measure common AI writing tics per 100 words—and found a hybrid anti-slop prompt cuts tics from 1.23 down to 0.10 while lifting human-voice scores.
 
@@ -134,7 +134,7 @@ Only partially. Banning words alone scored 0.21 slop markers/100w and 4.50/5 hum
 ## Keep going.
 
 - [Prompt grammar: Prompt Syntax Wars: Rubrics vs Adjectives vs Bans](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-- [Style guide: AI Personality, Tone & Verbosity Rules That Beat Adjectives](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
+- [Style guide: AI Personality, Tone & Verbosity Rules That Beat Adjectives](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 - [Open-weight models: OpenRouter & Open-Source System Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
@@ -188,7 +188,7 @@ Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier 
 ```
 
 [← Instruction Budget Cliff (5–75 Rules)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-[Study 22 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 22 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Agent Autonomy & Reasoning Effort →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
