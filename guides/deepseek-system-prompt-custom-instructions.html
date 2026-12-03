@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
-  <meta name="description" content="Write crisp DeepSeek system prompts using XML tags + N=100 OpenRouter findings (DeepSeek V4 Pro scores 32.39 Agreeableness, lowest of all 20 models tested)." />
+  <meta name="description" content="Write reliable DeepSeek V3/V4 &amp; R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro's 32.4 Agreeableness benchmark data." />
 
   <meta property="og:title" content="DeepSeek system prompts and custom instructions: XML templates that hold their tone." />
-  <meta property="og:description" content="Write crisp DeepSeek system prompts using XML tags + N=100 OpenRouter findings (DeepSeek V4 Pro scores 32.39 Agreeableness, lowest of all 20 models tested)." />
+  <meta property="og:description" content="Write reliable DeepSeek V3/V4 &amp; R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro's 32.4 Agreeableness benchmark data." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-20" />
-  <meta property="article:modified_time" content="2026-11-23" />
+  <meta property="article:modified_time" content="2026-12-03" />
   <meta property="og:url" content="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DeepSeek system prompts and custom instructions: XML templates that hold their tone." />
-  <meta name="twitter:description" content="Write crisp DeepSeek system prompts using XML tags + N=100 OpenRouter findings (DeepSeek V4 Pro scores 32.39 Agreeableness, lowest of all 20 models tested)." />
+  <meta name="twitter:description" content="Write reliable DeepSeek V3/V4 &amp; R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro's 32.4 Agreeableness benchmark data." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek system prompts and custom instructions: XML templates that hold their tone","description":"Write crisp DeepSeek system prompts using XML tags + N=100 OpenRouter findings (DeepSeek V4 Pro scores 32.39 Agreeableness, lowest of all 20 models tested).","url":"https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions","datePublished":"2026-11-20","dateModified":"2026-11-23","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek system prompts and custom instructions: XML templates that hold their tone","description":"Write reliable DeepSeek V3/V4 & R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro's 32.4 Agreeableness benchmark data.","url":"https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions","datePublished":"2026-11-20","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"DeepSeek system prompts and custom instructions: XML templates that hold their tone"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does DeepSeek have a built-in Custom Instructions box like ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek's API supports a native system message on every request. On chat.deepseek.com, users typically paste a short XML system block at the start of a fresh chat thread or use an API client with saved system presets."}},{"@type":"Question","name":"Why use XML tags like \u003cconstraints> in DeepSeek prompts?","acceptedAnswer":{"@type":"Answer","text":"Clear structural tags separate role identity, hard rules, and output formatting cleanly, reducing prompt drift on long technical or coding conversations compared with unstructured paragraphs."}},{"@type":"Question","name":"Should I include 'think step by step' in DeepSeek R1 / DeepThink prompts?","acceptedAnswer":{"@type":"Answer","text":"No. Reasoning models already run internal chain-of-thought reasoning natively—extra step-by-step instructions often add redundant verbosity. Constrain the final output format, length, and epistemic honesty instead."}},{"@type":"Question","name":"Can I use AgentTune's 43 MIT personality templates with DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open any profile in the AgentTune library or Custom Instructions Generator and select API / Markdown export to wrap the behavioral rules cleanly inside your DeepSeek system message."}}]}</script>
 
@@ -73,14 +73,14 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · DeepSeek</p>
         <h1 class="h-hero h-research-hero">DeepSeek system prompts and custom instructions: XML templates that hold their tone.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-23">November 23, 2026</time> · <span class="guide-readtime">~5 min read</span> · <a href="/guides/deepseek-system-prompt-custom-instructions.md">Markdown (.md)</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~5 min read</span> · <a href="/guides/deepseek-system-prompt-custom-instructions.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
         
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> In the DeepSeek API, pass an XML-delimited block (&lt;system_instructions&gt; with &lt;role&gt;, &lt;constraints&gt;, and &lt;output_format&gt;) in the system message—or paste the same block as your opening session prompt on chat.deepseek.com. Keep reasoning models focused on output format and verification constraints rather than micromanaging their internal chain-of-thought steps.</div>
       </section>
 
 
       <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="api"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator?model=any&amp;target=api">open the prompt generator →</a></p></aside>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="api"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=api">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="deepseek-xml-vs-prose">Why structured XML blocks work best for DeepSeek.</h2>
@@ -139,8 +139,8 @@
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="testing-deepseek-prompts">Test and compare your DeepSeek system prompt locally.</h2>
-        <p>Want to build a custom tone block with sliders first, or verify that your DeepSeek prompt doesn’t contain contradictory rules?</p><ul><li>Dial in exact warmth, brevity, and pushback rules in our <a href="/tools/custom-instructions-generator">6-Slider AI Personality Tuner</a>.</li><li>Lint for conflicting constraints in the <a href="/tools/instruction-checker">Instruction Checker</a>.</li><li>Score baseline vs. tuned DeepSeek outputs blindly in the <a href="/tools/instruction-test-bench">Instruction A/B Test Bench</a>.</li></ul>
+        <h2 id="testing-deepseek-prompts">Test your DeepSeek prompt before deploying.</h2>
+        <p>Build a custom rule block in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>, lint for contradictions in the <a href="/tools/instruction-checker">Instruction Checker</a>, and verify baseline vs. tuned replies side by side in the <a href="/tools/instruction-test-bench">Instruction A/B Test Bench</a>.</p>
       </section>
 
       <div class="divider tight"></div>
@@ -179,7 +179,7 @@
         <h2>Sources.</h2>
         <ul class="guide-sources">
           <li><a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener">DeepSeek API Documentation</a></li>
-          <li><a href="https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines" target="_blank" rel="noopener">AgentTune Guide: AI Personality, Tone &amp; Verbosity Guidelines</a></li>
+          <li><a href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" target="_blank" rel="noopener">AgentTune Guide: AI Personality, Tone &amp; Verbosity Guidelines</a></li>
           <li><a href="https://agent-tune.com/tools/instruction-test-bench" target="_blank" rel="noopener">AgentTune Tool: Blind Instruction A/B Test Bench</a></li>
         </ul>
       </section>
@@ -188,17 +188,14 @@
       <section>
         <h2>Keep going.</h2>
         <div class="guide-related">
-          <a href="/research/ai-reasoning-personality-phase-transition"><span class="guide-related-kicker">Reasoning Trace Audit</span>The Reasoning–Personality Phase Transition &amp; CoT Channel Bleed Study</a>
-          <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">Entropy Forensics</span>Crystalline vs. Fluid AI Minds: Why DeepSeek Spans 1.499 Bits</a>
-          <a href="/guides/openrouter-open-source-system-prompt-templates"><span class="guide-related-kicker">OpenRouter Hub</span>20 OpenRouter &amp; Open-Source System Prompt Templates + Model Matcher</a>
-          <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Research</span>What personality type are open-source AI models? (12 models × n=100)</a>
-          <a href="/guides/ai-assistant-personality-tone-guidelines"><span class="guide-related-kicker">Tone Design</span>AI personality, tone &amp; verbosity controls: 5 rules that beat adjectives</a>
-          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Interactive Tuner</span>6-Slider AI Personality Tuner → Portable System Prompt</a>
           <a href="/models/deepseek-pro"><span class="guide-related-kicker">Model profile</span>DeepSeek Pro — baseline &amp; tuning</a>
           <a href="/models/deepseek-flash"><span class="guide-related-kicker">Model profile</span>DeepSeek Flash — baseline &amp; tuning</a>
+          <a href="/guides/openrouter-open-source-system-prompt-templates"><span class="guide-related-kicker">OpenRouter Hub</span>20 OpenRouter &amp; Open-Source System Prompt Templates</a>
+          <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Research</span>What personality type are open-source AI models? (12 models)</a>
+          <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">Entropy Forensics</span>Crystalline vs. Fluid AI Minds (DeepSeek 1.499 bits)</a>
+          <a href="/research/ai-reasoning-personality-phase-transition"><span class="guide-related-kicker">Reasoning Audit</span>Reasoning–Personality Phase Transition &amp; CoT Bleed</a>
           <a href="/models/"><span class="guide-related-kicker">Atlas</span>All 25 AI model personality profiles</a>
-          <a href="/guides/stop-ai-sycophancy-make-ai-push-back"><span class="guide-related-kicker">Anti-Sycophancy</span>How to make AI push back and stop agreeing with you</a>
-          <a href="/tools/instruction-test-bench"><span class="guide-related-kicker">Free browser tool</span>Instruction A/B Test Bench — compare before &amp; after</a>
+          <a href="/tools/instruction-test-bench"><span class="guide-related-kicker">Tool</span>Instruction A/B Test Bench — compare before &amp; after</a>
         </div>
       </section>
 

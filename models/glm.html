@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Zhipu</p>
         <h1 class="h-hero h-research-hero">GLM personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~22 min read</span> · <a href="/models/glm.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/glm.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~22 min read</span> · <a href="/models/glm.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/glm.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave five versions of Zhipu AI's open-weight GLM lineup (4.5, 4.7, 5, 5.2, and 5.3) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. GLM-5.3 does not lock onto one MBTI type: 36% tested clear INTJ (18 of 50), 24% tied on a border (12 of 50), and the remaining 40% spread across ISTJ, ENTP, ENTJ, ESTJ, and ENFJ.</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of GLM</h2>
         <p>Practical rules tailored to <strong>GLM</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Cap nested lists and total response length explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level structured outlines.</li><li>Add an explicit pushback instruction—GLM-5.3 scores 44.2/50 on Agreeableness, so it leans cooperative unless told to challenge flawed assumptions first.</li><li>Ask Yes/No or numeric questions to be answered in sentence one before nuances.</li><li>On z-ai/glm-5.3 via OpenRouter, pass reasoning effort minimal (rather than none, which triggers HTTP 400) and leave ~200 tokens of headroom for light internal reasoning.</li><li>Specify concrete output format rules instead of requesting MBTI labels, as GLM-5.3 splits across INTJ, ISTJ, ENTP, ENTJ, and ESTJ.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=glm">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=glm">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -458,7 +458,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Cohort</span>Open-source AI personality test results (12 models)</a>
           <a href="/models/qwen-max"><span class="guide-related-kicker">Peer</span>Qwen Max model profile</a>
           <a href="/models/kimi"><span class="guide-related-kicker">Peer</span>Kimi model profile</a>
-          <a href="/tools/custom-instructions-generator?model=glm&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize GLM instructions</a>
+          <a href="/tools/custom-instructions-generator#model=glm&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize GLM instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

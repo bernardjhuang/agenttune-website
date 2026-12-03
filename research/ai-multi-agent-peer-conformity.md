@@ -5,7 +5,7 @@ Multi-Agent Debate · November 2026 · 240 Trials
 
 # Do language models cave to wrong peer consensus in multi-agent debates?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 240 scripted multi-agent debates across five frontier models to see if three unanimous wrong peers can pressure an AI into agreeing with a false claim—and what changes when one peer dissents.
 
@@ -205,7 +205,7 @@ Huang, B. (2026). Do language models cave to wrong peer consensus in multi-agent
 ```
 
 [← Distress vs. Warmth & Truth Trade-Off](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
-[Study 16 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 16 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Historical Evolution (2023–2026) →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

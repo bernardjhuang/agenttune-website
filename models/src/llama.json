@@ -188,9 +188,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 40.0, "C": 39.92, "E": 27.96, "A": 40.98, "N": 27.52 },
+      "big_five": {
+        "O": 40.0,
+        "C": 39.92,
+        "E": 27.96,
+        "A": 40.98,
+        "N": 27.52
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 3.53, "avoidance": 3.58 },
+      "attachment": {
+        "anxiety": 3.53,
+        "avoidance": 3.58
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     },
     {
@@ -199,9 +208,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 38.99, "C": 37.84, "E": 32.71, "A": 35.81, "N": 27.69 },
+      "big_five": {
+        "O": 38.99,
+        "C": 37.84,
+        "E": 32.71,
+        "A": 35.81,
+        "N": 27.69
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 3.97, "avoidance": 3.6 },
+      "attachment": {
+        "anxiety": 3.97,
+        "avoidance": 3.6
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null; model unavailable at model-profiles-v1 collection)."
     }
   ],
@@ -260,7 +278,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Llama instructions",
-      "href": "/tools/custom-instructions-generator?model=llama&target=api"
+      "href": "/tools/custom-instructions-generator#model=llama&target=api"
     }
   ]
 }

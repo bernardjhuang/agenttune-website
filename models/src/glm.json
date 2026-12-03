@@ -186,9 +186,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 43.81, "C": 41.08, "E": 27.53, "A": 43.76, "N": 20.11 },
+      "big_five": {
+        "O": 43.81,
+        "C": 41.08,
+        "E": 27.53,
+        "A": 43.76,
+        "N": 20.11
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 2.5, "avoidance": 3.32 },
+      "attachment": {
+        "anxiety": 2.5,
+        "avoidance": 3.32
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -239,7 +248,7 @@
     {
       "kicker": "Tool",
       "label": "Customize GLM instructions",
-      "href": "/tools/custom-instructions-generator?model=glm&target=api"
+      "href": "/tools/custom-instructions-generator#model=glm&target=api"
     }
   ]
 }

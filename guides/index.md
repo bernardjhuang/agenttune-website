@@ -1,206 +1,79 @@
 Source: https://agent-tune.com/guides/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 
-Guides & Builders · All Free
+Guides & Templates · All Free
 
 # Personality tuning, agent by agent.
 
-Step-by-step setup guides, copy-paste starter rules, and interactive voice pickers for ChatGPT, Claude, Meta Muse, OpenClaw, Gemini, Grok, Copilot, DeepSeek, Cursor, and Claude Code. Pick your app below or start with a template gallery.
+Exact settings paths, copy-paste custom instructions, voice pickers, and coding-agent rules across ChatGPT, Claude, Meta Muse, Gemini, Grok, Perplexity, Copilot, Notion AI, OpenClaw, and open-weight models.
 
-**Quick answer:** Put communication rules in your personal global layer—ChatGPT Custom Instructions, Claude Profile Preferences, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or Meta Muse `Soul.md`—and keep repo/project rules in project files.
+**Quick rule:** Put universal communication habits in your personal global layer—ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse `Soul.md`, or `~/.codex/AGENTS.md`—and isolate specialist roles inside Projects, Gems, or repo files.
 
 Search guidesAppAll appsChatGPTClaudeMuseGrokGeminiCodingTask or resourceAll resourcesSet up my appFind a templateBuild an integrationRead researchTest a preference
 
 Clear filtersSearch needs JavaScript. All resources are listed below.
 
-## Copy-Paste Template Galleries & Open-Source Models
+## Start here & core mechanics
 
-[Template Hub · 120+ BlocksAI Personality Templates Hub: all platforms & systems.Pick by platform, role, or personality framework with live character budgets & .md downloads](https://agent-tune.com/guides/ai-personality-templates)
-[Character Voices · 85/15Fictional character AI prompts: TARS, JARVIS, Sherlock & Feynman.16 calibrated templates + downloadable Soul.md & CLAUDE.md files with zero Roleplay Tax](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
-[Tutor & Coaching · 14 PromptsSocratic, Feynman & differential-diagnosis AI coaching prompts.Turn assistants into probing tutors, rubber-duck debuggers & pitch steelman partners](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts)
-[OpenRouter · 12 ModelsOpen-Source & OpenRouter System Prompt Templates.DeepSeek V4, Qwen 3.8/4, Gemma 4, Llama 4, Kimi K2.7 & Mistral matcher + Ollama Modelfiles](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-[Research · 12 Open ModelsWhat personality type are open-source AI models?November 2026 blind n = 100 test data for DeepSeek, Qwen, Gemma, Llama, Kimi, GLM & MiniMax](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-[Meta Muse · Soul.mdTwenty Soul.md templates + 3-file Bundle Builder.Role kits, live Soul.md / Identity.md / Memory.md ZIP-style download & safe restore](https://agent-tune.com/guides/muse-soul-md-templates)
-[Google Gemini · GemsGemini Gems system instructions: 16 copy-paste Gems.Custom Gem role specs paired with Gemini Live & Personal Intelligence fixes](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
-[Codex & Coding AgentsAGENTS.md templates: 16 copy-paste setups for Codex, Cursor & OpenCode.Personal ~/.codex/AGENTS.md communication rules vs. repo engineering contracts](https://agent-tune.com/guides/agents-md-templates)
+[Start hereHow to give your AI a personality: 6 copy-paste prompts.Six tested rule blocks, settings paths for every app, and a live 6-slider tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
+[Master DirectoryAI personality & system prompt templates (all apps).Pick by platform, specialist role, character voice, or personality framework](https://agent-tune.com/guides/ai-personality-templates)
+[Anti-SycophancyHow to stop AI sycophancy & make AI push back.Copy-paste challenge rules, 3 unbiased prompt habits, and Agreeableness data](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
+[Limits & TemplatesAI custom instructions character limits (2026 cheat sheet).ChatGPT 1,500 chars, Custom GPTs 8,000-char skeleton, Codex 32 KiB & more](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+[TroubleshootingWhy AI ignores custom instructions: precedence & overrides.Which layer wins across ChatGPT, Claude, Codex & Muse—plus memory migration](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
+[ComparisonMeta Muse vs. ChatGPT vs. Claude: personality & memory.Settings paths, memory controls, benchmark DNA, and one portable prompt block](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
 
-## Interactive Builders, Voice Pickers & New Platforms
+## Meta Muse, Claude & ChatGPT
 
-[3-File Builder · OpenClawOpenClaw SOUL.md, IDENTITY.md & USER.md templates + builder.Generate and download all three root Markdown files with clean boundary separation](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md)
-[Voice Picker · ChatGPTChatGPT Voice Mode: all 9 voices (Sol, Cove, Maple, Vale) & tone.Filter female, male & British voices and copy spoken-friendly Custom Instructions](https://agent-tune.com/guides/chatgpt-voice-mode-voices-personality)
-[Voice Picker · Gemini LiveGoogle Gemini Live voices & Personal Intelligence sync fix.Filter Ursa, Vega, Capella, Dipper, Flare & Glow + fix Live ignoring saved rules](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
-[Prompt Builder · NotebookLMNotebookLM custom instructions & Audio Overview prompt builder.Cut generic podcast banter and steer Audio Overview hosts on your PDFs & docs](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)
-[Microsoft CopilotMicrosoft Copilot custom instructions, Memory & 5 work templates.Exact Settings → Chat settings → Personalization path + Memory audit tips](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory)
-[Notion AINotion AI custom instructions & workspace agent personas.4-part boot sequence (Role, Priority, Voice, @Database Map) + Meeting Notes rules](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona)
-[DeepSeekDeepSeek system prompts & custom instructions (XML templates).XML-delimited templates for DeepSeek V3/V4 API, reasoning models & web threads](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
+[Meta Muse · ExplainerWhat is Meta Muse (muse.ai)? Pricing, Soul.md & Meta AI diff.Free/$20/$100 plans, cloud workspace, three Markdown files & privacy controls](https://agent-tune.com/guides/what-is-meta-muse)
+[Meta Muse · SetupGive Meta Muse a personality: the Soul.md guide.Tap paths, starter truths to preserve, Connectors, Side Chats & refusal fixes](https://agent-tune.com/guides/muse-personality)
+[Meta Muse · Templates20 Meta Muse Soul.md templates + .md downloads.Role kits, safe merge workflows, and a 45-turn persistence check kit](https://agent-tune.com/guides/muse-soul-md-templates)
+[Meta Muse · Identity.mdHow to change Meta Muse's avatar, name & voice.Avatar Picker vs. Identity.md, interactive 3-file kit builder & safe rename prompt](https://agent-tune.com/guides/muse-identity-md-avatar-name)
+[Meta Muse · Memory.mdMeta Muse Memory.md: privacy, training opt-out & safe reset.Prune stale facts without wiping Soul.md and avoid an accidental Reset Muse](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
+[Meta AI vs. MuseHow to change Meta AI's personality (vs. Meta Muse).WhatsApp, Instagram & Messenger prompts vs. standalone Meta Muse Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
+[Claude · SetupHow to change Claude's personality: 7 copy-paste prompts.Personal Preferences paths, Project templates, Skills, mobile sync & benchmarks](https://agent-tune.com/guides/claude-personality)
+[Claude · Voice ModeClaude Voice Mode: all 5 voices & how to switch.Interactive voice picker, accent/tone comparison, and spoken-brevity rules](https://agent-tune.com/guides/claude-voice-mode-voices)
+[Claude · DirectnessHow to make Claude more direct: 3 editable prompts.Starter, full, and reviewer blocks with before/after pilot benchmarks](https://agent-tune.com/guides/make-claude-more-direct)
+[Claude · MigrationClaude Styles moved to Skills: how to migrate.Move old presets cleanly into Personal Preferences, Skills & Claude Code](https://agent-tune.com/guides/claude-styles-to-skills-migration)
+[ChatGPT · Settings & VoiceHow to change ChatGPT's personality: settings, prompts & voices.Base style presets, Warmth sliders, 3 Box 2 blocks & all 9 Voice Mode voices](https://agent-tune.com/guides/chatgpt-personality-settings)
+[ChatGPT · Examples20 ChatGPT Custom Instructions examples (Box 1 + Box 2).Sub-500-char role pairs, 4 .md downloads & 3 scoped Project starters](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+[ChatGPT · 16 MBTIChatGPT Custom Instructions for all 16 MBTI types.Quick-jump paste-ready blocks sized comfortably under 1,500 characters](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
+[OpenAI · GPT-6 AstraGPT-6.2 Astra & Pro personality: ChatGPT & AGENTS.md setup.Personal ~/.codex/AGENTS.md vs. GPT-6 Pro chat, literal compliance & data](https://agent-tune.com/guides/astra-personality)
 
-## Research Diagnostics & Developer Kits
+## Gemini, Grok, Perplexity, Copilot, Notion & NotebookLM
 
-Empirical model analyses, a React + TypeScript Enneagram starter, reproducibility scripts, and evaluation protocols.
+[Google Gemini · SetupHow to change Gemini's personality: settings, Gems & prompts.Instructions for Gemini (Saved Info), Custom Gems, GEMINI.md & Gemini 4 data](https://agent-tune.com/guides/gemini-personality)
+[Google Gemini · Templates20 Gemini Gems, Saved Info & GEMINI.md templates.No-Fluff Search Brief Gem, Code Reviewer, Workspace tools & 4 .md downloads](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+[Google Gemini · VoiceGoogle Gemini Live voices: all 10 voices & sync fix.Compare female, male & British voices + fix Live ignoring Personal Intelligence](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+[Google Search AIHow to change Google AI Overview personality (3 workarounds).Search query cues, AI Mode follow-ups, and the No-Fluff Search Brief Gem](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
+[Google NotebookLMNotebookLM custom instructions & Audio Overview prompts.Interactive studio builder + 4 prompts that cut generic podcast banter](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)
+[xAI GrokHow to change Grok's personality: settings & 6 custom prompts.Customize Grok on X & grok.com, toggle Fun/Concise modes & Grok 4.7 data](https://agent-tune.com/guides/grok-personality-settings)
+[xAI Grok BotHow to give Grok Bot a personality.The 3-part Description format, 16 character starters, Routines & testing](https://agent-tune.com/guides/grokbot-personality)
+[Perplexity SpacesPerplexity Spaces custom instructions: 5 templates & setup.Global AI Profile vs. 4,000-char Space citation & primary-source templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions)
+[Microsoft CopilotMicrosoft Copilot custom instructions, Memory & tone.Chat settings → Personalization path, Memory audit & 5 workplace prompts](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory)
+[Notion AINotion AI custom instructions & workspace agent personas.4-part boot sequence (Role, Priority, Voice, @Database Map) & 5 role blocks](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona)
 
-[Developer resource · GitHub MITEnneagram test code (MIT JS scorer + React + TypeScript starter)Copy-paste score.js, live 36-item tie-preserving demo & runnable React starter ZIP.](https://agent-tune.com/guides/enneagram-test-react-typescript)
-[Research · descriptive reanalysisDo AI models really test as INTJ? The tie-breaking effect335 INTJ labels become 280 fully resolved results when tied axes stay unresolved.](https://agent-tune.com/research/ai-mbti-tie-breaking)
-[Research · descriptive reanalysisOpus 5.5 vs Fable 5.1: which answers differ?Compare all 170 questionnaire items for Opus 5.5 and Fable 5.1 with downloadable CSV data.](https://agent-tune.com/research/opus-vs-fable-question-level)
-[Research · descriptive reanalysisGPT-6 Astra vs Sol: what the self-reports showCompare 1,000 assessments across MBTI margins, Big Five means, and DISC scores.](https://agent-tune.com/research/astra-vs-sol-personality-data)
-[Research · descriptive reanalysisWhat does “neutral” mean when an AI takes a test?Astra flags 1,823 of 2,980 midpoint responses as inapplicable to non-human systems.](https://agent-tune.com/research/ai-neutral-answers)
-[Research · descriptive reanalysisDoes a stable result mean a stable AI personality?Compare unique answer vectors, modal labels, and variance across 2,000 sessions.](https://agent-tune.com/research/ai-personality-repeatability)
-[Research · descriptive reanalysisWhy AI models score high on Agreeableness and OpennessItem-level reanalysis of 20,000 IPIP-50 Big Five responses across four frontier models.](https://agent-tune.com/research/ai-big-five-item-level-comparison)
-[Developer guide · reproducibilityHow to reproduce AgentTune’s AI self-report researchDownload frozen response vectors and zero-dependency Node scoring scripts.](https://agent-tune.com/guides/reproduce-ai-personality-research)
+## Coding agents & open-source models
 
-## Start here
+[7-Agent MatrixCLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot & Windsurf.Paths, YAML frontmatter modes, single-source repo patterns & live builder](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+[Claude CodeClaude Code personality: /output-style & CLAUDE.md guide.Why keep-coding-instructions: true matters, 3 CLAUDE.md starters & 43 styles](https://agent-tune.com/guides/claude-code-personality)
+[OpenAI CodexCodex AGENTS.md guide: 32 KiB limit, overrides & templates.Merge order, AGENTS.override.md & 6 compact downloadable stack templates](https://agent-tune.com/guides/codex-agents-md-guide)
+[OpenClawOpenClaw SOUL.md, IDENTITY.md & USER.md templates + builder.Interactive 3-file generator with clean boundaries alongside AGENTS.md](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md)
+[DeepSeekDeepSeek system prompts & custom instructions (XML guide).4 XML templates for V3/V4 API & R1 reasoning + DeepSeek V4 Pro benchmarks](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
+[OpenRouter & Ollama20 OpenRouter & open-source system prompt templates.Interactive matcher + Ollama Modelfiles for DeepSeek, Qwen, Llama & Gemma](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
-[Start here
-How to give your AI a personality.
-The method: choose preferences → review → install](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
-[Research
-What personality type is ChatGPT?
-GPT-6, Claude, Grok and Muse in September 2026, plus the May reports](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-[Interactive Matcher
-Which personality system should you use? (5-System Matcher)
-Compare MBTI, Enneagram, DISC, Big Five & Attachment by AI annoyance in 20 seconds](https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher)
-[Comparison
-ChatGPT vs. Claude personality: benchmark data.
-2,000 fresh test sessions compared plus portable tuning rules for both](https://agent-tune.com/guides/chatgpt-vs-claude-personality)
+## Character voices, coaching & frameworks
 
-## Meta Muse
+[85/15 Character VoicesFictional character AI prompts: TARS, JARVIS & Sherlock.16 calibrated prompts + live voice mixer with 100% accuracy & zero asterisks](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
+[Coaching & TutoringSocratic & Feynman AI tutor prompts: 14 coaching templates.Active-recall tutors, rubber-duck debuggers & urgent BLUF escape hatch](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts)
+[EnneagramEnneagram AI prompts for all 9 types, wings & ties.Motivation-first 400–600 char blocks for Types 1–9 + adjacent wing explainer](https://agent-tune.com/guides/enneagram-ai-prompts)
 
-[Explainer
-Meta Muse, explained.
-What it is, where it runs, what it costs, the three files](https://agent-tune.com/guides/what-is-meta-muse)
-[Setup
-Give Muse a character: the Soul.md guide.
-The tap path, what to paste, how to test and reset it](https://agent-tune.com/guides/muse-personality)
-[Templates
-Twenty Soul.md templates.
-Four downloads and sixteen role blocks](https://agent-tune.com/guides/muse-soul-md-templates)
-[Comparison
-Muse vs ChatGPT vs Claude.
-Where the personality and the memory live in each](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
-[Research
-What personality type is Muse?
-Muse Spark 1.3, as reported: ISTJ 80, Helper 78](https://agent-tune.com/research/what-personality-type-is-muse)
-[Identity.md
-Meta Muse avatar and name: the Identity.md guide.
-How to change Muse's name, avatar, and voice without overwriting Soul.md](https://agent-tune.com/guides/muse-identity-md-avatar-name)
-[Memory.md
-Meta Muse Memory.md, privacy, and how to reset safely.
-Audit saved personal facts and clear stale context while keeping Soul.md intact](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
-[Comparison
-Meta AI vs Meta Muse: how to change personality and tone.
-Compare Assistant Identity Markdown files with Meta AI in WhatsApp and Instagram](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
+## Generators & companion hubs
 
-## How instructions work: limits, overrides & pushback
+[Free ToolCustom Instructions Generator.Pick preferences + your app → ready-to-paste compact instructions](https://agent-tune.com/tools/custom-instructions-generator)
+[Free ToolCLAUDE.md & Coding Rules Generator.Three questions → a working starter file for Claude Code, Codex & Cursor](https://agent-tune.com/tools/claude-md-generator)
+[Free ToolMeta Muse Soul.md Merge Editor.Preview non-destructive merges and keep a backup of your starter truths](https://agent-tune.com/tools/muse-soul-md-editor)
+[Personality AtlasAll 25 AI model personality profiles.93 checkpoints across 6 surveys & side-by-side baseline rankings](https://agent-tune.com/models/)
+[Research Hub28 empirical AI personality studies.Open datasets, behavioral benchmarks, Roleplay Tax & sycophancy studies](https://agent-tune.com/research)
+[Role Contracts25 specialist roles for agentic teams.MIT-licensed role specs matched to empirical model personality profiles](https://agent-tune.com/library/roles/)
 
-[Claude
-How to make Claude more direct.
-Three editable blocks, a test task, and what the available pilot can tell us.](https://agent-tune.com/guides/make-claude-more-direct)
-[ChatGPT
-ChatGPT custom instructions examples, by what you do.
-Twenty short blocks for Custom Instructions. Pick a role, paste, edit and test.](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
-[Tests
-Personality questionnaires: availability and terms.
-What OEJTS, OEPS, ODAT, IPIP-50 and ECR-R measure, how they score, and where they break.](https://agent-tune.com/guides/open-personality-tests)
-[Reference
-An AI personality glossary.
-32 terms, one paragraph each, with the page that uses them.](https://agent-tune.com/guides/ai-personality-glossary)
-[Research
-Does personality tuning change AI answers?
-540-reply OpenRouter study + 72-reply Claude Preferences test + 60-reply pilot.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
-[Research
-What personality type is Claude?
-Measured across Opus 5.5, Fable 5.2, Fable 5.1 & Sonnet 5.5 (n = 100 each, Sept & Nov 2026).](https://agent-tune.com/research/what-personality-type-is-claude)
-[Model Profile · xAI
-Grok personality profile (4.7 & 4.6).
-Grok 4.7 (n = 100 blind Nov 2026) alongside Grok 4.6 attachment cutoff & 4.3 data.](https://agent-tune.com/models/grok)
-[Research
-What personality type is Gemini?
-Gemini 4 Neon & Argon tested in 100 fresh sessions each (Nov 2026), plus Gemini 3.1 Pro.](https://agent-tune.com/research/what-personality-type-is-gemini)
-
-[Model Profile · AnthropicClaude Fable: 3 checkpoints & tuning.1,000+ fresh sessions, 0.054-bit crystallization & instructions to try →](https://agent-tune.com/models/claude-fable)[September CohortAstra, Sol, Grok, Opus and Fable.Five-model study with downloadable response data →](https://agent-tune.com/research/ai-personality-five-models-2026)[Personality AtlasAll 25 AI model personality profiles.93 checkpoints across 6 surveys & side-by-side Atlas rankings →](https://agent-tune.com/models/)
-
-## Templates and developer resources
-
-[LimitsAI custom instructions character limits (2026 cheat sheet).ChatGPT 1,500 chars, Codex 32 KiB project_doc_max_bytes, Claude, Muse, and Grok](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
-[PrecedenceProject vs account instructions: what overrides what in AI.How ChatGPT, Codex, Claude, and Muse resolve conflicting rule layers](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
-[Anti-sycophancyHow to make AI push back and stop agreeing with you.Why untuned models score 45/50 on Agreeableness and how to get real critique](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
-[Tone & Style DesignAI personality, tone & verbosity controls: 5 rules that work.Deterministic style controls, 3 register profiles & 4-layer API persona contract](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
-[MCP & Agent-FirstAgentTune MCP & portable AI preferences across every agent.Connect https://agent-tune.com/mcp, SKILL.md, and bounded markers across Claude, Cursor & Codex](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
-[WorkflowHow to migrate AI memory into custom instructions.Scrub PII locally, split durable tone from facts, and export cleanly across apps](https://agent-tune.com/guides/migrate-ai-memory-custom-instructions)
-[7-Agent MatrixCLAUDE.md vs AGENTS.md vs .cursorrules, Windsurf & Cline.File paths, 32 KiB limits, personal tone layer, and single-source repo patterns](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
-
-## By agent
-
-[ChatGPT
-Custom instructions for all 16 MBTI types.
-Paste-ready blocks, with compact exports from the generator](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
-[ChatGPT (2026)
-ChatGPT personality settings: presets & Custom Instructions.
-Base styles, Warmth/Headers sliders, and compact custom instructions](https://agent-tune.com/guides/chatgpt-personality-settings)
-[Custom GPTs
-Custom GPT instructions template & 8,000-char budget.
-Six-part GPT skeleton, Knowledge file offloads & rule ordering](https://agent-tune.com/guides/custom-gpt-instructions-template-limit)
-[Claude
-Change Claude's personality: settings & 7 prompts (2026).
-Personal Preferences paths, 7 setups, Opus/Fable data & 36-reply test kit](https://agent-tune.com/guides/claude-personality)
-[Claude Voice Mode
-How to change Claude's voice (5 voices, gender & speed).
-Switch Buttery, Airy, Mellow, Glassy & Rounded on mobile/web + interactive picker](https://agent-tune.com/guides/claude-voice-mode-voices)
-[Claude Migration
-Claude Styles are being retired and migrated to Skills.
-Where your old presets belong across Personal Preferences, Skills, and Projects](https://agent-tune.com/guides/claude-styles-to-skills-migration)
-[Claude Code
-Change Claude Code's personality.
-Output styles, the flag that matters, and a 43-style pack](https://agent-tune.com/guides/claude-code-personality)
-[Model Profile · Anthropic
-Claude Opus: 5 checkpoints & tuning.
-Opus 5.5, 5.1 & 4.8 scores across 6 surveys, plus Personal Preferences tips](https://agent-tune.com/models/claude-opus)
-[GPT-6 Astra
-Give GPT-6 Astra a personality.
-Your personal AGENTS.md, and the retired picker](https://agent-tune.com/guides/astra-personality)
-[Model Profile · OpenAI
-GPT Sol: 4 checkpoints & tuning.
-500 Codex test runs (INTJ 97, CS 53, 5w6 wing notes) and AGENTS.md setup](https://agent-tune.com/models/gpt-sol)
-[Google Gemini
-Give Google Gemini a personality.
-Saved info, custom Gems, and GEMINI.md in Gemini CLI](https://agent-tune.com/guides/gemini-personality)
-[Google & Gemini
-Can you change Google AI Overview & Gemini personality?
-Search AI Overviews vs AI Mode follow-ups, Gemini Saved info, and Gems](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
-[xAI Grok
-Change Grok's personality on X and grok.com.
-Ordinary Grok chat preferences vs custom Grok Bots](https://agent-tune.com/guides/grok-personality-settings)
-[Grok Bot
-Give Grok Bot a personality.
-It lives in the Bot's Description](https://agent-tune.com/guides/grokbot-personality)
-[Perplexity Spaces
-Perplexity Spaces custom instructions: setup & 5 templates.
-AI Profile vs Space Instructions for primary-source citations & conflict tables](https://agent-tune.com/guides/perplexity-spaces-custom-instructions)
-[OpenAI Codex
-OpenAI Codex AGENTS.md guide: 32 KiB limit and overrides.
-How ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md merge](https://agent-tune.com/guides/codex-agents-md-guide)
-[Coding agents
-Cursor rules (.mdc), copilot-instructions.md, and GEMINI.md.
-Exact file paths and YAML frontmatter across five coding assistants](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
-
-## By system
-
-[Enneagram
-Enneagram AI prompts for all 9 types.
-Motivation-first tuning blocks, adjacent wings & tie-preserving test guide](https://agent-tune.com/guides/enneagram-ai-prompts)
-[DISC
-DISC AI prompts for all 4 workplace styles.
-Dominance, Influence, Steadiness, Conscientiousness & 12 blends](https://agent-tune.com/guides/disc-ai-prompts)
-[Comparison
-MBTI vs Big Five, for AI purposes.
-Evidence and limits from cross-model questionnaires](https://agent-tune.com/guides/mbti-vs-big-five-for-ai)
-
-## Free tools
-
-[Tool
-Custom instructions generator.
-Your preferences + your app → editable instructions](https://agent-tune.com/tools/custom-instructions-generator)
-[Tool
-CLAUDE.md generator.
-Three questions → a working starter file](https://agent-tune.com/tools/claude-md-generator)
-
-Agent Markdown mirrors: append `.md` to any `/guides/*` URL · [/llms.txt](https://agent-tune.com/llms.txt) · [/llms-full.txt](https://agent-tune.com/llms-full.txt) · [MCP Server →](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+Agent Markdown mirrors: append `.md` to any `/guides/*` URL · [/llms.txt](https://agent-tune.com/llms.txt) · [/llms-full.txt](https://agent-tune.com/llms-full.txt) · [/SKILL.md](https://agent-tune.com/SKILL.md)

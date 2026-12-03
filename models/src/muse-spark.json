@@ -218,7 +218,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Muse Spark instructions",
-      "href": "/tools/custom-instructions-generator?model=muse-spark&target=muse"
+      "href": "/tools/custom-instructions-generator#model=muse-spark&target=muse"
     }
   ]
 }

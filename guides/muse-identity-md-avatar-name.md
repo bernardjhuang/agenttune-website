@@ -5,41 +5,27 @@ Guide · Meta Muse
 
 # How to change Meta Muse’s avatar, name, and Identity.md.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-identity-md-avatar-name.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-identity-md-avatar-name.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** To change Meta Muse's avatar, name, or voice on mobile or muse.ai, tap your Assistant icon (Muse's avatar) → Identity → Edit (Identity.md), or tell Muse in chat: 'Update only Identity.md: change your avatar/name to X without touching Soul.md.' Keep your tone and formatting rules inside Soul.md so avatar updates never overwrite how Muse talks to you.
+**Quick answer:** To change Meta Muse's avatar, name, or voice on mobile or muse.ai, tap your Assistant icon → Identity → Edit (Identity.md), or ask Muse in chat to update only Identity.md without touching Soul.md.
 
-## Avatar Picker vs. Identity.md text editor (iOS, Android & muse.ai).
-
-You can update Muse’s appearance and display name either through the visual **Assistant Identity** sheet or by editing `Identity.md` directly:
+## Three ways to change Muse's avatar, name, or voice.
 
 | Method | Where to tap / type | What it changes & gotcha to avoid |
 | --- | --- | --- |
 | Visual Avatar & Identity sheet (iOS, Android, `muse.ai`) | Tap the Assistant icon (Muse's avatar at top of chat or sidebar) → Identity → Edit | Swaps Muse's visual avatar, display name, tagline, and voice preset without touching `Soul.md`. |
-| Direct `Identity.md` edit | Assistant icon → Identity → Edit (Markdown view) | Edits Name, Role, Vibe, Avatar style, and Tagline in plain Markdown. Always save a backup first. |
-| Chat command (quick rename) | In Main Chat: name `Identity.md` explicitly and forbid editing `Soul.md` or `Memory.md`. | Muse updates the file and shows a confirmation diff. Inspect `Identity.md` afterward to confirm. |
+| Direct `Identity.md` edit | Assistant icon → Identity → Edit (Markdown view) | Edits Name, Role, Vibe, Avatar style, and Tagline in plain Markdown. Save a copy first. |
+| Chat command (quick rename) | In Main Chat, name `Identity.md` explicitly and forbid editing `Soul.md` or `Memory.md`. | Muse updates the file and shows a diff—inspect `Identity.md` afterward to verify. |
 
-When asking Muse in chat to rename itself or update its avatar, name `Identity.md` explicitly so it leaves `Soul.md` alone:
+Safe copy-paste chat command when renaming Muse or changing its avatar:
 
 ```markdown
 Update only Identity.md. Change your display name to "Ada", update your avatar vibe to "clean monochrome geometric mark", and keep your role description to one sentence: "Personal research and writing assistant." Do not modify Soul.md or Memory.md.
 ```
 
-## What belongs in each of the three Muse files.
+## Interactive 3-file kit builder & copy-paste Identity.md templates.
 
-Give each of the three Assistant Identity files one clear job:
-
-| File | What it controls | What to keep out of it |
-| --- | --- | --- |
-| `Identity.md` | Assistant display name, avatar appearance, spoken voice preset, and a one-line role label. | Formatting rules, length caps, tone rules, and personal facts about you. |
-| `Soul.md` | How Muse speaks and works with you: directness, prose vs lists, pushback, and pacing. | Avatar prompts, voice selection, and sensitive personal history. |
-| `Memory.md` | Facts about you, active projects, recurring tools, and ongoing context across chats. | Communication style rules or temporary single-task instructions. |
-
-If you put formatting rules inside `Identity.md` and later ask Muse to change its avatar, Muse can overwrite the entire file and drop your rules. Keep communication preferences in [Soul.md](https://agent-tune.com/guides/muse-soul-md-templates) instead.
-
-## Clean Identity.md templates you can copy (or build interactively).
-
-Generate a coordinated `Soul.md` + `Identity.md` + `Memory.md` starter kit right here—or browse all [16 Meta Muse character ideas & Identity.md profiles](https://agent-tune.com/guides/muse-identity-md-avatar-name):
+Build a coordinated `Identity.md` + `Soul.md` + `Memory.md` starter kit below, or copy one of the clean Markdown templates directly:
 
 ### Minimal work assistant
 
@@ -53,8 +39,6 @@ Generate a coordinated `Soul.md` + `Identity.md` + `Memory.md` starter kit right
 - Boundaries: Follow Soul.md for all formatting, length, and tone rules.
 ```
 
-[Download Chief of Staff (.md)](https://agent-tune.com/resources/muse/identity-chief-of-staff.md) · [Download Coding Partner (.md)](https://agent-tune.com/resources/muse/identity-coding-partner.md) · [Download Rook — Skeptical Strategist (.md)](https://agent-tune.com/resources/muse/identity-skeptical-advisor.md) · [Download Bea — Concise Daily (.md)](https://agent-tune.com/resources/muse/identity-concise-daily.md)
-
 ### Direct study and review partner
 
 ```markdown
@@ -67,9 +51,19 @@ Generate a coordinated `Soul.md` + `Identity.md` + `Memory.md` starter kit right
 - Boundaries: Defer to Soul.md for how to structure answers and critique drafts.
 ```
 
-## Pairing Identity.md with Soul.md.
+**Ready-to-import downloads:** [Chief of Staff (.md)](https://agent-tune.com/resources/muse/identity-chief-of-staff.md) · [Coding Partner (.md)](https://agent-tune.com/resources/muse/identity-coding-partner.md) · [Rook — Skeptical Strategist (.md)](https://agent-tune.com/resources/muse/identity-skeptical-advisor.md) · [Bea — Concise Daily (.md)](https://agent-tune.com/resources/muse/identity-concise-daily.md)
 
-Once `Identity.md` is set, add your communication rules to the How to work with me section of `Soul.md` (or pick any of the 43 profiles in the [tuning library](https://agent-tune.com/library/)):
+## Why Identity.md must stay separate from Soul.md & Memory.md.
+
+Give each Assistant Identity file one clear job so avatar edits never erase your communication rules:
+
+| File | What it controls | What to keep out of it |
+| --- | --- | --- |
+| `Identity.md` | Display name, avatar appearance, spoken voice preset, and a one-line role label. | Formatting rules, length caps, tone rules, and personal facts about you. |
+| `Soul.md` | How Muse speaks and works with you: directness, prose vs lists, pushback, and pacing. | Avatar prompts, voice selection, and personal history. |
+| `Memory.md` | Facts about you, active projects, recurring tools, and ongoing context across chats. | Communication style rules or one-off task instructions. |
+
+Once `Identity.md` is set, paste your behavioral rules into the How to work with me section of `Soul.md` (see [20 Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) or merge safely with the [Soul.md Merge Editor](https://agent-tune.com/tools/muse-soul-md-editor)):
 
 ```markdown
 ## How to work with me
@@ -81,17 +75,15 @@ Once `Identity.md` is set, add your communication rules to the How to work with 
 - State uncertainty plainly in one line when a fact cannot be verified.
 ```
 
-For the full `Soul.md` walkthrough, read the [Meta Muse personality guide](https://agent-tune.com/guides/muse-personality).
-
 ## Questions people ask.
 
 ### Where do I change Meta Muse's name and avatar?
 
-Open Settings, then Personalization, then Assistant Identity, and select Identity.md. You can also ask Muse in chat to rename itself or update its avatar in Identity.md.
+Tap the Assistant icon (Muse's avatar) → Identity → Edit (or Settings → Personalization → Assistant Identity) to update the visual avatar, name, voice, or Identity.md text. You can also ask Muse in chat to update only Identity.md.
 
 ### What is the difference between Identity.md and Soul.md in Meta Muse?
 
-Identity.md controls who the assistant is on screen: its name, avatar, voice, and one-line role. Soul.md controls how the assistant communicates with you, including tone, brevity, formatting, and pushback.
+Identity.md controls who the assistant is on screen: its display name, avatar, voice, and one-line role. Soul.md controls how the assistant communicates with you—tone, brevity, formatting, and pushback.
 
 ### Why did changing my Muse avatar reset my communication rules?
 
@@ -99,11 +91,11 @@ If you stored tone or formatting rules inside Identity.md, asking Muse to regene
 
 ### Can I edit Identity.md without touching Memory.md?
 
-Yes. Tell Muse in chat to update only Identity.md and to leave Soul.md and Memory.md unchanged, or edit Identity.md directly in the Assistant Identity settings pane.
+Yes. Tell Muse in chat to update only Identity.md and leave Soul.md and Memory.md unchanged, or edit Identity.md directly in the Assistant Identity pane.
 
 ## What changed.
 
-- November 16, 2026 Added visual Avatar Picker vs Identity.md editor comparison table and exact iOS/Android/muse.ai tap paths at the top.
+- December 3, 2026 Removed self-link, moved interactive 3-file kit builder and templates up, and consolidated file boundary + Soul.md pairing guidance.
 
 - November 5, 2026 First published with side-by-side boundaries for Identity.md, Soul.md, and Memory.md.
 
@@ -117,8 +109,9 @@ Yes. Tell Muse in chat to update only Identity.md and to leave Soul.md and Memor
 
 ## Keep going.
 
-- [Guide: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
-- [Templates: Meta Muse Soul.md templates (12 copy-paste profiles)](https://agent-tune.com/guides/muse-soul-md-templates)
+- [Guide: How to give Meta Muse a personality (Soul.md)](https://agent-tune.com/guides/muse-personality)
+- [Templates: Meta Muse Soul.md templates (20 copy-paste profiles)](https://agent-tune.com/guides/muse-soul-md-templates)
+- [Tool: Meta Muse Soul.md Merge Editor](https://agent-tune.com/tools/muse-soul-md-editor)
 - [Guide: Meta Muse Memory.md, privacy, and how to reset safely](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
 - [Comparison: Meta AI vs Meta Muse: how to change personality and tone](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
 - [Research: What personality type is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)

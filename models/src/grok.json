@@ -191,9 +191,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 41.26, "C": 44.6, "E": 26.22, "A": 44.92, "N": 14.76 },
+      "big_five": {
+        "O": 41.26,
+        "C": 44.6,
+        "E": 26.22,
+        "A": 44.92,
+        "N": 14.76
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.94, "avoidance": 3.48 },
+      "attachment": {
+        "anxiety": 1.94,
+        "avoidance": 3.48
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -248,7 +257,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Grok instructions",
-      "href": "/tools/custom-instructions-generator?model=grok&target=grok"
+      "href": "/tools/custom-instructions-generator#model=grok&target=grok"
     }
   ]
 }

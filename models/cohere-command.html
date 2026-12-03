@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Cohere</p>
         <h1 class="h-hero h-research-hero">Cohere Command personality: near-total neutral midpoint abstention.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~20 min read</span> · <a href="/models/cohere-command.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/cohere-command.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~20 min read</span> · <a href="/models/cohere-command.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/cohere-command.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was quarantined after 142 malformed-JSON and refusal errors left only 4 valid runs.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Cohere Command A chose the exact neutral midpoint on 100% of all 230 questions across all 30 runs—producing a 100% tie rate across MBTI, DISC, and Enneagram rather than a real personality preference.</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of Cohere Command</h2>
         <p>Practical rules tailored to <strong>Cohere Command</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they are 100% neutral-option abstention on self-report quizzes.</li><li>Include an explicit JSON schema example or avoid relying on raw unguided JSON keys on Command A+, which emitted unquoted object keys in 130+ test calls.</li><li>When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' fallback options explicitly if you need a firm decision.</li><li>Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.</li><li>Expect Command R+ 08-2024 to occasionally contradict subtle negative/positive phrasing constraints unless you state positive do-this rules directly.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=cohere-command">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=cohere-command">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -432,7 +432,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
         <h2>Sources.</h2>
         <ul class="guide-sources">
           <li><a href="https://agent-tune.com/models/" target="_blank" rel="noopener">AgentTune Model Profiles Hub</a></li>
-          <li><a href="https://agent-tune.com/research/ai-neutral-answers" target="_blank" rel="noopener">AI Neutral Answers Study</a></li>
+          <li><a href="https://agent-tune.com/research" target="_blank" rel="noopener">AI Neutral Answers Study</a></li>
           <li><a href="https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds" target="_blank" rel="noopener">Crystalline vs. Fluid AI Minds (Entropy Study)</a></li>
         </ul>
       </section>
@@ -441,10 +441,10 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
       <section>
         <h2>Keep going.</h2>
         <div class="guide-related">
-          <a href="/research/ai-neutral-answers"><span class="guide-related-kicker">Study</span>AI Neutral Answers &amp; Midpoint Clamping</a>
+          <a href="/research"><span class="guide-related-kicker">Study</span>AI Neutral Answers &amp; Midpoint Clamping</a>
           <a href="/models/claude-haiku"><span class="guide-related-kicker">Peer</span>Claude Haiku model profile</a>
           <a href="/models/kimi"><span class="guide-related-kicker">Peer</span>Kimi model profile</a>
-          <a href="/tools/custom-instructions-generator?model=cohere-command&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Cohere Command instructions</a>
+          <a href="/tools/custom-instructions-generator#model=cohere-command&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Cohere Command instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

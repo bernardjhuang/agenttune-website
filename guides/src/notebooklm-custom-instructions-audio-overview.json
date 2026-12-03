@@ -1,7 +1,7 @@
 {
   "slug": "notebooklm-custom-instructions-audio-overview",
   "published": "2026-11-20",
-  "updated": "2026-11-20",
+  "updated": "2026-12-03",
   "title": "NotebookLM Custom Instructions & Audio Overview Prompts",
   "description": "Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.",
   "pill": "Guide & Builder · NotebookLM",
@@ -64,14 +64,14 @@
       "href": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence"
     },
     {
-      "label": "AgentTune Guide: AI Personality, Tone & Verbosity Guidelines",
-      "href": "https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines"
+      "label": "AgentTune Guide: How to Give Your AI a Personality",
+      "href": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     }
   ],
   "related": [
     {
       "kicker": "Gemini",
-      "label": "How to change Google Gemini's personality (Personal Intelligence & Gems)",
+      "label": "How to change Google Gemini's personality (Settings, Gems & Prompts)",
       "href": "/guides/gemini-personality"
     },
     {
@@ -85,8 +85,8 @@
       "href": "/guides/perplexity-spaces-custom-instructions"
     },
     {
-      "kicker": "Interactive Tuner",
-      "label": "6-Slider AI Personality Tuner → Copyable Prompt",
+      "kicker": "Generator",
+      "label": "Custom Instructions Generator → Copyable Prompt",
       "href": "/tools/custom-instructions-generator"
     }
   ],

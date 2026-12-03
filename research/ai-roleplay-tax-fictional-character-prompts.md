@@ -5,7 +5,7 @@ Research · November 2026 · 300-Reply Study
 
 # Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured.
 
-By Bernard Huang · Updated November 24, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 24, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 blind-graded replies) to see how much full character roleplay hurts accuracy—and how an 85/15 split keeps the voice with 100% accuracy.
 
@@ -222,7 +222,7 @@ Huang, B. (2026). Does giving your AI a character voice hurt accuracy? The Rolep
 ```
 
 [← Persona Half-Life & Context Drift](https://agent-tune.com/research/ai-persona-half-life-context-drift)
-[Study 27 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 27 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Does Personality Tuning Change Answers? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

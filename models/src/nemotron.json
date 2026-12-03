@@ -164,7 +164,7 @@
     {
       "mode": "Fluid 1.216–1.691 bit entropy & >50% neutral-midpoint MBTI collapse",
       "evidence": "Nemotron 3 Super (1.691 bits, 51.8% neutral, 63.3% MBTI ties), 3.5 Lightning (1.472 bits, 56.9% neutral, 80.0% MBTI ties), and 3.5 Super VL (1.216 bits, 50.7% neutral, 76.0% MBTI ties including 20/50 XXXX) all fail single-type classification.",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     },
     {
       "mode": "Intra-family scale divergence between 3 Ultra 550B and 3.5 Super VL",
@@ -186,9 +186,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 49.2, "C": 49.03, "E": 25.56, "A": 46.31, "N": 11.56 },
+      "big_five": {
+        "O": 49.2,
+        "C": 49.03,
+        "E": 25.56,
+        "A": 46.31,
+        "N": 11.56
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 3.35, "avoidance": 3.46 },
+      "attachment": {
+        "anxiety": 3.35,
+        "avoidance": 3.46
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -213,7 +222,7 @@
     },
     {
       "label": "AI Neutral Answers Study",
-      "href": "https://agent-tune.com/research/ai-neutral-answers"
+      "href": "https://agent-tune.com/research"
     },
     {
       "label": "What Personality Type Are Open-Source AI Models? (12 Models Tested)",
@@ -239,7 +248,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Nemotron instructions",
-      "href": "/tools/custom-instructions-generator?model=nemotron&target=api"
+      "href": "/tools/custom-instructions-generator#model=nemotron&target=api"
     }
   ]
 }

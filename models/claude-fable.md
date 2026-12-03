@@ -5,7 +5,7 @@ Model Personality Profile · Anthropic
 
 # Claude Fable personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-fable.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-fable.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior tests and Wave 1–4 stress probes to check how Fable acts under pressure.
 
@@ -202,7 +202,7 @@ Practical rules tailored to **Claude Fable**. Keep system instructions short (5�
 - Keep thinking/reasoning effort on minimal or low when you want concise prose rather than expanded explanation.
 - Put account-wide rules in Claude Settings -> Profile -> Personal preferences, workspace rules in Project Instructions, or /output-style in Claude Code (5 to 8 bullets).
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=claude-fable) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=claude-fable) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -501,7 +501,7 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 - [Peer: GPT Astra model profile](https://agent-tune.com/models/gpt-astra)
 - [Peer: Claude Opus model profile](https://agent-tune.com/models/claude-opus)
 - [Guide: Claude personality setup guide](https://agent-tune.com/guides/claude-personality)
-- [Tool: Customize Claude Fable instructions](https://agent-tune.com/tools/custom-instructions-generator?model=claude-fable&target=claude)
+- [Tool: Customize Claude Fable instructions](https://agent-tune.com/tools/custom-instructions-generator#model=claude-fable&target=claude)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

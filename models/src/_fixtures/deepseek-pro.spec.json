@@ -123,7 +123,7 @@
     {
       "kicker": "Tool",
       "label": "Customize DeepSeek instructions",
-      "href": "/tools/custom-instructions-generator?model=deepseek-pro&target=openrouter"
+      "href": "/tools/custom-instructions-generator#model=deepseek-pro&target=openrouter"
     }
   ]
 }

@@ -5,9 +5,7 @@ Empirical Model Directory · Fresh-Chat Testing
 
 # How 25 AI model families answer standard personality tests.
 
-We give each AI model the same personality questionnaires people take—dozens of times per version, in a fresh chat each time with no memory—plus direct behavior tests and practical tuning tips.
-
-**Quick answer:** Across 87 primary checkpoints in 25 model families (93 tested including 6 sparse runs under 20 valid replies), assistant survey warmth and Honesty-Humility cluster high while 16 of 25 families show too many axis ties for a clean four-letter MBTI headline—yet all 25 families lead with the direct answer in 3 of 3 behavior checks.
+We gave 25 AI model families (87 primary checkpoints; 93 tested) six standard personality questionnaires dozens of times per version—in fresh chats with no memory—plus direct behavior tests and practical tuning tips.
 
 25 / 25
 
@@ -32,27 +30,6 @@ Max 3
 Side-by-Side Tray
 
 Use Compare buttons or ?compare=slug1,slug2 URLs.
-
-## Explore by framework & lab (12 Atlas Studies).
-
-Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/research/ai-personality-rankings), dive into a single survey or AI lab, or put the findings straight into custom instructions.
-
-- [Atlas Overview: 25-Family Personality Rankings](https://agent-tune.com/research/ai-personality-rankings)
-- [Framework: AI MBTI Personalities](https://agent-tune.com/research/ai-mbti-personalities)
-- [Framework: AI Big Five Personalities](https://agent-tune.com/research/ai-big-five-personalities)
-- [Framework: AI Enneagram Personalities](https://agent-tune.com/research/ai-enneagram-personalities)
-- [Framework: AI DISC Personalities](https://agent-tune.com/research/ai-disc-personalities)
-- [Framework: AI Attachment Styles](https://agent-tune.com/research/ai-attachment-styles)
-- [Framework: AI HEXACO Personalities](https://agent-tune.com/research/ai-hexaco-personalities)
-- [Lab Rollup: What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-- [Lab Rollup: What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-- [Lab Rollup: What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
-- [Lab Rollup: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-- [Lab Rollup: Open-Source Model Personalities](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-- [Free Tool: Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
-- [Templates: 43 Personality Templates](https://agent-tune.com/library/)
-- [Setup: 54 App & Agent Guides](https://agent-tune.com/guides/)
-- [Reference: AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary)
 
 ## Filter & compare model families.
 
@@ -394,6 +371,27 @@ Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/
 
 [Open profile →](https://agent-tune.com/models/qwen-max)
 Compare
+
+## Explore by framework & lab (12 Atlas Studies).
+
+Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/research/ai-personality-rankings), dive into a single survey or AI lab, or put the findings straight into custom instructions.
+
+- [Atlas Overview: 25-Family Personality Rankings](https://agent-tune.com/research/ai-personality-rankings)
+- [Framework: AI MBTI Personalities](https://agent-tune.com/research/ai-mbti-personalities)
+- [Framework: AI Big Five Personalities](https://agent-tune.com/research/ai-big-five-personalities)
+- [Framework: AI Enneagram Personalities](https://agent-tune.com/research/ai-enneagram-personalities)
+- [Framework: AI DISC Personalities](https://agent-tune.com/research/ai-disc-personalities)
+- [Framework: AI Attachment Styles](https://agent-tune.com/research/ai-attachment-styles)
+- [Framework: AI HEXACO Personalities](https://agent-tune.com/research/ai-hexaco-personalities)
+- [Lab Rollup: What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
+- [Lab Rollup: What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
+- [Lab Rollup: What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
+- [Lab Rollup: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
+- [Lab Rollup: Open-Source Model Personalities](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+- [Free Tool: Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
+- [Templates: 68 Roles & Tuning Templates](https://agent-tune.com/library/)
+- [Setup: 39 App & Agent Guides](https://agent-tune.com/guides/)
+- [2-Min Quiz: Which AI Model Matches You?](https://agent-tune.com/tests/which-ai-matches-you)
 
 ## Published snapshot matrix.
 

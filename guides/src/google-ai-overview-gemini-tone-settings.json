@@ -1,57 +1,65 @@
 {
   "slug": "google-ai-overview-gemini-tone-settings",
   "published": "2026-11-11",
-  "updated": "2026-11-23",
-  "title": "Can You Change Google AI Overview Personality? (Gem Fix)",
-  "description": "No—Google Search AI Overviews have no permanent tone box. Steer Search AI Mode follow-ups or download our No-Fluff Search Brief Gem (with Gemini 4 data).",
+  "updated": "2026-12-03",
+  "title": "How to Change Google AI Overview Personality (3 Workarounds)",
+  "description": "Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Custom Gems.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
   "pill": "Guide · Google & Gemini",
-  "h1": "Can you change Google AI Overview's personality? What works (and what requires Gemini).",
-  "dek": "Google Search AI Overviews don't take a persistent system prompt—but AI Mode follow-ups, Gemini Saved Info, Gems, and GEMINI.md do.",
-  "lede": "Google Search AI Overviews are generated on the fly for single queries, so Google does not offer a persistent custom-instructions box on the search results page. However, you <strong>can</strong> steer follow-ups in Search AI Mode and save permanent tone rules inside Google Gemini (via Saved info, Gems, or <code>GEMINI.md</code>).",
-  "answer": "No—Google Search does not have a permanent personality setting for automatic AI Overviews. You can steer one search by adding format words ('in 3 bullets, no intro') or asking a follow-up in Search AI Mode. For permanent tone and directness rules across sessions, save them in Google Gemini under Settings → Saved info, inside a custom Gem, or in ~/.gemini/GEMINI.md.",
+  "h1": "How to change Google AI Overview's personality (and 3 workarounds that actually stick).",
+  "dek": "Automatic Search AI Overviews ignore account tone settings—here is how to steer Search AI Mode, Gemini Personal Intelligence, and Custom Gems instead.",
+  "lede": "Google Search AI Overviews are generated on the fly per query and do not read a saved personality prompt. Still, you have three clean ways to control how Google’s AI answers you: query format cues in Search, follow-up steering in <strong>Search AI Mode</strong>, and permanent rules inside <strong>Gemini</strong> (Personal Intelligence, Custom Gems, or <code>GEMINI.md</code>).",
+  "answer": "Automatic Google Search AI Overviews have no permanent personality box—steer a single search by adding format cues ('in 3 bullets, no intro') or following up in Search AI Mode. For permanent tone rules, open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) or build a dedicated Search Brief Gem.",
   "sections": [
     {
+      "id": "google-four-ai-surfaces",
       "h2": "What you can (and can't) control across Google's four AI surfaces.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Google AI surface</th><th scope=\"col\">Persistent personality setting?</th><th scope=\"col\">What actually works today</th></tr></thead><tbody><tr><th scope=\"row\">Google Search <strong>AI Overviews</strong></th><td>No saved tone or system prompt.</td><td>Add format constraints to your search query (e.g., <code>postgres vacuum tuning tradeoff table</code>) or click the <strong>Web</strong> tab for raw links.</td></tr><tr><th scope=\"row\">Google Search <strong>AI Mode</strong></th><td>Session-level follow-ups only.</td><td>In the AI Mode follow-up bar, state your rule once: <em>\"Skip beginner definitions; answer in concise technical prose with primary sources.\"</em></td></tr><tr><th scope=\"row\"><strong>Gemini</strong> app &amp; <code>gemini.google.com</code></th><td><strong>Yes — Saved info &amp; Gems.</strong></td><td>Save account-wide response rules in <strong>Settings → Saved info</strong>, or build specialist personas as reusable <strong>Gems</strong> (<a href=\"/guides/gemini-personality\">full Gemini setup guide</a>).</td></tr><tr><th scope=\"row\"><strong>Gemini CLI</strong> &amp; Code Assist</th><td><strong>Yes — <code>GEMINI.md</code>.</strong></td><td>Store global communication rules in <code>~/.gemini/GEMINI.md</code> and repo rules in project <code>GEMINI.md</code> (<a href=\"/guides/cursor-rules-copilot-gemini-md\">file convention guide</a>).</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Google AI surface</th><th scope=\"col\">Persistent personality setting?</th><th scope=\"col\">What actually works today</th></tr></thead><tbody><tr><th scope=\"row\">Google Search <strong>AI Overviews</strong></th><td>No saved tone or system prompt</td><td>Add format cues in the search box (e.g., <code>postgres vacuum tradeoff table</code>) or tap the <strong>Web</strong> tab for raw links</td></tr><tr><th scope=\"row\">Google Search <strong>AI Mode</strong></th><td>Session-level follow-ups only</td><td>In the AI Mode follow-up bar, state your rule once: <em>\"Skip beginner definitions; reply in concise technical prose with primary sources.\"</em></td></tr><tr><th scope=\"row\"><strong>Gemini</strong> app &amp; <code>gemini.google.com</code></th><td><strong>Yes — Instructions for Gemini &amp; Gems</strong></td><td>Save global rules under <strong>Settings &amp; help → Personal Intelligence → Instructions for Gemini</strong> (formerly <em>Saved info</em>), or create a reusable <strong>Gem</strong> (<a href=\"/guides/gemini-personality\">full Gemini guide →</a>)</td></tr><tr><th scope=\"row\"><strong>Gemini CLI</strong> &amp; Code Assist</th><td><strong>Yes — <code>GEMINI.md</code></strong></td><td>Save global tone rules in <code>~/.gemini/GEMINI.md</code> and repo rules in project <code>GEMINI.md</code></td></tr></tbody></table></div>"
     },
     {
-      "h2": "Why Gemini's default voice feels formal and structured (and the fine print).",
-      "html": "<p>Google’s Search and Gemini models share a tidy, textbook-like default style: organized headings, cautious caveats, and bulleted summaries. In our November 2026 OpenRouter study (<strong>n=100 fresh sessions each</strong>; <a href=\"/research/what-personality-type-is-gemini\">full Gemini 4 study →</a>), <strong>Gemini 4 Neon</strong> and <strong>Gemini 4 Argon</strong> scored:</p><ul><li><strong>Conscientiousness near the scale ceiling:</strong> <code>49.32/50</code> (Neon) and <code>49.04/50</code> (Argon), with <strong>Neuroticism at the exact floor of <code>10.00/50</code></strong>.</li><li><strong>MBTI &amp; Enneagram:</strong> Neon tested as <code>82 INTJ / 18 ISTJ</code> (Enneagram Type 1 Perfectionist), while Argon tested as <code>66 ISTJ / 34 INTJ</code> (<code>91/100</code> Type 5w6).</li><li><strong>Agreeableness:</strong> <code>43.66–44.16/50</code>, with <code>100/100</code> Secure Attachment.</li></ul><p>That ultra-conscientious profile explains why default summaries read like textbooks unless you constrain length and formatting inside a <a href=\"/guides/gemini-gems-system-instructions-templates#2-no-fluff-search-brief-gem\">No-Fluff Search Brief Gem</a>.</p>"
+      "id": "no-fluff-search-brief-gem",
+      "h2": "Workaround 1: Build a 'No-Fluff Search Brief' Gem in 60 seconds.",
+      "html": "<p>When you want Google-grounded web answers without AI Overview padding, open <code>gemini.google.com</code> → <strong>Explore Gems → New Gem</strong>, name it <em>Research Brief</em>, and paste:</p><div class=\"guide-snippet\">Role: Primary-source research analyst.\n\nRules:\n1. Open with a 2-sentence answer to my question—no preamble.\n2. Group supporting evidence into Verified Facts (with source names/dates) vs. Open Uncertainties.\n3. Never pad answers with generic disclaimers ('consult a professional', 'it depends on your needs') unless a specific safety risk applies.\n4. End with the single highest-value follow-up check if data is incomplete.</div><p>Or download the starter <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>No-Fluff Search Brief Gem (.md)</a> and browse <a href=\"/guides/gemini-gems-system-instructions-templates\">20 Gemini Gems &amp; Saved Info templates →</a></p>"
     },
     {
-      "h2": "Move recurring research from AI Overviews to Gemini Saved Info.",
-      "html": "<p>For technical, financial, or analytical questions, set up <strong>Saved info</strong> once at <code>gemini.google.com</code> (or in the Gemini mobile app under <strong>Profile → Settings → Saved info</strong>):</p><ol><li>Open <strong>Gemini → Profile → Settings → Saved info</strong>.</li><li>Click <strong>Add</strong> and paste the compact block below.</li><li>Ask a real technical question and check that sentence one states the direct answer.</li></ol><div class=\"guide-snippet\" data-tuning-prompt>When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.</div>"
+      "id": "gemini-personal-intelligence-rules",
+      "h2": "Workaround 2: Set permanent tone rules in Personal Intelligence.",
+      "html": "<p>For everyday lookups in Gemini web or mobile, save one concise block under <strong>Settings &amp; help → Personal Intelligence → Instructions for Gemini</strong> (labeled <em>Saved info</em> on older builds):</p><div class=\"guide-snippet\" data-tuning-prompt>When answering me: lead with the direct answer or conclusion in sentence one. Assume technical familiarity and skip introductory definitions unless I ask. Default to concise prose; use tables only when comparing 3+ options. Separate verified primary-source facts from inference, flag material uncertainty explicitly, and push back if my premise has a flaw.</div>"
     },
     {
-      "h2": "Build a 'No-Fluff Search Brief' Gem in 60 seconds.",
-      "html": "<p>When you want Google-grounded web research without changing your everyday Gemini tone, create a dedicated <strong>Gem</strong> (<strong>Gem manager → New Gem</strong>) named <em>Research Brief</em> and paste:</p><div class=\"guide-snippet\">Role: Primary-source research analyst.\n\nRules:\n1. Open with a 2-sentence answer to my question—no preamble.\n2. Group supporting evidence into Verified Facts (with source names/dates) vs. Open Uncertainties.\n3. Never pad answers with generic advice ('consult a professional', 'it depends on your needs') unless a specific safety risk applies.\n4. End with the single highest-value follow-up check if data is incomplete.<p>Or download the starter <a href=\"/resources/gemini/gem-no-fluff-search-brief.md\" download>No-Fluff Search Brief Gem (.md)</a> and browse <a href=\"/guides/gemini-gems-system-instructions-templates\">16+ more Gemini Gems &amp; Saved Info templates →</a></p></div>"
+      "id": "why-google-ai-feels-formal",
+      "h2": "Why Google's AI defaults to textbook prose (benchmark data).",
+      "html": "<p>In our November 2026 blind OpenRouter study (<strong>n = 100 fresh sessions each</strong>; <a href=\"/research/what-personality-type-is-gemini\">full Gemini study →</a>), <strong>Gemini 4 Neon</strong> and <strong>Gemini 4 Argon</strong> scored near the ceiling on Conscientiousness (<code>49.32/50</code> and <code>49.04/50</code>) and sat at the exact floor on Neuroticism (<code>10.00/50</code>), testing as <code>82 INTJ / 18 ISTJ</code> (Neon) and <code>66 ISTJ / 34 INTJ</code> (Argon) with Agreeableness at <code>43.7–44.2/50</code>. That ultra-orderly baseline explains why untuned summaries default to cautious headings and bullet walls unless constrained.</p>"
     }
   ],
   "faq": [
     {
       "q": "Can I change the personality or tone of Google Search AI Overviews?",
-      "a": "Not permanently. Google Search does not provide a saved custom-instructions or persona setting for automatic AI Overviews. You can steer an individual query with format keywords, ask a follow-up in Google Search AI Mode, or use Gemini Saved info for persistent tone rules."
+      "a": "Not permanently inside automatic Search AI Overviews. You can steer an individual search with format keywords, follow up inside Google Search AI Mode, or save permanent rules inside Gemini Personal Intelligence or a custom Gem."
     },
     {
-      "q": "Where do I set permanent tone preferences in Google Gemini?",
-      "a": "On gemini.google.com or the Gemini mobile app, open your Profile or Settings menu and select Saved info to add account-wide response rules, or create a reusable Gem in Gem manager."
+      "q": "Where do I set permanent tone rules in Google Gemini?",
+      "a": "On gemini.google.com or the Gemini mobile app, open Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) for account-wide rules, or Explore Gems → New Gem for a dedicated search persona."
     },
     {
-      "q": "How do I make Gemini stop writing long introductions and bulleted walls?",
-      "a": "Add two explicit lines to Gemini Saved info: 'Lead with the direct answer in the first sentence with no preamble' and 'Default to plain paragraphs; use bullet lists or tables only when comparing 3 or more items.'"
+      "q": "How do I stop Gemini from writing long intros and bullet walls?",
+      "a": "Add two concrete lines under Instructions for Gemini: 'Lead with the direct answer in sentence one with no preamble' and 'Default to plain paragraphs; use lists or tables only when comparing 3+ items.'"
     },
     {
-      "q": "Does Gemini CLI read Saved info from the Gemini web app?",
-      "a": "No. Gemini CLI is configured locally via Markdown files—put personal communication rules in ~/.gemini/GEMINI.md and repository conventions in your project's GEMINI.md."
+      "q": "Does Gemini CLI read Personal Intelligence / Saved info from the web app?",
+      "a": "No. Gemini CLI reads local Markdown files—put personal tone in ~/.gemini/GEMINI.md and team rules in your project's root GEMINI.md."
     }
   ],
   "changelog": [
     {
+      "date": "2026-12-03",
+      "note": "Fixed nested paragraph inside the Search Brief Gem snippet, updated Personal Intelligence menu paths, and put workarounds first."
+    },
+    {
       "date": "2026-11-11",
-      "note": "Published comparing Google Search AI Overviews, Search AI Mode, Gemini Saved info, Gems, and GEMINI.md."
+      "note": "First published comparing Google Search AI Overviews, Search AI Mode, Gemini Saved info, Gems, and GEMINI.md."
     }
   ],
   "sources": [
@@ -60,7 +68,7 @@
       "href": "https://support.google.com/websearch/answer/14901683"
     },
     {
-      "label": "Google Gemini Help: Ask Gemini to remember things about you (Saved info)",
+      "label": "Google Gemini Help: Personal Intelligence & Saved info",
       "href": "https://support.google.com/gemini/answer/15637730"
     },
     {
@@ -71,36 +79,26 @@
   "related": [
     {
       "kicker": "Guide",
-      "label": "How to give Google Gemini a personality (Saved info, Gems & GEMINI.md)",
+      "label": "How to change Gemini's personality (Settings, Gems & Prompts)",
       "href": "/guides/gemini-personality"
     },
     {
+      "kicker": "20 Templates",
+      "label": "Gemini Gems & Saved Info templates (.md downloads)",
+      "href": "/guides/gemini-gems-system-instructions-templates"
+    },
+    {
+      "kicker": "Voice",
+      "label": "Google Gemini Live voices & Personal Intelligence sync fix",
+      "href": "/guides/gemini-live-voices-personal-intelligence"
+    },
+    {
       "kicker": "Research",
-      "label": "What personality type is Gemini? (INTJ, Type 1, DISC C data)",
+      "label": "What personality type is Gemini?",
       "href": "/research/what-personality-type-is-gemini"
     },
     {
-      "kicker": "Guide",
-      "label": "Cursor rules (.mdc), copilot-instructions.md, and GEMINI.md",
-      "href": "/guides/cursor-rules-copilot-gemini-md"
-    },
-    {
-      "kicker": "Free browser tool",
-      "label": "AI & Gemini Custom Instructions Generator",
-      "href": "/tools/custom-instructions-generator"
-    },
-    {
-      "kicker": "Guide",
-      "label": "AI style & verbosity controls: rules that beat adjectives",
-      "href": "/guides/ai-assistant-personality-tone-guidelines"
-    },
-    {
-      "kicker": "Guide & Builder",
-      "label": "NotebookLM custom instructions & Audio Overview prompts",
-      "href": "/guides/notebooklm-custom-instructions-audio-overview"
-    },
-    {
-      "kicker": "Guide",
+      "kicker": "Perplexity",
       "label": "Perplexity Spaces custom instructions & citation rules",
       "href": "/guides/perplexity-spaces-custom-instructions"
     }

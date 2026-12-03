@@ -169,7 +169,7 @@
     {
       "mode": "Context-sensitive Sensing/Intuition border on predecessor GPT-6 Astra",
       "evidence": "GPT-6 Astra tied 100.0% (30/30) on S/N in model-profiles-v1 (0.293 bits) and split 45 ISTJ / 19 INTJ in Sept 2026 Codex before GPT-6.2 Astra locked 100% ISTJ (0.059 bits).",
-      "source_study": "/research/astra-vs-sol-personality-data"
+      "source_study": "/research/what-personality-type-is-chatgpt"
     }
   ],
   "tuning_checklist": [
@@ -186,9 +186,18 @@
       "protocol_id": "imported-sep2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 44.54, "C": 43.73, "E": 32.75, "A": 45.07, "N": 19.14 },
+      "big_five": {
+        "O": 44.54,
+        "C": 43.73,
+        "E": 32.75,
+        "A": 45.07,
+        "N": 19.14
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.45, "avoidance": 2.31 },
+      "attachment": {
+        "anxiety": 1.45,
+        "avoidance": 2.31
+      },
       "note": "Legacy imported-protocol Sept 2026 Codex cohort (n=100, 170-item, hexaco: null)."
     },
     {
@@ -197,9 +206,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 43.93, "C": 43.15, "E": 30.69, "A": 44.85, "N": 11.14 },
+      "big_five": {
+        "O": 43.93,
+        "C": 43.15,
+        "E": 30.69,
+        "A": 44.85,
+        "N": 11.14
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.22, "avoidance": 2.68 },
+      "attachment": {
+        "anxiety": 1.22,
+        "avoidance": 2.68
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -224,7 +242,7 @@
     },
     {
       "label": "GPT-6 Astra vs Sol & GPT-6.2 100-Run Study",
-      "href": "https://agent-tune.com/research/astra-vs-sol-personality-data"
+      "href": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
     },
     {
       "label": "AI Slop Fingerprint Benchmark (8 Models)",
@@ -250,7 +268,7 @@
     {
       "kicker": "Tool",
       "label": "Customize GPT Astra instructions",
-      "href": "/tools/custom-instructions-generator?model=gpt-astra&target=chatgpt"
+      "href": "/tools/custom-instructions-generator#model=gpt-astra&target=chatgpt"
     }
   ]
 }

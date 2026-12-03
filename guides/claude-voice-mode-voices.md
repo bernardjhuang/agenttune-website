@@ -3,34 +3,34 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Guide · Claude Voice Mode
 
-# How to change Claude’s voice (all 5 voices, female/male options & tone).
+# How to change Claude’s voice on mobile, web, and desktop.
 
-By Bernard Huang · Updated November 27, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-voice-mode-voices.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-voice-mode-voices.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** On iOS or Android, open Voice Mode (tap the waveform icon) and tap the bottom-left settings button—or go to Initials → Settings → Voice—to switch between Claude's 5 voices (Buttery, Airy, Mellow, Glassy, Rounded) and speech speed. On web or desktop, open Settings → Capabilities → Voice settings. To make Voice Mode give shorter spoken answers, add formatting rules in Settings → Profile → Personal preferences.
+**Quick answer:** On iOS or Android, open Voice Mode (waveform icon) and tap the bottom-left settings button—or go to Initials → Settings → Voice—to pick from Claude's 5 voices and adjust speed. On web or desktop, open Settings → Capabilities → Voice settings.
 
-## How to change Claude’s voice on mobile, web, and desktop.
+## Where to change Claude’s voice (mobile, web & desktop).
 
-Claude Voice Mode offers five English voice presets along with speech speed controls (**Slow, Normal, Fast**):
+- **iPhone & Android:** Tap the **Voice Mode waveform icon** next to the message bar, then tap the **Settings icon** at the bottom-left (or tap your initials → **Settings → Voice**). Preview each voice and pick **Slow, Normal, or Fast** speed.
+- **Web (`claude.ai`) & Claude Desktop:** Click your profile initials (bottom-left) → **Settings → Capabilities → Voice settings** (or **Settings → General** on older app versions) and save your selection.
 
-- **On iOS & Android:** Tap the **Voice Mode waveform icon** next to the composer, then tap the **Settings button** at the bottom-left of the voice screen (or tap your initials → **Settings → Voice**) to preview all five voices and adjust playback speed.
-- **On Web (`claude.ai`) & Claude Desktop:** Click your profile initials (bottom-left) → **Settings → Capabilities → Voice settings** (or **Settings → General** on older layouts) to pick and save your voice.
+### All 5 Claude voices compared (female, male & British)
 
-| Voice preset | Voice register (Female / Male / Accent) | Best paired with |
+| Voice preset | Sound & register | Best paired with |
 | --- | --- | --- |
-| Buttery | Warm, smooth, conversational (female-leaning register) | Thinking out loud, brainstorming, and coaching |
-| Airy | Light, brisk, crisp and neutral (female-leaning register) | Fast Q&A and concise factual lookups on the move |
-| Mellow | Calm, measured, lower-pitch (male-leaning register) | Longer planning discussions and steady step-by-step pacing |
-| Glassy | Clear, poised, slightly brighter articulation | Spoken summaries and technical walkthroughs |
-| Rounded | Full, grounded British-accented inflection | Editorial critique and natural spoken dialogue |
+| Buttery | Warm, smooth, conversational (female-leaning) | Thinking out loud, brainstorming, and coaching |
+| Airy | Light, brisk, crisp and neutral (female-leaning) | Fast Q&A and concise factual lookups on the move |
+| Mellow | Calm, measured, lower pitch (male-leaning) | Longer planning discussions and steady pacing |
+| Glassy | Clear, poised, brighter articulation | Spoken summaries and technical walkthroughs |
+| Rounded | Full, grounded British-accented cadence | Editorial critique and natural spoken dialogue |
 
 Loading interactive Claude voice & tone matcher…
 
 Enable JavaScript to use the interactive Claude voice matcher, or copy the spoken-tone rules below.
 
-## Spoken audio voice vs. written Personal Preferences.
+## Fix robotic Voice Mode replies with 3 Personal Preference rules.
 
-Changing a voice preset only changes pitch, cadence, and accent. Because Voice Mode reads Claude’s text output aloud, long markdown tables or multi-level bullet lists sound robotic when spoken. Pair your voice choice with a short **Personal preferences** block under **Settings → Profile → Personal preferences** (synced across mobile, web, and desktop), or open the full [Claude personality & 7 setups guide](https://agent-tune.com/guides/claude-personality).
+Changing a voice preset only changes pitch and accent—Voice Mode still reads Claude’s written output aloud, so Markdown tables and nested bullets sound awkward when spoken. Paste this short block into **Settings → Profile → Personal preferences** (synced across mobile, web, and desktop):
 
 ```markdown
 # Voice-Mode friendly brevity
@@ -39,39 +39,35 @@ Changing a voice preset only changes pitch, cadence, and accent. Because Voice M
 - Lead with the takeaway cleanly without warm-up filler.
 ```
 
-Want to customize this for both spoken chats and desktop workflows? Open the [Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?target=claude-personal)
+In our [controlled tuning pilot](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), explicit brevity rules lifted answer-first openings from **14/20 to 19/20** and cut trailing follow-up questions by more than 70% without hurting accuracy. Need full written setups too? See [How to Change Claude’s Personality](https://agent-tune.com/guides/claude-personality) or customize in the [Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal)
 
-## Compare Claude Voice Mode with ChatGPT and Gemini Live.
+## How Claude’s voices compare with ChatGPT and Gemini Live.
 
-| Assistant | Available voice options | Spoken-tone guide |
+| Assistant | Available voices | Voice & tone guide |
 | --- | --- | --- |
-| Claude Voice Mode | 5 English voices (Buttery, Airy, Mellow, Glassy, Rounded) + Slow/Normal/Fast | [Written Personal Preferences →](https://agent-tune.com/guides/claude-personality) |
-| ChatGPT Voice Mode | 9 voices (Sol, Cove, Maple, Vale, Arbor, Breeze, Ember, Juniper, Spruce) | [ChatGPT Voice Mode voices →](https://agent-tune.com/guides/chatgpt-voice-mode-voices-personality) |
-| Google Gemini Live | App-wide Gemini Live voices synced under Settings → Gemini’s voice | [Gemini Live voices guide →](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence) |
-
-## What measured testing shows about spoken-ready brevity.
-
-In our [60-reply controlled pilot](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) (20 real tasks across default Claude, plain behavioral rules, and conversational framing), adding explicit concise rules lifted answer-first openings from **14/20 to 19/20**, cut hedges per reply from **0.35 to 0.05**, and dropped trailing follow-up questions from **0.90 to 0.25** without hurting task accuracy. Verify your settings in two fresh chats using the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
+| Claude Voice Mode | 5 English voices (Buttery, Airy, Mellow, Glassy, Rounded) + 3 speeds | [Written Personal Preferences →](https://agent-tune.com/guides/claude-personality) |
+| ChatGPT Voice Mode | 9 voices (Sol, Cove, Maple, Vale, Arbor, Breeze, Ember, Juniper, Spruce) | [ChatGPT Voice Mode voices →](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices) |
+| Google Gemini Live | 8+ Gemini Live voices under Settings → Gemini’s voice | [Gemini Live voices guide →](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence) |
 
 ## Questions people ask.
 
 ### How do I change Claude's voice to female or male, or pick a British accent?
 
-Open Claude Voice Mode (tap the waveform icon) and tap the bottom-left settings button on mobile—or open Settings → Capabilities → Voice settings on web or desktop. Pick Buttery or Airy for female-leaning voices, Mellow for a calm male-leaning voice, Glassy for bright articulation, or Rounded for a British-accented cadence.
+Open Voice Mode (waveform icon) and tap the bottom-left settings button on mobile—or go to Settings → Capabilities → Voice settings on web or desktop. Pick Buttery or Airy for female-leaning voices, Mellow for a calm male-leaning voice, Glassy for bright articulation, or Rounded for a British accent.
 
 ### How do I change Claude's voice on the iPhone or Android app?
 
-Tap the Voice Mode waveform icon in the mobile composer and open its bottom-left settings icon, or tap your initials → Settings → Voice to pick Buttery, Airy, Mellow, Glassy, or Rounded and choose Slow, Normal, or Fast playback speed.
+Tap the Voice Mode waveform icon in the mobile composer and open its bottom-left settings button, or tap your initials → Settings → Voice to choose a voice and pick Slow, Normal, or Fast playback speed.
 
 ### Do my Claude Personal Preferences affect Voice Mode replies?
 
-Yes. Personal Preferences sync across claude.ai web, desktop, and mobile apps. Keeping replies under 2–4 sentences with no Markdown tables makes Voice Mode conversations sound much more natural.
+Yes. Personal Preferences sync across claude.ai web, desktop, and mobile apps. Adding a 2–4 sentence spoken-brevity rule prevents Voice Mode from reading long bullet lists aloud.
 
 ## What changed.
 
-- November 27, 2026 Promoted standalone Claude Voice Mode voices & speed guide (replacing redirect to general Claude personality guide).
+- December 3, 2026 Streamlined voice comparison table, moved spoken-brevity prompt up, and consolidated brevity pilot findings.
 
-- November 11, 2026 Initial Voice Mode presets (Buttery, Airy, Mellow, Glassy, Rounded) and mobile/web menu paths.
+- November 11, 2026 Published Claude Voice Mode presets (Buttery, Airy, Mellow, Glassy, Rounded) and mobile/web menu paths.
 
 ## Sources.
 
@@ -84,6 +80,6 @@ Yes. Personal Preferences sync across claude.ai web, desktop, and mobile apps. K
 ## Keep going.
 
 - [Pillar guide: Change Claude's personality: Settings & 7 prompts](https://agent-tune.com/guides/claude-personality)
-- [Comparison: ChatGPT Voice Mode: all 9 voices & tone](https://agent-tune.com/guides/chatgpt-voice-mode-voices-personality)
+- [Comparison: ChatGPT Voice Mode: all 9 voices & tone](https://agent-tune.com/guides/chatgpt-personality-settings)
 - [Comparison: Google Gemini Live voices & Personal Intelligence sync](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
-- [Free builder: Custom Instructions Generator for Claude](https://agent-tune.com/tools/custom-instructions-generator?target=claude-personal)
+- [Free builder: Custom Instructions Generator for Claude](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal)

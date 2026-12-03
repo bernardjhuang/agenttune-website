@@ -5,7 +5,7 @@ Guide · DeepSeek
 
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** In the DeepSeek API, pass an XML-delimited block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste the same block as your opening session prompt on chat.deepseek.com. Keep reasoning models focused on output format and verification constraints rather than micromanaging their internal chain-of-thought steps.
 
@@ -100,13 +100,9 @@ We gave DeepSeek V4 Pro and DeepSeek V4.1 Flash our five personality surveys 100
 
 DeepSeek V4 Pro is a clear statistical outlier: lowest Agreeableness (32.4 vs 44.8 proprietary median) and lowest Extraversion (23.7), making it naturally more direct and less deferential.
 
-## Test and compare your DeepSeek system prompt locally.
+## Test your DeepSeek prompt before deploying.
 
-Want to build a custom tone block with sliders first, or verify that your DeepSeek prompt doesn’t contain contradictory rules?
-
-- Dial in exact warmth, brevity, and pushback rules in our [6-Slider AI Personality Tuner](https://agent-tune.com/tools/custom-instructions-generator).
-- Lint for conflicting constraints in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
-- Score baseline vs. tuned DeepSeek outputs blindly in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench).
+Build a custom rule block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator), lint for contradictions in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), and verify baseline vs. tuned replies side by side in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
 ## Questions people ask.
 
@@ -134,20 +130,17 @@ Yes. Open any profile in the AgentTune library or Custom Instructions Generator 
 
 - [DeepSeek API Documentation](https://api-docs.deepseek.com/)
 
-- [AgentTune Guide: AI Personality, Tone & Verbosity Guidelines](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
+- [AgentTune Guide: AI Personality, Tone & Verbosity Guidelines](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 
 - [AgentTune Tool: Blind Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench)
 
 ## Keep going.
 
-- [Reasoning Trace Audit: The Reasoning–Personality Phase Transition & CoT Channel Bleed Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-- [Entropy Forensics: Crystalline vs. Fluid AI Minds: Why DeepSeek Spans 1.499 Bits](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-- [OpenRouter Hub: 20 OpenRouter & Open-Source System Prompt Templates + Model Matcher](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-- [Research: What personality type are open-source AI models? (12 models × n=100)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-- [Tone Design: AI personality, tone & verbosity controls: 5 rules that beat adjectives](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
-- [Interactive Tuner: 6-Slider AI Personality Tuner → Portable System Prompt](https://agent-tune.com/tools/custom-instructions-generator)
 - [Model profile: DeepSeek Pro — baseline & tuning](https://agent-tune.com/models/deepseek-pro)
 - [Model profile: DeepSeek Flash — baseline & tuning](https://agent-tune.com/models/deepseek-flash)
+- [OpenRouter Hub: 20 OpenRouter & Open-Source System Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
+- [Research: What personality type are open-source AI models? (12 models)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+- [Entropy Forensics: Crystalline vs. Fluid AI Minds (DeepSeek 1.499 bits)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+- [Reasoning Audit: Reasoning–Personality Phase Transition & CoT Bleed](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 - [Atlas: All 25 AI model personality profiles](https://agent-tune.com/models/)
-- [Anti-Sycophancy: How to make AI push back and stop agreeing with you](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
-- [Free browser tool: Instruction A/B Test Bench — compare before & after](https://agent-tune.com/tools/instruction-test-bench)
+- [Tool: Instruction A/B Test Bench — compare before & after](https://agent-tune.com/tools/instruction-test-bench)

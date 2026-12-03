@@ -5,9 +5,9 @@ Guide · Gemini
 
 # Gemini Gems, Saved Info, and GEMINI.md templates.
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Open Gemini → Settings → Personal Intelligence to add 3–5 concise Saved Info rules globally, or Gem Manager → New Gem for specialized workflows. Pick any of the 4 downloadable starters or 16 Gem & GEMINI.md roles below.
+**Quick answer:** Open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) to add global rules, or Explore Gems → New Gem for specialized personas. Pick any of the 4 downloadable starters or 16 Gem & GEMINI.md roles below.
 
 ## Quick pick: Top Gemini Gems & Saved Info downloads.
 
@@ -19,7 +19,7 @@ By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-
 | Workspace GEMINI.md | `Gemini CLI / Code Assist` — repo discipline | [View file](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#4-workspace-gemini-md) · [Download .md](https://agent-tune.com/resources/gemini/gemini-md-workspace.md) |
 | 16 more Gems & Saved Info rules | Docs Synthesizer, Study Guide, SQL Tuner, Decision Brief & more | [Jump to 16 roles ↓](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#sixteen-more-gemini-gems-and-rules) |
 
-Also see [How to Change Gemini’s Personality](https://agent-tune.com/guides/gemini-personality), [Google AI Overview vs. Gemini Settings](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings), and [Gemini Live Voices & Personal Intelligence](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
+Also see [How to Change Gemini’s Personality](https://agent-tune.com/guides/gemini-personality), [Google AI Overview vs. Gemini Settings](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings), and [Gemini Live Voices & Sync Fix](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).
 
 ## 1. Saved Info Global Default (Personal Intelligence).
 
@@ -197,9 +197,9 @@ Ask three crisp reflective questions at most, compare actual completed outcomes 
 
 No. Google AI Overviews inside Search ignore your Gemini app Personal Intelligence rules and Custom Gems. Use a Custom Gem like the No-Fluff Search Brief Gem inside gemini.google.com when you want controlled formatting.
 
-### What is the difference between Saved Info and a Custom Gem?
+### What is the difference between Instructions for Gemini (Saved Info) and a Custom Gem?
 
-Saved Info (Personal Intelligence) applies globally across standard Gemini chats. Custom Gems are saved personas/workflows with longer structured system instructions that only run inside chats started with that Gem.
+Instructions for Gemini under Personal Intelligence (formerly Saved info) apply globally across standard Gemini chats. Custom Gems are saved personas and workflows with longer structured system instructions that only run inside chats started with that Gem.
 
 ## What changed.
 

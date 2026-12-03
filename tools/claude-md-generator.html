@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free CLAUDE.md Generator — No Signup · AgentTune</title>
-  <meta name="description" content="Generate a focused CLAUDE.md for Claude Code with Fable 5.1 or Opus 5.5. Three questions, one editable starter. Free, no signup." />
+  <meta name="description" content="Generate a focused CLAUDE.md for Claude Code (Opus, Sonnet, and Fable). Three questions, one editable starter. Free, local, no signup." />
 
   <meta property="og:title" content="Free CLAUDE.md generator" />
   <meta property="og:description" content="Three questions → a working CLAUDE.md starter for Claude Code. Free, in your browser, no signup." />
@@ -84,9 +84,8 @@
         <span class="pill" style="background: rgba(200,85,61,0.12); color: var(--accent-text, #a8482a);">Free tool · no signup</span>
         <h1 class="h-hero h-research-hero">Free CLAUDE.md generator.</h1>
         <p class="lede" style="margin-top: 16px; max-width: 720px;">
-          Answer three quick questions to build a clean <code>CLAUDE.md</code> starter for Claude Code (Opus 5.5 or Fable 5.1). Want real repo examples? Read our <a href="/guides/claude-code-personality">annotated CLAUDE.md guide</a>, or add communication rules with the <a href="/tools/custom-instructions-generator">custom instructions generator</a>.
+          Answer three quick questions to build a clean project <code>CLAUDE.md</code> starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our <a href="/guides/claude-code-personality">CLAUDE.md &amp; output styles guide</a>, or build personal tone rules in the <a href="/tools/custom-instructions-generator">custom instructions generator</a>.
         </p>
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Choose testing style, diff scope, and package policy to emit a concise project <code>CLAUDE.md</code> starter locally in your browser. Grounded in <a href="/models/">25 tested AI model profiles</a> and the <a href="/research/ai-personality-rankings">Personality Atlas</a>.</div>
       </section>
 
       <div class="tool-grid">
@@ -107,7 +106,7 @@
 
         <h2>Keep project rules separate from personal tone.</h2>
         <p>Project rules belong in <code>CLAUDE.md</code>. How Claude Code talks to you—like leading with the answer, skipping preamble, or pushing back on weak ideas—belongs in your personal <code>~/.claude/CLAUDE.md</code> or a Claude Code <strong>output style</strong> so you don't force your personal tone onto teammates.</p>
-        <p>See <a href="/guides/claude-code-personality">how to change Claude Code's personality</a> for all 43 ready-to-save output styles, check baseline traits in our <a href="/models/claude-opus">Claude Opus</a> and <a href="/models/claude-fable">Claude Fable</a> profiles, or compare all coding agents in our <a href="/guides/ai-coding-agent-rules-files-matrix">CLAUDE.md vs AGENTS.md vs .cursorrules matrix</a>.</p>
+        <p>See <a href="/guides/claude-code-personality">how to change Claude Code's personality</a> for all 43 ready-to-save output styles, check baseline traits in our <a href="/models/claude-opus">Claude Opus</a> and <a href="/models/claude-fable">Claude Fable</a> profiles (or <a href="/models/">all 25 model profiles</a> and the <a href="/research/ai-personality-rankings">Personality Atlas</a>), or compare all coding agents in our <a href="/guides/ai-coding-agent-rules-files-matrix">CLAUDE.md vs AGENTS.md vs .cursorrules matrix</a>.</p>
 
         <h2>The fine print: how Claude Code loads and merges files.</h2>
         <p>Claude Code checks four locations and combines what it finds:</p>
@@ -147,7 +146,7 @@ function md(){
  const testRule=tests==='strict'?'Write or update tests before implementation for bugs and non-trivial features. Verify the failing test before changing production code.':tests==='regression'?'For bugs, add a regression test that fails before implementation. For features, add targeted tests around changed behavior.':'Run the smallest useful verification for the risk level and report exactly what ran.';
  const scopeRule=scope==='minimal'?'Make the smallest correct change. Do not rewrite unrelated code, rename broadly, or reformat files unless asked.':scope==='current'?'Keep changes in the current file unless the user explicitly approves wider edits.':'Adjacent cleanup is allowed only when it directly reduces complexity and does not distract from the requested task.';
  const depRule=deps==='ask'?'Do not add npm, pip, brew, or system dependencies without asking first.':deps==='native'?'Prefer native APIs and existing project utilities before proposing third-party packages.':'Common dependencies are acceptable when they clearly reduce risk or complexity; explain the tradeoff first.';
- return `# Agent Instructions\n\nYou are working in a repository configured for Claude Code with Fable 5.1 or Opus 5.5. Follow the requested scope and output format, alongside these project rules.\n\n## Rules\n- ${testRule}\n- ${scopeRule}\n- ${depRule}\n- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.\n- For long tasks, share brief updates at meaningful checkpoints.\n- Never claim tests passed unless you actually ran them.\n- End with files changed, commands run, and remaining risks.\n\n<!-- Generated with agent-tune.com/tools/claude-md-generator -->`;
+ return `# Agent Instructions\n\nYou are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.\n\n## Rules\n- ${testRule}\n- ${scopeRule}\n- ${depRule}\n- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.\n- For long tasks, share brief updates at meaningful checkpoints.\n- Never claim tests passed unless you actually ran them.\n- End with files changed, commands run, and remaining risks.\n\n<!-- Generated with agent-tune.com/tools/claude-md-generator -->`;
 }
 function render(){document.getElementById('out').textContent=md();}
 document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));

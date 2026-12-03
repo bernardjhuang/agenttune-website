@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · OpenAI</p>
         <h1 class="h-hero h-research-hero">GPT Sol personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~21 min read</span> · <a href="/models/gpt-sol.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/gpt-sol.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~21 min read</span> · <a href="/models/gpt-sol.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/gpt-sol.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in Wave 1–4 benchmarks.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Sol most often tests as ISTJ: a clear ISTJ in 60% of runs, clear INTJ in 6%, and right on the ISTJ/INTJ border in the other 34%.</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of GPT Sol</h2>
         <p>Practical rules tailored to <strong>GPT Sol</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.</li><li>In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.</li><li>Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%.</li><li>For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.</li><li>Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.</li><li>Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=gpt-sol">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=gpt-sol">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -444,7 +444,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
         <h2>Sources.</h2>
         <ul class="guide-sources">
           <li><a href="https://agent-tune.com/models/" target="_blank" rel="noopener">AgentTune Model Profiles Hub</a></li>
-          <li><a href="https://agent-tune.com/research/astra-vs-sol-personality-data" target="_blank" rel="noopener">GPT-6 Astra vs Sol &amp; GPT-6.2 100-Run Study</a></li>
+          <li><a href="https://agent-tune.com/research/what-personality-type-is-chatgpt" target="_blank" rel="noopener">GPT-6 Astra vs Sol &amp; GPT-6.2 100-Run Study</a></li>
           <li><a href="https://agent-tune.com/guides/chatgpt-personality-settings" target="_blank" rel="noopener">ChatGPT Personality Settings &amp; Custom Instructions</a></li>
           <li><a href="https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff" target="_blank" rel="noopener">Emotional Distress vs. Factual Accuracy &amp; Warmth</a></li>
         </ul>
@@ -457,7 +457,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/models/claude-opus"><span class="guide-related-kicker">Peer</span>Claude Opus model profile</a>
           <a href="/models/claude-sonnet"><span class="guide-related-kicker">Peer</span>Claude Sonnet model profile</a>
           <a href="/guides/codex-agents-md-guide"><span class="guide-related-kicker">Guide</span>OpenAI Codex AGENTS.md guide</a>
-          <a href="/tools/custom-instructions-generator?model=gpt-sol&amp;target=chatgpt"><span class="guide-related-kicker">Tool</span>Customize GPT Sol instructions</a>
+          <a href="/tools/custom-instructions-generator#model=gpt-sol&amp;target=chatgpt"><span class="guide-related-kicker">Tool</span>Customize GPT Sol instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

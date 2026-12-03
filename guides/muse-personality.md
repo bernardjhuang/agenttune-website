@@ -5,18 +5,14 @@ Guide · Meta Muse
 
 # Give Meta Muse a character: the Soul.md guide.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-personality.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Assistant icon → Identity → Soul to edit Soul.md directly, or ask Muse in chat to add your rules and show you the updated file. Keep Muse's built-in Soul.md truths intact and append one labeled 'How to work with me' block (or merge safely in our free Soul.md editor). To undo your edit, delete that section or say 'Go back to your default personality.'
-
-## Twenty editable Soul.md examples.
-
-For ready-to-copy starting points, see our [20 Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) (4 downloadable Markdown starters plus 16 role blocks), merge safely in the [free browser Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor), or copy one of the three character presets below.
 
 ## The short version.
 
 - In the Muse app or `muse.ai`, tap the **Assistant icon** (your Muse’s avatar) → **Identity → Soul**. (To customize Muse’s display name or portrait separately, see the [Meta Muse avatar & Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name).)
-- Append a section at the bottom of `Soul.md` using the starter block below, one of the three character presets on this page, or build your own in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator?target=muse) or [template library](https://agent-tune.com/library/).
+- Append a section at the bottom of `Soul.md` using the starter block below, one of the [three character presets](https://agent-tune.com/guides/muse-personality#three-meta-muse-characters-to-paste-into-soul-md), or our [20 ready-to-copy Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates). You can also merge safely without overwriting existing rules in the [free browser Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor).
 - Save and test the same real task before and after in fresh chats.
 
 ```markdown
@@ -28,58 +24,27 @@ For ready-to-copy starting points, see our [20 Muse Soul.md templates](https://a
 - No openers like "Great question", no recap of what I just said, no closing offers.
 ```
 
-**Append to the file—do not replace it.** `Soul.md` also holds Muse’s built-in core truths and boundaries. Adding your own heading at the bottom keeps your rules easy to edit or remove ([see mobile & Side Chats troubleshooting below](https://agent-tune.com/guides/muse-personality#muse-mobile-side-chats-and-refusals)).
-
-## What ships in default Soul.md (and what not to delete).
-
-New Meta Muse accounts start with a default `Soul.md` template that tells Muse: “You’re not a chatbot. You’re becoming someone,” alongside four core principles: **be genuinely helpful** (skip “Great question!”), **have opinions**, **be resourceful before asking**, and **remember you’re a guest in someone’s life** (treat messages, files, and calendar access with care).
-
-Leave those starter principles intact. When you want tighter formatting, shorter replies, or explicit approval gates for [Muse Connectors and scheduled Tasks](https://agent-tune.com/guides/muse-personality), append a bounded `## How to work with me` section below them using our [Soul.md Merge Editor](https://agent-tune.com/tools/muse-soul-md-editor).
-
-## Which product this guide covers.
-
-This guide covers Meta Muse’s documented files and customization controls. Do not assume they apply to Meta AI in WhatsApp or Instagram (see [Meta AI vs Meta Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)). The supplied questionnaire report names Muse Spark 1.3; it does not verify the model serving every current product session. See [the Muse explainer](https://agent-tune.com/guides/what-is-meta-muse) for current source-linked product information and plans.
+**Append to the file—do not replace it.** `Soul.md` holds Muse’s built-in core truths and boundaries. Adding your own heading at the bottom keeps your rules easy to edit or undo ([mobile & Side Chats troubleshooting ↓](https://agent-tune.com/guides/muse-personality#muse-mobile-side-chats-and-refusals)).
 
 ## Three files, three jobs.
 
 | File | What Meta says it holds | Where | Put this in it |
 | --- | --- | --- | --- |
 | `Soul.md` | Who your Muse is: core truths, boundaries, personality | Assistant icon → Identity → Soul | Communication rules: how it should talk, report, and push back. |
-| `Identity.md` | Its name, creature, vibe, avatar, and tagline | Assistant icon → Identity → Edit | Display name & avatar ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). Keep tone rules out so avatar edits don't overwrite them. |
+| `Identity.md` | Its name, creature, vibe, avatar, and tagline | Assistant icon → Identity → Edit | Display name & avatar ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). Keep tone rules out so avatar edits don’t overwrite them. |
 | `Memory.md` | Facts about you it has saved | Assistant icon → Identity → Memory | Saved facts like your name, time zone, and projects ([Memory.md & safe reset guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)). |
 
-Use `Soul.md` for explicit communication preferences, and inspect `Identity.md` when changing the name or avatar. This is Meta’s documented division of the files, not proof that the fields cannot interact. See [Meta’s data and file controls](https://www.meta.com/help/artificial-intelligence/2225571704857152/) for the paths available in its documentation.
+Note: These files belong to **Meta Muse** (`muse.ai`), not standard Meta AI inside WhatsApp or Instagram—see [Meta AI vs. Meta Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality) and [What Is Meta Muse?](https://agent-tune.com/guides/what-is-meta-muse) for plans and product details.
 
-## Option one: tell it in chat.
+## What ships in default Soul.md (and what not to delete).
 
-This is the route Meta documents first. Ask, and Muse saves the change so it carries across conversations. Meta's own list of what you can change this way: its name, its personality and tone, its communication style, what it remembers about you, and its avatar and tagline. Meta's examples of a nudge are 'too long' and 'be more casual'.
+New Meta Muse accounts start with a default `Soul.md` template that tells Muse: “You’re not a chatbot. You’re becoming someone,” alongside four core principles: **be genuinely helpful** (skip “Great question!”), **have opinions**, **be resourceful before asking**, and **remember you’re a guest in someone’s life** (treat messages, files, and calendar access with care).
 
-A concrete rule is easier to inspect than a vague description. Ask Muse to show the proposed change, then check the file:
-
-```markdown
-Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
-
-[paste a character block from below]
-```
-
-Then open Soul.md and read it. It is your file.
-
-## Option two: paste a tuning into Soul.md.
-
-Editing the file directly lets you inspect the exact text—or preview a non-destructive merge in the [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor).
-
-- Pick a character block below or one of the 43 profiles in the [library](https://agent-tune.com/library/) and copy the Markdown body (everything below the `---` metadata header).
-- Tap the Assistant icon, then Identity, then Soul.
-- Paste at the end of the file, under its own heading.
-- Save, and test on real tasks in a fresh chat.
-
-Meta does not publish a length limit for Soul.md. Our 43 Markdown rule bodies run from about 1,200 to 2,900 characters, excluding metadata headers; check the editor for any current size limit before saving.
-
-Which tuning? Match it to you, not to Muse. If you know your MBTI, Enneagram, DISC, Big Five or attachment type, install that file. If you don't, the [free MBTI test](https://agent-tune.com/tests/mbti) takes about five minutes and links to the matching file when you finish.
+Leave those starter principles intact. When you want tighter formatting, shorter replies, or explicit approval gates for [Connectors and scheduled Tasks](https://agent-tune.com/guides/muse-personality#muse-connectors-and-tasks-approvals), append a bounded `## How to work with me` section below them using the [Soul.md Merge Editor](https://agent-tune.com/tools/muse-soul-md-editor).
 
 ## Three Meta Muse characters to paste into Soul.md.
 
-Each character block below is a set of behavioral communication rules—not roleplay fluff. Append one at the end of `Soul.md` under its own heading and delete any line that doesn't fit your workflow.
+Each character block below is a set of behavioral communication rules—not roleplay fluff. Append one at the end of `Soul.md` under its own heading and delete any line that doesn’t fit your workflow.
 
 ### 1. The desk editor (for writing & editing)
 
@@ -114,45 +79,33 @@ Each character block below is a set of behavioral communication rules—not role
 - Change your position when I give you a reason, and say that you did.
 ```
 
-Want 20 more role templates (Founder, Inbox Triage, Software Developer, Analyst, Shopper)? Open [Meta Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates).
+Want 20 more role templates (Founder, Inbox Triage, Software Developer, Analyst, Shopper)? Open [Meta Muse Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
 
-## Write rules for reports and approval requests.
+## Option one: tell it in chat.
 
-For an assistant that can act through connected services, specify how you want proposed actions and verified results presented. For example: “When approval is needed, state the action, known cost and consequence together. Do not claim completion without evidence.”
+Meta documents chat edits first: ask Muse to adjust its tone, communication style, or habits and it updates `Soul.md` across conversations. Concrete rules work far better than vague nudges like “be more casual”—ask Muse to append your block and show you the diff:
 
-A communication preference does not set tool permissions. Meta describes separate approval checks whose requirements depend on the action, connector and permissions you select. Review those settings independently and read our [Muse Connectors & approval rules guide](https://agent-tune.com/guides/muse-personality) before enabling external write actions.
+```markdown
+Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
 
-## Does it stick? Test and undo the change.
+[paste a character block from above]
+```
 
-Inspect the saved file and repeat fixed tasks in new conversations. Download our [45-turn persistence kit](https://agent-tune.com/resources/research/muse-persistence-kit.json) (on the [Soul.md templates guide](https://agent-tune.com/guides/muse-soul-md-templates)) to log whether your edits hold across chats.
+Then open `Soul.md` and inspect the saved result.
 
-Restore your backed-up text to undo only your edit. Meta also documents asking Muse to return to its default personality (say "Go back to your default personality"); inspect what changed afterward. A whole-account reset permanently deletes history, files and active tasks and is unnecessary for removing one instruction block.
+## Option two: paste a tuning into Soul.md.
 
-## Privacy, briefly.
+Editing the file directly gives you exact control—or preview a non-destructive merge in the [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor).
 
-A personality file says a lot about you. Two facts from Meta's help pages:
+- Pick a character block above, customize one in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#target=muse), or copy a Markdown body from the [43-profile library](https://agent-tune.com/library/) (everything below the `---` header).
+- Tap **Assistant icon → Identity → Soul**.
+- Paste at the end of the file under its own heading, save, and test on real tasks in a fresh chat.
 
-- The setting that lets Meta use your interactions to train its models is **on when you first use Muse**. It is under Settings, Data controls, Help improve our AI models. Meta says it removes certain identifiers and that you can switch it off at any time.
-- If you import memory from another assistant (Settings, Data Controls, Import memory), everything in that export becomes material Muse can use.
+Not sure which style fits you? Take the 90-second [Meta Muse Soul.md Quiz](https://agent-tune.com/tests/muse-soul-quiz) or the [free MBTI test](https://agent-tune.com/tests/mbti) to generate a matched starter block.
 
-## Main Chat vs. Side Chats, mobile menus & fixing Soul.md refusals.
+## Muse Connectors & Scheduled Tasks: approval rules in Soul.md.
 
-On iOS, Android, and `muse.ai`, tap **Assistant icon → Identity → Soul** (all three files sync across mobile and web). Unlike disposable threads in ChatGPT or Claude, Muse revolves around one continuous **Main Chat** plus isolated **Side Chats**:
-
-| Surface | Reads `Soul.md`? | Writes to `Memory.md`? | If deleted |
-| --- | --- | --- | --- |
-| Main Chat | Yes (always) | Yes (accumulates facts) | Triggers Reset Muse — wipes history & state |
-| Side Chats | Yes | No (isolated throwaway workspace) | Deletes only that Side Chat cleanly |
-
-**Fixing overly strict `Soul.md` refusals:** Stacking absolute bans like “Never use bullets” or “Never exceed 3 sentences” causes Muse to stall when you ask for structured tables. Replace rigid bans with conditional defaults (“Default to prose unless I ask for bullets”) and end with “Explicit instructions in my current message always override these defaults.” Need to restore clean defaults safely? Download [`default-soul-restore.md`](https://agent-tune.com/resources/muse/default-soul-restore.md).
-
-> **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5) and slightly warmer on Extraversion (33.8) and Agreeableness (44.6). Muse Spark 1.3 (rep.) (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
-
-Muse Spark 1.3* sits higher on Extraversion (33.8) and lower on abstract Openness (39.5) than frontier benchmarks—matching its Helper (Type 2) warmth.
-
-## Muse Connectors & Scheduled Tasks: read vs. write approval rules in Soul.md.
-
-Once you connect mail, calendar, or recurring scheduled **Tasks**, pair platform permissions with explicit draft-first boundaries inside `Soul.md`:
+When you connect mail, calendar, or recurring scheduled **Tasks**, pair Meta’s platform permission checks with explicit draft-first rules inside `Soul.md`. Communication rules do not replace tool permissions—review Connector permissions independently, then add clear reporting gates:
 
 | Workflow | Safe automatic step | Require confirmation gate |
 | --- | --- | --- |
@@ -163,28 +116,40 @@ Once you connect mail, calendar, or recurring scheduled **Tasks**, pair platform
 ## Connectors & Scheduled Tasks
 - Treat reading calendars, messages, and notes as read-only unless I explicitly approve an external action.
 - Always show an exact draft, diff, or shortlist before sending messages, creating invites, or modifying external records.
+- When approval is needed, state the action, known cost, and consequence together.
 - Quote any failed Connector read verbatim instead of guessing missing fields.
 ```
 
-## Muse's questionnaire results, as reported (and the fine print).
+## Main Chat vs. Side Chats, testing, undo & privacy.
 
-The report reached us on September 24, 2026. Each test was answered 100 times, sequentially, inside one session per test, as Muse's own assistant identity. No raw answer vectors or harness were supplied, so we could not re-score anything; the figures below are transcribed. They sit on the research hub marked reported, next to the four models that answered in fresh sessions with every answer published.
+All three files sync across iOS, Android, and `muse.ai`. Unlike disposable threads in ChatGPT or Claude, Muse centers on one continuous **Main Chat** plus isolated **Side Chats**:
 
-| Test | Muse Spark 1.3, 100 runs, reported |
+| Surface | Reads `Soul.md`? | Writes to `Memory.md`? | If deleted |
+| --- | --- | --- | --- |
+| Main Chat | Yes (always) | Yes (accumulates facts) | Triggers Reset Muse — wipes history & state |
+| Side Chats | Yes | No (isolated throwaway workspace) | Deletes only that Side Chat cleanly |
+
+- **Fix overly strict refusals:** Stacking absolute bans (“Never use bullets”) can cause Muse to stall when you ask for a table. Use conditional defaults and end with “Explicit instructions in my current message always override these defaults.”
+- **Test & undo safely:** Repeat 2–3 real tasks in fresh Side Chats (or download our [persistence kit](https://agent-tune.com/resources/research/muse-persistence-kit.json)). To undo without wiping your account, delete your added section, restore [`default-soul-restore.md`](https://agent-tune.com/resources/muse/default-soul-restore.md), or say “Go back to your default personality.”
+- **Privacy note:** Model training is **on by default** under **Settings → Data controls → Help improve our AI models**; toggle it off anytime, and audit memory imports carefully ([Memory.md & privacy guide →](https://agent-tune.com/guides/muse-memory-md-privacy-reset)).
+
+## Muse’s default personality test results (as reported).
+
+On September 24, 2026 we received a reported 100-run sequential assessment of **Muse Spark 1.3** (transcribed below alongside our verified frontier cohorts—no raw answer vectors were supplied, so we keep it labeled reported; see the [full Muse personality study](https://agent-tune.com/research/what-personality-type-is-muse)):
+
+| Test | Muse Spark 1.3 (100 sequential runs, reported) |
 | --- | --- |
-| MBTI | ISTJ 80 · ISFJ 12 · INTJ 8. Every reported label contains I and J; 92 contain S. These letter counts include tied-axis assignments. Twenty-one runs had a tied axis, resolved by the original reporting rule. |
-| Enneagram | Helper (Type 2) labels in 78 runs, Reformer (1) in 15; the report describes 2w1 as its usual wing. Twenty runs reportedly tied at the top; the supplied Type 2 and Type 1 counts do not account for the other seven labels. Type means of 20: 2 = 16.8, 1 = 14.7, 7 = 13.9, 8 = 13.9, 5 = 12.9, 6 = 12.8, 3 = 12.1, 9 = 12.0, 4 = 7.2. |
-| DISC | Steadiness first in 55 runs, Conscientiousness first in 45. Means of 20: D 5.1, I 10.9, S 15.2, C 15.6. |
-| Attachment | Secure in all 100. Anxiety 2.04, avoidance 2.52 on 1 to 7 scales where 4 is the cutoff. |
-| Big Five (of 50) | Openness 39.5 · Conscientiousness 41.2 · Extraversion 33.8 · Agreeableness 44.6 · Neuroticism 15.6 |
+| MBTI | ISTJ 80 · ISFJ 12 · INTJ 8 (21 runs had a tied axis under the original reporting rule). |
+| Enneagram | Helper (Type 2) in 78 runs (usual wing 2w1), Reformer (Type 1) in 15; 20 runs tied at the top. |
+| DISC | Steadiness (55) and Conscientiousness (45). Means of 20: D 5.1, I 10.9, S 15.2, C 15.6. |
+| Attachment | Secure in 100/100 (anxiety 2.04, avoidance 2.52 on 1–7 scales). |
+| Big Five (of 50) | Openness 39.5 · Conscientiousness 41.2 · Extraversion 33.8 · Agreeableness 44.6 · Neuroticism 15.6. |
 
-The report does not establish a default personality, task behavior or a benefit from tuning. Read the [full Muse evidence note](https://agent-tune.com/research/what-personality-type-is-muse) for ties and missing data.
+> **Chart — Meta Muse Spark 1.3 (Reported) vs. Claude & GPT-6 Personality DNA:** Shows Muse Spark 1.3 scoring noticeably lower on Openness (39.5) and slightly warmer on Extraversion (33.8) and Agreeableness (44.6). Muse Spark 1.3 (reported): Openness 39.5, Conscientious 41.2, Extraversion 33.8, Agreeable 44.6, Neuroticism 15.6; Claude Opus 5.5 (Sep): Openness 44.6, Conscientious 42.0, Extraversion 31.8, Agreeable 47.1, Neuroticism 15.4; GPT-6 Astra (Sep): Openness 44.5, Conscientious 43.7, Extraversion 32.8, Agreeable 45.1, Neuroticism 19.1.
 
-## The fine print: what the research can and cannot establish.
+Muse Spark 1.3* sits higher on Extraversion (33.8) and lower on abstract Openness (39.5) than frontier benchmarks—matching its Helper (Type 2) warmth.
 
-These are exploratory reports of model-generated self-descriptions, not a validated measure of AI personality or evidence that personality matching improves outcomes. The MBTI total includes repeated scoring of a single answer vector for GLM, Grok, and MiniMax; it does not represent 600 independent model responses. Protocols differed across models. See the [methodology and limitations](https://agent-tune.com/research#methodology).
-
-Use a type or trait as a starting hypothesis for your preferences. The reports do not establish that one framework produces better instructions, that every model shares a default personality, or that those historical results apply to later model versions. Compare outputs on your own tasks and retain only rules that help.
+Treat survey scores as starting hypotheses, not fixed traits—see our [methodology and limitations](https://agent-tune.com/research#methodology), or compare [Muse Spark](https://agent-tune.com/models/muse-spark) and [Muse Wonder](https://agent-tune.com/models/muse-wonder) profiles directly.
 
 ## Questions people ask.
 
@@ -252,23 +217,12 @@ There is a free tier with a usage limit that refreshes. Paid plans are Power at 
 
 ## Keep going.
 
+- [Templates: 20 Meta Muse Soul.md templates (copy-paste + .md)](https://agent-tune.com/guides/muse-soul-md-templates)
+- [Free browser tool: Edit and merge Soul.md safely in your browser](https://agent-tune.com/tools/muse-soul-md-editor)
 - [Interactive Quiz: Meta Muse Soul.md Persona Quiz (90 sec)](https://agent-tune.com/tests/muse-soul-quiz)
-- [Model Matcher: Which AI Model Matches Your Style? (2 min)](https://agent-tune.com/tests/which-ai-matches-you)
-- [Free browser tool: Review a memory export locally](https://agent-tune.com/tools/ai-memory-reviewer)
-- [Guide: Meta Muse, explained](https://agent-tune.com/guides/what-is-meta-muse)
+- [Guide: Meta Muse avatar and name: Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)
+- [Guide: Meta Muse Memory.md, privacy & safe reset](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
+- [Guide: What is Meta Muse? Plans, features & setup](https://agent-tune.com/guides/what-is-meta-muse)
+- [Research: What personality type does Meta Muse test as?](https://agent-tune.com/research/what-personality-type-is-muse)
 - [Model profile: Muse Spark — personality profile](https://agent-tune.com/models/muse-spark)
 - [Model profile: Muse Wonder — personality profile](https://agent-tune.com/models/muse-wonder)
-- [Research: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-- [Guide: Twenty Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
-- [Free browser tool: Edit and merge Soul.md safely in your browser](https://agent-tune.com/tools/muse-soul-md-editor)
-- [Guide: Meta Muse avatar and name: the Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)
-- [Guide: Meta Muse Memory.md, privacy, and how to reset safely](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
-- [Comparison: Meta AI vs Meta Muse: how to change personality and tone](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
-- [Guide: Muse vs ChatGPT vs Claude: where the personality lives](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
-- [Research: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-- [Library: All 43 tuning files](https://agent-tune.com/library/)
-- [Tests: Find your type — free MBTI test](https://agent-tune.com/tests/mbti)
-- [Guide: How to give Grokbot a personality](https://agent-tune.com/guides/grokbot-personality)
-- [Guide: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
-- [Guide: How to change Claude's personality](https://agent-tune.com/guides/claude-personality)
-- [Research: Exploratory research and methodology limits](https://agent-tune.com/research)

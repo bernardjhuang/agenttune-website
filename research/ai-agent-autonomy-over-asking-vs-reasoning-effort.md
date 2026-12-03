@@ -5,7 +5,7 @@ Agent Research · November 2026 · 240-Probe Study
 
 # Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 240 live tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro. Part 1 (192 probes) tests 4 autonomy styles across 6 safe and 6 destructive ops tasks; Part 2 (48 probes) tests minimal vs. high reasoning effort under strict 85/15 persona rules.
 
@@ -193,7 +193,7 @@ Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold
 ```
 
 [← AI Slop Fingerprint Benchmark](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[Study 23 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 23 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Prompt Syntax Wars →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

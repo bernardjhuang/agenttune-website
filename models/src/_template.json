@@ -114,7 +114,7 @@
     {
       "kicker": "Tool",
       "label": "Custom instructions generator",
-      "href": "/tools/custom-instructions-generator?model=example-family&target=anywhere"
+      "href": "/tools/custom-instructions-generator#model=example-family&target=anywhere"
     }
   ]
 }

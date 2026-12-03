@@ -5,9 +5,9 @@ Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples (Box 1 + Box 2).
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Open Settings → Personalization → Custom Instructions (on mobile: Settings → Customize ChatGPT). Put your role, tech stack, and goals in Box 1, and paste one of the sub-500-character role blocks below into Box 2 ('How would you like ChatGPT to respond?').
+**Quick answer:** Open Settings → Personalization → Custom Instructions (mobile: Settings → Customize ChatGPT). Put your role, stack, and goals in Box 1, and paste one of the sub-500-character blocks below into Box 2 ('How would you like ChatGPT to respond?').
 
 ## Quick pick: Flagship Box 1 + Box 2 pairs & .md downloads.
 
@@ -17,17 +17,15 @@ By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-
 | Senior Developer (Box 1 + Box 2) | Root cause, diffs & zero test hallucination | [Jump to prompt](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#software-developer) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-senior-dev.md) |
 | Skeptical Decision Analyst | Objections, denominators & anti-sycophancy | [Jump to prompt](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#founder) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-skeptical-analyst.md) |
 | Structured Study Coach | Intuition first + Socratic next-step checks | [Jump to prompt](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#student) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-study-coach.md) |
-| Customizing sliders & Projects | Build your own or isolate workspace rules | [Open Generator →](https://agent-tune.com/tools/custom-instructions-generator?preset=concise-analyst&target=chatgpt-custom) · [Project Templates →](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) |
+| Project-scoped workspaces | Separate domain rules without changing Box 2 | [Project Templates ↓](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters) · [Generator →](https://agent-tune.com/tools/custom-instructions-generator#preset=concise-analyst&target=chatgpt-custom) |
 
-## How to use them (Box 1 vs. Box 2).
+## How to paste, customize, and test (Box 1 vs. Box 2).
 
-- Open **Settings → Personalization → Custom Instructions** (web/desktop) or **Customize ChatGPT** (iOS/Android). Put your role and background in **Box 1** (What would you like ChatGPT to know about you?) and paste one response block below into **Box 2** (How would you like ChatGPT to respond?).
-- Customize inside our [Free Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) or click **Download .md** on any block below.
-- Open a fresh chat and test on a lookup, a planning task, and a flawed premise prompt.
+- Open **Settings → Personalization → Custom Instructions** (web/desktop) or **Customize ChatGPT** (iOS/Android). Put role and domain facts in **Box 1** and paste one response block below into **Box 2**.
+- Trim any rule that doesn't match your workflow, or combine a role block with a personality tuning—just run combined drafts through the [Instruction Checker](https://agent-tune.com/tools/instruction-checker) so conflicting rules don't cancel out.
+- Open a fresh chat and test on a real lookup, planning prompt, and flawed premise. See [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings) for how Base style presets and Voice Mode interact with Box 2.
 
-See [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings) for how Base Style presets interact with Box 2, and [16 ChatGPT Project Instructions Templates](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) for project-scoped rules.
-
-## The twenty blocks.
+## The twenty role blocks.
 
 ### Software developer
 
@@ -197,17 +195,9 @@ Lead with the answer or the recommendation, then the key reason. Keep simple ans
 
 **Pair with Box 1:** `I value direct, high-signal answers across coding, writing, and decisions. Do not optimize for politeness over clarity.` **Try this prompt:** "Is HTTP 204 always cached by browsers? Explain fast." **What to check:** Does it lead with the direct answer, drop the opener/closer fluff, and correct any false premise upfront?
 
-## Write preferences you can check.
-
-“Lead with the recommendation” or “ask one question when a missing fact changes the answer” gives you a concrete behavior to evaluate. Broad tone requests can also be useful. We have not established that adjectives fade after a fixed number of turns or that these rules reliably persist in every context.
-
-## Combining role and style.
-
-Combine a role template with a library preference only when both fit your work. Delete duplicates and conflicts, then compare responses with and without the combined instructions. A personality label does not validate a role match.
-
 ## ChatGPT Project Instructions templates (scoped per workspace).
 
-Keep everyday brevity global in Box 2, and paste domain schemas and file-grounding rules inside individual **ChatGPT Projects** (Project rules override conflicting global Custom Instructions cleanly):
+Keep everyday brevity global in Box 2, and put domain rubrics and file-grounding rules inside individual **ChatGPT Projects** (up to 8,000 characters; Project rules override conflicting global Custom Instructions inside that workspace):
 
 ### 1. Feature PRD & Spec Critic Project
 
@@ -236,49 +226,43 @@ Project Role: Edit against uploaded House Style docs or synthesize uploaded PDFs
 
 ## Questions people ask.
 
-### What should I write in custom instructions?
+### What should I write in ChatGPT Custom Instructions?
 
-Write specific preferences for structure, directness, questions and uncertainty. Pick a role block and edit the lines that do not fit.
+Put 1–2 lines about your role and stack in Box 1, and 5–7 checkable rules for openings, length, formatting, and pushback in Box 2. Start from a role block above and delete any line that doesn't fit.
 
-### What is the character limit?
+### What is the character limit for ChatGPT Custom Instructions?
 
-Use the limit shown in your app. These examples are short; the generator provides a conservative 1,500-character export budget.
+OpenAI caps each Custom Instructions box at 1,500 characters (while ChatGPT Projects and Custom GPTs accept up to 8,000 characters).
 
-### Do custom instructions apply to old chats?
+### Do custom instructions apply to existing chats?
 
-OpenAI says updates apply immediately to all chats, including existing chats. They affect subsequent responses; old messages are not rewritten.
+Updates apply to subsequent turns and all new chats—start a fresh thread when testing new rules so older turns don't anchor the previous style.
 
-### Are custom instructions the same as memory?
+### Are custom instructions the same as ChatGPT Memory?
 
-No. Instructions are explicit preferences you supply. Memory stores context and preferences across conversations; its visibility and controls depend on the product settings. Review saved information in those controls.
+No. Custom Instructions are standing rules you write and control; Memory stores facts ChatGPT remembers across threads. Keep formatting rules in Custom Instructions and facts in Memory.
 
-### Can I combine two blocks?
+### Can I combine two role or personality blocks?
 
-Yes. Remove conflicting rules and make clear which behavior applies to each task.
-
-### Were the role and personality pairings tested?
-
-No. They are editable editorial suggestions. Evaluate the instructions on tasks from your own work.
+Yes—cut overlapping lines and run the merged block through our Instruction Checker so opposing rules don't clash.
 
 ## What changed.
 
-- November 16, 2026 Added Box 1 vs Box 2 placement guidance, removed duplicate updated key, and linked the ChatGPT personality settings guide.
+- December 3, 2026 Fixed self-links to the Project Instructions section below, merged redundant filler sections, and updated tool links.
 
-- September 25, 2026 Clarified preference scope and removed universal field-limit claims; current setup controls vary by client.
-
-- September 25, 2026 First published, twenty roles.
+- September 25, 2026 First published with 20 role-based ChatGPT Custom Instructions blocks.
 
 ## Sources.
 
-- [OpenAI Help Center: custom instructions](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)
+- [OpenAI Help Center: Custom Instructions for ChatGPT](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)
 
-- [ChatGPT custom instructions by personality type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
+- [ChatGPT Custom Instructions by Personality Type (16 MBTI)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
 
 ## Keep going.
 
-- [Free browser tool: Build your own communication preferences](https://agent-tune.com/tools/communication-preferences-builder)
-- [Guide: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
-- [Tool: Free ChatGPT custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator)
-- [Guide: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
-- [ChatGPT Settings: How to change ChatGPT's personality (presets & traits)](https://agent-tune.com/guides/chatgpt-personality-settings)
+- [Tool: Free ChatGPT Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
+- [Tool: Instruction Checker (catch conflicting rules)](https://agent-tune.com/tools/instruction-checker)
+- [Settings: How to change ChatGPT's personality (presets & Voice Mode)](https://agent-tune.com/guides/chatgpt-personality-settings)
+- [16 MBTI: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
+- [Limits: Custom GPT & Project instructions (8,000-char template)](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 - [Research: What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)

@@ -120,5 +120,5 @@ test('inline scripts and structured data parse; every integration and quiz loads
     if (html.includes('src="/integrations.js"')) assert.ok(html.indexOf('src="/compact-tunings.js"') >= 0 && html.indexOf('src="/compact-tunings.js"') < html.indexOf('src="/integrations.js"'),file);
     if (html.includes('ATQuiz.transition')) assert.match(html,/src="\/quiz-utils\.js"/);
   }
-  assert.match(fs.readFileSync(ROOT+'/research/i-took-the-mbti-100-times.html','utf8'),/src="\/consent\.js"/);
+  assert.match(fs.readFileSync(ROOT+'/research/ai-mbti-personalities.html','utf8'),/src="\/consent\.js"/);
 });

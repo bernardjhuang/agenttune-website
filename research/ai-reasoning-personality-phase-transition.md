@@ -5,7 +5,7 @@ Within-Weights Causal · November 2026 · 216 Cells
 
 # Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We tested low, medium, and high thinking effort inside the same models across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Grok 4.7, and Qwen 3 235B (216 replies and 138 private thinking traces) to see how harder thinking changes reply length, directness, and private vs. public tone.
 
@@ -187,7 +187,7 @@ Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning eff
 ```
 
 [← Historical Evolution (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-[Study 18 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 18 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [The AI "Big One" & MTMM Audit →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

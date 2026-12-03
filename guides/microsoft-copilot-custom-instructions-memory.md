@@ -5,7 +5,7 @@ Guide · Microsoft Copilot
 
 # Microsoft Copilot custom instructions, Memory, and tone settings.
 
-By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** To set custom instructions in Microsoft Copilot, open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts separately under Personalization → Memory. Note that toggling Memory off only hides saved entries; delete old style items manually if they clash with your new instructions.
 
@@ -15,11 +15,11 @@ By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-
 | --- | --- | --- |
 | Microsoft Copilot Chat / M365 Copilot | Settings and more (…) → Chat settings → Personalization → Custom instructions | Applies to new Copilot chats on your Microsoft account or M365 tenant (if enabled by IT admin). |
 | Copilot Memory | Personalization → Memory (view, edit, delete, or toggle off) | Turning Memory off stops using memories in replies but does not auto-wipe existing items—delete stale entries manually. |
-| GitHub Copilot (VS Code / IDE) | `.github/copilot-instructions.md` & `.github/instructions/*.instructions.md` | Separate product from M365 Copilot; see our [GitHub Copilot rules guide](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md). |
+| GitHub Copilot (VS Code / IDE) | `.github/copilot-instructions.md` & `.github/instructions/*.instructions.md` | Separate product from M365 Copilot; see our [GitHub Copilot rules guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix). |
 
 ## Five copy-paste Microsoft Copilot custom instruction templates.
 
-Paste one block into **Personalization → Custom instructions**—or customize sliders live in our [6-Slider AI Personality Tuner](https://agent-tune.com/tools/custom-instructions-generator) (select the Microsoft Copilot export format):
+Paste one block into **Personalization → Custom instructions**—or customize your own block in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator):
 
 ### 1. Executive Brief (M365 emails, Teams & slide recaps)
 
@@ -98,13 +98,13 @@ Add three explicit lines to Custom instructions: 'Lead with the main ask in sent
 
 - [Microsoft Support: Personalize Microsoft Copilot with Memory and Custom Instructions](https://support.microsoft.com/copilot)
 
-- [AgentTune Guide: AI Personality, Tone & Verbosity Guidelines](https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines)
+- [AgentTune Guide: AI Personality, Tone & Verbosity Guidelines](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 
-- [AgentTune Guide: Cursor, GitHub Copilot & GEMINI.md Rules](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
+- [AgentTune Guide: Cursor, GitHub Copilot & GEMINI.md Rules](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
 ## Keep going.
 
-- [Interactive Tuner: 6-Slider AI Personality Tuner (includes Microsoft Copilot export)](https://agent-tune.com/tools/custom-instructions-generator)
-- [GitHub Copilot: GitHub Copilot (.github/copilot-instructions.md) & IDE rules](https://agent-tune.com/guides/cursor-rules-copilot-gemini-md)
-- [Memory Hygiene: How to audit & migrate AI memory without conflicting tone rules](https://agent-tune.com/guides/migrate-ai-memory-custom-instructions)
+- [Generator: Free Custom Instructions Generator (portable exports)](https://agent-tune.com/tools/custom-instructions-generator)
+- [GitHub Copilot: GitHub Copilot (.github/copilot-instructions.md) & IDE rules](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+- [Precedence: Why AI ignores custom instructions: precedence & overrides](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
 - [Notion AI: Notion AI custom instructions & workspace agent persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona)

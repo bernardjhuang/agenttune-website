@@ -10,7 +10,7 @@
   <meta property="og:description" content="Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks &amp; reuse prompts." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-20" />
-  <meta property="article:modified_time" content="2026-11-20" />
+  <meta property="article:modified_time" content="2026-12-03" />
   <meta property="og:url" content="https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NotebookLM custom instructions: steer Audio Overview hosts and source chat tone","description":"Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.","url":"https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview","datePublished":"2026-11-20","dateModified":"2026-11-20","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NotebookLM custom instructions: steer Audio Overview hosts and source chat tone","description":"Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.","url":"https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview","datePublished":"2026-11-20","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"NotebookLM custom instructions: steer Audio Overview hosts and source chat tone"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop NotebookLM Audio Overview hosts from doing generic small talk?","acceptedAnswer":{"@type":"Answer","text":"Click Customize before generating the Audio Overview and add an explicit opening rule: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.' "}},{"@type":"Question","name":"Can I see the custom instructions I used for an older NotebookLM Audio Overview?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the Studio panel menu next to a generated Audio Overview artifact to view the custom focus prompt used to create it, so you can reuse or refine the same framing on future notebooks."}},{"@type":"Question","name":"Do Google Gemini Personal Intelligence settings automatically apply inside NotebookLM?","acceptedAnswer":{"@type":"Answer","text":"NotebookLM uses its own notebook-scoped source grounding and Audio Overview Customize prompts rather than pulling your general Gemini Personal Intelligence tone rules automatically."}},{"@type":"Question","name":"Can NotebookLM Audio Overview focus on just one PDF in a multi-source notebook?","acceptedAnswer":{"@type":"Answer","text":"Yes. Uncheck the sources you want to exclude in the Sources panel, or explicitly name the target document and section inside the Audio Overview Customize prompt."}}]}</script>
 
@@ -73,14 +73,14 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide &amp; Builder · NotebookLM</p>
         <h1 class="h-hero h-research-hero">NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-20">November 20, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/notebooklm-custom-instructions-audio-overview.md">Markdown (.md)</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/notebooklm-custom-instructions-audio-overview.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
         
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> To customize a NotebookLM Audio Overview, open the Studio panel → Audio Overview → Customize and paste a 4-line directive naming the episode format, priority angle, audience level, and host banter limit. You can inspect and reuse the exact prompt tied to any saved audio file from the Studio panel menu later.</div>
       </section>
 
 
       <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator?model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="notebooklm-prompt-builder">Build your NotebookLM Audio Overview steering prompt.</h2>
@@ -136,7 +136,7 @@
         <ul class="guide-sources">
           <li><a href="https://support.google.com/notebooklm/" target="_blank" rel="noopener">Google NotebookLM Help Center</a></li>
           <li><a href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" target="_blank" rel="noopener">AgentTune Guide: Google Gemini Live Voices &amp; Personal Intelligence</a></li>
-          <li><a href="https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines" target="_blank" rel="noopener">AgentTune Guide: AI Personality, Tone &amp; Verbosity Guidelines</a></li>
+          <li><a href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" target="_blank" rel="noopener">AgentTune Guide: How to Give Your AI a Personality</a></li>
         </ul>
       </section>
 
@@ -144,10 +144,10 @@
       <section>
         <h2>Keep going.</h2>
         <div class="guide-related">
-          <a href="/guides/gemini-personality"><span class="guide-related-kicker">Gemini</span>How to change Google Gemini's personality (Personal Intelligence &amp; Gems)</a>
+          <a href="/guides/gemini-personality"><span class="guide-related-kicker">Gemini</span>How to change Google Gemini's personality (Settings, Gems &amp; Prompts)</a>
           <a href="/guides/gemini-live-voices-personal-intelligence"><span class="guide-related-kicker">Gemini Live</span>Google Gemini Live voices list &amp; Personal Intelligence sync fix</a>
           <a href="/guides/perplexity-spaces-custom-instructions"><span class="guide-related-kicker">Research AI</span>Perplexity Spaces custom instructions &amp; prompts</a>
-          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Interactive Tuner</span>6-Slider AI Personality Tuner → Copyable Prompt</a>
+          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Generator</span>Custom Instructions Generator → Copyable Prompt</a>
         </div>
       </section>
 

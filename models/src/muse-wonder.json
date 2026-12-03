@@ -151,7 +151,7 @@
     {
       "mode": "High DISC (56.0%) and Enneagram (42.0%) tie density",
       "evidence": "While 49/50 runs classify as INTJ on MBTI (2.0% ties), 28/50 DISC runs tie on S/C and 21/50 Enneagram runs tie (chiefly 1/5), rendering single-run discrete DISC/Enneagram labels unstable.",
-      "source_study": "/research/ai-mbti-tie-breaking"
+      "source_study": "/research/ai-mbti-personalities"
     },
     {
       "mode": "Fluid ECR-R Attachment dispersion (1.302 bits) under Semi-crystalline Big Five",
@@ -214,7 +214,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Muse Wonder instructions",
-      "href": "/tools/custom-instructions-generator?model=muse-wonder&target=muse"
+      "href": "/tools/custom-instructions-generator#model=muse-wonder&target=muse"
     }
   ]
 }

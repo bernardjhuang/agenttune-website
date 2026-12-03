@@ -54,8 +54,8 @@ const HUB_ENTRIES=[
   ['home-hub','index.html','index.md','https://agent-tune.com/','https://agent-tune.com/index.md','AgentTune Home'],
   ['about-page','about.html','about.md','https://agent-tune.com/about','https://agent-tune.com/about.md','About AgentTune & Bernard Huang'],
   ['models-hub','models/index.html','models/index.md','https://agent-tune.com/models/','https://agent-tune.com/models/index.md','AI Model Personality Profiles (25 Families)'],
-  ['research-hub','research.html','research.md','https://agent-tune.com/research','https://agent-tune.com/research.md','AI Psychology Research Hub (36 Studies)'],
-  ['guides-hub','guides/index.html','guides/index.md','https://agent-tune.com/guides/','https://agent-tune.com/guides/index.md','AI Personality Guides (54 Setups)'],
+  ['research-hub','research.html','research.md','https://agent-tune.com/research','https://agent-tune.com/research.md','AI Psychology Research Hub (28 Studies)'],
+  ['guides-hub','guides/index.html','guides/index.md','https://agent-tune.com/guides/','https://agent-tune.com/guides/index.md','AI Personality Guides (39 Guides)'],
   ['library-hub','library/index.html','library/index.md','https://agent-tune.com/library/','https://agent-tune.com/library/index.md','Tuning & Specialist Role Library (68 Templates)'],
   ['roles-hub','library/roles/index.html','library/roles/index.md','https://agent-tune.com/library/roles/','https://agent-tune.com/library/roles/index.md','25 AI Specialist Role Templates & 72-Role Taxonomy'],
   ['tests-hub','tests/index.html','tests/index.md','https://agent-tune.com/tests/','https://agent-tune.com/tests/index.md','Free AI & Personality Tests Hub (12 Local Tests)'],
@@ -116,15 +116,7 @@ const researchHighlights=[
   ['https://agent-tune.com/research/what-personality-type-is-gemini','What Personality Type Is Gemini? (2 Google Families): Compares Gemini Pro & Neon and Gemini Flash & Hydrogen alongside May–Sept midpoint behavior.'],
   ['https://agent-tune.com/research/what-personality-type-is-muse','What Personality Type Is Meta Muse? (2 Muse Families): Compares Muse Spark and Muse Wonder, plus Soul.md customization.'],
   ['https://agent-tune.com/research/what-personality-type-are-open-source-models','What Personality Type Are Open-Source AI Models? (12 Open-Weight Families): 1,200 fresh OpenRouter sessions across DeepSeek, Qwen, Llama 4, Mistral, Gemma 4, Kimi, GLM, MiniMax, and Nemotron.'],
-  ['https://agent-tune.com/research/does-personality-tuning-change-ai-answers','Does Personality Tuning Change AI Answers? (November 2026, 540 Replies): Blind-judged 540-reply study across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (lifting DeepSeek correctness 78.3% → 95.0% and cutting fluff 36.7% → 3.3%) + 72-reply Claude preferences check + September 2026 60-reply pilot.'],
-  ['https://agent-tune.com/research/ai-personality-five-models-2026','Five AI Models, Five Personality Tests (September 2026): 2,000+ scored questionnaire sessions across Claude Opus 5.5, Claude Fable 5.1, GPT-6 Astra, GPT-6 Sol, and Claude Code (100 runs per model per test).'],
-  ['https://agent-tune.com/research/ai-mbti-tie-breaking','How Tie-Breaking Changes AI MBTI Results: 59 of 400 four-model OEJTS sessions contain at least one tied axis; strict `<` tie-breaking inflates apparent INTJ share from 280/400 (70.0%) to 335/400 (83.8%).'],
-  ['https://agent-tune.com/research/opus-vs-fable-question-level','Claude Opus 5.5 vs. Fable 5.1 Question-Level Analysis: 170 item-by-item comparisons across all 5 instruments reconcile every aggregate dimension gap.'],
-  ['https://agent-tune.com/research/astra-vs-sol-personality-data','GPT-6 Astra vs. GPT-6 Sol Personality Data: 1,000-session comparison across OEJTS, IPIP-50, ODAT, OEPS, and ECR-R.'],
-  ['https://agent-tune.com/research/ai-neutral-answers','When AI Chooses the Midpoint on Human Questionnaires: Across 17,000 item responses, models selected the exact scale midpoint 2,980 times (17.5%) and explicitly flagged 1,823 responses (10.7%) as inapplicable to non-human systems.'],
-  ['https://agent-tune.com/research/ai-personality-repeatability','AI Personality Test Repeatability: Within-model standard deviations, item flip rates, and run-to-run stability across 20 model-by-test cohorts (n = 100 each).'],
-  ['https://agent-tune.com/research/ai-big-five-item-level-comparison','Why AI Models Score High on Agreeableness and Openness: Item-level reanalysis of 20,000 IPIP-50 Big Five responses across GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1.'],
-  ['https://agent-tune.com/research/i-took-the-mbti-100-times','Simulating 100 MBTI Outcomes from an Opus 4.8 Profile: Historical May 2026 probability-profile Monte Carlo simulation (72 INTJ, 14 INFJ, 10 ISTJ, 2 ISFJ, 2 ENTJ) contrasted with September 2026 fresh-session runs.']
+  ['https://agent-tune.com/research/does-personality-tuning-change-ai-answers','Does Personality Tuning Change AI Answers? (November 2026, 540 Replies): Blind-judged 540-reply study across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (lifting DeepSeek correctness 78.3% → 95.0% and cutting fluff 36.7% → 3.3%) + 72-reply Claude preferences check + September 2026 60-reply pilot.']
 ];
 const highlightedUrls=new Set(researchHighlights.map(([u])=>u));
 const extraResearchLines=resources.filter(r=>r.kind==='research'&&!highlightedUrls.has(r.url)).map(r=>`- [${plain(r.title).replace(/\s*[|·]\s*AgentTune$/,'')}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
@@ -147,7 +139,7 @@ const atlasLinks=[
 
 const llmsTxt=`# AgentTune
 
-> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 54 setup guides, 12 free local tests (incl. HEXACO-60 & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 36 empirical AI psychology studies.
+> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 43 setup guides, 12 free local tests (incl. HEXACO-60 & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 28 empirical AI psychology studies.
 
 Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Any page supports \`Accept: text/markdown\` or \`.md\`.
 
@@ -172,16 +164,16 @@ Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before 
 ${atlasLinks}
 
 ## Key Behavioral & Historical Studies
-- [Research Archive (36 Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
+- [Research Archive (28 Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
 - [System Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Cross-Model Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Multi-Agent Peer Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 - [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-## Setup Guides (54) & Template Library (68 MIT Profiles)
+## Setup Guides (43) & Template Library (68 MIT Profiles)
 - [Guides](https://agent-tune.com/guides/) · [Library](https://agent-tune.com/library/) · [About](https://agent-tune.com/about) · [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings) · [Claude](https://agent-tune.com/guides/claude-personality) · [Claude Code](https://agent-tune.com/guides/claude-code-personality) · [Muse Soul.md](https://agent-tune.com/guides/muse-personality) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Coding Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [MCP Guide](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
 
 ## Optional
-- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 54 guides, 36 studies, 25 model profiles, install protocol, and MIT template bodies.
+- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 43 guides, 28 studies, 25 model profiles, install protocol, and MIT template bodies.
 `;
 write('llms.txt',llmsTxt);
 
@@ -193,14 +185,14 @@ const rolesBodies=(rolesCatalog.roles||[]).map(r=>{
 }).join('\n---\n\n');
 const fullDirectoryDoc=`# AgentTune (Full Documentation)
 
-> Editable communication preference templates (25 MIT Specialist Roles selected from a 72-role taxonomy + 43 MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), 54 setup guides, 12 free local quizzes & personality questionnaires, 10 free browser tools, 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 36 empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
+> Editable communication preference templates (25 MIT Specialist Roles selected from a 72-role taxonomy + 43 MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), 43 setup guides, 12 free local quizzes & personality questionnaires, 10 free browser tools, 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 28 empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
 
 ## 25 Specialist Role Templates (Agentic Teams)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))
 ${rolesIndexLines}
 
-## Key Empirical Research Findings (All 36 Studies)
-- [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full 36-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
+## Key Empirical Research Findings (All 28 Studies)
+- [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full 28-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
 ${researchHighlightsText}
 ${extraResearchLines}
 
@@ -209,7 +201,7 @@ ${extraResearchLines}
 ${modelProfileLines}
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at \`/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv\`.
 
-## Setup & Platform Guides (All 54 Guides)
+## Setup & Platform Guides (All 43 Guides)
 ${guideLines}
 
 ## 43 Communication Preference Templates

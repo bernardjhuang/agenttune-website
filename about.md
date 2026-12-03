@@ -17,24 +17,26 @@ Find the source repositories on GitHub ([bernardjhuang/agenttune](https://github
 
 ## How we run our experiments
 
-- **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 36 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
+- **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 28 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
 
 - **Orthogonal 3-family blind judging:** Task benchmarks pair deterministic regex/token checks with three separate model families acting as blind judges (reporting Krippendorff&rsquo;s &alpha;) so no lab grades its own outputs.
 
 - **Limits shown alongside headlines:** Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.
 
-- **Local-first privacy:** All 5 [personality questionnaires](https://agent-tune.com/tests/) and 10 browser utilities score completely inside your tab, while the zero-auth [AgentTune MCP server](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) processes tool calls statelessly in memory without storing inputs.
+- **Local-first privacy:** All 12 [interactive quizzes and personality tests](https://agent-tune.com/tests/) and 10 [browser utilities](https://agent-tune.com/tools/) score completely inside your tab, while the zero-auth AgentTune MCP server (`https://agent-tune.com/mcp`) processes tool calls statelessly in memory without storing inputs.
 
 ## What personality templates are (and are not)
 
-Our 43 [Library templates](https://agent-tune.com/library/) are MIT-licensed starter rules for formatting, directness, pushback, and clarifying questions—not psychological diagnoses or guaranteed capability boosters. Short, plain-English behavioral rubrics consistently outperform vague trait adjectives in our controlled benchmarks, so we encourage users to inspect every rule and adapt it via the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
+Our 68 [Library templates](https://agent-tune.com/library/) (25 [specialist roles](https://agent-tune.com/library/roles/) and 43 personality tunings) are MIT-licensed starter rules for formatting, directness, pushback, and clarifying questions—not psychological diagnoses or guaranteed capability boosters. Short, plain-English behavioral rubrics consistently outperform vague trait adjectives in our controlled benchmarks, so we encourage users to inspect every rule and adapt it via the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
 
 ## Start exploring
 
-- [Empirical AI Psychology Archive (36 Studies)](https://agent-tune.com/research) — raw datasets, methodology, and reproducible scripts.
+- [Empirical AI Psychology Archive (28 Studies)](https://agent-tune.com/research) — raw datasets, methodology, and reproducible benchmarks.
 
 - [25 Model-Family Personality Profiles](https://agent-tune.com/models/) — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.
 
-- [54 Setup Guides](https://agent-tune.com/guides/) — exact paste paths and character budgets across every AI client and coding agent.
+- [39 Setup Guides](https://agent-tune.com/guides/) — exact paste paths and character budgets across every AI client and coding agent.
+
+- [25 Specialist Role Templates](https://agent-tune.com/library/roles/) & [43 Personality Tunings](https://agent-tune.com/library/) — MIT-licensed rules ready to paste.
 
 - [Agent Skill Manifest (SKILL.md)](https://agent-tune.com/SKILL.md) & [llms.txt](https://agent-tune.com/llms.txt) — machine-readable entrypoints and MCP integration.

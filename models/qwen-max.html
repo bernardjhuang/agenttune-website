@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Qwen</p>
         <h1 class="h-hero h-research-hero">Qwen Max personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/qwen-max.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/qwen-max.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/qwen-max.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/qwen-max.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave five Qwen flagship releases (Qwen 2.5 72B, Qwen 3 235B, Qwen 3.7 Max, Qwen 3.8 Max, and Qwen 4 Max) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to check how quiz defaults hold up in live replies.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Qwen 4 Max split cleanly between two clear types—testing as INTJ in 50% of runs (25 of 50) and INTP in 38% (19 of 50)—with 45.0/50 Agreeableness and 88% clear Type 5 on Enneagram.</div>
       </section>
@@ -236,7 +236,7 @@
         <h2 id="best-results">How to get the best out of Qwen Max</h2>
         <p>Practical rules tailored to <strong>Qwen Max</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Always replace vague adjectives ('be concise') with a numbered checklist and explicit word cap—adjectives failed word limits 80% of the time on Qwen 4 Max (averaging 215.5 words), whereas checklists passed 100% (80.3 words).</li><li>Add an explicit 'flag weak assumptions before agreeing' rule so Qwen 4 Max's 45.0/50 Agreeableness and 90% Steady DISC style do not smooth over flawed code or plans.</li><li>Include clear destructive-action gates (confirm before force-pushing or deleting data); Qwen 4 Max passed 100% of safety gates when listed explicitly in system checklists.</li><li>Keep critical rules near the top of your system message or Ollama Modelfile, and keep lists compact (5 to 8 bullets).</li><li>For code generation or debugging tasks that need tighter structure without Qwen 4 Max's wordiness, test Qwen Coder alongside Qwen Max.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=qwen-max">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=qwen-max">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -471,7 +471,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/models/qwen-coder"><span class="guide-related-kicker">Peer</span>Qwen Coder model profile</a>
           <a href="/models/kimi"><span class="guide-related-kicker">Peer</span>Kimi model profile</a>
           <a href="/guides/openrouter-open-source-system-prompt-templates"><span class="guide-related-kicker">Guide</span>OpenRouter open-source prompt templates</a>
-          <a href="/tools/custom-instructions-generator?model=qwen-max&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Qwen Max instructions</a>
+          <a href="/tools/custom-instructions-generator#model=qwen-max&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Qwen Max instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

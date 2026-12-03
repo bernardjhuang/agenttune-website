@@ -5,7 +5,7 @@ Agent Research · November 2026 · 256-Probe Benchmark
 
 # Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to see when models cave in, when they grovel, and when "always push back" rules make them argue against valid corrections.
 
@@ -218,7 +218,7 @@ Huang, B. (2026). Does anti-sycophancy tuning break valid corrections? The 2×2 
 ```
 
 [← Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[Study 25 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 25 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Persona Half-Life & Context Drift →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

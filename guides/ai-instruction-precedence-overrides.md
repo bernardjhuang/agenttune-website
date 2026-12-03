@@ -3,43 +3,37 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Reference · Precedence & Scope
 
-# Project vs account instructions: what overrides what in AI.
+# Why AI ignores custom instructions: precedence, overrides & conflict fixes.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-instruction-precedence-overrides.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-instruction-precedence-overrides.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Across ChatGPT, OpenAI Codex, Claude, Claude Code, and Meta Muse, specific rules override broad ones. Your current chat message beats project or repo files, and project or repo files beat account-wide preferences. In ChatGPT Projects, project instructions replace global Custom Instructions inside that workspace. In OpenAI Codex, nested folder AGENTS.md files override root AGENTS.md, which overrides ~/.codex/AGENTS.md.
+**Quick answer:** Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, specific scope beats broad scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. In ChatGPT Projects, Project Instructions override global Custom Instructions inside that workspace; in Codex, nested AGENTS.md files override repo root AGENTS.md and ~/.codex/AGENTS.md.
 
 ## Precedence hierarchy across major AI platforms.
 
-| Platform | Lowest priority (broadest scope) | Middle priority (workspace scope) | Highest priority (wins conflicts) |
+| Platform | Lowest priority (broadest) | Middle priority (workspace) | Highest priority (wins conflicts) |
 | --- | --- | --- | --- |
-| ChatGPT (web, desktop, mobile) | Account Memory & global Custom Instructions | Project Instructions (overrides global Custom Instructions inside that project) | Current conversation prompt |
-| OpenAI Codex (Astra & Sol) | Personal `~/.codex/AGENTS.md` | Repo root `AGENTS.md` / `AGENTS.override.md` | Subdirectory `AGENTS.md` closest to working directory, then task prompt |
-| Claude (web, desktop, mobile) | Settings → General → Personal Preferences | Claude Project Instructions & invoked Skills | Current conversation prompt |
-| Claude Code (CLI) | User `~/.claude/CLAUDE.md` & active `/output-style` | Repository `CLAUDE.md` | Subdirectory `CLAUDE.md` & current CLI command |
+| ChatGPT (web, desktop, mobile) | Saved Memory & global Custom Instructions | Project Instructions (overrides global Custom Instructions inside that Project) | Current conversation prompt |
+| OpenAI Codex (Astra & Sol) | Personal `~/.codex/AGENTS.md` | Repo root `AGENTS.md` / `AGENTS.override.md` | Subdirectory `AGENTS.md` closest to cwd, then task prompt |
+| Claude (web, desktop, mobile) | Settings → Profile → Personal preferences | Claude Project Instructions & invoked Skills | Current conversation prompt |
+| Claude Code (CLI) | User `~/.claude/CLAUDE.md` & `/output-style` | Repository `CLAUDE.md` | Subdirectory `CLAUDE.md` & current CLI command |
 | Meta Muse | `Identity.md` & background facts in `Memory.md` | Communication rules in `Soul.md` | Explicit instructions in the current chat turn |
 
-## 1. ChatGPT: Project Instructions override global Custom Instructions.
+## Five reasons your AI ignores custom instructions (and fast fixes).
 
-In ChatGPT, instructions added inside a Project apply only to that project and **override your global Custom Instructions**. That makes Projects ideal when you want a different persona for a specific workflow—such as keeping a warm collaborator tone globally while using a strict code-review checklist inside an engineering Project.
+| Failure mode | Symptom | Fast fix |
+| --- | --- | --- |
+| 1. Internal contradiction | Model swings between 1-line stubs and long essays | Run your rules through the [Instruction Checker](https://agent-tune.com/tools/instruction-checker) to cut clashing lines |
+| 2. Hidden preset clash | ChatGPT ignores "dry, no intros" rules | Leave Base style and tone on Default instead of Friendly/Enthusiastic |
+| 3. Precedence shadowing | Works globally, ignored in a Project or subfolder | Inspect Project instructions, Claude Skills, or nested `AGENTS.override.md` |
+| 4. Stale Saved Memory | Old stacks, projects, or tone notes resurface | Audit Personalization → Memory, Claude Settings → Memory, or Muse `Memory.md` |
+| 5. Silent truncation | Top rules hold; bottom rules silently drop | Stay under caps (ChatGPT 1,500 chars; Codex 32 KiB combined; [full limits table →](https://agent-tune.com/guides/ai-custom-instructions-character-limits)) |
 
-Watch out for one hidden conflict in ChatGPT’s global settings: the **Base style and tone** preset and the **Characteristics** sliders (Warm, Enthusiastic, Headers & Lists, Emojis). If you select Friendly and turn up Enthusiastic while your text box says “no openers, no exclamation marks, dry tone,” the two controls fight each other. Leave Base style on **Default** when using written custom instructions.
+## How overrides behave on ChatGPT, Codex & Claude.
 
-## 2. OpenAI Codex: later files in the directory chain win.
-
-OpenAI Codex concatenates instruction files from outermost to innermost:
-
-- `~/.codex/AGENTS.md` (your personal global file)
-- `<repo-root>/AGENTS.md` (the team repository file)
-- Nested folder `AGENTS.md` down to your current working directory
-
-Because files closer to your current folder appear later in the prompt, they win whenever two rules conflict. In any folder, an `AGENTS.override.md` file replaces the sibling `AGENTS.md` in that folder. See the [OpenAI Codex AGENTS.md guide](https://agent-tune.com/guides/codex-agents-md-guide) for full details on the 32 KiB limit.
-
-## 3. Claude: Personal Preferences vs Projects and Skills.
-
-In Claude, **Personal Preferences** (Settings → General) set your account-wide baseline. When you work inside a **Claude Project** or invoke a **Skill**, both layers load together. If your Personal Preferences say “keep answers under 150 words in plain prose” and a Skill asks for a “5-section Markdown table report,” Claude can hesitate unless your account rules include an explicit override line.
-
-Every AgentTune prompt includes that override line at the top so your baseline never blocks a task:
+- **ChatGPT Projects override global Custom Instructions:** Use global Custom Instructions for universal habits, and put specialist roles (code review, writing voice) inside a Project (up to 8,000 chars). Leave **Base style** on Default so preset sliders don't fight your Box 2 text.
+- **OpenAI Codex stacks outermost → innermost:** Codex loads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested folders down to your current directory—later files win conflicts, and `AGENTS.override.md` replaces its sibling `AGENTS.md` ([Codex AGENTS.md guide →](https://agent-tune.com/guides/codex-agents-md-guide)).
+- **Claude merges Personal Preferences with Projects & Skills:** Because both layers load together, include one explicit priority sentence at the top of your global preferences so brevity rules never block a detailed Project report or Skill:
 
 ```markdown
 ## Communication preferences
@@ -52,37 +46,35 @@ Use these preferences for tone, pacing, and structure. My current task, project 
 - Point out flawed assumptions or missing constraints before executing a plan.
 ```
 
-## Why AI ignores instructions: 5-cause diagnostic checklist & refactor.
+## Migrating memory & custom instructions cleanly between AI apps.
 
-When an assistant ignores rules you saved, one of five setup conflicts is almost always responsible:
+Switching between ChatGPT, Claude, Gemini, or Meta Muse works best when you separate **facts** from **behavior rules** before importing:
 
-| Failure mode | Symptom | Fast fix |
-| --- | --- | --- |
-| 1. Internal contradiction | Model swings between 1-line stubs and long essays | Paste into [Instruction Checker](https://agent-tune.com/tools/instruction-checker) to remove clashing length/format rules |
-| 2. Stale Saved Memory | Old stacks or tone notes resurface in new chats | Prune in [AI Memory Reviewer](https://agent-tune.com/tools/ai-memory-reviewer) |
-| 3. Precedence shadowing | Works globally, ignored in Projects/subfolders | Check Project instructions or nested `AGENTS.override.md` |
-| 4. Silent truncation | Top rules hold; bottom rules silently drop | Stay well under caps (ChatGPT 1,500 chars; Codex 32 KiB combined) |
-| 5. Untestable adjectives | “Be concise and brilliant” reverts to default prose | Swap adjectives for checkable open/pushback behaviors |
+- **Export & prune facts first:** Copy saved memories from ChatGPT (Manage memories), Claude (Settings → Memory), or Muse (`Memory.md`), then strip finished sprints, personal identifiers, and outdated tool versions.
+- **Keep behavior rules portable (≤1,200 chars):** Paste the same 6–8 checkable communication bullets into your destination's global instructions box (ChatGPT Box 2, Claude Personal preferences, Gemini Instructions, or Muse `Soul.md`).
+- **Verify in a fresh thread:** Test with one real decision prompt and one false premise in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench) rather than greeting the model with "hi."
 
 ## Questions people ask.
 
 ### Do ChatGPT Project Instructions override global Custom Instructions?
 
-Yes. According to OpenAI's Help Center documentation for Projects in ChatGPT, instructions added to a Project apply only inside that project and override your account-wide Custom Instructions.
+Yes. Instructions added to a ChatGPT Project apply inside that workspace and override conflicting account-wide Custom Instructions.
 
-### How do I stop my global brevity rules from breaking detailed project reports?
+### How do I stop global brevity rules from breaking detailed project reports?
 
-Add one precedence sentence at the top of your account-wide instructions: 'Use these preferences as the default for tone and pacing; my current task and project instructions take precedence when they specify a different format or length.'
+Add one override line at the top of your account preferences: 'Use these preferences as the default for tone and pacing; my current task and project instructions take precedence when they request a different format or length.'
 
 ### In OpenAI Codex, does ~/.codex/AGENTS.md override the repository's AGENTS.md?
 
-No. Codex reads ~/.codex/AGENTS.md first and the repository's AGENTS.md after it, so the repository file (and any subdirectory AGENTS.md closer to your working directory) wins conflicts.
+No. Codex loads ~/.codex/AGENTS.md first and the repository's AGENTS.md after it, so the repo file (and any nested subdirectory AGENTS.md closer to your working directory) wins conflicts.
 
 ### Why is ChatGPT ignoring my custom instructions to be concise?
 
-Check two places: first, make sure you are not inside a Project whose Project Instructions override your global settings; second, check Settings, Personalization to ensure the Base style preset or Characteristics sliders (like Warm or Headers & Lists) are not contradicting your written rules.
+Check three things: (1) whether you are inside a Project whose Project Instructions override global rules, (2) whether Settings → Personalization has Base style presets or Characteristics sliders clashing with your written rules, and (3) whether stale Saved Memories specify an older style.
 
 ## What changed.
+
+- December 3, 2026 Moved 5-cause troubleshooting table up, updated Claude Settings → Profile path, and added cross-platform memory & custom instruction migration steps.
 
 - November 5, 2026 First published with cross-platform override rules for ChatGPT, Codex, Claude, Claude Code, and Meta Muse.
 
@@ -96,10 +88,9 @@ Check two places: first, make sure you are not inside a Project whose Project In
 
 ## Keep going.
 
-- [Reference: AI custom instructions character limits (2026 cheat sheet)](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
-- [Guide: OpenAI Codex AGENTS.md guide: 32 KiB limit and overrides](https://agent-tune.com/guides/codex-agents-md-guide)
-- [Guide: Claude Personal Preferences: 15 examples and where to paste](https://agent-tune.com/guides/claude-personality)
-- [Guide: Claude Styles are moving to Skills: how to migrate](https://agent-tune.com/guides/claude-styles-to-skills-migration)
-- [Guide: Meta Muse Memory.md, privacy, and how to reset safely](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
-- [Guide: Notion AI custom instructions & workspace agent personas](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona)
-- [Guide: Microsoft Copilot custom instructions & Memory settings](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory)
+- [Tool: Instruction Checker (catch conflicting rules)](https://agent-tune.com/tools/instruction-checker)
+- [Reference: AI custom instructions character limits & templates (2026)](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+- [Guide: OpenAI Codex AGENTS.md guide: 32 KiB limit & templates](https://agent-tune.com/guides/codex-agents-md-guide)
+- [Guide: How to change Claude's personality: settings & prompts](https://agent-tune.com/guides/claude-personality)
+- [Guide: Claude Styles to Skills migration guide](https://agent-tune.com/guides/claude-styles-to-skills-migration)
+- [Guide: Meta Muse Memory.md, privacy & safe reset](https://agent-tune.com/guides/muse-memory-md-privacy-reset)

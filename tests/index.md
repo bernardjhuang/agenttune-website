@@ -5,9 +5,7 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 # Free AI & personality tests, scored locally.
 
-Start with a 1–3 minute AI-native quiz to match your style against [25 tested AI model families](https://agent-tune.com/models/) or generate a `Soul.md` / `CLAUDE.md`, or take one of six open personality tests with live AI comparison. Want to skip tests? [Pick preferences directly](https://agent-tune.com/tools/custom-instructions-generator) or open the [20-second system matcher](https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher).
-
-**Quick answer:** All 12 tests run locally in your browser with no email or signup, preserve exact ties instead of forcing labels, compare cleanly against [25 tested AI model families](https://agent-tune.com/models/), and ship as clean `.md` specs + MCP `get_test_spec` protocols for agents.
+Start with a 1–3 minute AI-native quiz to match your style against [25 tested AI model families](https://agent-tune.com/models/) or generate a `Soul.md` / `CLAUDE.md`, or take one of six open personality tests with live AI comparison. Everything scores locally with no email or signup. Want to skip tests? [Pick preferences directly](https://agent-tune.com/tools/custom-instructions-generator) or open the [system guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality).
 
 § 01 · AI-Native Quizzes & Diagnostics (1–3 Min · 100% MIT)
 
@@ -110,13 +108,13 @@ Which test to pick
 | [Pushback & Conflict Style](https://agent-tune.com/tests/pushback-conflict-style) | Calibrated Candor Matcher (MIT) | 5 items · ~1 min | Anti-sycophancy pushback + optional 85/15 voice without false contrarianism |
 | [AI Slop & Sycophancy Challenge](https://agent-tune.com/tests/ai-slop-sycophancy-challenge) | Wave 1–4 Benchmark Quiz (MIT) | 8 rounds · ~3 min | Testing prompt instincts against empirical studies + copying tailored fix rules |
 | [HEXACO-60](https://agent-tune.com/tests/hexaco) | IPIP-HEXACO-60 (Public domain) | 60 items · ~7 min | Honesty-Humility + 5 traits (24 facets) compared against 25 AI families |
-| [DISC](https://agent-tune.com/tests/disc) | ODAT adaptation | 16 items · ~3 min | Decision pacing, directness & team workflow rules ([DISC guide](https://agent-tune.com/guides/disc-ai-prompts)) |
-| [MBTI](https://agent-tune.com/tests/mbti) | OEJTS 1.2 adaptation | 32 pairs · ~5 min | Big-picture vs. step-by-step explanations ([OEJTS spec](https://agent-tune.com/guides/open-personality-tests)) |
+| [DISC](https://agent-tune.com/tests/disc) | ODAT adaptation | 16 items · ~3 min | Decision pacing, directness & team workflow rules ([DISC Atlas](https://agent-tune.com/research/ai-disc-personalities)) |
+| [MBTI](https://agent-tune.com/tests/mbti) | OEJTS 1.2 adaptation | 32 pairs · ~5 min | Big-picture vs. step-by-step explanations ([MBTI Atlas](https://agent-tune.com/research/ai-mbti-personalities)) |
 | [Enneagram](https://agent-tune.com/tests/enneagram) | OEPS-36 adaptation | 36 items · ~5 min | Feedback framing & pushback tolerance ([Enneagram guide](https://agent-tune.com/guides/enneagram-ai-prompts)) |
-| [Big Five](https://agent-tune.com/tests/big-five) | IPIP-50 (Public domain) | 50 items · ~7 min | Continuous trait nuance without hard type labels ([Big Five guide](https://agent-tune.com/guides/mbti-vs-big-five-for-ai)) |
-| [Attachment](https://agent-tune.com/tests/attachment) | ECR-R adaptation | 36 items · ~5 min | Critique cushioning & reassurance cadence ([tuning guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)) |
+| [Big Five](https://agent-tune.com/tests/big-five) | IPIP-50 (Public domain) | 50 items · ~7 min | Continuous trait nuance without hard type labels ([Big Five Atlas](https://agent-tune.com/research/ai-big-five-personalities)) |
+| [Attachment](https://agent-tune.com/tests/attachment) | ECR-R adaptation | 36 items · ~5 min | Critique cushioning & reassurance cadence ([Attachment Atlas](https://agent-tune.com/research/ai-attachment-styles)) |
 
-Not sure which framework fits your workflow? Use our [5-System Matcher](https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher) or skip questionnaires completely with the [Preferences Builder](https://agent-tune.com/tools/communication-preferences-builder).
+Not sure which framework fits your workflow? Read [How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) or skip questionnaires completely with the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
 
 For AI agents & developers
 
@@ -150,6 +148,6 @@ Yes. All six open personality tests (HEXACO-60, Big Five, MBTI, DISC, Enneagram,
 
 Yes. Every test has a clean `.md` specification and is exposed via `get_test_spec` on our zero-auth MCP server at `https://agent-tune.com/mcp` so any agent can administer it locally.
 
-Specs & local scorers: [questions.json](https://agent-tune.com/resources/scoring/questions.json) · [model-baselines.json](https://agent-tune.com/resources/scoring/model-baselines.json) · [score.js](https://agent-tune.com/resources/scoring/score.js) · [new-quiz-scorers.js](https://agent-tune.com/resources/scoring/new-quiz-scorers.js) · [hexaco.md](https://agent-tune.com/tests/hexaco.md) · [ai-communication-style.md](https://agent-tune.com/tests/ai-communication-style.md) · [Reproduce Guide →](https://agent-tune.com/guides/reproduce-ai-personality-research)
+Specs & local scorers: [questions.json](https://agent-tune.com/resources/scoring/questions.json) · [model-baselines.json](https://agent-tune.com/resources/scoring/model-baselines.json) · [score.js](https://agent-tune.com/resources/scoring/score.js) · [new-quiz-scorers.js](https://agent-tune.com/resources/scoring/new-quiz-scorers.js) · [hexaco.md](https://agent-tune.com/tests/hexaco.md) · [ai-communication-style.md](https://agent-tune.com/tests/ai-communication-style.md) · [Research Hub →](https://agent-tune.com/research)
 
 All 12 local quizzes and questionnaires are free and non-diagnostic. Original AI-native quizzes and code are MIT licensed; [instrument-specific sources and terms](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md) apply separately to legacy psychometric adaptations.

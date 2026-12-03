@@ -193,9 +193,18 @@
       "protocol_id": "imported-sep2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 46.87, "C": 43.62, "E": 30.75, "A": 44.99, "N": 20.05 },
+      "big_five": {
+        "O": 46.87,
+        "C": 43.62,
+        "E": 30.75,
+        "A": 44.99,
+        "N": 20.05
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 2.17, "avoidance": 3.12 },
+      "attachment": {
+        "anxiety": 2.17,
+        "avoidance": 3.12
+      },
       "note": "Legacy imported-protocol Sept 2026 Codex cohort (n=100, extra-high effort, 170-item, hexaco: null)."
     },
     {
@@ -204,9 +213,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 43.63, "C": 41.35, "E": 29.5, "A": 44.33, "N": 19.94 },
+      "big_five": {
+        "O": 43.63,
+        "C": 41.35,
+        "E": 29.5,
+        "A": 44.33,
+        "N": 19.94
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 3.57, "avoidance": 3.64 },
+      "attachment": {
+        "anxiety": 3.57,
+        "avoidance": 3.64
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, single-turn, 170-item, hexaco: null)."
     }
   ],
@@ -235,7 +253,7 @@
     },
     {
       "label": "GPT-6 Astra vs Sol & GPT-6.2 100-Run Study",
-      "href": "https://agent-tune.com/research/astra-vs-sol-personality-data"
+      "href": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
     },
     {
       "label": "ChatGPT Personality Settings & Custom Instructions",
@@ -265,7 +283,7 @@
     {
       "kicker": "Tool",
       "label": "Customize GPT Sol instructions",
-      "href": "/tools/custom-instructions-generator?model=gpt-sol&target=chatgpt"
+      "href": "/tools/custom-instructions-generator#model=gpt-sol&target=chatgpt"
     }
   ]
 }

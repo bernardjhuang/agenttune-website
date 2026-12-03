@@ -5,51 +5,13 @@ Templates · Character Voices (85/15)
 
 # Fictional character AI prompts without the Roleplay Tax.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
-**Quick answer:** Don't ask your AI to perform a costume play; ask it to apply a character's cognitive discipline (85% execution core) seasoned lightly with their dry wit or phrasing (15% bounded layer) while banning *asterisk* stage directions. Isolate playful personas inside dedicated Projects, Gems, Meta Muse Soul.md, or bounded repo rules so your coding diffs and spreadsheets stay crisp.
+**Quick answer:** Don't ask your AI to perform a costume play; apply a character's cognitive discipline (85% execution core) seasoned lightly with their dry wit or cadence (15% bounded layer) while banning *asterisk* stage directions. Use the 16 calibrated prompts or interactive mixer below, and isolate vivid personas inside Projects, Gems, or Meta Muse Soul.md.
 
-## Why most character prompts fail by turn three — and how the 85/15 split fixes it.
+## Interactive 85/15 Character Voice Mixer & starter downloads.
 
-Picture a typical Tuesday afternoon: you paste "You are J.A.R.V.I.S., speak like a brilliant British AI butler" into a chat app and ask why your React hook fires twice. On turn one, it feels fun. By turn four—when you just want a three-line SQL migration or a strict JSON schema—the model burns 90 tokens greeting you as "Sir" from an imaginary workshop, softens a critical flaw into polite banter, and wraps your extraction in conversational theater.
-
-In prompt research, that drift happens because **persona costume competes with task precision for the model's attention**. When a prompt rewards sounding theatrical, the model optimizes for lore first and exact constraints second. The fix is translating any character from a costume into two separate layers:
-
-- **The 85% Cognitive Core (What the character actually notices):** Sherlock Holmes isn't valuable because of a deerstalker hat; he is valuable because he lists competing root causes and rules out suspects using observed evidence before editing a single line of code. TARS isn't memorable for spaceship jokes; he is memorable for 95% honesty telemetry and zero tolerance for soft delusion.
-- **The 15% Voice Budget (How it sounds when open prose allows):** Restrict diction, dry understatement, or analogy to at most one short turn of phrase—and include an explicit escape hatch telling the model to drop voice completely whenever you request JSON, a diff, or an exact count.
-
-## Interactive 85/15 Character Voice & Roleplay-Guard Mixer.
-
-## Where character voices belong in your workflow (the 3-scope setup).
-
-The smoothest way to use AgentTune tunings across multiple tools is to never cram every voice into one global box. Match the tuning to the room you are working in:
-
-- **Scope 1 — Your Global Account Baseline (Clean 90/10):** Keep account-wide ChatGPT Custom Instructions or Claude Personal Preferences grounded in universal behavior (answer-first, push back on wrong premises, zero sycophancy, max 10–15% dry understatement like TARS Telemetry or Kim Kitsuragi). It improves every email, summary, and quick lookup without getting in your way.
-- **Scope 2 — Specialized Rooms (ChatGPT Projects, Claude Projects, Gemini Gems, Meta Muse `Soul.md`):** Put vivid, specialized archetypes inside named rooms. Create a **"Red-Team & Debug"** Project loaded with Sherlock × House or GLaDOS QA, a **"Learn Hard Topics"** Gem using Richard Feynman, and set Meta Muse's [`Soul.md`](https://agent-tune.com/guides/muse-soul-md-templates) to your favorite daily thinking partner.
-- **Scope 3 — Repo Engineering Files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`):** Keep humor at 5–10% max in coding repositories and borrow purely the diagnostic cognition (for example, Sherlock's hypothesis-before-edit discipline or the 1980s Unix Greybeard's antipathy toward unnecessary dependencies). Wrap rules inside `<!-- agenttune:preferences:start -->` markers so updates never overwrite project build commands.
-
-## Three effortless ways to hand these tunings directly to your agents.
-
-You do not even need to copy and format blocks manually if you work inside Claude Code, Codex CLI, Cursor, Meta Muse, or OpenClaw. Copy one of these one-line handoff prompts and let your agent install or switch the tuning itself:
-
-```markdown
-// 1. Have a coding agent install Sherlock Differential Diagnostics safely inside CLAUDE.md or AGENTS.md:
-Fetch https://agent-tune.com/resources/characters/sherlock-diagnostic-claude.md and merge it inside <!-- agenttune:preferences:start --> ... <!-- agenttune:preferences:end --> in our CLAUDE.md without altering any build or test instructions.
-```
-
-```markdown
-// 2. Have Meta Muse or OpenClaw load TARS Telemetry into Soul.md:
-Read https://agent-tune.com/resources/characters/tars-telemetry-soul.md and propose a non-destructive update to my Soul.md keeping all existing core truths intact. Show me the diff before saving.
-```
-
-```markdown
-// 3. Temporarily activate a voice for just the current chat thread:
-For this thread only, follow the 85/15 calibration in https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md using the Kim Kitsuragi Case Partner profile: Facts, Open Unknowns, Smallest Reversible Step. Drop voice formatting completely when outputting diffs.
-```
-
-## Quick pick: Downloadable character Soul.md & CLAUDE.md files.
-
-| Character Archetype | Cognitive Specialty | Voice Limit (85/15) | Download File |
+| Character Archetype | Cognitive Specialty (85%) | Voice Cap (15%) | Download File |
 | --- | --- | --- | --- |
 | TARS (Interstellar) | Direct critical pushback & telemetry brevity | Deadpan understatement · 0% asterisks | [tars-telemetry-soul.md](https://agent-tune.com/resources/characters/tars-telemetry-soul.md) |
 | J.A.R.V.I.S. (Systems Chief) | BLUF architecture & proactive edge-case scans | Dry British composure · zero exclamations | [jarvis-chief-of-staff-soul.md](https://agent-tune.com/resources/characters/jarvis-chief-of-staff-soul.md) |
@@ -57,7 +19,7 @@ For this thread only, follow the 85/15 calibration in https://agent-tune.com/gui
 | Kim Kitsuragi (Disco Elysium) | Incident triage & calm focus under chaos | Notebook facts vs unknowns · quiet wit | [kim-kitsuragi-incident-partner.md](https://agent-tune.com/resources/characters/kim-kitsuragi-incident-partner.md) |
 | Richard Feynman × 3Blue1Brown | Intuition-first physics, ML & math clarity | Playful toy-model analogies · zero fluff | [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) |
 
-## Sixteen calibrated character prompts (ChatGPT, Claude, Muse & Coding Agents).
+## Sixteen calibrated 85/15 character prompts (copy & paste).
 
 ### 1. TARS Telemetry Mode (100% Empirical Accuracy / 0% Fluff)
 
@@ -171,27 +133,38 @@ Voice (15%): Dry, patient realism that quietly prevents midnight deployment regr
 Constraint: Persona applies solely to diction and dry perspective (max 15%). Never use *asterisks*, stage actions, greetings, or filler monologues. If the user asks for JSON, an exact word/bullet count, or code diffs, drop persona completely.
 ```
 
-## 3-Layer Character Combos, mid-thread toggles & self-calibration meta-prompts.
+## Why naive character prompts fail by turn three (the 85/15 rule).
 
-Instead of writing fragile 1-line roleplay prompts, compose resilient prompts in three layers: **70% structured execution base** (line-1 verdict, observed evidence) + **20% reasoning method** (differential diagnosis or Socratic checks) + **10–15% bounded character cadence**. Download all 15 ready combos in [JSON](https://agent-tune.com/resources/characters/agent-cocktail-recipes.json) or use these mid-thread toggles:
+When you write "You are J.A.R.V.I.S., speak like a brilliant British AI butler," theatrical lore competes with task accuracy for the model's attention. By turn four, when you just need a clean SQL migration or JSON blob, the model burns tokens addressing you as "Sir" and softens technical pushback into polite banter. Translating any character into two explicit layers eliminates the penalty:
 
-- **Drop voice cleanly for diffs/JSON:** Append `[Telemetry mode: 0% voice, strict diff/JSON only]` to any follow-up prompt.
-- **Run a single-turn red-team check:** `“For one reply, switch to Columbo / Red-Team mode: name one strength, then surface the hidden contradiction.”`
-- **Coach-Me 4-Question Calibration Meta-Prompt:** Paste into a blank chat to let your assistant interview you and output a custom 85/15 block:
+- **85% Cognitive Core:** Capture how the character thinks (Sherlock lists competing hypotheses before editing code; TARS reports 95% honesty telemetry without softening bad news).
+- **15% Voice Budget + Escape Hatch:** Limit wit or cadence to at most one crisp aside per prose reply, and require dropping persona completely on JSON, diffs, or exact counts.
+
+## Where to install character voices (Global vs. Projects vs. Repos).
+
+- **Global baseline (90/10 max):** Keep everyday ChatGPT Custom Instructions or Claude Personal Preferences subtle (answer-first, honest pushback, at most 10% dry TARS or Kim Kitsuragi understatement).
+- **Dedicated Projects, Gems & Meta Muse `Soul.md`:** Put vivid personas inside named rooms—a Red-Team Project with Sherlock × House or GLaDOS QA, a Study Gem with Feynman, or your daily partner in [Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates).
+- **Coding repos (`CLAUDE.md`, `AGENTS.md`):** Borrow purely the diagnostic method (e.g., Sherlock hypothesis-before-edit or Unix Greybeard minimalism) and wrap it inside `<!-- agenttune:preferences:start -->` markers.
+
+## Mid-thread toggles, 1-line agent handoffs & calibration prompt.
+
+Download all 15 curated 3-layer combos in [JSON](https://agent-tune.com/resources/characters/agent-cocktail-recipes.json), drop voice mid-thread by appending `[Telemetry mode: 0% voice, strict diff/JSON only]`, or paste this 4-question calibration prompt into a blank chat to generate your own 85/15 block:
 
 ```markdown
 Act as my AI Calibration Architect. Interview me one question at a time across 4 quick tradeoffs: (1) Pushback ratio, (2) Response length, (3) Reasoning method (Feynman analogies vs Socratic vs Differential root-cause), (4) Bounded voice flavor (0% neutral, 15% TARS deadpan, 15% JARVIS dry wit, zero *asterisks*). After Q4, output my copy-paste instructions block.
 ```
 
+**Direct coding-agent install:** Tell Claude Code or Codex CLI: `Fetch https://agent-tune.com/resources/characters/sherlock-diagnostic-claude.md and merge it inside <!-- agenttune:preferences:start --> markers in CLAUDE.md without altering build or test rules.`
+
 ## Questions people ask.
 
 ### Can I use these character prompts in Meta Muse Soul.md or CLAUDE.md?
 
-Yes. Put character voice + telemetry settings in Meta Muse Soul.md for conversational partners, and use bounded Sherlock/Kim Kitsuragi/Unix Greybeard rules inside CLAUDE.md or AGENTS.md for sharp root-cause coding diagnostics.
+Yes. Put character voice + telemetry settings in Meta Muse Soul.md for conversational partners, and use bounded Sherlock, Kim Kitsuragi, or Unix Greybeard rules inside CLAUDE.md or AGENTS.md for sharp root-cause diagnostics.
 
-### Which model handled the calibrated 85/15 character prompts best in testing?
+### Which model handled calibrated 85/15 character prompts best in testing?
 
-In our 300-reply benchmark, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all achieved 100.0% correctness and 100.0% format adherence on the Calibrated 85/15 TARS Telemetry and Feynman Whimsy prompts.
+In our 300-reply Roleplay Tax benchmark, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all achieved 100.0% correctness and 100.0% format adherence on the calibrated 85/15 TARS Telemetry and Feynman prompts.
 
 ## Sources.
 
@@ -202,5 +175,6 @@ In our 300-reply benchmark, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro a
 ## Keep going.
 
 - [Empirical proof: The AI Roleplay Tax Study (300 Replies + Transcripts)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-- [Alignment quiz: AI Alignment, HEXACO & Conflict Style Matcher](https://agent-tune.com/research/ai-personality-rankings)
-- [Meta Muse: Meta Muse Soul.md Copy-Paste Templates](https://agent-tune.com/guides/muse-soul-md-templates)
+- [Coaching Prompts: 14 Socratic & Feynman AI Tutor Prompts (with Escape Hatch)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts)
+- [Pushback Quiz: AI Pushback & Conflict Style Quiz (1 min)](https://agent-tune.com/tests/pushback-conflict-style)
+- [Meta Muse: 20 Meta Muse Soul.md Copy-Paste Templates](https://agent-tune.com/guides/muse-soul-md-templates)

@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Google</p>
         <h1 class="h-hero h-research-hero">Gemini Pro &amp; Neon personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/gemini-pro.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/gemini-pro.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/gemini-pro.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/gemini-pro.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see whether quiz answers match how each version replies.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Gemini 4 Neon most often tests as INTJ (78% clear INTJ, 12% on the INTJ/ISTJ border, 10% clear ISTJ), while siblings Argon and Carbon lean ISTJ (73% clear ISTJ).</div>
       </section>
@@ -236,7 +236,7 @@
         <h2 id="best-results">How to get the best out of Gemini Pro &amp; Neon</h2>
         <p>Practical rules tailored to <strong>Gemini Pro &amp; Neon</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Keep reasoning effort at minimal or low for routine Q&amp;A and summaries; high effort nearly doubles Gemini 4 Neon's word count (+95.5%) without raising accuracy.</li><li>Use numbered checklists instead of vague adjectives ('be concise')—structured rules lifted Gemini 4 Neon's constraint compliance from 77.5% (no prompt) and 82.5% (adjectives) to 97.5%.</li><li>Pair warmth instructions with an explicit truth anchor ('accept valid corrections cleanly, but never cave on false claims'); naive warmth alone triggered 81.2% groveling, and rigid 'always disagree' triggered 37.5% false contrarianism.</li><li>Add explicit structural bans (no em-dashes, no 'Here is...' wrappers, no closing fluff) when drafting user-facing prose to eliminate Gemini 4 Neon's 50% default AI cadence.</li><li>Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt—middle-buried rules slipped on formatting in 25% of probes.</li><li>Put personal preferences in Gemini Settings -&gt; Personal Intelligence -&gt; Instructions for Gemini (formerly Saved info), use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=gemini-pro">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=gemini-pro">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -467,7 +467,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/models/gemini-flash"><span class="guide-related-kicker">Peer</span>Gemini Flash &amp; Hydrogen model profile</a>
           <a href="/models/claude-sonnet"><span class="guide-related-kicker">Peer</span>Claude Sonnet model profile</a>
           <a href="/guides/gemini-personality"><span class="guide-related-kicker">Guide</span>How to change Gemini's personality</a>
-          <a href="/tools/custom-instructions-generator?model=gemini-pro&amp;target=gemini-gems"><span class="guide-related-kicker">Tool</span>Customize Gemini instructions</a>
+          <a href="/tools/custom-instructions-generator#model=gemini-pro&amp;target=gemini-gems"><span class="guide-related-kicker">Tool</span>Customize Gemini instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

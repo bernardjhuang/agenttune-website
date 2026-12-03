@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · MiniMax</p>
         <h1 class="h-hero h-research-hero">MiniMax personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~20 min read</span> · <a href="/models/minimax.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/minimax.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~20 min read</span> · <a href="/models/minimax.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/minimax.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 was quarantined at 2 runs after hitting token and spend limits.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. MiniMax M3.1 Flash tied on at least one MBTI axis in 80% of runs (40 of 50), leaving no dominant four-letter type, while testing clearly Steady on DISC work style (80% clear).</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of MiniMax</h2>
         <p>Practical rules tailored to <strong>MiniMax</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Use MiniMax M3.1 Flash for fast support triage and concise status updates: open with a strict template ('Triage status + next reversible action in under 80 words').</li><li>Because M3.1 Flash scores 39.3/50 on Agreeableness (more direct than 45+/50 models), ask for constructive critique rather than harshness—it already avoids excessive flattery.</li><li>On minimax/minimax-m3.1-flash via OpenRouter, pass reasoning effort minimal (rather than none, which triggers HTTP 400) for fast 1,152-token structured output.</li><li>Do not use MBTI labels ('act like an INTJ')—M3.1 Flash ties on 80% of MBTI runs, so specify concrete formatting and verification steps instead.</li><li>Keep billing/account boundaries explicit ('Do not invent missing account details') on customer-facing support flows.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=minimax">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=minimax">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -446,7 +446,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Cohort</span>Open-source AI personality test results (12 models)</a>
           <a href="/models/deepseek-flash"><span class="guide-related-kicker">Peer</span>DeepSeek Flash model profile</a>
           <a href="/models/qwen-coder"><span class="guide-related-kicker">Peer</span>Qwen Coder model profile</a>
-          <a href="/tools/custom-instructions-generator?model=minimax&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize MiniMax instructions</a>
+          <a href="/tools/custom-instructions-generator#model=minimax&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize MiniMax instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

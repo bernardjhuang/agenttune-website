@@ -5,7 +5,7 @@ Developer resource · runnable starter & JS scorer
 
 # Open-source Enneagram test & scorer (React + TypeScript + JS).
 
-By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-test-react-typescript.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-test-react-typescript.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci && npm run dev) for a 6-page React + TypeScript Enneagram app. Pass 36 whole-number answers (1–5) to score() to get all nine type totals (4–20) and every tied leader without forcing a fake winner. The code and synthetic demo inputs are MIT-licensed; see the fine print below for OEPS question-text terms.
 
@@ -136,7 +136,7 @@ Take the 36-item Enneagram questionnaire directly in your browser at /tests/enne
 
 - [OpenPsychometrics: OEPS development](https://openpsychometrics.org/tests/OEPS/development/)
 
-- [September 2026 research: tied Enneagram results across AI models](https://agent-tune.com/research/ai-personality-five-models-2026)
+- [September 2026 research: tied Enneagram results across AI models](https://agent-tune.com/research/ai-personality-rankings)
 
 ## Keep going.
 

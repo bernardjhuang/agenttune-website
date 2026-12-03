@@ -5,7 +5,7 @@ Model Personality Profile · Anthropic
 
 # Claude Haiku personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-haiku.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-haiku.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 and 49 valid chats (1 of 50 calls refused on 5.5)—in a fresh chat each time with no memory.
 
@@ -196,7 +196,7 @@ Practical rules tailored to **Claude Haiku**. Keep system instructions short (5�
 - Do not reuse Sonnet/Opus tone assumptions on Haiku—expect less default hedging and more neutral-midpoint answers.
 - Keep instructions short (4 to 6 crisp bullets) and place non-negotiable rules first.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=claude-haiku) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=claude-haiku) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -467,14 +467,14 @@ IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-i
 
 - [Crystalline vs. Fluid AI Minds (Entropy Study)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-- [AI Neutral Answers Study](https://agent-tune.com/research/ai-neutral-answers)
+- [AI Neutral Answers Study](https://agent-tune.com/research)
 
 ## Keep going.
 
 - [Peer: Claude Sonnet model profile](https://agent-tune.com/models/claude-sonnet)
 - [Contrast: GPT Luna model profile](https://agent-tune.com/models/gpt-luna)
 - [Guide: Claude personality setup guide](https://agent-tune.com/guides/claude-personality)
-- [Tool: Customize Claude Haiku instructions](https://agent-tune.com/tools/custom-instructions-generator?model=claude-haiku&target=claude)
+- [Tool: Customize Claude Haiku instructions](https://agent-tune.com/tools/custom-instructions-generator#model=claude-haiku&target=claude)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

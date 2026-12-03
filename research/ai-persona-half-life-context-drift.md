@@ -5,7 +5,7 @@ Agent Research · November 2026 · 192-Probe Study
 
 # When do custom personality rules fade? Measuring Persona Half-Life across 10,000 tokens.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We ran 192 multi-turn tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to measure how fast Turn-0 system instructions fade across 12 turns (~10,200 tokens) of code and logs—and how an 18-token reminder restores near-100% compliance.
 
@@ -230,7 +230,7 @@ Huang, B. (2026). When do custom personality rules fade? Measuring Persona Half-
 ```
 
 [← Sycophancy vs. False Contrarianism](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
-[Study 26 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 26 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [The Roleplay Tax (85/15 Calibration) →](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

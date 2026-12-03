@@ -131,20 +131,21 @@
 
         <h2>How we run our experiments</h2>
         <ul>
-          <li><strong>Fresh-chat isolation:</strong> All 25 model-family profiles in our <a href="/models/">Models directory</a> and 36 studies in the <a href="/research">Research Hub</a> are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n &ge; 20 threshold; 93 total tested including 6 quarantined sparse runs).</li>
+          <li><strong>Fresh-chat isolation:</strong> All 25 model-family profiles in our <a href="/models/">Models directory</a> and 28 studies in the <a href="/research">Research Hub</a> are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n &ge; 20 threshold; 93 total tested including 6 quarantined sparse runs).</li>
           <li><strong>Orthogonal 3-family blind judging:</strong> Task benchmarks pair deterministic regex/token checks with three separate model families acting as blind judges (reporting Krippendorff&rsquo;s &alpha;) so no lab grades its own outputs.</li>
           <li><strong>Limits shown alongside headlines:</strong> Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.</li>
-          <li><strong>Local-first privacy:</strong> All 5 <a href="/tests/">personality questionnaires</a> and 10 browser utilities score completely inside your tab, while the zero-auth <a href="/guides/mcp-server-ai-preferences-portable-tuning">AgentTune MCP server</a> processes tool calls statelessly in memory without storing inputs.</li>
+          <li><strong>Local-first privacy:</strong> All 12 <a href="/tests/">interactive quizzes and personality tests</a> and 10 <a href="/tools/">browser utilities</a> score completely inside your tab, while the zero-auth AgentTune MCP server (<code>https://agent-tune.com/mcp</code>) processes tool calls statelessly in memory without storing inputs.</li>
         </ul>
 
         <h2>What personality templates are (and are not)</h2>
-        <p>Our 43 <a href="/library/">Library templates</a> are MIT-licensed starter rules for formatting, directness, pushback, and clarifying questions—not psychological diagnoses or guaranteed capability boosters. Short, plain-English behavioral rubrics consistently outperform vague trait adjectives in our controlled benchmarks, so we encourage users to inspect every rule and adapt it via the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</p>
+        <p>Our 68 <a href="/library/">Library templates</a> (25 <a href="/library/roles/">specialist roles</a> and 43 personality tunings) are MIT-licensed starter rules for formatting, directness, pushback, and clarifying questions—not psychological diagnoses or guaranteed capability boosters. Short, plain-English behavioral rubrics consistently outperform vague trait adjectives in our controlled benchmarks, so we encourage users to inspect every rule and adapt it via the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</p>
 
         <h2>Start exploring</h2>
         <ul>
-          <li><a href="/research">Empirical AI Psychology Archive (36 Studies)</a> — raw datasets, methodology, and reproducible scripts.</li>
+          <li><a href="/research">Empirical AI Psychology Archive (28 Studies)</a> — raw datasets, methodology, and reproducible benchmarks.</li>
           <li><a href="/models/">25 Model-Family Personality Profiles</a> — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.</li>
-          <li><a href="/guides/">54 Setup Guides</a> — exact paste paths and character budgets across every AI client and coding agent.</li>
+          <li><a href="/guides/">39 Setup Guides</a> — exact paste paths and character budgets across every AI client and coding agent.</li>
+          <li><a href="/library/roles/">25 Specialist Role Templates</a> &amp; <a href="/library/">43 Personality Tunings</a> — MIT-licensed rules ready to paste.</li>
           <li><a href="/SKILL.md">Agent Skill Manifest (SKILL.md)</a> &amp; <a href="/llms.txt">llms.txt</a> — machine-readable entrypoints and MCP integration.</li>
         </ul>
       </div>

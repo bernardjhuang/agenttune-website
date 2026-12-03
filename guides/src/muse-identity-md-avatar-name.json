@@ -1,44 +1,43 @@
 {
   "slug": "muse-identity-md-avatar-name",
   "published": "2026-11-05",
-  "updated": "2026-11-25",
-  "title": "How to Change Meta Muse Avatar & Name (Mobile & Web)",
-  "description": "Change your Meta Muse avatar, name, or voice in 3 taps: Assistant icon → Identity → Edit (Identity.md). Keep Soul.md tone rules safe + build 3-file kits.",
+  "updated": "2026-12-03",
+  "title": "How to Change Meta Muse Avatar, Name & Voice (Identity.md)",
+  "description": "Step-by-step guide to changing Meta Muse's avatar, display name, and voice on iOS, Android, and muse.ai—plus Identity.md templates and 3-file starter builder.",
   "scripts": [
     "/resources/tools/muse-bundle-builder.js",
     "/resources/tools/template-gallery.js"
   ],
   "pill": "Guide · Meta Muse",
   "h1": "How to change Meta Muse’s avatar, name, and Identity.md.",
-  "dek": "Step-by-step mobile and web paths for swapping Muse's avatar, display name, and voice—and why Identity.md must stay separate from Soul.md.",
-  "lede": "Meta Muse splits personalization across three Markdown files under Assistant Identity: <strong>Identity.md</strong>, <strong>Soul.md</strong>, and <strong>Memory.md</strong>. Use the Avatar Picker and <code>Identity.md</code> to change Muse’s display name, avatar icon, or voice; use <code>Soul.md</code> for answer length, formatting, and pushback rules.",
-  "answer": "To change Meta Muse's avatar, name, or voice on mobile or muse.ai, tap your Assistant icon (Muse's avatar) → Identity → Edit (Identity.md), or tell Muse in chat: 'Update only Identity.md: change your avatar/name to X without touching Soul.md.' Keep your tone and formatting rules inside Soul.md so avatar updates never overwrite how Muse talks to you.",
+  "dek": "Mobile and web paths for swapping Muse's avatar, display name, and voice—plus copy-paste Identity.md templates that keep Soul.md safe.",
+  "lede": "Meta Muse splits personalization across three Markdown files under Assistant Identity: <strong>Identity.md</strong>, <strong>Soul.md</strong>, and <strong>Memory.md</strong>. Use the Avatar Picker or <code>Identity.md</code> to change Muse’s display name, avatar icon, or voice; keep length, formatting, and pushback rules in <code>Soul.md</code> so a visual refresh never wipes your tone.",
+  "answer": "To change Meta Muse's avatar, name, or voice on mobile or muse.ai, tap your Assistant icon → Identity → Edit (Identity.md), or ask Muse in chat to update only Identity.md without touching Soul.md.",
   "sections": [
     {
-      "h2": "Avatar Picker vs. Identity.md text editor (iOS, Android & muse.ai).",
-      "html": "<p>You can update Muse’s appearance and display name either through the visual <strong>Assistant Identity</strong> sheet or by editing <code>Identity.md</code> directly:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Where to tap / type</th><th scope=\"col\">What it changes &amp; gotcha to avoid</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Visual Avatar &amp; Identity sheet</strong> (iOS, Android, <code>muse.ai</code>)</th><td>Tap the <strong>Assistant icon</strong> (Muse's avatar at top of chat or sidebar) → <strong>Identity</strong> → <strong>Edit</strong></td><td>Swaps Muse's visual avatar, display name, tagline, and voice preset without touching <code>Soul.md</code>.</td></tr><tr><th scope=\"row\"><strong>Direct <code>Identity.md</code> edit</strong></th><td><strong>Assistant icon → Identity → Edit</strong> (Markdown view)</td><td>Edits Name, Role, Vibe, Avatar style, and Tagline in plain Markdown. Always save a backup first.</td></tr><tr><th scope=\"row\"><strong>Chat command</strong> (quick rename)</th><td>In Main Chat: name <code>Identity.md</code> explicitly and forbid editing <code>Soul.md</code> or <code>Memory.md</code>.</td><td>Muse updates the file and shows a confirmation diff. Inspect <code>Identity.md</code> afterward to confirm.</td></tr></tbody></table></div><p>When asking Muse in chat to rename itself or update its avatar, name <code>Identity.md</code> explicitly so it leaves <code>Soul.md</code> alone:</p><div class=\"guide-snippet\">Update only Identity.md. Change your display name to \"Ada\", update your avatar vibe to \"clean monochrome geometric mark\", and keep your role description to one sentence: \"Personal research and writing assistant.\" Do not modify Soul.md or Memory.md.</div>"
+      "id": "avatar-picker-vs-identity-md",
+      "h2": "Three ways to change Muse's avatar, name, or voice.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Where to tap / type</th><th scope=\"col\">What it changes &amp; gotcha to avoid</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Visual Avatar &amp; Identity sheet</strong> (iOS, Android, <code>muse.ai</code>)</th><td>Tap the <strong>Assistant icon</strong> (Muse's avatar at top of chat or sidebar) → <strong>Identity</strong> → <strong>Edit</strong></td><td>Swaps Muse's visual avatar, display name, tagline, and voice preset without touching <code>Soul.md</code>.</td></tr><tr><th scope=\"row\"><strong>Direct <code>Identity.md</code> edit</strong></th><td><strong>Assistant icon → Identity → Edit</strong> (Markdown view)</td><td>Edits Name, Role, Vibe, Avatar style, and Tagline in plain Markdown. Save a copy first.</td></tr><tr><th scope=\"row\"><strong>Chat command</strong> (quick rename)</th><td>In Main Chat, name <code>Identity.md</code> explicitly and forbid editing <code>Soul.md</code> or <code>Memory.md</code>.</td><td>Muse updates the file and shows a diff—inspect <code>Identity.md</code> afterward to verify.</td></tr></tbody></table></div><p>Safe copy-paste chat command when renaming Muse or changing its avatar:</p><div class=\"guide-snippet\">Update only Identity.md. Change your display name to \"Ada\", update your avatar vibe to \"clean monochrome geometric mark\", and keep your role description to one sentence: \"Personal research and writing assistant.\" Do not modify Soul.md or Memory.md.</div>"
     },
     {
-      "h2": "What belongs in each of the three Muse files.",
-      "html": "<p>Give each of the three Assistant Identity files one clear job:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">What it controls</th><th scope=\"col\">What to keep out of it</th></tr></thead><tbody><tr><th scope=\"row\"><code>Identity.md</code></th><td>Assistant display name, avatar appearance, spoken voice preset, and a one-line role label.</td><td>Formatting rules, length caps, tone rules, and personal facts about you.</td></tr><tr><th scope=\"row\"><code>Soul.md</code></th><td>How Muse speaks and works with you: directness, prose vs lists, pushback, and pacing.</td><td>Avatar prompts, voice selection, and sensitive personal history.</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Facts about you, active projects, recurring tools, and ongoing context across chats.</td><td>Communication style rules or temporary single-task instructions.</td></tr></tbody></table></div><p>If you put formatting rules inside <code>Identity.md</code> and later ask Muse to change its avatar, Muse can overwrite the entire file and drop your rules. Keep communication preferences in <a href=\"/guides/muse-soul-md-templates\">Soul.md</a> instead.</p>"
+      "id": "identity-md-templates-and-builder",
+      "h2": "Interactive 3-file kit builder & copy-paste Identity.md templates.",
+      "html": "<p>Build a coordinated <code>Identity.md</code> + <code>Soul.md</code> + <code>Memory.md</code> starter kit below, or copy one of the clean Markdown templates directly:</p><div id=\"at-muse-bundle-builder\" class=\"at-widget\"></div><h3>Minimal work assistant</h3><div class=\"guide-snippet\"># Identity\n\n- Name: Atlas\n- Role: Technical research and synthesis assistant\n- Voice: Calm, neutral studio voice\n- Avatar style: Clean geometric mark, dark slate background\n- Boundaries: Follow Soul.md for all formatting, length, and tone rules.</div><h3>Direct study and review partner</h3><div class=\"guide-snippet\"># Identity\n\n- Name: Clara\n- Role: Critical reading and argument review partner\n- Voice: Clear, measured conversational voice\n- Avatar style: Minimal monochrome portrait\n- Boundaries: Defer to Soul.md for how to structure answers and critique drafts.</div><p><strong>Ready-to-import downloads:</strong> <a href=\"/resources/muse/identity-chief-of-staff.md\" download>Chief of Staff (.md)</a> · <a href=\"/resources/muse/identity-coding-partner.md\" download>Coding Partner (.md)</a> · <a href=\"/resources/muse/identity-skeptical-advisor.md\" download>Rook — Skeptical Strategist (.md)</a> · <a href=\"/resources/muse/identity-concise-daily.md\" download>Bea — Concise Daily (.md)</a></p>"
     },
     {
-      "h2": "Clean Identity.md templates you can copy (or build interactively).",
-      "html": "<p>Generate a coordinated <code>Soul.md</code> + <code>Identity.md</code> + <code>Memory.md</code> starter kit right here—or browse all <a href=\"/guides/muse-identity-md-avatar-name\">16 Meta Muse character ideas &amp; Identity.md profiles</a>:</p><div id=\"at-muse-bundle-builder\" class=\"at-widget\"></div><h3>Minimal work assistant</h3><div class=\"guide-snippet\"># Identity\n\n- Name: Atlas\n- Role: Technical research and synthesis assistant\n- Voice: Calm, neutral studio voice\n- Avatar style: Clean geometric mark, dark slate background\n- Boundaries: Follow Soul.md for all formatting, length, and tone rules.</div><p><a href=\"/resources/muse/identity-chief-of-staff.md\" download>Download Chief of Staff (.md)</a> · <a href=\"/resources/muse/identity-coding-partner.md\" download>Download Coding Partner (.md)</a> · <a href=\"/resources/muse/identity-skeptical-advisor.md\" download>Download Rook — Skeptical Strategist (.md)</a> · <a href=\"/resources/muse/identity-concise-daily.md\" download>Download Bea — Concise Daily (.md)</a></p><h3>Direct study and review partner</h3><div class=\"guide-snippet\"># Identity\n\n- Name: Clara\n- Role: Critical reading and argument review partner\n- Voice: Clear, measured conversational voice\n- Avatar style: Minimal monochrome portrait\n- Boundaries: Defer to Soul.md for how to structure answers and critique drafts.</div>"
-    },
-    {
-      "h2": "Pairing Identity.md with Soul.md.",
-      "html": "<p>Once <code>Identity.md</code> is set, add your communication rules to the <em>How to work with me</em> section of <code>Soul.md</code> (or pick any of the 43 profiles in the <a href=\"/library/\">tuning library</a>):</p><div class=\"guide-snippet\" data-tuning-prompt>## How to work with me\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Use plain prose by default. Add lists or tables only when comparing three or more items.\n- Skip flattery, throat-clearing openers, and generic sign-offs.\n- Point out flawed assumptions in my plan before executing it.\n- State uncertainty plainly in one line when a fact cannot be verified.</div><p>For the full <code>Soul.md</code> walkthrough, read the <a href=\"/guides/muse-personality\">Meta Muse personality guide</a>.</p>"
+      "id": "what-belongs-in-each-muse-file",
+      "h2": "Why Identity.md must stay separate from Soul.md & Memory.md.",
+      "html": "<p>Give each Assistant Identity file one clear job so avatar edits never erase your communication rules:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">What it controls</th><th scope=\"col\">What to keep out of it</th></tr></thead><tbody><tr><th scope=\"row\"><code>Identity.md</code></th><td>Display name, avatar appearance, spoken voice preset, and a one-line role label.</td><td>Formatting rules, length caps, tone rules, and personal facts about you.</td></tr><tr><th scope=\"row\"><code>Soul.md</code></th><td>How Muse speaks and works with you: directness, prose vs lists, pushback, and pacing.</td><td>Avatar prompts, voice selection, and personal history.</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Facts about you, active projects, recurring tools, and ongoing context across chats.</td><td>Communication style rules or one-off task instructions.</td></tr></tbody></table></div><p>Once <code>Identity.md</code> is set, paste your behavioral rules into the <em>How to work with me</em> section of <code>Soul.md</code> (see <a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a> or merge safely with the <a href=\"/tools/muse-soul-md-editor\">Soul.md Merge Editor</a>):</p><div class=\"guide-snippet\" data-tuning-prompt>## How to work with me\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Use plain prose by default. Add lists or tables only when comparing three or more items.\n- Skip flattery, throat-clearing openers, and generic sign-offs.\n- Point out flawed assumptions in my plan before executing it.\n- State uncertainty plainly in one line when a fact cannot be verified.</div>"
     }
   ],
   "faq": [
     {
       "q": "Where do I change Meta Muse's name and avatar?",
-      "a": "Open Settings, then Personalization, then Assistant Identity, and select Identity.md. You can also ask Muse in chat to rename itself or update its avatar in Identity.md."
+      "a": "Tap the Assistant icon (Muse's avatar) → Identity → Edit (or Settings → Personalization → Assistant Identity) to update the visual avatar, name, voice, or Identity.md text. You can also ask Muse in chat to update only Identity.md."
     },
     {
       "q": "What is the difference between Identity.md and Soul.md in Meta Muse?",
-      "a": "Identity.md controls who the assistant is on screen: its name, avatar, voice, and one-line role. Soul.md controls how the assistant communicates with you, including tone, brevity, formatting, and pushback."
+      "a": "Identity.md controls who the assistant is on screen: its display name, avatar, voice, and one-line role. Soul.md controls how the assistant communicates with you—tone, brevity, formatting, and pushback."
     },
     {
       "q": "Why did changing my Muse avatar reset my communication rules?",
@@ -46,13 +45,13 @@
     },
     {
       "q": "Can I edit Identity.md without touching Memory.md?",
-      "a": "Yes. Tell Muse in chat to update only Identity.md and to leave Soul.md and Memory.md unchanged, or edit Identity.md directly in the Assistant Identity settings pane."
+      "a": "Yes. Tell Muse in chat to update only Identity.md and leave Soul.md and Memory.md unchanged, or edit Identity.md directly in the Assistant Identity pane."
     }
   ],
   "changelog": [
     {
-      "date": "2026-11-16",
-      "note": "Added visual Avatar Picker vs Identity.md editor comparison table and exact iOS/Android/muse.ai tap paths at the top."
+      "date": "2026-12-03",
+      "note": "Removed self-link, moved interactive 3-file kit builder and templates up, and consolidated file boundary + Soul.md pairing guidance."
     },
     {
       "date": "2026-11-05",
@@ -76,13 +75,18 @@
   "related": [
     {
       "kicker": "Guide",
-      "label": "How to give Meta Muse a personality",
+      "label": "How to give Meta Muse a personality (Soul.md)",
       "href": "/guides/muse-personality"
     },
     {
       "kicker": "Templates",
-      "label": "Meta Muse Soul.md templates (12 copy-paste profiles)",
+      "label": "Meta Muse Soul.md templates (20 copy-paste profiles)",
       "href": "/guides/muse-soul-md-templates"
+    },
+    {
+      "kicker": "Tool",
+      "label": "Meta Muse Soul.md Merge Editor",
+      "href": "/tools/muse-soul-md-editor"
     },
     {
       "kicker": "Guide",

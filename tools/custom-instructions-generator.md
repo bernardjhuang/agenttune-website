@@ -7,8 +7,6 @@ Free tool · runs in your browser · no sign-up
 
 Pick a starting archetype, flip the behaviors you want, and watch a sample reply change. Then copy a paste-ready block for ChatGPT (1,500 chars), Claude, Meta Muse `Soul.md`, Grok, Gemini, or `AGENTS.md`.
 
-**Quick answer:** Pick an archetype or flip behavioral toggles locally in your browser to generate a paste-ready system prompt—no signup or API calls. Grounded in [25 tested AI model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
-
 Build with toggles
 Load 1 of 43 personality types
 
@@ -109,7 +107,7 @@ Loading the library…
 | Claude | Initials → Settings → Profile → What personal preferences should Claude consider in responses? | Account-wide across web, iOS, and Android. See [Claude personality guide](https://agent-tune.com/guides/claude-personality). |
 | Meta Muse & OpenClaw | `muse.ai` / app → `Soul.md` (voice), `Identity.md` (avatar/name), `Memory.md` (facts) | Keep voice rules in `Soul.md` ([Muse guide](https://agent-tune.com/guides/muse-personality) · [OpenClaw 3-file builder](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md)). |
 | Grok, Gemini & Copilot | Grok: Customize Grok. Gemini: Personal Intelligence → Instructions for Gemini. Copilot: Chat settings → Custom instructions. | Short bullet rules hold longer than roleplay adjectives ([Grok](https://agent-tune.com/guides/grok-personality-settings) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Copilot](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory)). |
-| Coding agents | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `.windsurf/rules/`, or `.clinerules/` | Use [Instruction Converter](https://agent-tune.com/tools/instruction-converter) or [Coding Rules Builder](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix). |
+| Coding agents | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `.windsurf/rules/`, or `.clinerules/` | Use the [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) or [Coding Rules Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix). |
 
 ## How it works & common questions.
 
@@ -142,6 +140,6 @@ ChatGPT Personalization caps each box at 1,500 characters. When you pick ChatGPT
 | Vague adjective | “Be helpful, concise, and smart.” | Defaults stay intact: hedges and trailing follow-up questions persist. |
 | Behavioral constraint | “Lead with the recommendation. Skip disclaimers. No trailing questions.” | Enforces format directly (our 60-reply pilot lifted answer-first openings from 14/20 to 19/20 and cut hedges from 0.35 to 0.05 per reply). |
 
-Want a longer, guided questionnaire instead of toggles? Try the [Communication Preferences Builder](https://agent-tune.com/tools/communication-preferences-builder). See exact field limits and paste paths in [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings), [Custom GPT Instructions & Limits](https://agent-tune.com/guides/custom-gpt-instructions-template-limit), [Claude Project Instructions](https://agent-tune.com/guides/claude-personality), or compare all 5 frameworks with the [5-System Matcher](https://agent-tune.com/guides/ai-personality-frameworks-comparison-matcher).
+Prefer a quick side-by-side comparison to find your preferences first? Take the 2-minute [AI Communication Style quiz](https://agent-tune.com/tests/ai-communication-style). See exact field limits and paste paths in [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings), [Custom Instructions Character Limits](https://agent-tune.com/guides/ai-custom-instructions-character-limits), [Claude Personality & Projects](https://agent-tune.com/guides/claude-personality), or compare all 5 frameworks in [How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality).
 
 Calibrate rules against measured baselines across [all 25 AI model profiles](https://agent-tune.com/models/) and the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings): [GPT Astra](https://agent-tune.com/models/gpt-astra) · [GPT Sol](https://agent-tune.com/models/gpt-sol) · [GPT Luna](https://agent-tune.com/models/gpt-luna) · [GPT Terra](https://agent-tune.com/models/gpt-terra) · [Claude Opus](https://agent-tune.com/models/claude-opus) · [Claude Fable](https://agent-tune.com/models/claude-fable) · [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) · [Claude Haiku](https://agent-tune.com/models/claude-haiku) · [Gemini Pro](https://agent-tune.com/models/gemini-pro) · [Gemini Flash](https://agent-tune.com/models/gemini-flash) · [Grok](https://agent-tune.com/models/grok) · [Muse Spark](https://agent-tune.com/models/muse-spark) · [Muse Wonder](https://agent-tune.com/models/muse-wonder) · [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro).

@@ -5,7 +5,7 @@ Wave 4 Empirical · November 2026 · 200 Replies
 
 # Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
 We tested four prompt styles across five major AI families (200 blind-graded replies) to see why vague style words like "be concise" fail on steady defaults—and how a numbered checklist cuts cross-model gaps sixfold.
 
@@ -117,7 +117,7 @@ Cross-referenced at $0 against November 2026 Big Five Shannon entropy: lower bas
 
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
-Agents exporting custom instructions via [the generator](https://agent-tune.com/tools/custom-instructions-generator) or [converter](https://agent-tune.com/tools/instruction-converter) across multiple providers can consume this contract directly:
+Agents exporting custom instructions via [the Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) across multiple providers can consume this contract directly:
 
 ### Machine summary (YAML)
 
@@ -174,7 +174,7 @@ Both collapsed cross-model portability spread from 30.0 percentage points to 5.0
 
 - [Prompt grammar: Prompt Syntax Wars: Adjectives vs. Negative Bans vs. Rubrics](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 - [$0 entropy anchor: Crystalline vs. Fluid AI Minds: 27.7× Persona Entropy Divide](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-- [Cross-platform tool: Instruction Converter & Custom Instructions Generator](https://agent-tune.com/tools/instruction-converter)
+- [Cross-platform tool: Custom Instructions Generator (ChatGPT, Claude, Gemini & AGENTS.md)](https://agent-tune.com/tools/custom-instructions-generator)
 
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
@@ -227,7 +227,7 @@ Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Clau
 ```
 
 [← System vs. User Persona Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-[Study 14 of 36 · Archive Index (36)](https://agent-tune.com/research)
+[Study 14 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Distress vs. Warmth & Truth Trade-Off →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all five tests on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

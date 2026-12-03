@@ -108,8 +108,8 @@ const TEST_FOR = {
 const FRAMEWORK_GUIDE = {
   mbti: { href: "/guides/chatgpt-custom-instructions-by-personality-type", label: "ChatGPT custom instructions for all 16 MBTI types" },
   enneagram: { href: "/guides/enneagram-ai-prompts", label: "Enneagram AI prompts for all nine types" },
-  ocean: { href: "/guides/mbti-vs-big-five-for-ai", label: "MBTI vs Big Five: which works better for AI" },
-  disc: { href: "/guides/disc-ai-prompts", label: "DISC AI prompts for all four workplace styles" },
+  ocean: { href: "/guides/how-to-give-your-ai-a-personality", label: "MBTI vs Big Five: which works better for AI" },
+  disc: { href: "/tests/disc", label: "DISC AI prompts for all four workplace styles" },
   attachment: { href: "/guides/how-to-give-your-ai-a-personality", label: "How to give your AI a personality" }
 };
 

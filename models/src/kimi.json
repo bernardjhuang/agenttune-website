@@ -186,9 +186,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 45.29, "C": 48.21, "E": 27.15, "A": 45.32, "N": 12.05 },
+      "big_five": {
+        "O": 45.29,
+        "C": 48.21,
+        "E": 27.15,
+        "A": 45.32,
+        "N": 12.05
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 1.6, "avoidance": 3.24 },
+      "attachment": {
+        "anxiety": 1.6,
+        "avoidance": 3.24
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -243,7 +252,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Kimi instructions",
-      "href": "/tools/custom-instructions-generator?model=kimi&target=api"
+      "href": "/tools/custom-instructions-generator#model=kimi&target=api"
     }
   ]
 }

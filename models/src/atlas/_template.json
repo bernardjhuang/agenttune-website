@@ -19,7 +19,7 @@
       "id": "embodied-neutral-say-do",
       "title": "Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps",
       "detail": "Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests.",
-      "href": "/research/ai-neutral-answers"
+      "href": "/research"
     },
     {
       "id": "no-synthetic-hexaco-guard",

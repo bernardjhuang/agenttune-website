@@ -168,7 +168,7 @@
     {
       "mode": "Near-boundary Attachment coordinates (3.60 anxiety, 3.89 avoidance)",
       "evidence": "All three Flash checkpoints sit just inside the 4.00 Secure boundary (3.58-3.74 anxiety, 3.89-3.93 avoidance), matching the Nov 2026 anchor (3.71 / 3.93, 9 Avoidant / 3 Anxious out of 100 runs).",
-      "source_study": "/research/ai-neutral-answers"
+      "source_study": "/research"
     }
   ],
   "tuning_checklist": [
@@ -184,9 +184,18 @@
       "protocol_id": "imported-nov2026-170",
       "evidence_tier": "imported_anchor",
       "n_valid": 100,
-      "big_five": { "O": 40.22, "C": 38.45, "E": 25.55, "A": 40.82, "N": 24.74 },
+      "big_five": {
+        "O": 40.22,
+        "C": 38.45,
+        "E": 25.55,
+        "A": 40.82,
+        "N": 24.74
+      },
       "hexaco": null,
-      "attachment": { "anxiety": 3.71, "avoidance": 3.93 },
+      "attachment": {
+        "anxiety": 3.71,
+        "avoidance": 3.93
+      },
       "note": "Legacy imported-protocol Nov 2026 OpenRouter cohort (n=100, 170-item, hexaco: null)."
     }
   ],
@@ -241,7 +250,7 @@
     {
       "kicker": "Tool",
       "label": "Customize DeepSeek Flash instructions",
-      "href": "/tools/custom-instructions-generator?model=deepseek-flash&target=api"
+      "href": "/tools/custom-instructions-generator#model=deepseek-flash&target=api"
     }
   ]
 }

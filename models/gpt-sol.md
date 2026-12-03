@@ -5,7 +5,7 @@ Model Personality Profile · OpenAI
 
 # GPT Sol personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-sol.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-sol.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in Wave 1–4 benchmarks.
 
@@ -203,7 +203,7 @@ Practical rules tailored to **GPT Sol**. Keep system instructions short (5–8 c
 - Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.
 - Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-sol) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-sol) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -504,7 +504,7 @@ IPIP-50 sums 10 items per factor (10-50), whereas our public-domain 60-item IPIP
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [GPT-6 Astra vs Sol & GPT-6.2 100-Run Study](https://agent-tune.com/research/astra-vs-sol-personality-data)
+- [GPT-6 Astra vs Sol & GPT-6.2 100-Run Study](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
 - [ChatGPT Personality Settings & Custom Instructions](https://agent-tune.com/guides/chatgpt-personality-settings)
 
@@ -515,7 +515,7 @@ IPIP-50 sums 10 items per factor (10-50), whereas our public-domain 60-item IPIP
 - [Peer: Claude Opus model profile](https://agent-tune.com/models/claude-opus)
 - [Peer: Claude Sonnet model profile](https://agent-tune.com/models/claude-sonnet)
 - [Guide: OpenAI Codex AGENTS.md guide](https://agent-tune.com/guides/codex-agents-md-guide)
-- [Tool: Customize GPT Sol instructions](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-sol&target=chatgpt)
+- [Tool: Customize GPT Sol instructions](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-sol&target=chatgpt)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

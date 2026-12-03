@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Moonshot AI</p>
         <h1 class="h-hero h-research-hero">Kimi personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/kimi.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/kimi.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP</a></p>
+        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/kimi.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/kimi.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 valid fresh chats per version with no conversation memory.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Kimi K3.1 Pro most often tests as INTJ: a clear INTJ in 58% of runs (29 of 50), a clear ISTJ in 26% (13 of 50), and right on the INTJ/ISTJ border in 16% (8 of 50).</div>
       </section>
@@ -232,7 +232,7 @@
         <h2 id="best-results">How to get the best out of Kimi</h2>
         <p>Practical rules tailored to <strong>Kimi</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>
 <ol><li>Add an explicit pushback rule—because Kimi K3.1 Pro scores 44.7/50 on Agreeableness and 4.86/5.00 on Honesty-Humility, it tends to be polite unless you tell it to challenge flawed assumptions first.</li><li>On Kimi K2.7 Code via OpenRouter, set reasoning effort to minimal and raise max_tokens above 5,500 on long structured JSON tasks so internal thinking does not cut off your output.</li><li>On Kimi K3 and K3.1 Pro, turning reasoning off or minimal keeps replies concise (~1,190 tokens for dense structured output) with zero formatting retries.</li><li>Take advantage of Kimi K3.1 Pro's reserved, analytical style (Extraversion 24.1/50, Type 5) by asking for step-by-step code verification and diff-only summaries.</li><li>Specify exact formatting rules ('read target files before proposing edits', 'one line per changed file') rather than vague personality labels.</li></ol>
-<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator?model=kimi">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a> · <a href="/guides/ai-personality-glossary">AI Personality Glossary</a>.</p>
+<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=kimi">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>
 <p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>
       </section>
       <div class="divider tight"></div>
@@ -462,7 +462,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
           <a href="/research/what-personality-type-are-open-source-models"><span class="guide-related-kicker">Cohort</span>Open-source AI personality test results (12 models)</a>
           <a href="/models/grok"><span class="guide-related-kicker">Peer</span>Grok model profile</a>
           <a href="/models/claude-sonnet"><span class="guide-related-kicker">Peer</span>Claude Sonnet model profile</a>
-          <a href="/tools/custom-instructions-generator?model=kimi&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Kimi instructions</a>
+          <a href="/tools/custom-instructions-generator#model=kimi&amp;target=api"><span class="guide-related-kicker">Tool</span>Customize Kimi instructions</a>
         </div>
       </section>
       <div class="divider tight"></div>

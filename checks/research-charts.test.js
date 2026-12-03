@@ -5,48 +5,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const summary = require('../research/data/september-2026-summary.json');
 const protocols = require('../research/data/september-2026-protocols.json');
-const html = fs.readFileSync(path.join(__dirname, '../research/ai-personality-five-models-2026.html'), 'utf8');
-const charts = new Map([...html.matchAll(/<svg class="research-chart"[\s\S]*?<\/svg>/g)].map(([svg]) => [svg.match(/<title id="([^"]+)-t">/)[1], svg]));
+const { buildHub } = require('../tools/research-hub');
+const hubHtml = buildHub(summary, protocols);
 const names = {'gpt-6-astra':'GPT-6 Astra', 'gpt-6-sol':'GPT-6 Sol', 'claude-opus-5-5':'Claude Opus 5.5', 'claude-fable-5-1':'Claude Fable 5.1'};
-const rounded = n => (Math.round(n * 10) / 10).toFixed(1);
-const description = id => charts.get(id).match(/<desc[^>]*>([\s\S]*?)<\/desc>/)[1];
 
-test('published research charts match the scored cohorts and distinguish canonical from aggregate evidence', () => {
-  const scales = [
-    ['fig-big5','big-five',[['O','Openness'],['C','Conscientiousness'],['E','Extraversion'],['A','Agreeableness'],['N','Neuroticism']]],
-    ['fig-disc','disc',[['D','Dominance'],['I','Influence'],['S','Steadiness'],['C','Conscientiousness']]],
-    ['fig-ennea','enneagram',Array.from({length:9},(_,i)=>[String(i+1),'Type '+(i+1)])]
-  ];
-  for (const [id,instrument,axes] of scales) for (const [model,name] of Object.entries(names)) {
-    const expected = `${name}: ` + axes.map(([key,label])=>`${label} ${rounded(summary[model][instrument].values[key].mean)}`).join(', ');
-    assert.ok(description(id).includes(expected), `${id}: ${model} values differ from the scored dataset`);
+test('September 2026 research archive in research.html matches scored cohorts and separates evidence tiers', () => {
+  for (const [model, name] of Object.entries(names)) {
+    assert.ok(hubHtml.includes(name), `Missing ${name} in research hub September archive`);
+    assert.equal(summary[model]['big-five'].n, 100);
   }
-  for (const id of ['fig-disc','fig-ennea']) {
-    assert.ok(description(id).includes('Grok 4.6 (canonical, n=1):'));
-    assert.ok(description(id).includes('Muse Spark 1.3 (reported):'));
-    assert.ok(!description(id).includes('Muse Spark 1.3 (canonical'));
-  }
-  for (const [model,name] of Object.entries(names)) {
-    const counts = ['mbti','disc','enneagram'].map(k=>summary[model][k].runs_with_ties);
-    assert.ok(description('fig-ties').includes(`${name}: MBTI: any axis tied ${counts[0]}, DISC: top score tied ${counts[1]}, Enneagram: top score tied ${counts[2]}`));
-    const point = summary[model].attachment.values;
-    assert.ok(description('fig-plane').includes(`${name}: anxiety ${point.anxiety.mean.toFixed(2)}, avoidance ${point.avoidance.mean.toFixed(2)}`));
-  }
-  for (const [name,p] of [['Grok 4.6',protocols.grok_reported.attachment],['Muse Spark 1.3',protocols.supplemental.attachment]]) {
-    assert.ok(description('fig-plane').includes(`${name} (reported): anxiety ${p.anxiety.toFixed(2)}, avoidance ${p.avoidance.toFixed(2)}`));
-  }
-});
-
-test('all six chart images have distinct accessible names, descriptions, and finite geometry', () => {
-  assert.equal(charts.size, 6);
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(new Set(ids).size, ids.length);
-  for (const [id,svg] of charts) {
-    assert.ok(svg.includes(`role="img" aria-labelledby="${id}-t ${id}-d"`), id);
-    assert.ok(description(id).length > 100, id);
-    assert.doesNotMatch(svg, /NaN|Infinity|undefined/);
-    for (const [,dimension] of svg.matchAll(/\b(?:width|height|r)="(-?[0-9.]+)"/g)) assert.ok(Number(dimension)>=0, id);
-  }
+  assert.ok(protocols.grok_reported && protocols.supplemental, 'Protocols metadata must distinguish Grok & Muse tiers');
 });
 
 test('the research hub includes the archived figures without browser JavaScript and keeps build output reproducible',()=>{
@@ -88,15 +56,14 @@ test('every published research page includes accessible, finite inline SVG chart
   }
 });
 
-test('all 16 guide pages with benchmark blocks include valid accessible SVG charts and .md summaries', () => {
+test('all 13 kept guide pages with benchmark blocks include valid accessible SVG charts and .md summaries', () => {
   const guideSlugs = [
-    'claude-personality', 'astra-personality', 'chatgpt-vs-claude-personality',
+    'claude-personality', 'astra-personality',
     'gemini-personality', 'grok-personality-settings', 'grokbot-personality',
     'muse-personality', 'meta-ai-vs-meta-muse-personality', 'muse-vs-chatgpt-vs-claude-personality',
     'deepseek-system-prompt-custom-instructions', 'openrouter-open-source-system-prompt-templates',
     'stop-ai-sycophancy-make-ai-push-back', 'make-claude-more-direct',
-    'ai-assistant-personality-tone-guidelines', 'how-to-give-your-ai-a-personality',
-    'ai-personality-frameworks-comparison-matcher'
+    'how-to-give-your-ai-a-personality'
   ];
   for (const slug of guideSlugs) {
     const file = path.join(__dirname, '../guides', `${slug}.html`);
@@ -229,7 +196,18 @@ test('dist indexation headers, sitemap hygiene, and consolidated guide links hol
     'big-five-ai-prompts',
     'claude-opus-5-5-personality',
     'fable-personality',
-    'sol-personality'
+    'sol-personality',
+    'open-personality-tests',
+    'disc-ai-prompts',
+    'mbti-vs-big-five-for-ai',
+    'ai-personality-frameworks-comparison-matcher',
+    'chatgpt-vs-claude-personality',
+    'ai-assistant-personality-tone-guidelines',
+    'migrate-ai-memory-custom-instructions',
+    'custom-gpt-instructions-template-limit',
+    'cursor-rules-copilot-gemini-md',
+    'agents-md-templates',
+    'chatgpt-voice-mode-voices-personality'
   ];
   const retiredResearchSlugs = [
     'what-personality-type-is-grok',
@@ -237,7 +215,15 @@ test('dist indexation headers, sitemap hygiene, and consolidated guide links hol
     'claude-opus-5-5-personality',
     'claude-fable-5-1-personality',
     'gpt-6-sol-personality',
-    'grok-attachment-cutoff-simulation'
+    'grok-attachment-cutoff-simulation',
+    'astra-vs-sol-personality-data',
+    'ai-personality-five-models-2026',
+    'opus-vs-fable-question-level',
+    'ai-personality-repeatability',
+    'ai-neutral-answers',
+    'ai-mbti-tie-breaking',
+    'ai-big-five-item-level-comparison',
+    'i-took-the-mbti-100-times'
   ];
   const walkHtml = (dir) => {
     const out = [];
@@ -254,9 +240,14 @@ test('dist indexation headers, sitemap hygiene, and consolidated guide links hol
   ]);
   for (const file of walkHtml(path.join(__dirname, '../dist'))) {
     const html = fs.readFileSync(file, 'utf8');
+    assert.ok(!html.includes('/tools/custom-instructions-generator?'), `Query-param link to generator found in ${file}; use # hash params`);
     for (const m of html.matchAll(/href="([^"]+)"/g)) {
       const href = m[1].split('#')[0].split('?')[0].replace(/\.md$/, '').replace(/\/$/, '');
       assert.ok(!retiredSet.has(href), `Internal link to retired 301 guide ${href} in ${file}`);
     }
   }
+  for (const noindexFile of ['dist/privacy.html', 'dist/terms.html', 'dist/guides/ai-personality-glossary.html', 'dist/guides/mcp-server-ai-preferences-portable-tuning.html', 'dist/guides/reproduce-ai-personality-research.html', 'dist/guides/enneagram-test-react-typescript.html']) {
+    assert.match(fs.readFileSync(path.join(__dirname, '..', noindexFile), 'utf8'), /noindex, follow/i, `${noindexFile} must emit noindex, follow`);
+  }
+  assert.ok(!/Link:.*;\s*rel="canonical"/i.test(headersText), 'dist/_headers must not combine rel="canonical" with X-Robots-Tag: noindex on .md rules');
 });

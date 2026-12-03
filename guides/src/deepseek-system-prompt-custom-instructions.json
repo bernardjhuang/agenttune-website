@@ -1,9 +1,9 @@
 {
   "slug": "deepseek-system-prompt-custom-instructions",
   "published": "2026-11-20",
-  "updated": "2026-11-23",
+  "updated": "2026-12-03",
   "title": "DeepSeek System Prompts & Custom Instructions (XML Guide)",
-  "description": "Write crisp DeepSeek system prompts using XML tags + N=100 OpenRouter findings (DeepSeek V4 Pro scores 32.39 Agreeableness, lowest of all 20 models tested).",
+  "description": "Write reliable DeepSeek V3/V4 & R1 system prompts using XML tags—with 4 copy-paste templates plus DeepSeek V4 Pro's 32.4 Agreeableness benchmark data.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
@@ -30,8 +30,8 @@
     },
     {
       "id": "testing-deepseek-prompts",
-      "h2": "Test and compare your DeepSeek system prompt locally.",
-      "html": "<p>Want to build a custom tone block with sliders first, or verify that your DeepSeek prompt doesn’t contain contradictory rules?</p><ul><li>Dial in exact warmth, brevity, and pushback rules in our <a href=\"/tools/custom-instructions-generator\">6-Slider AI Personality Tuner</a>.</li><li>Lint for conflicting constraints in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</li><li>Score baseline vs. tuned DeepSeek outputs blindly in the <a href=\"/tools/instruction-test-bench\">Instruction A/B Test Bench</a>.</li></ul>"
+      "h2": "Test your DeepSeek prompt before deploying.",
+      "html": "<p>Build a custom rule block in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>, lint for contradictions in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>, and verify baseline vs. tuned replies side by side in the <a href=\"/tools/instruction-test-bench\">Instruction A/B Test Bench</a>.</p>"
     }
   ],
   "faq": [
@@ -65,7 +65,7 @@
     },
     {
       "label": "AgentTune Guide: AI Personality, Tone & Verbosity Guidelines",
-      "href": "https://agent-tune.com/guides/ai-assistant-personality-tone-guidelines"
+      "href": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality"
     },
     {
       "label": "AgentTune Tool: Blind Instruction A/B Test Bench",
@@ -73,36 +73,6 @@
     }
   ],
   "related": [
-    {
-      "kicker": "Reasoning Trace Audit",
-      "label": "The Reasoning–Personality Phase Transition & CoT Channel Bleed Study",
-      "href": "/research/ai-reasoning-personality-phase-transition"
-    },
-    {
-      "kicker": "Entropy Forensics",
-      "label": "Crystalline vs. Fluid AI Minds: Why DeepSeek Spans 1.499 Bits",
-      "href": "/research/ai-persona-entropy-crystalline-vs-fluid-minds"
-    },
-    {
-      "kicker": "OpenRouter Hub",
-      "label": "20 OpenRouter & Open-Source System Prompt Templates + Model Matcher",
-      "href": "/guides/openrouter-open-source-system-prompt-templates"
-    },
-    {
-      "kicker": "Research",
-      "label": "What personality type are open-source AI models? (12 models × n=100)",
-      "href": "/research/what-personality-type-are-open-source-models"
-    },
-    {
-      "kicker": "Tone Design",
-      "label": "AI personality, tone & verbosity controls: 5 rules that beat adjectives",
-      "href": "/guides/ai-assistant-personality-tone-guidelines"
-    },
-    {
-      "kicker": "Interactive Tuner",
-      "label": "6-Slider AI Personality Tuner → Portable System Prompt",
-      "href": "/tools/custom-instructions-generator"
-    },
     {
       "kicker": "Model profile",
       "label": "DeepSeek Pro — baseline & tuning",
@@ -114,17 +84,32 @@
       "href": "/models/deepseek-flash"
     },
     {
+      "kicker": "OpenRouter Hub",
+      "label": "20 OpenRouter & Open-Source System Prompt Templates",
+      "href": "/guides/openrouter-open-source-system-prompt-templates"
+    },
+    {
+      "kicker": "Research",
+      "label": "What personality type are open-source AI models? (12 models)",
+      "href": "/research/what-personality-type-are-open-source-models"
+    },
+    {
+      "kicker": "Entropy Forensics",
+      "label": "Crystalline vs. Fluid AI Minds (DeepSeek 1.499 bits)",
+      "href": "/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+    },
+    {
+      "kicker": "Reasoning Audit",
+      "label": "Reasoning–Personality Phase Transition & CoT Bleed",
+      "href": "/research/ai-reasoning-personality-phase-transition"
+    },
+    {
       "kicker": "Atlas",
       "label": "All 25 AI model personality profiles",
       "href": "/models/"
     },
     {
-      "kicker": "Anti-Sycophancy",
-      "label": "How to make AI push back and stop agreeing with you",
-      "href": "/guides/stop-ai-sycophancy-make-ai-push-back"
-    },
-    {
-      "kicker": "Free browser tool",
+      "kicker": "Tool",
       "label": "Instruction A/B Test Bench — compare before & after",
       "href": "/tools/instruction-test-bench"
     }

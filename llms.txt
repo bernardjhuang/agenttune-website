@@ -1,6 +1,6 @@
 # AgentTune
 
-> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 54 setup guides, 12 free local tests (incl. HEXACO-60 & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 36 empirical AI psychology studies.
+> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 43 setup guides, 12 free local tests (incl. HEXACO-60 & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 28 empirical AI psychology studies.
 
 Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before editing user files and use `<!-- agenttune:preferences:start -->` markers. Any page supports `Accept: text/markdown` or `.md`.
 
@@ -36,13 +36,13 @@ Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) ([.md](https://agent-tune.com/research/what-personality-type-are-open-source-models.md)): 12 open-weight families across DeepSeek, Qwen, Llama 4, Mistral, Gemma 4, and Kimi.
 
 ## Key Behavioral & Historical Studies
-- [Research Archive (36 Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
+- [Research Archive (28 Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
 - [System Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Cross-Model Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Multi-Agent Peer Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 - [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-## Setup Guides (54) & Template Library (68 MIT Profiles)
+## Setup Guides (43) & Template Library (68 MIT Profiles)
 - [Guides](https://agent-tune.com/guides/) · [Library](https://agent-tune.com/library/) · [About](https://agent-tune.com/about) · [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings) · [Claude](https://agent-tune.com/guides/claude-personality) · [Claude Code](https://agent-tune.com/guides/claude-code-personality) · [Muse Soul.md](https://agent-tune.com/guides/muse-personality) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Coding Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [MCP Guide](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
 
 ## Optional
-- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 54 guides, 36 studies, 25 model profiles, install protocol, and MIT template bodies.
+- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 43 guides, 28 studies, 25 model profiles, install protocol, and MIT template bodies.

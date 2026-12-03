@@ -5,7 +5,7 @@ Model Personality Profile · OpenAI
 
 # GPT Luna personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-luna.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gpt-luna.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
@@ -195,7 +195,7 @@ Practical rules tailored to **GPT Luna**. Keep system instructions short (5–8 
 - Include 1-2 short examples when strict formatting matters on budget-tier API calls.
 - Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions.
 
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-luna) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides) · [AI Personality Glossary](https://agent-tune.com/guides/ai-personality-glossary).
+**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-luna) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
 **Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
 
@@ -466,14 +466,14 @@ IPIP-50 sums 10 items per trait (10-50), whereas our public-domain 60-item IPIP-
 
 - [Crystalline vs. Fluid AI Minds (Entropy Study)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-tie-breaking)
+- [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-personalities)
 
 ## Keep going.
 
 - [Peer: GPT Terra model profile](https://agent-tune.com/models/gpt-terra)
 - [Peer: GPT Sol model profile](https://agent-tune.com/models/gpt-sol)
 - [Contrast: Claude Haiku model profile](https://agent-tune.com/models/claude-haiku)
-- [Tool: Customize GPT Luna instructions](https://agent-tune.com/tools/custom-instructions-generator?model=gpt-luna&target=chatgpt)
+- [Tool: Customize GPT Luna instructions](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-luna&target=chatgpt)
 
 ### Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 

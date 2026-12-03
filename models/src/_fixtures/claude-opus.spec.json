@@ -108,7 +108,7 @@
     },
     {
       "label": "Claude Opus 5.5 vs Fable 5.1 Question-Level Study",
-      "href": "https://agent-tune.com/research/opus-vs-fable-question-level"
+      "href": "https://agent-tune.com/research/what-personality-type-is-claude"
     }
   ],
   "related": [
@@ -125,7 +125,7 @@
     {
       "kicker": "Tool",
       "label": "Customize Claude Opus instructions",
-      "href": "/tools/custom-instructions-generator?model=claude-opus&target=claude"
+      "href": "/tools/custom-instructions-generator#model=claude-opus&target=claude"
     }
   ]
 }
