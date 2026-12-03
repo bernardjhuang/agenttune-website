@@ -21,6 +21,7 @@ Most people drop one overly detailed prompt into global settings, hit friction o
 
 | Platform & Gallery | Exact Paste Field & Limit | Templates & Tools Included |
 | --- | --- | --- |
+| [25 Specialist Roles for Agentic Teams](https://agent-tune.com/library/roles/) | CLAUDE.md, AGENTS.md, Projects & ChatGPT | 25 MIT role contracts (Backend, PM, Code Reviewer, SRE & more) · 72-role map · Empirical model fits |
 | [Fictional Character Voices (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) | Soul.md / Projects / CLAUDE.md | 16 prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) · 5 `.md` files · 300-reply tested |
 | [AI Alignment, Pushback & Conflict Matcher](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) | Any AI App (pushback & rule tuning) | 2-min interactive quiz · 12 anti-sycophancy prompts · [25-model baseline rankings](https://agent-tune.com/research/ai-personality-rankings) |
 | [Socratic & Feynman Coaching Prompts](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) | Projects, Gems & Study Rooms | 14 active tutoring, toy-model & rubber-duck debugging templates with BLUF escape hatch |
@@ -32,7 +33,7 @@ Most people drop one overly detailed prompt into global settings, hit friction o
 | [Gemini Gems & Saved Info](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) | Personal Intelligence, Custom Gems & `GEMINI.md` | 20 templates incl. No-Fluff Search Brief · 4 `.md` downloads |
 | [Coding Agents: AGENTS.md](https://agent-tune.com/guides/agents-md-templates) | Repo root `AGENTS.md` (32 KiB limit in Codex) | 16 stack templates · 4 `.md` downloads · [CLAUDE.md](https://agent-tune.com/guides/claude-code-personality) |
 | [OpenRouter & Open-Source Models](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) | System prompt, API JSON, or Ollama `Modelfile` | 20 model-calibrated configs · Interactive Matcher · `N=100` data |
-| [Psychometric Tuning Library](https://agent-tune.com/library/) | Any chat app, `CLAUDE.md`, Cursor, or [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) | 43 MIT-licensed MBTI, Enneagram, DISC, Attachment & OCEAN files |
+| [Psychometric Tuning Library](https://agent-tune.com/library/) | Any chat app, `CLAUDE.md`, Cursor, or [MCP](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) | 43 MIT-licensed MBTI, Enneagram, DISC, Attachment & Big Five files |
 
 ## Interactive builders and customization tools.
 

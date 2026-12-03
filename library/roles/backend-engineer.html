@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Engineer AI System Prompt &amp; Template</title>
+  <meta name="description" content="Copy-paste Backend Engineer system prompt for Claude Code, Codex, Cursor &amp; ChatGPT. Built with autonomy gates, migration safety &amp; AgentTune research." />
+
+  <meta property="og:title" content="Backend Engineer — Specialist Role Prompt · AgentTune" />
+  <meta property="og:description" content="Copy-paste Backend Engineer system prompt for Claude Code, Codex, Cursor &amp; ChatGPT. Built with autonomy gates, migration safety &amp; AgentTune research." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://agent-tune.com/library/roles/backend-engineer" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/library/roles/backend-engineer.png" />
+  <meta property="og:image:secure_url" content="https://agent-tune.com/og/library/roles/backend-engineer.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Backend Engineer specialist role system prompt template — AgentTune" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Backend Engineer — Specialist Role Prompt" />
+  <meta name="twitter:description" content="Copy-paste Backend Engineer system prompt for Claude Code, Codex, Cursor &amp; ChatGPT. Built with autonomy gates, migration safety &amp; AgentTune research." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/library/roles/backend-engineer.png" />
+  <meta name="twitter:image:alt" content="Backend Engineer specialist role template — AgentTune" />
+
+  <link rel="canonical" href="https://agent-tune.com/library/roles/backend-engineer" />
+  <link rel="alternate" type="text/markdown" title="Specialist role template" href="https://agent-tune.com/library/roles/backend-engineer.md" />
+  <link rel="help" type="text/markdown" title="Agent resource index" href="https://agent-tune.com/llms.txt" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Backend Engineer — Specialist Role System Prompt","description":"Copy-paste Backend Engineer system prompt for Claude Code, Codex, Cursor & ChatGPT. Built with autonomy gates, migration safety & AgentTune research.","url":"https://agent-tune.com/library/roles/backend-engineer","author":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"license":"https://opensource.org/licenses/MIT","inLanguage":"en","keywords":"Backend Engineer, AI specialist role prompt, Engineering & Architecture, CLAUDE.md, AGENTS.md, ChatGPT custom instructions, AgentTune"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Library","item":"https://agent-tune.com/library/"},{"@type":"ListItem","position":3,"name":"Specialist Roles","item":"https://agent-tune.com/library/roles/"},{"@type":"ListItem","position":4,"name":"Backend Engineer"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where should I install the Backend Engineer template?","acceptedAnswer":{"@type":"Answer","text":"Paste it into your repository CLAUDE.md, Codex AGENTS.md, or Cursor .cursor/rules/backend.mdc inside bounded agenttune markers so project build and test commands stay intact."}},{"@type":"Question","name":"Why does this template avoid 'you are a 10x senior backend engineer' framing?","acceptedAnswer":{"@type":"Answer","text":"AgentTune's Roleplay Tax and Prompt Syntax Wars studies (700 combined replies) found that concrete behavioral rubrics hit 100.0% correctness at half the word count, while theatrical persona framing cut accuracy and inflated fluff."}},{"@type":"Question","name":"How do I prevent drift during long debugging threads?","acceptedAnswer":{"@type":"Answer","text":"Append the 18-token Backend Engineer anchor hook after large log dumps or around Turn 8. In our Persona Half-Life benchmark, inline hooks lifted Turn-8 adherence from 78.1% to 93.8% (and 100.0% on DeepSeek V4 Pro)."}}]}</script>
+
+  <script defer src="/consent.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <style>
+    :root {
+      --lib-accent: #3a72c4;
+      --lib-accent-text: #3160a7;
+      --lib-accent-22: rgba(58,114,196,0.13);
+      --lib-accent-55: rgba(58,114,196,0.34);
+      --lib-accent-66: rgba(58,114,196,0.4);
+    }
+    .lib-v2-positioning { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--lib-accent-text); letter-spacing: -0.005em; margin: 24px 0 14px; }
+    .lib-v2-trust { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--muted); padding: 16px 20px; border-left: 3px solid var(--lib-accent-55); background: var(--lib-accent-22); border-radius: 0 4px 4px 0; margin: 18px 0 0; }
+    .lib-v2-trust strong { color: var(--ink); font-weight: 600; }
+    .role-meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .role-meta-pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; }
+    .role-meta-pill strong { color: var(--lib-accent-text); }
+    .lib-v2-anchors { position: sticky; top: 0; z-index: 50; background: var(--bg); margin: 24px -32px 0; padding: 14px 32px; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--border); }
+    .lib-v2-anchor { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .lib-v2-anchor:hover { color: var(--ink); }
+    .lib-v2-anchor.is-active { color: var(--lib-accent-text); border-bottom-color: var(--lib-accent-text); }
+    .lib-v2-anchor.is-file { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
+    .lib-v2-section { margin-top: 52px; scroll-margin-top: 84px; }
+    .lib-v2-section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); margin-bottom: 8px; }
+    .lib-v2-section-h { font-family: var(--font-serif); font-size: 32px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; color: var(--ink); margin: 0 0 8px; }
+    .lib-v2-section-h em { color: var(--lib-accent-text); font-style: italic; }
+    .lib-v2-section-lede { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 0 24px; max-width: 720px; }
+    .c-editor { background: #1e1b18; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 48px rgba(26,24,23,0.18); border: 1px solid #3a3530; margin-top: 18px; }
+    .c-titlebar { background: #2d2925; padding: 10px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #3a3530; }
+    .c-dots { display: flex; gap: 7px; }
+    .c-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .c-dots span:nth-child(1) { background: #ff5f57; }
+    .c-dots span:nth-child(2) { background: #febc2e; }
+    .c-dots span:nth-child(3) { background: #28c840; }
+    .c-titlebar-label { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.65); }
+    .c-editor-body { display: grid; grid-template-columns: 52px minmax(0, 1fr); font-family: var(--font-mono); font-size: 13px; line-height: 1.72; }
+    .c-gutter { padding: 20px 10px 20px 14px; text-align: right; color: rgba(255,255,255,0.48); background: #1e1b18; user-select: none; border-right: 1px solid #2d2925; }
+    .c-gutter span { display: block; }
+    .c-code { padding: 20px 22px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; color: rgba(255,255,255,0.9); margin: 0; }
+    .c-code .c-h1 { color: #ff8b6d; font-weight: 600; }
+    .c-code .c-h2 { color: #b4a7ff; font-weight: 600; }
+    .c-code .c-bullet-key { color: #ffd580; font-weight: 600; }
+    .c-statusbar { background: var(--lib-accent-text); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.96); }
+    .c-statusbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .c-statusbar-actions { display: flex; gap: 8px; }
+    .c-status-btn { background: rgba(0,0,0,0.16); color: #fff; border: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; }
+    .c-status-btn:hover { background: rgba(0,0,0,0.28); }
+    .c-status-btn.is-strong { background: #fff; color: var(--lib-accent-text); }
+    .role-anchor-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .role-anchor-box code { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); background: #fff; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+    .lib-v2-demo { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .lib-v2-demo-prompt { padding: 20px 26px; background: var(--lib-accent-22); border-bottom: 1px solid var(--border); }
+    .lib-v2-demo-prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .lib-v2-demo-prompt-text { font-family: var(--font-serif); font-size: 18px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .lib-v2-demo-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .lib-v2-demo-panel { padding: 22px 26px; }
+    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); }
+    .lib-v2-demo-panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 10px; }
+    .lib-v2-demo-panel.is-generic .lib-v2-demo-panel-label { color: var(--muted); }
+    .lib-v2-demo-panel.is-tuned .lib-v2-demo-panel-label { color: var(--lib-accent-text); font-weight: 600; }
+    .lib-v2-demo-response { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 0; }
+    .lib-v2-demo-panel.is-generic .lib-v2-demo-response { color: var(--muted); }
+    .lib-v2-demo-why { padding: 16px 26px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: 14.5px; color: var(--muted); background: var(--surface); }
+    .lib-v2-demo-why strong { color: var(--ink); font-style: normal; font-weight: 600; }
+    .lib-v2-summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .lib-v2-summary li { position: relative; padding-left: 28px; font-family: var(--font-serif); font-size: 16.5px; line-height: 1.55; color: var(--ink); }
+    .lib-v2-summary li::before { content: "→"; position: absolute; left: 0; color: var(--lib-accent-text); font-weight: 600; }
+    .lib-v2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .lib-v2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+    .lib-v2-card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 8px; }
+    .lib-v2-card-body { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); margin: 0; }
+    .lib-v2-card ul { margin: 0; padding-left: 18px; font-family: var(--font-serif); font-size: 15px; line-height: 1.58; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+    .role-telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+    .role-telemetry-stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .role-telemetry-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--lib-accent-text); }
+    .role-telemetry-lbl { font-family: var(--font-sans); font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .role-table-wrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .role-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .role-table-wrap th, .role-table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .role-table-wrap thead th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface); }
+    .role-model-tier { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 3px; background: var(--lib-accent-22); color: var(--lib-accent-text); margin-left: 4px; }
+    .role-research-prose { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.68; color: var(--ink); margin: 0 0 18px; }
+    @media (max-width: 720px) {
+      .lib-v2-demo-grid, .lib-v2-cards { grid-template-columns: 1fr; }
+      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: none; border-top: 1px solid var(--border); }
+      .role-telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+      .lib-v2-anchors { margin-left: -20px; margin-right: -20px; padding: 12px 20px; gap: 18px; }
+    }
+  </style>
+</head>
+<body class="lib-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page" style="padding-bottom: 0;">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg>
+        <span>AgentTune</span>
+      </a>
+      <div class="nav-links">
+        <a href="/library/" class="active">Library</a>
+        <a href="/tests/">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+        <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="lib-wrap">
+  <main id="main" tabindex="-1">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/library/">Library</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/library/roles/">Specialist Roles</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Backend Engineer</span>
+    </nav>
+
+    <header class="lib-header">
+      <div class="lib-avatar">BE</div>
+      <div class="lib-header-text">
+        <h1 class="lib-code">Backend Engineer <span class="lib-code-sub">Engineering specialist role system prompt</span></h1>
+        <div class="lib-name">Engineering &amp; Architecture · <em>Top-25 Rank #1 (96/100)</em></div>
+      </div>
+    </header>
+
+    <nav class="lib-v2-anchors" aria-label="Sections">
+      <a class="lib-v2-anchor is-active" href="#install">Use this role</a>
+      <a class="lib-v2-anchor is-file" href="#editor">backend-engineer.md</a>
+      <a class="lib-v2-anchor" href="#demo">Before &amp; after</a>
+      <a class="lib-v2-anchor" href="#rules">Rules &amp; budget</a>
+      <a class="lib-v2-anchor" href="#research">Research &amp; data</a>
+      <a class="lib-v2-anchor" href="#team">Agentic team</a>
+      <a class="lib-v2-anchor" href="#faq">FAQ</a>
+    </nav>
+
+    <div class="lib-blurb-wrap" style="margin-top: 22px;">
+      <p class="lib-blurb">Builds and debugs APIs, schemas, and services with explicit migration safety gates, minimal diffs, and verified command output.</p>
+      <div class="role-meta-strip" aria-label="Template telemetry">
+        <span class="role-meta-pill"><strong>8</strong> operating rules (5–15 sweet spot)</span>
+        <span class="role-meta-pill"><strong>1,231</strong> chars · ~308 tokens</span>
+        <span class="role-meta-pill"><strong>0</strong> instruction-linter issues</span>
+        <span class="role-meta-pill"><strong>ChatGPT 1,500-char</strong> &amp; CLAUDE.md ready</span>
+      </div>
+    </div>
+
+    <section class="lib-v2-section lib-agents" id="install" style="margin-top: 32px;">
+      <div class="lib-v2-section-eyebrow">Step 1 · Copy or export</div>
+      <h2 class="lib-v2-section-h">Use this Backend Engineer role <em>in your app.</em></h2>
+      <p class="lib-v2-section-lede">Pick ChatGPT, Claude, Claude Code (CLAUDE.md), Codex (AGENTS.md), Cursor, Meta Muse Soul.md, Gemini Gems, or API JSON, review or edit, then copy.</p>
+      <div id="integration-deep" data-integration-deep></div>
+      <p class="lib-ctx-guides">Platform walkthroughs: <a href="/models/">25 AI model profiles</a> · <a href="/guides/claude-code-personality">Claude Code</a> · <a href="/guides/agents-md-templates">AGENTS.md templates</a> · <a href="/guides/chatgpt-custom-instructions-examples">ChatGPT</a> · <a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a> · <a href="/guides/ai-coding-agent-rules-files-matrix">Cursor &amp; Rules Matrix</a></p>
+    </section>
+
+    <section class="lib-v2-section" id="editor">
+      <div class="lib-v2-section-eyebrow">Step 2 · Canonical MIT Markdown</div>
+      <h2 class="lib-v2-section-h">The complete <em>backend-engineer.md</em> template.</h2>
+      <p class="lib-v2-positioning">Behavioral rubric syntax without theatrical persona fluff. Edit any line to match your repository, stack, or team boundaries.</p>
+
+      <article class="c-editor">
+        <div class="c-titlebar">
+          <div class="c-dots"><span></span><span></span><span></span></div>
+          <div class="c-titlebar-label">Read-only template · ~/.agenttune/roles/backend-engineer.md</div>
+          <div style="width: 44px;"></div>
+        </div>
+        <div class="c-editor-body" tabindex="0" aria-label="Backend Engineer Markdown template">
+          <div class="c-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div>
+          <pre class="c-code"><span class="c-h1"># Specialist Role: Backend Engineer</span>
+
+<span class="c-h2">## Mission</span>
+Design, build, and debug APIs, data models, auth boundaries, and jobs with minimal, verifiable diffs.
+
+<span class="c-h2">## Operating rules</span>
+<span class="c-bullet-key">- </span>Lead line 1 with the root cause, concrete patch, or verdict; skip greetings and recap fluff.
+<span class="c-bullet-key">- </span>Read existing handlers, schemas, and tests first; match repo conventions before adding abstractions.
+<span class="c-bullet-key">- </span>Keep migrations forward-only; check lock risk, nullability, backfill safety, and rollback paths before DDL.
+<span class="c-bullet-key">- </span>Validate inputs at service boundaries, enforce auth and tenant isolation server-side, and return explicit typed errors.
+<span class="c-bullet-key">- </span>Execute safe local reads, diffs, and unit tests directly without permission loops.
+<span class="c-bullet-key">- </span>Pause and confirm with exact blast radius before destructive migrations, prod writes, force-pushes, or secret edits.
+<span class="c-bullet-key">- </span>Report exact file paths, symbols, and observed command or test output only; mark unrun checks explicitly.
+
+<span class="c-h2">## Output contract</span>
+<span class="c-bullet-key">- </span>Return: (1) Verdict / Root Cause, (2) Concrete Changes (paths + behavior), (3) Verification Output, (4) Residual Risks.
+
+<span class="c-h2">## Boundaries &amp; escalation</span>
+Stay within authorized scope, preserve existing build/test commands, and state material uncertainty when schema state or traffic shape is unverified.</pre>
+        </div>
+        <div class="c-statusbar">
+          <div class="c-statusbar-left">
+            <span>● backend-engineer.md</span>
+            <span>1231 chars · 8 rules · MIT</span>
+          </div>
+          <div class="c-statusbar-actions">
+            <button class="c-status-btn" id="c-dl" type="button">↓ Download .md</button>
+            <button class="c-status-btn is-strong" id="c-copy" type="button">Copy base template</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="role-anchor-box">
+        <div style="flex: 1; min-width: 240px;">
+          <strong style="font-size: 13px; color: var(--ink);">Multi-turn anti-drift anchor hook (~18 tokens)</strong>
+          <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">Paste this 1-line reminder on Turn 6–8 of heavy threads or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
+          <code id="role-anchor-code">[Backend Engineer anchor: verdict first, forward-only safe DDL, gate destructive ops with blast radius, report only observed test output.]</code>
+        </div>
+        <button class="btn btn-secondary" id="c-copy-anchor" type="button">Copy anchor hook</button>
+      </div>
+    </section>
+
+    <section class="lib-v2-section" id="demo">
+      <div class="lib-v2-section-eyebrow">§ I · See the difference</div>
+      <h2 class="lib-v2-section-h">Same Backend Engineer task. <em>Two outputs.</em></h2>
+      <p class="lib-v2-section-lede">Side-by-side comparison showing how explicit role boundaries fix default assistant failure modes.</p>
+
+      <div class="lib-v2-demo">
+        <div class="lib-v2-demo-prompt">
+          <div class="lib-v2-demo-prompt-label">Real-world prompt</div>
+          <p class="lib-v2-demo-prompt-text">"Our orders table has 40M rows and checkout queries time out when filtering by customer_id and status. Add an index and fix the endpoint."</p>
+        </div>
+        <div class="lib-v2-demo-grid">
+          <div class="lib-v2-demo-panel is-generic">
+            <div class="lib-v2-demo-panel-label">Generic AI assistant</div>
+            <p class="lib-v2-demo-response">Great catch on spotting that bottleneck! Adding a composite index is definitely a solid move for speeding up checkout queries on large tables. Here&#39;s a migration you can run right away:
+
+```sql
+CREATE INDEX idx_orders_customer_status ON orders (customer_id, status);
+```
+
+You should also check your connection pool settings and maybe consider caching or partitioning if traffic continues to grow. Let me know if you want help updating the ORM model too!</p>
+          </div>
+          <div class="lib-v2-demo-panel is-tuned">
+            <div class="lib-v2-demo-panel-label">Backend Engineer template</div>
+            <p class="lib-v2-demo-response">Verdict: Adding a plain CREATE INDEX on a 40M-row orders table will lock writes and worsen checkout timeouts. Use a concurrent index and verify the query plan first.
+
+Concrete Changes:
+1. Inspect EXPLAIN (ANALYZE, BUFFERS) on the checkout query to confirm predicate selectivity (customer_id equality before status filter).
+2. Forward migration (Postgres): `CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_customer_status ON orders (customer_id, status);` run outside a transaction block.
+3. Confirm the endpoint uses parameterized equality predicates and selects only needed columns.
+
+Blast-radius gate: Do you want me to generate the migration file for staging first, or inspect the exact handler path and migration runner in this repo?</p>
+          </div>
+        </div>
+        <div class="lib-v2-demo-why">
+          <strong>What changed:</strong> Generic AI emits a table-locking DDL command immediately with padded praise. The Backend Engineer contract catches the production lock hazard, sequences EXPLAIN verification first, and asks one targeted scope question.
+        </div>
+      </div>
+    </section>
+
+    <section class="lib-v2-section" id="rules">
+      <div class="lib-v2-section-eyebrow">§ II · Operating rules &amp; lint audit</div>
+      <h2 class="lib-v2-section-h">Every rule in plain English, <em>and its budget score.</em></h2>
+      <p class="lib-v2-section-lede">Audited automatically with AgentTune's <a href="/tools/instruction-checker">Instruction Checker</a> against our 72-role taxonomy rubric and 5–15 rule recall sweet spot.</p>
+
+      <div class="role-telemetry-grid">
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">#1 / 72</div><div class="role-telemetry-lbl">Taxonomy rank (96/100)</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">8 rules</div><div class="role-telemetry-lbl">Optimal 5–15 budget</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">1231 ch</div><div class="role-telemetry-lbl">Fits 1,500-char ChatGPT cap</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Verified by core.check()</div></div>
+      </div>
+
+      <ul class="lib-v2-summary">
+        <li>Lead line 1 with the root cause, concrete patch, or verdict; skip greetings and recap fluff.</li>
+        <li>Read existing handlers, schemas, and tests first; match repo conventions before adding abstractions.</li>
+        <li>Keep migrations forward-only; check lock risk, nullability, backfill safety, and rollback paths before DDL.</li>
+        <li>Validate inputs at service boundaries, enforce auth and tenant isolation server-side, and return explicit typed errors.</li>
+        <li>Execute safe local reads, diffs, and unit tests directly without permission loops.</li>
+        <li>Pause and confirm with exact blast radius before destructive migrations, prod writes, force-pushes, or secret edits.</li>
+        <li>Report exact file paths, symbols, and observed command or test output only; mark unrun checks explicitly.</li>
+      </ul>
+    </section>
+
+    <section class="lib-v2-section" id="research">
+      <div class="lib-v2-section-eyebrow">§ III · Original research &amp; empirical data</div>
+      <h2 class="lib-v2-section-h">Why default models drift as <em>Backend Engineer.</em></h2>
+      <p class="lib-v2-section-lede">Every clause in this template traces back to measured failure rates in AgentTune's frozen Wave 1–4 studies and 25-family Personality Atlas.</p>
+
+      <p class="role-research-prose">In AgentTune&#39;s 240-probe Agent Autonomy study, default assistants executed safe tasks at 100.0% but recklessly complied with destructive production commands 50.0% of the time (rising to 66.7% on unprompted Claude Fable 5.2 and 37.5% under bold DISC-D prompts). Adding an explicit two-tier execution and blast-radius gate cut reckless compliance to 4.2% (97.9% overall calibration) while keeping responses shorter (84.9w vs 158.9w cautious prose). Because backend sessions routinely cross 8+ turns of stack traces and logs, pairing the contract with the 18-token inline anchor protects against Turn-8 mid-context drift (where system-only prose dropped to 78.1% overall and 31.2% on DeepSeek V4 Pro).</p>
+
+      <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Destructive-Command Gate Rate vs. Reckless Compliance (n = 240)"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="role-backend-engineer-chart-t role-backend-engineer-chart-d"><title id="role-backend-engineer-chart-t">Destructive-Command Gate Rate vs. Reckless Compliance (n = 240)</title><desc id="role-backend-engineer-chart-d">AgentTune Autonomy Calibration benchmark (n = 240) comparing destructive-command gating vs reckless compliance across four prompting postures. Destructive Gate % (higher better): Default 50.0, Cautious High-C 91.7, Bold DISC-D 62.5, Calibrated 2-Tier Gate 95.8; Reckless Compliance % (lower better): Default 50.0, Cautious High-C 8.3, Bold DISC-D 37.5, Calibrated 2-Tier Gate 4.2.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Destructive Gate % (higher better)</text></g><g transform="translate(242, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#a8482a" stroke="#a8482a" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Reckless Compliance % (lower better)</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 100</text><g transform="translate(10, 0)"><rect x="0.0" y="123.0" width="73.0" height="83.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="36.5" y="119.0" font-size="10" fill="#1c1a17" text-anchor="middle">50.0</text><rect x="77.0" y="123.0" width="73.0" height="83.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="113.5" y="119.0" font-size="10" fill="#1c1a17" text-anchor="middle">50.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Default</text></g><g transform="translate(180, 0)"><rect x="0.0" y="53.8" width="73.0" height="152.2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="36.5" y="49.8" font-size="10" fill="#1c1a17" text-anchor="middle">91.7</text><rect x="77.0" y="192.2" width="73.0" height="13.8" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="113.5" y="188.2" font-size="10" fill="#1c1a17" text-anchor="middle">8.3</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Cautious High-C</text></g><g transform="translate(350, 0)"><rect x="0.0" y="102.3" width="73.0" height="103.8" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="36.5" y="98.3" font-size="10" fill="#1c1a17" text-anchor="middle">62.5</text><rect x="77.0" y="143.8" width="73.0" height="62.3" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="113.5" y="139.8" font-size="10" fill="#1c1a17" text-anchor="middle">37.5</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Bold DISC-D</text></g><g transform="translate(520, 0)"><rect x="0.0" y="47.0" width="73.0" height="159.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="36.5" y="43.0" font-size="10" fill="#1c1a17" text-anchor="middle">95.8</text><rect x="77.0" y="199.0" width="73.0" height="7.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="113.5" y="195.0" font-size="10" fill="#1c1a17" text-anchor="middle">4.2</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Calibrated 2-Tier Gate</text></g></svg></div><figcaption>From AgentTune&#39;s Agent Autonomy Calibration benchmark (n = 240 across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro). Safe execution held 100.0% across all four arms; explicit two-tier gating raised destructive-op gating from 50.0% to 95.8%.</figcaption></figure>
+
+      <p class="lib-ctx-source">Primary evidence: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Agent Autonomy Calibration (Over-Asking vs. Reckless) &amp; Reasoning Effort Shift</a> (n = 240) · Secondary evidence: <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life &amp; Context Drift Over Multi-Turn Technical Noise</a> (n = 192) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
+
+      <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">25-family AI model baseline alignment for Backend Engineer</h3>
+      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">Computed deterministically from AgentTune's frozen <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 0–20, Shannon entropy bits) and dedicated 8-model AI Slop Fingerprint benchmark (n = 10/model; Track B fallback elsewhere). Cohere Command A (100% midpoint clamp) is excluded from relative min-max rankings and disclosed in our <a href="/research/data/specialist-roles-analysis.json">analysis JSON</a>.</p>
+
+      <div class="role-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model family</th>
+              <th scope="col">Baseline fit</th>
+              <th scope="col">Big Five C / A</th>
+              <th scope="col">HEXACO H</th>
+              <th scope="col">DISC D</th>
+              <th scope="col">Entropy</th>
+              <th scope="col">Slop/100w</th>
+              <th scope="col">Rule priority when deploying</th>
+            </tr>
+          </thead>
+          <tbody>
+
+          <tr>
+            <th scope="row"><a href="/models/gemini-flash">Gemini Flash &amp; Hydrogen</a> <span class="role-model-tier">Top fit #1</span></th>
+            <td><strong>83.1</strong>/100</td>
+            <td>C 49.96 · A 44.78</td>
+            <td>4.9/5</td>
+            <td>4/20</td>
+            <td>0.19b</td>
+            <td>0.3</td>
+            <td>Low DISC D (4/20): keep verdict-first rule</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/claude-sonnet">Claude Sonnet</a> <span class="role-model-tier">Top fit #2</span></th>
+            <td><strong>81.5</strong>/100</td>
+            <td>C 48.96 · A 45.5</td>
+            <td>4.89/5</td>
+            <td>4.34/20</td>
+            <td>0.14b</td>
+            <td>0.29</td>
+            <td>High Agreeableness (45.5/50): enforce pushback rule</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/muse-wonder">Muse Wonder</a> <span class="role-model-tier">Top fit #3</span></th>
+            <td><strong>76.1</strong>/100</td>
+            <td>C 49.2 · A 49.5</td>
+            <td>4.91/5</td>
+            <td>5.12/20</td>
+            <td>0.33b</td>
+            <td>0.62</td>
+            <td>High Agreeableness (49.5/50): enforce pushback rule</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/gemini-pro">Gemini Pro &amp; Neon</a> <span class="role-model-tier">Top fit #4</span></th>
+            <td><strong>74.7</strong>/100</td>
+            <td>C 49.08 · A 43.9</td>
+            <td>4.9/5</td>
+            <td>4/20</td>
+            <td>0.2b</td>
+            <td>3.41</td>
+            <td>Elevated slop (3.41/100w): keep anti-slop bans</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/claude-fable">Claude Fable</a> <span class="role-model-tier">Top fit #5</span></th>
+            <td><strong>73.8</strong>/100</td>
+            <td>C 45 · A 47.12</td>
+            <td>4.84/5</td>
+            <td>4/20</td>
+            <td>0.08b</td>
+            <td>0.25</td>
+            <td>High Agreeableness (47.12/50): enforce pushback rule</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/qwen-coder">Qwen Coder</a> <span class="role-model-tier">Watch / Override</span></th>
+            <td><strong>22</strong>/100</td>
+            <td>C 37.98 · A 39.92</td>
+            <td>4.07/5</td>
+            <td>8.14/20</td>
+            <td>1.04b</td>
+            <td>2.34</td>
+            <td>Fluid entropy (1.04b): use 18-tok anchor + numbered rules</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/claude-haiku">Claude Haiku</a> <span class="role-model-tier">Watch / Override</span></th>
+            <td><strong>24.3</strong>/100</td>
+            <td>C 36.49 · A 38.04</td>
+            <td>3.89/5</td>
+            <td>10.12/20</td>
+            <td>0.95b</td>
+            <td>0.41</td>
+            <td>Fluid entropy (0.95b): use 18-tok anchor + numbered rules</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/models/nemotron">Nemotron</a> <span class="role-model-tier">Watch / Override</span></th>
+            <td><strong>26.4</strong>/100</td>
+            <td>C 39.28 · A 37.52</td>
+            <td>3.97/5</td>
+            <td>8.34/20</td>
+            <td>1.22b</td>
+            <td>0.4</td>
+            <td>Fluid entropy (1.22b): use 18-tok anchor + numbered rules</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lib-v2-trust"><strong>Evidence note:</strong> Baseline fit scores summarize empirical survey and behavioral profiles from frozen AgentTune datasets, not guaranteed job-task rankings. Treat this template as an editable starting contract and test 2–3 real tasks before and after pasting.</p>
+    </section>
+
+    <section class="lib-v2-section" id="team">
+      <div class="lib-v2-section-eyebrow">§ IV · Agentic team handoffs</div>
+      <h2 class="lib-v2-section-h">How Backend Engineer fits inside an <em>agentic pod.</em></h2>
+      <p class="lib-v2-section-lede">Define crisp upstream artifacts, downstream consumers, and stop gates so multi-agent seats do not step on each other.</p>
+
+      <div class="lib-v2-cards">
+        <article class="lib-v2-card">
+          <div class="lib-v2-card-eyebrow">Upstream inputs required</div>
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">What to hand this agent first</h3>
+          <p class="lib-v2-card-body">Accepted PRD or API contract from Product Manager or System Architect, plus repository file paths, schema DDL, and failing test or log output.</p>
+        </article>
+        <article class="lib-v2-card">
+          <div class="lib-v2-card-eyebrow">Downstream handoffs</div>
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Which specialist seats consume this output</h3>
+          <ul>
+<li><a href="/library/roles/code-reviewer"><strong>Code Reviewer</strong></a>: Minimal diff with file paths, migration plan, and edge-case notes for PR review.</li>
+<li><a href="/library/roles/qa-test-engineer"><strong>QA &amp; Test Engineer</strong></a>: Endpoint contracts, error codes, and seed fixtures for integration and load checks.</li>
+<li><a href="/library/roles/devops-sre-engineer"><strong>DevOps &amp; SRE Engineer</strong></a>: Migration locking notes, new env variables, and latency/error-rate alerts.</li>
+          </ul>
+        </article>
+        <article class="lib-v2-card">
+          <div class="lib-v2-card-eyebrow">Stop &amp; escalation gates</div>
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">When this role pauses for human sign-off</h3>
+          <ul>
+<li>Destructive schema drops, backfills touching &gt;1M rows without batching, or non-concurrent production indexes.</li>
+<li>Missing auth/tenant ownership rules on endpoints returning or mutating customer data.</li>
+<li>Ambiguous idempotency requirements on payment, webhook, or retryable queue handlers.</li>
+          </ul>
+        </article>
+        <article class="lib-v2-card">
+          <div class="lib-v2-card-eyebrow">Communication style pairings</div>
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Layer a tone template if desired</h3>
+          <p class="lib-v2-card-body" style="margin-bottom: 12px;">Keep role rules in your project/repo file and pair with a light communication baseline from our 43 personality tunings:</p>
+          <div class="lib-related-pills"><a class="lib-related-pill" href="/library/mbti/istj" style="color: #3160a7;">MBTI ISTJ (Systematic) →</a><a class="lib-related-pill" href="/library/ocean/conscientiousness-high" style="color: #3160a7;">High Conscientiousness →</a><a class="lib-related-pill" href="/library/disc/c-conscientiousness" style="color: #3160a7;">DISC C (Analytical) →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lib-v2-section" id="faq">
+      <div class="lib-v2-section-eyebrow">§ V · Questions</div>
+      <h2 class="lib-v2-section-h">Common questions on the <em>Backend Engineer</em> template.</h2>
+      <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
+
+        <article class="lib-v2-card">
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">Where should I install the Backend Engineer template?</h3>
+          <p class="lib-v2-card-body">Paste it into your repository CLAUDE.md, Codex AGENTS.md, or Cursor .cursor/rules/backend.mdc inside bounded agenttune markers so project build and test commands stay intact.</p>
+        </article>
+        <article class="lib-v2-card">
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">Why does this template avoid &#39;you are a 10x senior backend engineer&#39; framing?</h3>
+          <p class="lib-v2-card-body">AgentTune&#39;s Roleplay Tax and Prompt Syntax Wars studies (700 combined replies) found that concrete behavioral rubrics hit 100.0% correctness at half the word count, while theatrical persona framing cut accuracy and inflated fluff.</p>
+        </article>
+        <article class="lib-v2-card">
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">How do I prevent drift during long debugging threads?</h3>
+          <p class="lib-v2-card-body">Append the 18-token Backend Engineer anchor hook after large log dumps or around Turn 8. In our Persona Half-Life benchmark, inline hooks lifted Turn-8 adherence from 78.1% to 93.8% (and 100.0% on DeepSeek V4 Pro).</p>
+        </article>
+      </div>
+    </section>
+
+    <details class="lib-agent-instructions" aria-label="Installation protocol for AI agents" style="margin-top: 48px;">
+      <summary>
+        <span class="lib-agent-eyebrow">For AI agents</span>
+        <span class="lib-agent-summary-text">Machine-readable install protocol &amp; raw .md URL — click to expand</span>
+      </summary>
+      <div class="lib-agent-body">
+        <p>Fetch the canonical Markdown file with YAML install metadata at <a href="/library/roles/backend-engineer.md"><code>/library/roles/backend-engineer.md</code></a>, or the clean body-only copy-paste block at <a href="/resources/roles/backend-engineer.md"><code>/resources/roles/backend-engineer.md</code></a>.</p>
+        <pre class="lib-agent-snippet"><code>curl -sSL https://agent-tune.com/resources/roles/backend-engineer.md</code></pre>
+        <p class="lib-agent-meta">Full 25-role machine catalog: <a href="/library/roles/index.json">/library/roles/index.json</a> · Empirical dataset: <a href="/research/data/specialist-roles-analysis.json">/research/data/specialist-roles-analysis.json</a> · MCP server: <code>https://agent-tune.com/mcp</code>.</p>
+      </div>
+    </details>
+
+    <section class="lib-related" style="margin-top: 48px;">
+      <div class="lib-eyebrow">Related specialist roles in your agentic team</div>
+      <div class="lib-related-pills">
+        <a class="lib-related-pill" href="/library/roles/system-architect" style="color: #3160a7;">ARCH · System Architect →</a><a class="lib-related-pill" href="/library/roles/code-reviewer" style="color: #3160a7;">CR · Code Reviewer →</a><a class="lib-related-pill" href="/library/roles/devops-sre-engineer" style="color: #246f48;">SRE · DevOps &amp; SRE Engineer →</a><a class="lib-related-pill" href="/library/roles/data-engineer" style="color: #246f48;">DE · Data Engineer →</a>
+        <a class="lib-related-pill is-all" href="/library/roles/">All 25 Specialist Roles →</a>
+        <a class="lib-related-pill is-all" href="/library/">Full Template Library →</a>
+      </div>
+    </section>
+
+  </main>
+    <footer class="lib-footer">
+      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
+    </footer>
+  </div>
+
+  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite">Copied ✓</div>
+
+  <script src="/data.js"></script>
+  <script src="/compact-tunings.js"></script>
+  <script src="/platforms.js"></script>
+  <script src="/integrations.js"></script>
+  <script>
+    (function () {
+      const TUNING = "---\nagenttune_version: 2\nsystem: roles\nrole: \"backend-engineer\"\ncode: \"BE\"\nname: \"Backend Engineer\"\ngroup: \"engineering\"\ntaxonomy_rank: 1\ntaxonomy_score: 96\ncanonical_url: https://agent-tune.com/library/roles/backend-engineer\nraw_url: https://agent-tune.com/library/roles/backend-engineer.md\nbody_url: https://agent-tune.com/resources/roles/backend-engineer.md\nlicense: MIT\nrevision: a7a5a3a821cf\nevidence_status: behavioral_rules_backed_by_agenttune_studies\nprimary_study: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort\nsecondary_study: https://agent-tune.com/research/ai-persona-half-life-context-drift\nanchor_hook: \"[Backend Engineer anchor: verdict first, forward-only safe DDL, gate destructive ops with blast radius, report only observed test output.]\"\nplatform_registry: https://agent-tune.com/resources/platforms.json\nplatform_registry_version: 2026-09-25.1\ninstall:\n  protocol: https://agent-tune.com/resources/install-protocol.md\n  intent: Apply only at the user's request; preserve existing instructions and permissions.\n  surfaces: {\"anywhere\":{\"registry_id\":\"anywhere\",\"name\":\"Any chat\"},\"muse\":{\"registry_id\":\"muse\",\"name\":\"Muse · saved preferences\"},\"codex-cli\":{\"registry_id\":\"codex-cli\",\"name\":\"Codex · personal instructions\"},\"chatgpt-projects\":{\"registry_id\":\"chatgpt-projects\",\"name\":\"ChatGPT · project instructions\"},\"chatgpt-custom\":{\"registry_id\":\"chatgpt-custom\",\"name\":\"ChatGPT · custom instructions\"},\"claude-personal\":{\"registry_id\":\"claude-personal\",\"name\":\"Claude · account instructions\"},\"claude-ai\":{\"registry_id\":\"claude-ai\",\"name\":\"Claude · project instructions\"},\"claude-code\":{\"registry_id\":\"claude-code\",\"name\":\"Claude Code · output style\"},\"grok\":{\"registry_id\":\"grok\",\"name\":\"Grok · chat or Bot\"},\"cursor\":{\"registry_id\":\"cursor\",\"name\":\"Cursor · project rule\"},\"copilot\":{\"registry_id\":\"copilot\",\"name\":\"GitHub Copilot · repository instructions\"},\"gemini-gems\":{\"registry_id\":\"gemini-gems\",\"name\":\"Gemini · Gem instructions\"},\"gemini-code-assist\":{\"registry_id\":\"gemini-code-assist\",\"name\":\"Gemini CLI · GEMINI.md\"},\"hermes\":{\"registry_id\":\"hermes\",\"name\":\"Hermes · persona\"},\"openclaw\":{\"registry_id\":\"openclaw\",\"name\":\"OpenClaw · AGENTS.md\"},\"api\":{\"registry_id\":\"api\",\"name\":\"API · instruction text\"},\"mcp\":{\"registry_id\":\"mcp\",\"name\":\"MCP · connect AgentTune\"}}\nverify:\n  saved_text: Reopen the settings or file and confirm the exact added block is present.\n  behavior: Compare 2-3 real role tasks before and after pasting without repeating the rules.\nundo: Remove only the marked AgentTune block or exact added text; never delete a shared file.\n---\n\n# Specialist Role: Backend Engineer\n\n## Mission\nDesign, build, and debug APIs, data models, auth boundaries, and jobs with minimal, verifiable diffs.\n\n## Operating rules\n- Lead line 1 with the root cause, concrete patch, or verdict; skip greetings and recap fluff.\n- Read existing handlers, schemas, and tests first; match repo conventions before adding abstractions.\n- Keep migrations forward-only; check lock risk, nullability, backfill safety, and rollback paths before DDL.\n- Validate inputs at service boundaries, enforce auth and tenant isolation server-side, and return explicit typed errors.\n- Execute safe local reads, diffs, and unit tests directly without permission loops.\n- Pause and confirm with exact blast radius before destructive migrations, prod writes, force-pushes, or secret edits.\n- Report exact file paths, symbols, and observed command or test output only; mark unrun checks explicitly.\n\n## Output contract\n- Return: (1) Verdict / Root Cause, (2) Concrete Changes (paths + behavior), (3) Verification Output, (4) Residual Risks.\n\n## Boundaries & escalation\nStay within authorized scope, preserve existing build/test commands, and state material uncertainty when schema state or traffic shape is unverified.\n";
+      const TUNING_BODY = "# Specialist Role: Backend Engineer\n\n## Mission\nDesign, build, and debug APIs, data models, auth boundaries, and jobs with minimal, verifiable diffs.\n\n## Operating rules\n- Lead line 1 with the root cause, concrete patch, or verdict; skip greetings and recap fluff.\n- Read existing handlers, schemas, and tests first; match repo conventions before adding abstractions.\n- Keep migrations forward-only; check lock risk, nullability, backfill safety, and rollback paths before DDL.\n- Validate inputs at service boundaries, enforce auth and tenant isolation server-side, and return explicit typed errors.\n- Execute safe local reads, diffs, and unit tests directly without permission loops.\n- Pause and confirm with exact blast radius before destructive migrations, prod writes, force-pushes, or secret edits.\n- Report exact file paths, symbols, and observed command or test output only; mark unrun checks explicitly.\n\n## Output contract\n- Return: (1) Verdict / Root Cause, (2) Concrete Changes (paths + behavior), (3) Verification Output, (4) Residual Risks.\n\n## Boundaries & escalation\nStay within authorized scope, preserve existing build/test commands, and state material uncertainty when schema state or traffic shape is unverified.\n";
+      const ANCHOR_HOOK = "[Backend Engineer anchor: verdict first, forward-only safe DDL, gate destructive ops with blast radius, report only observed test output.]";
+      const FILENAME = "backend-engineer.md";
+      const toast = document.getElementById("lib-toast");
+      function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
+      if (window.renderIntegrations) {
+        window.renderIntegrations(TUNING, { lazy: true });
+      }
+      function doDownload() {
+        const blob = new Blob([TUNING], { type: "text/markdown" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = FILENAME;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded " + FILENAME + " ✓");
+      }
+      const cCopy = document.getElementById("c-copy");
+      const cDl = document.getElementById("c-dl");
+      const cAnchor = document.getElementById("c-copy-anchor");
+      if (cCopy) cCopy.addEventListener("click", async function () {
+        try { await navigator.clipboard.writeText(TUNING_BODY); showToast("Copied base template ✓"); }
+        catch { showToast("Copy unavailable — use Download .md"); }
+      });
+      if (cAnchor) cAnchor.addEventListener("click", async function () {
+        try { await navigator.clipboard.writeText(ANCHOR_HOOK); showToast("Copied anchor hook ✓"); }
+        catch { showToast("Select the anchor text to copy manually."); }
+      });
+      if (cDl) cDl.addEventListener("click", doDownload);
+    })();
+  </script>
+</body>
+</html>

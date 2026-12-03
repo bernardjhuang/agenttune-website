@@ -100,8 +100,8 @@
     "lastmod": "2026-11-27"
   },
   "/": {
-    "hash": "087bcfd44510e869",
-    "lastmod": "2026-11-29"
+    "hash": "35150337e0ed6b11",
+    "lastmod": "2026-12-03"
   },
   "/research": {
     "hash": "282b97846f5e5ff9",
@@ -348,8 +348,8 @@
     "lastmod": "2026-11-27"
   },
   "/guides/ai-personality-templates": {
-    "hash": "b80510ec3ccd0673",
-    "lastmod": "2026-11-27"
+    "hash": "c1e9ecc496ca76e7",
+    "lastmod": "2026-12-03"
   },
   "/guides/gemini-gems-system-instructions-templates": {
     "hash": "33eb920d18160e6e",
@@ -444,8 +444,8 @@
     "lastmod": "2026-11-27"
   },
   "/library/": {
-    "hash": "f352417e40d1abae",
-    "lastmod": "2026-11-27"
+    "hash": "ebb9eeccbe19e1f0",
+    "lastmod": "2026-12-03"
   },
   "/models/": {
     "hash": "30645b17d9c6a6c9",
@@ -594,5 +594,109 @@
   "/tests/ai-slop-sycophancy-challenge": {
     "hash": "76fb59a5e50b02d0",
     "lastmod": "2026-11-29"
+  },
+  "/library/roles/": {
+    "hash": "1fca438d8f18d737",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/backend-engineer": {
+    "hash": "6e92a42d35673696",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/frontend-engineer": {
+    "hash": "3bccf9f283cb58dd",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/full-stack-engineer": {
+    "hash": "559bea5a279e1723",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/system-architect": {
+    "hash": "03dc11e1fb705cdc",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/code-reviewer": {
+    "hash": "0ddffcf3f3e91123",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/qa-test-engineer": {
+    "hash": "1fa49b3b2e857429",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/devops-sre-engineer": {
+    "hash": "1fd4ef6abc3b9f6f",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/security-auditor": {
+    "hash": "5d2478802a041139",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/data-analyst": {
+    "hash": "4fc10af4efb8e9ef",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/data-engineer": {
+    "hash": "500dd1c90ea16d52",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/ai-ml-engineer": {
+    "hash": "db77ed88e1422a3b",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/product-manager": {
+    "hash": "af7f7c428e329acb",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/ux-product-designer": {
+    "hash": "35488827f3eb9d66",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/project-manager": {
+    "hash": "ce0a0ca4016ebee1",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/agent-orchestrator": {
+    "hash": "8ff1b55f1a11c2bc",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/chief-of-staff": {
+    "hash": "25f832737009ccf5",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/technical-writer": {
+    "hash": "724d0c4833191eb2",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/content-editor": {
+    "hash": "ec5ca6a1608198f3",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/growth-seo-strategist": {
+    "hash": "7c71eaf8c22b6c96",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/customer-support-specialist": {
+    "hash": "fa6170ebae3991f2",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/sales-strategist": {
+    "hash": "3b557a807f6fa507",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/research-analyst": {
+    "hash": "71bd96896688a514",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/red-team-critic": {
+    "hash": "e7d0297a4c49cabc",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/legal-contract-reviewer": {
+    "hash": "0ce3ce0787cb01bf",
+    "lastmod": "2026-12-03"
+  },
+  "/library/roles/financial-analyst": {
+    "hash": "87722db0a4f004de",
+    "lastmod": "2026-12-03"
   }
 }

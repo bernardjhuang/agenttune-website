@@ -181,7 +181,7 @@
     <loc>https://agent-tune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 
   <!-- Research synthesis -->
@@ -673,7 +673,7 @@
     <loc>https://agent-tune.com/guides/ai-personality-templates</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 
   <url>
@@ -846,7 +846,190 @@
     <loc>https://agent-tune.com/library/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <!-- Specialist Roles (Top 25 from 72-role taxonomy) -->
+  <url>
+    <loc>https://agent-tune.com/library/roles/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/backend-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/frontend-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/full-stack-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/system-architect</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/code-reviewer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/qa-test-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/devops-sre-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/security-auditor</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/data-analyst</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/data-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/ai-ml-engineer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/product-manager</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/ux-product-designer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/project-manager</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/agent-orchestrator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/chief-of-staff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/technical-writer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/content-editor</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/growth-seo-strategist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/customer-support-specialist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/sales-strategist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/research-analyst</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/red-team-critic</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/legal-contract-reviewer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/library/roles/financial-analyst</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
 
   <!-- Model Personality Profiles -->
