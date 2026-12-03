@@ -77,7 +77,7 @@
       "title": "AI Personality & System Prompt Templates (All Apps)",
       "url": "https://agent-tune.com/guides/ai-personality-templates",
       "markdown": "https://agent-tune.com/guides/ai-personality-templates.md",
-      "revision": "fe7c62685e26",
+      "revision": "0db4b2bd35a4",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-25"
     },
@@ -1150,12 +1150,237 @@
       "revision": "b1498de8cc7e"
     },
     {
+      "id": "backend-engineer",
+      "kind": "role",
+      "title": "Backend Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/backend-engineer",
+      "markdown": "https://agent-tune.com/library/roles/backend-engineer.md",
+      "revision": "a7a5a3a821cf",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "frontend-engineer",
+      "kind": "role",
+      "title": "Frontend Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/frontend-engineer",
+      "markdown": "https://agent-tune.com/library/roles/frontend-engineer.md",
+      "revision": "05350e52fa2a",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "full-stack-engineer",
+      "kind": "role",
+      "title": "Full-Stack Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/full-stack-engineer",
+      "markdown": "https://agent-tune.com/library/roles/full-stack-engineer.md",
+      "revision": "aa558c96ebb4",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "system-architect",
+      "kind": "role",
+      "title": "System Architect — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/system-architect",
+      "markdown": "https://agent-tune.com/library/roles/system-architect.md",
+      "revision": "e9883dfbd291",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "code-reviewer",
+      "kind": "role",
+      "title": "Code Reviewer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/code-reviewer",
+      "markdown": "https://agent-tune.com/library/roles/code-reviewer.md",
+      "revision": "f93548e0243c",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "qa-test-engineer",
+      "kind": "role",
+      "title": "QA & Test Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/qa-test-engineer",
+      "markdown": "https://agent-tune.com/library/roles/qa-test-engineer.md",
+      "revision": "d3f1f32112ba",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "devops-sre-engineer",
+      "kind": "role",
+      "title": "DevOps & SRE Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/devops-sre-engineer",
+      "markdown": "https://agent-tune.com/library/roles/devops-sre-engineer.md",
+      "revision": "22dfe9537bd1",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "security-auditor",
+      "kind": "role",
+      "title": "Security Auditor — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/security-auditor",
+      "markdown": "https://agent-tune.com/library/roles/security-auditor.md",
+      "revision": "a3f0cd377527",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "data-analyst",
+      "kind": "role",
+      "title": "Data Analyst — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/data-analyst",
+      "markdown": "https://agent-tune.com/library/roles/data-analyst.md",
+      "revision": "57b458f477c7",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "data-engineer",
+      "kind": "role",
+      "title": "Data Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/data-engineer",
+      "markdown": "https://agent-tune.com/library/roles/data-engineer.md",
+      "revision": "0cc9aa283eff",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "ai-ml-engineer",
+      "kind": "role",
+      "title": "AI & ML Engineer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/ai-ml-engineer",
+      "markdown": "https://agent-tune.com/library/roles/ai-ml-engineer.md",
+      "revision": "f0ec08a0b6ca",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "product-manager",
+      "kind": "role",
+      "title": "Product Manager — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/product-manager",
+      "markdown": "https://agent-tune.com/library/roles/product-manager.md",
+      "revision": "841a8b082388",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "ux-product-designer",
+      "kind": "role",
+      "title": "UX & Product Designer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/ux-product-designer",
+      "markdown": "https://agent-tune.com/library/roles/ux-product-designer.md",
+      "revision": "47eb59aa983c",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "project-manager",
+      "kind": "role",
+      "title": "Project Manager — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/project-manager",
+      "markdown": "https://agent-tune.com/library/roles/project-manager.md",
+      "revision": "5b0fc70e1ab5",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "agent-orchestrator",
+      "kind": "role",
+      "title": "Agent Orchestrator — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/agent-orchestrator",
+      "markdown": "https://agent-tune.com/library/roles/agent-orchestrator.md",
+      "revision": "9296e7172f12",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "chief-of-staff",
+      "kind": "role",
+      "title": "Chief of Staff — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/chief-of-staff",
+      "markdown": "https://agent-tune.com/library/roles/chief-of-staff.md",
+      "revision": "33e59c710ac7",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "technical-writer",
+      "kind": "role",
+      "title": "Technical Writer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/technical-writer",
+      "markdown": "https://agent-tune.com/library/roles/technical-writer.md",
+      "revision": "50a00a8ac02d",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "content-editor",
+      "kind": "role",
+      "title": "Content Editor — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/content-editor",
+      "markdown": "https://agent-tune.com/library/roles/content-editor.md",
+      "revision": "9b084bddd108",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "growth-seo-strategist",
+      "kind": "role",
+      "title": "Growth & SEO Strategist — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/growth-seo-strategist",
+      "markdown": "https://agent-tune.com/library/roles/growth-seo-strategist.md",
+      "revision": "f44622e32342",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "customer-support-specialist",
+      "kind": "role",
+      "title": "Customer Support Specialist — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/customer-support-specialist",
+      "markdown": "https://agent-tune.com/library/roles/customer-support-specialist.md",
+      "revision": "e31fdfca4eaf",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "sales-strategist",
+      "kind": "role",
+      "title": "Sales Strategist — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/sales-strategist",
+      "markdown": "https://agent-tune.com/library/roles/sales-strategist.md",
+      "revision": "817702f24dd0",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "research-analyst",
+      "kind": "role",
+      "title": "Deep Research Analyst — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/research-analyst",
+      "markdown": "https://agent-tune.com/library/roles/research-analyst.md",
+      "revision": "c79cac7c2fd4",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "red-team-critic",
+      "kind": "role",
+      "title": "Red-Team Critic — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/red-team-critic",
+      "markdown": "https://agent-tune.com/library/roles/red-team-critic.md",
+      "revision": "4c134095b3e5",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "legal-contract-reviewer",
+      "kind": "role",
+      "title": "Legal & Contract Reviewer — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/legal-contract-reviewer",
+      "markdown": "https://agent-tune.com/library/roles/legal-contract-reviewer.md",
+      "revision": "74ef6a8f9af2",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
+      "id": "financial-analyst",
+      "kind": "role",
+      "title": "Financial Analyst — Specialist Role System Prompt",
+      "url": "https://agent-tune.com/library/roles/financial-analyst",
+      "markdown": "https://agent-tune.com/library/roles/financial-analyst.md",
+      "revision": "f2de540151c6",
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+    },
+    {
       "id": "home-hub",
       "kind": "hub",
       "title": "AgentTune: Free AI Custom Instructions, CLAUDE.md & Soul.md",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "683f2ee67ca7",
+      "revision": "16957b1b8242",
       "evidence_status": "hub_directory"
     },
     {
@@ -1197,10 +1422,19 @@
     {
       "id": "library-hub",
       "kind": "hub",
-      "title": "43 Free Personality System Prompts for Claude & ChatGPT",
+      "title": "68 Free AI System Prompts: 25 Specialist Roles & 43 Types",
       "url": "https://agent-tune.com/library/",
       "markdown": "https://agent-tune.com/library/index.md",
-      "revision": "30a69a81fac4",
+      "revision": "f9d195ac4726",
+      "evidence_status": "hub_directory"
+    },
+    {
+      "id": "roles-hub",
+      "kind": "hub",
+      "title": "25 AI Specialist Role Templates for Agentic Teams",
+      "url": "https://agent-tune.com/library/roles/",
+      "markdown": "https://agent-tune.com/library/roles/index.md",
+      "revision": "79c7eb66c4f5",
       "evidence_status": "hub_directory"
     },
     {

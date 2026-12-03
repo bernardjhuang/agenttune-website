@@ -27,6 +27,7 @@ const vm = require("vm");
 const { execSync } = require("child_process");
 const V2 = require("./v2-content");
 const CTX = require("./library-context");
+const SPECIALIST_ROLES = require("./specialist-roles");
 
 const ROOT = path.resolve(__dirname, "..");
 const DATA_JS = path.join(ROOT, "data.js");
@@ -1245,23 +1246,59 @@ function buildHub(contacts) {
       </section>`;
   }).join("");
 
-  const itemList = contacts.map((c, i) => {
-    const slug = slugFor(c);
-    return {
+  const roleCardsHtml = [...SPECIALIST_ROLES.ROLES]
+    .sort((a, b) => a.rank - b.rank)
+    .map((r) => {
+      const grp = SPECIALIST_ROLES.GROUP_MAP[r.group];
+      return `
+        <a class="type-card card-accent" href="/library/roles/${r.slug}" style="border-top-color: ${grp.accent};" aria-label="${escAttr(r.name)} specialist role template">
+          <span class="type-card-pill" style="background: ${grp.pillBg}; color: ${grp.accentText};">${escHtml(r.code)} · ${escHtml(grp.shortLabel)}</span>
+          <div class="type-card-name">${escHtml(r.name)}</div>
+          <div class="type-card-meta"><span style="color: ${grp.accentText}; font-weight: 600;">Top-25 Role #${r.rank}</span></div>
+          <div class="type-card-blurb">${escHtml(r.blurb)}</div>
+        </a>`;
+    }).join("");
+
+  const rolesStripHtml = `
+      <section class="type-strip" id="roles">
+        <div class="type-strip-header">
+          <span class="type-strip-pill" style="background: rgba(168,72,42,0.12); color: #9f4427;">Specialist Roles · ${SPECIALIST_ROLES.ROLES.length}</span>
+          <h2 class="type-strip-title">25 agentic team role contracts</h2>
+          <a class="type-strip-cta" href="/library/roles/" style="--cta-color: #9f4427;">
+            <span class="type-strip-cta-label">Explore Roles Hub &amp; 72-Role Map</span>
+            <span class="type-strip-cta-meta">5 team pods + empirical audit</span>
+            <span class="type-strip-cta-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="type-strip-desc">Copy-paste job contracts for Backend Engineer, Project Manager, Code Reviewer, SRE, PM, and 20 more seats—selected from a 72-role taxonomy and backed by AgentTune's empirical benchmarks.</p>
+        <div class="type-grid type-grid-4">${roleCardsHtml}</div>
+      </section>`;
+
+  const itemList = [
+    ...SPECIALIST_ROLES.ROLES.map((r, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://agent-tune.com/library/${c.system}/${slug}`,
-      name: c.system === "attachment" ? `${c.code} attachment` : `${c.code} — ${c.name}`
-    };
-  });
+      url: `https://agent-tune.com/library/roles/${r.slug}`,
+      name: `${r.name} — Specialist Role`
+    })),
+    ...contacts.map((c, i) => {
+      const slug = slugFor(c);
+      return {
+        "@type": "ListItem",
+        position: SPECIALIST_ROLES.ROLES.length + i + 1,
+        url: `https://agent-tune.com/library/${c.system}/${slug}`,
+        name: c.system === "attachment" ? `${c.code} attachment` : `${c.code} — ${c.name}`
+      };
+    })
+  ];
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "AgentTune Library",
-    description: "43 paste-ready personality tuning files for AI agents — MBTI, Enneagram, DISC, Attachment, OCEAN. MIT licensed.",
-    url: "https://agent-tune.com/library",
+    description: "68 paste-ready MIT templates for AI agents: 25 Specialist Roles for agentic teams + 43 personality tunings across MBTI, Enneagram, DISC, Attachment & Big Five.",
+    url: "https://agent-tune.com/library/",
     publisher: { "@type": "Organization", name: "AgentTune", url: "https://agent-tune.com" },
-    mainEntity: { "@type": "ItemList", numberOfItems: contacts.length, itemListElement: itemList }
+    mainEntity: { "@type": "ItemList", numberOfItems: itemList.length, itemListElement: itemList }
   };
 
   return `<!DOCTYPE html>
@@ -1269,11 +1306,11 @@ function buildHub(contacts) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>43 Free Personality System Prompts for Claude & ChatGPT</title>
-  <meta name="description" content="43 free, copy-paste AI system prompts across MBTI, Enneagram, DISC, Attachment & Big Five. Works in ChatGPT, Claude, Meta Muse Soul.md & AGENTS.md." />
+  <title>68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types</title>
+  <meta name="description" content="68 free MIT copy-paste AI system prompts: 25 Specialist Roles (Backend Engineer, Project Manager & more) + 43 MBTI, Enneagram, DISC & Big Five tunings." />
 
-  <meta property="og:title" content="43 Free Personality System Prompts for Claude & ChatGPT" />
-  <meta property="og:description" content="Five systems. 43 type-matched Markdown files. Pick your type, copy the tuning, paste it into your AI agent." />
+  <meta property="og:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
+  <meta property="og:description" content="25 research-backed specialist role contracts + 43 personality tuning files. Copy-paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/library/" />
   <meta property="og:site_name" content="AgentTune" />
@@ -1285,8 +1322,8 @@ function buildHub(contacts) {
   <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="43 Free Personality System Prompts for Claude & ChatGPT" />
-  <meta name="twitter:description" content="Five systems. 43 type-matched Markdown files. Pick your type, copy the tuning, paste it into your AI agent." />
+  <meta name="twitter:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
+  <meta name="twitter:description" content="25 research-backed specialist role contracts + 43 personality tunings. Paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -1342,24 +1379,25 @@ function buildHub(contacts) {
 
     <!-- HERO -->
     <section class="hero">
-      <h1 class="h-hero">Communication templates <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for any AI assistant.</em></h1>
+      <h1 class="h-hero">Specialist roles &amp; tunings <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for any AI agent team.</em></h1>
       <p class="lede">
-        43 MIT-licensed Markdown templates across MBTI, Enneagram, DISC, Attachment, and Big Five. Filter below, inspect every rule, or customize in the generator.
+        68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE &amp; more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five.
       </p>
-      <div class="guide-tldr" role="note" aria-label="Quick answer" style="margin-bottom: 18px;"><strong>Quick answer:</strong> Every template is a short plain-English Markdown block you paste into ChatGPT, Claude, Meta Muse <code>Soul.md</code>, Gemini, Grok, or <code>CLAUDE.md</code> / <code>AGENTS.md</code> to set answer structure, candor, and pacing without replacing your task instructions.</div>
+      <div class="guide-tldr" role="note" aria-label="Quick answer" style="margin-bottom: 18px;"><strong>Quick answer:</strong> Every template is a compact, zero-lint Markdown block you paste into ChatGPT, Claude, Claude Code (<code>CLAUDE.md</code>), Codex (<code>AGENTS.md</code>), Cursor, or Meta Muse <code>Soul.md</code> to set role contracts, answer structure, and safety gates.</div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/tools/custom-instructions-generator">Open generator →</a>
+        <a class="btn btn-primary" href="/library/roles/">Browse 25 Specialist Roles →</a>
+        <a class="btn btn-secondary" href="/tools/custom-instructions-generator">Open generator</a>
         <a class="btn btn-secondary" href="/tests/">Take a 5-min test</a>
       </div>
-      <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Model baselines: <a href="/models/">25 Model Profiles</a> · <a href="/research/ai-personality-rankings">Personality Atlas</a> · <a href="/research/ai-hexaco-personalities">HEXACO Atlas</a> · Platform starter packs: <a href="/guides/ai-personality-templates">All Galleries</a> · <a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a> · <a href="/guides/agents-md-templates">AGENTS.md</a> · For agents: <a href="/library/index.json">/library/index.json</a> · <a href="/llms-full.txt">/llms-full.txt</a></p>
+      <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Jump to: <a href="/library/roles/">25 Specialist Roles &amp; 72-Role Map</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research/ai-personality-rankings">Personality Atlas</a> · <a href="/research/ai-hexaco-personalities">HEXACO Atlas</a> · <a href="/guides/ai-personality-templates">Platform Galleries</a> · <a href="/guides/agents-md-templates">AGENTS.md</a> · For agents: <a href="/library/roles/index.json">/library/roles/index.json</a> · <a href="/library/index.json">/library/index.json</a></p>
     </section>
 
     <div class="divider"></div>
 
     <!-- STATS -->
     <section class="library-stats" aria-label="Library facts">
-      <div class="library-stat"><div class="library-stat-num">43</div><div class="library-stat-label">tunings</div></div>
-      <div class="library-stat"><div class="library-stat-num">5</div><div class="library-stat-label">systems</div></div>
+      <div class="library-stat"><div class="library-stat-num">25</div><div class="library-stat-label">specialist roles</div></div>
+      <div class="library-stat"><div class="library-stat-num">43</div><div class="library-stat-label">personality tunings</div></div>
       <div class="library-stat"><div class="library-stat-num">12</div><div class="library-stat-label">agent surfaces</div></div>
       <div class="library-stat"><div class="library-stat-num">MIT</div><div class="library-stat-label">licensed</div></div>
     </section>
@@ -1368,6 +1406,7 @@ function buildHub(contacts) {
 
     <!-- SYSTEM STRIPS -->
     <div id="all-types-strips">
+      ${rolesStripHtml}
       ${strips}
     </div>
 
@@ -1564,6 +1603,13 @@ const STATIC_PAGES = [
   { route: "/tools/claude-md-generator", file: "tools/claude-md-generator.html", changefreq: "monthly", priority: "0.7", comment: "Free tools" },
   { route: "/tools/custom-instructions-generator", file: "tools/custom-instructions-generator.html", changefreq: "monthly", priority: "0.7" },
   { route: "/library/", file: "library/index.html", changefreq: "weekly", priority: "0.9", comment: "Library hub" },
+  { route: "/library/roles/", file: "library/roles/index.html", changefreq: "weekly", priority: "0.9", comment: "Specialist Roles (Top 25 from 72-role taxonomy)" },
+  ...SPECIALIST_ROLES.ROLES.map((r) => ({
+    route: `/library/roles/${r.slug}`,
+    file: `library/roles/${r.slug}.html`,
+    changefreq: "monthly",
+    priority: "0.8"
+  })),
   { route: "/models/", file: "models/index.html", changefreq: "weekly", priority: "0.9", comment: "Model Personality Profiles" },
   ...require("./build-model-profiles").ROSTER_25.map(f => ({
     route: "/models/" + f.slug,
@@ -1648,6 +1694,18 @@ function writeHeaders(typePages) {
     "  X-Robots-Tag: noindex",
     "/library/index.json",
     "  Content-Type: application/json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/library/roles/index.json",
+    "  Content-Type: application/json; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/library/roles/*.md",
+    "  Content-Type: text/markdown; charset=utf-8",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/resources/roles/*",
+    "  Content-Type: text/markdown; charset=utf-8",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "",
@@ -1765,7 +1823,8 @@ function writeCatalog(contacts) {
     license: "MIT",
     site: SITE,
     upstream: "https://github.com/bernardjhuang/agenttune",
-    docs: { llms: `${SITE}/llms.txt`, llms_full: `${SITE}/llms-full.txt`, hub: `${SITE}/library/` },
+    docs: { llms: `${SITE}/llms.txt`, llms_full: `${SITE}/llms-full.txt`, hub: `${SITE}/library/`, specialist_roles_hub: `${SITE}/library/roles/`, specialist_roles_catalog: `${SITE}/library/roles/index.json` },
+    specialist_roles: { count: SPECIALIST_ROLES.ROLES.length, total_mapped: SPECIALIST_ROLES.TAXONOMY.roles.length, hub: `${SITE}/library/roles/`, catalog: `${SITE}/library/roles/index.json` },
     tests: TEST_IDS.map((t) => ({ id: t, page: `${SITE}/tests/${t}`, spec_md: `${SITE}/tests/${t}.md` })),
     count: tunings.length,
     tunings,

@@ -11,7 +11,7 @@ We gave 25 AI model families (87 primary checkpoints; 93 tested) thousands of pe
 
 [Explore 36 studies →](https://agent-tune.com/research)
 [Browse 25 model profiles](https://agent-tune.com/models/)
-[Personality Atlas →](https://agent-tune.com/research/ai-personality-rankings) · [43 templates →](https://agent-tune.com/library/) · [Generator →](https://agent-tune.com/tools/custom-instructions-generator) · MIT
+[25 specialist roles →](https://agent-tune.com/library/roles/) · [Personality Atlas →](https://agent-tune.com/research/ai-personality-rankings) · [68 templates →](https://agent-tune.com/library/) · [Generator →](https://agent-tune.com/tools/custom-instructions-generator) · MIT
 
 01 · 36 Studies & 25 Models
 
@@ -21,13 +21,13 @@ See how 25 model families test across six personality surveys, what makes prompt
 
 [Read the research archive →](https://agent-tune.com/research)
 
-02 · 43 Free Templates
+02 · 68 Free MIT Templates
 
-## Personality Tuning Library
+## Specialist Roles & Tunings
 
-Browse MBTI, Enneagram, DISC, Attachment, and Big Five rule blocks built to dial in directness, structure, and honest pushback.
+Copy-paste 25 Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE & more) plus 43 MBTI, Enneagram, DISC, Attachment, and Big Five rule blocks.
 
-[Filter 43 templates →](https://agent-tune.com/library/)
+[Browse 25 specialist roles →](https://agent-tune.com/library/roles/)
 
 03 · Step-by-Step Guides
 
