@@ -4,7 +4,9 @@ Agent Research · November 2026 · 240-Reply Study
 
 # Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Deterministic lexicon counts + single blind judge (google/gemini-4-argon) · Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.
 
 We graded 240 workplace writing replies across 8 AI models to measure common AI writing tics per 100 words—and found a hybrid anti-slop prompt cuts tics from 1.23 down to 0.10 while lifting human-voice scores.
 
@@ -139,26 +141,25 @@ Only partially. Banning words alone scored 0.21 slop markers/100w and 4.50/5 hum
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models. AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 ```
 
 ```
-@article{huang2026_ai_slop_fingerprint_benchmark_8_models,
-  author    = {Huang, Bernard},
-  title     = {Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-25},
-  url       = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md}
+@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,
+  author      = {Huang, Bernard},
+  title       = {Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-25},
+  url         = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
-  "type": "article-journal",
+  "type": "report",
   "title": "Measuring & killing the AI slop fingerprint across 8 frontier and open-weight models",
   "author": [
     {
@@ -166,8 +167,7 @@ Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier 
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -190,4 +190,4 @@ Huang, B. (2026). Measuring & killing the AI slop fingerprint across 8 frontier 
 [Study 22 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Agent Autonomy & Reasoning Effort →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -4,7 +4,7 @@ Model Personality Profile · Meta
 
 # Llama personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/llama.md) · [JSON](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/llama.md) · [JSON](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave Meta's open-weight Llama releases (Llama 3.1 70B, Llama 3.3 70B, and Llama 4 Maverick—with Llama 4 Scout unavailable at collection time) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see whether quiz answers match live replies.
 
@@ -565,13 +565,13 @@ Huang, B. (2026). Llama personality: test results and how they've changed. Agent
 
 ```
 @misc{huang2026_model_llama,
-  author  = {Huang, Bernard},
-  title   = {Llama personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/llama},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/llama.md}
+  author      = {Huang, Bernard},
+  title       = {Llama personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/llama},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/llama.md}
 }
 ```
 
@@ -587,7 +587,7 @@ Huang, B. (2026). Llama personality: test results and how they've changed. Agent
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

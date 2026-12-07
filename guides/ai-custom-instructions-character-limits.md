@@ -4,7 +4,7 @@ Reference · Limits & Templates
 
 # AI custom instructions character limits & templates (2026).
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-custom-instructions-character-limits.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-custom-instructions-character-limits.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** ChatGPT caps each Custom Instructions field at 1,500 characters, Custom GPTs and Projects cap at 8,000 characters, Perplexity Spaces cap at 4,000 characters, and OpenAI Codex caps combined AGENTS.md files at 32 KiB (32,768 bytes). Even where limits are larger, keeping global rules to 500–1,200 characters (or 1,800–4,000 for Custom GPTs) produces sharper compliance.
 

@@ -4,7 +4,7 @@ Model Personality Profile · Qwen
 
 # Qwen Coder personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/qwen-coder.md) · [JSON](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/qwen-coder.md) · [JSON](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see how these coding models act under pushback.
 
@@ -568,13 +568,13 @@ Huang, B. (2026). Qwen Coder personality: test results and how they've changed. 
 
 ```
 @misc{huang2026_model_qwen_coder,
-  author  = {Huang, Bernard},
-  title   = {Qwen Coder personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/qwen-coder},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/qwen-coder.md}
+  author      = {Huang, Bernard},
+  title       = {Qwen Coder personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/qwen-coder},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/qwen-coder.md}
 }
 ```
 
@@ -590,7 +590,7 @@ Huang, B. (2026). Qwen Coder personality: test results and how they've changed. 
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

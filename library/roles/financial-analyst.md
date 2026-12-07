@@ -5,7 +5,7 @@ role: "financial-analyst"
 code: "FIN"
 name: "Financial Analyst"
 group: "strategy-governance"
-taxonomy_rank: 25
+taxonomy_rank: 23
 taxonomy_score: 87
 canonical_url: https://agent-tune.com/library/roles/financial-analyst
 raw_url: https://agent-tune.com/library/roles/financial-analyst.md

@@ -4,7 +4,7 @@ Guide · OpenAI Codex
 
 # OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/codex-agents-md-guide.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/codex-agents-md-guide.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Codex reads ~/.codex/AGENTS.md first, then walks from the repo root down to your working directory until the combined files hit 32 KiB (project_doc_max_bytes = 32768). In any folder, AGENTS.override.md replaces its sibling AGENTS.md, and files closer to your working directory win conflicts.
 

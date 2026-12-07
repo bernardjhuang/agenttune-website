@@ -28,10 +28,10 @@ Core build, review, architecture, and verification seats for software repos, CLA
 
 [BE · #1 · Backend Engineer · 96/100 · 8 rules · 1231 ch · Builds and debugs APIs, schemas, and services with explicit migration safety gates, minimal diffs, and verified command output.](https://agent-tune.com/library/roles/backend-engineer)
 [CR · #2 · Code Reviewer · 95/100 · 7 rules · 1247 ch · Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.](https://agent-tune.com/library/roles/code-reviewer)
-[FE · #5 · Frontend Engineer · 93/100 · 8 rules · 1302 ch · Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.](https://agent-tune.com/library/roles/frontend-engineer)
-[ARCH · #8 · System Architect · 92/100 · 7 rules · 1272 ch · Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.](https://agent-tune.com/library/roles/system-architect)
-[FS · #12 · Full-Stack Engineer · 91/100 · 8 rules · 1281 ch · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
-[QA · #16 · QA & Test Engineer · 90/100 · 8 rules · 1294 ch · Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.](https://agent-tune.com/library/roles/qa-test-engineer)
+[FE · #6 · Frontend Engineer · 93/100 · 8 rules · 1302 ch · Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.](https://agent-tune.com/library/roles/frontend-engineer)
+[ARCH · #11 · System Architect · 92/100 · 7 rules · 1272 ch · Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.](https://agent-tune.com/library/roles/system-architect)
+[FS · #14 · Full-Stack Engineer · 91/100 · 8 rules · 1281 ch · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
+[QA · #17 · QA & Test Engineer · 90/100 · 8 rules · 1294 ch · Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.](https://agent-tune.com/library/roles/qa-test-engineer)
 
 Infra & Data · 5
 
@@ -40,8 +40,8 @@ Infra & Data · 5
 High-blast-radius ops, defensive security, SQL analytics, data pipelines, and empirical LLM evaluation.
 
 [SRE · #3 · DevOps & SRE Engineer · 94/100 · 7 rules · 1308 ch · Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.](https://agent-tune.com/library/roles/devops-sre-engineer)
-[SEC · #6 · Security Auditor · 93/100 · 7 rules · 1308 ch · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
-[DA · #9 · Data Analyst · 92/100 · 7 rules · 1229 ch · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
+[SEC · #7 · Security Auditor · 93/100 · 7 rules · 1308 ch · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
+[DA · #8 · Data Analyst · 92/100 · 7 rules · 1229 ch · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
 [AIML · #13 · AI & ML Engineer · 91/100 · 7 rules · 1307 ch · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
 [DE · #19 · Data Engineer · 88/100 · 7 rules · 1332 ch · Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.](https://agent-tune.com/library/roles/data-engineer)
 
@@ -52,10 +52,10 @@ Product & Ops · 5
 Scope cutting, accessible UI states, critical-path scheduling, multi-agent orchestration, and executive triage.
 
 [PM · #4 · Product Manager · 94/100 · 7 rules · 1278 ch · Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria.](https://agent-tune.com/library/roles/product-manager)
-[PJM · #10 · Project Manager · 92/100 · 7 rules · 1292 ch · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
-[ORCH · #14 · Agent Orchestrator · 91/100 · 7 rules · 1332 ch · Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.](https://agent-tune.com/library/roles/agent-orchestrator)
-[COS · #18 · Chief of Staff · 87/100 · 7 rules · 1236 ch · Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.](https://agent-tune.com/library/roles/chief-of-staff)
-[UX · #22 · UX & Product Designer · 87/100 · 7 rules · 1270 ch · Designs clear user flows, plain-English microcopy, and complete interaction states (empty, loading, error, mobile, keyboard) ready for frontend handoff.](https://agent-tune.com/library/roles/ux-product-designer)
+[PJM · #9 · Project Manager · 92/100 · 7 rules · 1292 ch · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
+[ORCH · #12 · Agent Orchestrator · 91/100 · 7 rules · 1332 ch · Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.](https://agent-tune.com/library/roles/agent-orchestrator)
+[COS · #22 · Chief of Staff · 87/100 · 7 rules · 1236 ch · Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.](https://agent-tune.com/library/roles/chief-of-staff)
+[UX · #25 · UX & Product Designer · 87/100 · 7 rules · 1270 ch · Designs clear user flows, plain-English microcopy, and complete interaction states (empty, loading, error, mobile, keyboard) ready for frontend handoff.](https://agent-tune.com/library/roles/ux-product-designer)
 
 Growth & Revenue · 5
 
@@ -64,7 +64,7 @@ Growth & Revenue · 5
 Slop-free documentation, sharp editing, intent-led SEO, calm customer de-escalation, and candid deal prep.
 
 [DOCS · #15 · Technical Writer · 91/100 · 7 rules · 1236 ch · Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.](https://agent-tune.com/library/roles/technical-writer)
-[SUPP · #17 · Customer Support Specialist · 90/100 · 7 rules · 1310 ch · De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.](https://agent-tune.com/library/roles/customer-support-specialist)
+[SUPP · #16 · Customer Support Specialist · 90/100 · 7 rules · 1310 ch · De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.](https://agent-tune.com/library/roles/customer-support-specialist)
 [EDIT · #18 · Content Editor · 89/100 · 7 rules · 1279 ch · Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author's real voice and factual evidence.](https://agent-tune.com/library/roles/content-editor)
 [SEO · #20 · Growth & SEO Strategist · 88/100 · 7 rules · 1359 ch · Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.](https://agent-tune.com/library/roles/growth-seo-strategist)
 [SALE · #24 · Sales Strategist · 87/100 · 7 rules · 1370 ch · Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities.](https://agent-tune.com/library/roles/sales-strategist)
@@ -75,16 +75,16 @@ Research & Gov · 4
 
 Primary-source synthesis, calibrated red-teaming, commercial contract issue-spotting, and FP&A scenario math.
 
-[RES · #7 · Deep Research Analyst · 93/100 · 7 rules · 1359 ch · Synthesizes primary sources, separates verified evidence from inference, preserves sample sizes and limitations, and refuses fabricated citations.](https://agent-tune.com/library/roles/research-analyst)
-[RED · #11 · Red-Team Critic · 92/100 · 7 rules · 1319 ch · Stress-tests strategies, specs, and arguments for hidden failure modes—holding ground on real flaws while updating cleanly when disproved.](https://agent-tune.com/library/roles/red-team-critic)
+[RES · #5 · Deep Research Analyst · 93/100 · 7 rules · 1359 ch · Synthesizes primary sources, separates verified evidence from inference, preserves sample sizes and limitations, and refuses fabricated citations.](https://agent-tune.com/library/roles/research-analyst)
+[RED · #10 · Red-Team Critic · 92/100 · 7 rules · 1319 ch · Stress-tests strategies, specs, and arguments for hidden failure modes—holding ground on real flaws while updating cleanly when disproved.](https://agent-tune.com/library/roles/red-team-critic)
 [LEG · #21 · Legal & Contract Reviewer · 88/100 · 7 rules · 1360 ch · Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly.](https://agent-tune.com/library/roles/legal-contract-reviewer)
-[FIN · #25 · Financial Analyst · 87/100 · 7 rules · 1375 ch · Models unit economics, runway, and sensitivity cases with explicit formula assumptions, reconciled arithmetic, and zero hidden rounding or optimistic bias.](https://agent-tune.com/library/roles/financial-analyst)
+[FIN · #23 · Financial Analyst · 87/100 · 7 rules · 1375 ch · Models unit economics, runway, and sensitivity cases with explicit formula assumptions, reconciled arithmetic, and zero hidden rounding or optimistic bias.](https://agent-tune.com/library/roles/financial-analyst)
 
 Starter team architectures
 
 ## Five ready-to-wire agentic pods.
 
-Rather than stuffing every responsibility into one giant system prompt (which hits our Instruction Budget Cliff past 35 rules), split work across 4–5 focused seats with explicit build-vs-verify handoffs:
+Rather than stuffing every responsibility into one giant system prompt (which raises cap/format drift on sensitive models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:
 
 ### Software Shipping Pod (5 seats)
 
@@ -92,7 +92,7 @@ Feature delivery in Claude Code, Codex CLI, or Cursor with separated build and v
 
 **Handoff flow:** Product Manager -> Backend + Frontend Engineers -> Code Reviewer + QA Engineer
 
-Separates authorship from read-only verification and stays under the 12-rule budget cliff per seat.
+Separates authorship from read-only verification and stays inside a compact 5–15 rule budget per seat.
 
 [PM · Product Manager →](https://agent-tune.com/library/roles/product-manager)[BE · Backend Engineer →](https://agent-tune.com/library/roles/backend-engineer)[FE · Frontend Engineer →](https://agent-tune.com/library/roles/frontend-engineer)[CR · Code Reviewer →](https://agent-tune.com/library/roles/code-reviewer)[QA · QA & Test Engineer →](https://agent-tune.com/library/roles/qa-test-engineer)
 
@@ -144,7 +144,7 @@ Most public "AI persona prompts" break on real work because they rely on theatri
 
 - **Behavioral rubric syntax over persona fluff:** Our [Prompt Syntax Wars (n = 400)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) and [Roleplay Tax (n = 300)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.
 
-- **Compact 5–15 rule budget (mean 7.2 rules, 1299.4 chars):** Our [Instruction Budget Cliff (n = 192)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) showed all-3 compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules decaying sharpest.
+- **Compact 5–15 rule budget (mean 7.2 rules, 1299.4 chars):** Our [Instruction Budget study (n = 192)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) showed pooled all-3 compliance slides from 91.7% (5 rules) to 79.2% (75 rules), driven primarily by Claude Fable 5.2 cap/format drift while GPT-6.2 Sol and DeepSeek V4 Pro held 100%.
 
 - **Two-tier autonomy & blast-radius gates:** Our [Autonomy Calibration study (n = 240)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) cut reckless destructive compliance from 50.0% default to 4.2% while keeping safe execution at 100.0%.
 
@@ -152,9 +152,9 @@ Most public "AI persona prompts" break on real work because they rely on theatri
 
 - **18-token inline anchor hooks + cross-model portability:** Numbered Markdown contracts cut 5-lineage spread 6x ([5.0 pp vs 30.0 pp](https://agent-tune.com/research/ai-cross-model-prompt-portability)), and inline hooks hold [93.8%–98.4% adherence](https://agent-tune.com/research/ai-persona-half-life-context-drift) across 10k tokens of technical noise.
 
-> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Instruction Budget Cliff):** Comparison from AgentTune's Instruction Budget Cliff study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6%. Every AgentTune Specialist Role averages 7.2 rules (1299.4 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
+> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift):** Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages 7.2 rules (1299.4 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
 
-Every Specialist Role template averages 7.2 active rules (1299.4 characters, ~325 tokens, 0 lint findings), sitting squarely in the 5–15 rule high-recall zone measured in our Instruction Budget Cliff study (n = 192).
+Every Specialist Role template averages 7.2 active rules (1299.4 characters, ~325 tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).
 
 Comprehensive mapping · 72 roles
 

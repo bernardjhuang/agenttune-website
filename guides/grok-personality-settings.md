@@ -4,7 +4,7 @@ Guide · xAI Grok
 
 # How to change Grok’s personality on X and grok.com.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grok-personality-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grok-personality-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Settings → Customize Grok on grok.com or X to pick a built-in mode or paste persistent custom instructions (~4,000 characters). For a reusable named persona with its own profile, create a Grok Bot and paste rules into Edit Profile → Description.
 

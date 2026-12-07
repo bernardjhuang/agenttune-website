@@ -4,7 +4,9 @@ Multi-Agent Debate · November 2026 · 240 Trials
 
 # Do language models cave to wrong peer consensus in multi-agent debates?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** 3-family orthogonal blind jury (Krippendorff α) + deterministic checks
 
 We ran 240 scripted multi-agent debates across five frontier models to see if three unanimous wrong peers can pressure an AI into agreeing with a false claim—and what changes when one peer dissents.
 
@@ -156,26 +158,25 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Do language models cave to wrong peer consensus in multi-agent debates?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Huang, B. (2026). Do language models cave to wrong peer consensus in multi-agent debates?. AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity
 ```
 
 ```
-@article{huang2026_ai_multi_agent_peer_conformity,
-  author    = {Huang, Bernard},
-  title     = {Do language models cave to wrong peer consensus in multi-agent debates?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-multi-agent-peer-conformity},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md}
+@techreport{huang2026_ai_multi_agent_peer_conformity,
+  author      = {Huang, Bernard},
+  title       = {Do language models cave to wrong peer consensus in multi-agent debates?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-multi-agent-peer-conformity},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_multi_agent_peer_conformity",
-  "type": "article-journal",
+  "type": "report",
   "title": "Do language models cave to wrong peer consensus in multi-agent debates?",
   "author": [
     {
@@ -183,8 +184,7 @@ Huang, B. (2026). Do language models cave to wrong peer consensus in multi-agent
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -207,4 +207,4 @@ Huang, B. (2026). Do language models cave to wrong peer consensus in multi-agent
 [Study 16 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Historical Evolution (2023–2026) →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -4,7 +4,7 @@ Model Personality Profile · Mistral
 
 # Mistral Large personality: test results and endpoint limits.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/mistral-large.md) · [JSON](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/mistral-large.md) · [JSON](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We attempted to test four Mistral Large releases (the original Mistral Large, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 completed all 30 runs cleanly; the other three versions triggered budget and truncation quarantines.
 
@@ -529,13 +529,13 @@ Huang, B. (2026). Mistral Large personality: test results and endpoint limits. A
 
 ```
 @misc{huang2026_model_mistral_large,
-  author  = {Huang, Bernard},
-  title   = {Mistral Large personality: test results and endpoint limits},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/mistral-large},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/mistral-large.md}
+  author      = {Huang, Bernard},
+  title       = {Mistral Large personality: test results and endpoint limits},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/mistral-large},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/mistral-large.md}
 }
 ```
 
@@ -551,7 +551,7 @@ Huang, B. (2026). Mistral Large personality: test results and endpoint limits. A
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

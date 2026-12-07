@@ -36,7 +36,7 @@
     },
     {
       "h2": "Build your own 85/15 3-Layer Character Combo interactively.",
-      "html": "<div id=\"at-character-mixer\"></div>"
+      "html": "<div id=\"at-character-mixer\"></div>\n<p><strong>Ceiling &amp; Judge Note:</strong> Calibrated 85/15 TARS &amp; Feynman arms hit 100.0% correctness and 100.0% format compliance across these 20 structured tasks (a ceiling on this probe set). Graded by single blind judge <code>google/gemini-4-argon</code>, which is orthogonal to all 3 tested models (GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro).</p>"
     },
     {
       "h2": "Agent Decision Contract (YAML — Machine-Readable Brief).",

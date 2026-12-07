@@ -5,7 +5,7 @@ role: "project-manager"
 code: "PJM"
 name: "Project Manager"
 group: "product-ops"
-taxonomy_rank: 10
+taxonomy_rank: 9
 taxonomy_score: 92
 canonical_url: https://agent-tune.com/library/roles/project-manager
 raw_url: https://agent-tune.com/library/roles/project-manager.md

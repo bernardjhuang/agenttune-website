@@ -4,7 +4,7 @@ Guide · Meta Muse
 
 # Meta Muse Memory.md: privacy, training opt-out, and safe reset.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-memory-md-privacy-reset.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Tap Assistant icon → Identity → Memory (or Settings → Personalization → Assistant Identity → Memory.md) to edit or clear saved facts without touching Soul.md or Identity.md. To stop Meta from training on your chats, toggle off 'Help improve our AI models' under Settings → Data controls. Avoid Settings → Data Controls → Reset Muse unless you want to permanently wipe Main Chat, files, and active Tasks.
 

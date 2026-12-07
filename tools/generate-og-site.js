@@ -101,7 +101,7 @@ function editorialSvg({ accent, pill, title, subtitle, blurb, route, rightTag })
     <line x1="20" y1="1" x2="20" y2="8" stroke="#faf7f2" stroke-width="4.2" stroke-linecap="square"/>
     <circle cx="20" cy="-13" r="3.8" fill="#faf7f2"/>
     <text x="54" y="-1" font-family="${SANS}" font-size="27" font-weight="700" fill="#1c1a17">AgentTune</text>
-    <text x="${W - pad * 2}" y="-2" text-anchor="end" font-family="${MONO}" font-size="19" fill="#655e54">AI PSYCHOLOGY PRESS</text>
+    <text x="${W - pad * 2}" y="-2" text-anchor="end" font-family="${MONO}" font-size="19" fill="#655e54">EMPIRICAL AI RESEARCH</text>
   </g>
 
   <g transform="translate(${pad}, 178)">
@@ -214,6 +214,7 @@ async function runPool(jobs) {
 
 function ogRelForHtml(relFile) {
   if (relFile === "about.html") return "og/hubs/about.png";
+  if (relFile === "about/bernard-huang.html") return "og/hubs/about-bernard-huang.png";
   if (relFile === "research.html") return "og/hubs/research.png";
   if (relFile === "models/index.html") return "og/hubs/models.png";
   if (relFile === "guides/index.html") return "og/hubs/guides.png";
@@ -240,7 +241,7 @@ async function main() {
 
   // 2. Research, Guides, Tests, Tools
   const folders = [
-    ["research", ACCENTS.research, "Empirical AI Psychology Study", "Open Dataset · Blind-Judged Benchmarks"],
+    ["research", ACCENTS.research, "Empirical AI Psychology Study", "Open Dataset · Empirical AI Study"],
     ["guides", ACCENTS.guide, "Platform Setup & Prompt Guide", "Copy-Paste Rules · Verified Settings Paths"],
     ["tests", ACCENTS.test, "Free Local AI & Personality Quiz", "Runs in Browser · Zero Data Uploaded"],
     ["tools", ACCENTS.tool, "Free Local Instruction Instrument", "Browser & MCP Ready · MIT Licensed"]
@@ -270,6 +271,7 @@ async function main() {
   // 3. Core Hubs & About
   const hubs = [
     ["about.html", "og/hubs/about.png", ACCENTS.hub, "About AgentTune & Methodology", "/about", "28 Studies · 25 Models · 68 MIT Templates"],
+    ["about/bernard-huang.html", "og/hubs/about-bernard-huang.png", ACCENTS.hub, "Bernard Huang — Creator & Researcher", "/about/bernard-huang", "Independent AI behavioral research, open MIT prompt libraries, and reproducible datasets at AgentTune."],
     ["research.html", "og/hubs/research.png", ACCENTS.research, "Empirical AI Psychology Archive · 28 Studies", "/research", "10,000+ Psychometric Sheets · Raw Data"],
     ["models/index.html", "og/hubs/models.png", ACCENTS.model, "25-Family AI Personality Atlas · 93 Checkpoints", "/models/", "Big Five · HEXACO · MBTI · Entropy"],
     ["guides/index.html", "og/hubs/guides.png", ACCENTS.guide, "39 Step-by-Step AI Tuning & Setup Guides", "/guides/", "ChatGPT · Claude · Muse · Coding Agents"],

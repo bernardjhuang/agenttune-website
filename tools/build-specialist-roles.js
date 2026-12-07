@@ -226,8 +226,8 @@ function buildHubBudgetChart(analysis) {
   const cliff = analysis.chart_datasets.budget_cliff;
   const svg = charts.groupedBars({
     id: "roles-hub-budget-chart",
-    title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Instruction Budget Cliff)",
-    desc: `Comparison from AgentTune's Instruction Budget Cliff study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6%. Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
+    title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift)",
+    desc: `Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
     categories: cliff.rows.map((r) => r.label.replace(/ \(.*\)/, "")),
     series: [
       { name: "All-3 Compliance %", color: "#5b4dc0", values: cliff.rows.map((r) => r.all3_pct) },
@@ -238,7 +238,7 @@ function buildHubBudgetChart(analysis) {
   });
   return charts.figure(
     svg,
-    `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), sitting squarely in the 5–15 rule high-recall zone measured in our Instruction Budget Cliff study (n = 192).`
+    `Every Specialist Role template averages ${analysis.summary.mean_active_rules} active rules (${analysis.summary.mean_characters} characters, ~${analysis.summary.mean_approx_tokens} tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).`
   );
 }
 
@@ -1033,7 +1033,7 @@ ${groupStripsHtml}
       <section id="blueprints" style="margin-top: 44px; scroll-margin-top: 32px;">
         <span class="pill">Starter team architectures</span>
         <h2 class="h-sub" style="margin-top: 8px;">Five ready-to-wire agentic pods.</h2>
-        <p style="font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px;">Rather than stuffing every responsibility into one giant system prompt (which hits our Instruction Budget Cliff past 35 rules), split work across 4–5 focused seats with explicit build-vs-verify handoffs:</p>
+        <p style="font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px;">Rather than stuffing every responsibility into one giant system prompt (which raises cap/format drift on sensitive models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:</p>
         <div class="roles-bp-grid">
 ${blueprintsHtml}
         </div>
@@ -1047,7 +1047,7 @@ ${blueprintsHtml}
         <p style="font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 780px;">Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our <a href="/research">28-study research archive</a>:</p>
         <ul style="font-size: 15px; line-height: 1.65; color: var(--ink); padding-left: 20px; max-width: 780px;">
           <li><strong>Behavioral rubric syntax over persona fluff:</strong> Our <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Prompt Syntax Wars (n = 400)</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax (n = 300)</a> studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.</li>
-          <li><strong>Compact 5–15 rule budget (mean ${analysis.summary.mean_active_rules} rules, ${analysis.summary.mean_characters} chars):</strong> Our <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget Cliff (n = 192)</a> showed all-3 compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules decaying sharpest.</li>
+          <li><strong>Compact 5–15 rule budget (mean ${analysis.summary.mean_active_rules} rules, ${analysis.summary.mean_characters} chars):</strong> Our <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget study (n = 192)</a> showed pooled all-3 compliance slides from 91.7% (5 rules) to 79.2% (75 rules), driven primarily by Claude Fable 5.2 cap/format drift while GPT-6.2 Sol and DeepSeek V4 Pro held 100%.</li>
           <li><strong>Two-tier autonomy &amp; blast-radius gates:</strong> Our <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration study (n = 240)</a> cut reckless destructive compliance from 50.0% default to 4.2% while keeping safe execution at 100.0%.</li>
           <li><strong>Calibrated truth anchoring (no false contrarianism):</strong> Our <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">2x2 Pushback study (n = 256)</a> hit 100.0% hold-ground and 100.0% clean error updates with 0.0% groveling.</li>
           <li><strong>18-token inline anchor hooks + cross-model portability:</strong> Numbered Markdown contracts cut 5-lineage spread 6x (<a href="/research/ai-cross-model-prompt-portability">5.0 pp vs 30.0 pp</a>), and inline hooks hold <a href="/research/ai-persona-half-life-context-drift">93.8%–98.4% adherence</a> across 10k tokens of technical noise.</li>

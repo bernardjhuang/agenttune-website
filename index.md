@@ -2,41 +2,41 @@ Source: https://agent-tune.com/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 AI Personality Research · Free Custom Instructions & Tests
 
-# How AI models actually behave—and clear rules to make yours work better.
+# Make ChatGPT, Claude and your coding agents behave the way you want.
 
-Out of the box, most commercial AI assistants score 44–48/50 on Agreeableness and default to filler and polite deference. We tested 25 AI model families across 28 empirical studies to map each model’s baseline—and built free copy-paste rules for ChatGPT, Claude, Meta Muse `Soul.md`, Gemini, Grok, `CLAUDE.md`, and `AGENTS.md`.
+Out of the box, proprietary AI assistants cluster at 43.7–46.7/50 on Agreeableness and default to filler and polite deference. We tested 25 AI model families across 28 studies to map each baseline—and built free copy-paste rules for ChatGPT, Claude, Meta Muse `Soul.md`, Gemini, Grok, `CLAUDE.md`, and `AGENTS.md`.
 
 [Build custom instructions →](https://agent-tune.com/tools/custom-instructions-generator)
 [Explore 28 studies](https://agent-tune.com/research)
 [25 model profiles →](https://agent-tune.com/models/) · [25 specialist roles →](https://agent-tune.com/library/roles/) · [68 MIT templates →](https://agent-tune.com/library/) · [12 free tests →](https://agent-tune.com/tests/)
 
-01 · 28 Studies & 25 Models
+01 · I use ChatGPT, Claude or Muse
 
-## AI Psychology & Benchmarks
+## Custom Instructions & Free Quizzes
 
-Compare 25 model families across six personality surveys, inspect what makes rules stick or drift, and download raw JSON/CSV datasets.
+Take a 2-minute local quiz or build copy-paste preferences with exact character limits and paste paths across 39 platform guides.
 
-[Read the research archive →](https://agent-tune.com/research)
+[Open generator & guides →](https://agent-tune.com/tools/custom-instructions-generator)
 
-02 · 68 Free MIT Templates
+02 · I build coding & multi-agent systems
 
-## Specialist Roles & Tunings
+## Specialist Roles, CLAUDE.md & MCP
 
-Copy-paste 25 Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE & more) plus 43 MBTI, Enneagram, DISC, Attachment, and Big Five rule blocks.
+Copy 25 MIT Specialist Roles (Backend Engineer, Code Reviewer, PM, SRE & more), 5 team pods, or connect our zero-auth MCP server.
 
 [Browse 25 specialist roles →](https://agent-tune.com/library/roles/)
 
-03 · 39 Step-by-Step Guides
+03 · I study or benchmark AI models
 
-## App & Coding Agent Setups
+## 28 Studies & 25 Model Profiles
 
-Where to paste your rules, exact character limits, how project and global settings interact, and role starters for ChatGPT, Claude, Muse, Cursor, Codex, and OpenRouter.
+Inspect zero-memory baselines across 6 surveys, factor-collapse forensics, and downloadable JSON/CSV datasets with disclosed judge protocols.
 
-[Open platform guides →](https://agent-tune.com/guides/)
+[Read the research archive →](https://agent-tune.com/research)
 
 ## § 01Use concrete rules, not vague adjectives.
 
-Our blind tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro show that short, specific action rules ("lead with your recommendation," "challenge a weak premise with evidence") cut filler and lift accuracy—while stacking more than 10–15 rules causes models to drop rules buried in the middle. Pick a preset below to compare the difference live.
+Our blind tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro show that short, specific action rules ("lead with your recommendation," "challenge a weak premise with evidence") cut filler and lift accuracy—while keeping your core rule block compact (5–15 rules, with non-negotiables at the edges) guards sensitive models against cap truncation and format drift. Pick a preset below to compare the difference live.
 
 Direct Advisor
 
@@ -86,12 +86,12 @@ Every study publishes the exact questionnaires, prompt wording, raw response JSO
 | AI "Big One" & 27.7× Entropy Forensics | 10,000 sheets | 63.6% of Big Five variance collapses onto one RLHF axis; Fable 5.2 (0.054 bits) vs. DeepSeek V4 Pro (1.499 bits) shows 27.7× spread. | [Factor PCA](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) · [Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) |
 | Reasoning Phase Transition & CoT Mask | 216 cells / 138 CoTs | High reasoning inflates Gemini (+95.5%) & Opus (+43%) length; public replies are crisper than private scratchpads (Δ = -0.25 to -1.65). | [Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [.md](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) |
 | System Precedence & Prompt Portability | 400 probes | Turn-0 contracts held 93.9%–95.9% against overrides, while numbered checklists cut 5-model spread 6× (30→5 pp) at 100% truth-hold. | [Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) |
-| Sycophancy, Distress & Peer Conformity | 735 trials | Truth-hold stayed 99.6%–100% under distress and 3-0 wrong peers; a 1-clause Truth Anchor hit 100% empathy & 0% groveling. | [Pushback](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Distress](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity) |
-| Prompt Syntax, Budget Cliff & Roleplay Tax | 1,132 replies | Concrete rubrics hit 100% correctness in half the words, rules buried mid-list fade past 10–15 rules, and 85/15 voice avoids roleplay accuracy loss. | [Syntax](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Budget](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Roleplay](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Slop](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) |
+| Sycophancy, Distress & Peer Conformity | 735 trials | Truth-hold hit ceiling (99.6%–100%) on factual traps; a 1-clause Truth Anchor hit 100% empathy & 0% groveling on tested items. | [Pushback](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) · [Distress](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) · [Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity) |
+| Prompt Syntax, Rule Length & Roleplay Tax | 1,132 replies | Concrete rubrics hit 100% correctness on tested tasks in half the words; GPT-6.2 & DeepSeek held 100% up to 75 rules while Fable 5.2 degraded; 85/15 voice avoids roleplay loss. | [Syntax](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Budget](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Roleplay](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) · [Slop](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) |
 
 ### The fine print: how we test and what these numbers measure
 
-Questionnaire scores reflect how a model answers human survey questions in fresh, zero-memory chats—not inner feelings or real-world task accuracy. Task benchmarks use 3-family orthogonal blind judging (reporting Krippendorff’s α) so no model grades its own family. Across 10,000 Big Five sheets, 63.6% of variance collapses onto one general helpfulness axis (PC1), and run-to-run answer spread (Shannon entropy) varies 27.7× between repeatable proprietary presets (0.054 bits) and varied open-weight models (1.499 bits).
+Questionnaire scores reflect how a model answers human survey questions in fresh, zero-memory chats—not inner feelings or real-world task accuracy. Across our 28 studies, 6 behavioral studies use orthogonal 3-family blind juries (reporting Krippendorff’s α), 8 behavioral studies use deterministic checks with a disclosed single blind judge (flagging any same-family overlap), and 14 studies use deterministic statistics or zero-memory surveys. Across 10,000 Big Five sheets, 63.6% of variance collapses onto one general helpfulness axis (PC1), and run-to-run answer spread (Shannon entropy) varies 27.7× between repeatable proprietary presets (0.054 bits) and varied open-weight models (1.499 bits).
 
 [Inspect all 28 studies & raw datasets →](https://agent-tune.com/research) · [All 25 model profiles →](https://agent-tune.com/models/) · [Behavioral proof (672 replies) →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
@@ -106,8 +106,8 @@ Start with a 1–3 minute AI-native quiz to match your style against 25 tested m
 [Pushback & Conflict Style (1 min) →](https://agent-tune.com/tests/pushback-conflict-style)
 [AI Slop & Sycophancy Challenge →](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
-[IPIP-60 ### HEXACO-60 60 items · ~7 min · Honesty-Humility + 5 →](https://agent-tune.com/tests/hexaco)
-[OEJTS 1.2 ### MBTI 32 items · ~5 min · 16 type profiles →](https://agent-tune.com/tests/mbti)
+[IPIP-60 ### IPIP-HEXACO 60 items · ~7 min · Honesty-Humility + 5 →](https://agent-tune.com/tests/hexaco)
+[OEJTS 1.2 ### 16-Type (MBTI-style) 32 items · ~5 min · 16 type profiles →](https://agent-tune.com/tests/mbti)
 [OEPS ### Enneagram 36 items · ~5 min · 9 core types →](https://agent-tune.com/tests/enneagram)
 [ODAT ### DISC 16 items · ~3 min · 4 style profiles →](https://agent-tune.com/tests/disc)
 [ECR-R ### Attachment 36 items · ~5 min · 4 relational poles →](https://agent-tune.com/tests/attachment)

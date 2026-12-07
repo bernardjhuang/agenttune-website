@@ -4,7 +4,7 @@ Guide · Claude Migration
 
 # Claude Styles are moving to Skills: how to migrate.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-styles-to-skills-migration.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-styles-to-skills-migration.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Move everyday tone and brevity rules into Settings → Profile → Personal preferences. Move task-specific writing formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
 

@@ -591,7 +591,7 @@
       "name": "Frontend Engineer",
       "group": "engineering",
       "domain": "software-engineering",
-      "taxonomy_rank": 5,
+      "taxonomy_rank": 6,
       "taxonomy_scores": {
         "demand": 29,
         "team_leverage": 23,
@@ -784,7 +784,7 @@
       "name": "Full-Stack Engineer",
       "group": "engineering",
       "domain": "software-engineering",
-      "taxonomy_rank": 12,
+      "taxonomy_rank": 14,
       "taxonomy_scores": {
         "demand": 29,
         "team_leverage": 22,
@@ -978,7 +978,7 @@
       "name": "System Architect",
       "group": "engineering",
       "domain": "software-engineering",
-      "taxonomy_rank": 8,
+      "taxonomy_rank": 11,
       "taxonomy_scores": {
         "demand": 27,
         "team_leverage": 24,
@@ -1365,7 +1365,7 @@
       "name": "QA & Test Engineer",
       "group": "engineering",
       "domain": "software-engineering",
-      "taxonomy_rank": 16,
+      "taxonomy_rank": 17,
       "taxonomy_scores": {
         "demand": 27,
         "team_leverage": 24,
@@ -1751,7 +1751,7 @@
       "name": "Security Auditor",
       "group": "infra-data",
       "domain": "infra-security",
-      "taxonomy_rank": 6,
+      "taxonomy_rank": 7,
       "taxonomy_scores": {
         "demand": 27,
         "team_leverage": 24,
@@ -1945,7 +1945,7 @@
       "name": "Data Analyst",
       "group": "infra-data",
       "domain": "data-ai",
-      "taxonomy_rank": 9,
+      "taxonomy_rank": 8,
       "taxonomy_scores": {
         "demand": 29,
         "team_leverage": 22,
@@ -2719,7 +2719,7 @@
       "name": "UX & Product Designer",
       "group": "product-ops",
       "domain": "product-design",
-      "taxonomy_rank": 22,
+      "taxonomy_rank": 25,
       "taxonomy_scores": {
         "demand": 26,
         "team_leverage": 22,
@@ -2912,7 +2912,7 @@
       "name": "Project Manager",
       "group": "product-ops",
       "domain": "delivery-ops",
-      "taxonomy_rank": 10,
+      "taxonomy_rank": 9,
       "taxonomy_scores": {
         "demand": 28,
         "team_leverage": 24,
@@ -3105,7 +3105,7 @@
       "name": "Agent Orchestrator",
       "group": "product-ops",
       "domain": "delivery-ops",
-      "taxonomy_rank": 14,
+      "taxonomy_rank": 12,
       "taxonomy_scores": {
         "demand": 26,
         "team_leverage": 25,
@@ -3299,7 +3299,7 @@
       "name": "Chief of Staff",
       "group": "product-ops",
       "domain": "delivery-ops",
-      "taxonomy_rank": 18,
+      "taxonomy_rank": 22,
       "taxonomy_scores": {
         "demand": 26,
         "team_leverage": 22,
@@ -4070,7 +4070,7 @@
       "name": "Customer Support Specialist",
       "group": "growth-revenue",
       "domain": "sales-customer-people",
-      "taxonomy_rank": 17,
+      "taxonomy_rank": 16,
       "taxonomy_scores": {
         "demand": 28,
         "team_leverage": 21,
@@ -4458,7 +4458,7 @@
       "name": "Deep Research Analyst",
       "group": "strategy-governance",
       "domain": "research-verification",
-      "taxonomy_rank": 7,
+      "taxonomy_rank": 5,
       "taxonomy_scores": {
         "demand": 29,
         "team_leverage": 24,
@@ -4650,7 +4650,7 @@
       "name": "Red-Team Critic",
       "group": "strategy-governance",
       "domain": "research-verification",
-      "taxonomy_rank": 11,
+      "taxonomy_rank": 10,
       "taxonomy_scores": {
         "demand": 26,
         "team_leverage": 24,
@@ -5037,7 +5037,7 @@
       "name": "Financial Analyst",
       "group": "strategy-governance",
       "domain": "legal-finance-strategy",
-      "taxonomy_rank": 25,
+      "taxonomy_rank": 23,
       "taxonomy_scores": {
         "demand": 26,
         "team_leverage": 21,

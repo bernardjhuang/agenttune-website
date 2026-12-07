@@ -4,7 +4,9 @@ Research · Personality Atlas · Google
 
 # What personality type does Google Gemini test as across Pro, Flash, and Gemma?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-gemini.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-gemini.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
 
 Comparing 13 versions across all 3 Google model families on 6 surveys in fresh chats with no memory—from 50.0 Conscientiousness ceilings to open-weight Gemma 4.
 
@@ -161,26 +163,25 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/what-personality-type-is-gemini
+Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
 ```
 
 ```
-@article{huang2026_what_personality_type_is_gemini,
-  author    = {Huang, Bernard},
-  title     = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/what-personality-type-is-gemini},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md}
+@techreport{huang2026_what_personality_type_is_gemini,
+  author      = {Huang, Bernard},
+  title       = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_what_personality_type_is_gemini",
-  "type": "article-journal",
+  "type": "report",
   "title": "What personality type does Google Gemini test as across Pro, Flash, and Gemma?",
   "author": [
     {
@@ -188,8 +189,7 @@ Huang, B. (2026). What personality type does Google Gemini test as across Pro, F
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -212,4 +212,4 @@ Huang, B. (2026). What personality type does Google Gemini test as across Pro, F
 [Study 10 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is Meta Muse? →](https://agent-tune.com/research/what-personality-type-is-muse)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

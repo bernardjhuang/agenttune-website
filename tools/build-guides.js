@@ -23,6 +23,14 @@ const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "guides", "src");
 const OUT = path.join(ROOT, "guides");
 const SITE = "https://agent-tune.com";
+const SITE_FACTS = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "site-facts.json"), "utf8"));
+const STUDY_METHODS = SITE_FACTS.study_methods || {};
+const AUTHOR_PERSON = {
+  "@type": "Person",
+  name: "Bernard Huang",
+  url: `${SITE}/about/bernard-huang`,
+  sameAs: ["https://github.com/bernardjhuang", "https://x.com/bernardjhuang"]
+};
 
 const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (s) => escHtml(s).replace(/"/g, "&quot;");
@@ -117,15 +125,14 @@ function buildResearchCiteAndTrail(spec, dates, url) {
   const year = (dates.updated || dates.published || "2026").slice(0, 4);
   const citeKey = `huang${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
-  const apa = `Huang, B. (${year}). ${headline}. AgentTune Empirical AI Psychology Monographs. ${url}`;
-  const bibtex = `@article{${citeKey},\n  author    = {Huang, Bernard},\n  title     = {${headline}},\n  journal   = {AgentTune Empirical AI Psychology Monographs},\n  publisher = {AgentTune AI Psychology Press},\n  year      = {${year}},\n  date      = {${dates.updated}},\n  url       = {${url}},\n  note      = {Open dataset and Markdown mirror at ${url}.md}\n}`;
+  const apa = `Huang, B. (${year}). ${headline}. AgentTune Technical Report. ${url}`;
+  const bibtex = `@techreport{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md}\n}`;
   const csl = JSON.stringify({
     id: citeKey,
-    type: "article-journal",
+    type: "report",
     title: headline,
     author: [{ family: "Huang", given: "Bernard" }],
-    "container-title": "AgentTune Empirical AI Psychology Monographs",
-    publisher: "AgentTune AI Psychology Press",
+    publisher: "AgentTune",
     issued: { "date-parts": [[Number(year), Number(dates.updated.slice(5, 7)), Number(dates.updated.slice(8, 10))]] },
     URL: url
   }, null, 2);
@@ -169,7 +176,7 @@ function buildModelCiteDrawer(spec, dates, url) {
   const citeKey = `huang${year}_model_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
   const apa = `Huang, B. (${year}). ${headline}. AgentTune Model Personality Profiles. ${url}`;
-  const bibtex = `@misc{${citeKey},\n  author  = {Huang, Bernard},\n  title   = {${headline}},\n  publisher = {AgentTune AI Psychology Press},\n  year    = {${year}},\n  date    = {${dates.updated}},\n  url     = {${url}},\n  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at ${url}.md}\n}`;
+  const bibtex = `@misc{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}},\n  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at ${url}.md}\n}`;
   const mdBrief = `> **${headline}** (Bernard Huang, ${longDate(dates.updated)}): ${summaryLine}\n> Source: [${url}](${url}) · [Markdown mirror](${url}.md)`;
   const csl = JSON.stringify({
     id: citeKey,
@@ -177,7 +184,7 @@ function buildModelCiteDrawer(spec, dates, url) {
     title: headline,
     author: [{ family: "Huang", given: "Bernard" }],
     "container-title": "AgentTune Model Personality Profiles",
-    publisher: "AgentTune AI Psychology Press",
+    publisher: "AgentTune",
     issued: { "date-parts": [[Number(year), Number(dates.updated.slice(5, 7)), Number(dates.updated.slice(8, 10))]] },
     URL: url
   }, null, 2);
@@ -225,7 +232,7 @@ function buildPage(spec, dates) {
     url,
     datePublished: dates.published,
     dateModified: dates.updated,
-    author: { "@type": "Person", name: "Bernard Huang", url: "https://github.com/bernardjhuang" },
+    author: AUTHOR_PERSON,
     publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
     inLanguage: "en",
     isAccessibleForFree: true
@@ -317,6 +324,7 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
   for (const sec of (spec.sections || [])) {
     for (const m of String(sec && sec.html || "").matchAll(/\/research\/data\/[^"'\s<)]+\.(?:json|csv)/gi)) dataUrls.add(m[0]);
   }
+  const studyMethod = research ? STUDY_METHODS[spec.slug] || null : null;
   const autoDataset = research && !spec.dataset && dataUrls.size ? {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -324,16 +332,15 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
     name: `${stripTags(spec.h1).replace(/\.$/, "")} — Dataset`,
     description: spec.description,
     url,
-    creator: { "@type": "Person", name: "Bernard Huang", url: "https://github.com/bernardjhuang" },
+    creator: AUTHOR_PERSON,
     publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
     license: "https://opensource.org/license/mit",
     isAccessibleForFree: true,
     datePublished: dates.published,
     dateModified: dates.updated,
-    measurementTechnique: "Reproducible LLM psychometric elicitation & orthogonal multi-family blind behavioral evaluation",
-    variableMeasured: [
-      { "@type": "PropertyValue", name: "Big Five (IPIP-50)", unitText: "10-50 sum" },
-      { "@type": "PropertyValue", name: "MBTI (OEJTS)", unitText: "axis balance & tie rate" },
+    temporalCoverage: (dates.published || "2026-11").slice(0, 7),
+    measurementTechnique: studyMethod ? studyMethod.measurementTechnique : "Reproducible LLM psychometric elicitation & behavioral evaluation",
+    variableMeasured: studyMethod ? studyMethod.variableMeasured : [
       { "@type": "PropertyValue", name: "Behavioral Pass Rate / Compliance", unitText: "percentage or count" }
     ],
     distribution: [
@@ -345,7 +352,17 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
       { "@type": "DataDownload", contentUrl: `${url}.md`, encodingFormat: "text/markdown" }
     ]
   } : null;
-  const datasetSchema = spec.dataset || autoDataset;
+  let datasetSchema = spec.dataset || autoDataset;
+  if (datasetSchema && typeof datasetSchema === "object") {
+    datasetSchema = {
+      ...datasetSchema,
+      creator: AUTHOR_PERSON,
+      dateModified: datasetSchema.dateModified || dates.updated,
+      ...(studyMethod && !datasetSchema.measurementTechnique ? { measurementTechnique: studyMethod.measurementTechnique } : {}),
+      ...(studyMethod && (!datasetSchema.variableMeasured || !datasetSchema.variableMeasured.length) ? { variableMeasured: studyMethod.variableMeasured } : {}),
+      ...(studyMethod && !datasetSchema.temporalCoverage ? { temporalCoverage: (dates.published || "2026-11").slice(0, 7) } : {})
+    };
+  }
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -380,7 +397,7 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="${dates.published.replace(/-/g, "/")}" />
   <meta name="citation_online_date" content="${dates.updated.replace(/-/g, "/")}" />
-  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />
+  <meta name="citation_technical_report_institution" content="AgentTune" />
   <meta name="citation_public_url" content="${url}" />` : ""}
 
   <script type="application/ld+json">${jsonInline(articleSchema)}</script>
@@ -414,7 +431,7 @@ ${navHtml(section)}
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>
         <h1 class="h-hero h-research-hero">${escHtml(spec.h1)}</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span> · ${datelineExtras}</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span> · ${datelineExtras}</p>${studyMethod ? `\n        <p class="guide-method-badge" style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><strong>Evaluation:</strong> ${escHtml(studyMethod.badge)}${studyMethod.same_family_overlap ? " · <em>Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.</em>" : ""}</p>` : ""}
         ${isMonograph && dekText ? `<p class="lede" style="margin-top: 14px;">${escHtml(stripTags(dekText))}</p>` : ""}
         <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.answer ? escHtml(spec.answer) : spec.lede}</div>
       </section>

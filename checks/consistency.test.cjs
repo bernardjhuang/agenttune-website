@@ -1,0 +1,127 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const DIST = path.join(ROOT, "dist");
+const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const readDist = (p) => fs.readFileSync(path.join(DIST, p), "utf8");
+const facts = JSON.parse(read("tools/site-facts.json"));
+
+function walkExt(dir, ext, base = "") {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? `${base}/${ent.name}` : ent.name;
+    if (ent.isDirectory()) out.push(...walkExt(path.join(dir, ent.name), ext, rel));
+    else if (ent.name.endsWith(ext)) out.push(rel);
+  }
+  return out;
+}
+
+const decodeEntities = (s) =>
+  s
+    .replace(/&amp;/g, "&")
+    .replace(/&mdash;/g, "—")
+    .replace(/&ndash;/g, "–")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+
+test("machine surfaces and hub pages agree with tools/site-facts.json and have zero stale guide counts", () => {
+  const c = facts.counts;
+  const surfaces = [
+    "llms.txt",
+    "SKILL.md",
+    ".well-known/mcp/server-card.json",
+    ".well-known/agent-card.json",
+    "functions/mcp.js",
+    "index.html",
+    "about.html"
+  ];
+  for (const rel of surfaces) {
+    const txt = read(rel);
+    assert.doesNotMatch(txt, /\b43\s+(?:setup\s+)?guides\b/i, `${rel} still mentions 43 guides`);
+    assert.doesNotMatch(txt, /All 43 Guides/i, `${rel} still mentions All 43 Guides`);
+  }
+  const llms = readDist("llms.txt");
+  assert.ok(llms.includes(`${c.indexed_guides} setup guides`), "llms.txt must cite indexed_guides");
+  assert.ok(llms.includes(`${c.studies} empirical`), "llms.txt must cite studies count");
+  assert.ok(llms.includes(`v${c.mcp_version}`), "llms.txt must cite mcp_version");
+  assert.ok(llms.includes(`${c.mcp_tools} tools`), "llms.txt must cite mcp_tools");
+
+  const serverCard = JSON.parse(readDist(".well-known/mcp/server-card.json"));
+  assert.equal(serverCard.version, c.mcp_version);
+  assert.ok(serverCard.description.includes(`${c.indexed_guides} setup guides`));
+  assert.ok(serverCard.description.includes(`${c.mcp_tools} read-only MCP tools`));
+
+  const agentCard = JSON.parse(readDist(".well-known/agent-card.json"));
+  assert.equal(agentCard.version, c.mcp_version);
+  assert.ok(agentCard.description.includes(`${c.indexed_guides} setup guides`));
+});
+
+test("zero fake-journal framing (AI Psychology Press / Monographs) or Free HEXACO-60 titles remain in dist/", () => {
+  for (const rel of [...walkExt(DIST, ".html"), ...walkExt(DIST, ".md"), "llms.txt", "llms-full.txt", "SKILL.md"]) {
+    const txt = readDist(rel);
+    assert.doesNotMatch(txt, /AI Psychology Press|Empirical AI Psychology Monographs/i, `dist/${rel} still mentions fake-journal press/monographs`);
+  }
+  for (const rel of walkExt(DIST, ".html")) {
+    const html = readDist(rel);
+    const title = (/<title>([\s\S]*?)<\/title>/i.exec(html) || [])[1] || "";
+    const h1 = (/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html) || [])[1] || "";
+    assert.doesNotMatch(title, /Free HEXACO-60/i, `dist/${rel} <title> still says Free HEXACO-60`);
+    assert.doesNotMatch(h1, /Free HEXACO-60/i, `dist/${rel} <h1> still says Free HEXACO-60`);
+  }
+});
+
+test("every study Dataset JSON-LD matches tools/site-facts.json judging tier and variables", () => {
+  const studyFiles = fs.readdirSync(path.join(DIST, "research")).filter((f) => f.endsWith(".html") && f !== "index.html");
+  assert.equal(studyFiles.length, facts.counts.studies);
+
+  for (const f of studyFiles) {
+    const slug = f.replace(/\.html$/, "");
+    const method = facts.study_methods[slug];
+    assert.ok(method, `Missing study_methods entry in site-facts.json for ${slug}`);
+
+    const html = readDist(path.join("research", f));
+    const datasets = [];
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      const obj = JSON.parse(m[1]);
+      if (obj["@type"] === "Dataset") datasets.push(obj);
+    }
+    assert.ok(datasets.length >= 1, `dist/research/${f} missing Dataset JSON-LD`);
+    const ds = datasets[0];
+    assert.ok(ds.measurementTechnique, `dist/research/${f} missing measurementTechnique`);
+    if (method.judging_tier === "single-judge") {
+      assert.doesNotMatch(ds.measurementTechnique, /orthogonal multi-family/i, `Single-judge study ${slug} claims orthogonal multi-family in JSON-LD`);
+      const vars = (ds.variableMeasured || []).map((v) => v.name);
+      assert.ok(!vars.includes("Big Five (IPIP-50)") && !vars.includes("MBTI (OEJTS)"), `Behavioral study ${slug} erroneously lists Big Five/MBTI in variableMeasured`);
+    }
+  }
+});
+
+test("every sitemap URL in dist/ has dateModified, decoded title <= 60 chars, and >= 4 distinct lastmod dates", () => {
+  const sitemap = readDist("sitemap.xml");
+  const lastmods = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
+  assert.ok(lastmods.size >= 4, `Expected >= 4 distinct <lastmod> dates in sitemap.xml, got ${lastmods.size}`);
+
+  const locs = [...sitemap.matchAll(/<loc>https:\/\/agent-tune\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 147);
+  for (const route of locs) {
+    const rel = route === "/" ? "index.html" : route.endsWith("/") ? `${route.slice(1)}index.html` : `${route.slice(1)}.html`;
+    assert.ok(fs.existsSync(path.join(DIST, rel)), `Missing dist/${rel} for sitemap route ${route}`);
+    const html = readDist(rel);
+    assert.match(html, /"dateModified"\s*:\s*"\d{4}-\d{2}-\d{2}"/, `dist/${rel} missing dateModified in JSON-LD`);
+    const rawTitle = (/<title>([\s\S]*?)<\/title>/i.exec(html) || [])[1] || "";
+    const decodedTitle = decodeEntities(rawTitle).trim();
+    assert.ok(decodedTitle.length <= 60, `dist/${rel} decoded <title> (${decodedTitle.length} chars) exceeds 60: ${decodedTitle}`);
+  }
+});
+
+test("dist/tests/*.html wraps all agenttune-*@version tokens inside email_off", () => {
+  for (const f of fs.readdirSync(path.join(DIST, "tests")).filter((x) => x.endsWith(".html"))) {
+    const html = readDist(path.join("tests", f));
+    const stripped = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "");
+    assert.doesNotMatch(stripped, /agenttune-[a-z0-9-]+@\d+\.\d+\.\d+/i, `dist/tests/${f} has unguarded agenttune-*@version outside <!--email_off-->`);
+  }
+});

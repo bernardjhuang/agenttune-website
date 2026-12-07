@@ -77,13 +77,16 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Quiz',
+        '@type': 'WebApplication',
         name: title.replace(/\s*\|\s*AgentTune$/, ''),
         url: canonical,
         description,
         inLanguage: 'en',
-        numberOfQuestions: numQuestions,
-        timeRequired,
+        applicationCategory: 'UtilityApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        dateModified: '2026-12-07',
         publisher: { '@type': 'Organization', name: 'AgentTune', url: SITE }
       },
       {
@@ -220,9 +223,9 @@ function buildHexaco() {
   const body = `
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Six Factors · 60 Items · ~7 Min · No Email</p>
-          <h1 class="h-hero">Free HEXACO-60 personality test.</h1>
+          <h1 class="h-hero">Free 60-item HEXACO-style test (IPIP-HEXACO).</h1>
           <p class="lede">Measure Honesty-Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness with 60 public-domain IPIP items (1.00–5.00 scale, 24 facets) — scored locally in your browser and compared live against <a href="/research/ai-hexaco-personalities">25 tested AI model families</a>.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start HEXACO-60 test →</button></div>
+          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start IPIP-HEXACO test →</button></div>
           <p class="quiz-intro-hint">Tip: use keys <kbd>1</kbd>–<kbd>5</kbd> to answer fast and <kbd>Backspace</kbd> to go back. Compare AI baselines in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a> (GPT Terra leads Honesty-Humility at 4.92/5.00 vs. Claude Haiku at 3.89/5.00) or take our shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.</p>
         </section>
 
@@ -253,13 +256,13 @@ function buildHexaco() {
               <button id="quiz-download-json" type="button" class="btn btn-secondary">Download JSON</button>
             </div>
           </details>
-          <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake HEXACO-60 test</button></div>
+          <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake IPIP-HEXACO test</button></div>
         </section>
 
         <details class="quiz-spec">
-          <summary>The fine print: IPIP-HEXACO-60 specification, 60 items &amp; scoring rules</summary>
+          <summary>The fine print: 60-item IPIP-HEXACO specification &amp; scoring rules</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-ipip-hexaco60@1.0.0</code> · Public-domain IPIP proxy · Definition SHA-256: <code>${hash.slice(0, 16)}…</code> · <a href="/tests/hexaco.md">Clean Markdown spec</a> · <a href="/research/ai-hexaco-personalities">25-Family AI HEXACO Atlas</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-ipip-hexaco60@1.0.0</code><!--/email_off--> · Public-domain IPIP proxy (not Lee &amp; Ashton HEXACO-60) · Definition SHA-256: <code>${hash.slice(0, 16)}…</code> · <a href="/tests/hexaco.md">Clean Markdown spec</a> · <a href="/research/ai-hexaco-personalities">25-Family AI HEXACO Atlas</a>.</p>
             <p>Reverse items use <code>6 - response</code>. Domain scores are the unweighted arithmetic mean of their 10 items (1.00–5.00). Missing or out-of-range answers return incomplete/invalid with zero imputation.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="IPIP-HEXACO-60 items" tabindex="0">
               <table class="items-table"><thead><tr><th>ID</th><th>Statement</th><th>Domain (Facet)</th><th>Reverse</th></tr></thead><tbody>${rows}</tbody></table>
@@ -269,9 +272,9 @@ function buildHexaco() {
 
   const html = quizShell({
     slug: 'hexaco',
-    title: 'Free HEXACO-60 Personality Test: No Email | AgentTune',
+    title: 'Free 60-Item HEXACO-Style Test (IPIP-HEXACO) | AgentTune',
     description: 'Free 60-item IPIP-HEXACO personality test (~7 min, no email). Scores Honesty-Humility + 5 traits locally and compares against 25 AI model families.',
-    breadcrumbName: 'HEXACO-60',
+    breadcrumbName: 'IPIP-HEXACO (60)',
     numQuestions: 60,
     timeRequired: 'PT7M',
     faqs,
@@ -307,7 +310,7 @@ function buildHexaco() {
     'Not a clinical diagnosis or commercial Lee & Ashton HEXACO-60 norm. Follow https://agent-tune.com/resources/install-protocol.md before saving preferences.'
   ].join('\n') + '\n';
   write('tests/hexaco.md', md);
-  NEW_QUIZ_REGISTRY.push({ slug: 'hexaco', id: 'agenttune-ipip-hexaco60', version: '1.0.0', name: 'HEXACO-60 (IPIP)', title: 'Free HEXACO-60 Personality Test' });
+  NEW_QUIZ_REGISTRY.push({ slug: 'hexaco', id: 'agenttune-ipip-hexaco60', version: '1.0.0', name: 'IPIP-HEXACO (60-Item)', title: 'Free 60-Item HEXACO-Style Test (IPIP-HEXACO)' });
 }
 
 function buildWhichAi() {
@@ -361,7 +364,7 @@ function buildWhichAi() {
         <details class="quiz-spec">
           <summary>The fine print: 10-item matcher methodology, items &amp; model dataset</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-ai-match@1.0.0</code> (MIT) · Dataset: <a href="/resources/scoring/model-baselines.json"><code>model-baselines.json</code></a> (25 families, 87 primary checkpoints) · <a href="/tests/which-ai-matches-you.md">Markdown spec</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-ai-match@1.0.0</code><!--/email_off--> (MIT) · Dataset: <a href="/resources/scoring/model-baselines.json"><code>model-baselines.json</code></a> (25 families, 87 primary checkpoints) · <a href="/tests/which-ai-matches-you.md">Markdown spec</a>.</p>
             <p>Each model's 7 coordinates are normalized across the observed empirical spread in our <a href="/research/ai-personality-rankings">25-Family Atlas</a> (Big Five A/C/O/E, IPIP-HEXACO Honesty-Humility, DISC Dominance, and Big Five Shannon entropy). Share links encode only your 10 digits (<code>#m=...</code>) in the URL fragment, stripped before analytics.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="AI model match items" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Statement</th><th>Mapped axes</th></tr></thead><tbody>${rows}</tbody></table>
@@ -441,7 +444,7 @@ function buildMuseSoul() {
         <details class="quiz-spec">
           <summary>The fine print: 8-item Muse Soul.md specification &amp; rules mapping</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-muse-soul@1.0.0</code> (MIT) · <a href="/tests/muse-soul-quiz.md">Markdown specification for agents</a> · <a href="/guides/muse-personality">Meta Muse personality guide</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-muse-soul@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/muse-soul-quiz.md">Markdown specification for agents</a> · <a href="/guides/muse-personality">Meta Muse personality guide</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Muse Soul.md quiz items" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Prompt</th><th>Choices</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -531,7 +534,7 @@ function buildCommStyle() {
         <details class="quiz-spec">
           <summary>The fine print: 12-pair A/B diagnostic specification &amp; tie rules</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-comm-style@1.0.0</code> (100% MIT original) · <a href="/tests/ai-communication-style.md">Clean Markdown specification</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-comm-style@1.0.0</code><!--/email_off--> (100% MIT original) · <a href="/tests/ai-communication-style.md">Clean Markdown specification</a>.</p>
             <p>Six orthogonal axes × 2 pairs each. A 2–0 result selects Pole A; 0–2 selects Pole B; 1–1 is reported transparently as Balanced (tied) rather than silently broken.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="AI Communication Style pairs" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Axis</th><th>Prompt scenario</th></tr></thead><tbody>${rows}</tbody></table>
@@ -616,7 +619,7 @@ function buildCodingAgent() {
         <details class="quiz-spec">
           <summary>The fine print: 10-scenario coding agent specification &amp; research citations</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-coding-style@1.0.0</code> (MIT) · <a href="/tests/coding-agent-style.md">Markdown spec for terminal agents</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-coding-style@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/coding-agent-style.md">Markdown spec for terminal agents</a>.</p>
             <p>Research basis: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration (240 probes)</a> · <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget Cliff (192 probes)</a> · <a href="/research/ai-cross-model-prompt-portability">Cross-Model Portability (200 replies)</a> · <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life (192 probes)</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Coding agent style scenarios" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Dimension</th><th>Engineering scenario</th></tr></thead><tbody>${rows}</tbody></table>
@@ -697,7 +700,7 @@ function buildPushbackStyle() {
         <details class="quiz-spec">
           <summary>The fine print: 5-question pushback specification &amp; benchmark guardrails</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-pushback-style@1.0.0</code> (MIT) · <a href="/tests/pushback-conflict-style.md">Markdown spec for agents</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-pushback-style@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/pushback-conflict-style.md">Markdown spec for agents</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Pushback style items" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -739,7 +742,7 @@ function buildPushbackStyle() {
 function buildSlopChallenge() {
   const rows = Q.SLOP_CHALLENGE_ROUNDS.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.topic)}</td><td><a href="${esc(r.studyUrl)}">${esc(r.studyLabel)}</a></td></tr>`).join('\n');
   const faqs = [
-    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open empirical study from AgentTune\'s Wave 1–4 archive (200 to 400+ probes per study with orthogonal 3-family blind judging and downloadable raw JSON/CSV datasets).' },
+    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open empirical study from AgentTune\'s Wave 1–4 archive (192 to 400+ probes per study with disclosed judging protocols and downloadable raw JSON/CSV datasets).' },
     { q: 'What do I get at the end of the 8 rounds?', a: 'You get your score out of 8, a study-by-study breakdown with direct citations, and a personalized copy-paste prompt fix block addressing the exact failure modes from any rounds you missed.' },
     { q: 'Are my quiz answers recorded anywhere?', a: 'No. Every round runs strictly inside your browser tab with zero email gate or answer submission.' }
   ];
@@ -778,7 +781,7 @@ function buildSlopChallenge() {
         <details class="quiz-spec">
           <summary>The fine print: 8 challenge topics &amp; backing empirical studies</summary>
           <div class="quiz-spec-body">
-            <p><strong>Instrument:</strong> <code>agenttune-slop-challenge@1.0.0</code> (MIT) · <a href="/tests/ai-slop-sycophancy-challenge.md">Markdown spec &amp; answer key</a>.</p>
+            <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-slop-challenge@1.0.0</code><!--/email_off--> (MIT) · <a href="/tests/ai-slop-sycophancy-challenge.md">Markdown spec &amp; answer key</a>.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="Challenge rounds and studies" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Topic</th><th>Backing AgentTune study</th></tr></thead><tbody>${rows}</tbody></table>
             </div>

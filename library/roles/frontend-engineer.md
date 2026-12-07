@@ -5,7 +5,7 @@ role: "frontend-engineer"
 code: "FE"
 name: "Frontend Engineer"
 group: "engineering"
-taxonomy_rank: 5
+taxonomy_rank: 6
 taxonomy_score: 93
 canonical_url: https://agent-tune.com/library/roles/frontend-engineer
 raw_url: https://agent-tune.com/library/roles/frontend-engineer.md

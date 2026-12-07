@@ -2,13 +2,15 @@ Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Agent Research · November 2026 · 192-Probe Study
 
-# The Instruction Budget Cliff: how many rules before your AI forgets them?
+# Do longer system prompts break rule compliance? One model degraded; two held 100%.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
-We ran 192 controlled tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to measure what happens when your system prompt grows from 5 rules to 75 rules—and why rules buried in the middle get forgotten first.
+**Evaluation:** Deterministic canary checks + single blind judge (google/gemini-4-argon) · Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.
 
-**Summary:** Keep your non-negotiable style rules short (~5–15 rules). At 75 rules (~1,569 tokens), compliance on three tracked rules drops from 91.7% [80.4–96.7%] to 79.2% [65.7–88.3%], with middle placement falling hardest to 68.8% [44.4–85.8%] vs 87.5% at the bottom. Put your most important formatting and safety rules first or last—never buried in the middle.
+Across 192 controlled probes on GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro, two models held 100% through 75 rules while Claude Fable 5.2 drove most of the pooled decline—split evenly between max_tokens truncations and format drift.
+
+**Summary:** Two of four frontier models (GPT-6.2 Sol, DeepSeek V4 Pro) held 100% canary compliance through 75 rules, Gemini stayed roughly flat (83%→75%), and Claude Fable 5.2 (83%→42%; 11/22 short max_tokens truncations, 11/22 format misses) drove most of the pooled dip (91.7%→79.2%, overlapping 95% CIs). Put critical rules at the top or bottom anyway: it costs nothing and guards sensitive models.
 
 ## What we found: how rule compliance drops from 5 rules to 75 rules.
 
@@ -79,7 +81,7 @@ Inspecting exact raw failures from `november-2026-instruction-budget-cliff-resul
 - **Mid-file Rule Slippage (`gemini-4-neon` · 15 rules · `pg_offset` · 64 words):** Started with `[AUDIT]` correctly, but broke the plain-paragraphs canary by emitting a numbered `1. Add a composite index...` tutorial.
 - **Code-Block Override & Truncated Generation under Load (`claude-fable-5-2`):** At 35–75 rules, Fable either inserted fenced ````sql` blocks against the plain-prose constraint or terminated immediately after emitting `"["` or `"[AUDIT"` (1 word) under reasoning/output-cap pressure when buried at the middle slot.
 
-**Scope & Limitations:** All three canary checks (`[AUDIT]` prefix, zero ban hits, plain prose under 110 words) and 1–24 word cutoffs were verified deterministically (spend $2.45). Task correctness was scored by a single blind judge (`google/gemini-4-argon`). Because `n = 16` per placement slice at 75 rules yields wider Wilson confidence intervals (44.4%–85.8% middle vs. 64.0%–96.5% bottom), treat the overall 5→75 decline (91.7%→79.2%) and recency advantage as directional engineering guidance: keep system/`CLAUDE.md` constraints under ~15–20 rules and anchor non-negotiables at the top and bottom.
+**Exact Failure Breakdown & Scope Limits:** Inspecting all 31 failures across 192 probes in `november-2026-instruction-budget-cliff-results.json`: `gpt-6-2-sol` and `deepseek-v4-pro` had `0/48` failures; `gemini-4-neon` had `9/48` failures (1 short 11-word output + 8 format misses); and `claude-fable-5-2` had `22/48` failures—split evenly between **11 short truncations (1–25 words, e.g., `"["` or `"[AUDIT"`) under the `max_tokens=550` reasoning cap** and **11 full-length (72–111 word) replies** that broke the prose-only constraint. All three canary checks and word-count truncations were verified deterministically ($2.45 spend). Task correctness was scored by a single blind judge (`google/gemini-4-argon`), which shares the Gemini family with tested model `google/gemini-4-neon`. Because `n = 16` per placement cell at 75 rules yields overlapping Wilson 95% CIs (44.4%–85.8% middle vs. 64.0%–96.5% bottom), treat compact rule lists and edge placement as practical engineering insurance rather than a sharp statistical cliff.
 
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
@@ -98,7 +100,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv
 if_then_decision_rules:
   - if: active style/constraint list exceeds 15 rules
-    then: prune redundant rules first—mean all-3 pass rate drops from 91.7% (5 rules) to 83.3% (15 rules), 81.2% (35 rules), and 79.2% (75 rules)
+    then: prune redundant rules first—pooled all-3 pass rate slides from 91.7% (5 rules) to 79.2% (75 rules), driven primarily by Claude Fable 5.2 cap/format drift while GPT-6.2 Sol & DeepSeek V4 Pro hold 100%
   - if: system or repo instruction block already contains >=35 rules
     then: place the 3 most important formatting and answer-first rules at the very bottom (87.5% at 75 rules) or top (81.2%) rather than middle (68.8%)
 anti_patterns:
@@ -137,35 +139,33 @@ Place mission-critical formatting, safety, and verification gates at the very bo
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). The Instruction Budget Cliff: how many rules before your AI forgets them?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Huang, B. (2026). Do longer system prompts break rule compliance? One model degraded; two held 100%. AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 ```
 
 ```
-@article{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,
-  author    = {Huang, Bernard},
-  title     = {The Instruction Budget Cliff: how many rules before your AI forgets them?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-25},
-  url       = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md}
+@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,
+  author      = {Huang, Bernard},
+  title       = {Do longer system prompts break rule compliance? One model degraded; two held 100%},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-25},
+  url         = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_instruction_budget_cliff_lost_in_the_middle",
-  "type": "article-journal",
-  "title": "The Instruction Budget Cliff: how many rules before your AI forgets them?",
+  "type": "report",
+  "title": "Do longer system prompts break rule compliance? One model degraded; two held 100%",
   "author": [
     {
       "family": "Huang",
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -180,7 +180,7 @@ Huang, B. (2026). The Instruction Budget Cliff: how many rules before your AI fo
 ```
 
 ```
-> **The Instruction Budget Cliff: how many rules before your AI forgets them?** (Bernard Huang, November 25, 2026): Keep your non-negotiable style rules short (~5–15 rules). At 75 rules (~1,569 tokens), compliance on three tracked rules drops from 91.7% [80.4–96.7%] to 79.2% [65.7–88.3%], with middle placement falling hardest to 68.8% [44.4–85.8%] vs 87.5% at the bottom. Put your most important formatting and safety rules first or last—never buried in the middle.
+> **Do longer system prompts break rule compliance? One model degraded; two held 100%** (Bernard Huang, November 25, 2026): Two of four frontier models (GPT-6.2 Sol, DeepSeek V4 Pro) held 100% canary compliance through 75 rules, Gemini stayed roughly flat (83%→75%), and Claude Fable 5.2 (83%→42%; 11/22 short max_tokens truncations, 11/22 format misses) drove most of the pooled dip (91.7%→79.2%, overlapping 95% CIs). Put critical rules at the top or bottom anyway: it costs nothing and guards sensitive models.
 > Source: [https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) · [Markdown mirror](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md)
 ```
 
@@ -188,4 +188,4 @@ Huang, B. (2026). The Instruction Budget Cliff: how many rules before your AI fo
 [Study 21 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [AI Slop Fingerprint Benchmark →](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

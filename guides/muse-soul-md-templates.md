@@ -4,7 +4,7 @@ Guide · Resources
 
 # Meta Muse Soul.md templates.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-soul-md-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-soul-md-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Pick one of the four downloadable Soul.md starter templates (Concise assistant, Thinking partner, Writing editor, or Task coordinator) or any of the sixteen role blocks below. Append it at the bottom of Soul.md—or merge safely with one-click backup in our free Soul.md editor—then test it on a real task.
 

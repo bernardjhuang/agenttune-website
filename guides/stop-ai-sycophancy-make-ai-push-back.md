@@ -4,7 +4,7 @@ Guide · Anti-Sycophancy
 
 # How to make AI push back and stop agreeing with you.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Add three procedural rules to ChatGPT Custom Instructions, Claude Personal Preferences, Gemini Instructions, or Meta Muse Soul.md: (1) ban praise openers and automatic agreement, (2) require the AI to test your premise and name the strongest counterargument before executing, and (3) require it to hold its ground when its original answer is factually right.
 

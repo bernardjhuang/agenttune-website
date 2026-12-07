@@ -4,7 +4,7 @@ Templates · Coaching & Learning Modes
 
 # Socratic, Feynman & differential-diagnosis AI coaching prompts.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it never interferes with urgent work chats, and always include a keyword escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').
 

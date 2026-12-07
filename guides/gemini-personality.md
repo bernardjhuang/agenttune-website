@@ -4,7 +4,7 @@ Guide · Google Gemini
 
 # How to change Google Gemini’s personality.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) on gemini.google.com or the Gemini mobile app to set account-wide tone rules, or build a Custom Gem under Explore Gems → New Gem for a dedicated persona. To switch spoken voices, open Settings → Gemini's voice.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.agent-tune/agenttune",
-  "description": "25 MIT specialist role prompts & 5 team pods, 43 MIT personality tunings, 25 AI model personality profiles (87 primary checkpoints across 6 surveys incl. HEXACO), 28 empirical AI psychology studies, 43 setup guides, 12 free local tests & AI-native quizzes, SKILL.md, and 15 read-only MCP tools + prompts & URI resources.",
+  "description": "25 MIT specialist role prompts & 5 team pods, 43 MIT personality tunings, 25 AI model personality profiles (87 primary checkpoints across 6 surveys incl. IPIP-HEXACO), 28 empirical AI psychology studies, 39 setup guides, 12 free local tests & AI-native quizzes, SKILL.md, and 15 read-only MCP tools + prompts & URI resources.",
   "version": "1.7.0",
   "websiteUrl": "https://agent-tune.com",
   "repository": {

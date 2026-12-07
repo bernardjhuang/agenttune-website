@@ -5,7 +5,7 @@ role: "research-analyst"
 code: "RES"
 name: "Deep Research Analyst"
 group: "strategy-governance"
-taxonomy_rank: 7
+taxonomy_rank: 5
 taxonomy_score: 93
 canonical_url: https://agent-tune.com/library/roles/research-analyst
 raw_url: https://agent-tune.com/library/roles/research-analyst.md

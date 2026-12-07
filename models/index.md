@@ -448,17 +448,17 @@ Big Five scores use raw 10–50 sums; IPIP-HEXACO Honesty-Humility (H) uses a 1.
 ### Cite this directory (APA 7th · BibTeX · CSL-JSON)
 
 ```
-Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/models/
+Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. https://agent-tune.com/models/
 ```
 
 ```
 @dataset{huang2026_model_profiles,
-  author    = {Huang, Bernard},
-  title     = {AgentTune AI Model Personality Profiles (25 Families)},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  url       = {https://agent-tune.com/models/},
-  note      = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at https://agent-tune.com/research/data/model-profiles/index.json}
+  author      = {Huang, Bernard},
+  title       = {AgentTune AI Model Personality Profiles (25 Families)},
+  institution = {AgentTune},
+  year        = {2026},
+  url         = {https://agent-tune.com/models/},
+  note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at https://agent-tune.com/research/data/model-profiles/index.json}
 }
 ```
 
@@ -473,7 +473,7 @@ Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Prima
       "given": "Bernard"
     }
   ],
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

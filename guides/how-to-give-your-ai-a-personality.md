@@ -4,7 +4,7 @@ Guide · Getting started
 
 # How to give your AI a personality.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Write five to eight checkable rules—covering openings, length, formatting, pushback, and tone—and paste them into your AI's persistent settings box (ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse Soul.md, Gemini Saved Info/Gems, Perplexity Spaces, or Grok Customize).
 

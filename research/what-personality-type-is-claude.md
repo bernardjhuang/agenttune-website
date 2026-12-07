@@ -4,7 +4,9 @@ Research · Personality Atlas · Anthropic
 
 # What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-claude.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-claude.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
 
 Comparing 14 versions across all 4 Anthropic model families on 6 personality surveys in fresh chats with no memory, alongside hands-on behavior checks.
 
@@ -167,26 +169,25 @@ No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/what-personality-type-is-claude
+Huang, B. (2026). What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude
 ```
 
 ```
-@article{huang2026_what_personality_type_is_claude,
-  author    = {Huang, Bernard},
-  title     = {What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/what-personality-type-is-claude},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md}
+@techreport{huang2026_what_personality_type_is_claude,
+  author      = {Huang, Bernard},
+  title       = {What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/what-personality-type-is-claude},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_what_personality_type_is_claude",
-  "type": "article-journal",
+  "type": "report",
   "title": "What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?",
   "author": [
     {
@@ -194,8 +195,7 @@ Huang, B. (2026). What personality type does Claude test as across Fable, Opus, 
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -218,4 +218,4 @@ Huang, B. (2026). What personality type does Claude test as across Fable, Opus, 
 [Study 8 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

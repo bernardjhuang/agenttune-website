@@ -34,6 +34,8 @@
         "url": "https://agent-tune.com/about",
         "name": "About AgentTune & Bernard Huang",
         "description": "Creator background, empirical AI psychology methodology, reproducibility standards, and licensing boundaries for AgentTune.",
+        "datePublished": "2026-05-26",
+        "dateModified": "2026-12-07",
         "mainEntity": {"@id": "https://agent-tune.com/#person"},
         "isPartOf": {"@id": "https://agent-tune.com/#website"}
       },
@@ -41,12 +43,13 @@
         "@type": "Person",
         "@id": "https://agent-tune.com/#person",
         "name": "Bernard Huang",
-        "url": "https://agent-tune.com/about",
+        "url": "https://agent-tune.com/about/bernard-huang",
         "jobTitle": "Creator & Researcher",
         "sameAs": [
           "https://github.com/bernardjhuang",
           "https://x.com/bernardjhuang",
-          "https://github.com/bernardjhuang/agenttune"
+          "https://github.com/bernardjhuang/agenttune",
+          "https://github.com/bernardjhuang/agenttune-benchmarks"
         ],
         "worksFor": {"@id": "https://agent-tune.com/#organization"}
       },
@@ -122,7 +125,7 @@
 
       <div class="about-body">
         <div class="about-summary">
-          <strong>In brief:</strong> AgentTune is an independent open-source project built by <a href="https://github.com/bernardjhuang" target="_blank" rel="noopener">Bernard Huang</a>. We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
+          <strong>In brief:</strong> AgentTune is an independent open-source project built by <a href="/about/bernard-huang">Bernard Huang</a>. We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
         </div>
 
         <h2>Who builds AgentTune</h2>
@@ -132,7 +135,7 @@
         <h2>How we run our experiments</h2>
         <ul>
           <li><strong>Fresh-chat isolation:</strong> All 25 model-family profiles in our <a href="/models/">Models directory</a> and 28 studies in the <a href="/research">Research Hub</a> are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n &ge; 20 threshold; 93 total tested including 6 quarantined sparse runs).</li>
-          <li><strong>Orthogonal 3-family blind judging:</strong> Task benchmarks pair deterministic regex/token checks with three separate model families acting as blind judges (reporting Krippendorff&rsquo;s &alpha;) so no lab grades its own outputs.</li>
+          <li><strong>Disclosed evaluation tiers:</strong> Across our 28 studies, 6 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.</li>
           <li><strong>Limits shown alongside headlines:</strong> Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.</li>
           <li><strong>Local-first privacy:</strong> All 12 <a href="/tests/">interactive quizzes and personality tests</a> and 10 <a href="/tools/">browser utilities</a> score completely inside your tab, while the zero-auth AgentTune MCP server (<code>https://agent-tune.com/mcp</code>) processes tool calls statelessly in memory without storing inputs.</li>
         </ul>

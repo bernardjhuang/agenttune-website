@@ -4,7 +4,7 @@ Guide · Claude
 
 # How to make Claude more direct.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/make-claude-more-direct.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/make-claude-more-direct.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Paste a concrete directness block into Claude Settings → Profile → Personal preferences telling Claude to: (1) lead with the answer, (2) state uncertainty in one plain line instead of hedging, (3) skip praise and closing offers, and (4) correct flawed premises upfront.
 

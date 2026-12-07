@@ -5,7 +5,14 @@
     <loc>https://agent-tune.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/about/bernard-huang</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -90,7 +97,7 @@
     <loc>https://agent-tune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Research synthesis -->
@@ -98,7 +105,7 @@
     <loc>https://agent-tune.com/research</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Tests catalog -->
@@ -106,7 +113,7 @@
     <loc>https://agent-tune.com/tests/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Individual test pages -->
@@ -114,84 +121,84 @@
     <loc>https://agent-tune.com/tests/mbti</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/enneagram</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/disc</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/attachment</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/big-five</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/hexaco</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/which-ai-matches-you</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/muse-soul-quiz</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/ai-communication-style</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/coding-agent-style</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/pushback-conflict-style</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/tests/ai-slop-sycophancy-challenge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -206,7 +213,7 @@
     <loc>https://agent-tune.com/guides/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Guides -->
@@ -221,7 +228,7 @@
     <loc>https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -340,7 +347,7 @@
     <loc>https://agent-tune.com/research/ai-personality-rankings</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- November 2026 additions -->
@@ -383,7 +390,7 @@
     <loc>https://agent-tune.com/guides/grok-personality-settings</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -426,7 +433,7 @@
     <loc>https://agent-tune.com/guides/chatgpt-personality-settings</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -455,7 +462,7 @@
     <loc>https://agent-tune.com/guides/gemini-live-voices-personal-intelligence</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -505,7 +512,7 @@
     <loc>https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Agent-First Empirical Research Series (Wave 1, Wave 2 & Wave 3) -->
@@ -513,7 +520,7 @@
     <loc>https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -527,35 +534,35 @@
     <loc>https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-persona-half-life-context-drift</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Wave 3 Original AI Psychology Research (November 2026) -->
@@ -563,7 +570,7 @@
     <loc>https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -577,14 +584,14 @@
     <loc>https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-reasoning-personality-phase-transition</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <!-- Wave 4 Original AI Psychology Research (November 2026) -->
@@ -592,7 +599,7 @@
     <loc>https://agent-tune.com/research/ai-system-vs-user-persona-precedence</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <url>
@@ -606,21 +613,21 @@
     <loc>https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/research/ai-multi-agent-peer-conformity</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
@@ -650,7 +657,7 @@
     <loc>https://agent-tune.com/library/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Specialist Roles (Top 25 from 72-role taxonomy) -->
@@ -658,182 +665,182 @@
     <loc>https://agent-tune.com/library/roles/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/backend-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/frontend-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/full-stack-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/system-architect</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/code-reviewer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/qa-test-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/devops-sre-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/security-auditor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/data-analyst</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/data-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/ai-ml-engineer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/product-manager</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/ux-product-designer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/project-manager</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/agent-orchestrator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/chief-of-staff</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/technical-writer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/content-editor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/growth-seo-strategist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/customer-support-specialist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/sales-strategist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/research-analyst</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/red-team-critic</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/legal-contract-reviewer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/roles/financial-analyst</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <!-- Model Personality Profiles -->
@@ -1025,28 +1032,28 @@
     <loc>https://agent-tune.com/library/mbti/intj</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-11</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/mbti/infj</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-11</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/mbti/enfj</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-11</lastmod>
   </url>
 
   <url>
     <loc>https://agent-tune.com/library/attachment/avoidant</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-11</lastmod>
   </url>
 
 </urlset>

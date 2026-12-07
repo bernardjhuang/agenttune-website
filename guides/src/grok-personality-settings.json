@@ -2,7 +2,7 @@
   "slug": "grok-personality-settings",
   "published": "2026-11-05",
   "updated": "2026-12-03",
-  "title": "How to Change Grok's Personality: Settings & 6 Custom Prompts",
+  "title": "Change Grok's Personality: Settings & 6 Prompts | AgentTune",
   "description": "Customize Grok's personality on grok.com and X: Settings → Customize Grok (~4,000 chars), 6 copy-paste prompt templates, Voice Mode, and Grok 4.7 baselines.",
   "scripts": [
     "/resources/tools/ai-voice-picker.js",

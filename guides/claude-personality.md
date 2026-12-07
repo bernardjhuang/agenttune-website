@@ -4,7 +4,7 @@ Guide · Claude
 
 # How to change Claude’s personality.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Click your initials (bottom-left on web/desktop, or top-left sidebar on mobile) → Settings → Profile → Personal preferences and paste a short list of behavior rules. Use Project instructions for one workspace, Skills for reusable task voices, and /output-style in Claude Code.
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free MBTI Test (OEJTS): Instant Type, No Email or Signup</title>
-  <meta name="description" content="Free 32-question MBTI test, about 5 minutes, scored in your browser. Returns editable instructions matched to your type — no signup, no email." />
+  <title>Free 16-Type (MBTI-Style) Test (OEJTS): No Email</title>
+  <meta name="description" content="Free 32-question 16-type (MBTI-style) test, about 5 minutes, scored in your browser. Returns editable instructions matched to your type — no signup, no email." />
 
-  <meta property="og:title" content="Free MBTI Test (OEJTS): Instant Type, No Email or Signup" />
+  <meta property="og:title" content="Free 16-Type (MBTI-Style) Test (OEJTS): No Email" />
   <meta property="og:description" content="32 questions · ~5 min · returns a tuning file that improves how your AI agent talks to you." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://agent-tune.com/tests/mbti" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free MBTI Test (OEJTS): Instant Type, No Email or Signup" />
+  <meta name="twitter:title" content="Free 16-Type (MBTI-Style) Test (OEJTS): No Email" />
   <meta name="twitter:description" content="32 questions · 5 min · tune your AI agent to how you think." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
@@ -32,13 +32,15 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Quiz",
-    "name": "MBTI Test (OEJTS)",
-    "description": "Interactive 32-item Jungian type assessment. Returns one of 16 four-letter MBTI types plus editable instructions for the user's AI agent.",
+    "@type": "WebApplication",
+    "name": "16-Type (MBTI-Style) Test (OEJTS)",
+    "description": "Interactive 32-item Jungian type assessment. Returns one of 16 four-letter type profiles plus editable instructions for the user's AI agent.",
     "url": "https://agent-tune.com/tests/mbti",
     "inLanguage": "en",
-    "numberOfQuestions": 32,
-    "timeRequired": "PT5M",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-07",
     "about": [
       {"@type": "Thing", "name": "Myers-Briggs Type Indicator"},
       {"@type": "Thing", "name": "Personality psychology"}
@@ -89,7 +91,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
-    <h1 class="sr-only">Free MBTI test.</h1>
+    <h1 class="sr-only">Free 16-type (MBTI-style) test.</h1>
 
     <!-- INTRO (shown before test starts) -->
     <section class="quiz-intro" id="quiz-intro">
@@ -338,7 +340,7 @@
     <details class="quiz-spec">
       <summary>The fine print: test specification, full question list &amp; scoring rules (for AI agents and power users)</summary>
       <div class="quiz-spec-body">
-        <p><strong>Edition:</strong> agenttune-mbti-legacy@1.0.0. This preserves the earlier AgentTune adaptation. <a href="/tests/mbti.md">Full questions, scoring and adaptation notes</a> · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Sources and terms</a>. Results are self-reports, not diagnoses; review any suggested preferences before using them.</p>
+        <p><strong>Edition:</strong> <!--email_off--><code>agenttune-mbti-legacy@1.0.0</code><!--/email_off-->. This preserves the earlier AgentTune adaptation. <a href="/tests/mbti.md">Full questions, scoring and adaptation notes</a> · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Sources and terms</a>. Results are self-reports, not diagnoses; review any suggested preferences before using them.</p>
         <p><strong>Machine-readable:</strong> the full spec (all items + scoring) is also served as plain Markdown at <a href="/tests/mbti.md"><code>/tests/mbti.md</code></a> — fetch that for a clean, no-JS copy.</p>
         <p>Below is the AgentTune OEJTS adaptation — items, axis mapping, scoring algorithm, output mapping. An AI agent can read this and administer the test outside the interactive runner above (e.g., when the user is in a chat conversation rather than on this page).</p>
 
@@ -401,7 +403,7 @@
 
     </main>
     <footer class="footer">
-      <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · MBTI® and Myers-Briggs® are registered trademarks of The Myers-Briggs Company; AgentTune is not affiliated. Tests use the open OEJTS instrument.</span>
       <span><a href="/tests/">← all 12 tests</a></span>
     </footer>
 

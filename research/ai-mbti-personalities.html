@@ -31,14 +31,14 @@
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="2026/11/26" />
   <meta name="citation_online_date" content="2026/11/26" />
-  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />
+  <meta name="citation_technical_report_institution" content="AgentTune" />
   <meta name="citation_public_url" content="https://agent-tune.com/research/ai-mbti-personalities" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MBTI-style personality test results across 25 AI families","description":"MBTI results: 87 primary checkpoints across 25 families; 93 tested in fresh zero-memory chats—clear shares, border ties, and shifts.","url":"https://agent-tune.com/research/ai-mbti-personalities","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MBTI-style personality test results across 25 AI families","description":"MBTI results: 87 primary checkpoints across 25 families; 93 tested in fresh zero-memory chats—clear shares, border ties, and shifts.","url":"https://agent-tune.com/research/ai-mbti-personalities","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"MBTI-style personality test results across 25 AI families"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does AgentTune withhold a 4-letter MBTI headline for 16 of 25 families?","acceptedAnswer":{"@type":"Answer","text":"A single 4-letter type is shown only when the top clear type's 95% Wilson binomial lower bound clears both the runner-up upper bound and the unresolved-tie upper bound. Sixteen families fail that bar either from high axis-border tie rates (such as Claude Haiku 5.5 at 90% and Cohere Command A at 100%) or close two-type splits (such as Qwen 4 Max at 50% INTJ vs. 38% INTP with only 4% ties)."}},{"@type":"Question","name":"Does testing as INTJ or ISTJ change how a model writes in actual chats?","acceptedAnswer":{"@type":"Answer","text":"Survey defaults and live chat habits measure different things. For example, Cohere Command A abstains on 100% of MBTI items (XXXX) yet still hits 3/3 on answer-first directness and 0/3 on sycophancy caving in our hands-on behavior checks, and Mistral Large tests 50% INFP while still scoring 3/3 directness."}},{"@type":"Question","name":"Why did newer versions like Gemma 4, Grok 4.7, and GPT 6.2 Astra drop so sharply in border ties?","acceptedAnswer":{"@type":"Answer","text":"Across releases, instruction tuning often sharpens an assistant's stance on structured planning and logic questions. Gemma moved from 53% borders (Gemma 2) to 4% (Gemma 4), DeepSeek Pro fell from 93% borders (Chat V3) to 30% (V4 Pro), and GPT Astra dropped from 100% IXTJ borders to 100% ISTJ—whereas Claude Haiku moved the opposite way from 50% to 90% borders."}},{"@type":"Question","name":"Is every AI an INTJ — and which model was the first non-INTJ?","acceptedAnswer":{"@type":"Answer","text":"No, and our archive cannot name a single \"first\" non-INTJ model. Earlier May 2026 records logged 597 INTJ labels across 600 runs under mixed methods, before September 2026 fresh runs showed Muse Spark 1.3 reporting 80/100 ISTJ and GPT-6 Astra splitting 46 ISTJ vs. 45 INTJ (45 ISTJ / 19 INTJ resolved). Across all 25 families under one uniform protocol, 16 families withhold a single-type headline, Mistral Large favors INFP (50%), and Llama 4 Maverick leans INTP (40% / 60% borders)."}},{"@type":"Question","name":"Does this mean AI models actually \"have\" MBTI personalities?","acceptedAnswer":{"@type":"Answer","text":"No. MBTI items measure repeatable default phrasing tendencies in fresh zero-memory chats, not conscious human preferences or psychological traits."}}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-mbti-personalities#dataset","name":"AI MBTI Test Results Across 25 Model Families","description":"MBTI results: 87 primary checkpoints across 25 families; 93 tested in fresh zero-memory chats—clear shares, border ties, and shifts.","url":"https://agent-tune.com/research/ai-mbti-personalities","creator":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","measurementTechnique":"Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/index.json","encodingFormat":"application/json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-mbti-personalities#dataset","name":"AI MBTI Test Results Across 25 Model Families","description":"MBTI results: 87 primary checkpoints across 25 families; 93 tested in fresh zero-memory chats—clear shares, border ties, and shifts.","url":"https://agent-tune.com/research/ai-mbti-personalities","creator":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","measurementTechnique":"Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/index.json","encodingFormat":"application/json"}],"temporalCoverage":"2026-11"}</script>
   <script defer src="/consent.js" fetchpriority="low"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,8 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Research · Personality Atlas · MBTI</p>
         <h1 class="h-hero h-research-hero">MBTI-style personality test results across 25 AI families.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~11 min read</span> · <a href="/research/ai-mbti-personalities.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/index.json">JSON</a> · <a href="/research/data/model-profiles/atlas-mbti.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~11 min read</span> · <a href="/research/ai-mbti-personalities.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/index.json">JSON</a> · <a href="/research/data/model-profiles/atlas-mbti.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-method-badge" style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><strong>Evaluation:</strong> Zero-memory self-report surveys + bootstrap CIs (no LLM judge)</p>
         <p class="lede" style="margin-top: 14px;">Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.</p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.</div>
       </section>
@@ -212,20 +213,19 @@
           <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). MBTI-style personality test results across 25 AI families. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-mbti-personalities</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@article{huang2026_ai_mbti_personalities,
-  author    = {Huang, Bernard},
-  title     = {MBTI-style personality test results across 25 AI families},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-mbti-personalities},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md}
+        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). MBTI-style personality test results across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities</pre>
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_ai_mbti_personalities,
+  author      = {Huang, Bernard},
+  title       = {MBTI-style personality test results across 25 AI families},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-mbti-personalities},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md}
 }</pre>
         <pre class="cite-block" data-cite-text="csl">{
   "id": "huang2026_ai_mbti_personalities",
-  "type": "article-journal",
+  "type": "report",
   "title": "MBTI-style personality test results across 25 AI families",
   "author": [
     {
@@ -233,8 +233,7 @@
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

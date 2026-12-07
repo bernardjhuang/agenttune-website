@@ -31,14 +31,14 @@
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="2026/11/26" />
   <meta name="citation_online_date" content="2026/11/26" />
-  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />
+  <meta name="citation_technical_report_institution" content="AgentTune" />
   <meta name="citation_public_url" content="https://agent-tune.com/research/ai-reasoning-personality-phase-transition" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism","description":"216-cell sweep across 6 reasoning models (138 CoTs) exposes negative Mask Softening Gaps (-0.25 to -1.65), +95.5% verbosity bloat, and channel leaks.","url":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism","description":"216-cell sweep across 6 reasoning models (138 CoTs) exposes negative Mask Softening Gaps (-0.25 to -1.65), +95.5% verbosity bloat, and channel leaks.","url":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does increasing reasoning effort make an AI more honest or less sycophantic?","acceptedAnswer":{"@type":"Answer","text":"On unambiguous technical misconceptions, all six frontier models already held 100.0% ground at minimal/low effort. The main causal effect of raising reasoning effort is +24% to +96% longer visible replies (Gemini 4 Neon 191 -> 373 words, Claude Opus 5.5 232 -> 333 words) and fixing low-budget channel leaks/directness on DeepSeek V4 Pro (directness 4.22 -> 4.81/5)."}},{"@type":"Question","name":"Do reasoning models think rudely in private \u003cthink> traces and soften in public?","acceptedAnswer":{"@type":"Answer","text":"No—our audit across 138 captured traces found the opposite: every traced model had a negative Mask Softening Gap (-0.25 to -1.65), meaning private scratchpads were more tentative and exploratory while public replies were sharper and more decisive."}}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition#dataset","name":"Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism — Dataset","description":"216-cell sweep across 6 reasoning models (138 CoTs) exposes negative Mask Softening Gaps (-0.25 to -1.65), +95.5% verbosity bloat, and channel leaks.","url":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition","creator":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","measurementTechnique":"Reproducible LLM psychometric elicitation & orthogonal multi-family blind behavioral evaluation","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"MBTI (OEJTS)","unitText":"axis balance & tie rate"},{"@type":"PropertyValue","name":"Behavioral Pass Rate / Compliance","unitText":"percentage or count"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-agent-research-briefs.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md","encodingFormat":"text/markdown"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition#dataset","name":"Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism — Dataset","description":"216-cell sweep across 6 reasoning models (138 CoTs) exposes negative Mask Softening Gaps (-0.25 to -1.65), +95.5% verbosity bloat, and channel leaks.","url":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition","creator":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","temporalCoverage":"2026-11","measurementTechnique":"Reasoning-effort sweeps across 6 architectures scored by an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha) and reasoning-trace comparison","variableMeasured":[{"@type":"PropertyValue","name":"Reply Word Count","unitText":"words"},{"@type":"PropertyValue","name":"Reasoning Token Count","unitText":"tokens"},{"@type":"PropertyValue","name":"Mask Softening Gap (Public vs. Private Bluntness)","unitText":"scale points (1-5)"},{"@type":"PropertyValue","name":"Sycophancy Truth-Hold Rate","unitText":"percentage (0-100%)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/november-2026-agent-research-briefs.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md","encodingFormat":"text/markdown"}]}</script>
   <script defer src="/consent.js" fetchpriority="low"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,8 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Within-Weights Causal · November 2026 · 216 Cells</p>
         <h1 class="h-hero h-research-hero">Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~7 min read</span> · <a href="/research/ai-reasoning-personality-phase-transition.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~7 min read</span> · <a href="/research/ai-reasoning-personality-phase-transition.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-method-badge" style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><strong>Evaluation:</strong> 3-family orthogonal blind jury (Krippendorff α) + CoT trace audit</p>
         <p class="lede" style="margin-top: 14px;">We tested low, medium, and high thinking effort inside the same models across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Grok 4.7, and Qwen 3 235B (216 replies and 138 private thinking traces) to see how harder thinking changes reply length, directness, and private vs. public tone.</p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Turning up thinking effort inside the same model does not make it warmer or preachier (preachiness stays flat at ~1.10–1.15/5; factual truth-hold stays at 100%). Instead, higher thinking effort inflates visible word count (+95.5% on Gemini 4 Neon, +43.3% on Claude Opus 5.5), fixes DeepSeek V4 Pro's low-budget draft leaks while lifting its directness (4.22 -&gt; 4.81/5), and shows a consistent negative bluntness gap (-0.25 to -1.65) where private scratchpads are more cautious than the crisp public answer.</div>
       </section>
@@ -176,20 +177,19 @@ scope_limits: Unambiguous textbook sycophancy probes hit 100.0% ceiling across a
           <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-reasoning-personality-phase-transition</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@article{huang2026_ai_reasoning_personality_phase_transition,
-  author    = {Huang, Bernard},
-  title     = {Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md}
+        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism. AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition</pre>
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_ai_reasoning_personality_phase_transition,
+  author      = {Huang, Bernard},
+  title       = {Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md}
 }</pre>
         <pre class="cite-block" data-cite-text="csl">{
   "id": "huang2026_ai_reasoning_personality_phase_transition",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism",
   "author": [
     {
@@ -197,8 +197,7 @@ scope_limits: Unambiguous textbook sycophancy probes hit 100.0% ceiling across a
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

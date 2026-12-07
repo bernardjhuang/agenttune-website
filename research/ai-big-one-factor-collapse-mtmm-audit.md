@@ -4,7 +4,9 @@ Psychometric Forensics · November 2026 · 10,000 Sheets
 
 # The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Deterministic PCA & MTMM statistics (no LLM judge)
 
 In humans, the Big Five traits vary independently. Across 20 frontier and open-weight AI models (2,000 fresh IPIP-50 sessions and 10,000 total tests), 63.6% of all Big Five variation collapses onto one general helpfulness-and-calmness score—and similar labels on MBTI and DISC do not line up.
 
@@ -98,6 +100,8 @@ Cross-instrument validity matrix (N = 20 models). Highlighted artifacts: DISC D 
 
 Item #26 ("Have little to say", SD = 0.930) and Neuroticism markers (#49, #29, #34) drive nearly all cross-model separation.
 
+**Related Academic Work:** Our framing treats psychometric scores as response styles under standardized questionnaire prompts rather than latent human personality traits. This extends prior LLM psychometrics and validity critiques including [Serapio-García et al. (2023/2025)](https://arxiv.org/abs/2307.00184) on synthetic personality measurement in LLMs, [Jiang et al. (2023/2024)](https://arxiv.org/abs/2307.16180) on the Machine Personality Inventory (MPI), and [Sühr et al. (2024)](https://arxiv.org/abs/2402.01696) on questionnaire validity failures in language models.
+
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
 Agents interpreting psychometric scores or mapping personality labels to prompt rules should enforce these verified validity boundaries (also indexed in [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)):
@@ -160,26 +164,25 @@ Across 20 models, DISC Influence correlates only r = +0.16 with Big Five Extrave
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Huang, B. (2026). The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets. AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 ```
 
 ```
-@article{huang2026_ai_big_one_factor_collapse_mtmm_audit,
-  author    = {Huang, Bernard},
-  title     = {The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md}
+@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,
+  author      = {Huang, Bernard},
+  title       = {The AI "Big One": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_big_one_factor_collapse_mtmm_audit",
-  "type": "article-journal",
+  "type": "report",
   "title": "The AI \"Big One\": 63.6% factor collapse and cross-instrument validity failure across 10,000 sheets",
   "author": [
     {
@@ -187,8 +190,7 @@ Huang, B. (2026). The AI "Big One": 63.6% factor collapse and cross-instrument v
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -211,4 +213,4 @@ Huang, B. (2026). The AI "Big One": 63.6% factor collapse and cross-instrument v
 [Study 19 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Crystalline vs. Fluid AI Minds (Entropy) →](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -5,7 +5,7 @@ role: "chief-of-staff"
 code: "COS"
 name: "Chief of Staff"
 group: "product-ops"
-taxonomy_rank: 18
+taxonomy_rank: 22
 taxonomy_score: 87
 canonical_url: https://agent-tune.com/library/roles/chief-of-staff
 raw_url: https://agent-tune.com/library/roles/chief-of-staff.md

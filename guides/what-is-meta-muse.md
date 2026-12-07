@@ -4,7 +4,7 @@ Guide · Meta Muse
 
 # What is Meta Muse? How it works, plans, and the three files.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/what-is-meta-muse.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/what-is-meta-muse.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Meta Muse (muse.ai and iOS/Android) is Meta's standalone personal AI agent with its own cloud workspace, Connectors, scheduled Tasks, Side Chats, and three editable Markdown files: Soul.md (communication style), Identity.md (name, avatar, and voice), and Memory.md (saved facts). Plans are Free ($0), Power ($20/month), and Maximum ($100/month).
 

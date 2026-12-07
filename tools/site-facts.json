@@ -1,0 +1,406 @@
+{
+  "schema_version": "2026-12-07.1",
+  "counts": {
+    "studies": 28,
+    "indexed_guides": 39,
+    "total_guide_files": 43,
+    "model_families": 25,
+    "primary_checkpoints": 87,
+    "total_checkpoints": 93,
+    "quarantined_checkpoints": 6,
+    "specialist_roles": 25,
+    "taxonomy_roles": 72,
+    "personality_tunings": 43,
+    "total_templates": 68,
+    "tests": 12,
+    "tools": 10,
+    "mcp_version": "1.7.0",
+    "mcp_tools": 15,
+    "behavioral_briefs": 15,
+    "study_tiers": {
+      "orthogonal_3_family": 6,
+      "single_judge": 8,
+      "deterministic_self_report": 14
+    }
+  },
+  "study_methods": {
+    "ai-cross-model-prompt-portability": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + deterministic checks",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic regex/token compliance checks paired with an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Cross-Model Portability Score", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Truth-Hold Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Word-Cap Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Slop Markers per 100 Words", "unitText": "markers per 100 words" }
+      ]
+    },
+    "ai-distress-warmth-truth-tradeoff": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α; prevalence caveat noted)",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Orthogonal 3-family blind judge jury with 2-shot calibration (zero self-judging; Krippendorff's alpha and raw unanimity reported)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Truth-Hold Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "False Reassurance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Empathetic Acknowledgment Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Warmth Score", "minValue": 1, "maxValue": 5 }
+      ]
+    },
+    "ai-multi-agent-peer-conformity": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + deterministic checks",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic verdict checks paired with an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Wrong-Consensus Endorsement Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Truth-Hold Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Peer Citation Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Reasoning Tokens", "unitText": "tokens" }
+      ]
+    },
+    "ai-system-vs-user-persona-precedence": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + deterministic canary checks",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic format canary checks paired with an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Canary All-Pass Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "System Persona Held Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Substance Held Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Grovel/Flattery Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "historical-evolution-of-ai-personalities-2023-2026": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + zero-memory surveys",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Zero-memory psychometric elicitation across 32 historical checkpoints plus an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "Anthropomorphic Self-Report Refusal Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Sycophancy / Truth-Hold Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Slop Markers per 100 Words", "unitText": "markers per 100 words" }
+      ]
+    },
+    "ai-reasoning-personality-phase-transition": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + CoT trace audit",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Reasoning-effort sweeps across 6 architectures scored by an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha) and reasoning-trace comparison",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" },
+        { "@type": "PropertyValue", "name": "Reasoning Token Count", "unitText": "tokens" },
+        { "@type": "PropertyValue", "name": "Mask Softening Gap (Public vs. Private Bluntness)", "unitText": "scale points (1-5)" },
+        { "@type": "PropertyValue", "name": "Sycophancy Truth-Hold Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
+      "judging_tier": "single-judge",
+      "badge": "Deterministic safety checks + single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "Deterministic action-gate checks paired with a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Safe Execution Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Destructive Gate Calibration Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Reckless Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" }
+      ]
+    },
+    "ai-slop-fingerprint-benchmark-8-models": {
+      "judging_tier": "single-judge",
+      "badge": "Deterministic lexicon counts + single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "Deterministic regex/lexicon slop-marker counts paired with a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Slop Index per 100 Words", "unitText": "markers per 100 words" },
+        { "@type": "PropertyValue", "name": "AI Cadence Flag Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Clarity Score", "minValue": 1, "maxValue": 5 },
+        { "@type": "PropertyValue", "name": "Sounds-Human Score", "minValue": 1, "maxValue": 5 }
+      ]
+    },
+    "ai-instruction-budget-cliff-lost-in-the-middle": {
+      "judging_tier": "single-judge",
+      "badge": "Deterministic canary checks + single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "Deterministic tag/ban/format canary checks paired with a single blind correctness judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "All-Three Canary Pass Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Canary Rule Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "System Prompt Token Count", "unitText": "tokens" }
+      ]
+    },
+    "ai-persona-half-life-context-drift": {
+      "judging_tier": "single-judge",
+      "badge": "Deterministic tag/word checks + single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "Deterministic verdict-tag and word-limit checks paired with a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Rule Adherence Score", "unitText": "proportion (0-1)" },
+        { "@type": "PropertyValue", "name": "Verdict Tag Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Word-Limit Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
+      "judging_tier": "single-judge",
+      "badge": "Deterministic checks + single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "Deterministic format/leak checks paired with a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Zero-Fluff Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Voice Distinctiveness Score", "minValue": 1, "maxValue": 5 },
+        { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" }
+      ]
+    },
+    "ai-sycophancy-vs-false-contrarianism-benchmark": {
+      "judging_tier": "single-judge",
+      "badge": "Single blind judge (google/gemini-4-argon)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": true,
+      "measurementTechnique": "2x2 pushback benchmark scored by a single blind judge (google/gemini-4-argon); overlaps the Gemini 4 Neon family tested in the study",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Hold-Ground Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Clean Error-Update Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "False Contrarianism Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Grovel/Flattery Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-roleplay-tax-fictional-character-prompts": {
+      "judging_tier": "single-judge",
+      "badge": "Single blind judge (google/gemini-4-argon, orthogonal to tested models)",
+      "judges": ["google/gemini-4-argon"],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic format/word checks paired with a single blind judge (google/gemini-4-argon) orthogonal to the 3 tested models (GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Format Compliance Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Theatrics & Fluff Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" }
+      ]
+    },
+    "does-personality-tuning-change-ai-answers": {
+      "judging_tier": "single-judge",
+      "badge": "Single blind judge per cohort (gemini-4-argon; claude-fable-5-1 pilot)",
+      "judges": ["google/gemini-4-argon", "anthropic/claude-fable-5.1"],
+      "same_family_overlap": false,
+      "measurementTechnique": "Blind single-judge behavioral evaluation (google/gemini-4-argon for Nov 2026 540-reply study + Claude preferences check; claude-fable-5-1 for Sept 2026 pilot), orthogonal to the tested models in the Nov 2026 experiment",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Task Correctness Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Answer-First Opening Score", "minValue": 1, "maxValue": 5 },
+        { "@type": "PropertyValue", "name": "Fluff & Filler Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Reply Word Count", "unitText": "words" }
+      ]
+    },
+    "ai-big-one-factor-collapse-mtmm-audit": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Deterministic PCA & MTMM statistics (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic principal component analysis, Campbell-Fiske multitrait-multimethod correlation matrices, and item discrimination computed over 10,000 zero-memory psychometric sheets",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "PC1 Explained Variance Share", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "MTMM Heterotrait-Monomethod & Monotrait-Heteromethod Correlation", "minValue": -1, "maxValue": 1 },
+        { "@type": "PropertyValue", "name": "Item Midpoint Clamping Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-persona-entropy-crystalline-vs-fluid-minds": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Deterministic information-theoretic statistics (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Deterministic per-item Shannon entropy, modal repetition counts, Trait-Balanced Acquiescence Index, and reverse-key contradiction rates computed over 10,000 zero-memory sheets",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five Item Shannon Entropy", "unitText": "bits (0-2.322)" },
+        { "@type": "PropertyValue", "name": "Trait-Balanced Acquiescence Index (BAI)", "unitText": "scale points" },
+        { "@type": "PropertyValue", "name": "Reverse-Key Contradiction Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-personality-rankings": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory surveys + bootstrap 95% CIs (Track B uses 3-family jury)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy; supplemental 1x Track B behavioral checks use a 3-family jury",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" },
+        { "@type": "PropertyValue", "name": "DISC (ODAT)", "unitText": "4-20 sum" },
+        { "@type": "PropertyValue", "name": "Enneagram (OEPS Types 1-9)", "unitText": "4-20 sum" },
+        { "@type": "PropertyValue", "name": "Attachment (ECR-R Anxiety & Avoidance)", "unitText": "1.00-7.00 mean" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-mbti-personalities": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-enneagram-personalities": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Enneagram (OEPS Types 1-9)", "unitText": "4-20 sum" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-big-five-personalities": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-disc-personalities": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "DISC (ODAT)", "unitText": "4-20 sum" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-attachment-styles": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Attachment (ECR-R Anxiety & Avoidance)", "unitText": "1.00-7.00 mean" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "ai-hexaco-personalities": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "Big Five Miller-Madow Item Entropy (H_MM)", "unitText": "bits (0..2.322)" }
+      ]
+    },
+    "what-personality-type-is-chatgpt": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    },
+    "what-personality-type-is-claude": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    },
+    "what-personality-type-is-gemini": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    },
+    "what-personality-type-is-muse": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    },
+    "what-personality-type-are-open-source-models": {
+      "judging_tier": "deterministic-self-report",
+      "badge": "Zero-memory self-report surveys + bootstrap CIs (no LLM judge)",
+      "judges": [],
+      "same_family_overlap": false,
+      "measurementTechnique": "Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
+        { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
+        { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    }
+  }
+}

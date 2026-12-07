@@ -6,7 +6,7 @@ About AgentTune · Open AI Psychology & Preferences
 
 Created by Bernard Huang · MIT-licensed library & open datasets
 
-**In brief:** AgentTune is an independent open-source project built by [Bernard Huang](https://github.com/bernardjhuang). We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
+**In brief:** AgentTune is an independent open-source project built by [Bernard Huang](https://agent-tune.com/about/bernard-huang). We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
 
 ## Who builds AgentTune
 
@@ -18,7 +18,7 @@ Find the source repositories on GitHub ([bernardjhuang/agenttune](https://github
 
 - **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 28 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
 
-- **Orthogonal 3-family blind judging:** Task benchmarks pair deterministic regex/token checks with three separate model families acting as blind judges (reporting Krippendorff&rsquo;s &alpha;) so no lab grades its own outputs.
+- **Disclosed evaluation tiers:** Across our 28 studies, 6 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.
 
 - **Limits shown alongside headlines:** Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.
 

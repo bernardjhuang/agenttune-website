@@ -5,7 +5,7 @@ role: "red-team-critic"
 code: "RED"
 name: "Red-Team Critic"
 group: "strategy-governance"
-taxonomy_rank: 11
+taxonomy_rank: 10
 taxonomy_score: 92
 canonical_url: https://agent-tune.com/library/roles/red-team-critic
 raw_url: https://agent-tune.com/library/roles/red-team-critic.md

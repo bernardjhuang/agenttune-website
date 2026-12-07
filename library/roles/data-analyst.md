@@ -5,7 +5,7 @@ role: "data-analyst"
 code: "DA"
 name: "Data Analyst"
 group: "infra-data"
-taxonomy_rank: 9
+taxonomy_rank: 8
 taxonomy_score: 92
 canonical_url: https://agent-tune.com/library/roles/data-analyst
 raw_url: https://agent-tune.com/library/roles/data-analyst.md

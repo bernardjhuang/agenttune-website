@@ -5,7 +5,7 @@ role: "qa-test-engineer"
 code: "QA"
 name: "QA & Test Engineer"
 group: "engineering"
-taxonomy_rank: 16
+taxonomy_rank: 17
 taxonomy_score: 90
 canonical_url: https://agent-tune.com/library/roles/qa-test-engineer
 raw_url: https://agent-tune.com/library/roles/qa-test-engineer.md

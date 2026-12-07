@@ -4,7 +4,9 @@ Research · November & September 2026
 
 # Does personality tuning change AI answers?
 
-By Bernard Huang · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 23, 2026 · [Markdown (.md)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Single blind judge per cohort (gemini-4-argon; claude-fable-5-1 pilot)
 
 We tested 20 everyday tasks across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (540 blind-judged replies in Nov 2026) plus our archived 60-reply September pilot on Claude Opus 5.5.
 
@@ -158,26 +160,25 @@ You can reproduce the published summaries with the downloadable Node script and 
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 ```
 
 ```
-@article{huang2026_does_personality_tuning_change_ai_answers,
-  author    = {Huang, Bernard},
-  title     = {Does personality tuning change AI answers?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-23},
-  url       = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md}
+@techreport{huang2026_does_personality_tuning_change_ai_answers,
+  author      = {Huang, Bernard},
+  title       = {Does personality tuning change AI answers?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-23},
+  url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_does_personality_tuning_change_ai_answers",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does personality tuning change AI answers?",
   "author": [
     {
@@ -185,8 +186,7 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Empirica
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -209,4 +209,4 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Empirica
 [Study 28 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [All 28 Studies →](https://agent-tune.com/research)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -2,7 +2,7 @@
   "slug": "openrouter-open-source-system-prompt-templates",
   "published": "2026-11-23",
   "updated": "2026-12-03",
-  "title": "20 OpenRouter & Open-Source System Prompt Templates (+ Ollama)",
+  "title": "20 OpenRouter & Open-Weight Prompt Templates | AgentTune",
   "h1": "OpenRouter and open-source AI system prompt templates.",
   "dek": "Model-calibrated system prompts, OpenRouter API JSON configs, and Ollama Modelfiles for DeepSeek V4, Qwen 4, Llama 4, Mistral, GLM-5.3, Gemma 4 & Kimi.",
   "description": "20 OpenRouter and Ollama system prompt templates calibrated to n=100 benchmarks across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.",

@@ -4,7 +4,7 @@ Directory · Templates
 
 # AI personality and system prompt templates.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-personality-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/ai-personality-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or 85/15 character & coaching templates.
 

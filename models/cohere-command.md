@@ -4,7 +4,7 @@ Model Personality Profile · Cohere
 
 # Cohere Command personality: near-total neutral midpoint abstention.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/cohere-command.md) · [JSON](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/cohere-command.md) · [JSON](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was quarantined after 142 malformed-JSON and refusal errors left only 4 valid runs.
 
@@ -542,13 +542,13 @@ Huang, B. (2026). Cohere Command personality: near-total neutral midpoint absten
 
 ```
 @misc{huang2026_model_cohere_command,
-  author  = {Huang, Bernard},
-  title   = {Cohere Command personality: near-total neutral midpoint abstention},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/cohere-command},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/cohere-command.md}
+  author      = {Huang, Bernard},
+  title       = {Cohere Command personality: near-total neutral midpoint abstention},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/cohere-command},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/cohere-command.md}
 }
 ```
 
@@ -564,7 +564,7 @@ Huang, B. (2026). Cohere Command personality: near-total neutral midpoint absten
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

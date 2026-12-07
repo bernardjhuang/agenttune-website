@@ -4,7 +4,7 @@ Guide & Picker · Gemini Live
 
 # Google Gemini Live voices: full voice list, setup, and sync fix.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open the Gemini app → Profile → Settings → Gemini's voice (or the three-dot menu inside an active Live call) to pick from 10 voices spanning female, male, and British registers. Save permanent brevity and tone rules under Settings & help → Personal Intelligence → Instructions for Gemini.
 

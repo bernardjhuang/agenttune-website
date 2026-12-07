@@ -45,7 +45,11 @@ test('MCP bounds even unadvertised bodies, handles notifications and validates H
   assert.equal((await call(rpc('ping'),{headers:{'mcp-protocol-version':'unknown'}})).status,400);
   const n=await call({jsonrpc:'2.0',method:'notifications/initialized'});assert.equal(n.status,202);assert.equal(await n.text(),'');
   assert.equal((await call({jsonrpc:'2.0',id:0,result:{}})).status,202);
-  const g=await call(null,{method:'GET'});assert.equal(g.status,405);assert.equal(g.headers.get('allow'),'POST, OPTIONS');
+  const g=await call(null,{method:'GET'});assert.equal(g.status,200);assert.match(g.headers.get('content-type'),/text\/html/);
+  assert.match(g.headers.get('vary'),/Accept/);
+  const gMd=await call(null,{method:'GET',headers:{accept:'text/markdown'}});assert.equal(gMd.status,200);assert.match(gMd.headers.get('content-type'),/text\/markdown/);
+  assert.match(await gMd.text(),/15 Read-Only/);
+  const p=await call(null,{method:'PUT'});assert.equal(p.status,405);assert.equal(p.headers.get('allow'),'GET, POST, OPTIONS');
   assert.equal(g.headers.get('cache-control'),'no-store');
 });
 test('MCP allows trusted browser origins and backend clients, rejects untrusted and malformed origins',async()=>{
@@ -94,8 +98,9 @@ test('MCP 1.7.0 tools check/convert/build instructions, query roles & pods, quer
   assert.equal(init.result.serverInfo.version,'1.7.0');
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
-  const get405=await (await call(null,{method:'GET'})).text();
-  assert.doesNotMatch(get405,/specimen_00|permission_to_overwrite/);
+  const getInfo=await (await call(null,{method:'GET'})).text();
+  assert.doesNotMatch(getInfo,/specimen_00|permission_to_overwrite/);
+  assert.match(getInfo,/15 Read-Only Tools/);
 
   const tools=(await (await call(rpc('tools/list'))).json()).result.tools;
   assert.ok(!tools.some(t=>['memoryRows','classify','redact'].includes(t.name)));

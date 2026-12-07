@@ -4,7 +4,7 @@ Guide · ChatGPT
 
 # ChatGPT custom instructions for every MBTI personality type.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open ChatGPT Settings → Personalization → Custom Instructions and paste your MBTI block into the second box ('How would you like ChatGPT to respond?'). Every block below (INTJ through ESFP) fits well under the 1,500-character limit and works best when paired with 1–2 lines about your role in Box 1.
 

@@ -119,7 +119,7 @@
       "#at-consent button{font:inherit;font-size:13px;padding:7px 14px;border-radius:7px;cursor:pointer}" +
       "#at-consent .at-allow{background:var(--ink,#2a2a26);color:var(--bg,#f6f3ef);border:1px solid var(--ink,#2a2a26)}" +
       "#at-consent .at-decline{background:transparent;color:inherit;border:1px solid var(--border,#ddd6cb)}" +
-      "@media (max-width:480px){#at-consent{left:12px;right:12px;bottom:12px;max-width:none}}";
+      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:10px 12px;font-size:12.5px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}#at-consent p{margin:0;flex:1 1 180px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:32px}}";
     document.head.appendChild(style);
   }
 
