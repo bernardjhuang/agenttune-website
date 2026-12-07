@@ -61,13 +61,22 @@ const GROUPS = [
   }
 ];
 
+const sortedTaxonomy = [...TAXONOMY.roles].sort(
+  (a, b) => b.total - a.total || a.name.localeCompare(b.name)
+);
+const TAXONOMY_RANK = Object.fromEntries(sortedTaxonomy.map((r, i) => [r.slug, i + 1]));
+
 const ROLES = [
   ...engineering,
   ...infraData,
   ...productOps,
   ...growthRevenue,
   ...strategyGov
-];
+].map((r) => {
+  const rank = TAXONOMY_RANK[r.slug];
+  if (!rank) throw new Error(`Specialist role missing from taxonomy.json: ${r.slug}`);
+  return { ...r, rank };
+});
 
 const BLUEPRINTS = [
   {
@@ -76,7 +85,7 @@ const BLUEPRINTS = [
     useCase: "Feature delivery in Claude Code, Codex CLI, or Cursor with separated build and verify seats.",
     flow: "Product Manager -> Backend + Frontend Engineers -> Code Reviewer + QA Engineer",
     seats: ["product-manager", "backend-engineer", "frontend-engineer", "code-reviewer", "qa-test-engineer"],
-    researchNote: "Separates authorship from read-only verification and stays under the 12-rule budget cliff per seat."
+    researchNote: "Separates authorship from read-only verification and stays inside a compact 5–15 rule budget per seat."
   },
   {
     id: "high-assurance-infra-pod",

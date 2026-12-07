@@ -26,11 +26,11 @@ Start with a 1–3 minute AI-native quiz to match your style against [25 tested 
 
 ## Take the exact same six surveys we ran across 25 AI families.
 
-[Six factors · 7 min · Public domain · HEXACO-60 (IPIP) · Honesty-Humility + 5 traits · 24 facets · Adds Honesty-Humility (sincerity, modesty, anti-flattery) on a 1.00–5.00 scale. Compares live against 25 tested AI model families. · Take the HEXACO-60 test →](https://agent-tune.com/tests/hexaco)
+[Six factors · 7 min · Public domain · IPIP-HEXACO (60-Item) · Honesty-Humility + 5 traits · 24 facets · Adds Honesty-Humility (sincerity, modesty, anti-flattery) on a 1.00–5.00 scale using public-domain IPIP items. Compares live against 25 AI families. · Take the IPIP-HEXACO test →](https://agent-tune.com/tests/hexaco)
 
 [Work style · 3 min · DISC tuning · Workplace style · 4 templates · Fastest psychometric test (16 questions, ODAT). Best for decision speed, brevity, blends & team workflow habits. · Take the DISC test →](https://agent-tune.com/tests/disc)
 
-[Communication · 5 min · MBTI tuning · Communication style · 16 templates · Best for big-picture vs. step-by-step explanations and logic vs. people focus. 32 word-pair items (OEJTS 1.2) with tie preservation. · Take the MBTI test →](https://agent-tune.com/tests/mbti)
+[Communication · 5 min · 16-Type (MBTI-Style) · Communication style · 16 templates · Best for big-picture vs. step-by-step explanations and logic vs. people focus. 32 word-pair items (OEJTS 1.2) with tie preservation. · Take the 16-type test →](https://agent-tune.com/tests/mbti)
 
 [Motivation · 5 min · Enneagram tuning · Core motivation · 9 templates · Tunes how directly your AI challenges weak assumptions or frames critique. 36 items (OEPS), returns Type 1–9, wing & exact ties. · Take the Enneagram test →](https://agent-tune.com/tests/enneagram)
 
@@ -58,9 +58,9 @@ Which test to pick
 | [Coding Agent Style Quiz](https://agent-tune.com/tests/coding-agent-style) | Autonomy & Rules Builder (MIT) | 10 scenarios · ~2 min | Compiling a lean ≤15-rule `CLAUDE.md`, `AGENTS.md`, or Cursor `.mdc` |
 | [Pushback & Conflict Style](https://agent-tune.com/tests/pushback-conflict-style) | Calibrated Candor Matcher (MIT) | 5 items · ~1 min | Anti-sycophancy pushback + optional 85/15 voice without false contrarianism |
 | [AI Slop & Sycophancy Challenge](https://agent-tune.com/tests/ai-slop-sycophancy-challenge) | Wave 1–4 Benchmark Quiz (MIT) | 8 rounds · ~3 min | Testing prompt instincts against empirical studies + copying tailored fix rules |
-| [HEXACO-60](https://agent-tune.com/tests/hexaco) | IPIP-HEXACO-60 (Public domain) | 60 items · ~7 min | Honesty-Humility + 5 traits (24 facets) compared against 25 AI families |
+| [IPIP-HEXACO (60)](https://agent-tune.com/tests/hexaco) | IPIP-HEXACO (Public domain) | 60 items · ~7 min | Honesty-Humility + 5 traits (24 facets) compared against 25 AI families |
 | [DISC](https://agent-tune.com/tests/disc) | ODAT adaptation | 16 items · ~3 min | Decision pacing, directness & team workflow rules ([DISC Atlas](https://agent-tune.com/research/ai-disc-personalities)) |
-| [MBTI](https://agent-tune.com/tests/mbti) | OEJTS 1.2 adaptation | 32 pairs · ~5 min | Big-picture vs. step-by-step explanations ([MBTI Atlas](https://agent-tune.com/research/ai-mbti-personalities)) |
+| [16-Type (MBTI-style)](https://agent-tune.com/tests/mbti) | OEJTS 1.2 adaptation | 32 pairs · ~5 min | Big-picture vs. step-by-step explanations ([MBTI Atlas](https://agent-tune.com/research/ai-mbti-personalities)) |
 | [Enneagram](https://agent-tune.com/tests/enneagram) | OEPS-36 adaptation | 36 items · ~5 min | Feedback framing & pushback tolerance ([Enneagram guide](https://agent-tune.com/guides/enneagram-ai-prompts)) |
 | [Big Five](https://agent-tune.com/tests/big-five) | IPIP-50 (Public domain) | 50 items · ~7 min | Continuous trait nuance without hard type labels ([Big Five Atlas](https://agent-tune.com/research/ai-big-five-personalities)) |
 | [Attachment](https://agent-tune.com/tests/attachment) | ECR-R adaptation | 36 items · ~5 min | Critique cushioning & reassurance cadence ([Attachment Atlas](https://agent-tune.com/research/ai-attachment-styles)) |

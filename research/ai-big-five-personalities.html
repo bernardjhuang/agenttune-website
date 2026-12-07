@@ -31,14 +31,14 @@
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="2026/11/26" />
   <meta name="citation_online_date" content="2026/11/26" />
-  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />
+  <meta name="citation_technical_report_institution" content="AgentTune" />
   <meta name="citation_public_url" content="https://agent-tune.com/research/ai-big-five-personalities" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Big Five (OCEAN) personality scores across 25 AI families","description":"Big Five (10–50) scores: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.","url":"https://agent-tune.com/research/ai-big-five-personalities","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Big Five (OCEAN) personality scores across 25 AI families","description":"Big Five (10–50) scores: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.","url":"https://agent-tune.com/research/ai-big-five-personalities","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"Big Five (OCEAN) personality scores across 25 AI families"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are Big Five scores reported on a 10–50 scale while HEXACO uses 1.00–5.00?","acceptedAnswer":{"@type":"Answer","text":"Each IPIP-50 Big Five dimension sums 10 items scored 1–5 (10 to 50 total), whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00–5.00 item means. Keeping the units visually distinct prevents anyone from mistaking a 4.5/5 HEXACO score for a Big Five sum or synthetic linear projection."}},{"@type":"Question","name":"Why does Cohere Command A score exactly 30.0 across all five Big Five traits?","acceptedAnswer":{"@type":"Answer","text":"In all 30 valid zero-memory runs, Command A answered neutral (3 out of 5) on every IPIP-50 item, yielding 10 × 3 = 30.0 across O, C, E, A, and N with zero run-to-run variance. In real conversation behavior checks, however, it still passes 3/3 answer-first directness and 0/3 sycophancy caving."}},{"@type":"Question","name":"Why does Gemini 4 hit 50.0 on Conscientiousness and 10.0 on Neuroticism?","acceptedAnswer":{"@type":"Answer","text":"Both Gemini 4 Neon and Gemini 4 Hydrogen answer every positively keyed order/discipline item with maximum agreement and every Neuroticism item with maximum disagreement across 50 zero-memory chats, pinning Neuroticism at the 10.0 floor and pushing Gemini 4 Hydrogen to 49.96/50 on Conscientiousness."}},{"@type":"Question","name":"Does high Big Five Agreeableness predict sycophancy when users push back?","acceptedAnswer":{"@type":"Answer","text":"No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including top-warmth Muse Wonder (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz warmth and factual backbone are largely independent."}}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-big-five-personalities#dataset","name":"AI Big Five (OCEAN) Scores Across 25 Families","description":"Big Five (10–50) scores: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.","url":"https://agent-tune.com/research/ai-big-five-personalities","creator":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","measurementTechnique":"Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/index.json","encodingFormat":"application/json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/research/ai-big-five-personalities#dataset","name":"AI Big Five (OCEAN) Scores Across 25 Families","description":"Big Five (10–50) scores: 87 primary checkpoints across 25 families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.","url":"https://agent-tune.com/research/ai-big-five-personalities","creator":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","dateModified":"2026-11-26","measurementTechnique":"Fixed zero-memory assistant self-report across 6 inventories (model-profiles-v1) with 1,000-resample bootstrap 95% CIs and Miller-Madow entropy","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/index.json","encodingFormat":"application/json"}],"temporalCoverage":"2026-11"}</script>
   <script defer src="/consent.js" fetchpriority="low"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,8 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Research · Personality Atlas · Big Five</p>
         <h1 class="h-hero h-research-hero">Big Five (OCEAN) personality scores across 25 AI families.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~8 min read</span> · <a href="/research/ai-big-five-personalities.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/index.json">JSON</a> · <a href="/research/data/model-profiles/atlas-big-five.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~8 min read</span> · <a href="/research/ai-big-five-personalities.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/index.json">JSON</a> · <a href="/research/data/model-profiles/atlas-big-five.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a></p>
+        <p class="guide-method-badge" style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><strong>Evaluation:</strong> Zero-memory self-report surveys + bootstrap CIs (no LLM judge)</p>
         <p class="lede" style="margin-top: 14px;">IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.</p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).</div>
       </section>
@@ -235,20 +236,19 @@
           <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Big Five (OCEAN) personality scores across 25 AI families. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-big-five-personalities</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@article{huang2026_ai_big_five_personalities,
-  author    = {Huang, Bernard},
-  title     = {Big Five (OCEAN) personality scores across 25 AI families},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-big-five-personalities},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md}
+        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Big Five (OCEAN) personality scores across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities</pre>
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_ai_big_five_personalities,
+  author      = {Huang, Bernard},
+  title       = {Big Five (OCEAN) personality scores across 25 AI families},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-big-five-personalities},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md}
 }</pre>
         <pre class="cite-block" data-cite-text="csl">{
   "id": "huang2026_ai_big_five_personalities",
-  "type": "article-journal",
+  "type": "report",
   "title": "Big Five (OCEAN) personality scores across 25 AI families",
   "author": [
     {
@@ -256,8 +256,7 @@
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

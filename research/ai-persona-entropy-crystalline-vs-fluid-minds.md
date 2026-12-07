@@ -4,7 +4,9 @@ Psychometric Forensics · November 2026 · 10,000 Sheets
 
 # Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Deterministic information-theoretic statistics (no LLM judge)
 
 Average scores hide a huge split in how steady AI models are from chat to chat: proprietary models give almost identical answers every run (Claude Fable 5.2 averages just 0.054 bits of spread with 2/100 unique DISC sheets), while DeepSeek V4 Pro varies across 1.499 bits.
 
@@ -137,26 +139,25 @@ Mistral Large 2512 responds to the romantic-partner Attachment items with an ide
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Huang, B. (2026). Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 ```
 
 ```
-@article{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,
-  author    = {Huang, Bernard},
-  title     = {Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md}
+@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,
+  author      = {Huang, Bernard},
+  title       = {Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
-  "type": "article-journal",
+  "type": "report",
   "title": "Crystalline vs. fluid AI minds: a 27.7× persona entropy divide across 20 models",
   "author": [
     {
@@ -164,8 +165,7 @@ Huang, B. (2026). Crystalline vs. fluid AI minds: a 27.7× persona entropy divid
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -188,4 +188,4 @@ Huang, B. (2026). Crystalline vs. fluid AI minds: a 27.7× persona entropy divid
 [Study 20 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Instruction Budget Cliff (5–75 Rules) →](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

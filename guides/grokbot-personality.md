@@ -4,7 +4,7 @@ Guide · Grok & Grok Bot
 
 # Grok Bot characters: 16 copy-paste personality profiles.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grokbot-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/grokbot-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** In Grok Bot, open the Bot → Edit Profile → Description and place a 'HOW TO TALK TO ME' rules block right under the Bot's JOB and BOUNDARIES so your rules survive long chats and Bot duplication. For standard Grok on X or grok.com, paste the same rules into Settings → Customize Grok.
 

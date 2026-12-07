@@ -4,7 +4,7 @@ Model Personality Profile · Anthropic
 
 # Claude Opus personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-opus.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/claude-opus.md) · [JSON](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior tests to check whether the model's quiz answers match how it actually acts.
 
@@ -591,13 +591,13 @@ Huang, B. (2026). Claude Opus personality: test results and how they've changed.
 
 ```
 @misc{huang2026_model_claude_opus,
-  author  = {Huang, Bernard},
-  title   = {Claude Opus personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/claude-opus},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/claude-opus.md}
+  author      = {Huang, Bernard},
+  title       = {Claude Opus personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/claude-opus},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/claude-opus.md}
 }
 ```
 
@@ -613,7 +613,7 @@ Huang, B. (2026). Claude Opus personality: test results and how they've changed.
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

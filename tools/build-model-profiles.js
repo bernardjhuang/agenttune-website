@@ -1122,7 +1122,12 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
       name: `${dataset.name} Psychometric & Behavioral Profile Dataset`,
       description: `Assistant self-report defaults under fixed zero-memory elicitation for ${dataset.name} (${cp.checkpoint_id}, n=${cp.n_valid}, ${cp.crystallinity_tier} tier). Includes 10-50 Big Five sums and 1-5 IPIP-HEXACO proxy means.`,
       url: `${SITE}${route}`,
-      creator: { '@type': 'Person', name: 'Bernard Huang', url: 'https://github.com/bernardjhuang' },
+      creator: {
+        '@type': 'Person',
+        name: 'Bernard Huang',
+        url: `${SITE}/about/bernard-huang`,
+        sameAs: ['https://github.com/bernardjhuang', 'https://x.com/bernardjhuang']
+      },
       license: 'https://opensource.org/license/mit',
       isAccessibleForFree: true,
       datePublished: spec.published || '2026-11-26',
@@ -1271,14 +1276,14 @@ function buildModelsHub(items, fixtureMode) {
 
   const hubTitle = 'AI Model Personality Profiles (25 Families) | AgentTune';
   const hubDesc = 'Compare personality test results across 25 AI model families (87 primary checkpoints, 93 tested): 10-50 Big Five, 1-5 IPIP-HEXACO, consistency, and tuning tips.';
-  const hubApa = `Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune Empirical AI Psychology Monographs. ${SITE}/models/`;
-  const hubBibtex = `@dataset{huang2026_model_profiles,\n  author    = {Huang, Bernard},\n  title     = {AgentTune AI Model Personality Profiles (25 Families)},\n  publisher = {AgentTune AI Psychology Press},\n  year      = {2026},\n  url       = {${SITE}/models/},\n  note      = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at ${SITE}/research/data/model-profiles/index.json}\n}`;
+  const hubApa = `Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. ${SITE}/models/`;
+  const hubBibtex = `@dataset{huang2026_model_profiles,\n  author      = {Huang, Bernard},\n  title       = {AgentTune AI Model Personality Profiles (25 Families)},\n  institution = {AgentTune},\n  year        = {2026},\n  url         = {${SITE}/models/},\n  note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at ${SITE}/research/data/model-profiles/index.json}\n}`;
   const hubCsl = JSON.stringify({
     id: 'huang2026_model_profiles',
     type: 'dataset',
     title: 'AgentTune AI Model Personality Profiles (25 Families)',
     author: [{ family: 'Huang', given: 'Bernard' }],
-    publisher: 'AgentTune AI Psychology Press',
+    publisher: 'AgentTune',
     issued: { 'date-parts': [[2026, 11, 26]] },
     URL: `${SITE}/models/`
   }, null, 2);

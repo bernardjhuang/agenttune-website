@@ -4,7 +4,7 @@ Model Personality Profile · Google
 
 # Gemini Pro & Neon personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gemini-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/gemini-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see whether quiz answers match how each version replies.
 
@@ -592,13 +592,13 @@ Huang, B. (2026). Gemini Pro & Neon personality: test results and how they've ch
 
 ```
 @misc{huang2026_model_gemini_pro,
-  author  = {Huang, Bernard},
-  title   = {Gemini Pro & Neon personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/gemini-pro},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/gemini-pro.md}
+  author      = {Huang, Bernard},
+  title       = {Gemini Pro & Neon personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/gemini-pro},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/gemini-pro.md}
 }
 ```
 
@@ -614,7 +614,7 @@ Huang, B. (2026). Gemini Pro & Neon personality: test results and how they've ch
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

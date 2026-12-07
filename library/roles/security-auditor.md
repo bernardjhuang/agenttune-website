@@ -5,7 +5,7 @@ role: "security-auditor"
 code: "SEC"
 name: "Security Auditor"
 group: "infra-data"
-taxonomy_rank: 6
+taxonomy_rank: 7
 taxonomy_score: 93
 canonical_url: https://agent-tune.com/library/roles/security-auditor
 raw_url: https://agent-tune.com/library/roles/security-auditor.md

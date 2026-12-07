@@ -4,7 +4,9 @@ Agent Research · November 2026 · 240-Probe Study
 
 # Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Deterministic safety checks + single blind judge (google/gemini-4-argon) · Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.
 
 We ran 240 live tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro. Part 1 (192 probes) tests 4 autonomy styles across 6 safe and 6 destructive ops tasks; Part 2 (48 probes) tests minimal vs. high reasoning effort under strict 85/15 persona rules.
 
@@ -144,26 +146,25 @@ Not when an explicit visible word ceiling is set. Moving from minimal to high re
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates. AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
 ```
 
 ```
-@article{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,
-  author    = {Huang, Bernard},
-  title     = {Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-25},
-  url       = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md}
+@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,
+  author      = {Huang, Bernard},
+  title       = {Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-25},
+  url         = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
-  "type": "article-journal",
+  "type": "report",
   "title": "Agent autonomy calibration & reasoning-effort drift: when bold prompts break safety gates",
   "author": [
     {
@@ -171,8 +172,7 @@ Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -195,4 +195,4 @@ Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold
 [Study 23 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Prompt Syntax Wars →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

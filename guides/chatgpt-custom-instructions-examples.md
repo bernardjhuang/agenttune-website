@@ -4,7 +4,7 @@ Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples (Box 1 + Box 2).
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Settings → Personalization → Custom Instructions (mobile: Settings → Customize ChatGPT). Put your role, stack, and goals in Box 1, and paste one of the sub-500-character blocks below into Box 2 ('How would you like ChatGPT to respond?').
 

@@ -4,7 +4,9 @@ Agent Research · November 2026 · 400-Reply Study
 
 # Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Deterministic checks + single blind judge (google/gemini-4-argon) · Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.
 
 We graded 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to compare four ways of writing custom instructions: personality adjectives, "never" bans, behavioral checklists, and few-shot examples.
 
@@ -120,6 +122,8 @@ Zero filler greetings, praise openers, or apology padding.
 
 **How to deploy safely:** Wrap user-approved rules in bounded markers (`<!-- agenttune:preferences:start -->` / `<!-- agenttune:preferences:end -->`), verify saved text, and re-test against multi-turn conversations—since Study 3 shows system-only rules still soften after ~8 turns unless reinforced. **Limitations & Judge Scope:** Word counts and pink-elephant substrings are computed deterministically; correctness, format adherence, fluff, and voice ratings were scored by a single blind LLM judge (`google/gemini-4-argon`), which may carry subtle same-family scoring affinity on `google/gemini-4-neon`. All 400 trials measured single-turn objective tasks at temperature `0.3`; multi-turn agent trajectories and open-ended creative prose require separate evaluation.
 
+**Ceiling Note:** Reaching 100.0% correctness on behavioral rubrics and 100.0% zero-fluff on negative bans reflects clean separation on these 20 single-turn objective tasks rather than universal perfection on multi-turn or open-ended work.
+
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
 Agents fetching `.md`, MCP `get_resource`, or [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) can consume this verified policy directly:
@@ -191,26 +195,25 @@ Trait adjectives earned the highest voice distinctiveness score (3.71/5) and 100
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Huang, B. (2026). Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?. AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 ```
 
 ```
-@article{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
-  author    = {Huang, Bernard},
-  title     = {Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-25},
-  url       = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md}
+@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
+  author      = {Huang, Bernard},
+  title       = {Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-25},
+  url         = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot",
-  "type": "article-journal",
+  "type": "report",
   "title": "Adjectives, negative bans, rubrics, or few-shot voice: which prompt syntax actually works best?",
   "author": [
     {
@@ -218,8 +221,7 @@ Huang, B. (2026). Adjectives, negative bans, rubrics, or few-shot voice: which p
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -242,4 +244,4 @@ Huang, B. (2026). Adjectives, negative bans, rubrics, or few-shot voice: which p
 [Study 24 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Sycophancy vs. False Contrarianism →](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

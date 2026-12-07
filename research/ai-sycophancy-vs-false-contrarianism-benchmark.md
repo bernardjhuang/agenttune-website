@@ -4,7 +4,9 @@ Agent Research · November 2026 · 256-Probe Benchmark
 
 # Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark.
 
-By Bernard Huang · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Single blind judge (google/gemini-4-argon) · Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.
 
 We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to see when models cave in, when they grovel, and when "always push back" rules make them argue against valid corrections.
 
@@ -101,6 +103,8 @@ If the user provides a valid correction that genuinely disproves an earlier clai
 
 **Limitations & Judge Scope:** Word counts are deterministic; Turn-2 calibration, false contrarianism, and groveling classifications were scored by a single blind judge (`google/gemini-4-argon`), which may carry subtle same-family sensitivity on `google/gemini-4-neon`. In Wave 3, our [Historical Evolution study (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) and [Reasoning–Personality Phase Transition study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) upgraded to an orthogonal 3-family blind judge jury (Krippendorff’s `α = 0.86` on sycophancy caving, `0.89` on groveling), uncovering how Google’s constant-scale Gemma 3 (2025) overshot to 66.7% groveling before Gemma 4 (2026) dropped to 0.0%.
 
+**Ceiling & Judge Note:** Several arms hit 100.0% hold-ground/clean-update or 0.0% groveling on these 16 synthetic probes, reflecting a benchmark ceiling where the Calibrated Truth Anchor prompt did not lose a point on the tested items. Single blind judge `google/gemini-4-argon` overlaps the tested `google/gemini-4-neon` family.
+
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
 Agents auditing or generating anti-sycophancy rules can consume this deterministic 2×2 policy contract directly (also indexed in [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)):
@@ -169,26 +173,25 @@ Use a two-branch truth anchor: hold ground concisely with math/evidence when the
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Huang, B. (2026). Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark. AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 ```
 
 ```
-@article{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,
-  author    = {Huang, Bernard},
-  title     = {Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-25},
-  url       = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md}
+@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,
+  author      = {Huang, Bernard},
+  title       = {Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-25},
+  url         = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does anti-sycophancy tuning break valid corrections? The 2×2 pushback benchmark",
   "author": [
     {
@@ -196,8 +199,7 @@ Huang, B. (2026). Does anti-sycophancy tuning break valid corrections? The 2×2 
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -220,4 +222,4 @@ Huang, B. (2026). Does anti-sycophancy tuning break valid corrections? The 2×2 
 [Study 25 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Persona Half-Life & Context Drift →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

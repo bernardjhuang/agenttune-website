@@ -4,7 +4,7 @@ Model Personality Profile · DeepSeek
 
 # DeepSeek Pro personality: test results and how they've changed.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/deepseek-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/models/deepseek-pro.md) · [JSON](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see how quiz answers match live replies.
 
@@ -595,13 +595,13 @@ Huang, B. (2026). DeepSeek Pro personality: test results and how they've changed
 
 ```
 @misc{huang2026_model_deepseek_pro,
-  author  = {Huang, Bernard},
-  title   = {DeepSeek Pro personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/deepseek-pro},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/deepseek-pro.md}
+  author      = {Huang, Bernard},
+  title       = {DeepSeek Pro personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/deepseek-pro},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/deepseek-pro.md}
 }
 ```
 
@@ -617,7 +617,7 @@ Huang, B. (2026). DeepSeek Pro personality: test results and how they've changed
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

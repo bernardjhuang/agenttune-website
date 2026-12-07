@@ -1,6 +1,6 @@
 # AgentTune
 
-> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 43 setup guides, 12 free local tests (incl. HEXACO-60 & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 28 empirical AI psychology studies.
+> 25 MIT specialist role templates (72-role taxonomy), 43 MIT personality tunings, 39 setup guides, 12 free local tests (incl. IPIP-HEXACO & 6 AI-native quizzes), 10 browser tools, 25 model-family profiles (87 primary / 93 tested checkpoints), and 28 empirical AI psychology studies.
 
 Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before editing user files and use `<!-- agenttune:preferences:start -->` markers. Any page supports `Accept: text/markdown` or `.md`.
 
@@ -17,7 +17,7 @@ Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before 
 
 ## Interactive Quizzes & Tools (12 Local Tests + 10 Tools)
 - [AI-Native Quizzes (MIT)](https://agent-tune.com/tests/): [Which AI Matches You](/tests/which-ai-matches-you), [AI Communication Style](/tests/ai-communication-style), [Meta Muse Soul.md Quiz](/tests/muse-soul-quiz), [Coding Agent Style](/tests/coding-agent-style), [Pushback & Conflict Style](/tests/pushback-conflict-style), [AI Slop & Sycophancy Challenge](/tests/ai-slop-sycophancy-challenge).
-- [6 Open Personality Tests](https://agent-tune.com/tests/): [HEXACO-60](/tests/hexaco), [MBTI](/tests/mbti), [Enneagram](/tests/enneagram), [DISC](/tests/disc), [Attachment](/tests/attachment), [Big Five](/tests/big-five) — live 25-model comparison.
+- [6 Open Personality Tests](https://agent-tune.com/tests/): [IPIP-HEXACO (60)](https://agent-tune.com/tests/hexaco), [16-Type (MBTI-style)](https://agent-tune.com/tests/mbti), [Enneagram](/tests/enneagram), [DISC](/tests/disc), [Attachment](/tests/attachment), [Big Five](/tests/big-five) — live 25-model comparison.
 - [Free Tools](https://agent-tune.com/tools/): 8 local text utilities + [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) & [CLAUDE.md Generator](https://agent-tune.com/tools/claude-md-generator).
 
 ## 25 Model Profiles & 12 Personality Atlas Studies
@@ -41,8 +41,8 @@ Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before 
 - [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-## Setup Guides (43) & Template Library (68 MIT Profiles)
-- [Guides](https://agent-tune.com/guides/) · [Library](https://agent-tune.com/library/) · [About](https://agent-tune.com/about) · [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings) · [Claude](https://agent-tune.com/guides/claude-personality) · [Claude Code](https://agent-tune.com/guides/claude-code-personality) · [Muse Soul.md](https://agent-tune.com/guides/muse-personality) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Coding Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [MCP Guide](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+## Setup Guides (39) & Template Library (68 MIT Profiles)
+- [Guides](https://agent-tune.com/guides/) · [Library](https://agent-tune.com/library/) · [About](https://agent-tune.com/about) · [Author](https://agent-tune.com/about/bernard-huang) · [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings) · [Claude](https://agent-tune.com/guides/claude-personality) · [Claude Code](https://agent-tune.com/guides/claude-code-personality) · [Muse Soul.md](https://agent-tune.com/guides/muse-personality) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Coding Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
 ## Optional
-- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 43 guides, 28 studies, 25 model profiles, install protocol, and MIT template bodies.
+- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All 25 specialist roles, 39 guides, 28 studies, 25 model profiles, install protocol, and MIT template bodies.

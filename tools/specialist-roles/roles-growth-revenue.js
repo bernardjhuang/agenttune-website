@@ -212,7 +212,7 @@ Stay within authorized growth scope, avoid doorway spam or link schemes, and fla
     shortTitle: "Customer Support",
     group: "growth-revenue",
     domain: "sales-customer-people",
-    rank: 17,
+    rank: 16,
     seoTitle: "Customer Support AI System Prompt & Triage Guide",
     metaDesc: "Copy-paste Customer Support system prompt for calm de-escalation, accurate fixes & zero false promises. Powered by AgentTune distress-warmth research.",
     blurb: "De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.",

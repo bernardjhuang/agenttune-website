@@ -4,7 +4,7 @@ Guide · Google & Gemini
 
 # How to change Google AI Overview's personality (and 3 workarounds that actually stick).
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Automatic Google Search AI Overviews have no permanent personality box—steer a single search by adding format cues ('in 3 bullets, no intro') or following up in Search AI Mode. For permanent tone rules, open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) or build a dedicated Search Brief Gem.
 

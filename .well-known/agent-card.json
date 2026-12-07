@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
   "name": "AgentTune",
-  "description": "Zero-auth MCP server and open MIT library of 25 specialist role prompts (5 team pods), 43 personality communication tunings, 25 empirical AI model personality profiles (87 primary checkpoints across 6 surveys), 28 AI psychology studies, 43 setup guides, and deterministic instruction linting/conversion tools.",
+  "description": "Zero-auth MCP server and open MIT library of 25 specialist role prompts (5 team pods), 43 personality communication tunings, 25 empirical AI model personality profiles (87 primary checkpoints across 6 surveys), 28 AI psychology studies, 39 setup guides, and deterministic instruction linting/conversion tools.",
   "url": "https://agent-tune.com/mcp",
   "preferredTransport": "MCP",
   "provider": {

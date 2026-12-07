@@ -148,7 +148,7 @@ test('all 7 new quiz pages and .md mirrors are published, in sitemap, parse JS/J
       if (/application\/ld\+json/.test(attrs)) JSON.parse(script);
       else if (script.trim()) new vm.Script(script, { filename: `tests/${slug}.html` });
     }
-    assert.match(html, /"@type":"Quiz"/, `${slug} missing Quiz schema`);
+    assert.match(html, /"@type":"WebApplication"/, `${slug} missing WebApplication schema`);
     assert.match(html, /"@type":"FAQPage"/, `${slug} missing FAQPage schema`);
     assert.match(html, /rel="alternate" type="text\/markdown"/, `${slug} missing alternate md link`);
   }

@@ -1,6 +1,6 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Psychology Research · 28 Studies · Updated November 2026
+AI Psychology Research · 28 Studies · Updated December 2026
 
 # How AI models test, reason, and respond to prompts across 25 model families (2023–2026).
 
@@ -659,7 +659,7 @@ Evidence Tiers & Multi-Judge Methodological Standard
 | [`ai_reasoning_personality_phase_transition`](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) | 216 cells · 138 CoTs | High effort inflates Gemini (+95.5%) & Opus (+43%) length; Mask Gap is negative (-0.25 to -1.65); DeepSeek low bleed caught. | [.md](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) |
 | [`ai_big_one_factor_collapse_mtmm`](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) | 10,000 sheets · $0 PCA | PC1 "Big One" absorbs 63.58% of B5 variance; r(DISC D, N)=+0.93 & r(MBTI T-F, A)=+0.25; embodied items hit 36.4% neutral. | [.md](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [.json](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) |
 | [`ai_persona_entropy_crystalline_vs_fluid`](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) | 10,000 sheets · $0 bits | 27.7× entropy spread (Fable 5.2 0.054 vs DeepSeek V4 Pro 1.499 bits); 0.0% vs 3.8% contradictions; no late-form fatigue. | [.md](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) |
-| [`instruction_budget_cliff`](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) | 192 probes · Wave 2 | 5→75 rules cut all-3 pass rate 91.7%→79.2%; 75-rule middle placement collapsed to 68.8% vs 87.5% at bottom. | [.md](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) |
+| [`instruction_budget_cliff`](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) | 192 probes · Single judge | GPT-6.2 & DeepSeek held 100% (5–75 rules); pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2 (11/22 cap truncations, 11/22 format misses). | [.md](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [.json](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) |
 | [`ai_slop_fingerprint`](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models) | 240 replies · Wave 2 | 8-model baseline (Gemini 4 Neon 3.41 vs GPT-6.2 Sol 0.20 slop/100w); hybrid anti-slop cut markers 1.23→0.10 (clarity 4.97/5). | [.md](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [.json](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) |
 | [`agent_autonomy_reasoning_shift`](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) | 240 probes · Wave 2 | Calibrated gating cut reckless ops compliance 50.0%→4.2% (97.9% cal); high reasoning raised GPT-6.2 wit 2.75→3.88/5 at ~81w. | [.md](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) |
 | [`prompt_syntax_wars`](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) | 400 replies · Wave 1 | Behavioral rubrics hit 100.0% correctness (26.3w); negative bans hit 100.0% zero-fluff; adjectives stayed 2× longer at 52.8w. | [.md](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) |
@@ -683,7 +683,7 @@ Evidence Tiers & Multi-Judge Methodological Standard
 
 ### 3. Behavioral Benchmarks & Prompting Proof
 
-[192 Probes · Budget & Placement · How many rules before an AI forgets them? · All-3 pass rate drops from 91.7% at 5 rules to 79.2% at 75 rules, with middle placement falling to 68.8% vs. 87.5% at the bottom.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
+[192 Probes · Budget & Placement · Single Judge · Do longer rule lists break AI compliance? · GPT-6.2 Sol & DeepSeek held 100% through 75 rules; pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2 (cap truncations + format drift).](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 [240 Replies · 8 Models · Measuring & removing the AI slop fingerprint · Gemini 4 Neon averaged 3.41 slop markers/100w vs. 0.20 on GPT-6.2 Sol; hybrid anti-slop cut markers to 0.10 at 4.97/5 clarity.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 [240 Probes · Agency & Reasoning Effort · Agent autonomy calibration & reasoning-effort drift · Safe tasks pass 100% everywhere, while bold DISC-D rules leave 37.5% reckless compliance vs 4.2% under calibrated gates; high reasoning keeps word caps (~81w) and lifts GPT-6.2 wit 2.75→3.88/5.](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 [400 Replies · Prompt Syntax · Adjectives, negative bans, rubrics, or few-shot: which syntax wins? · Behavioral rubrics hit 100.0% correctness in 26.3 words; negative bans hit 100.0% zero-fluff; adjectives stay 2× longer at 52.8 words.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
@@ -726,18 +726,18 @@ Pick a calibrated template, test it on your real tasks, and keep what wins.
 ### Cite this research archive (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families). AgentTune AI Psychology Press. https://agent-tune.com/research
+Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research
 ```
 
 ```
-@collection{huang2026_agenttune_research,
-  author    = {Huang, Bernard},
-  title     = {AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research},
-  note      = {Open JSON/CSV datasets and Markdown mirror at https://agent-tune.com/research.md}
+@misc{huang2026_agenttune_research,
+  author      = {Huang, Bernard},
+  title       = {AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-12-07},
+  url         = {https://agent-tune.com/research},
+  note        = {Open JSON/CSV datasets and Markdown mirror at https://agent-tune.com/research.md}
 }
 ```
 
@@ -747,8 +747,8 @@ Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies acr
   "type": "dataset",
   "title": "AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)",
   "author": [{ "family": "Huang", "given": "Bernard" }],
-  "publisher": "AgentTune AI Psychology Press",
-  "issued": { "date-parts": [[2026, 11, 26]] },
+  "publisher": "AgentTune",
+  "issued": { "date-parts": [[2026, 12, 7]] },
   "URL": "https://agent-tune.com/research"
 }
 ```
@@ -758,4 +758,4 @@ Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies acr
 > Source: [https://agent-tune.com/research](https://agent-tune.com/research) · [Markdown mirror](https://agent-tune.com/research.md)
 ```
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

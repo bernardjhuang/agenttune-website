@@ -4,7 +4,9 @@ Research · Personality Atlas · OpenAI
 
 # What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-chatgpt.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-chatgpt.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
 
 Comparing 10 versions across all 4 OpenAI GPT families on 6 surveys in fresh chats with no memory—and separating real shifts from 2026 method changes.
 
@@ -168,26 +170,25 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/what-personality-type-is-chatgpt
+Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
 ```
 
 ```
-@article{huang2026_what_personality_type_is_chatgpt,
-  author    = {Huang, Bernard},
-  title     = {What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md}
+@techreport{huang2026_what_personality_type_is_chatgpt,
+  author      = {Huang, Bernard},
+  title       = {What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_what_personality_type_is_chatgpt",
-  "type": "article-journal",
+  "type": "report",
   "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
   "author": [
     {
@@ -195,8 +196,7 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -219,4 +219,4 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
 [Study 9 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

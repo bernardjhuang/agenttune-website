@@ -4,7 +4,7 @@ Guide · Open-Source AI
 
 # OpenRouter and open-source AI system prompt templates.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Pick your open-weight model in the interactive matcher below to copy a system prompt, OpenRouter API JSON payload, or Ollama Modelfile tuned for that model's baseline quirks (Llama 4 JSON preambles, DeepSeek verbosity, Qwen 4 sycophancy, or reasoning-token truncation).
 

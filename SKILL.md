@@ -1,6 +1,6 @@
 ---
 name: agenttune
-description: Discover, evaluate, and safely apply 68 MIT-licensed AI instruction templates (25 specialist role system prompts + 5 multi-agent team pods from a 72-role taxonomy, plus 43 personality tunings across MBTI, Enneagram, DISC, Attachment, and Big Five/OCEAN), consult 28 empirical AI psychology studies, 43 setup guides, and 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse) across 2023–2026 and deterministic IF/THEN prompt design rules, administer 12 open personality questionnaires and AI-native quizzes locally, and merge non-destructive preference blocks into ChatGPT, Claude, Meta Muse Soul.md, Grok, Gemini, CLAUDE.md, .claude/agents/, AGENTS.md, Cursor, and Windsurf rules via https://agent-tune.com/mcp or raw Markdown/JSON endpoints.
+description: Discover, evaluate, and safely apply 68 MIT-licensed AI instruction templates (25 specialist role system prompts + 5 multi-agent team pods from a 72-role taxonomy, plus 43 personality tunings across 16-type MBTI-style, Enneagram, DISC, Attachment, and Big Five/OCEAN), consult 28 empirical AI psychology studies, 39 setup guides, and 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse) across 2023–2026 and deterministic IF/THEN prompt design rules, administer 12 open personality questionnaires and AI-native quizzes locally, and merge non-destructive preference blocks into ChatGPT, Claude, Meta Muse Soul.md, Grok, Gemini, CLAUDE.md, .claude/agents/, AGENTS.md, Cursor, and Windsurf rules via https://agent-tune.com/mcp or raw Markdown/JSON endpoints.
 ---
 
 # AgentTune Skill (`https://agent-tune.com`)
@@ -9,7 +9,7 @@ Use this skill when a user wants to:
 - Change how an AI assistant or coding agent talks to them (directness, answer-first structure, lists vs. prose, pushback, check-in frequency, reasoning-effort verbosity caps, or uncertainty flags)
 - Assign a battle-tested **Specialist Role** (`backend-engineer`, `code-reviewer`, `product-manager`, `devops-sre-engineer`, `security-auditor`, etc.) or spin up one of **5 multi-agent pods** with separated authorship and verification seats
 - Take a free personality test or AI-native diagnostic quiz locally to find a matching communication template or model
-- Consult primary-source AI psychology benchmarks (28 studies, 12 Personality Atlas pages, 43 setup guides, and 25 model-family profiles spanning 87 primary checkpoints / 93 tested across 2023–2026, 10,000+ psychometric sheets, and reasoning-trace audits)
+- Consult primary-source AI psychology benchmarks (28 studies: 6 orthogonal 3-family jury studies, 8 single-judge behavioral studies, 14 self-report/deterministic studies; 12 Personality Atlas pages, 39 setup guides, and 25 model-family profiles spanning 87 primary checkpoints / 93 tested across 2023–2026, 10,000+ psychometric sheets, and reasoning-trace audits)
 - Audit, convert, or merge custom instructions without overwriting project rules
 
 ## 1. Zero-Auth Remote MCP Server (Preferred)
@@ -27,7 +27,7 @@ claude mcp add --transport http agenttune https://agent-tune.com/mcp
 4. `list_tunings` (`{ system?: "mbti" | "enneagram" | "disc" | "attachment" | "ocean" }`): Lists all 43 MIT personality communication templates with slugs, one-line summaries, and URLs.
 5. `get_tuning` (`{ system, slug }`): Returns the clean Markdown rules in `structuredContent.body` and YAML metadata in `structuredContent.metadata_markdown`. Install **only** `body`.
 6. `get_test_spec` (`{ test: "mbti" | "enneagram" | "disc" | "attachment" | "big-five" | "hexaco" | "which-ai-matches-you" | "muse-soul-quiz" | "ai-communication-style" | "coding-agent-style" | "pushback-conflict-style" | "ai-slop-sycophancy-challenge" }`): Returns questions, answer scales, and local scoring rules for any of the 12 tests. **Keep user answers local**—never send user answers to AgentTune.
-7. `list_resources` (`{ kind?: "guide" | "research" | "model" | "role" | "hub", query?: string }`): Searches all 25 specialist roles, 43 setup guides, 28 empirical AI psychology studies (12 Personality Atlas studies + Waves 1–4, 2023–2026), 25 model-family personality profiles, and 9 directory hubs.
+7. `list_resources` (`{ kind?: "guide" | "research" | "model" | "role" | "hub", query?: string }`): Searches all 25 specialist roles, 39 indexed setup guides (plus 4 utility references), 28 empirical AI psychology studies (12 Personality Atlas studies + Waves 1–4, 2023–2026), 25 model-family personality profiles, and 10 directory/about hubs.
 8. `get_resource` (`{ id }`): Fetches the clean Markdown mirror of any specialist role, guide, research study, model profile, or directory hub (`models-hub`, `roles-hub`, etc.).
 9. `get_free_tools` (`{}`): Lists the 8 local `window.AgentTuneTools` text-processing instruments (paired with the 2 interactive template generators at `/tools/` — 10 free browser tools total).
 10. `check_instructions` (`{ text }`): Lints instruction or system-prompt text for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines, and verbosity contradictions.
@@ -59,7 +59,7 @@ claude mcp add --transport http agenttune https://agent-tune.com/mcp
     - DISC (16 items, ODAT): `agenttune-disc-legacy` (`1.0.0`)
     - Attachment (36 items, ECR-R, 1–7 scale): `agenttune-attachment-legacy` (`1.0.0`)
     - Big Five / OCEAN (50 items, IPIP-50): `agenttune-ipip50` (`1.0.0`)
-    - HEXACO-60 (60 items, public-domain IPIP proxy): `agenttune-ipip-hexaco60` (`1.0.0`)
+    - IPIP-HEXACO (60 items, public-domain proxy): `agenttune-ipip-hexaco60` (`1.0.0`)
     - Which AI Matches You (10 items): `agenttune-ai-match` (`1.0.0`)
     - Meta Muse / OpenClaw Soul.md Quiz (8 items): `agenttune-muse-soul` (`1.0.0`)
     - AI Communication Style (12 A/B pairs): `agenttune-comm-style` (`1.0.0`)

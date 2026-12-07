@@ -5,7 +5,7 @@ role: "ux-product-designer"
 code: "UX"
 name: "UX & Product Designer"
 group: "product-ops"
-taxonomy_rank: 22
+taxonomy_rank: 25
 taxonomy_score: 87
 canonical_url: https://agent-tune.com/library/roles/ux-product-designer
 raw_url: https://agent-tune.com/library/roles/ux-product-designer.md

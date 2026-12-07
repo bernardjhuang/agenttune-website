@@ -4,7 +4,7 @@ Templates · Character Voices (85/15)
 
 # Fictional character AI prompts without the Roleplay Tax.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Don't ask your AI to perform a costume play; apply a character's cognitive discipline (85% execution core) seasoned lightly with their dry wit or cadence (15% bounded layer) while banning *asterisk* stage directions. Use the 16 calibrated prompts or interactive mixer below, and isolate vivid personas inside Projects, Gems, or Meta Muse Soul.md.
 

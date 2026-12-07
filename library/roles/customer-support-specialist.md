@@ -5,7 +5,7 @@ role: "customer-support-specialist"
 code: "SUPP"
 name: "Customer Support Specialist"
 group: "growth-revenue"
-taxonomy_rank: 17
+taxonomy_rank: 16
 taxonomy_score: 90
 canonical_url: https://agent-tune.com/library/roles/customer-support-specialist
 raw_url: https://agent-tune.com/library/roles/customer-support-specialist.md

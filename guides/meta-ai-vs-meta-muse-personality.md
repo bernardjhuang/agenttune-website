@@ -4,7 +4,7 @@ Guide · Meta AI & Meta Muse
 
 # How to change Meta AI’s personality (vs. Meta Muse).
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** In Meta AI on WhatsApp, Instagram, Messenger, or meta.ai, paste a compact tone prompt at the start of your thread or save a one-line preference in account memory (Soul.md does not exist in Meta AI). In standalone Meta Muse, open Assistant icon → Identity → Soul to edit Soul.md permanently.
 

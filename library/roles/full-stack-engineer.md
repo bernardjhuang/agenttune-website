@@ -5,7 +5,7 @@ role: "full-stack-engineer"
 code: "FS"
 name: "Full-Stack Engineer"
 group: "engineering"
-taxonomy_rank: 12
+taxonomy_rank: 14
 taxonomy_score: 91
 canonical_url: https://agent-tune.com/library/roles/full-stack-engineer
 raw_url: https://agent-tune.com/library/roles/full-stack-engineer.md

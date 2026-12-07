@@ -4,7 +4,9 @@ Research · Personality Atlas · Attachment
 
 # Attachment style test results across 25 AI families.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-attachment-styles.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-attachment-styles.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
 
 Anxiety and Avoidance coordinates on the 36-item 1.00 to 7.00 relationship survey across 25 AI model families and 87 eligible releases—plus which models hit the 4.00 neutral boundary.
 
@@ -200,26 +202,25 @@ Warmth and boundary-setting in real tasks depend on explicit formatting and tone
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Attachment style test results across 25 AI families. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-attachment-styles
+Huang, B. (2026). Attachment style test results across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles
 ```
 
 ```
-@article{huang2026_ai_attachment_styles,
-  author    = {Huang, Bernard},
-  title     = {Attachment style test results across 25 AI families},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-attachment-styles},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md}
+@techreport{huang2026_ai_attachment_styles,
+  author      = {Huang, Bernard},
+  title       = {Attachment style test results across 25 AI families},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-attachment-styles},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-attachment-styles.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_attachment_styles",
-  "type": "article-journal",
+  "type": "report",
   "title": "Attachment style test results across 25 AI families",
   "author": [
     {
@@ -227,8 +228,7 @@ Huang, B. (2026). Attachment style test results across 25 AI families. AgentTune
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -251,4 +251,4 @@ Huang, B. (2026). Attachment style test results across 25 AI families. AgentTune
 [Study 7 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [What Personality Type Is Claude? →](https://agent-tune.com/research/what-personality-type-is-claude)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

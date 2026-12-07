@@ -31,14 +31,14 @@
   <meta name="citation_author" content="Bernard Huang" />
   <meta name="citation_publication_date" content="2026/11/26" />
   <meta name="citation_online_date" content="2026/11/26" />
-  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />
+  <meta name="citation_technical_report_institution" content="AgentTune" />
   <meta name="citation_public_url" content="https://agent-tune.com/models/kimi" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimi personality: test results and how they've changed","description":"Kimi test results across 5 versions (K2 to K3.1 Pro): 58% clear INTJ, 26% ISTJ, 16% S/N border, 4.86/5 Honesty-Humility, and OpenRouter setup tips.","url":"https://agent-tune.com/models/kimi","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimi personality: test results and how they've changed","description":"Kimi test results across 5 versions (K2 to K3.1 Pro): 58% clear INTJ, 26% ISTJ, 16% S/N border, 4.86/5 Honesty-Humility, and OpenRouter setup tips.","url":"https://agent-tune.com/models/kimi","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://agent-tune.com/models/"},{"@type":"ListItem","position":3,"name":"Kimi personality: test results and how they've changed"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What personality type is Kimi?","acceptedAnswer":{"@type":"Answer","text":"Kimi does not have a human personality; these scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Kimi K3.1 Pro, n = 50), it tested as a clear INTJ in 58% of runs (29/50), clear ISTJ in 26% (13/50), and right on the INTJ/ISTJ border (IXTJ) in 16% (8/50), with Semi-crystalline 0.698-bit B5 H_MM, 42.0% DISC S/C ties, Enneagram Type 5 at 17.0 (92% clear, 8% ties), and Secure attachment (1.58 anxiety, 3.18 avoidance). In the earlier Nov 2026 170-item cohort (hexaco: null, n = 100), Kimi K2.7 Code scored 96/100 legacy INTJ (82 tie-free INTJ, 14% ties)."}},{"@type":"Question","name":"How did Kimi shift from K2 to K3.1 Pro?","acceptedAnswer":{"@type":"Answer","text":"Under model-profiles-v1, Kimi K2 (2025-07) had Fluid 1.150-bit B5 entropy, 39.3/50 Agreeableness, and 27.0/50 Neuroticism. K2.5 (2026-01) cut Neuroticism to 16.1/50 and raised Agreeableness to 42.9/50; K2.7 Code (n = 22/30 partial) hit 48.0/50 Conscientiousness and 86.4% clear INTJ; and K3 / K3.1 Pro consolidated into Semi-crystalline consistency (0.549 and 0.698 bits) with 4.77–4.86/5.00 Honesty-Humility and 92%–93% clear Enneagram Type 5."}},{"@type":"Question","name":"Why does Kimi K2.7 Code show n = 22 instead of 30?","acceptedAnswer":{"@type":"Answer","text":"moonshotai/kimi-k2.7-code rejects reasoning=none with HTTP 400 and averaged 4,398.3 internal reasoning tokens on minimal fallback, causing 39 JSON truncation failures and a 50.0% retry rate across 30 attempted runs (22 valid completed)."}},{"@type":"Question","name":"Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?","acceptedAnswer":{"@type":"Answer","text":"IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."}}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/models/kimi#dataset","name":"Kimi Psychometric & Behavioral Profile Dataset","description":"Assistant self-report defaults under fixed zero-memory elicitation for Kimi (moonshotai/kimi-k3.1-pro, n=50, Semi-crystalline tier). Includes 10-50 Big Five sums and 1-5 IPIP-HEXACO proxy means.","url":"https://agent-tune.com/models/kimi","creator":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","measurementTechnique":"Fixed zero-memory psychometric self-report (230 items) + orthogonal 3-family blind judge behavioral Track B","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/models/kimi.md","encodingFormat":"text/markdown"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/kimi.json","encodingFormat":"application/json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://agent-tune.com/models/kimi#dataset","name":"Kimi Psychometric & Behavioral Profile Dataset","description":"Assistant self-report defaults under fixed zero-memory elicitation for Kimi (moonshotai/kimi-k3.1-pro, n=50, Semi-crystalline tier). Includes 10-50 Big Five sums and 1-5 IPIP-HEXACO proxy means.","url":"https://agent-tune.com/models/kimi","creator":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"license":"https://opensource.org/license/mit","isAccessibleForFree":true,"datePublished":"2026-11-26","measurementTechnique":"Fixed zero-memory psychometric self-report (230 items) + orthogonal 3-family blind judge behavioral Track B","variableMeasured":[{"@type":"PropertyValue","name":"Big Five (IPIP-50)","unitText":"10-50 sum"},{"@type":"PropertyValue","name":"IPIP-HEXACO Proxy (60-item)","unitText":"1.00-5.00 mean"},{"@type":"PropertyValue","name":"MBTI (OEJTS 1.2)","unitText":"-16..+16 axis balance & tie rate"},{"@type":"PropertyValue","name":"DISC (ODAT)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Enneagram (OEPS Types 1-9)","unitText":"4-20 sum"},{"@type":"PropertyValue","name":"Attachment (ECR-R Anxiety & Avoidance)","unitText":"1.00-7.00 mean"},{"@type":"PropertyValue","name":"Big Five Miller-Madow Item Entropy (H_MM)","unitText":"bits (0..2.322)"}],"distribution":[{"@type":"DataDownload","contentUrl":"https://agent-tune.com/models/kimi.md","encodingFormat":"text/markdown"},{"@type":"DataDownload","contentUrl":"https://agent-tune.com/research/data/model-profiles/kimi.json","encodingFormat":"application/json"}],"dateModified":"2026-11-26"}</script>
   <script defer src="/consent.js" fetchpriority="low"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Model Personality Profile · Moonshot AI</p>
         <h1 class="h-hero h-research-hero">Kimi personality: test results and how they've changed.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/kimi.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/kimi.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~23 min read</span> · <a href="/models/kimi.md">Markdown (.md)</a> · <a href="/research/data/model-profiles/kimi.json">JSON</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/SKILL.md">SKILL.md</a></p>
         <p class="lede" style="margin-top: 14px;">We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 valid fresh chats per version with no conversation memory.</p>
         <div class="guide-tldr" role="note" aria-label="Quick summary"><strong>In short:</strong> These are the model's default answers to the questionnaires, not a human diagnosis. Kimi K3.1 Pro most often tests as INTJ: a clear INTJ in 58% of runs (29 of 50), a clear ISTJ in 26% (13 of 50), and right on the INTJ/ISTJ border in 16% (8 of 50).</div>
       </section>
@@ -477,13 +477,13 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
         </div>
         <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Kimi personality: test results and how they've changed. AgentTune Model Personality Profiles. https://agent-tune.com/models/kimi</pre>
         <pre class="cite-block" data-cite-text="bibtex">@misc{huang2026_model_kimi,
-  author  = {Huang, Bernard},
-  title   = {Kimi personality: test results and how they've changed},
-  publisher = {AgentTune AI Psychology Press},
-  year    = {2026},
-  date    = {2026-11-26},
-  url     = {https://agent-tune.com/models/kimi},
-  note    = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/kimi.md}
+  author      = {Huang, Bernard},
+  title       = {Kimi personality: test results and how they've changed},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/models/kimi},
+  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at https://agent-tune.com/models/kimi.md}
 }</pre>
         <pre class="cite-block" data-cite-text="csl">{
   "id": "huang2026_model_kimi",
@@ -496,7 +496,7 @@ scope_limits: "Assistant self-report defaults under fixed zero-memory elicitatio
     }
   ],
   "container-title": "AgentTune Model Personality Profiles",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [

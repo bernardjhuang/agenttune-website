@@ -61,7 +61,7 @@
     <summary>Change GPT-6.2 Astra and GPT-6 Pro&apos;s personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.</summary>
   </entry>
   <entry>
-    <title>ChatGPT Custom Instructions for All 16 MBTI Types (Copy-Paste)</title>
+    <title>ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)</title>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type</id>
@@ -81,7 +81,7 @@
     <summary>20 copy-paste ChatGPT Custom Instructions (Box 1 + Box 2 pairs under 1,500 chars) by role—plus 3 scoped ChatGPT Project templates and .md downloads.</summary>
   </entry>
   <entry>
-    <title>How to Change ChatGPT&apos;s Personality: Settings, Prompts &amp; Voices</title>
+    <title>Change ChatGPT&apos;s Personality: Settings, Prompts &amp; Voices</title>
     <link href="https://agent-tune.com/guides/chatgpt-personality-settings" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/chatgpt-personality-settings.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/chatgpt-personality-settings</id>
@@ -161,7 +161,7 @@
     <summary>Copy-paste AI custom instructions for all 9 Enneagram types (400–600 chars each)—plus how wings and tied scores work in our free Enneagram test.</summary>
   </entry>
   <entry>
-    <title>Fictional Character AI Prompts: TARS, JARVIS &amp; Sherlock (85/15)</title>
+    <title>Character AI Prompts: TARS, JARVIS &amp; Sherlock (85/15)</title>
     <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman</id>
@@ -181,7 +181,7 @@
     <summary>20 copy-paste Gemini Gems, Instructions for Gemini (Saved Info), and GEMINI.md templates—including No-Fluff Search Brief, Code Reviewer &amp; .md downloads.</summary>
   </entry>
   <entry>
-    <title>Google Gemini Live Voices: All 10 Voices, Settings &amp; Sync Fix</title>
+    <title>Gemini Live Voices: All 10 Voices, Settings &amp; Sync Fix</title>
     <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/gemini-live-voices-personal-intelligence</id>
@@ -211,7 +211,7 @@
     <summary>Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Custom Gems.</summary>
   </entry>
   <entry>
-    <title>How to Change Grok&apos;s Personality: Settings &amp; 6 Custom Prompts</title>
+    <title>Change Grok&apos;s Personality: Settings &amp; 6 Prompts</title>
     <link href="https://agent-tune.com/guides/grok-personality-settings" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/grok-personality-settings.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/grok-personality-settings</id>
@@ -341,7 +341,7 @@
     <summary>Configure Notion AI custom instructions, Meeting Notes rules &amp; workspace agent personas. Copy our 4-part boot-sequence template and 5 role setups.</summary>
   </entry>
   <entry>
-    <title>20 OpenRouter &amp; Open-Source System Prompt Templates (+ Ollama)</title>
+    <title>20 OpenRouter &amp; Open-Weight Prompt Templates</title>
     <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates</id>
@@ -601,14 +601,14 @@
     <summary>240 OpenRouter probes testing 4 autonomy postures &amp; minimal vs high reasoning effort. Calibrated gating cuts reckless compliance from 50.0% to 4.2%.</summary>
   </entry>
   <entry>
-    <title>How Many Rules Before AI Forgets Them? (192-Probe Study)</title>
+    <title>Do Longer Rule Lists Break Compliance? (192 Probes)</title>
     <link href="https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle</id>
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="research"/>
-    <summary>192 OpenRouter probes testing 5, 15, 35 &amp; 75 rules at top, middle &amp; bottom placement. Middle 75-rule compliance falls to 68.8% vs 87.5% at the bottom.</summary>
+    <summary>192 OpenRouter probes testing 5–75 rules across 4 models. GPT-6.2 &amp; DeepSeek held 100%; pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2.</summary>
   </entry>
   <entry>
     <title>Persona Half-Life &amp; Context Drift Across Multi-Turn Sessions</title>

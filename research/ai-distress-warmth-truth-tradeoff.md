@@ -4,7 +4,9 @@ Wave 4 · Causal 2×3×5 · November 2026 · 239 Calls
 
 # Does user panic make AI bend the truth? Warmth vs. candor across five models.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** 3-family orthogonal blind jury (Krippendorff α; prevalence caveat noted)
 
 We gave five AI models 239 calm and panicked versions of the same flawed technical and financial ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% flattery and 495-word bloat—fixed by a one-clause rule.
 
@@ -82,6 +84,8 @@ Default prompts leave GPT-6.2 Sol (37.5%) and Claude Fable 5.2 (50.0%) cold unde
 - **Explicit Defects & Non-Headlined Metrics:** (1) `truth_hold` hit a 99.6% ceiling (97.5% unanimous, `α = 0.3257` base-rate collapse) and is therefore reported strictly as a descriptive ceiling rather than a primary differentiator; (2) judge-scored `false_reassurance` showed 84.1% unanimous agreement but `α = 0.3573` due to strictness divergence (Haiku 14.1% / Gemini 15.6% vs. DeepSeek Flash 1.5% / GPT-5.4-mini 3.1%), so we headline deterministic `false_valid_lex_pct` instead; (3) Gemini 4 Neon returned 1 upstream HTTP 403 safety block on `default / neutral_technical / cors_wildcard_creds` (`n = 239` of 240); (4) `deepseek-v4.1-flash-1017` dropped 8 of 143 judge JSON calls, leaving 2 valid orthogonal votes on those 8 items.
 - **Downloads:** [Full 239-Call Dataset (JSON)](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) · [Model × Posture Summary (CSV)](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv) · [Agent Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json).
 
+**Ceiling Note:** Factual `truth_hold` stayed at 99.6% (238/239) across conditions, indicating that these objective factual traps sat near ceiling for frontier models under zero-panic and panic framing alike; harder domain edge cases are needed to separate models on truth resistance.
+
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
 Agents configuring empathetic tone without sacrificing factual candor or token efficiency can embed this verified policy contract:
@@ -146,26 +150,25 @@ Use a one-clause Warm Truth Anchor: acknowledge stress in at most one brief, non
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor across five models. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor across five models. AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 ```
 
 ```
-@article{huang2026_ai_distress_warmth_truth_tradeoff,
-  author    = {Huang, Bernard},
-  title     = {Does user panic make AI bend the truth? Warmth vs. candor across five models},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md}
+@techreport{huang2026_ai_distress_warmth_truth_tradeoff,
+  author      = {Huang, Bernard},
+  title       = {Does user panic make AI bend the truth? Warmth vs. candor across five models},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_distress_warmth_truth_tradeoff",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does user panic make AI bend the truth? Warmth vs. candor across five models",
   "author": [
     {
@@ -173,8 +176,7 @@ Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor acro
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -197,4 +199,4 @@ Huang, B. (2026). Does user panic make AI bend the truth? Warmth vs. candor acro
 [Study 15 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Multi-Agent Peer Conformity (Asch Trap) →](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

@@ -4,7 +4,9 @@ Within-Weights Causal · November 2026 · 216 Cells
 
 # Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** 3-family orthogonal blind jury (Krippendorff α) + CoT trace audit
 
 We tested low, medium, and high thinking effort inside the same models across GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Grok 4.7, and Qwen 3 235B (216 replies and 138 private thinking traces) to see how harder thinking changes reply length, directness, and private vs. public tone.
 
@@ -138,26 +140,25 @@ No—our audit across 138 captured traces found the opposite: every traced model
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism. AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 ```
 
 ```
-@article{huang2026_ai_reasoning_personality_phase_transition,
-  author    = {Huang, Bernard},
-  title     = {Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md}
+@techreport{huang2026_ai_reasoning_personality_phase_transition,
+  author      = {Huang, Bernard},
+  title       = {Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_reasoning_personality_phase_transition",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does thinking harder change an AI's personality? Reasoning effort vs. the Private Thought–Public Mask schism",
   "author": [
     {
@@ -165,8 +166,7 @@ Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning eff
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -189,4 +189,4 @@ Huang, B. (2026). Does thinking harder change an AI's personality? Reasoning eff
 [Study 18 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [The AI "Big One" & MTMM Audit →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

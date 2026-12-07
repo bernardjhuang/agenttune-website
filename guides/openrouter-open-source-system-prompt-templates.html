@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>20 OpenRouter &amp; Open-Source System Prompt Templates (+ Ollama)</title>
+  <title>20 OpenRouter &amp; Open-Weight Prompt Templates | AgentTune</title>
   <meta name="description" content="20 OpenRouter and Ollama system prompt templates calibrated to n=100 benchmarks across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4." />
 
   <meta property="og:title" content="OpenRouter and open-source AI system prompt templates." />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenRouter and open-source AI system prompt templates","description":"20 OpenRouter and Ollama system prompt templates calibrated to n=100 benchmarks across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.","url":"https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates","datePublished":"2026-11-23","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://github.com/bernardjhuang"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenRouter and open-source AI system prompt templates","description":"20 OpenRouter and Ollama system prompt templates calibrated to n=100 benchmarks across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.","url":"https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates","datePublished":"2026-11-23","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"OpenRouter and open-source AI system prompt templates"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did my OpenRouter open-source model return empty content?","acceptedAnswer":{"@type":"Answer","text":"Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens inside internal reasoning traces if max_tokens is small. Pass reasoning: { effort: 'none' } (or 'minimal' on Mistral/Qwen/Kimi) or increase max_tokens."}},{"@type":"Question","name":"Which open-weight models on OpenRouter need anti-preamble system rules most?","acceptedAnswer":{"@type":"Answer","text":"In our testing, chat-tuned Llama 4 Maverick frequently prepends conversational filler like 'To generate a JSON object...' unless system instructions explicitly forbid preambles or request json_object output."}}]}</script>
 
@@ -73,7 +73,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Open-Source AI</p>
         <h1 class="h-hero h-research-hero">OpenRouter and open-source AI system prompt templates.</h1>
-        <p class="guide-dateline">By Bernard Huang · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~6 min read</span> · <a href="/guides/openrouter-open-source-system-prompt-templates.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~6 min read</span> · <a href="/guides/openrouter-open-source-system-prompt-templates.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
         
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Pick your open-weight model in the interactive matcher below to copy a system prompt, OpenRouter API JSON payload, or Ollama Modelfile tuned for that model's baseline quirks (Llama 4 JSON preambles, DeepSeek verbosity, Qwen 4 sycophancy, or reasoning-token truncation).</div>
       </section>

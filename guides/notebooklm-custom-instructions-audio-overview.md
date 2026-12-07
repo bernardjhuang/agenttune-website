@@ -4,7 +4,7 @@ Guide & Builder · NotebookLM
 
 # NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** To customize a NotebookLM Audio Overview, open the Studio panel → Audio Overview → Customize and paste a 4-line directive naming the episode format, priority angle, audience level, and host banter limit. You can inspect and reuse the exact prompt tied to any saved audio file from the Studio panel menu later.
 

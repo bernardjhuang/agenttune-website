@@ -4,7 +4,7 @@ Guide · Enneagram
 
 # Enneagram AI prompts for all nine types.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-ai-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-ai-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Pick your Enneagram type (1–9) below and paste its 400–600 character block into ChatGPT Custom Instructions (Box 2), Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily under ChatGPT's 1,500-character cap and ends with a clear 'When unsure...' fallback rule.
 

@@ -4,7 +4,7 @@ Guide · Gemini
 
 # Gemini Gems, Saved Info, and GEMINI.md templates.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) to add global rules, or Explore Gems → New Gem for specialized personas. Pick any of the 4 downloadable starters or 16 Gem & GEMINI.md roles below.
 

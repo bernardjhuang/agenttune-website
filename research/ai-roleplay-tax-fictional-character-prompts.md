@@ -4,7 +4,9 @@ Research · November 2026 · 300-Reply Study
 
 # Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured.
 
-By Bernard Huang · Updated November 24, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** Single blind judge (google/gemini-4-argon, orthogonal to tested models)
 
 We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 blind-graded replies) to see how much full character roleplay hurts accuracy—and how an 85/15 split keeps the voice with 100% accuracy.
 
@@ -118,6 +120,8 @@ Knowing naive roleplay slashes accuracy isn't much help unless you can translate
 
 ## Build your own 85/15 3-Layer Character Combo interactively.
 
+**Ceiling & Judge Note:** Calibrated 85/15 TARS & Feynman arms hit 100.0% correctness and 100.0% format compliance across these 20 structured tasks (a ceiling on this probe set). Graded by single blind judge `google/gemini-4-argon`, which is orthogonal to all 3 tested models (GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro).
+
 ## Agent Decision Contract (YAML — Machine-Readable Brief).
 
 Agents compiling fictional character or archetype prompts can consume this verified 85/15 calibration contract directly (also indexed in [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)):
@@ -173,26 +177,25 @@ Reserve 85% of your system prompt for direct answer-first ordering, false-premis
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Huang, B. (2026). Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured. AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 ```
 
 ```
-@article{huang2026_ai_roleplay_tax_fictional_character_prompts,
-  author    = {Huang, Bernard},
-  title     = {Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-24},
-  url       = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md}
+@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,
+  author      = {Huang, Bernard},
+  title       = {Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-24},
+  url         = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
-  "type": "article-journal",
+  "type": "report",
   "title": "Does giving your AI a character voice hurt accuracy? The Roleplay Tax measured",
   "author": [
     {
@@ -200,8 +203,7 @@ Huang, B. (2026). Does giving your AI a character voice hurt accuracy? The Rolep
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -224,4 +226,4 @@ Huang, B. (2026). Does giving your AI a character voice hurt accuracy? The Rolep
 [Study 27 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Does Personality Tuning Change Answers? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

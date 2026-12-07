@@ -4,6 +4,7 @@ const ROOT_DIR=path.resolve(__dirname,'..');
 function bespokeOgRel(file){
   if(!file)return null;
   if(file==='about.html')return 'og/hubs/about.png';
+  if(file==='about/bernard-huang.html')return 'og/hubs/about-bernard-huang.png';
   if(file==='research.html')return 'og/hubs/research.png';
   if(file==='models/index.html')return 'og/hubs/models.png';
   if(file==='guides/index.html')return 'og/hubs/guides.png';
@@ -21,7 +22,42 @@ const plainCode=s=>decodeEntities(String(s).replace(/<br\s*\/?>/gi,'\n').replace
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const slug=s=>plain(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function filter(library){return `<form class="resource-filter" role="search" data-resource-filter="${library?'library':'guides'}"><div class="resource-filter-controls"><label for="resource-query">Search ${library?'templates':'guides'}<input id="resource-query" type="search" placeholder="${library?'e.g. backend, project manager, ENTP, concise':'e.g. Muse, setup, React'}"></label><label for="resource-app">${library?'Category or system':'App'}<select id="resource-app"><option value="">All ${library?'categories':'apps'}</option>${(library?['roles','mbti','enneagram','disc','attachment','ocean']:['chatgpt','claude','muse','grok','gemini','coding']).map(v=>`<option value="${v}">${v==='roles'?'Specialist Roles (25)':v==='chatgpt'?'ChatGPT':v==='ocean'?'Big Five':v==='mbti'?'MBTI':v==='disc'?'DISC':v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>${library?'':`<label for="resource-kind">Task or resource<select id="resource-kind"><option value="">All resources</option><option value="setup">Set up my app</option><option value="template">Find a template</option><option value="developer">Build an integration</option><option value="research">Read research</option><option value="protocol">Test a preference</option></select></label>`}</div><p role="status" data-filter-status></p><button type="reset" class="btn btn-secondary">Clear filters</button><noscript><p>Search needs JavaScript. All resources are listed below.</p></noscript></form>`;}
+let LASTMOD_CACHE=null;
+function routeDateModified(file){
+  if(!LASTMOD_CACHE){
+    try{LASTMOD_CACHE=JSON.parse(fs.readFileSync(path.join(ROOT_DIR,'tools','lastmod-manifest.json'),'utf8'));}
+    catch{LASTMOD_CACHE={};}
+  }
+  const route=file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.slice(0,-'index.html'.length):'/'+file.replace(/\.html$/,'');
+  return LASTMOD_CACHE[route]?.lastmod||'2026-12-03';
+}
+function ensureDateModified(html,file){
+  if(/"dateModified"\s*:/.test(html)||!html.includes('</head>'))return html;
+  const dm=routeDateModified(file);
+  let patched=false;
+  html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,(full,body)=>{
+    if(patched)return full;
+    try{
+      const obj=JSON.parse(body);
+      if(Array.isArray(obj['@graph'])){
+        const target=obj['@graph'].find(x=>x&&typeof x==='object'&&['WebPage','AboutPage','ProfilePage','CollectionPage','WebApplication','Article','TechArticle'].includes(x['@type']))||obj['@graph'][0];
+        if(target&&typeof target==='object'){target.dateModified=dm;patched=true;return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,'\\u003c')}</script>`;}
+      }else if(obj&&typeof obj==='object'&&obj['@type']&&obj['@type']!=='BreadcrumbList'){
+        obj.dateModified=dm;patched=true;
+        return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,'\\u003c')}</script>`;
+      }
+    }catch{}
+    return full;
+  });
+  if(!patched){
+    const pageUrl=`https://agent-tune.com${file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.slice(0,-'index.html'.length):'/'+file.replace(/\.html$/,'')}`;
+    const ld={'@context':'https://schema.org','@type':'WebPage',url:pageUrl,dateModified:dm};
+    html=html.replace('</head>',`  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n</head>`);
+  }
+  return html;
+}
 function enhance(html,file){
+  html=ensureDateModified(html,file);
   const ogRel=bespokeOgRel(file);
   if(ogRel&&html.includes('https://agent-tune.com/og/og-card.png')&&fs.existsSync(path.join(ROOT_DIR,ogRel))){
     const ogUrl=`https://agent-tune.com/${ogRel}`;
@@ -61,7 +97,7 @@ function enhance(html,file){
     const rawDate=(/<meta property="article:published_time" content="(\d{4}-\d{2}-\d{2})"/.exec(html)||/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/.exec(html)||/<time datetime="(\d{4}-\d{2}-\d{2})"/.exec(html)||[])[1]||'2026-11-26';
     const pubUrl=(/<link rel="canonical" href="([^"]+)"/.exec(html)||[])[1]||`https://agent-tune.com/${file.replace(/\.html$/,'')}`;
     if(citeTitle){
-      const scholarMeta=`  <meta name="citation_title" content="${esc(citeTitle)}" />\n  <meta name="citation_author" content="Bernard Huang" />\n  <meta name="citation_publication_date" content="${esc(rawDate.replace(/-/g,'/'))}" />\n  <meta name="citation_journal_title" content="AgentTune Empirical AI Psychology Monographs" />\n  <meta name="citation_public_url" content="${esc(pubUrl)}" />\n`;
+      const scholarMeta=`  <meta name="citation_title" content="${esc(citeTitle)}" />\n  <meta name="citation_author" content="Bernard Huang" />\n  <meta name="citation_publication_date" content="${esc(rawDate.replace(/-/g,'/'))}" />\n  <meta name="citation_technical_report_institution" content="AgentTune" />\n  <meta name="citation_public_url" content="${esc(pubUrl)}" />\n`;
       html=html.replace('</head>',scholarMeta+'</head>');
     }
   }
@@ -108,7 +144,7 @@ function enhance(html,file){
     html=html.replace('</head>','  <link rel="alternate" type="application/atom+xml" title="AgentTune Research &amp; Guides (Atom)" href="https://agent-tune.com/feed.xml" />\n  <link rel="alternate" type="application/feed+json" title="AgentTune Research &amp; Guides (JSON Feed)" href="https://agent-tune.com/feed.json" />\n</head>');
   }
   if((file.startsWith('research/')||file==='research.html')&&!file.startsWith('models/')&&!html.includes('id="instrument-correction"')){
-    const note='<section id="instrument-correction" class="questionnaire-status provenance-colophon"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--text)"><strong style="color:var(--ink)">Provenance &amp; scoring note:</strong> These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on <a href="/tests/">Tests</a> and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). <a href="/research/data/rights-migration.json">Read the provenance note</a>.</p></section>';
+    const note='<section id="instrument-correction" class="questionnaire-status provenance-colophon"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--text)"><strong style="color:var(--ink)">Provenance &amp; scoring note:</strong> These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on <a href="/tests/">Tests</a> and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. <a href="/research/data/rights-migration.json">Read the provenance note</a>.</p></section>';
     html=html.replace('</main>',note+'\n</main>');
   }
   if(!html.includes('href="/about"')) html=html.replace(/<a href="\/privacy">/g,'<a href="/about">About</a> · <a href="/privacy">');

@@ -4,7 +4,7 @@ Guide · Claude Voice Mode
 
 # How to change Claude’s voice on mobile, web, and desktop.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-voice-mode-voices.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/claude-voice-mode-voices.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** On iOS or Android, open Voice Mode (waveform icon) and tap the bottom-left settings button—or go to Initials → Settings → Voice—to pick from Claude's 5 voices and adjust speed. On web or desktop, open Settings → Capabilities → Voice settings.
 

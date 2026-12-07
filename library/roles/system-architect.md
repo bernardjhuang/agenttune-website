@@ -5,7 +5,7 @@ role: "system-architect"
 code: "ARCH"
 name: "System Architect"
 group: "engineering"
-taxonomy_rank: 8
+taxonomy_rank: 11
 taxonomy_score: 92
 canonical_url: https://agent-tune.com/library/roles/system-architect
 raw_url: https://agent-tune.com/library/roles/system-architect.md

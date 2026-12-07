@@ -4,7 +4,9 @@ Longitudinal Study · 2023–2026 · 32 Checkpoints · 8 Labs
 
 # How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages.
 
-By Bernard Huang · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+**Evaluation:** 3-family orthogonal blind jury (Krippendorff α) + zero-memory surveys
 
 We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 frontier models—uncovering an 11× drop in "As an AI" test refusals, a 2.0× convergence across labs on the Big Five, and calmer, more polished defaults.
 
@@ -176,26 +178,25 @@ In 2023–2025, RLHF identity policies frequently triggered boilerplate refusals
 ### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages. AgentTune Empirical AI Psychology Monographs. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Huang, B. (2026). How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages. AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 ```
 
 ```
-@article{huang2026_historical_evolution_of_ai_personalities_2023_2026,
-  author    = {Huang, Bernard},
-  title     = {How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages},
-  journal   = {AgentTune Empirical AI Psychology Monographs},
-  publisher = {AgentTune AI Psychology Press},
-  year      = {2026},
-  date      = {2026-11-26},
-  url       = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026},
-  note      = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md}
+@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,
+  author      = {Huang, Bernard},
+  title       = {How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-11-26},
+  url         = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md}
 }
 ```
 
 ```
 {
   "id": "huang2026_historical_evolution_of_ai_personalities_2023_2026",
-  "type": "article-journal",
+  "type": "report",
   "title": "How AI personalities evolved from 2023 to 2026: 32 checkpoints across 8 model lineages",
   "author": [
     {
@@ -203,8 +204,7 @@ Huang, B. (2026). How AI personalities evolved from 2023 to 2026: 32 checkpoints
       "given": "Bernard"
     }
   ],
-  "container-title": "AgentTune Empirical AI Psychology Monographs",
-  "publisher": "AgentTune AI Psychology Press",
+  "publisher": "AgentTune",
   "issued": {
     "date-parts": [
       [
@@ -227,4 +227,4 @@ Huang, B. (2026). How AI personalities evolved from 2023 to 2026: 32 checkpoints
 [Study 17 of 28 · Archive Index (28)](https://agent-tune.com/research)
 [Reasoning Phase Transition & CoT Mask →](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including HEXACO-60) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+**Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

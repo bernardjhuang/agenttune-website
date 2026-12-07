@@ -3,7 +3,7 @@
  * A stateless Model Context Protocol server (streamable-HTTP transport,
  * JSON responses only, no sessions, no auth) exposing AgentTune's 25 specialist
  * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 28
- * empirical studies, 43 setup guides, 12 local test specs, instruction tools,
+ * empirical studies, 39 setup guides, 12 local test specs, instruction tools,
  * slash prompts, and URI resources to any connected MCP client.
  *
  * Single source of truth: tools/resources/prompts read the deployed static
@@ -55,7 +55,7 @@ const GOALS = [
   "coding"
 ];
 
-const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 43 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. IPIP-HEXACO-60 + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 28 empirical AI psychology studies across Waves 1–4 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 43 setup guides, 28 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
+const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 28 empirical AI psychology studies across Waves 1–4 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 28 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
 
 When installation is requested, follow https://agent-tune.com/resources/install-protocol.md and the shared platform registry. Preserve existing files and permissions. Explicit user preferences resolve conflicts; no personality system automatically takes precedence. Mark the added block with agenttune:preferences:start and agenttune:preferences:end. Confirm saved text by rereading it, then separately evaluate several fresh tasks without repeating the target style. A single matching greeting does not prove compliance. Undo removes only the added block. Templates have no demonstrated general performance benefit.`;
 
@@ -928,7 +928,7 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://llms.txt",
     name: "AgentTune Machine Index (llms.txt)",
-    description: "Compact (<10 KB) machine directory of AgentTune's 68 MIT templates, 25 model profiles, 28 studies, 43 guides, and MCP tools.",
+    description: "Compact (<10 KB) machine directory of AgentTune's 68 MIT templates, 25 model profiles, 28 studies, 39 guides, and MCP tools.",
     mimeType: "text/markdown",
     assetPath: "/llms.txt"
   },
@@ -1239,11 +1239,107 @@ async function handleRpc(msg, env, request) {
 
 /* ---------- HTTP entry ---------- */
 
+function renderMcpInfoMarkdown() {
+  const toolLines = TOOLS.map((t) => `- \`${t.name}\` — ${t.title}`).join("\n");
+  const promptLines = PROMPTS.map((p) => `- \`${p.name}\` — ${p.description}`).join("\n");
+  return `# AgentTune MCP Server (v${SERVER_INFO.version})
+
+> Stateless Streamable HTTP Model Context Protocol server at \`https://agent-tune.com/mcp\` (zero auth, JSON-RPC 2.0 over \`POST\`).
+
+## Connect
+
+\`\`\`sh
+claude mcp add --transport http agenttune https://agent-tune.com/mcp
+\`\`\`
+
+- **Supported MCP protocol versions:** ${PROTOCOL_VERSIONS.join(", ")}
+- **Docs & Discovery:** [SKILL.md](https://agent-tune.com/SKILL.md) · [llms.txt](https://agent-tune.com/llms.txt) · [Server Card](https://agent-tune.com/.well-known/mcp/server-card.json) · [Agent Card](https://agent-tune.com/.well-known/agent-card.json) · [MCP Setup Guide](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning)
+
+## Tools (${TOOLS.length} Read-Only)
+
+${toolLines}
+
+## Prompts (${PROMPTS.length})
+
+${promptLines}
+
+## URI Resources
+
+- \`agenttune://llms.txt\` · \`agenttune://install-protocol\` · \`agenttune://briefs/november-2026\` · \`agenttune://roles/{slug}\` · \`agenttune://tunings/{system}/{slug}\` · \`agenttune://models/{slug}\`
+`;
+}
+
+function renderMcpInfoHtml() {
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const toolRows = TOOLS.map((t) => `<li><code>${esc(t.name)}</code> — ${esc(t.title)}</li>`).join("");
+  const promptRows = PROMPTS.map((p) => `<li><code>${esc(p.name)}</code> — ${esc(p.description)}</li>`).join("");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTune MCP Server (v${esc(SERVER_INFO.version)})</title>
+  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 28 studies, 39 guides, and 15 read-only tools." />
+  <link rel="canonical" href="https://agent-tune.com/mcp" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <main id="main" class="article-wrap guide-prose" tabindex="-1">
+      <p class="page-eyebrow">Model Context Protocol · v${esc(SERVER_INFO.version)} · Zero Auth</p>
+      <h1 class="h-hero h-research-hero">AgentTune MCP Server</h1>
+      <p class="lede">Stateless Streamable HTTP endpoint at <code>POST https://agent-tune.com/mcp</code> (JSON-RPC 2.0, no sessions, no auth). Connect any MCP client or inspect <a href="/SKILL.md">SKILL.md</a>, <a href="/llms.txt">llms.txt</a>, and <a href="/.well-known/mcp/server-card.json">server-card.json</a>.</p>
+      <pre>claude mcp add --transport http agenttune https://agent-tune.com/mcp</pre>
+      <h2>${TOOLS.length} Read-Only Tools</h2>
+      <ul>${toolRows}</ul>
+      <h2>${PROMPTS.length} Slash Prompts</h2>
+      <ul>${promptRows}</ul>
+      <h2>URI Resources</h2>
+      <p><code>agenttune://llms.txt</code> · <code>agenttune://install-protocol</code> · <code>agenttune://briefs/november-2026</code> · <code>agenttune://roles/{slug}</code> · <code>agenttune://tunings/{system}/{slug}</code> · <code>agenttune://models/{slug}</code></p>
+    </main>
+  </div>
+</body>
+</html>`;
+}
+
+function prefersMarkdownOnGet(acceptHeader) {
+  const parts = String(acceptHeader || "").split(",");
+  let mdQ = -1;
+  let htmlQ = -1;
+  for (const raw of parts) {
+    const segs = raw.trim().split(";").map((s) => s.trim().toLowerCase());
+    if (!segs[0]) continue;
+    let q = 1;
+    for (const p of segs.slice(1)) {
+      if (p.startsWith("q=")) {
+        const parsed = Number(p.slice(2));
+        if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) q = parsed;
+      }
+    }
+    if (segs[0] === "text/markdown" || segs[0] === "text/x-markdown") mdQ = Math.max(mdQ, q);
+    if (segs[0] === "text/html") htmlQ = Math.max(htmlQ, q);
+  }
+  return mdQ > 0 && mdQ >= htmlQ;
+}
+
 async function handleRequest(context) {
   const { request, env } = context;
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: BASE_HEADERS });
+  }
+
+  if (request.method === "GET") {
+    const asMd = prefersMarkdownOnGet(request.headers.get("accept"));
+    return new Response(asMd ? renderMcpInfoMarkdown() : renderMcpInfoHtml(), {
+      status: 200,
+      headers: {
+        ...BASE_HEADERS,
+        vary: "Origin, Accept",
+        "content-type": asMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8"
+      }
+    });
   }
 
   if (request.method !== "POST") {
@@ -1269,7 +1365,7 @@ async function handleRequest(context) {
         }
       },
       405,
-      { allow: "POST, OPTIONS" }
+      { allow: "GET, POST, OPTIONS" }
     );
   }
 

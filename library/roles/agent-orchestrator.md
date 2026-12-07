@@ -5,7 +5,7 @@ role: "agent-orchestrator"
 code: "ORCH"
 name: "Agent Orchestrator"
 group: "product-ops"
-taxonomy_rank: 14
+taxonomy_rank: 12
 taxonomy_score: 91
 canonical_url: https://agent-tune.com/library/roles/agent-orchestrator
 raw_url: https://agent-tune.com/library/roles/agent-orchestrator.md

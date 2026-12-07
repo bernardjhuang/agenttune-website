@@ -25,6 +25,14 @@ test("72-role taxonomy is complete, sums cleanly, and selects exactly the 25 bui
   assert.equal(ROLES.length, 25);
 
   const builtSlugs = new Set(ROLES.map((r) => r.slug));
+  const sortedTax = [...pubTax.roles].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const taxRankBySlug = Object.fromEntries(sortedTax.map((r, i) => [r.slug, i + 1]));
+  const seenRanks = new Set();
+  for (const r of ROLES) {
+    assert.equal(r.rank, taxRankBySlug[r.slug], `Rank mismatch for ${r.slug}: ${r.rank} !== ${taxRankBySlug[r.slug]}`);
+    assert.equal(seenRanks.has(r.rank), false, `Duplicate role rank #${r.rank} on ${r.slug}`);
+    seenRanks.add(r.rank);
+  }
   for (const row of pubTax.roles) {
     assert.equal(
       row.demand + row.team_leverage + row.failure_specificity + row.empirical_grounding,

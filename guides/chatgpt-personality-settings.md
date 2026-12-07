@@ -4,7 +4,7 @@ Guide · OpenAI ChatGPT
 
 # How to change ChatGPT's personality: presets, Custom Instructions, and Voice Mode.
 
-By Bernard Huang · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-personality-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/chatgpt-personality-settings.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
 
 **Quick answer:** Open Settings → Personalization in ChatGPT to choose a Base style preset, adjust Warmth/Enthusiasm/Emoji toggles, and paste concrete rules into Custom Instructions (1,500 chars per box). To change how ChatGPT sounds aloud, open Settings → Voice and pick from 9 voices.
 
