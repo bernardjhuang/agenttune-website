@@ -141,7 +141,13 @@ test("dist _headers prevents duplicate CORS/noindex headers, dist CSS is minifie
     }
   }
 
-  assert.ok(fs.statSync(path.join(DIST, "styles.css")).size < fs.statSync(path.join(ROOT, "styles.css")).size, "dist/styles.css must be minified");
+  const distStyles = readDist("styles.css");
+  const distStylesSize = Buffer.byteLength(distStyles, "utf8");
+  const srcStylesSize = fs.statSync(path.join(ROOT, "styles.css")).size;
+  assert.ok(distStylesSize < srcStylesSize && distStylesSize > srcStylesSize * 0.6, `dist/styles.css unexpected size ${distStylesSize} vs src ${srcStylesSize}`);
+  for (const sel of [".hp2", ".press-spread", ".guide-prose", ".research-figure", ".ab-choice-grid"]) {
+    assert.ok(distStyles.includes(sel), `dist/styles.css missing selector ${sel}`);
+  }
 
   for (const rel of ["models/claude-opus.html", "research/ai-trauma-detox-coaching-cures.html"]) {
     const html = readDist(rel);

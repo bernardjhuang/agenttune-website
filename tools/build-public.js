@@ -16,9 +16,8 @@ const ASSETS=['favicon.svg','favicon.ico','apple-touch-icon.png','resources/font
 const CSS_FILES=['styles.css','resources/fonts/fonts.css','resources/tools/tools.css','resources/tools/navigation.css'];
 function minifyCss(css) {
   const strings=[];
-  const tokenized=String(css).replace(/(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/g,m=>`__CSS_STR_${strings.push(m)-1}__`);
-  const stripped=tokenized
-    .replace(/\/\*[\s\S]*?\*\//g,' ')
+  const pass1=String(css).replace(/\/\*[\s\S]*?\*\/|(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/g,(m,q)=>q?`__CSS_STR_${strings.push(m)-1}__`:' ');
+  const stripped=pass1
     .replace(/\s+/g,' ')
     .replace(/\s*([{}>~;,])\s*/g,'$1')
     .replace(/:\s+/g,':')

@@ -19,10 +19,10 @@ test('published HTML references shared assets by content hash, in both path form
   assert.equal(versionAssets(html, {}), html);
 });
 
-test('minifyCss strips comments and whitespace safely without breaking calc(), pseudo-selectors, or strings', () => {
-  const input = '/* header */\n.a :hover {\n  width: calc(100% - 16px);\n  content: "a: b /* keep */;" ;\n}\n';
+test('minifyCss strips comments and whitespace safely without breaking calc(), pseudo-selectors, apostrophes in comments, or strings', () => {
+  const input = '/* User\'s header */\n.a :hover {\n  width: calc(100% - 16px);\n  content: "a: b /* keep */;" ;\n}\n/* second comment */\n.b { color: red; }\n';
   const out = minifyCss(input);
-  assert.equal(out, '.a :hover{width:calc(100% - 16px);content:"a: b /* keep */"}'.replace('/* keep */"', '/* keep */;"'));
+  assert.equal(out, '.a :hover{width:calc(100% - 16px);content:"a: b /* keep */"}'.replace('/* keep */"', '/* keep */;"') + '.b{color:red}');
   assert.ok(out.includes('.a :hover{'));
   assert.ok(out.includes('calc(100% - 16px)'));
   assert.ok(out.includes('"a: b /* keep */;"'));
