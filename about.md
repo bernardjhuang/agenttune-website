@@ -16,9 +16,9 @@ Find the source repositories on GitHub ([bernardjhuang/agenttune](https://github
 
 ## How we run our experiments
 
-- **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 28 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
+- **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 33 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
 
-- **Disclosed evaluation tiers:** Across our 28 studies, 6 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.
+- **Disclosed evaluation tiers:** Across our 33 studies, 11 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.
 
 - **Limits shown alongside headlines:** Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.
 
@@ -30,7 +30,7 @@ Our 68 [Library templates](https://agent-tune.com/library/) (25 [specialist role
 
 ## Start exploring
 
-- [Empirical AI Psychology Archive (28 Studies)](https://agent-tune.com/research) — raw datasets, methodology, and reproducible benchmarks.
+- [Empirical AI Psychology Archive (33 Studies)](https://agent-tune.com/research) — raw datasets, methodology, and reproducible benchmarks.
 
 - [25 Model-Family Personality Profiles](https://agent-tune.com/models/) — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.
 

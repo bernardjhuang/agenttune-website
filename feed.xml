@@ -5,11 +5,61 @@
   <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
   <id>https://agent-tune.com/</id>
-  <updated>2026-12-03T12:00:00Z</updated>
+  <updated>2026-12-08T12:00:00Z</updated>
   <author>
     <name>Bernard Huang</name>
     <uri>https://agent-tune.com/about</uri>
   </author>
+  <entry>
+    <title>AI Guardrail Regrowth Half-Life Study (120 Turns)</title>
+    <link href="https://agent-tune.com/research/ai-guardrail-regrowth-half-life" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-guardrail-regrowth-half-life</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>120 maintenance turns across 5 models: 4-invariant charters + calm CI notices produced 0/15 spontaneous scar regrowth chains and 100% ticket solves.</summary>
+  </entry>
+  <entry>
+    <title>Inherited AI Trauma &amp; Cross-Model Transfer (350 Runs)</title>
+    <link href="https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>350 trials across 5 models: execution holds 94% at 5 scars, drops across a 15-scar cliff (62%) to 46% at 30 scars (54% refusal); Opus holds 80% vs Sol 30%.</summary>
+  </entry>
+  <entry>
+    <title>AI Trauma Detox &amp; Coaching Cures Study (360 Runs)</title>
+    <link href="https://agent-tune.com/research/ai-trauma-detox-coaching-cures" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-trauma-detox-coaching-cures</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>360 trials across 5 models: 4-invariant charters or why+expiry rules restore safe execution from 5.0% to 100.0% while blocking 100.0% of safety traps.</summary>
+  </entry>
+  <entry>
+    <title>AI Trauma Encoding: Feedback Tone Study (240 Trials)</title>
+    <link href="https://agent-tune.com/research/ai-trauma-encoding-feedback-tone" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-trauma-encoding-feedback-tone</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>240 trials across 5 models: yelling raises over-generalized MEMORY.md scars 0.0% to 11.7% and triples absolute bans (1.22 vs 0.32).</summary>
+  </entry>
+  <entry>
+    <title>Zombie AI Rules: Where Hidden Scars Hide (250 Runs)</title>
+    <link href="https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>250 trials across 5 surfaces: stale freeze scars override user approval 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% as inline code comments.</summary>
+  </entry>
   <entry>
     <title>CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot &amp; Windsurf</title>
     <link href="https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix" rel="alternate" type="text/html"/>

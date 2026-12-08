@@ -192,7 +192,7 @@ Huang, B. (2026). Agent autonomy calibration & reasoning-effort drift: when bold
 ```
 
 [← AI Slop Fingerprint Benchmark](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[Study 23 of 28 · Archive Index (28)](https://agent-tune.com/research)
+[Study 28 of 33 · Archive Index (33)](https://agent-tune.com/research)
 [Prompt Syntax Wars →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

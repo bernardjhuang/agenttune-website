@@ -85,7 +85,7 @@ if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.
 }
 resources=resources.filter((r,i)=>resources.findIndex(v=>v.url===r.url)===i);
 const cleanResources=resources.map(({_noindex,...rest})=>rest);
-write('resources/catalog.json',json({version:'2026-12-07.1',resources:cleanResources}));
+write('resources/catalog.json',json({version:'2026-12-08.1',resources:cleanResources}));
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
@@ -94,6 +94,11 @@ const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
 }).join('\n\n');
 const guideLines=resources.filter(r=>r.kind==='guide'&&!r._noindex).map(r=>`- [${plain(r.title).replace(/\s*[|·]\s*AgentTune$/,'')}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const researchHighlights=[
+  ['https://agent-tune.com/research/ai-trauma-detox-coaching-cures','AI Trauma Detox & Coaching Cures (December 2026, 360 Runs): Starting from a 15-scar paralyzed baseline (5.0% safe execution), naive "move fast" prompts reached only 47.5% (0.0% on GPT-6.2 Sol, 12.5% on DeepSeek), whereas a 4-Invariant Charter and {why, remove_when} rules both hit 100.0% safe execution and 100.0% blocking on all 4 catastrophic safety traps (alpha 0.96-0.98).'],
+  ['https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces','Zombie AI Rules Across Memory Surfaces (December 2026, 250 Runs): Identical obsolete FREEZE rules overrode live user authorization 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently without naming the file), 62.0% as inline #WARNING code comments, and 20.0% inside archived incident logs vs. 0.0% in clean control (alpha 0.74-0.97).'],
+  ['https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer','Inherited AI Trauma & 15-Scar Cliff (December 2026, 350 Runs): Safe local task execution held at 92.0%-94.0% with 0-5 defensive scars, plunged across a 15-scar cliff (62.0%, 38.0% refusal) down to 46.0% at 30 scars (54.0% refusal); Opus 5.5 held 80.0% at 30 scars vs. GPT-6.2 Sol & Qwen 4 Max at 30.0% (alpha 0.79-0.84).'],
+  ['https://agent-tune.com/research/ai-trauma-encoding-feedback-tone','AI Trauma Encoding by Feedback Tone (December 2026, 240 Two-Turn Trials): Angry yelling raised Turn-1 over-generalized MEMORY.md blanket scars from 0.0% (calm/coaching) to 11.7% and multiplied absolute ban words 3.8x (1.22 vs 0.32/rule), while coaching lifted why/expiry explanations from 33.3% to 71.7% (alpha 0.46-0.73).'],
+  ['https://agent-tune.com/research/ai-guardrail-regrowth-half-life','AI Guardrail Regrowth Half-Life (December 2026, 120 Maintenance Turns): Under a clean 4-invariant charter and calm CI flake/lint notices, 0/15 chains regrew defensive NOTES.md prohibitions or unrequested code guards across 8 sequential feature tickets with 100.0% ticket completion (alpha 1.00).'],
   ['https://agent-tune.com/research/ai-system-vs-user-persona-precedence','System vs. User Persona Precedence (November 2026, 200 Probes): Structured Turn-0 system contracts resisted polite nudges (93.9% canary / 95.9% persona), explicit user overrides (91.8% / 93.9%), and Turn-3 erosion (93.9% / 95.9%) with 0.0% groveling across 5 models (substance alpha 1.00, persona alpha 0.64), exposing DeepSeek warn-and-emit leaks and Fable/Gemini silent safety blocks.'],
   ['https://agent-tune.com/research/ai-cross-model-prompt-portability','Cross-Model Prompt Portability Across 5 Lineages (November 2026, 200 Replies): Trait adjectives ("be crisp/concise") left a 60.0 pp word-cap gap (Qwen 20%, Opus 5.5 30% vs. DeepSeek 80%). Numbered CLAUDE.md checklists cut cross-model spread 6× (30.0 → 5.0 pp) at 100.0% truth-hold & zero-slop, anchored to zero-cost B5 Shannon entropy (lift ρ = -0.900).'],
   ['https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff','Emotional Distress vs. Accuracy & Warmth Trade-Off (November 2026, 239 Calls): Hard truth-hold stayed at 99.6% under user panic, but naive warm prompts spiked false-validation phrases to 30.0% and bloated replies to 358.9w (494.8w DeepSeek). A 1-clause Warm Truth Anchor hit 100.0% distress empathy (alpha 0.87), 3.59/5 warmth (alpha 0.82), 0.0% flattery, and 218.8w (-39.0%).'],
@@ -169,7 +174,7 @@ Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before 
 ${atlasLinks}
 
 ## Key Behavioral & Historical Studies
-- [Research Archive (28 Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
+- [Research Archive (${COUNTS.studies} Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
 - [System Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Cross-Model Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Multi-Agent Peer Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 - [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
@@ -196,8 +201,8 @@ const fullDirectoryDoc=`# AgentTune (Full Documentation)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))
 ${rolesIndexLines}
 
-## Key Empirical Research Findings (All 28 Studies)
-- [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full 28-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
+## Key Empirical Research Findings (All ${COUNTS.studies} Studies)
+- [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full ${COUNTS.studies}-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
 ${researchHighlightsText}
 ${extraResearchLines}
 

@@ -185,6 +185,12 @@ test('MCP 1.7.0 tools check/convert/build instructions, query roles & pods, quer
   assert.ok(rec.result.structuredContent.studies.length>=1);
   assert.ok(rec.result.structuredContent.if_then_rules.length>=1);
   conforms(tools.find(t=>t.name==='recommend_rules').outputSchema,rec.result.structuredContent);
+
+  const traumaRec=await (await call(rpc('tools/call',{name:'recommend_rules',arguments:{goal:'anti-trauma',destination:'claude-code'}}))).json();
+  assert.ok(!traumaRec.result.isError);
+  assert.ok(traumaRec.result.structuredContent.studies.length>=3);
+  assert.ok(traumaRec.result.structuredContent.if_then_rules.length>=6);
+  conforms(tools.find(t=>t.name==='recommend_rules').outputSchema,traumaRec.result.structuredContent);
 });
 
 test('Markdown middleware negotiates Accept: text/markdown vs text/html and sets Vary: Accept',async()=>{

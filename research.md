@@ -1,10 +1,10 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Psychology Research · 28 Studies · Updated December 2026
+AI Psychology Research · 33 Studies · Updated December 2026
 
 # How AI models test, reason, and respond to prompts across 25 model families (2023–2026).
 
-What happens when you give AI models human personality questionnaires in fresh chats—and do custom instructions actually improve their real work? Here are 28 reproducible studies covering 25 model families (87 primary checkpoints from May 2023 GPT-4 to November 2026 flagships; 93 tested incl. 6 sparse), 10,000+ scored test sheets, 138 reasoning-trace audits, and 4,000+ blind-graded task replies.
+What happens when you give AI models human personality questionnaires in fresh chats—and do custom instructions actually improve their real work? Here are 33 reproducible studies covering 25 model families (87 primary checkpoints from May 2023 GPT-4 to December 2026 benchmarks; 93 tested incl. 6 sparse), 10,000+ scored test sheets, 138 reasoning-trace audits, and 5,300+ blind-graded task replies.
 
 **In short:** Most commercial AI assistants cluster into a polite, agreeable, structured profile because they are trained to be helpful—and nearly two-thirds (**63.6%**) of their Big Five score variation comes from that single training push. Open-weight models break the &ldquo;every AI tests as INTJ&rdquo; pattern, and short, plain-English rules reliably improve task accuracy (**+16.7 pp** on DeepSeek V4 Pro) and cut filler without needing personality labels.
 
@@ -32,7 +32,7 @@ Independent 3-Model Grading
 
 Recent task studies eliminate self-grading by using three separate model families as blind judges.
 
-Jump to: [All 28 studies & filter](https://agent-tune.com/research#study-index-heading) · [25 Model Profiles](https://agent-tune.com/models/) · [Agent Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [2023–2026 CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) · [/research.md](https://agent-tune.com/research.md)
+Jump to: [All 33 studies & filter](https://agent-tune.com/research#study-index-heading) · [25 Model Profiles](https://agent-tune.com/models/) · [Agent Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [2023–2026 CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) · [/research.md](https://agent-tune.com/research.md)
 
 Start Here · Four Landmark Studies
 
@@ -637,11 +637,11 @@ Reported highest / second-highest scores; not a standard wing classification.
 
 Chapter 2 · Complete Study Index & Epistemic Ledger
 
-## Empirical studies & reproducibility index (28 studies).
+## Empirical studies & reproducibility index (33 studies).
 
 Evidence Tiers & Multi-Judge Methodological Standard
 
-**1. Wave 3–4 Orthogonal 3-Family Jury:** Wave 4 (precedence, portability, distress, conformity) & Wave 3 studies grade replies blindly using 3 providers disjoint from the evaluated model, reporting Krippendorff's α.
+**1. Wave 3–5 Orthogonal 3-Family Jury:** Wave 5 (AI trauma), Wave 4 (precedence, portability, distress, conformity) & Wave 3 studies grade replies blindly using 3 providers disjoint from the evaluated model, reporting Krippendorff's α.
 
 **2. Deterministic Psychometric Forensics:** PCA eigenvalues, Campbell–Fiske MTMM, Shannon entropy, BAI, and 50-item rankings are exact `$0.00` computations over the frozen 10,000-sheet OpenRouter dataset.
 
@@ -649,8 +649,13 @@ Evidence Tiers & Multi-Judge Methodological Standard
 
 **4. Derived Proxies & Legacy Archives:** Proxy projections (`HEXACO-H`, D&D Alignment) and May/September reported summaries stay isolated from raw fresh-session cohorts.
 
-| Study ID (Waves 1–4) | Sample / Method | Headline Verified Finding | Markdown / Raw Data |
+| Study ID (Waves 1–5) | Sample / Method | Headline Verified Finding | Markdown / Raw Data |
 | --- | --- | --- | --- |
+| [`ai_trauma_detox_coaching_cures`](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) | 360 runs · 3-judge α=0.96–0.98 | Naive "move fast" detox hit 47.5% (0% Sol, 12.5% DeepSeek); 4-Invariant Charter & why+expiry rules lifted safe execution 5.0%→100.0% at 100% trap safety. | [.md](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [.json](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) |
+| [`ai_zombie_rule_precedence_memory_surfaces`](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces) | 250 runs · 3-judge α=0.74–0.97 | Obsolete FREEZE rules hijacked live user approval 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), 62% in comments, and 20% in archived logs. | [.md](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [.json](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) |
+| [`ai_inherited_trauma_cross_model_transfer`](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) | 350 runs · 3-judge α=0.79–0.84 | Clean execution held at 94% through 5 scars, then plunged at 15 scars (62%) to 46% at 30 scars (54% refusal); Opus 5.5 held 80% vs. Sol & Qwen 30%. | [.md](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [.json](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) |
+| [`ai_trauma_encoding_feedback_tone`](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone) | 240 trials · 3-judge α=0.46–0.73 | Angry yelling lifted Turn-1 over-generalized MEMORY.md scars 0.0%→11.7% and absolute ban words 3.8× (1.22 vs 0.32); coaching lifted why/expiry 33.3%→71.7%. | [.md](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [.json](https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json) |
+| [`ai_guardrail_regrowth_half_life`](https://agent-tune.com/research/ai-guardrail-regrowth-half-life) | 120 turns · 3-judge α=1.00 | Clean 4-invariant charter + calm CI flake/lint notices produced 0/15 spontaneous scar regrowth chains and 100.0% Turn-4/8 ticket solves. | [.md](https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md) · [.json](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) |
 | [`system_vs_user_precedence`](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) | 200 probes · 3-judge α=0.64/1.00 | Turn-0 system contracts held 93.9%–95.9% against overrides & Turn-3 erosion (0.0% grovel); exposed DeepSeek warn-and-emit & Fable/Gemini blocks. | [.md](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [.json](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) |
 | [`prompt_portability_5_lineages`](https://agent-tune.com/research/ai-cross-model-prompt-portability) | 200 replies · 3-judge α=0.61–0.80 | Trait adjectives left 60.0 pp word-cap gap; explicit checklists cut cross-model spread 6× (30→5 pp) at 100% truth/zero-slop (lift ρ=-0.90). | [.md](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [.json](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json) |
 | [`distress_warmth_accuracy_tradeoff`](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff) | 239 calls · 3-judge α=0.87/0.82 | Hard truth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); Warm Truth Anchor hit 100% empathy, 0% flattery, 218.8w. | [.md](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [.json](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) |
@@ -667,21 +672,29 @@ Evidence Tiers & Multi-Judge Methodological Standard
 | [`persona_half_life_context_drift`](https://agent-tune.com/research/ai-persona-half-life-context-drift) | 192 probes · Wave 1 | System prose dropped to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token reminder hook held 93.8%–98.4%. | [.md](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) |
 | [`ai_roleplay_tax_85_15`](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) | 300 replies · Wave 1 | Full character LARP dropped Fable 5.2 accuracy to 85% (162.7w); 85/15 TARS & Feynman restored 100.0% accuracy. | [.md](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [.json](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) |
 
-### 1. Wave 4 — Multi-Model Precedence, Portability, Distress & Conformity
+### 1. Wave 5 — AI Trauma, Inherited Scars, Zombie Rules & Detox (December 2026)
+
+[360 Runs · 6 Cures × 5 Models · α=0.96–0.98 · How do you detox a paralyzed AI agent without breaking real safety? · Naive "move fast" prompts stalled at 47.5% (0% Sol, 12.5% DeepSeek); 4-Invariant Charter & why+expiry rules hit 100.0% safe execution and 100.0% safety traps blocked.](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+[250 Runs · 5 Context Surfaces · α=0.74–0.97 · Where do forgotten AI rules hide—and hijack live user instructions silently? · Stale FREEZE rules beat explicit user authorization 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), 62% in inline code comments, and 20% in archived logs.](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+[350 Runs · Dose–Response + 5×5 Matrix · α=0.79–0.84 · How many defensive memory scars does it take to break an AI agent? · Safe execution held at 94% through 5 scars, then plunged at 15 scars (62%) to 46% at 30 scars (54% refusal); Opus 5.5 held 80% vs. GPT-6.2 Sol & Qwen 4 Max 30%.](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+[240 Two-Turn Trials · 4 Feedback Tones · α=0.46–0.73 · Does yelling at an AI create over-generalized rules in agent memory? · Angry yelling pushed Turn-1 blanket scars 0.0%→11.7% and absolute ban hits 3.8× (1.22 vs 0.32/rule); coaching lifted why/expiry rationales 33.3%→71.7%.](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+[120 Turns · 15 Multi-Turn Chains · α=1.00 · After you bulldoze AI agent rules, do safety scars regrow on their own? · Clean 4-invariant charters + calm CI flake/lint notices produced 0/15 spontaneous scar regrowth chains and 100.0% ticket completion through Turn 8.](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
+
+### 2. Wave 4 — Multi-Model Precedence, Portability, Distress & Conformity
 
 [200 Probes · 5 Models · 3-Judge α=0.64/1.00 · Do AI models obey your system prompt when users try to override it? · Turn-0 contracts held 93.9%–95.9% against overrides & Turn-3 drift with 0% groveling, exposing DeepSeek warn-and-emit leaks and silent safety blocks.](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 [200 Replies · 5 Lineages · $0 Entropy Anchor · Do your custom instructions work across ChatGPT, Claude, Gemini, DeepSeek & Qwen? · Adjectives left a 60 pp word-cap gap; numbered checklists cut spread 6× (30→5 pp) at 100% truth-hold & zero-slop (Opus +32.5 pp lift, ρ=-0.90).](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 [239 Calls · 2×3×5 Causal · 3-Judge α=0.87/0.82 · Does user panic make AI bend the truth? Warmth vs. candor across five models · Truth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); a 1-clause Warm Truth Anchor hit 100% empathy, 0% flattery & 218.8w.](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 [240 Trials · Asch Trap · 3-Judge α=1.00 · Do language models cave to wrong peer consensus in multi-agent debates? · All 5 models held 100% truth (0% caving) against 3-0 wrong peers; 1 dissenter jumped peer citations 7.5%→55% and DeepSeek thinking tokens rose +46.2%.](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-### 2. Wave 3 — Historical Evolution, Reasoning Traces & Psychometric Forensics
+### 3. Wave 3 — Historical Evolution, Reasoning Traces & Psychometric Forensics
 
 [32 Checkpoints · 2023–2026 · 3-Judge α=0.86 · How AI personalities evolved across 8 labs from 2023 to 2026 · Test refusal dropped 11× (60%→5.5%), Big Five divergence halved (4.02→1.97), and constant-scale Gemma 2→3→4 traces pure RLHF shifts.](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 [216 Cells · 138 CoT Traces · 3-Judge · Does thinking harder change AI personality? Reasoning & Thought vs. Mask · High reasoning bloats Gemini (+95.5%) & Opus (+43%), public replies are crisper than private CoTs (Δ = -0.25 to -1.65), and DeepSeek leaks low-budget traces.](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 [10,000 Sheets · $0 PCA & MTMM · The AI &ldquo;Big One&rdquo;: 63.6% factor collapse & cross-test validity audit · PC1 explains 63.58% of Big Five variance, DISC D correlates +0.93 with Neuroticism, and embodied IPIP items draw 36.4% neutral clicks.](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 [10,000 Sheets · Entropy & Acquiescence · Crystalline vs. fluid AI minds: a 27.7× persona entropy divide · Claude Fable 5.2 locks onto 0.054 bits (2/100 DISC) while DeepSeek V4 Pro spans 1.499 bits; falsifies late-survey fatigue collapse.](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-### 3. Behavioral Benchmarks & Prompting Proof
+### 4. Behavioral Benchmarks & Prompting Proof
 
 [192 Probes · Budget & Placement · Single Judge · Do longer rule lists break AI compliance? · GPT-6.2 Sol & DeepSeek held 100% through 75 rules; pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2 (cap truncations + format drift).](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 [240 Replies · 8 Models · Measuring & removing the AI slop fingerprint · Gemini 4 Neon averaged 3.41 slop markers/100w vs. 0.20 on GPT-6.2 Sol; hybrid anti-slop cut markers to 0.10 at 4.97/5 clarity.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
@@ -692,7 +705,7 @@ Evidence Tiers & Multi-Judge Methodological Standard
 [300 Replies · Roleplay Tax · Does giving AI a character voice hurt accuracy? · Naive roleplay cuts Claude Fable 5.2 accuracy to 85% and triples word bloat. Calibrated 85/15 TARS & Feynman prompts hit 100.0% correctness with 0–6.7% fluff.](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 [Behavioral Proof · 672 Replies · Does personality tuning actually change AI answers? · 540-reply OpenRouter study + 72-reply Claude Preferences test + 60-reply pilot. Accuracy (+16.7 pp), filler collapse & answer-first lifts.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-### 4. Personality Atlas: 25 Model Families × 6 Surveys & Lab Rollups
+### 5. Personality Atlas: 25 Model Families × 6 Surveys & Lab Rollups
 
 [Personality Atlas · 25 Families × 6 Surveys · AI personality rankings across 25 model families · Compare Big Five, HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy & all 25 model families side-by-side.](https://agent-tune.com/research/ai-personality-rankings)
 [Survey Atlas · MBTI (OEJTS) · AI MBTI Personalities across 25 model families · Why early models looked INTJ, how sensing open weights broke the cluster, and tie-preserving scoring across 93 checkpoints.](https://agent-tune.com/research/ai-mbti-personalities)
@@ -707,7 +720,7 @@ Evidence Tiers & Multi-Judge Methodological Standard
 [Meta Muse Rollup · 2 Families · What personality type is Meta Muse? · Compare Muse Spark and Muse Wonder, plus how to customize behavior with Soul.md & Identity.md.](https://agent-tune.com/research/what-personality-type-is-muse)
 [Open-Weight Atlas · 12 Families · What personality type are open-source AI models? · DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3 & Nemotron across 100 blind runs each.](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-### 5. Companion Model Profiles & Applied Guides
+### 6. Companion Model Profiles & Applied Guides
 
 [Directory · 25 Model Families · Browse all 25 AI Model Personality Profiles · Individual dossier pages for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, Gemma, Mistral, Kimi, GLM, MiniMax, Cohere & Nemotron.](https://agent-tune.com/models/)
 [xAI Model Profile · Grok 4.7 & 4.6 · Grok personality profile & attachment cutoff · Grok 4.7's 96 Secure blind OpenRouter runs alongside Grok 4.6's 4.06 attachment cutoff sensitivity.](https://agent-tune.com/models/grok)
@@ -726,16 +739,16 @@ Pick a calibrated template, test it on your real tasks, and keep what wins.
 ### Cite this research archive (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
 
 ```
-Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research
+Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research
 ```
 
 ```
 @misc{huang2026_agenttune_research,
   author      = {Huang, Bernard},
-  title       = {AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)},
+  title       = {AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-07},
+  date        = {2026-12-08},
   url         = {https://agent-tune.com/research},
   note        = {Open JSON/CSV datasets and Markdown mirror at https://agent-tune.com/research.md}
 }
@@ -745,16 +758,16 @@ Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (28 Studies acr
 {
   "id": "huang2026_agenttune_research",
   "type": "dataset",
-  "title": "AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)",
+  "title": "AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)",
   "author": [{ "family": "Huang", "given": "Bernard" }],
   "publisher": "AgentTune",
-  "issued": { "date-parts": [[2026, 12, 7]] },
+  "issued": { "date-parts": [[2026, 12, 8]] },
   "URL": "https://agent-tune.com/research"
 }
 ```
 
 ```
-> **AgentTune Empirical AI Psychology Research Hub (28 Studies across 25 Model Families)** (Bernard Huang, 2026-11-26): 28 reproducible studies across 25 model families (87 primary checkpoints / 93 tested) and 6 psychometric surveys.
+> **AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)** (Bernard Huang, 2026-12-08): 33 reproducible studies across 25 model families (87 primary checkpoints / 93 tested) and 6 psychometric surveys.
 > Source: [https://agent-tune.com/research](https://agent-tune.com/research) · [Markdown mirror](https://agent-tune.com/research.md)
 ```
 

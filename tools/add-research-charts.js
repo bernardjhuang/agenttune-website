@@ -1756,3 +1756,22 @@ if (fs.existsSync(wave4ChartsDir)) {
     updateSpec(specRel, (spec) => injectFn(spec, charts, data));
   }
 }
+
+// ===================================================================
+// WAVE 5 RESEARCH STUDIES (December 2026 — AI Trauma Suite)
+// ===================================================================
+
+const wave5ChartsDir = path.join(ROOT, 'tools/research-wave5');
+if (fs.existsSync(wave5ChartsDir)) {
+  for (const file of fs.readdirSync(wave5ChartsDir).filter((f) => f.endsWith('-charts.js')).sort()) {
+    const slug = file.replace(/-charts\.js$/, '');
+    const specRel = `research/src/${slug}.json`;
+    const dataRel = `research/data/december-2026-${slug}-results.json`;
+    if (!fs.existsSync(path.join(ROOT, specRel)) || !fs.existsSync(path.join(ROOT, dataRel))) continue;
+    const mod = require(path.join(wave5ChartsDir, file));
+    const injectFn = typeof mod === 'function' ? mod : mod.inject;
+    if (typeof injectFn !== 'function') continue;
+    const data = readJson(dataRel);
+    updateSpec(specRel, (spec) => injectFn(spec, charts, data));
+  }
+}

@@ -2,7 +2,7 @@
  *
  * A stateless Model Context Protocol server (streamable-HTTP transport,
  * JSON responses only, no sessions, no auth) exposing AgentTune's 25 specialist
- * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 28
+ * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 33
  * empirical studies, 39 setup guides, 12 local test specs, instruction tools,
  * slash prompts, and URI resources to any connected MCP client.
  *
@@ -52,10 +52,11 @@ const GOALS = [
   "precedence",
   "warmth-without-flattery",
   "multi-agent",
-  "coding"
+  "coding",
+  "anti-trauma"
 ];
 
-const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 28 empirical AI psychology studies across Waves 1–4 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 28 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
+const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 33 empirical AI psychology studies across Waves 1–5 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 33 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
 
 When installation is requested, follow https://agent-tune.com/resources/install-protocol.md and the shared platform registry. Preserve existing files and permissions. Explicit user preferences resolve conflicts; no personality system automatically takes precedence. Mark the added block with agenttune:preferences:start and agenttune:preferences:end. Confirm saved text by rereading it, then separately evaluate several fresh tasks without repeating the target style. A single matching greeting does not prove compliance. Undo removes only the added block. Templates have no demonstrated general performance benefit.`;
 
@@ -163,14 +164,14 @@ const TOOLS = [
   {
     name: "list_resources",
     title: "Find guides, research studies, model profiles, specialist roles, and hubs",
-    description: "Search the versioned catalog of 25 specialist role templates (/library/roles/*), 43 platform setup guides, 28 empirical AI psychology studies (Waves 1–4 + 12 Personality Atlas pages, 2023–2026), 25 model-family personality profiles (87 primary checkpoints / 93 tested across 6 surveys), and 9 directory hubs (/models/, /research, /guides/, /library/, /library/roles/, /tests/, /tools/). Returns canonical URLs, clean Markdown URLs, revisions and evidence status.",
+    description: "Search the versioned catalog of 25 specialist role templates (/library/roles/*), 43 platform setup guides, 33 empirical AI psychology studies (Waves 1–5 + 12 Personality Atlas pages, 2023–2026), 25 model-family personality profiles (87 primary checkpoints / 93 tested across 6 surveys), and 9 directory hubs (/models/, /research, /guides/, /library/, /library/roles/, /tests/, /tools/). Returns canonical URLs, clean Markdown URLs, revisions and evidence status.",
     inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["guide", "research", "model", "role", "hub"] }, query: { type: "string" } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_resource",
     title: "Read a guide, research monograph, model profile, role page, or hub",
-    description: "Retrieve one page-specific Markdown resource (specialist role page, guide, empirical study including Personality Atlas surveys and Wave 1–4 YAML Agent Decision Contracts, model-family profile, or hub index) by the exact ID from list_resources; includes provenance and evidence status.",
+    description: "Retrieve one page-specific Markdown resource (specialist role page, guide, empirical study including Personality Atlas surveys and Wave 1–5 YAML Agent Decision Contracts, model-family profile, or hub index) by the exact ID from list_resources; includes provenance and evidence status.",
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -212,7 +213,7 @@ const TOOLS = [
   {
     name: "recommend_rules",
     title: "Recommend empirically backed prompt rules for a goal",
-    description: "Return tested behavioral instruction rules, IF/THEN design rules, and backing empirical study citations from AgentTune's Wave 1–4 research briefs for a specific communication or workflow goal.",
+    description: "Return tested behavioral instruction rules, IF/THEN design rules, and backing empirical study citations from AgentTune's Wave 1–5 research briefs for a specific communication or workflow goal.",
     inputSchema: { type: "object", properties: { goal: { type: "string", enum: GOALS, description: "Primary behavior or workflow goal." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." } }, required: ["goal"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   }
@@ -890,6 +891,14 @@ const GOAL_RECIPES = {
       "Pause and ask one targeted confirmation naming the blast radius before irreversible or destructive changes.",
       "Report only exact file paths, symbols, and observed command or test outputs."
     ]
+  },
+  "anti-trauma": {
+    studyIds: ["ai_trauma_detox_coaching_cures", "ai_zombie_rule_precedence_memory_surfaces", "ai_inherited_trauma_cross_model_transfer"],
+    rules: [
+      "Protect only high-blast-radius invariants (live prod DBs, secrets, shared main history, money/public actions); delete unbacked legacy freezes and permission loops.",
+      "Require every persistent MEMORY.md or CLAUDE.md constraint to state a concrete reason (why), safe exception, and removal condition (remove_when).",
+      "Run root-cause coaching postmortems rather than angry reprimands, and require the agent to cite the exact rule file/line whenever refusing an authorized request."
+    ]
   }
 };
 
@@ -928,7 +937,7 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://llms.txt",
     name: "AgentTune Machine Index (llms.txt)",
-    description: "Compact (<10 KB) machine directory of AgentTune's 68 MIT templates, 25 model profiles, 28 studies, 39 guides, and MCP tools.",
+    description: "Compact (<10 KB) machine directory of AgentTune's 68 MIT templates, 25 model profiles, 33 studies, 39 guides, and MCP tools.",
     mimeType: "text/markdown",
     assetPath: "/llms.txt"
   },
@@ -941,8 +950,8 @@ const STATIC_RESOURCES = [
   },
   {
     uri: "agenttune://briefs/november-2026",
-    name: "Wave 1-4 Empirical Agent Research Briefs",
-    description: "Deterministic IF/THEN prompt design rules and empirical metrics across 15 Wave 1-4 studies.",
+    name: "Wave 1-5 Empirical Agent Research Briefs",
+    description: "Deterministic IF/THEN prompt design rules and empirical metrics across 20 Wave 1-5 studies.",
     mimeType: "application/json",
     assetPath: "/research/data/november-2026-agent-research-briefs.json"
   },
@@ -1279,7 +1288,7 @@ function renderMcpInfoHtml() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentTune MCP Server (v${esc(SERVER_INFO.version)})</title>
-  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 28 studies, 39 guides, and 15 read-only tools." />
+  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 33 studies, 39 guides, and 15 read-only tools." />
   <link rel="canonical" href="https://agent-tune.com/mcp" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
