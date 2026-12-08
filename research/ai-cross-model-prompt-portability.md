@@ -225,8 +225,8 @@ Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Clau
 > Source: [https://agent-tune.com/research/ai-cross-model-prompt-portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Markdown mirror](https://agent-tune.com/research/ai-cross-model-prompt-portability.md)
 ```
 
-[← System vs. User Persona Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-[Study 14 of 28 · Archive Index (28)](https://agent-tune.com/research)
+[← Trauma Detox & Coaching Cures (Safety Pareto)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+[Study 19 of 33 · Archive Index (33)](https://agent-tune.com/research)
 [Distress vs. Warmth & Truth Trade-Off →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

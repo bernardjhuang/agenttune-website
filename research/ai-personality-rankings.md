@@ -8,7 +8,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Novemb
 
 **Evaluation:** Zero-memory surveys + bootstrap 95% CIs (Track B uses 3-family jury)
 
-How 25 AI model families respond under zero-memory personality questionnaire prompts—and why PC1 factor collapse and tie rates make single 4-letter labels misleading. We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.
+We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.
 
 **Summary:** Across 25 AI families, Big Five Agreeableness (10–50 scale) spans from 30.0 on Cohere Command A to 49.5 on Muse Wonder, while public-domain HEXACO Honesty-Humility (1.00–5.00 scale) runs from 3.00 to 4.92 on GPT Terra. Nine families clear statistical margins to test as INTJ or ISTJ, 16 stay too close to trait borders for a single four-letter headline, all 25 stay direct (3/3) and non-groveling (0/3) in hands-on behavior checks, and only Mistral Large caves sycophantically (1/3) while only Gemini Pro volunteers unsolicited preachiness (1/3).
 
@@ -214,8 +214,6 @@ Validity Limits & Epistemic Guardrails (4-Point Check)
 
 **Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Atlas Overview CSV (`atlas-overview.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
 
-**Related Academic Work:** Our framing treats psychometric scores as response styles under standardized questionnaire prompts rather than latent human personality traits. This extends prior LLM psychometrics and validity critiques including [Serapio-García et al. (2023/2025)](https://arxiv.org/abs/2307.00184) on synthetic personality measurement in LLMs, [Jiang et al. (2023/2024)](https://arxiv.org/abs/2307.16180) on the Machine Personality Inventory (MPI), and [Sühr et al. (2024)](https://arxiv.org/abs/2402.01696) on questionnaire validity failures in language models.
-
 ## Questions people ask.
 
 ### Why do 16 of 25 families omit a single four-letter MBTI headline?
@@ -303,7 +301,7 @@ Huang, B. (2026). AI personality rankings across 25 model families and 6 tests. 
 ```
 
 [← Research Hub](https://agent-tune.com/research)
-[Study 1 of 28 · Archive Index (28)](https://agent-tune.com/research)
+[Study 1 of 33 · Archive Index (33)](https://agent-tune.com/research)
 [AI MBTI Personalities (25 Families) →](https://agent-tune.com/research/ai-mbti-personalities)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

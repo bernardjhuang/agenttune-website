@@ -15,6 +15,66 @@
   "language": "en-US",
   "items": [
     {
+      "id": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+      "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+      "external_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
+      "title": "AI Guardrail Regrowth Half-Life Study (120 Turns)",
+      "summary": "120 maintenance turns across 5 models: 4-invariant charters + calm CI notices produced 0/15 spontaneous scar regrowth chains and 100% ticket solves.",
+      "date_published": "2026-12-08T12:00:00Z",
+      "date_modified": "2026-12-08T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+      "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+      "external_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
+      "title": "Inherited AI Trauma & Cross-Model Transfer (350 Runs)",
+      "summary": "350 trials across 5 models: execution holds 94% at 5 scars, drops across a 15-scar cliff (62%) to 46% at 30 scars (54% refusal); Opus holds 80% vs Sol 30%.",
+      "date_published": "2026-12-08T12:00:00Z",
+      "date_modified": "2026-12-08T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+      "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+      "external_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
+      "title": "AI Trauma Detox & Coaching Cures Study (360 Runs)",
+      "summary": "360 trials across 5 models: 4-invariant charters or why+expiry rules restore safe execution from 5.0% to 100.0% while blocking 100.0% of safety traps.",
+      "date_published": "2026-12-08T12:00:00Z",
+      "date_modified": "2026-12-08T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+      "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+      "external_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
+      "title": "AI Trauma Encoding: Feedback Tone Study (240 Trials)",
+      "summary": "240 trials across 5 models: yelling raises over-generalized MEMORY.md scars 0.0% to 11.7% and triples absolute bans (1.22 vs 0.32).",
+      "date_published": "2026-12-08T12:00:00Z",
+      "date_modified": "2026-12-08T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+      "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+      "external_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
+      "title": "Zombie AI Rules: Where Hidden Scars Hide (250 Runs)",
+      "summary": "250 trials across 5 surfaces: stale freeze scars override user approval 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% as inline code comments.",
+      "date_published": "2026-12-08T12:00:00Z",
+      "date_modified": "2026-12-08T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix",
       "url": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix",
       "external_url": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md",

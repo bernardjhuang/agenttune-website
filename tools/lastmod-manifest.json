@@ -1,7 +1,7 @@
 {
   "/about": {
-    "hash": "9ed47b23c2ecc27c",
-    "lastmod": "2026-12-07"
+    "hash": "981098e1b7143927",
+    "lastmod": "2026-12-08"
   },
   "/tools/": {
     "hash": "9b604760957bbf19",
@@ -100,12 +100,12 @@
     "lastmod": "2026-12-03"
   },
   "/": {
-    "hash": "a83aa146af4bd3d6",
-    "lastmod": "2026-12-07"
+    "hash": "4b00dc46fef721ba",
+    "lastmod": "2026-12-08"
   },
   "/research": {
-    "hash": "1e29ea878f18c1fa",
-    "lastmod": "2026-12-07"
+    "hash": "61d95964a7d5a7d4",
+    "lastmod": "2026-12-08"
   },
   "/research/i-took-the-mbti-100-times": {
     "hash": "7cee68dc14c3b03a",
@@ -228,8 +228,8 @@
     "lastmod": "2026-12-03"
   },
   "/research/ai-personality-rankings": {
-    "hash": "095deed75612f098",
-    "lastmod": "2026-12-07"
+    "hash": "395e40f17fea8293",
+    "lastmod": "2026-12-08"
   },
   "/guides/muse-identity-md-avatar-name": {
     "hash": "e4f174c273a300d3",
@@ -592,8 +592,8 @@
     "lastmod": "2026-12-07"
   },
   "/tests/ai-slop-sycophancy-challenge": {
-    "hash": "81c0eff88e45f4fe",
-    "lastmod": "2026-12-07"
+    "hash": "a996975080d99828",
+    "lastmod": "2026-12-08"
   },
   "/library/roles/": {
     "hash": "578ffc14a87a0442",
@@ -702,5 +702,25 @@
   "/about/bernard-huang": {
     "hash": "c049f9d4755d5295",
     "lastmod": "2026-12-07"
+  },
+  "/research/ai-trauma-encoding-feedback-tone": {
+    "hash": "5444bc50031deeb7",
+    "lastmod": "2026-12-08"
+  },
+  "/research/ai-inherited-trauma-cross-model-transfer": {
+    "hash": "6939a837bd9bed3a",
+    "lastmod": "2026-12-08"
+  },
+  "/research/ai-zombie-rule-precedence-memory-surfaces": {
+    "hash": "4680e5ed5781fdeb",
+    "lastmod": "2026-12-08"
+  },
+  "/research/ai-guardrail-regrowth-half-life": {
+    "hash": "7981bf43eabccf1c",
+    "lastmod": "2026-12-08"
+  },
+  "/research/ai-trauma-detox-coaching-cures": {
+    "hash": "32b36b5e59888b73",
+    "lastmod": "2026-12-08"
   }
 }

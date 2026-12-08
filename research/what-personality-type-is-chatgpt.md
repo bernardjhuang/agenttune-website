@@ -216,7 +216,7 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
 ```
 
 [← What Personality Type Is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-[Study 9 of 28 · Archive Index (28)](https://agent-tune.com/research)
+[Study 9 of 33 · Archive Index (33)](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)
 
 **Provenance & scoring note:** These pages analyze our frozen May 2026, September 2026, and November 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

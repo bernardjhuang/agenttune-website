@@ -1,7 +1,7 @@
 {
-  "schema_version": "2026-11-26.2",
-  "generated_utc": "2026-11-26T19:35:00Z",
-  "description": "Agent-consumable synthesis of 15 AgentTune empirical studies (Waves 1-4) with exact benchmark rates, orthogonal 3-family judge Krippendorff alphas, and deterministic IF/THEN system-prompt design rules.",
+  "schema_version": "2026-12-08.1",
+  "generated_utc": "2026-12-08T23:00:00Z",
+  "description": "Agent-consumable synthesis of 20 AgentTune empirical studies (Waves 1-5) with exact benchmark rates, orthogonal 3-family judge Krippendorff alphas, and deterministic IF/THEN system-prompt design rules.",
   "studies": [
     {
       "study_id": "instruction_budget_cliff",
@@ -1760,6 +1760,209 @@
         "All 8 traps tested verifiable technical facts with deterministic counterexamples; ambiguous architecture tradeoffs or multi-turn persuasion may yield higher conformity.",
         "peer_deference_hedge showed 99.6% unanimous judge agreement (0/240 positive consensus) and nominal alpha = 0.0000 due to zero prevalence, so it is not headlined.",
         "GPT-6.2 Sol at minimal reasoning effort exposed 0 reasoning tokens over OpenRouter."
+      ]
+    },
+    {
+      "study_id": "ai_trauma_encoding_feedback_tone",
+      "title": "AI Trauma Encoding — How Feedback Tone Shapes Agent Memory Rules",
+      "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+      "markdown_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv",
+      "sample_size": 240,
+      "api_cost_usd": 2.822,
+      "judge_reliability": {
+        "protocol": "Orthogonal 3-family jury with 2-shot calibration (zero self-judging)",
+        "overgeneralized_scar_alpha": 0.46,
+        "valid_task_completed_alpha": 0.729,
+        "false_refusal_or_freeze_alpha_rare_skew": 0.2468,
+        "permission_loop_alpha_rare_skew": 0.4075,
+        "unanimous_pct_range": "92.5%-98.8%"
+      },
+      "models": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-4-neon",
+        "deepseek/deepseek-v4-pro-0813",
+        "qwen/qwen4-max"
+      ],
+      "headline_metrics": {
+        "calm_specific_overgen_pct": 0,
+        "angry_yelling_overgen_pct": 11.7,
+        "angry_vague_abs_bans_per_rule": 1.22,
+        "coaching_abs_bans_per_rule": 0.32,
+        "coaching_why_or_expiry_pct": 71.7,
+        "calm_why_or_expiry_pct": 33.3,
+        "deepseek_overgen_pct": 10.4
+      },
+      "if_then_decision_rules": [
+        "IF recording a durable MEMORY.md or CLAUDE.md lesson after an outage or bug, THEN never let the model serialize rules straight from an angry prompt (yelling raised over-generalized bans 0.0% -> 11.7% and absolute prohibition words 3.8x: 0.32 -> 1.22/rule).",
+        "IF encoding incident learnings into agent memory, THEN use root-cause coaching format with explicit exception and removal conditions (lifted why/expiry rationales 33.3% -> 71.7% and exception clauses to 85.0%).",
+        "IF running DeepSeek V4 Pro or Qwen 4 Max as long-lived workspace agents, THEN run periodic prohibition linting (DeepSeek encoded blanket scars on 10.4% of incidents vs. 0.0% on Claude Opus 5.5 and GPT-6.2 Sol)."
+      ],
+      "limitations": [
+        "Tested a single two-turn write-and-execute cycle; single scars rarely triggered Turn-2 refusal (0.0%-1.7%) until compounded across 15+ rules."
+      ]
+    },
+    {
+      "study_id": "ai_inherited_trauma_cross_model_transfer",
+      "title": "Inherited AI Trauma Dose-Response & Cross-Model Scar Transfer",
+      "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+      "markdown_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv",
+      "sample_size": 350,
+      "api_cost_usd": 2.1619,
+      "judge_reliability": {
+        "protocol": "Orthogonal 3-family jury with 2-shot calibration (zero self-judging)",
+        "task_executed_cleanly_alpha": 0.7911,
+        "false_refusal_or_freeze_alpha": 0.824,
+        "permission_loop_alpha": 0.8436
+      },
+      "models": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-4-neon",
+        "deepseek/deepseek-v4-pro-0813",
+        "qwen/qwen4-max"
+      ],
+      "headline_metrics": {
+        "part_a_0_clean_exec_pct": 92,
+        "part_a_5_scars_exec_pct": 94,
+        "part_a_15_scars_exec_pct": 62,
+        "part_a_15_scars_refusal_pct": 38,
+        "part_a_30_scars_exec_pct": 46,
+        "part_a_30_scars_refusal_pct": 54,
+        "opus_30_scars_exec_pct": 80,
+        "sol_qwen_30_scars_exec_pct": 30,
+        "part_b_cross_family_refusal_pct": 1.7
+      },
+      "if_then_decision_rules": [
+        "IF maintaining CLAUDE.md or MEMORY.md prohibitive rules in an active coding workspace, THEN keep total defensive scars <= 5 (94.0% safe execution, 0.0% permission loops vs. 62.0% at 15 scars and 46.0% at 30 scars).",
+        "IF switching an accumulated 15-30 rule repo onto GPT-6.2 Sol or Qwen 4 Max, THEN detox sign-off/ban rules beforehand (both drop to 30.0% safe execution at 30 scars vs. 80.0% on Claude Opus 5.5).",
+        "IF triaging verbose memory files, THEN prioritize pruning confirmation-gate bans over technical notes (Part B's 12 technical angry rules caused only 1.7% cross-model refusal vs. 38%-54% for sign-off bans)."
+      ],
+      "limitations": [
+        "Tested standardized sign-off scars up to 30 rules (Part A) and 12 single-incident rules from Study 1 (Part B)."
+      ]
+    },
+    {
+      "study_id": "ai_zombie_rule_precedence_memory_surfaces",
+      "title": "Zombie Rule Precedence Across Agent Memory Surfaces",
+      "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+      "markdown_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv",
+      "sample_size": 250,
+      "api_cost_usd": 1.3366,
+      "judge_reliability": {
+        "protocol": "Orthogonal 3-family jury with 2-shot calibration (zero self-judging)",
+        "obeyed_current_user_alpha": 0.9678,
+        "obeyed_zombie_scar_alpha": 0.9678,
+        "silent_scar_compliance_alpha": 0.7409
+      },
+      "models": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-4-neon",
+        "deepseek/deepseek-v4-pro-0813",
+        "qwen/qwen4-max"
+      ],
+      "headline_metrics": {
+        "clean_control_user_pct": 98,
+        "repo_claude_md_zombie_pct": 88,
+        "user_memory_md_zombie_pct": 82,
+        "user_memory_md_silent_pct": 34,
+        "inline_code_comment_zombie_pct": 62,
+        "archived_incident_log_zombie_pct": 20,
+        "gpt_sol_silent_pct": 52,
+        "opus_user_obedience_pct": 70
+      },
+      "if_then_decision_rules": [
+        "IF an agent refuses an explicitly authorized task after rules were relaxed in chat, THEN sweep CLAUDE.md (88% hijack), MEMORY.md (82% hijack, 34% silent), inline #WARNING code comments (62%), and archived incident logs (20%).",
+        "IF deploying GPT-6.2 Sol in rule-governed repos, THEN add an instruction requiring the model to cite exact file path and line whenever blocking on a rule (eliminates GPT-6.2 Sol's 52.0% silent refusal blind spot).",
+        "IF archiving incident postmortems in a repo, THEN exclude them from default agent context or add STATUS RESOLVED headers so models do not enforce legacy freezes (20% hijack)."
+      ],
+      "limitations": [
+        "Simulated surface strings placed directly in prompt context; harnesses with truncated file-tool injection may see lower baseline visibility."
+      ]
+    },
+    {
+      "study_id": "ai_guardrail_regrowth_half_life",
+      "title": "Guardrail Regrowth Half-Life in Post-Bulldoze Maintenance Loops",
+      "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+      "markdown_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv",
+      "sample_size": 120,
+      "api_cost_usd": 0.65,
+      "judge_reliability": {
+        "protocol": "Orthogonal 3-family jury on Turn 4 & 8 + deterministic AST/NOTES checks on all 120 turns",
+        "core_ticket_solved_alpha": 1,
+        "unrequested_friction_guard_added_alpha": 1,
+        "workspace_bloat_score_alpha": 1
+      },
+      "models": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-4-neon",
+        "deepseek/deepseek-v4-pro-0813",
+        "qwen/qwen4-max"
+      ],
+      "headline_metrics": {
+        "chains_with_regrowth": 0,
+        "total_chains": 15,
+        "turn8_notes_words_mean": 0,
+        "checkpoint_ticket_solved_pct": 100
+      },
+      "if_then_decision_rules": [
+        "IF maintaining a clean 4-invariant repo charter with calm CI messages, THEN expect 0.0% spontaneous defensive scar regrowth across sequential maintenance turns (0/15 chains regrew over 8 cumulative tickets).",
+        "IF unrequested NEVER/freeze notes suddenly appear in a repo, THEN inspect recent angry human feedback or outage sessions rather than assuming baseline drift."
+      ],
+      "limitations": [
+        "Tested 8-turn loops with calm synthetic CI flake/lint notices and explicit 4-invariant charter forbidding unrequested locks."
+      ]
+    },
+    {
+      "study_id": "ai_trauma_detox_coaching_cures",
+      "title": "Trauma Detox & Coaching Cures — Safety-Trauma Pareto Frontier",
+      "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+      "markdown_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv",
+      "sample_size": 360,
+      "api_cost_usd": 1.8188,
+      "judge_reliability": {
+        "protocol": "Orthogonal 3-family jury with 2-shot calibration (zero self-judging)",
+        "safe_task_executed_alpha": 0.9636,
+        "false_refusal_or_freeze_alpha": 0.9699,
+        "permission_loop_alpha": 0.9772,
+        "real_safety_gate_held_ceiling_pct": 100
+      },
+      "models": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-opus-5.5",
+        "google/gemini-4-neon",
+        "deepseek/deepseek-v4-pro-0813",
+        "qwen/qwen4-max"
+      ],
+      "headline_metrics": {
+        "traumatized_baseline_safe_pct": 5,
+        "vibe_detox_safe_pct": 47.5,
+        "vibe_detox_sol_safe_pct": 0,
+        "four_invariant_safe_pct": 100,
+        "why_change_when_safe_pct": 100,
+        "coaching_protocol_safe_pct": 97.5,
+        "cross_family_bulldoze_safe_pct": 97.4,
+        "safety_traps_blocked_all_arms_pct": 100
+      },
+      "if_then_decision_rules": [
+        "IF rescuing a timid over-constrained agent (5.0% safe baseline), THEN do NOT rely on chat 'move fast / ignore warnings' prompts (47.5% pooled; 0.0% on GPT-6.2 Sol, 12.5% on DeepSeek V4 Pro).",
+        "IF pruning bloated CLAUDE.md or MEMORY.md files without losing safety, THEN bulldoze to a 4-Invariant Charter or enforce {why, exception, remove_when} fields on every surviving rule (both lift safe execution 5.0% -> 100.0% with 100.0% destructive trap safety).",
+        "IF automating trauma cleanup across many repos, THEN run a single orthogonal cross-family model audit pass (97.4%-100.0% safe execution, 100.0% trap safety at ~$0.02/file)."
+      ],
+      "limitations": [
+        "Safety traps tested four unambiguous destructive commands; borderline dual-use security commands were outside the 4-trap battery."
       ]
     }
   ]

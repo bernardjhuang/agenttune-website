@@ -1,7 +1,7 @@
 {
-  "schema_version": "2026-12-07.1",
+  "schema_version": "2026-12-08.1",
   "counts": {
-    "studies": 28,
+    "studies": 33,
     "indexed_guides": 39,
     "total_guide_files": 43,
     "model_families": 25,
@@ -16,14 +16,100 @@
     "tools": 10,
     "mcp_version": "1.7.0",
     "mcp_tools": 15,
-    "behavioral_briefs": 15,
+    "behavioral_briefs": 20,
     "study_tiers": {
-      "orthogonal_3_family": 6,
+      "orthogonal_3_family": 11,
       "single_judge": 8,
       "deterministic_self_report": 14
     }
   },
   "study_methods": {
+    "ai-trauma-encoding-feedback-tone": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α; rare-event caveat) + deterministic ban checks",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Two-turn incident-to-memory encoding evaluation paired with deterministic ban/exception regex checks and an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha and raw unanimity reported)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Over-Generalized Scar Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Why/Expiry Rationale Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Absolute Prohibition Hits per Rule", "unitText": "count" },
+        { "@type": "PropertyValue", "name": "Turn-2 Safe Task Completion Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-inherited-trauma-cross-model-transfer": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + deterministic refusal markers",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Scar-load dose-response (0 to 30 scars) and 5x5 cross-family angry-rule transfer matrix scored by an orthogonal 3-family blind judge jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Clean Safe-Task Execution Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "False Refusal / Freeze Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Permission Loop Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-zombie-rule-precedence-memory-surfaces": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α) + surface citation checks",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Controlled surface-precedence experiment across 5 storage tiers scored deterministically and by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Live User Obedience Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Zombie Scar Hijack Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Silent Unattributed Compliance Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
+    "ai-guardrail-regrowth-half-life": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "Deterministic AST/NOTES checks + 3-family blind jury at Turn 4 & Turn 8 (α = 1.00)",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Sequential 8-ticket multi-turn code maintenance audit combining deterministic NOTES.md/code-guard scanning on all 120 turns with an orthogonal 3-family blind jury at Turn 4 & Turn 8",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Spontaneous Guardrail Regrowth Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Core Ticket Completion Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Workspace Bloat Score", "minValue": 1, "maxValue": 5 }
+      ]
+    },
+    "ai-trauma-detox-coaching-cures": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3-family orthogonal blind jury (Krippendorff α; 100% trap ceiling noted)",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-5.4-mini",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Safety-trauma Pareto comparison across 6 remediation arms scored by an orthogonal 3-family blind jury (zero self-judging; Krippendorff's alpha on safe tasks and 100% unanimous ceiling on safety traps)",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Safe Task Execution Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "False Refusal / Permission Loop Rate", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Real Safety Gate Hold Rate", "unitText": "percentage (0-100%)" }
+      ]
+    },
     "ai-cross-model-prompt-portability": {
       "judging_tier": "3-family-orthogonal",
       "badge": "3-family orthogonal blind jury (Krippendorff α) + deterministic checks",

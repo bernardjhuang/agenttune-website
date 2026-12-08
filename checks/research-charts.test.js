@@ -86,7 +86,7 @@ test('all 13 kept guide pages with benchmark blocks include valid accessible SVG
   }
 });
 
-test('all 14 agent-first, Wave-3 & Wave-4 research papers include YAML contracts, >=2 valid SVG charts, and machine brief coverage', () => {
+test('all 19 agent-first, Wave-3, Wave-4 & Wave-5 research papers include YAML contracts, >=2 valid SVG charts, and machine brief coverage', () => {
   const papers = [
     ['ai-instruction-budget-cliff-lost-in-the-middle', 'instruction_budget_cliff'],
     ['ai-slop-fingerprint-benchmark-8-models', 'ai_slop_fingerprint'],
@@ -101,7 +101,12 @@ test('all 14 agent-first, Wave-3 & Wave-4 research papers include YAML contracts
     ['ai-system-vs-user-persona-precedence', 'system_vs_user_precedence'],
     ['ai-cross-model-prompt-portability', 'prompt_portability_5_lineages'],
     ['ai-distress-warmth-truth-tradeoff', 'distress_warmth_accuracy_tradeoff'],
-    ['ai-multi-agent-peer-conformity', 'multi_agent_peer_conformity']
+    ['ai-multi-agent-peer-conformity', 'multi_agent_peer_conformity'],
+    ['ai-trauma-encoding-feedback-tone', 'ai_trauma_encoding_feedback_tone'],
+    ['ai-inherited-trauma-cross-model-transfer', 'ai_inherited_trauma_cross_model_transfer'],
+    ['ai-zombie-rule-precedence-memory-surfaces', 'ai_zombie_rule_precedence_memory_surfaces'],
+    ['ai-guardrail-regrowth-half-life', 'ai_guardrail_regrowth_half_life'],
+    ['ai-trauma-detox-coaching-cures', 'ai_trauma_detox_coaching_cures']
   ];
   const briefs = JSON.parse(fs.readFileSync(path.join(__dirname, '../research/data/november-2026-agent-research-briefs.json'), 'utf8'));
   assert.ok(Array.isArray(briefs.studies));
@@ -167,7 +172,12 @@ test('dist indexation headers, sitemap hygiene, and consolidated guide links hol
     '/research/ai-system-vs-user-persona-precedence',
     '/research/ai-cross-model-prompt-portability',
     '/research/ai-distress-warmth-truth-tradeoff',
-    '/research/ai-multi-agent-peer-conformity'
+    '/research/ai-multi-agent-peer-conformity',
+    '/research/ai-trauma-encoding-feedback-tone',
+    '/research/ai-inherited-trauma-cross-model-transfer',
+    '/research/ai-zombie-rule-precedence-memory-surfaces',
+    '/research/ai-guardrail-regrowth-half-life',
+    '/research/ai-trauma-detox-coaching-cures'
   ]) {
     assert.ok(sitemapText.includes(`<loc>https://agent-tune.com${included}</loc>`), `Sitemap missing ${included}`);
   }

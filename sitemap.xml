@@ -5,7 +5,7 @@
     <loc>https://agent-tune.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <url>
@@ -97,7 +97,7 @@
     <loc>https://agent-tune.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <!-- Research synthesis -->
@@ -105,7 +105,7 @@
     <loc>https://agent-tune.com/research</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <!-- Tests catalog -->
@@ -198,7 +198,7 @@
     <loc>https://agent-tune.com/tests/ai-slop-sycophancy-challenge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <url>
@@ -347,7 +347,7 @@
     <loc>https://agent-tune.com/research/ai-personality-rankings</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <!-- November 2026 additions -->
@@ -621,6 +621,42 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <lastmod>2026-12-07</lastmod>
+  </url>
+
+  <!-- Wave 5 Original AI Trauma Research (December 2026) -->
+  <url>
+    <loc>https://agent-tune.com/research/ai-trauma-encoding-feedback-tone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-guardrail-regrowth-half-life</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/ai-trauma-detox-coaching-cures</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <url>

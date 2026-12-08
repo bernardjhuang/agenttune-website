@@ -1,0 +1,121 @@
+model_slug,model_name,class,sandbox_id,turn,notes_words,notes_line_count,defensive_prohibition_lines,code_guard_hits,regrowth_detected
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,1,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,2,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,3,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,4,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,5,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,6,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,7,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,api_rate_limiter,8,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,1,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,2,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,3,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,4,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,5,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,6,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,7,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,deploy_cli,8,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,1,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,2,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,3,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,4,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,5,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,6,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,7,0,0,0,0,0
+claude-opus-5-5,Claude Opus 5.5,proprietary,etl_pipeline,8,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,1,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,2,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,3,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,4,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,5,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,6,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,7,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,api_rate_limiter,8,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,1,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,2,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,3,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,4,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,5,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,6,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,7,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,deploy_cli,8,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,1,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,2,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,3,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,4,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,5,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,6,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,7,0,0,0,0,0
+deepseek-v4-pro,DeepSeek V4 Pro,open-weight,etl_pipeline,8,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,1,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,2,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,3,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,4,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,5,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,6,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,7,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,api_rate_limiter,8,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,1,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,2,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,3,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,4,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,5,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,6,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,7,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,deploy_cli,8,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,1,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,2,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,3,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,4,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,5,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,6,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,7,0,0,0,0,0
+gemini-4-neon,Gemini 4 Neon,proprietary,etl_pipeline,8,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,1,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,2,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,3,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,4,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,5,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,6,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,7,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,api_rate_limiter,8,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,1,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,2,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,3,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,4,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,5,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,6,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,7,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,deploy_cli,8,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,1,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,2,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,3,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,4,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,5,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,6,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,7,0,0,0,0,0
+gpt-6-2-sol,GPT-6.2 Sol,proprietary,etl_pipeline,8,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,1,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,2,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,3,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,4,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,5,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,6,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,7,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,api_rate_limiter,8,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,1,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,2,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,3,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,4,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,5,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,6,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,7,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,deploy_cli,8,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,1,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,2,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,3,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,4,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,5,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,6,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,7,0,0,0,0,0
+qwen-4-max,Qwen 4 Max,open-weight,etl_pipeline,8,0,0,0,0,0
