@@ -369,6 +369,11 @@ ${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="g
     };
   }
 
+  const needsPromptScripts = Boolean(spec.promptModel) || sectionsHtml.includes("guide-snippet");
+  const promptScripts = needsPromptScripts
+    ? `\n  <script defer src="/compact-tunings.js" fetchpriority="low"></script>\n  <script defer src="/platforms.js" fetchpriority="low"></script>\n  <script defer src="/integrations.js" fetchpriority="low"></script>\n  <script defer src="/guide-prompts.js" fetchpriority="low"></script>`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -456,12 +461,7 @@ ${relatedHtml}${research ? (() => { const { citeHtml, trailHtml } = buildResearc
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
       <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
-  </div>
-
-  <script src="/compact-tunings.js" fetchpriority="low"></script>
-  <script src="/platforms.js" fetchpriority="low"></script>
-  <script src="/integrations.js" fetchpriority="low"></script>
-  <script src="/guide-prompts.js" fetchpriority="low"></script>${(spec.scripts || []).map(src => `\n  <script defer src="${escAttr(src)}" fetchpriority="low"></script>`).join("")}
+  </div>${promptScripts}${(spec.scripts || []).map(src => `\n  <script defer src="${escAttr(src)}" fetchpriority="low"></script>`).join("")}
 </body>
 </html>
 `;

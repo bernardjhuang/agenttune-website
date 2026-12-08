@@ -125,3 +125,30 @@ test("dist/tests/*.html wraps all agenttune-*@version tokens inside email_off", 
     assert.doesNotMatch(stripped, /agenttune-[a-z0-9-]+@\d+\.\d+\.\d+/i, `dist/tests/${f} has unguarded agenttune-*@version outside <!--email_off-->`);
   }
 });
+
+test("dist _headers prevents duplicate CORS/noindex headers, dist CSS is minified, and unused prompt scripts are omitted/deferred", () => {
+  const headers = readDist("_headers");
+  assert.match(headers, /^\/about\/\*\.md$/m);
+  assert.match(headers, /^\/\.well-known\/\*$/m);
+  assert.match(headers, /^\/styles\.css\r?\n\s+Cache-Control: public, max-age=31536000, immutable$/m);
+  assert.doesNotMatch(headers, /^\/library\/roles\/\*\.md$/m, "_headers must not duplicate /library/*.md");
+  const blocks = headers.split(/\n(?=\/)/).map((b) => b.trim()).filter((b) => b.startsWith("/"));
+  assert.ok(blocks.length < 100, `Expected < 100 header blocks, got ${blocks.length}`);
+  for (const block of blocks) {
+    const headerPath = block.split(/\r?\n/)[0];
+    if (/^\/(?:resources|\.well-known)\/(?!\*$).+/.test(headerPath)) {
+      assert.doesNotMatch(block, /Access-Control-Allow-Origin|X-Robots-Tag/, `${headerPath} must not duplicate wildcard parent headers`);
+    }
+  }
+
+  assert.ok(fs.statSync(path.join(DIST, "styles.css")).size < fs.statSync(path.join(ROOT, "styles.css")).size, "dist/styles.css must be minified");
+
+  for (const rel of ["models/claude-opus.html", "research/ai-trauma-detox-coaching-cures.html"]) {
+    const html = readDist(rel);
+    assert.doesNotMatch(html, /\/guide-prompts\.js|\/compact-tunings\.js/, `dist/${rel} should not load unused prompt scripts`);
+  }
+  const guideHtml = readDist("guides/claude-personality.html");
+  for (const script of ["compact-tunings.js", "platforms.js", "integrations.js", "guide-prompts.js"]) {
+    assert.match(guideHtml, new RegExp(`<script\\s+defer\\s+src="/${script.replace(".", "\\.")}\\?v=`));
+  }
+});

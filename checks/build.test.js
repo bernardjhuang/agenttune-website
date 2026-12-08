@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { versionAssets, ASSETS } = require('../tools/build-public');
+const { versionAssets, minifyCss, ASSETS } = require('../tools/build-public');
 
 test('published HTML references shared assets by content hash, in both path forms, and nothing else changes', () => {
   const hashes = Object.fromEntries(ASSETS.map(a => [a, 'abc123def0']));
@@ -17,4 +17,13 @@ test('published HTML references shared assets by content hash, in both path form
   assert.doesNotMatch(out, /20260526i/);
   assert.equal(versionAssets(out, hashes), out);
   assert.equal(versionAssets(html, {}), html);
+});
+
+test('minifyCss strips comments and whitespace safely without breaking calc(), pseudo-selectors, or strings', () => {
+  const input = '/* header */\n.a :hover {\n  width: calc(100% - 16px);\n  content: "a: b /* keep */;" ;\n}\n';
+  const out = minifyCss(input);
+  assert.equal(out, '.a :hover{width:calc(100% - 16px);content:"a: b /* keep */"}'.replace('/* keep */"', '/* keep */;"'));
+  assert.ok(out.includes('.a :hover{'));
+  assert.ok(out.includes('calc(100% - 16px)'));
+  assert.ok(out.includes('"a: b /* keep */;"'));
 });
