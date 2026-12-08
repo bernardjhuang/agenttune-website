@@ -47,9 +47,12 @@ test('MCP bounds even unadvertised bodies, handles notifications and validates H
   assert.equal((await call({jsonrpc:'2.0',id:0,result:{}})).status,202);
   const g=await call(null,{method:'GET'});assert.equal(g.status,200);assert.match(g.headers.get('content-type'),/text\/html/);
   assert.match(g.headers.get('vary'),/Accept/);
+  assert.equal(g.headers.get('x-robots-tag'),'noindex, follow');
+  assert.match(await g.text(),/name="robots" content="noindex, follow"/);
+  const h=await call(null,{method:'HEAD'});assert.equal(h.status,200);assert.equal(h.headers.get('x-robots-tag'),'noindex, follow');assert.equal(await h.text(),'');
   const gMd=await call(null,{method:'GET',headers:{accept:'text/markdown'}});assert.equal(gMd.status,200);assert.match(gMd.headers.get('content-type'),/text\/markdown/);
   assert.match(await gMd.text(),/15 Read-Only/);
-  const p=await call(null,{method:'PUT'});assert.equal(p.status,405);assert.equal(p.headers.get('allow'),'GET, POST, OPTIONS');
+  const p=await call(null,{method:'PUT'});assert.equal(p.status,405);assert.equal(p.headers.get('allow'),'GET, HEAD, POST, OPTIONS');
   assert.equal(g.headers.get('cache-control'),'no-store');
 });
 test('MCP allows trusted browser origins and backend clients, rejects untrusted and malformed origins',async()=>{

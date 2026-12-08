@@ -364,13 +364,14 @@ async function getResource(env, request, args) {
 }
 
 const BASE_HEADERS = {
-  "access-control-allow-methods": "POST, GET, DELETE, OPTIONS",
+  "access-control-allow-methods": "POST, GET, HEAD, OPTIONS",
   "access-control-allow-headers":
     "content-type, accept, authorization, mcp-protocol-version, mcp-session-id, last-event-id",
   "access-control-expose-headers": "mcp-protocol-version",
   "access-control-max-age": "86400",
   "strict-transport-security": "max-age=31536000; includeSubDomains",
   "x-content-type-options": "nosniff",
+  "x-robots-tag": "noindex, follow",
   "cache-control": "no-store",
   vary: "Origin"
 };
@@ -1289,6 +1290,7 @@ function renderMcpInfoHtml() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentTune MCP Server (v${esc(SERVER_INFO.version)})</title>
   <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 33 studies, 39 guides, and 15 read-only tools." />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://agent-tune.com/mcp" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -1339,9 +1341,9 @@ async function handleRequest(context) {
     return new Response(null, { status: 204, headers: BASE_HEADERS });
   }
 
-  if (request.method === "GET") {
+  if (request.method === "GET" || request.method === "HEAD") {
     const asMd = prefersMarkdownOnGet(request.headers.get("accept"));
-    return new Response(asMd ? renderMcpInfoMarkdown() : renderMcpInfoHtml(), {
+    return new Response(request.method === "HEAD" ? null : asMd ? renderMcpInfoMarkdown() : renderMcpInfoHtml(), {
       status: 200,
       headers: {
         ...BASE_HEADERS,
@@ -1374,7 +1376,7 @@ async function handleRequest(context) {
         }
       },
       405,
-      { allow: "GET, POST, OPTIONS" }
+      { allow: "GET, HEAD, POST, OPTIONS" }
     );
   }
 

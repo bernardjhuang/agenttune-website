@@ -30,17 +30,15 @@
   Content-Type: application/feed+json; charset=utf-8
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
 /.well-known/mcp/server-card.json
   Content-Type: application/json; charset=utf-8
-  Access-Control-Allow-Origin: *
 /.well-known/api-catalog
   Content-Type: application/linkset+json; charset=utf-8
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
 /.well-known/agent-card.json
   Content-Type: application/json; charset=utf-8
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
 
 # Raw upstream mirror — fetchable with CORS, but keep out of indexes; the canonical
 # family is /library/{system}/{slug}(.md)
@@ -57,11 +55,33 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
-# Self-hosted subsetted fonts — immutable long-lived cache
-/resources/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+# Resource downloads, subsetted fonts & body-only Markdown remain fetchable; discovery belongs to guides
+# Note: /resources/* supplies Access-Control-Allow-Origin and X-Robots-Tag once so sub-rules stay duplicate-free.
+/resources/*
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
+/resources/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/resources/roles/*
+  Content-Type: text/markdown; charset=utf-8
+/resources/tunings/*
+  Content-Type: text/markdown; charset=utf-8
+/resources/tools/tools.css
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/navigation.css
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/navigation.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/app.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/new-quizzes-ui.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/scoring/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/enneagram/score.js
+  Cache-Control: public, max-age=31536000, immutable
+/resources/tools/core.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 # Machine data & catalog JSON/CSV — fetchable by agents with CORS, kept out of search indexes
 /research/data/*
@@ -75,23 +95,36 @@
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
-/library/roles/*.md
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
-/resources/roles/*
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
 
-# Resource downloads & body-only Markdown tunings remain fetchable; discovery belongs to guides
-/resources/*
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
-/resources/tunings/*
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+# Content-hashed root stylesheets & scripts (?v=<sha1-10> stamped on every built HTML page)
+/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+/site-ui.js
+  Cache-Control: public, max-age=31536000, immutable
+/data.js
+  Cache-Control: public, max-age=31536000, immutable
+/compact-tunings.js
+  Cache-Control: public, max-age=31536000, immutable
+/platforms.js
+  Cache-Control: public, max-age=31536000, immutable
+/integrations.js
+  Cache-Control: public, max-age=31536000, immutable
+/guide-prompts.js
+  Cache-Control: public, max-age=31536000, immutable
+/quiz-utils.js
+  Cache-Control: public, max-age=31536000, immutable
+/consent.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# OG social cards & icons
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
@@ -114,6 +147,10 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 /library/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/about/*.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex

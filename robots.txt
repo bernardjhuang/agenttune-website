@@ -1,6 +1,6 @@
 # https://agent-tune.com/robots.txt
 # Machine surfaces: /llms.txt · /llms-full.txt · /SKILL.md · /library/index.json · POST /mcp
-# Empirical IF/THEN briefs (15 Wave 1-4 behavioral briefs from 28 studies): /research/data/november-2026-agent-research-briefs.json
+# Empirical IF/THEN briefs (20 Wave 1-5 behavioral briefs from 33 studies): /research/data/november-2026-agent-research-briefs.json
 
 User-agent: *
 Allow: /

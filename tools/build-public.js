@@ -13,6 +13,19 @@ function isPublic(relative) { return approved.has(relative); }
 // Shared assets are cached for hours at the edge and in browsers. Every published HTML file
 // references them with a content hash so a new deploy is never served with a stale stylesheet.
 const ASSETS=['favicon.svg','favicon.ico','apple-touch-icon.png','resources/fonts/fonts.css','resources/scoring/score.js','resources/scoring/ai-model-match.js','resources/scoring/new-quiz-scorers.js','resources/tools/new-quizzes-ui.js','styles.css','data.js','integrations.js','compact-tunings.js','quiz-utils.js','consent.js','guide-prompts.js','platforms.js','site-ui.js','resources/tools/core.js','resources/tools/app.js','resources/tools/tools.css','resources/tools/navigation.js','resources/tools/navigation.css','resources/enneagram/score.js','resources/tools/friction-matcher.js','resources/tools/ai-voice-picker.js','resources/tools/openclaw-bundle-builder.js','resources/tools/notebooklm-prompt-builder.js','resources/tools/coding-rules-builder.js','resources/tools/personality-slider-tuner.js','resources/tools/ocean-score-interpreter.js','resources/tools/template-gallery.js','resources/tools/muse-bundle-builder.js','resources/tools/openrouter-model-matcher.js','resources/tools/alignment-archetype-quiz.js','resources/tools/character-combo-mixer.js'];
+const CSS_FILES=['styles.css','resources/fonts/fonts.css','resources/tools/tools.css','resources/tools/navigation.css'];
+function minifyCss(css) {
+  const strings=[];
+  const tokenized=String(css).replace(/(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/g,m=>`__CSS_STR_${strings.push(m)-1}__`);
+  const stripped=tokenized
+    .replace(/\/\*[\s\S]*?\*\//g,' ')
+    .replace(/\s+/g,' ')
+    .replace(/\s*([{}>~;,])\s*/g,'$1')
+    .replace(/:\s+/g,':')
+    .replace(/;}/g,'}')
+    .trim();
+  return stripped.replace(/__CSS_STR_(\d+)__/g,(_,i)=>strings[+i]);
+}
 function versionAssets(html,hashes) {
   return html.replace(/\b(href|src)="([^"?#]+)(?:\?v=[^"#]*)?"/g,(m,attr,url)=>{const file=url.replace(/^\//,'');return hashes[file]?`${attr}="${url}?v=${hashes[file]}"`:m;});
 }
@@ -33,11 +46,12 @@ function build(out=path.join(ROOT,'dist')) {
     }
   }
   walk(ROOT);
+  for(const rel of CSS_FILES){const p=path.join(out,rel);if(fs.existsSync(p))fs.writeFileSync(p,minifyCss(fs.readFileSync(p,'utf8')));}
   const hashes=Object.fromEntries(ASSETS.filter(a=>fs.existsSync(path.join(out,a))).map(a=>[a,crypto.createHash('sha1').update(fs.readFileSync(path.join(out,a))).digest('hex').slice(0,10)]));
   let v=0;
   (function stamp(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())stamp(p);else if(entry.name.endsWith('.html')){const html=fs.readFileSync(p,'utf8');const relative=path.relative(out,p).split(path.sep).join('/');const route='/'+relative.replace(/index\.html$/,'').replace(/\.html$/,'');const enhanced=enhance(applyNavigation(html,route),relative);const next=versionAssets(enhanced,hashes);if(relative==='index.html'||relative==='research.html'||relative==='about.html'||relative==='about/bernard-huang.html'||relative==='library/roles/index.html'||/^(guides|research|models|tests|library)\/index\.html$/.test(relative)||/^(guides|research|models|tools)\/.+\.html$/.test(relative)){const canonical='https://agent-tune.com'+(relative==='index.html'?'/':relative.endsWith('/index.html')?'/'+relative.replace(/index\.html$/,''):'/'+relative.replace(/\.html$/,''));fs.writeFileSync(p.replace(/\.html$/,'.md'),markdown(enhanced,canonical));}if(next!==html){fs.writeFileSync(p,next);v++;}}}})(out);
   require('./publication-check.cjs')(out);
   console.log(`Published asset bundle: ${n} files in dist/ (source, checks, docs and package metadata excluded); asset URLs versioned in ${v} pages.`);
 }
-module.exports={isPublic,build,versionAssets,ASSETS};
+module.exports={isPublic,build,versionAssets,minifyCss,ASSETS};
 if(require.main===module)build();

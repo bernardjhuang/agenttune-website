@@ -109,10 +109,10 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
   };
   const faqHtml = `<section class="guide-prose nq-faq"><h2>Questions people ask.</h2><div class="guide-faq">${faqs.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`;
   const scripts = [
-    '<script src="/quiz-utils.js" fetchpriority="low"></script>',
+    '<script defer src="/quiz-utils.js" fetchpriority="low"></script>',
     ...extraScripts,
-    '<script src="/resources/scoring/new-quiz-scorers.js" fetchpriority="low"></script>',
-    '<script src="/resources/tools/new-quizzes-ui.js" fetchpriority="low"></script>'
+    '<script defer src="/resources/scoring/new-quiz-scorers.js" fetchpriority="low"></script>',
+    '<script defer src="/resources/tools/new-quizzes-ui.js" fetchpriority="low"></script>'
   ].join('\n  ');
 
   return `<!DOCTYPE html>
@@ -280,7 +280,7 @@ function buildHexaco() {
     faqs,
     accent: '#9c3b1f',
     extraScripts: [
-      '<script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>',
+      '<script defer src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>',
       `<script>window.__AT_HEXACO_ITEMS__=${inline(def.items)};</script>`
     ],
     body
@@ -381,7 +381,7 @@ function buildWhichAi() {
     timeRequired: 'PT2M',
     faqs,
     accent: '#9c3b1f',
-    extraScripts: ['<script src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>'],
+    extraScripts: ['<script defer src="/resources/scoring/ai-model-match.js" fetchpriority="low"></script>'],
     body
   }));
 

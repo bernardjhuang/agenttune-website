@@ -5812,7 +5812,7 @@ p, blockquote, li, .lede, .hp2-hero-lede, .hp2-section-lede, .guide-tldr { text-
 .guide-prompt-preview .guide-snippet-content { display: block; margin-top: 14px; white-space: pre-wrap; }
 
 /* Research figures (static SVG charts) */
-.research-figure { margin: 22px 0 28px; }
+.research-figure { margin: 22px 0 28px; content-visibility: auto; contain-intrinsic-size: auto 340px; }
 .research-figure figcaption { font: 13px/1.55 var(--font-sans, sans-serif); color: #655f55; margin-top: 8px; }
 .research-chart-scroll { overflow-x: auto; }
 .research-chart-scroll .research-chart { min-width: 680px; }
