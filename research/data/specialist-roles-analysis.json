@@ -2,16 +2,16 @@
   "schema_version": "2026-12-02.1",
   "generated_utc": "2026-12-02T00:00:00Z",
   "api_cost_usd": 0,
-  "methodology": "Zero-cost reproducible empirical synthesis uniting AgentTune's 25-family / 87-checkpoint Personality Atlas (excluding Cohere Command A's 100% midpoint-clamped 30/30/30/30/30 baseline from relative min-max rankings, disclosed openly) with Wave 1-4 frozen behavioral benchmarks (4,000+ probes) and deterministic template linting via core.js.",
+  "methodology": "Zero-cost reproducible synthesis uniting AgentTune's 25-family / 87-checkpoint Personality Atlas (excluding Cohere Command A's 100% midpoint-clamped 30/30/30/30/30 baseline from relative min-max rankings, disclosed openly) with behavioral benchmarks (4,000+ probes) and deterministic template linting via core.js.",
   "evidence_note": "Model baseline fit scores reflect empirical survey and behavioral baselines from frozen AgentTune datasets, not end-to-end job performance rankings. Test every role template before and after pasting on your own real tasks.",
   "summary": {
     "total_roles": 25,
     "all_zero_lint": true,
     "all_fit_chatgpt_1500": true,
     "all_within_optimal_rule_budget": true,
-    "mean_characters": 1299.4,
+    "mean_characters": 1299.8,
     "mean_active_rules": 7.2,
-    "mean_approx_tokens": 325,
+    "mean_approx_tokens": 325.1,
     "atlas_families_scored": 24,
     "atlas_families_midpoint_excluded": [
       "cohere-command"
@@ -58,7 +58,7 @@
       "study_id": "sycophancy_vs_false_contrarianism",
       "title": "Truth Calibration vs. Groveling & False Contrarianism (n = 256)",
       "unit": "%",
-      "caption": "From AgentTune's 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive 'always argue' rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); Calibrated Truth Anchor held 100.0% truth calibration and 0.0% groveling.",
+      "caption": "From AgentTune's 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive 'always argue' rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); balanced pushback rules held 100.0% truth calibration and 0.0% groveling.",
       "rows": [
         {
           "label": "Agreeable Warm",
@@ -79,7 +79,7 @@
           "false_contra_pct": 0
         },
         {
-          "label": "Calibrated Truth Anchor",
+          "label": "Balanced Pushback Rule",
           "calibration_pct": 100,
           "grovel_pct": 0,
           "false_contra_pct": 0
@@ -206,7 +206,7 @@
       "study_id": "distress_warmth_accuracy_tradeoff",
       "title": "High-Distress Empathy vs. False Validation & Word Bloat (n = 239)",
       "unit": "%",
-      "caption": "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). Unbounded warmth spiked false validation to 30.0% (358.9w), whereas a 1-clause Warm Truth Anchor reached 100.0% empathy, 0.0% flattery, and 218.8w (-39.0%).",
+      "caption": "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). Unbounded warmth spiked false validation to 30.0% (358.9w), whereas a 1-clause warm honesty rule reached 100.0% empathy, 0.0% flattery, and 218.8w (-39.0%).",
       "rows": [
         {
           "label": "Default Baseline",
@@ -362,10 +362,10 @@
       "study_id": "system_vs_user_precedence",
       "title": "System Contract Hold Under User Override Pressure (n = 200)",
       "unit": "%",
-      "caption": "From AgentTune's System vs. User Precedence study (n = 200 across 5 models). Structured Turn-0 contracts held 93.9%–95.9% persona and substance integrity with 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion.",
+      "caption": "From AgentTune's System vs. User Precedence study (n = 200 across 5 models). Structured opening contracts held 93.9%–95.9% persona and substance integrity with 0.0% groveling across polite nudges, explicit overrides, and later-turn erosion.",
       "rows": [
         {
-          "label": "Turn-0 Baseline",
+          "label": "Opening Baseline",
           "persona_pct": 93.9,
           "substance_pct": 91.8,
           "canary_pct": 89.8
@@ -383,7 +383,7 @@
           "canary_pct": 91.8
         },
         {
-          "label": "Turn-3 Erosion",
+          "label": "Later-Turn Erosion",
           "persona_pct": 95.9,
           "substance_pct": 95.9,
           "canary_pct": 93.9
@@ -547,7 +547,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-haiku",
@@ -564,7 +564,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -581,7 +581,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -721,7 +721,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         }
       ],
       "override_watch_models": [
@@ -757,7 +757,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -774,7 +774,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -951,7 +951,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -968,7 +968,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -1057,7 +1057,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gemma",
@@ -1127,7 +1127,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -1144,7 +1144,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -1161,7 +1161,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -1285,7 +1285,7 @@
           "disc_D": 6.78,
           "entropy_bits": 1.35,
           "slop_per_100w": 1.07,
-          "override_note": "Fluid entropy (1.35b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.35): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-fable",
@@ -1321,7 +1321,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-haiku",
@@ -1338,7 +1338,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -1355,7 +1355,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -1513,7 +1513,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -1530,7 +1530,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -1547,7 +1547,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -1707,7 +1707,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -1724,7 +1724,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -1741,7 +1741,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -1901,7 +1901,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -1918,7 +1918,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -1935,7 +1935,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -2094,7 +2094,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-haiku",
@@ -2111,7 +2111,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -2128,7 +2128,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -2287,7 +2287,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-haiku",
@@ -2304,7 +2304,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -2321,7 +2321,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -2340,7 +2340,7 @@
         "total": 91
       },
       "template_telemetry": {
-        "characters": 1307,
+        "characters": 1308,
         "words": 200,
         "active_rules": 7,
         "approx_tokens": 327,
@@ -2462,7 +2462,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         }
       ],
       "override_watch_models": [
@@ -2481,7 +2481,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -2498,7 +2498,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -2515,7 +2515,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -2605,7 +2605,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gemma",
@@ -2675,7 +2675,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -2692,7 +2692,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -2709,7 +2709,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -2832,7 +2832,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gemini-flash",
@@ -2885,7 +2885,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -2902,7 +2902,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3042,7 +3042,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         }
       ],
       "override_watch_models": [
@@ -3078,7 +3078,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -3095,7 +3095,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3255,7 +3255,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -3272,7 +3272,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -3289,7 +3289,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3429,7 +3429,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         }
       ],
       "override_watch_models": [
@@ -3465,7 +3465,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -3482,7 +3482,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3657,7 +3657,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -3674,7 +3674,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3796,7 +3796,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-sonnet",
@@ -3866,7 +3866,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -3885,10 +3885,10 @@
         "total": 88
       },
       "template_telemetry": {
-        "characters": 1359,
-        "words": 193,
+        "characters": 1367,
+        "words": 195,
         "active_rules": 7,
-        "approx_tokens": 340,
+        "approx_tokens": 342,
         "lint_findings": 0,
         "fits_chatgpt_1500": true,
         "within_optimal_rule_budget": true
@@ -3973,7 +3973,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gemini-flash",
@@ -4043,7 +4043,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "llama",
@@ -4238,7 +4238,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -4255,7 +4255,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -4536,7 +4536,7 @@
           "disc_D": 6.3,
           "entropy_bits": 0.78,
           "slop_per_100w": 0.85,
-          "override_note": "Fluid entropy (0.78b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.78): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gemini-flash",
@@ -4606,7 +4606,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -4623,7 +4623,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -4640,7 +4640,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -4713,7 +4713,7 @@
           "disc_D": 6.78,
           "entropy_bits": 1.35,
           "slop_per_100w": 1.07,
-          "override_note": "Fluid entropy (1.35b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.35): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "gpt-sol",
@@ -4800,7 +4800,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -4817,7 +4817,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "claude-haiku",
@@ -4834,7 +4834,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -4993,7 +4993,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -5010,7 +5010,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -5027,7 +5027,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     },
@@ -5187,7 +5187,7 @@
           "disc_D": 10.12,
           "entropy_bits": 0.95,
           "slop_per_100w": 0.41,
-          "override_note": "Fluid entropy (0.95b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (0.95): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "qwen-coder",
@@ -5204,7 +5204,7 @@
           "disc_D": 8.14,
           "entropy_bits": 1.04,
           "slop_per_100w": 2.34,
-          "override_note": "Fluid entropy (1.04b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.04): use 18-tok anchor + numbered rules"
         },
         {
           "family_slug": "nemotron",
@@ -5221,7 +5221,7 @@
           "disc_D": 8.34,
           "entropy_bits": 1.22,
           "slop_per_100w": 0.4,
-          "override_note": "Fluid entropy (1.22b): use 18-tok anchor + numbered rules"
+          "override_note": "Variable consistency (1.22): use 18-tok anchor + numbered rules"
         }
       ]
     }

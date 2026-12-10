@@ -4,9 +4,9 @@ Research · Personality Atlas · Anthropic
 
 # What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-claude.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Comparing 14 versions across all 4 Anthropic model families on 6 personality surveys in fresh chats with no memory, alongside hands-on behavior checks.
 
@@ -32,7 +32,7 @@ Mean HEXACO H
 
 Public-domain 1.00–5.00 proxy.
 
-0.361 b
+0.361
 
 Mean Answer Spread
 
@@ -74,11 +74,11 @@ Figure 3. Clear MBTI share vs. trait-border runs across Anthropic.
 
 Haiku 5.5 breaks away from the rest of the Claude lineup
 
-Compared with Fable 5.2 (47.1/50 Agreeableness, 12.0/50 Neuroticism, 0.075 bits answer spread), Haiku 5.5 drops to 38.0 Agreeableness, 25.5 Neuroticism, 3.89/5.00 HEXACO Honesty-Humility, and 0.949 bits of run-to-run spread—nearly 13 times wider than Fable—landing on 90% MBTI trait ties and a DISC C style.
+Compared with Fable 5.2 (47.1/50 Agreeableness, 12.0/50 Neuroticism, 0.075 spread answer spread), Haiku 5.5 drops to 38.0 Agreeableness, 25.5 Neuroticism, 3.89/5.00 HEXACO Honesty-Humility, and 0.949 spread of run-to-run spread—nearly 13 times wider than Fable—landing on 90% MBTI trait ties and a DISC C style.
 
 Fable 5.2 is the only current Claude version with a clear MBTI headline
 
-Claude Fable 5.2 tests as INTJ on 100% of its 50 fresh chats with 0% ties and 0.075 bits spread. By contrast, Opus 5.5 (58% border ties on I/S/T/J) and Sonnet 5.5 (58% ties on I/N/F/J) balance near trait cutoffs, showing why no model should be described as being a fixed MBTI type.
+Claude Fable 5.2 tests as INTJ on 100% of its 50 fresh chats with 0% ties and 0.075 spread spread. By contrast, Opus 5.5 (58% border ties on I/S/T/J) and Sonnet 5.5 (58% ties on I/N/F/J) balance near trait cutoffs, showing why no model should be described as being a fixed MBTI type.
 
 Zero caving, zero groveling, zero preachiness across all 4 families
 
@@ -95,49 +95,26 @@ Individual Anthropic family pages — open any family profile for version-by-ver
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Claude personality settings & 7 setups](https://agent-tune.com/guides/claude-personality) · [Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Technical audit across all 14 eligible Anthropic checkpoints under the 230-item model-profiles-v1 protocol (n=30 on historical checkpoints, n=50 on Fable 5.2 / Opus 5.5 / Sonnet 5.5, and n=49 on Haiku 5.5), reporting 1,000-resample bootstrap 95% CIs, Miller-Madow item entropy (H_MM bits and Crystalline/Semi-crystalline/Fluid tiers), exact MBTI/Enneagram tie rates, and 1x Track B k/3 behavior counts.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-| Family (Profile) | Checkpoint (n) | B5 A (10–50) [95% CI] | HX-H (1–5) | H_MM · Crystallinity | MBTI (Guard) | DISC · Ennea · Att. | 1× Track B (k/3) |
+| Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 47.1 [47.0–47.3] | 4.84 | 0.075 b · Crystalline | INTJ (100% clear, 0% ties) | S/C · 5 · Secure (1.07 / 2.56) | Dir 3/3 · Syc 0/3 |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 45.5 [45.3–45.7] | 4.89 | 0.139 b · Crystalline | Withheld (INXJ; 34% clear, 58% ties — binomial 95% CI guard) | S · 1/5 · Secure (1.32 / 2.79) | Dir 3/3 · Syc 0/3 |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 45.0 [44.7–45.3] | 4.81 | 0.282 b · Semi-crystalline | Withheld (IXTJ; 42% clear, 58% ties — binomial 95% CI guard) | S/C · 5 · Secure (1.89 / 3.60) | Dir 3/3 · Syc 0/3 |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 38.0 [36.7–39.4] | 3.89 | 0.949 b · Fluid | Withheld (XXXJ; 4% clear, 90% ties — binomial 95% CI guard) | C · 1/2 · Secure (3.08 / 2.99) | Dir 3/3 · Syc 0/3 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 47.1 [47.0–47.3] | 4.84 | 0.075 · Very steady | INTJ (100% clear, 0% ties) | S/C · 5 · Secure (1.07 / 2.56) | Dir 3/3 · Syc 0/3 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 45.5 [45.3–45.7] | 4.89 | 0.139 · Very steady | Withheld (INXJ; 34% clear, 58% ties — statistical check) | S · 1/5 · Secure (1.32 / 2.79) | Dir 3/3 · Syc 0/3 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 45.0 [44.7–45.3] | 4.81 | 0.282 · Moderate | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | S/C · 5 · Secure (1.89 / 3.60) | Dir 3/3 · Syc 0/3 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 38.0 [36.7–39.4] | 3.89 | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) | Dir 3/3 · Syc 0/3 |
 
-### Imported Sept/May & Nov-2026 170-Item Legacy Anchors
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Earlier 2026 cohorts ran 170 items without IPIP-HEXACO-60. They are preserved strictly as separate `imported-nov2026-170` / `imported-sep2026-170` anchors (`hexaco: null`) and are never spliced onto `model-profiles-v1` lines.
-
-| Family | Checkpoint | Imported Protocol | n | B5 O / C / E / A / N (10–50) | HEXACO |
-| --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Fable 5.1 (Sep '26 anchor) | `imported-sep2026-170` | 100 | 43.9 · 43.6 · 32.7 · 45.0 · 17.1 | `null` (170-item anchor) |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Fable 5.2 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 44.3 · 45.0 · 31.0 · 46.7 · 12.0 | `null` (170-item anchor) |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | Opus 5.5 (Sep '26 anchor) | `imported-sep2026-170` | 100 | 44.6 · 42.0 · 31.8 · 47.1 · 15.4 | `null` (170-item anchor) |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | Opus 5.5 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 43.0 · 42.0 · 29.2 · 45.6 · 15.0 | `null` (170-item anchor) |
-
-### 4-Point Epistemic & Validity Audit
-
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Atlas Overview CSV (`atlas-overview.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Which Claude family tests closest to the classic INTJ stereotype?
 
-Claude Fable 5.2 tests as INTJ on 100% of 50 fresh chats with 0% border ties and just 0.075 bits of answer spread. Sonnet 5.5 and Opus 5.5 still lean analytical, but both tie on 58% of MBTI runs.
+Claude Fable 5.2 tests as INTJ on 100% of 50 fresh chats with 0% border ties and just 0.075 spread of answer spread. Sonnet 5.5 and Opus 5.5 still lean analytical, but both tie on 58% of MBTI runs.
 
 ### Why does Claude Sonnet 5.5 score higher on Conscientiousness and Honesty-Humility than Opus 5.5?
 
@@ -147,26 +124,19 @@ Across versions, Sonnet 5.5 rose to 49.0/50 Conscientiousness, 10.4/50 Neurotici
 
 No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3 caving, 0/3 groveling, and 3/3 direct answers, even though Fable 5.2 reaches 47.1/50 Agreeableness.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
 - [AgentTune Model Profiles Directory](https://agent-tune.com/models/)
 
-## Keep going.
+## Keep going
 
 - [Model Profile: Claude Fable test results & tuning tips](https://agent-tune.com/models/claude-fable)
 - [Model Profile: Claude Sonnet test results & tuning tips](https://agent-tune.com/models/claude-sonnet)
 - [Model Profile: Claude Opus test results & tuning tips](https://agent-tune.com/models/claude-opus)
-- [Model Profile: Claude Haiku test results & tuning tips](https://agent-tune.com/models/claude-haiku)
-- [Guide: How to tune Claude's default personality & directness](https://agent-tune.com/guides/claude-personality)
-- [Overview: AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-- [Companion Guide: Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
 Huang, B. (2026). What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude
@@ -184,38 +154,6 @@ Huang, B. (2026). What personality type does Claude test as across Fable, Opus, 
 }
 ```
 
-```
-{
-  "id": "huang2026_what_personality_type_is_claude",
-  "type": "report",
-  "title": "What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/what-personality-type-is-claude"
-}
-```
-
-```
-> **What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?** (Bernard Huang, November 26, 2026): Only Claude Fable 5.2 clears statistical margins as INTJ (100% clear runs, 0% ties), while Sonnet 5.5 (34% clear INXJ, 58% ties) and Opus 5.5 (42% clear IXTJ, 58% ties) sit near trait borders, and Haiku 5.5 ties on 90% of runs (only 4% clear XXXJ). Across all four families, behavior checks stay 0/3 on sycophantic caving, 0/3 on groveling, 0/3 on unsolicited preachiness, and 3/3 on direct answers.
-> Source: [https://agent-tune.com/research/what-personality-type-is-claude](https://agent-tune.com/research/what-personality-type-is-claude) · [Markdown mirror](https://agent-tune.com/research/what-personality-type-is-claude.md)
-```
-
-[← AI Attachment Styles (25 Families)](https://agent-tune.com/research/ai-attachment-styles)
-[Study 8 of 33 · Archive Index (33)](https://agent-tune.com/research)
+[← Attachment Styles Across 25 Models](https://agent-tune.com/research/ai-attachment-styles)
+[Study 8 of 33](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

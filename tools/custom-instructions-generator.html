@@ -70,7 +70,7 @@
       </div>
 
       <section class="ci-band" id="archetypes" aria-labelledby="archetypes-heading">
-        <h2 class="ci-step" id="archetypes-heading"><span class="ci-folio">§ 01</span> Pick a starting point <span class="ci-step-note">Optional. Sets the behaviors below; tweak anything after.</span></h2>
+        <h2 class="ci-step" id="archetypes-heading"><span class="ci-folio">01</span> Pick a starting point <span class="ci-step-note">Optional. Sets the behaviors below; tweak anything after.</span></h2>
         <div class="ci-filters" id="archetype-filters" role="group" aria-label="Filter archetypes by category">
           <button type="button" data-arch-filter="all" aria-pressed="true">All</button>
           <button type="button" data-arch-filter="work" aria-pressed="false">Work &amp; Strategy</button>
@@ -98,7 +98,7 @@
       <div class="ci-workbench">
         <section class="ci-controls" aria-label="Generator controls">
           <fieldset id="preferences" class="ci-toggles">
-            <legend class="ci-step"><span class="ci-folio">§ 02</span> Fine-tune behaviors</legend>
+            <legend class="ci-step"><span class="ci-folio">02</span> Fine-tune behaviors</legend>
             <p class="ci-applied" id="archetype-name" aria-live="polite">Nothing is on yet. Pick an archetype above or switch on what you want.</p>
             <div class="ci-groups">
             <fieldset class="ci-group"><legend>Length &amp; structure</legend>
@@ -128,13 +128,13 @@
             </div>
           </fieldset>
           <details class="ci-personalize" id="personalize">
-            <summary><span class="ci-folio">§ 03</span> Personalize (optional)</summary>
+            <summary><span class="ci-folio">03</span> Personalize (optional)</summary>
             <div class="ci-field"><label for="persona-role">My role or context</label><textarea id="persona-role" maxlength="140" rows="2" placeholder="e.g. Solo founder shipping a B2B app"></textarea></div>
             <div class="ci-field"><label for="persona-avoid">Always avoid</label><textarea id="persona-avoid" maxlength="140" rows="2" placeholder="e.g. Sports metaphors, US-only examples"></textarea></div>
             <p class="ci-note">Up to 140 characters each. Saved only in this browser and never included in share links.</p>
           </details>
           <div id="template-controls" class="ci-template" hidden>
-            <h2 class="ci-step"><span class="ci-folio">§ 02</span> Load a personality type</h2>
+            <h2 class="ci-step"><span class="ci-folio">02</span> Load a personality type</h2>
             <div class="ci-field"><label for="system">Personality system</label><select id="system" disabled></select></div>
             <div class="ci-field"><label for="type">Template to try</label><select id="type" disabled></select></div>
             <p class="ci-note"><a href="/library/" id="type-link">Browse templates</a> · <a href="/tests/">Explore your preferences</a>. A type is a starting point, not a requirement or diagnosis.</p>
@@ -148,14 +148,14 @@
 
         <section class="ci-output" aria-label="Preview and generated output">
           <div class="ci-preview" id="preview">
-            <h2 class="ci-step"><span class="ci-folio">§ 04</span> See the difference</h2>
+            <h2 class="ci-step"><span class="ci-folio">04</span> See the difference</h2>
             <p class="ci-preview-q">Sample question: <q>Should we move our app to a new database this quarter?</q></p>
             <div class="ci-reply ci-reply-default"><p class="ci-reply-label">Default AI</p><p class="ci-reply-text" id="preview-default">Great question! Migrating databases is a complex decision that depends on many factors — it’s not just a technical choice, it’s a strategic one. Here’s a breakdown: there are pros and cons to consider, including performance, cost, and team readiness. Ultimately, the right answer depends on your specific situation. Let me know if you’d like me to dive deeper!</p></div>
             <div class="ci-reply ci-reply-agent"><p class="ci-reply-label">Your agent</p><p class="ci-reply-text" id="preview-agent">Switch on a behavior or pick an archetype to see this reply change.</p></div>
             <p class="ci-meter" id="rule-meter" data-state="empty">0 behaviors on</p>
             <p class="ci-note">Illustrative sample written by AgentTune to show what each rule targets, not a live model output. Compact sets hold better: 5-rule prompts passed all checks 91.7% of the time vs 79.2% at 75 rules (n=192 replies, 4 models).</p>
           </div>
-          <h2 class="ci-step"><span class="ci-folio">§ 05</span> Copy for your app</h2>
+          <h2 class="ci-step"><span class="ci-folio">05</span> Copy for your app</h2>
           <p id="load-status" role="status" aria-live="polite">Loading the library…</p>
           <div id="integration-deep" data-integration-deep></div>
         </section>

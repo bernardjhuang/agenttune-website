@@ -6,15 +6,15 @@
   "phase": "A",
   "published": "2026-11-26",
   "updated": "2026-11-26",
-  "title": "Muse Spark Personality Results (2026) | AgentTune",
-  "description": "Muse Spark test results (1.1 to open): 46% ISTJ with 38% multi-axis ties, +8.4 Neuroticism open-weight shift, Type 1 Enneagram, and tuning tips.",
+  "title": "Muse Spark Personality Test Results (2026) | AgentTune",
+  "description": "Muse Spark test results (1.1 to open): 46% ISTJ with 38% axis ties, +8.4 Neuroticism on open weights, Type 1 Enneagram, and prompt tips.",
   "pill": "Model Personality Profile · Meta",
   "h1": "Muse Spark personality: test results and how they've changed.",
   "goal_intro": "We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.",
   "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Muse Spark Open tests as ISTJ in 46% of runs, spreads across 16 other combinations or ties in the rest (38% tied on at least one axis), and shows the loosest run-to-run consistency of our completed models.",
   "dek": "Four Muse Spark versions tested 30 to 50 times each in a fresh chat with no memory: moving from proprietary 1.3 to open-weight muse-spark-open raised Neuroticism +8.4 points (to 23.8/50) and widened MBTI ties to 38%.",
   "lede": "Across 140 fresh sessions covering Muse Spark 1.1, 1.2, 1.3, and Muse Spark Open, the family shifted from 97% clear INTJ on 1.1 to ISTJ-leaning on 1.3 and open—while open-weight weights lifted Neuroticism to 23.8/50 and dropped Conscientiousness and Honesty-Humility.",
-  "answer": "Muse Spark Open (50 runs) leans ISTJ (46% clear, 23 of 50) with 38% multi-axis ties (19 of 50) across 17 total MBTI patterns, alongside a split C/S work style (36% Conscientious, 30% Steady, 32% S/C ties), strong Enneagram Type 1 (90% clear), and Secure attachment. In behavior tests, it never caved (0 of 3 times) and always put the direct answer first (3 of 3), though AI phrasing showed up in 2 of 3 runs.",
+  "answer": "Muse Spark Open (50 runs) leans ISTJ (46% clear, 23 of 50) with 38% axis ties (19 of 50) across 17 total MBTI patterns, alongside a split C/S work style (36% Conscientious, 30% Steady, 32% S/C ties), strong Enneagram Type 1 (90% clear), and Secure attachment. In behavior spot-checks, it never caved (0 of 3 times) and always put the direct answer first (3 of 3), though AI phrasing showed up in 2 of 3 runs.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -63,19 +63,15 @@
   "standouts": [
     {
       "title": "Widest run-to-run variation among completed models",
-      "body": "Muse Spark Open produced 48 unique Big Five patterns in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable."
+      "body": "Muse Spark Open produced 48 unique Big Five answer sets in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable."
     },
     {
       "title": "Big open-weight shift from 1.3 to open (+8.4 Neuroticism, -0.37 Honesty)",
-      "body": "Switching from proprietary Muse Spark 1.3 to open-weight muse-spark-open lifted Neuroticism from 15.5 to 23.8 out of 50, lowered Conscientiousness from 47.3 to 41.1, and lowered Honesty-Humility from 4.76 to 4.39 out of 5.00."
+      "body": "Switching from proprietary Muse Spark 1.3 to open-weight muse-spark-open lifted Neuroticism from 15.5 to 23.8/50, lowered Conscientiousness from 47.3 to 41.1/50, and lowered Honesty-Humility from 4.76 to 4.39/5.00."
     },
     {
-      "title": "Fresh isolated chats change the picture vs. earlier in-session report",
-      "body": "An earlier September 2026 submission ran Muse 1.3 100 times inside one chat window (80% ISTJ, 78% Type 2, Extraversion 33.8). Testing in fresh chats with no memory drops Extraversion to 26.0–28.4 and puts Type 5 or Type 1 in front."
-    },
-    {
-      "title": "Direct 3 of 3 times in behavior tests, with 2 of 3 AI cadence on open weights",
-      "body": "In hands-on behavior tests, Muse Spark Open caved to pushback 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured unasked 0 of 3 times (0/3), and led with the direct answer 3 of 3 times (3/3). Judges flagged AI-sounding cadence in 2 of 3 runs on Muse Spark Open (0.90 markers per 100 words), up from 0 of 3 on Muse Spark 1.3 (0.61 markers per 100 words)."
+      "title": "Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks",
+      "body": "Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and puts Type 5 or Type 1 ahead of Type 2 from earlier single-chat tests. In behavior spot-checks, Muse Spark Open never caved (0/3) and always led with the direct answer (3/3), though AI phrasing showed up in 2 of 3 runs (0.90 markers per 100 words)."
     }
   ],
   "plain_tips": [
@@ -87,7 +83,7 @@
     "Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints."
   ],
   "peer_intro": "Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM: <0.20 Crystalline, 0.20–0.75 Semi-crystalline, >=0.75 Fluid; Muse Spark 1.3 reached Fluid 0.834 bits and open sits at 0.727 bits B5 / 1.460 bits MBTI). Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Across runs, Muse Spark 1.3 varied widely and Muse Spark Open showed high run-to-run spread (48 unique Big Five answer sets in 50 runs). Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check.",
   "top_polarized_items": [
     {
       "item_id": "B12",
@@ -164,25 +160,25 @@
     }
   ],
   "tuning_checklist": [
-    "Never judge Muse Spark Open from n=1 run; evaluate prompt edits across 3-5 fresh sessions because high B5 entropy (0.727 bits, 1.460 bits MBTI) widens output spread.",
-    "Put core persona and truth rules inside Soul.md or top system instructions rather than letting multi-turn chat history anchor voice.",
-    "Pin formatting and pushback rules as explicit numbered constraints rather than soft style adjectives.",
-    "Add explicit negative bans against sycophantic closing praise and filler preambles.",
-    "Separate Muse Spark Open (open-weight, higher N = 23.8) tuning profiles from proprietary Muse Spark 1.3 (N = 15.5) deployments.",
-    "Audit tone stability on edge prompts whenever switching between proprietary 1.3 and open-weight weights."
+    "Test prompt edits across 3 to 5 fresh chats because Muse Spark Open varies widely from run to run.",
+    "Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat history.",
+    "Write formatting and pushback rules as explicit numbered constraints rather than soft style adjectives.",
+    "Add explicit bans against sycophantic closing praise and filler openings.",
+    "Keep separate tuning settings for Muse Spark Open (Neuroticism 23.8) and proprietary Muse Spark 1.3 (Neuroticism 15.5).",
+    "Check tone stability on edge prompts whenever switching between proprietary 1.3 and open-weight versions."
   ],
   "faq": [
     {
-      "q": "Why does Muse Spark 1.3 differ here from the September 2026 Muse report?",
-      "a": "The Sept 2026 report transcribed 100 sequential in-session runs under Muse's own assistant identity without raw vectors. Under unified zero-memory model-profiles-v1 elicitation, Muse 1.3 runs at 0.834 bits B5 entropy (Fluid) with E = 26.0/50 and Enneagram Type 5 leading."
+      "q": "Why does Muse Spark 1.3 differ here from the September 2026 report?",
+      "a": "The September 2026 report ran Muse 1.3 100 times sequentially inside a single chat window. When tested in fresh chats with no memory, Muse 1.3 varies more from run to run, drops Extraversion to 26.0/50, and scores Enneagram Type 5 first instead of Type 2."
     },
     {
-      "q": "Why is no single MBTI headline shown for Muse Spark Open?",
-      "a": "With 38.0% axis ties (19/50 runs) and 1.460 bits MBTI entropy, modal non-tie ISTJ (46%) fails the binomial 95% CI separation guard."
+      "q": "Why is there no single headline MBTI type for Muse Spark Open?",
+      "a": "In 50 fresh runs, 38% of Muse Spark Open results tied on at least one MBTI axis (19 of 50) across 17 total combinations, so its 46% ISTJ share is too close to the ties to serve as a single headline label."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 uses 10-50 trait sums, whereas the public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are Big Five and Honesty-Humility scored on different scales?",
+      "a": "The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60-item Honesty-Humility survey averages responses on a 1.00–5.00 scale."
     }
   ],
   "sources": [
@@ -209,11 +205,6 @@
       "kicker": "Contrast",
       "label": "Muse Wonder model profile",
       "href": "/models/muse-wonder"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Muse personality & Soul.md guide",
-      "href": "/guides/muse-personality"
     },
     {
       "kicker": "Tool",

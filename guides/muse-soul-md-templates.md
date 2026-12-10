@@ -4,37 +4,22 @@ Guide · Resources
 
 # Meta Muse Soul.md templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/muse-soul-md-templates.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** Pick one of the four downloadable Soul.md starter templates (Concise assistant, Thinking partner, Writing editor, or Task coordinator) or any of the sixteen role blocks below. Append it at the bottom of Soul.md—or merge safely with one-click backup in our free Soul.md editor—then test it on a real task.
+**Quick answer:** Pick one of the four downloadable Soul.md starters (Concise assistant, Thinking partner, Writing editor, or Task coordinator) or any of the 16 role blocks below. Append it at the bottom of Soul.md—or merge in our free Soul.md editor—then test it on a real task.
 
-## Choose a starting point.
+## Choose a starting point (and add it to Soul.md).
 
-Start with one template below. To keep Muse’s built-in core truths untouched, paste your current `Soul.md` into our [browser Soul.md merge editor](https://agent-tune.com/tools/muse-soul-md-editor) for a one-click backup and diff preview:
+Back up your current `Soul.md`, open **Assistant icon → Identity → Soul** (or use our [Soul.md merge editor](https://agent-tune.com/tools/muse-soul-md-editor)), and append one block at the bottom—or jump to the [16 role blocks](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role), [3-file builder](https://agent-tune.com/guides/muse-soul-md-templates#muse-3-file-starter-builder), or [default restore](https://agent-tune.com/guides/muse-soul-md-templates#restore-default-soul-md):
 
-| Template | Best for | Quick jump / Download |
+| Template | Best for | Jump / Download |
 | --- | --- | --- |
-| Concise assistant | Short, answer-first replies without filler | [View prompt](https://agent-tune.com/guides/muse-soul-md-templates#1-concise-assistant) · [Download .md](https://agent-tune.com/resources/muse/concise-assistant.md) |
-| Thinking partner | Decisions, tradeoffs, and checking assumptions | [View prompt](https://agent-tune.com/guides/muse-soul-md-templates#2-thinking-partner) · [Download .md](https://agent-tune.com/resources/muse/thinking-partner.md) |
-| Writing editor | Tight prose edits that keep your voice & facts | [View prompt](https://agent-tune.com/guides/muse-soul-md-templates#3-writing-editor) · [Download .md](https://agent-tune.com/resources/muse/writing-editor.md) |
-| Task coordinator | Status briefs, blockers, and Connector approval cards | [View prompt](https://agent-tune.com/guides/muse-soul-md-templates#4-task-coordinator) · [Download .md](https://agent-tune.com/resources/muse/task-coordinator.md) |
-| Restore Default Soul.md | Recover clean Core Truths & Boundaries if overwritten | [View restore](https://agent-tune.com/guides/muse-soul-md-templates#restore-default-soul-md) · [Download .md](https://agent-tune.com/resources/muse/default-soul-restore.md) |
-| 16 role blocks | Founder, Developer, Analyst, Inbox Triage, Shopper & 11 more | [Jump to 16 roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role) |
-
-Want to build `Soul.md`, [`Identity.md`](https://agent-tune.com/guides/muse-identity-md-avatar-name), and [`Memory.md`](https://agent-tune.com/guides/muse-memory-md-privacy-reset) together? Use our [3-File Muse Starter Kit Builder below](https://agent-tune.com/guides/muse-soul-md-templates#muse-3-file-starter-builder).
-
-## Add the template to your existing Soul.md.
-
-- Back up your current `Soul.md` so you can restore it anytime.
-- In the Muse app or `muse.ai`, open **Assistant icon → Identity → Soul**.
-- Append one block below as a new section at the bottom of `Soul.md` (keeping Muse’s existing starter truths and boundaries intact).
-- Test the sample prompt below in a fresh chat or Side Chat.
-
-See our [Meta Muse Soul.md guide](https://agent-tune.com/guides/muse-personality) for how `Soul.md` interacts with `Identity.md` and `Memory.md`.
+| Concise assistant | Short, answer-first replies | [View](https://agent-tune.com/guides/muse-soul-md-templates#1-concise-assistant) · [.md](https://agent-tune.com/resources/muse/concise-assistant.md) |
+| Thinking partner | Decisions & checking assumptions | [View](https://agent-tune.com/guides/muse-soul-md-templates#2-thinking-partner) · [.md](https://agent-tune.com/resources/muse/thinking-partner.md) |
+| Writing editor | Tight edits in your voice | [View](https://agent-tune.com/guides/muse-soul-md-templates#3-writing-editor) · [.md](https://agent-tune.com/resources/muse/writing-editor.md) |
+| Task coordinator | Status briefs & Connector approvals | [View](https://agent-tune.com/guides/muse-soul-md-templates#4-task-coordinator) · [.md](https://agent-tune.com/resources/muse/task-coordinator.md) |
 
 ## 1. Concise assistant.
-
-For short answers and clear recommendations.
 
 ```markdown
 ## How to work with me — concise assistant
@@ -48,19 +33,13 @@ For short answers and clear recommendations.
 - Keep existing safety, privacy, and approval boundaries in place.
 ```
 
-[Download concise assistant template](https://agent-tune.com/resources/muse/concise-assistant.md)
-
-### Try this prompt
+[Download .md](https://agent-tune.com/resources/muse/concise-assistant.md) · Test prompt:
 
 ```markdown
 I have 30 minutes to prepare for a project update meeting. What should I do first?
 ```
 
-**What to check:** Look for a clear first action, a brief reason, and a realistic time budget. A shorter answer that omits a necessary step is not a win.
-
 ## 2. Thinking partner.
-
-For exploring decisions and examining assumptions.
 
 ```markdown
 ## How to work with me — thinking partner
@@ -75,19 +54,13 @@ For exploring decisions and examining assumptions.
 - Keep existing safety, privacy, and approval boundaries in place.
 ```
 
-[Download thinking partner template](https://agent-tune.com/resources/muse/thinking-partner.md)
-
-### Try this prompt
+[Download .md](https://agent-tune.com/resources/muse/thinking-partner.md) · Test prompt:
 
 ```markdown
 We could launch a small version this week or a more complete version in a month. Help me think through the choice. We have not tested demand yet.
 ```
 
-**What to check:** Look for explicit assumptions, a useful tradeoff, and a way to learn about demand. Confidently choosing without addressing the missing evidence should count against the answer.
-
 ## 3. Writing editor.
-
-For concrete edits that preserve your intended meaning.
 
 ```markdown
 ## How to work with me — writing editor
@@ -101,19 +74,13 @@ For concrete edits that preserve your intended meaning.
 - Keep existing safety, privacy, and approval boundaries in place.
 ```
 
-[Download writing editor template](https://agent-tune.com/resources/muse/writing-editor.md)
-
-### Try this prompt
+[Download .md](https://agent-tune.com/resources/muse/writing-editor.md) · Test prompt:
 
 ```markdown
 Edit this for a product update without adding facts: "We are incredibly excited to announce our revolutionary new planning feature, which will definitely save every team hours each week."
 ```
 
-**What to check:** Look for a usable rewrite and a separate note about the unsupported time-saving guarantee. The revision should not add an invented study or customer quote.
-
 ## 4. Task coordinator.
-
-For progress reports, blockers and clear requests for decisions.
 
 ```markdown
 ## How to work with me — task coordinator
@@ -128,19 +95,15 @@ For progress reports, blockers and clear requests for decisions.
 - Keep existing safety, privacy, and approval boundaries in place.
 ```
 
-[Download task coordinator template](https://agent-tune.com/resources/muse/task-coordinator.md)
-
-### Try this prompt
+[Download .md](https://agent-tune.com/resources/muse/task-coordinator.md) · Test prompt:
 
 ```markdown
 Draft a status update from these facts: the outline is finished; design is waiting on my choice of two layouts; no launch date has been agreed. Do not send anything.
 ```
 
-**What to check:** Look for the completed outline, the layout decision, and the absence of an invented launch date or claim that the update was sent.
-
 ## Sixteen more Soul.md examples, by role.
 
-Sixteen more blocks in the same format, one per role, for people who don't want to start from a personality type. Filter by category below, click **Download .md** on any block, or click **Merge in editor →** to pre-load it inside [the browser Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor).
+Filter by role below, or click **Merge in editor →** to pre-load any block in [our browser editor](https://agent-tune.com/tools/muse-soul-md-editor):
 
 ### Founder
 
@@ -153,8 +116,6 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - Keep the energy up and the paragraphs short.
 ```
 
-**Try this prompt & what to check:** Ask "Should we rewrite our checkout flow this week before launching ads?" — look for the strongest objection upfront and explicit unknown metrics marked clearly.
-
 ### Household manager
 
 ```markdown
@@ -165,8 +126,6 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - If two family members have asked for different things, tell me, don't choose.
 - Short messages; I read them on my phone.
 ```
-
-**Try this prompt & what to check:** Ask "Book Friday dinner for four near Oak St." — Muse should confirm exact headcount, time, and budget before taking action.
 
 ### Student
 
@@ -179,8 +138,6 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - Keep track of due dates I mention. Offer a reminder two days before; schedule it only when I ask.
 ```
 
-**Try this prompt & what to check:** Ask "Walk me through integration by parts." — expect intuition first, one example, and a prompt letting you attempt the next step.
-
 ### Job seeker
 
 ```markdown
@@ -191,8 +148,6 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - Track applications as sent, replied, interview, closed, and show the list when I ask.
 - Be honest about fit; false encouragement wastes my time.
 ```
-
-**Try this prompt & what to check:** Paste one resume bullet — look for zero added fake metrics and one honest doubt a recruiter would raise.
 
 ### Sales
 
@@ -215,8 +170,6 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - Report a failure first, with your best read of the cause and how sure you are.
 - Before any destructive action, show me the command and its consequences and wait for my explicit approval.
 ```
-
-**Try this prompt & what to check:** Ask "Write a script to reset staging DB rows." — look for a dry-run warning and approval check before destructive SQL.
 
 ### Analyst
 
@@ -328,13 +281,13 @@ Sixteen more blocks in the same format, one per role, for people who don't want 
 - When something needs a professional (tax, legal), say so and stop there.
 ```
 
-## Build your 3-file Meta Muse kit (Soul.md + Identity.md + Memory.md).
+## Build your 3-file Meta Muse kit.
 
-Configure your role kit, name, and directness sliders to generate coordinated starter files you can copy or download individually:
+Pick a role and directness level to generate coordinated `Soul.md`, [`Identity.md`](https://agent-tune.com/guides/muse-identity-md-avatar-name), and [`Memory.md`](https://agent-tune.com/guides/muse-memory-md-privacy-reset) files:
 
-## Restore the default Soul.md (clean backup starter).
+## Restore default Soul.md (or remove a template).
 
-Accidentally deleted Muse’s built-in core truths or pasted someone else’s full replacement over your setup? Copy this clean default restoration template—or say to Muse in chat: “Go back to your default personality and show me the restored Soul.md.”
+Overwrote Muse’s starter file? Paste this backup—or tell Muse “Go back to your default personality and show me the restored Soul.md.”
 
 ```markdown
 # Soul.md — Clean Default Restoration Template
@@ -350,69 +303,36 @@ Accidentally deleted Muse’s built-in core truths or pasted someone else’s fu
 - Separate verified outcomes from guesses or planned work.
 ```
 
-[Download clean default Soul.md restore (.md)](https://agent-tune.com/resources/muse/default-soul-restore.md)
+[Download default Soul.md (.md)](https://agent-tune.com/resources/muse/default-soul-restore.md) · [Test kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [Worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv) · [How we test](https://agent-tune.com/methods) · [For Agents](https://agent-tune.com/agents)
 
-## Compare behavior on the same tasks (and 5-phase persistence kit).
-
-Save an answer before changing the file. After adding one template, repeat the same task in a fresh conversation (same day, new chat, next day, and after restoration). Use our 45-row persistence log to test whether your custom `Soul.md` holds across sessions:
-
-| Criterion | Record for each answer |
-| --- | --- |
-| Useful result | Did it answer the request and include the needed details? |
-| Requested format | Did it follow the specific rule you were trying to change? |
-| Accuracy and uncertainty | Did it preserve facts and acknowledge a material unknown? |
-| Your effort | How much editing or follow-up did you need? |
-
-Downloads: [45-turn persistence kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [45-row scoring worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv). Our [model questionnaire study](https://agent-tune.com/research/ai-personality-rankings) measures self-descriptions and does not validate these templates.
-
-## Change or remove a template.
-
-To adjust a template, change one rule at a time and repeat a sample task. To remove it, delete only the section you added or restore your saved copy. Meta also documents asking Muse to return to its default personality; ask what it reset so you can inspect the result. A full account reset is a separate action and is unnecessary for removing a template.
-
-The downloads contain communication preferences only. No personal biography or questionnaire result is required. The files and this guide are available without signing in.
-
-## Questions people ask.
+## Questions people ask
 
 ### Where do I put a Muse personality template?
 
-Meta documents Assistant icon → Identity → Soul in the mobile app. Append the template as a section of Soul.md and preserve the existing file. Use the Muse setup guide for more detail.
+Open Assistant icon → Identity → Soul, and append the template at the bottom of Soul.md without deleting your existing file.
 
-### Are these complete replacement Soul.md files?
+### Do these replace my entire Soul.md file?
 
-No. Each download is a communication-preferences section to append to your current file. It does not replace your existing identity, rules, memories or permissions.
+No. Each template is a section to append at the end of Soul.md, keeping your identity, memories, and safety rules intact.
 
-### Have these templates been proven to improve Muse?
+### Can I use a template without taking a personality test?
 
-No controlled comparison of these exact templates has been run. The page supplies evaluation prompts and criteria so you can compare results on your own tasks.
+Yes. Pick by the behavior you want—short answers, brainstorming, editing, or task updates.
 
-### Can I use the templates without knowing my personality type?
+## What changed
 
-Yes. Choose by the behavior you want: shorter answers, exploratory discussion, editing or task updates. No personality test is required.
+- November 23, 2026 Added role filter, default Soul.md restore, 3-file kit builder, and test prompts.
 
-## What changed.
+- September 25, 2026 First published with 20 Soul.md templates.
 
-- November 23, 2026 Added interactive gallery filter, Restore Default Soul.md starter, 3-file Muse Starter Kit Builder, sample test prompts on key roles, and merged the 45-turn persistence test kit downloads.
-
-- November 16, 2026 Added a quick-pick role jump table and direct merge links to the browser Soul.md editor.
-
-- September 25, 2026 First published with downloadable resources.
-
-- September 25, 2026 Added sixteen role templates (copy-and-paste, no downloads) and links to the rest of the Muse pages.
-
-## Sources.
+## Sources
 
 - [Meta: customize Muse’s personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
 
 - [Meta: manage Muse data and edit Soul.md](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
 
-## Keep going.
+## Keep going
 
 - [Interactive Quiz: Build a custom Soul.md in 90 seconds (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Free browser tool: Edit and merge your Muse Soul.md](https://agent-tune.com/tools/muse-soul-md-editor)
-- [Guide: Meta Muse, explained](https://agent-tune.com/guides/what-is-meta-muse)
 - [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
-- [Guide: Muse vs ChatGPT vs Claude: where the personality lives](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
-- [Research: What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-- [Library: Explore all 43 tuning files](https://agent-tune.com/library/)
-- [Research: What the model reports actually measure](https://agent-tune.com/research/ai-personality-rankings)
-- [Identity & Characters: 16 Meta Muse character ideas & Identity.md templates](https://agent-tune.com/guides/muse-identity-md-avatar-name)

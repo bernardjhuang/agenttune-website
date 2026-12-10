@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. Uncheck duplicates, redact emails or API keys, and export only what you want to keep.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/muse-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/muse-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Load and review a memory export
 
@@ -48,11 +48,11 @@ Clear this tool’s text and history
 - Uncheck duplicate or outdated facts, edit wording inline, and click Redact common patterns to mask emails and keys.
 - Click Prepare selected entries, review the clean text, and copy or download it.
 
-## A concrete example
+## Example
 
 Keep “I prefer concise Python examples with type hints,” uncheck stale one-off project notes, and redact an accidentally saved email address.
 
-## Questions and limits
+## Questions
 
 ### Is my memory export uploaded?
 
@@ -66,15 +66,13 @@ No. Pattern redaction catches emails, common token formats, and long digit strin
 
 No. It extracts text values into a flat checklist so you can curate a clean Markdown or plain-text memory file.
 
-## Go further
+## Keep going
 
-[Muse personality and memory files](https://agent-tune.com/guides/muse-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[Muse personality and memory files](https://agent-tune.com/guides/muse-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-
-## The fine print: research notes & developer API
 
 ## What belongs in Memory vs. Custom Instructions
 
@@ -83,5 +81,3 @@ No. It extracts text values into a flat checklist so you can curate a clean Mark
 | Durable personal facts | Role, primary stack, preferred spelling, timezone | — |
 | Communication habits | Delete accidental "be shorter here" snippets | All rules for answer-first order, brevity, and pushback |
 | Secrets & one-off tasks | Delete completely before migrating exports | Never store API keys, emails, or client secrets |
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

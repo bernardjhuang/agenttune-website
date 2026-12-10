@@ -12,7 +12,7 @@ Build with toggles
 
 Load 1 of 43 personality types
 
-## § 01 Pick a starting point Optional. Sets the behaviors below; tweak anything after.
+## 01 Pick a starting point Optional. Sets the behaviors below; tweak anything after.
 
 All
 
@@ -50,7 +50,7 @@ Thinking & Learning · Red-Team Skeptic · Stress-tests plans; agrees only when 
 
 Personal & Calm · Calm Companion · Steady, kind, one step at a time. · 4 rules
 
-§ 02 Fine-tune behaviors
+02 Fine-tune behaviors
 Nothing is on yet. Pick an archetype above or switch on what you want.
 
 Length & structure
@@ -89,7 +89,7 @@ End with a next step · One concrete action, no “let me know”.
 
 Teach me as we go · First principles, an analogy, a check question.
 
-### § 03 Personalize (optional)
+### 03 Personalize (optional)
 
 My role or context
 
@@ -97,7 +97,7 @@ Always avoid
 
 Up to 140 characters each. Saved only in this browser and never included in share links.
 
-## § 02 Load a personality type
+## 02 Load a personality type
 
 Personality system
 
@@ -111,7 +111,7 @@ Copy selection link
 
 Reset generator
 
-## § 04 See the difference
+## 04 See the difference
 
 Sample question: Should we move our app to a new database this quarter?
 
@@ -127,7 +127,7 @@ Switch on a behavior or pick an archetype to see this reply change.
 
 Illustrative sample written by AgentTune to show what each rule targets, not a live model output. Compact sets hold better: 5-rule prompts passed all checks 91.7% of the time vs 79.2% at 75 rules (n=192 replies, 4 models).
 
-## § 05 Copy for your app
+## 05 Copy for your app
 
 Loading the library…
 

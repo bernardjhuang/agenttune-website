@@ -4,48 +4,48 @@
   "updated": "2026-12-03",
   "title": "AI Personality & System Prompt Templates (All Major Apps)",
   "h1": "AI personality and system prompt templates.",
-  "dek": "Tested copy-paste starters, 85/15 character voices, and downloadable .md configs across Meta Muse, Claude, ChatGPT, Grok, Gemini, coding agents, and OpenRouter.",
+  "dek": "Tested copy-paste starters, character voices, and downloadable .md configs for Meta Muse, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "description": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "pill": "Directory · Templates",
-  "lede": "Pick your AI app, role, or voice style below to open its copy-paste template gallery and downloadable <code>.md</code> starter files. Every template uses concise, checkable behavior rules tested across our <a href=\"/research\">behavioral and model benchmarks</a>.",
-  "answer": "Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or 85/15 character & coaching templates.",
+  "lede": "Pick your AI app, role, or voice style below to open its template gallery and downloadable <code>.md</code> starter files. Every template uses clear, checkable habits tested in our <a href=\"/research\">model studies</a> (<a href=\"/methods\">how we test</a>).",
+  "answer": "Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or character & coaching templates.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
   "sections": [
     {
       "id": "platform-directory",
-      "h2": "Template galleries by AI platform, voice style & role.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform &amp; Gallery</th><th scope=\"col\">Where to paste</th><th scope=\"col\">What's included</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"/library/roles/\">25 Specialist Roles for Agentic Teams</a></th><td><code>CLAUDE.md</code>, <code>AGENTS.md</code>, Projects</td><td>25 MIT role contracts (Backend, PM, Code Reviewer, SRE &amp; more) · empirical model fits</td></tr><tr><th scope=\"row\"><a href=\"/guides/muse-soul-md-templates\">Meta Muse Soul.md Templates</a></th><td><strong>Identity → Soul</strong> (append section)</td><td>20 templates · 4 <code>.md</code> downloads · <a href=\"/tools/muse-soul-md-editor\">Safe Merge Editor</a></td></tr><tr><th scope=\"row\"><a href=\"/guides/muse-identity-md-avatar-name\">Meta Muse Identity.md &amp; Avatars</a></th><td><strong>Identity → Edit</strong> (<code>Identity.md</code>)</td><td>3-file kit builder · 4 <code>.md</code> starters · safe chat rename prompts</td></tr><tr><th scope=\"row\"><a href=\"/guides/claude-personality\">Claude Personal Preferences &amp; Projects</a></th><td><strong>Settings → Profile → Personal preferences</strong></td><td>7 copy-paste prompts · Project starters · Voice &amp; mobile setup</td></tr><tr><th scope=\"row\"><a href=\"/guides/chatgpt-custom-instructions-examples\">ChatGPT Box 1 + Box 2 Examples</a></th><td><strong>Personalization → Custom Instructions</strong> (1,500 chars)</td><td>20 Box 1+2 role pairs · 3 Project templates · 4 <code>.md</code> downloads</td></tr><tr><th scope=\"row\"><a href=\"/guides/grok-personality-settings\">Grok Custom Instructions</a> &amp; <a href=\"/guides/grokbot-personality\">Grok Bot</a></th><td><strong>Settings → Customize Grok</strong> &amp; Bot Description</td><td>6 Grok prompts · Grok Bot 3-part format · baseline data</td></tr><tr><th scope=\"row\"><a href=\"/guides/gemini-gems-system-instructions-templates\">Gemini Gems &amp; Saved Info</a></th><td><strong>Personal Intelligence</strong>, Gems &amp; <code>GEMINI.md</code></td><td>20 templates incl. No-Fluff Search Brief · 4 <code>.md</code> downloads</td></tr><tr><th scope=\"row\"><a href=\"/guides/codex-agents-md-guide\">Coding Agents: AGENTS.md</a> &amp; <a href=\"/guides/claude-code-personality\">CLAUDE.md</a></th><td>Repo <code>AGENTS.md</code> (32 KiB) &amp; <code>CLAUDE.md</code></td><td>6 stack <code>AGENTS.md</code> starters · 3 <code>CLAUDE.md</code> templates · 43 output styles</td></tr><tr><th scope=\"row\"><a href=\"/guides/openrouter-open-source-system-prompt-templates\">OpenRouter &amp; Open-Source Models</a></th><td>API system prompt or Ollama <code>Modelfile</code></td><td>20 model-calibrated configs · Interactive Matcher · <code>n=100</code> data</td></tr><tr><th scope=\"row\"><a href=\"/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman\">Fictional Character Voices (85/15)</a></th><td><code>Soul.md</code> / Projects / <code>CLAUDE.md</code></td><td>16 prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman) · 300-reply tested</td></tr><tr><th scope=\"row\"><a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">Anti-Sycophancy &amp; Pushback Prompts</a></th><td>Any AI app</td><td>12 pushback prompts · <a href=\"/tests/pushback-conflict-style\">Pushback Style Quiz</a> · <a href=\"/research/ai-personality-rankings\">25-model rankings</a></td></tr><tr><th scope=\"row\"><a href=\"/guides/socratic-feynman-ai-tutor-coaching-prompts\">Socratic &amp; Feynman Coaching Prompts</a></th><td>Projects, Gems &amp; Study Rooms</td><td>14 tutoring, toy-model &amp; rubber-duck debugging templates</td></tr><tr><th scope=\"row\"><a href=\"/library/\">Psychometric Tuning Library</a></th><td>Any chat app, IDE, or agent</td><td>43 MIT-licensed MBTI, Enneagram, DISC, Attachment &amp; Big Five files</td></tr></tbody></table></div>"
+      "h2": "Template galleries by AI app, voice style & role.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Gallery</th><th scope=\"col\">Where to paste</th><th scope=\"col\">Includes</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"/library/roles/\">25 Specialist Agent Roles</a></th><td><code>CLAUDE.md</code>, <code>AGENTS.md</code>, Projects</td><td>25 MIT role starters (Backend, PM, Reviewer, SRE)</td></tr><tr><th scope=\"row\"><a href=\"/guides/muse-soul-md-templates\">Meta Muse Soul.md</a></th><td><strong>Identity → Soul</strong></td><td>20 templates · 4 <code>.md</code> files · <a href=\"/tools/muse-soul-md-editor\">Safe Merge Editor</a></td></tr><tr><th scope=\"row\"><a href=\"/guides/muse-identity-md-avatar-name\">Meta Muse Identity.md</a></th><td><strong>Identity → Edit</strong></td><td>3-file kit builder · 4 <code>.md</code> starters</td></tr><tr><th scope=\"row\"><a href=\"/guides/claude-personality\">Claude Personal Preferences</a></th><td><strong>Settings → Profile → Personal preferences</strong></td><td>7 prompts · Project starters · Voice setup</td></tr><tr><th scope=\"row\"><a href=\"/guides/chatgpt-custom-instructions-examples\">ChatGPT Box 1 + Box 2</a></th><td><strong>Personalization → Custom Instructions</strong></td><td>20 role pairs · 3 Project templates · 4 <code>.md</code> files</td></tr><tr><th scope=\"row\"><a href=\"/guides/grok-personality-settings\">Grok</a> &amp; <a href=\"/guides/grokbot-personality\">Grok Bot</a></th><td><strong>Customize Grok</strong> &amp; Bot Description</td><td>6 Grok prompts · Grok Bot 3-part format</td></tr><tr><th scope=\"row\"><a href=\"/guides/gemini-gems-system-instructions-templates\">Gemini Gems &amp; Saved Info</a></th><td><strong>Personal Intelligence</strong>, Gems &amp; <code>GEMINI.md</code></td><td>20 templates · 4 <code>.md</code> downloads</td></tr><tr><th scope=\"row\"><a href=\"/guides/codex-agents-md-guide\">Codex AGENTS.md</a> &amp; <a href=\"/guides/claude-code-personality\">CLAUDE.md</a></th><td>Repo <code>AGENTS.md</code> &amp; <code>CLAUDE.md</code></td><td>6 stack starters · 43 output styles</td></tr><tr><th scope=\"row\"><a href=\"/guides/openrouter-open-source-system-prompt-templates\">OpenRouter &amp; Open-Source</a></th><td>API system prompt or Ollama <code>Modelfile</code></td><td>20 model-tuned configs · Interactive Matcher</td></tr><tr><th scope=\"row\"><a href=\"/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman\">Character Voices (85/15)</a></th><td><code>Soul.md</code> / Projects / <code>CLAUDE.md</code></td><td>16 prompts (TARS, JARVIS, Sherlock, Feynman)</td></tr><tr><th scope=\"row\"><a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">Anti-Sycophancy &amp; Pushback</a></th><td>Any AI app</td><td>12 pushback prompts · <a href=\"/tests/pushback-conflict-style\">Pushback Quiz</a></td></tr><tr><th scope=\"row\"><a href=\"/guides/socratic-feynman-ai-tutor-coaching-prompts\">Socratic &amp; Feynman Tutors</a></th><td>Projects, Gems &amp; Study Rooms</td><td>14 tutoring &amp; debugging templates</td></tr><tr><th scope=\"row\"><a href=\"/library/\">Personality Tuning Library</a></th><td>Any chat app, IDE, or agent</td><td>43 MIT-licensed MBTI, Enneagram, DISC, Big Five files</td></tr></tbody></table></div>"
     },
     {
       "id": "starter-universal-template",
       "h2": "Universal starter block (works in any AI app).",
-      "html": "<p>If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, Grok, or OpenRouter, start here. Every line defines observable behavior rather than vague adjectives:</p><div class=\"guide-snippet\" data-tuning-prompt>## Universal Communication Baseline\n- Start immediately with the direct answer, fix, or recommendation before background explanation.\n- Skip greetings, praise, prompt restatements, and closing offers to help further.\n- Separate observed facts from inference and mark missing data or unverified metrics as unknown.\n- Correct false premises upfront with concrete reasoning rather than agreeing smoothly.\n- Give one clear recommendation with key tradeoffs when I ask for a decision, unless I ask for options.\n- Keep routine replies scannable in under 150 words; expand cleanly when complexity requires depth.</div>"
+      "html": "<p>If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, Grok, or OpenRouter, start here:</p><div class=\"guide-snippet\" data-tuning-prompt>## Universal Communication Baseline\n- Lead with the direct answer, fix, or recommendation before background explanation.\n- Skip greetings, praise, prompt restatements, and closing offers.\n- Separate observed facts from guesses, and mark missing data as unknown.\n- Push back when an assumption in my prompt is mistaken, and explain why.\n- Give one clear recommendation with key tradeoffs unless I ask for options.\n- Keep routine replies under 150 words; expand when complexity requires it.</div>"
     },
     {
       "id": "interactive-builders",
-      "h2": "Interactive builders and validators.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Tool or Builder</th><th scope=\"col\">What it outputs</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a></th><td>Formatted exports for ChatGPT (≤1,500 chars), Claude, Meta Muse, Gemini, Grok &amp; API</td></tr><tr><th scope=\"row\"><a href=\"/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner\">6-Slider AI Personality Tuner</a></th><td>Dial Directness, Length, Pushback, Format, Exploration &amp; Questions live</td></tr><tr><th scope=\"row\"><a href=\"/tools/claude-md-generator\">CLAUDE.md &amp; Coding Rules Generator</a></th><td>Stack-specific <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor <code>.mdc</code> &amp; Copilot configs</td></tr><tr><th scope=\"row\"><a href=\"/tools/muse-soul-md-editor\">Meta Muse Soul.md Safe Merge Editor</a></th><td>Non-destructive merge preview with instant backup download</td></tr><tr><th scope=\"row\"><a href=\"/tools/instruction-checker\">Instruction Conflict Checker</a></th><td>Catches duplicate rules and self-contradictions before you paste</td></tr><tr><th scope=\"row\"><a href=\"/tools/instruction-test-bench\">Instruction A/B Test Bench</a></th><td>Side-by-side scoring to verify your rules change real replies</td></tr></tbody></table></div>"
+      "h2": "Interactive builders and checks.",
+      "html": "<ul><li><a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a> — sized exports for ChatGPT (≤1,500 chars), Claude, Muse, Gemini, and Grok.</li><li><a href=\"/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner\">6-Slider AI Personality Tuner</a> — dial Directness, Length, Pushback, and Format live.</li><li><a href=\"/tools/claude-md-generator\">CLAUDE.md &amp; Coding Rules Generator</a> — stack-specific configs for all major coding agents.</li><li><a href=\"/tools/instruction-checker\">Instruction Conflict Checker</a> &amp; <a href=\"/tools/instruction-test-bench\">A/B Test Bench</a> — spot clashing rules and compare replies in fresh chats.</li></ul>"
     },
     {
       "id": "how-to-use-templates-with-agents",
-      "h2": "Three habits that keep templates working long-term.",
-      "html": "<ol><li><strong>Keep global rules short (5–8 bullets):</strong> Put universal directness and pushback habits in global settings; never paste a quirky roleplay persona globally.</li><li><strong>Isolate specialist voices in Projects, Gems &amp; Spaces:</strong> Keep Socratic tutors, PR auditors, or <a href=\"/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman\">85/15 character voices</a> inside dedicated rooms so they don't bleed into everyday work.</li><li><strong>Use bounded markers in repos:</strong> When adding rules to <code>CLAUDE.md</code> or <code>AGENTS.md</code>, wrap personal or AgentTune sections inside <code>&lt;!-- agenttune:preferences:start --&gt;</code> markers so team build commands stay untouched.</li></ol>"
+      "h2": "Three habits that keep templates working.",
+      "html": "<ol><li><strong>Keep global rules short (5–8 bullets):</strong> Put everyday directness in global settings; save character voices for dedicated rooms.</li><li><strong>Keep specialist roles in Projects, Gems &amp; Spaces:</strong> Isolate tutors or code reviewers so they do not spill into everyday chats.</li><li><strong>Use marker comments in repos:</strong> Wrap personal rules in <code>&lt;!-- agenttune:preferences:start --&gt;</code> in shared repo files so team build steps stay untouched.</li></ol>"
     }
   ],
   "faq": [
     {
-      "q": "Which AI personality templates are highest leverage to copy first?",
-      "a": "Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions Box 2. Rules governing answer-first ordering, explicit pushback, and unknown-fact reporting transfer across virtually every task."
+      "q": "Which AI personality templates make the biggest difference first?",
+      "a": "Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions Box 2. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat."
     },
     {
-      "q": "Should I replace my entire Soul.md or CLAUDE.md when installing a template?",
-      "a": "No. Back up your file first and append communication rules under a labeled section so existing safety boundaries, repo commands, or Muse core truths stay intact."
+      "q": "Should I overwrite my entire Soul.md or CLAUDE.md when adding a template?",
+      "a": "No. Back up your file first and append your communication rules in a labeled section so existing repo commands or safety rules stay intact."
     },
     {
       "q": "Can I use open-source AI system prompt templates in Ollama or OpenRouter?",
-      "a": "Yes. Open our OpenRouter & Open-Source Model Templates guide to pick your model (DeepSeek V4, Qwen, Llama, Mistral, GLM, Gemma) and export a Markdown prompt, OpenRouter API payload, or Ollama Modelfile."
+      "a": "Yes. Open the OpenRouter & Open-Source guide to pick your model (DeepSeek, Qwen, Llama, Mistral, GLM, Gemma) and export a Markdown prompt, API payload, or Ollama Modelfile."
     }
   ],
   "sources": [
@@ -73,41 +73,16 @@
       "kicker": "Claude",
       "label": "How to change Claude's personality (7 copy-paste prompts)",
       "href": "/guides/claude-personality"
-    },
-    {
-      "kicker": "Open-weight",
-      "label": "OpenRouter & open-source model system prompt templates",
-      "href": "/guides/openrouter-open-source-system-prompt-templates"
-    },
-    {
-      "kicker": "Guide & Builder",
-      "label": "NotebookLM custom instructions & Audio Overview prompts",
-      "href": "/guides/notebooklm-custom-instructions-audio-overview"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Notion AI custom instructions & workspace agent personas",
-      "href": "/guides/notion-ai-custom-instructions-agent-persona"
-    },
-    {
-      "kicker": "Guide & Builder",
-      "label": "OpenClaw SOUL.md, IDENTITY.md & USER.md 3-file builder",
-      "href": "/guides/openclaw-soul-md-user-md-identity-md"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Microsoft Copilot custom instructions, Memory & work templates",
-      "href": "/guides/microsoft-copilot-custom-instructions-memory"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-03",
-      "note": "Put the platform template directory and universal starter prompt first, fixed stale template counts, and deduplicated tool links."
+      "note": "Put the platform template directory and universal starter prompt first and deduplicated tool links."
     },
     {
       "date": "2026-11-23",
-      "note": "Launched master AI template directory unifying Muse, Claude, ChatGPT, Grok, Gemini, Coding Agents, and OpenRouter open-weight galleries."
+      "note": "Launched master AI template directory unifying Muse, Claude, ChatGPT, Grok, Gemini, Coding Agents, and OpenRouter."
     }
   ]
 }

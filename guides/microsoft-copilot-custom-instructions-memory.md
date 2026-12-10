@@ -4,23 +4,23 @@ Guide · Microsoft Copilot
 
 # Microsoft Copilot custom instructions, Memory, and tone settings.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** To set custom instructions in Microsoft Copilot, open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts separately under Personalization → Memory. Note that toggling Memory off only hides saved entries; delete old style items manually if they clash with your new instructions.
+**Quick answer:** Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
 
-## Where Copilot personalization lives (Personal, Work & GitHub Copilot).
+## Where Copilot personalization lives.
 
-| Microsoft Copilot product | Where to paste your rules | Scope & key gotcha |
+| Product | Where to paste rules | Key gotcha |
 | --- | --- | --- |
-| Microsoft Copilot Chat / M365 Copilot | Settings and more (…) → Chat settings → Personalization → Custom instructions | Applies to new Copilot chats on your Microsoft account or M365 tenant (if enabled by IT admin). |
-| Copilot Memory | Personalization → Memory (view, edit, delete, or toggle off) | Turning Memory off stops using memories in replies but does not auto-wipe existing items—delete stale entries manually. |
-| GitHub Copilot (VS Code / IDE) | `.github/copilot-instructions.md` & `.github/instructions/*.instructions.md` | Separate product from M365 Copilot; see our [GitHub Copilot rules guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix). |
+| Copilot Chat / M365 Copilot | Settings (…) → Chat settings → Personalization → Custom instructions | Applies to new chats (if enabled by IT admin). |
+| Copilot Memory | Personalization → Memory | Turning Memory off hides items but does not delete them—clear old notes manually. |
+| GitHub Copilot (IDE) | `.github/copilot-instructions.md` | Separate product ([IDE rules guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)). |
 
-## Five copy-paste Microsoft Copilot custom instruction templates.
+## Five copy-paste Microsoft Copilot templates.
 
-Paste one block into **Personalization → Custom instructions**—or customize your own block in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator):
+Paste one block into **Personalization → Custom instructions**, or build your own in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator):
 
-### 1. Executive Brief (M365 emails, Teams & slide recaps)
+### 1. Executive Brief
 
 ```markdown
 ## How to respond to me (Microsoft Copilot)
@@ -32,7 +32,7 @@ Paste one block into **Personalization → Custom instructions**—or customize 
 - Skip generic closing offers like "Let me know if you'd like me to draft an email."
 ```
 
-### 2. Quantitative & Excel / Finance Analyst
+### 2. Excel & Finance Analyst
 
 ```markdown
 - State assumptions, denominators, and time ranges before reporting summary numbers.
@@ -41,7 +41,7 @@ Paste one block into **Personalization → Custom instructions**—or customize 
 - Keep explanations under 120 words unless I ask for a full methodology note.
 ```
 
-### 3. Skeptical Proposal & Deck Reviewer
+### 3. Skeptical Proposal Reviewer
 
 ```markdown
 - Never open with praise for a draft or memo.
@@ -50,7 +50,7 @@ Paste one block into **Personalization → Custom instructions**—or customize 
 - Suggest exact replacement phrasing in active voice rather than vague advice.
 ```
 
-### 4. Calm Project Coordinator (DISC S style)
+### 4. Calm Project Coordinator
 
 ```markdown
 - Organize multi-step work plans into sequential milestones with clear owners and dependencies.
@@ -58,7 +58,7 @@ Paste one block into **Personalization → Custom instructions**—or customize 
 - Confirm what is already settled before proposing scope changes.
 ```
 
-### 5. Plain-English Technical Explainer
+### 5. Plain-English Tech Explainer
 
 ```markdown
 - Translate technical architecture or security policies into clear business impact first, then mechanics.
@@ -67,33 +67,33 @@ Paste one block into **Personalization → Custom instructions**—or customize 
 
 ## Preventing Copilot Memory from fighting your Custom Instructions.
 
-- **Put tone in Custom instructions, facts in Memory:** If Copilot remembers an old one-off request like &ldquo;Always write formal 5-paragraph emails,&rdquo; that memory can clash with your concise Custom Instructions. Audit **Personalization → Memory** monthly and delete outdated style memories.
-- **Check enterprise tenant policies:** In Microsoft 365 work accounts, IT administrators control whether Personalization and Memory are enabled across the organization.
-- **Verify on a real thread:** After saving, open a fresh Copilot chat and ask it to summarize a messy email thread—check that sentence one gives the decision with zero throat-clearing.
+- **Put tone in Custom instructions, facts in Memory:** If Copilot saves an old request like &ldquo;Write formal 5-paragraph emails,&rdquo; it can fight your Custom Instructions. Check **Personalization → Memory** monthly and delete outdated style notes.
+- **Check work tenant rules:** In M365 accounts, IT admins control whether Personalization and Memory are turned on.
+- **Test on a real thread:** Open a fresh chat and ask Copilot to summarize an email thread—sentence one should give the decision with zero throat-clearing. For how we test rules across models, see our [testing methods](https://agent-tune.com/methods).
 
-## Questions people ask.
+## Questions people ask
 
 ### Where are Custom Instructions in Microsoft Copilot?
 
 Open Copilot Chat or Microsoft 365 Copilot, click Settings and more (…) → Chat settings → Personalization → Custom instructions, paste your rules, and save.
 
-### Does turning off Copilot Memory delete everything it saved?
+### Does turning off Copilot Memory delete saved items?
 
-No. Toggling Memory off stops Copilot from referencing saved memories in new responses, but previously stored entries remain until you manually review and delete them in Personalization → Memory.
+No. Switching Memory off stops Copilot from using saved memories in new chats, but old items stay stored until you delete them in Personalization → Memory.
 
-### Are Microsoft 365 Copilot custom instructions the same as GitHub Copilot instructions?
+### Is Microsoft 365 Copilot the same as GitHub Copilot?
 
-No. Microsoft 365 / Copilot Chat uses account-level Personalization settings, whereas GitHub Copilot in VS Code and JetBrains reads .github/copilot-instructions.md from your code repository.
+No. M365 Copilot uses account-level Personalization settings, while GitHub Copilot in VS Code reads .github/copilot-instructions.md inside your code repo.
 
-### How do I stop Microsoft Copilot from writing overly corporate, wordy emails?
+### How do I stop Copilot from sounding overly corporate?
 
-Add three explicit lines to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain, everyday English with no corporate buzzwords,' and 'Keep routine email drafts under 100 words.'
+Add three rules to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain English with no corporate buzzwords,' and 'Keep routine emails under 100 words.'
 
-## What changed.
+## What changed
 
 - November 20, 2026 First published covering Microsoft Copilot Custom Instructions paths, Memory toggle behavior, and 5 workplace tone templates.
 
-## Sources.
+## Sources
 
 - [Microsoft Support: Personalize Microsoft Copilot with Memory and Custom Instructions](https://support.microsoft.com/copilot)
 
@@ -101,9 +101,8 @@ Add three explicit lines to Custom instructions: 'Lead with the main ask in sent
 
 - [AgentTune Guide: Cursor, GitHub Copilot & GEMINI.md Rules](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
-## Keep going.
+## Keep going
 
 - [Generator: Free Custom Instructions Generator (portable exports)](https://agent-tune.com/tools/custom-instructions-generator)
 - [GitHub Copilot: GitHub Copilot (.github/copilot-instructions.md) & IDE rules](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 - [Precedence: Why AI ignores custom instructions: precedence & overrides](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
-- [Notion AI: Notion AI custom instructions & workspace agent persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona)

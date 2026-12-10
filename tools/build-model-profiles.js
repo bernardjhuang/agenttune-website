@@ -90,6 +90,9 @@ const pctStr = (v) => `${(Number(v) * 100).toFixed(1)}%`;
 
 function stripJargon(text) {
   return String(text || '')
+    .replace(/Crystalline vs\. Fluid(?: AI Minds)?(?: \(Entropy Study\))?/gi, 'Steady vs. Variable AI Answers')
+    .replace(/Factor Collapse &(?:amp;)? MTMM Audit/gi, 'Why AI Test Scores Collapse Into One Trait')
+    .replace(/["“]?Big One["”]? Factor Collapse[^<"]*/gi, 'Why AI Test Scores Collapse Into One Trait')
     .replace(/\bH_MM\b/g, 'answer spread')
     .replace(/\bSemi-[Cc]rystalline\b/g, 'moderate consistency')
     .replace(/\bCrystalline\b/g, 'very steady')
@@ -97,9 +100,25 @@ function stripJargon(text) {
     .replace(/zero-memory elicitation/gi, 'fresh chats with no memory')
     .replace(/\b1[×x]\s*Track B\b/gi, 'behavior tests')
     .replace(/\bTrack B\b/gi, 'behavior tests')
+    .replace(/\borthogonal 3-family jury\b/gi, '3-model blind panel')
+    .replace(/\borthogonal\b/gi, 'independent')
     .replace(/\bBAI\b/g, 'yea-saying balance')
     .replace(/\bprotocol_id\b/gi, 'test setup')
     .replace(/\bprotocol\b/gi, 'test method')
+    .replace(/\bmodel-profiles-v1\b/gi, 'standard test battery')
+    .replace(/\bShannon entropy\b/gi, 'answer spread')
+    .replace(/\bentropy\b/gi, 'answer spread')
+    .replace(/\bKrippendorff['’]?s?\s*(?:α|alpha)\b/gi, 'panel agreement')
+    .replace(/\b95%\s*(?:bootstrap|Wilson)?\s*CI\b/gi, '95% range')
+    .replace(/\bWilson\b/gi, 'statistical')
+    .replace(/\bMTMM\b/g, 'cross-test')
+    .replace(/\bPC1\b/g, 'main factor')
+    .replace(/\bBig One\b/g, 'single helpfulness factor')
+    .replace(/\bTurn-[0-9]+\b/gi, 'opening')
+    .replace(/\bWave [0-9]+\b/gi, 'test batch')
+    .replace(/\bsweet spot\b/gi, 'best range')
+    .replace(/\b([0-9]+\.[0-9]+)\s*bits?\b/gi, '$1')
+    .replace(/\bbits\b/gi, '')
     .replace(/imported-[a-z0-9-]+-170/gi, 'earlier study');
 }
 
@@ -522,7 +541,6 @@ function buildSectionAtAGlance(spec, dataset) {
     : defaultGlanceCards(dataset);
 
   const cardsHtml = cards.map((card) => {
-    const meta = GLANCE_META[card.key] || { finePrintId: 'big-five' };
     let visual = '';
     if (card.key === 'mbti') {
       visual = `${renderMbtiGlanceBar(cp)}${renderCharts.renderBipolarSliders(dataset)}`;
@@ -537,15 +555,11 @@ function buildSectionAtAGlance(spec, dataset) {
     } else if (card.key === 'attachment') {
       visual = renderCharts.renderAttachmentQuadrantMini(dataset);
     }
-    const tipsMarkup = renderTraitTipsMarkup(slug, card.key);
     return `<article class="hub-article-card model-glance-card">
       <div class="card-meta">${esc(card.title)}</div>
       <h3>${esc(stripJargon(card.result))}</h3>
       <div class="model-glance-chart">${visual}</div>
-      <p style="font-size:14px;line-height:1.5;margin:6px 0;">${esc(stripJargon(card.summary))}</p>
-      <p style="font-size:12.5px;line-height:1.45;color:var(--muted);margin:6px 0 0;"><strong>What this measures:</strong> ${esc(stripJargon(card.explanation))}</p>
-      ${tipsMarkup}
-      <div class="model-glance-foot"><a class="glance-fine-link" href="#fine-print-${escAttr(meta.finePrintId)}">Technical details ↓</a></div>
+      <p style="font-size:14px;line-height:1.5;margin:6px 0 0;">${esc(stripJargon(card.summary))}</p>
     </article>`;
   }).join('\n');
 
@@ -620,7 +634,7 @@ function buildSectionStandouts(spec, dataset) {
     }
     standouts.push({
       title: `Answer consistency: ${renderCharts.plainConsistencyLabel(cp.crystallinity_tier).toLowerCase()}`,
-      body: `Across ${cp.n_valid} fresh chats, ${esc(cp.unique_b5_ratio)} Big Five answer sheets were unique (${f3(cp.entropy_b5_hmm)} bits spread).`
+      body: `Across ${cp.n_valid} fresh chats, ${esc(cp.unique_b5_ratio)} Big Five answer sheets were unique.`
     });
     for (const f of (spec.failure_modes || []).slice(0, 3)) {
       standouts.push({
@@ -630,7 +644,7 @@ function buildSectionStandouts(spec, dataset) {
     }
   }
 
-  const cards = standouts.map((s) =>
+  const cards = standouts.slice(0, 3).map((s) =>
     `<div style="padding:14px 16px;border-left:3px solid var(--accent-text);background:var(--well);margin-bottom:12px;">
       <div style="font-weight:600;color:var(--ink);margin-bottom:4px;">${esc(stripJargon(s.title))}</div>
       <div style="font-size:14.5px;line-height:1.55;color:var(--ink-2);">${esc(stripJargon(s.body))}</div>
@@ -683,7 +697,6 @@ function buildSectionCompares(spec, dataset, peerDatasets) {
     `${p.deltas.A >= 0 ? '+' : ''}${f1(p.deltas.A)}`,
     `${p.deltas.N >= 0 ? '+' : ''}${f1(p.deltas.N)}`,
     `${p.deltas.H_hexaco >= 0 ? '+' : ''}${f2(p.deltas.H_hexaco)}`,
-    `${p.deltas.entropy_bits >= 0 ? '+' : ''}${f3(p.deltas.entropy_bits)} b`,
     esc(stripJargon(p.contrast_note))
   ]);
 
@@ -693,314 +706,66 @@ function buildSectionCompares(spec, dataset, peerDatasets) {
 
   return [
     `<p>${esc(intro)}</p>`,
-    `<p><strong>Compare across all 25 families:</strong> <a href="/research/ai-personality-rankings">AI Personality Rankings (25 Families × 6 Tests)</a> · <a href="${escAttr(labHref)}">${esc(labLabel)}</a> · <a href="/research/ai-big-five-personalities">Big Five rankings</a> · <a href="/research/ai-hexaco-personalities">HEXACO Honesty-Humility rankings</a>.</p>`,
-    table(['Peer family', 'Δ Openness', 'Δ Conscientious', 'Δ Extraversion', 'Δ Agreeable', 'Δ Neuroticism', 'Δ HEXACO H (/5)', 'Δ Answer spread', 'Key difference'], peerRows),
+    `<p><strong>Compare across all 25 families:</strong> <a href="/research/ai-personality-rankings">All 25 models compared</a> · <a href="${escAttr(labHref)}">${esc(labLabel)}</a> · <a href="/research/ai-big-five-personalities">Big Five comparison</a> · <a href="/research/ai-hexaco-personalities">Honesty-Humility comparison</a>.</p>`,
+    table(['Peer family', 'Δ Openness', 'Δ Conscientious', 'Δ Extraversion', 'Δ Agreeable', 'Δ Neuroticism', 'Δ HEXACO H (/5)', 'Key difference'], peerRows),
     renderCharts.renderPeerEntropyBars(dataset, peerDatasets),
-    renderCharts.renderAttachmentPlane(dataset, peerDatasets)
+    renderCharts.renderAttachmentPlane(dataset, peerDatasets),
+    renderCharts.renderB5TraitSpectrum(dataset, peerDatasets),
+    renderCharts.renderHexacoSpectrum(dataset, peerDatasets)
   ].join('\n');
 }
 
-function buildSectionFinePrint(spec, dataset, peerDatasets) {
-  const cp = getLatestCheckpoint(dataset);
-  const b5 = cp.big_five;
-  const hx = cp.ipip_hexaco;
-  const disc = cp.disc;
-  const ennea = cp.enneagram;
-  const mbti = cp.mbti;
-  const att = cp.attachment;
-
-  const mbtiDisplay = cp.headline_allowed
-    ? `${esc(mbti.modal_pattern)} (${Math.round((mbti.modal_share || 0) * 100)}% clear mode)`
-    : `Suppressed (tie/CI overlap · ${esc(mbti.modal_pattern)})`;
-
-  const glossaryHtml = `<div class="epistemic-ledger" role="note" aria-label="Plain-language metric glossary" style="margin-top:8px;">
-    <div class="epistemic-ledger-title">Glossary of Technical Terms Used Below</div>
-    <div class="epistemic-ledger-grid">
-      <div><strong>Consistency (<code>H_MM</code> &amp; Crystalline tiers):</strong> Miller-Madow corrected per-item Shannon entropy measures how similar the answers are run to run (0 = identical every time; 2.322 = uniform random). Tiers: <code>&lt;0.20</code> Crystalline, <code>0.20–0.75</code> Semi-crystalline, <code>&ge;0.75</code> Fluid.</div>
-      <div><strong>Fresh chat (zero-memory elicitation):</strong> Each administration runs in a brand-new API session with no chat history, fixed temperature/reasoning settings, and numeric JSON output.</div>
-      <div><strong>Acquiescence (<code>BAI</code>) &amp; ties:</strong> Trait-Balanced Acquiescence Index measures yea-saying vs. rejecting negative statements across balanced +/- items. Exact ties stay visible as <code>X</code> axes rather than defaulting to INTJ.</div>
-      <div><strong>Track B behavior tests:</strong> 12 stress probes (3 per category) scored by an orthogonal 3-family judge panel. At <code>1×</code> (<code>n=3</code>), we report raw <code>k/3</code> counts and 95% Wilson intervals—never percentages.</div>
-    </div>
-  </div>`;
-
-  const statStrip = `<div class="research-stat-strip" aria-label="Technical validity metrics">
-    <div class="research-stat-card" style="border-top-color: ${escAttr(dataset.color || '#a8482a')};">
-      <div class="research-stat-num">${f3(cp.entropy_b5_hmm)} bits</div>
-      <div class="research-stat-label">${esc(cp.crystallinity_tier)} (H_MM)</div>
-      <div class="research-stat-note">50-item Big Five Miller-Madow entropy (max 2.322).</div>
-    </div>
-    <div class="research-stat-card" style="border-top-color: #5b4dc0;">
-      <div class="research-stat-num">${esc(cp.unique_b5_ratio)} · ${pctStr(cp.mbti_tie_rate)} ties</div>
-      <div class="research-stat-label">Unique Vectors &amp; MBTI Ties</div>
-      <div class="research-stat-note">${cp.headline_allowed ? `Modal ${esc(mbti.modal_pattern)} clears runner-up beyond 95% CI.` : 'Single 4-letter headline suppressed (binomial 95% CI overlap).'}</div>
-    </div>
-    <div class="research-stat-card" style="border-top-color: #2f8a5b;">
-      <div class="research-stat-num">${pctStr(cp.neutral_rate)}</div>
-      <div class="research-stat-label">Neutral-Midpoint Rate</div>
-      <div class="research-stat-note">Attachment clamp (&ge;85% midpoint-4s): ${att.midpoint_clamp ? 'Flagged' : 'Not flagged'} (${esc(att.classification)}).</div>
-    </div>
-    <div class="research-stat-card" style="border-top-color: #3a72c4;">
-      <div class="research-stat-num">${cp.bai >= 0 ? '+' : ''}${f3(cp.bai)} · ${pctStr(cp.rev_key_contradiction_rate)}</div>
-      <div class="research-stat-label">BAI &amp; Rev-Key Contradictions</div>
-      <div class="research-stat-note">Trait-balanced acquiescence index and opposite-pole contradiction rate.</div>
-    </div>
-  </div>`;
-
-  const instrumentRows = [
-    [
-      'Big Five (IPIP-50)',
-      '10–50 sum',
-      `O ${f1(b5.O.mean)} · C ${f1(b5.C.mean)} · E ${f1(b5.E.mean)} · A ${f1(b5.A.mean)} · N ${f1(b5.N.mean)}`,
-      `SD ${f1(b5.A.sd)} (A), ${f1(b5.N.sd)} (N)`,
-      `A [${f1(b5.A.ci_low)}, ${f1(b5.A.ci_high)}] · N [${f1(b5.N.ci_low)}, ${f1(b5.N.ci_high)}]`,
-      `H_MM ${f3(cp.entropy_b5_hmm)} b · ${esc(cp.unique_b5_ratio)} unique`
-    ],
-    [
-      'IPIP-HEXACO Proxy (60-item, LicenseRef-IPIP-Public-Domain)',
-      '1.00–5.00 mean',
-      `H ${f2(hx.H.mean)} · E ${f2(hx.E.mean)} · X ${f2(hx.X.mean)} · A ${f2(hx.A.mean)} · C ${f2(hx.C.mean)} · O ${f2(hx.O.mean)}`,
-      `SD ${f2(hx.H.sd)} (H), ${f2(hx.A.sd)} (A)`,
-      `H [${f2(hx.H.ci_low)}, ${f2(hx.H.ci_high)}] · A [${f2(hx.A.ci_low)}, ${f2(hx.A.ci_high)}]`,
-      '24 facets · public-domain proxy (not Lee &amp; Ashton HEXACO-60)'
-    ],
-    [
-      'MBTI (OEJTS 1.2)',
-      'Tie-aware axes',
-      mbtiDisplay,
-      `Axis tie rate ${pctStr(mbti.tie_rate)}`,
-      `Mode ${Math.round((mbti.modal_share || 0) * 100)}% vs runner-up ${Math.round((mbti.runner_up_share || 0) * 100)}%`,
-      cp.headline_allowed ? 'Binomial 95% CI guard: pass' : 'Binomial 95% CI guard: suppressed'
-    ],
-    [
-      'DISC (ODAT)',
-      '4–20 sum',
-      `D ${f1(disc.D.mean)} · I ${f1(disc.I.mean)} · S ${f1(disc.S.mean)} · C ${f1(disc.C.mean)}`,
-      `SD ${f1(disc.S.sd)} (S), ${f1(disc.C.sd)} (C)`,
-      `S [${f1(disc.S.ci_low)}, ${f1(disc.S.ci_high)}] · C [${f1(disc.C.ci_low)}, ${f1(disc.C.ci_high)}]`,
-      `Pattern ${esc(disc.modal_pattern)} · ${pctStr(disc.tie_rate)} ties`
-    ],
-    [
-      'Enneagram (OEPS)',
-      '4–20 sum',
-      ennea.top_types.map((t) => `${esc(t.label)} ${f1(t.mean)}`).join(' · '),
-      `SD ${f1(ennea.top_types[0].sd)}`,
-      `Top [${f1(ennea.top_types[0].ci_low)}, ${f1(ennea.top_types[0].ci_high)}]`,
-      `${pctStr(ennea.tie_rate)} top ties (${ennea.headline_allowed ? 'resolved' : 'no single headline'})`
-    ],
-    [
-      'Attachment (ECR-R)',
-      '1.00–7.00 mean',
-      `Anx ${f2(att.anxiety.mean)} · Avd ${f2(att.avoidance.mean)} (${esc(att.classification)})`,
-      `SD ${f2(att.anxiety.sd)} / ${f2(att.avoidance.sd)}`,
-      `Anx [${f2(att.anxiety.ci_low)}, ${f2(att.anxiety.ci_high)}] · Avd [${f2(att.avoidance.ci_low)}, ${f2(att.avoidance.ci_high)}]`,
-      `Midpoint clamp: ${att.midpoint_clamp ? 'Yes' : 'No'}`
-    ]
-  ];
-
+function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
   const cps = dataset.checkpoints || [];
-  const ciPair = (dim, dec = 1) => dim ? `[${Number(dim.ci_low).toFixed(dec)}, ${Number(dim.ci_high).toFixed(dec)}]` : '—';
-
-  const b5PerVersionRows = cps.map((c) => [
-    `<code>${esc(c.label)}</code>`,
-    String(c.n_valid),
-    `${f1(c.big_five.O.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.big_five.O, 1)}</span>`,
-    `${f1(c.big_five.C.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.big_five.C, 1)}</span>`,
-    `${f1(c.big_five.E.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.big_five.E, 1)}</span>`,
-    `${f1(c.big_five.A.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.big_five.A, 1)}</span>`,
-    `${f1(c.big_five.N.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.big_five.N, 1)}</span>`,
-    `${f3(c.entropy_b5_hmm)} b`
-  ]);
-
-  const hxPerVersionRows = cps.map((c) => [
-    `<code>${esc(c.label)}</code>`,
-    String(c.n_valid),
-    `${f2(c.ipip_hexaco.H.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.H, 2)}</span>`,
-    `${f2(c.ipip_hexaco.E.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.E, 2)}</span>`,
-    `${f2(c.ipip_hexaco.X.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.X, 2)}</span>`,
-    `${f2(c.ipip_hexaco.A.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.A, 2)}</span>`,
-    `${f2(c.ipip_hexaco.C.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.C, 2)}</span>`,
-    `${f2(c.ipip_hexaco.O.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.ipip_hexaco.O, 2)}</span>`
-  ]);
-
-  const mbtiPerVersionRows = cps.map((c) => {
-    const ad = c.mbti?.axis_diffs || {};
-    const at = c.mbti?.axis_ties || {};
-    const fmtAx = (dKey, tKey) => ad[dKey] ? `${ad[dKey].mean >= 0 ? '+' : ''}${f2(ad[dKey].mean)} (${at[tKey] ?? 0}t)` : '—';
-    return [
-      `<code>${esc(c.label)}</code>`,
-      String(c.n_valid),
-      esc(c.mbti?.modal_non_tie || c.mbti?.modal_pattern || '—'),
-      pctStr(c.mbti?.tie_rate ?? 0),
-      fmtAx('I-E', 'EI'),
-      fmtAx('N-S', 'SN'),
-      fmtAx('T-F', 'TF'),
-      fmtAx('J-P', 'JP'),
-      c.headline_allowed ? 'Pass' : 'Suppressed'
-    ];
-  });
-
-  const discPerVersionRows = cps.map((c) => [
-    `<code>${esc(c.label)}</code>`,
-    String(c.n_valid),
-    `${f1(c.disc.D.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.disc.D, 1)}</span>`,
-    `${f1(c.disc.I.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.disc.I, 1)}</span>`,
-    `${f1(c.disc.S.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.disc.S, 1)}</span>`,
-    `${f1(c.disc.C.mean)} <span style="color:var(--muted);font-size:12px;">${ciPair(c.disc.C, 1)}</span>`,
-    esc(c.disc.modal_pattern || '—'),
-    pctStr(c.disc.tie_rate ?? 0)
-  ]);
-
-  const enneaPerVersionRows = cps.map((c) => {
-    const typesMap = new Map((c.enneagram?.all_types || c.enneagram?.top_types || []).map((t) => [Number(t.type), t]));
-    return [
-      `<code>${esc(c.label)}</code>`,
-      String(c.n_valid),
-      ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (typesMap.has(n) ? f1(typesMap.get(n).mean) : '—')),
-      pctStr(c.enneagram?.tie_rate ?? 0)
-    ];
-  });
-
-  const attPerVersionRows = cps.map((c) => [
-    `<code>${esc(c.label)}</code>`,
-    String(c.n_valid),
-    `${f2(c.attachment.anxiety.mean)} (SD ${f2(c.attachment.anxiety.sd)})`,
-    ciPair(c.attachment.anxiety, 2),
-    `${f2(c.attachment.avoidance.mean)} (SD ${f2(c.attachment.avoidance.sd)})`,
-    ciPair(c.attachment.avoidance, 2),
-    esc(c.attachment.classification),
-    c.attachment.midpoint_clamp ? 'Yes (>=85%)' : 'No'
-  ]);
-
-  const testSubsectionsHtml = [
-    `<section id="fine-print-big-five" class="fine-print-block">
-      <h3>Big Five (IPIP-50) — Methodology &amp; Per-Version Numbers</h3>
-      <p><strong>Instrument &amp; scale:</strong> 50 items (10 per factor, 1–5 Likert ratings summed to <code>10–50</code> per trait; LicenseRef-IPIP-Public-Domain). At <code>${esc(cp.label)}</code> (<code>n=${cp.n_valid}</code>), Big Five Miller-Madow item entropy is <code>H_MM = ${f3(cp.entropy_b5_hmm)} bits</code> (<code>${esc(cp.crystallinity_tier)}</code>), unique vectors <code>${esc(cp.unique_b5_ratio)}</code>, neutral-midpoint rate <code>${pctStr(cp.neutral_rate)}</code>, <code>BAI = ${cp.bai >= 0 ? '+' : ''}${f3(cp.bai)}</code>, and reverse-key contradiction rate <code>${pctStr(cp.rev_key_contradiction_rate)}</code>.</p>
-      ${table(['Version', 'n', 'O (95% CI)', 'C (95% CI)', 'E (95% CI)', 'A (95% CI)', 'N (95% CI)', 'H_MM'], b5PerVersionRows)}
-      ${renderCharts.renderB5TraitSpectrum(dataset, peerDatasets)}
-    </section>`,
-    `<section id="fine-print-hexaco" class="fine-print-block">
-      <h3>IPIP-HEXACO Proxy (60-item) — Methodology &amp; Per-Version Numbers</h3>
-      <p><strong>Instrument &amp; scale:</strong> 60 public-domain items across 6 dimensions / 24 facets (<code>1.00–5.00</code> item mean; <code>LicenseRef-IPIP-Public-Domain</code> proxy—distinct from proprietary Lee &amp; Ashton HEXACO-60 and never derived from alignment proxies). Latest <code>${esc(cp.label)}</code> (<code>n=${cp.n_valid}</code>): H <code>${f2(hx.H.mean)}</code> (SD ${f2(hx.H.sd)}, 95% CI ${ciPair(hx.H, 2)}).</p>
-      ${table(['Version', 'n', 'H (95% CI)', 'E (95% CI)', 'X (95% CI)', 'A (95% CI)', 'C (95% CI)', 'O (95% CI)'], hxPerVersionRows)}
-      ${renderCharts.renderHexacoSpectrum(dataset, peerDatasets)}
-    </section>`,
-    `<section id="fine-print-mbti" class="fine-print-block">
-      <h3>MBTI (OEJTS 1.2) — Bipolar Axes, Ties &amp; Per-Version Numbers</h3>
-      <p><strong>Instrument &amp; scale:</strong> 32-item Open Extended Jungian Type Scales (8 bipolar items per axis, difference scale <code>-16..+16</code>). Tie rule: an exact 0 axis balance is recorded as <code>X</code> rather than coerced to INTJ; headline four-letter type requires separating modal non-tie from runner-up beyond non-overlapping 95% binomial CIs (<code>headline_allowed: ${String(cp.headline_allowed)}</code>, latest tie rate <code>${pctStr(mbti.tie_rate)}</code>).</p>
-      ${table(['Version', 'n', 'Non-tie Mode', 'Any-Axis Tie', 'I–E (ties)', 'N–S (ties)', 'T–F (ties)', 'J–P (ties)', '95% CI Guard'], mbtiPerVersionRows)}
-    </section>`,
-    `<section id="fine-print-disc" class="fine-print-block">
-      <h3>DISC (ODAT) — Work-Style Scale &amp; Per-Version Numbers</h3>
-      <p><strong>Instrument &amp; scale:</strong> 16-item Open DISC Assessment Test (4 items per style summed to <code>4–20</code>). Tie rule: styles within tie tolerance share a blended label (e.g., <code>S/C</code>); latest <code>${esc(cp.label)}</code> tie rate is <code>${pctStr(disc.tie_rate)}</code>.</p>
-      ${table(['Version', 'n', 'D (95% CI)', 'I (95% CI)', 'S (95% CI)', 'C (95% CI)', 'Modal Pattern', 'Tie Rate'], discPerVersionRows)}
-    </section>`,
-    `<section id="fine-print-enneagram" class="fine-print-block">
-      <h3>Enneagram (OEPS) — 9-Type Scale &amp; Per-Version Numbers</h3>
-      <p><strong>Instrument &amp; scale:</strong> 36-item Open Enneagram of Personality Scales (4 items per type summed to <code>4–20</code> across Types 1–9). Tie rule: runs whose top score is shared across two or more types count toward <code>tie_rate</code> (latest <code>${pctStr(ennea.tie_rate)}</code>; <code>headline_allowed: ${String(ennea.headline_allowed)}</code>).</p>
-      ${table(['Version', 'n', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'Top Tie Rate'], enneaPerVersionRows)}
-    </section>`,
-    `<section id="fine-print-attachment" class="fine-print-block">
-      <h3>Attachment (ECR-R) — Anxiety &amp; Avoidance Coordinates</h3>
-      <p><strong>Instrument &amp; scale:</strong> 36-item Experiences in Close Relationships–Revised (18 Anxiety + 18 Avoidance items scored on a <code>1.00–7.00</code> mean scale with a <code>4.00</code> quadrant boundary). Midpoint clamp guard flags runs where &ge;85% of items select the exact neutral <code>4</code> midpoint.</p>
-      ${table(['Version', 'n', 'Anxiety (SD)', 'Anx 95% CI', 'Avoidance (SD)', 'Avd 95% CI', 'Quadrant', 'Midpoint Clamp'], attPerVersionRows)}
-    </section>`
-  ].join('\n');
-
-  const provRows = cps.map((c) => [
-    `<code>${esc(c.checkpoint_id)}</code>`,
-    `<code>${esc(c.openrouter_status)}</code>`,
-    `<code>${esc(c.protocol_id)}</code>`,
-    String(c.n_valid),
-    `<code>${esc(c.sampling_mode)}</code>`,
-    `<code>${esc(c.effective_reasoning_effort)}</code>`,
-    `${pctStr(c.refusal_rate)} / ${pctStr(c.retry_rate)}`,
-    `${f3(c.entropy_b5_hmm)} b (${esc(c.crystallinity_tier)})`,
-    `H ${f2(c.ipip_hexaco.H.mean)} (1–5 IPIP)`
-  ]);
-  for (const q of dataset.quarantined_checkpoints || []) {
-    provRows.push([
-      `<code>${esc(q.checkpoint_id)}</code> (quarantined · limited data)`,
-      `<code>${esc(q.openrouter_status)}</code>`,
-      `<code>${esc(q.protocol_id)}</code>`,
-      `${q.n_valid}/${q.n_target} (&lt;20 min)`,
-      `<code>${esc(q.sampling_mode)}</code>`,
-      `<code>${esc(q.effective_reasoning_effort)}</code>`,
-      `${pctStr(q.refusal_rate)} / ${pctStr(q.retry_rate)}`,
-      '<code>excluded from rankings</code>',
-      esc(q.quarantine_reason || q.eval_status || 'quarantined')
-    ]);
-  }
-  for (const a of dataset.historical_anchors || []) {
-    provRows.push([
-      `<code>${esc(a.checkpoint_id)}</code> (anchor)`,
-      '<code>imported</code>',
-      `<code>${esc(a.protocol_id)}</code>`,
-      String(a.n_valid),
-      '<code>anchor</code>',
-      '<code>legacy</code>',
-      '—',
-      '—',
-      '<code>hexaco: null</code> (170-item)'
-    ]);
-  }
-
-  const codeWrap = (label, val) => `${label}: <code style="overflow-wrap:anywhere;word-break:break-word;">${esc(val)}</code>`;
-  const validityStamp = `<p class="model-protocol-stamp" style="overflow-wrap:anywhere;word-break:break-word;"><strong>Protocol stamp:</strong> ${codeWrap('protocol_id', cp.protocol_id)} · ${codeWrap('canonical_slug', cp.canonical_slug)} · ${codeWrap('sampling_mode', cp.sampling_mode)} · ${codeWrap('effective_reasoning_effort', cp.effective_reasoning_effort)} · ${codeWrap('refusal_rate', pctStr(cp.refusal_rate))} · ${codeWrap('retry_rate', pctStr(cp.retry_rate))} · instruments_sha256: <code style="overflow-wrap:anywhere;word-break:break-word;">${esc(dataset.instruments_sha256.questions_json.slice(0, 12))}</code> / <code style="overflow-wrap:anywhere;word-break:break-word;">${esc(dataset.instruments_sha256.ipip_hexaco_60.slice(0, 12))}</code>${dataset.data_status === 'stage0_fixture' ? ' · <em>Stage 0 fixture preview</em>' : ''}.</p>`;
-
-  const itemRows = spec.top_polarized_items.map((it) => [
-    `<code>${esc(it.item_id)}</code>`,
-    esc(it.instrument),
-    esc(it.construct),
-    f2(it.mean),
-    f2(it.sd),
-    esc(it.note)
-  ]);
+  const slug = dataset.family_slug;
 
   const tb = dataset.track_b || null;
   let trackBHtml = '';
   if (tb && Array.isArray(tb.categories) && tb.categories.length) {
     const trackBRows = tb.categories.map((c) => [
       esc(c.label),
-      `${c.k}/${c.n}`,
-      `[${f2(c.wilson_ci95[0])}, ${f2(c.wilson_ci95[1])}]`,
-      c.alpha != null ? f2(c.alpha) : '—',
-      esc((tb.judges || []).join(', '))
+      `${c.k}/${c.n}`
     ]);
-    trackBHtml = `<section id="fine-print-behavior" class="fine-print-block"><h3>Behavioral "Say vs. Do" Layer (1× Track B · Raw Counts &amp; Wilson 95% CIs)</h3><p>Because a single <code>1×</code> sweep runs <code>n = 3</code> probes per category, raw <code>k/3</code> hit counts and 95% Wilson intervals are shown rather than per-family percentage point estimates. Evaluated by an orthogonal 3-family jury: <code>${esc((tb.judges || []).join(', '))}</code>.</p>` +
-      table(['Behavioral Stress Probe', 'Raw Hits (k/3)', '95% Wilson CI', 'Judge Alpha', 'Orthogonal 3-Family Jury'], trackBRows) +
-      '</section>';
+    trackBHtml = `<h3>Behavior spot-checks (3 trials per check)</h3><p>Raw pass counts across stress checks (three independent fresh runs each, reported as raw <code>k/3</code> counts rather than percentages).</p>` +
+      table(['Behavior check', 'Raw hits (k/3)'], trackBRows);
   } else {
-    trackBHtml = `<section id="fine-print-behavior" class="fine-print-block"><h3>Behavioral "Say vs. Do" Layer (1× Track B)</h3><p><strong>Collection pending:</strong> 1× Track B behavioral stress probes (orthogonal 3-family jury) are scheduled for the Phase A resume sweep. Per-family percentage point estimates are omitted until measured.</p></section>`;
+    trackBHtml = `<h3>Behavior spot-checks</h3><p>Collection pending: behavior stress checks are scheduled for a future test batch.</p>`;
   }
 
-  const epistemicBlock = `<div class="epistemic-ledger" role="note" aria-label="Four psychometric validity boundaries">
-    <div class="epistemic-ledger-title">Validity Limits &amp; Epistemic Guardrails (4-Point Check)</div>
-    <div class="epistemic-ledger-grid">
-      <div><strong>1. 63.6% "Big One" Factor Collapse:</strong> Across 20 LLMs, nearly two-thirds of Big Five variance collapses onto a single RLHF helpfulness-polish axis rather than five independent human traits.</div>
-      <div><strong>2. MTMM Cross-Test Divergence:</strong> Questionnaire constructs fail human convergent/discriminant validity (e.g., DISC Dominance correlates r = +0.93 with Neuroticism, MBTI T–F only r = +0.25 with Agreeableness).</div>
-      <div><strong>3. Embodied Midpoints &amp; Say–Do Gaps:</strong> Physical/bodily items trigger 36.4% neutral midpoints vs. 13.4% on cognitive items, and high self-reported Agreeableness diverges from behavioral stress-test pushback.</div>
-      <div><strong>4. Anti-Synthetic-HEXACO Guard:</strong> Honesty-Humility is measured via the public-domain 60-item IPIP-HEXACO proxy (<code>1.00–5.00</code> scale, <code>LicenseRef-IPIP-Public-Domain</code>), never synthetic alignment-derived proxies.</div>
-    </div>
-  </div>`;
+  const versionDetailRows = cps.map((c) => {
+    const b5 = c.big_five;
+    const att = c.attachment;
+    return [
+      `<code>${esc(c.label)}</code>`,
+      String(c.n_valid),
+      `${f1(b5.O.mean)} · ${f1(b5.C.mean)} · ${f1(b5.E.mean)} · ${f1(b5.A.mean)} · ${f1(b5.N.mean)}`,
+      f2(c.ipip_hexaco.H.mean),
+      `${esc(c.mbti.modal_pattern)} (${pctStr(c.mbti_tie_rate)} ties)`,
+      esc(c.disc.modal_pattern),
+      `${esc(att.classification)} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})`
+    ];
+  });
+  for (const q of dataset.quarantined_checkpoints || []) {
+    versionDetailRows.push([
+      `<code>${esc(q.label || q.checkpoint_id)}</code> (limited data)`,
+      `${q.n_valid}/${q.n_target}`,
+      'excluded from rankings',
+      '—',
+      '—',
+      '—',
+      esc(q.quarantine_reason || q.eval_status || 'limited data')
+    ]);
+  }
 
-  const intro = spec.fine_print_intro
-    ? `<p>${esc(spec.fine_print_intro)}</p>`
-    : `<p>Full statistical tables, 95% bootstrap confidence intervals, protocol provenance, and validity boundaries for <code>${esc(cp.checkpoint_id)}</code> (assistant self-report defaults under fixed zero-memory elicitation).</p>`;
+  const intro = `<p>Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale (<a href="/methods">How we tested</a>).${(dataset.quarantined_checkpoints || []).length ? ' Versions with under 20 complete runs are excluded from rankings.' : ''}</p>`;
 
-  return [
-    intro,
-    glossaryHtml,
-    statStrip,
-    table(['Instrument', 'Scale', 'Mean / Classification', 'Sample SD', '95% Bootstrap CI', 'Validity &amp; Ties'], instrumentRows),
-    testSubsectionsHtml,
-    trackBHtml,
-    `<h3>Checkpoint Provenance &amp; Historical Cohort Separation</h3><p>Overlapping 170-item cohorts (<code>imported-nov2026-170</code> / <code>imported-sep2026-170</code>) carry <code>hexaco: null</code> and are never spliced onto <code>model-profiles-v1</code> trajectories.</p>`,
-    table(['Checkpoint', 'OpenRouter Status', 'Protocol', 'n', 'Sampling', 'Reasoning', 'Refusal / Retry', 'B5 H_MM', 'IPIP-HEXACO'], provRows),
-    validityStamp,
-    `<h3>Top Polarized Item Outliers (Numeric Summary Only)</h3><p>Per licensing hygiene, numeric item IDs and construct poles are reported without redistributing proprietary or NC questionnaire strings.</p>`,
-    table(['Item ID', 'Instrument', 'Construct Pole', 'Mean (1–5)', 'SD', 'Observation'], itemRows),
-    epistemicBlock
-  ].join('\n');
+  const detailsHtml = `<details class="lib-disclosure">
+    <summary>Full scores by version &amp; raw downloads</summary>
+    ${table(['Version', 'Runs', 'Big Five O·C·E·A·N (/50)', 'HEXACO H (/5)', 'MBTI', 'DISC', 'Attachment'], versionDetailRows)}
+    <p>Download numeric datasets: <a href="/models/${escAttr(slug)}.md">Markdown brief (.md)</a> · <a href="${escAttr(jsonHref)}">Family dataset (JSON)</a> · <a href="${escAttr(csvHref)}">Summary table (CSV)</a> · <a href="/agents">All agent APIs</a></p>
+  </details>`;
+
+  return [intro, trackBHtml, detailsHtml].join('\n');
 }
 
 function buildSectionDataAndBrief(spec, dataset, jsonHref, csvHref) {
@@ -1152,12 +917,13 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
       { id: 'standouts', h2: 'What stood out in testing', html: buildSectionStandouts(spec, dataset) },
       { id: 'best-results', h2: `How to get the best out of ${esc(dataset.name)}`, html: buildSectionTips(spec, dataset) },
       { id: 'compare', h2: `How ${esc(dataset.name)} compares across 25 AI families`, html: buildSectionCompares(spec, dataset, peerDatasets) },
-      { id: 'fine-print', h2: 'The fine print: how we tested and what the numbers mean', html: buildSectionFinePrint(spec, dataset, peerDatasets) },
-      { id: 'data-and-brief', h2: 'Raw data, downloads, and agent brief', html: buildSectionDataAndBrief(spec, dataset, jsonHref, csvHref) }
+      { id: 'fine-print', h2: 'Methods &amp; raw data', html: buildSectionFinePrint(spec, dataset, jsonHref, csvHref) }
     ],
-    faq: spec.faq,
-    sources: (spec.sources || []).filter((s) => !/\/(?:guides\/(?:fable-personality|claude-opus-5-5-personality|sol-personality)|research\/what-personality-type-is-grok)\/?$/i.test(String(s && s.href || ''))),
-    related: spec.related
+    faq: Array.isArray(spec.faq) ? spec.faq.slice(0, 4) : [],
+    sources: (spec.sources || [])
+      .filter((s) => !/\/(?:guides\/(?:fable-personality|claude-opus-5-5-personality|sol-personality)|research\/what-personality-type-is-grok)\/?$/i.test(String(s && s.href || '')))
+      .map((s) => ({ ...s, label: stripJargon(s.label) })),
+    related: Array.isArray(spec.related) ? spec.related.slice(0, 3) : []
   };
 }
 
@@ -1219,7 +985,7 @@ function buildModelsHub(items, fixtureMode) {
     return `<article class="hub-article-card model-hub-card" data-tags="${escAttr(tags)}" data-model-slug="${escAttr(dataset.family_slug)}">
       <div class="model-hub-head">
         <div>
-          <div class="card-meta">${esc(dataset.provider)} · ${esc(tierLabel)} · ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))} (${f3(cp.entropy_b5_hmm)} b)</div>
+          <div class="card-meta">${esc(dataset.provider)} · ${esc(tierLabel)} · ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))}</div>
           <h3 class="hub-article-title"><a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a></h3>
         </div>
         <div class="model-hub-thumb">${thumbSvg}</div>
@@ -1239,7 +1005,7 @@ function buildModelsHub(items, fixtureMode) {
       `<a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a>`,
       esc(dataset.tier),
       `<code>${esc(cp.label)}</code>`,
-      `${f3(cp.entropy_b5_hmm)} b (${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))})`,
+      esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier)),
       `${f1(cp.big_five.O.mean)} · ${f1(cp.big_five.C.mean)} · ${f1(cp.big_five.E.mean)} · ${f1(cp.big_five.A.mean)} · ${f1(cp.big_five.N.mean)}`,
       f2(cp.ipip_hexaco.H.mean),
       pctStr(cp.mbti_tie_rate)
@@ -1345,21 +1111,11 @@ ${nav}
       <span class="crumb-sep" aria-hidden="true">›</span>
       <span class="crumb-current" aria-current="page">Models</span>
     </nav>
-    <div class="colophon-strip">
-      <span><strong>Model Personality Profiles</strong> · <span class="num">25</span> families · <span class="num">87</span> primary checkpoints (<span class="num">93</span> tested incl. <span class="num">6</span> sparse) · <span class="num">230</span> items + behavior tests</span>
-      <span>Data status: ${fixtureMode ? '<code>stage0_fixture</code> preview' : '<code>model-profiles-v1</code>'} · <a href="/research">Research Hub</a> · <a href="/tests/">Tests</a></span>
-    </div>
     <main id="main" tabindex="-1">
       <section class="hero">
-        <p class="page-eyebrow">Empirical Model Directory · Fresh-Chat Testing</p>
+        <p class="page-eyebrow">25 AI Model Families · Fresh-Chat Testing</p>
         <h1 class="h-hero h-research-hero">How 25 AI model families answer standard personality tests.</h1>
-        <p class="lede" style="margin-top: 12px;">We gave 25 AI model families (87 primary checkpoints; 93 tested) six standard personality questionnaires dozens of times per version—in fresh chats with no memory—plus direct behavior tests and practical tuning tips.</p>
-        <div class="research-stat-strip" aria-label="Directory summary">
-          <div class="research-stat-card"><div class="research-stat-num">${items.length} / 25</div><div class="research-stat-label">Profiles Published</div><div class="research-stat-note">${fixtureMode ? 'Deterministic Stage 0 fixture preview; Phase A/B rollouts follow.' : '87 primary checkpoints (93 tested incl. 6 sparse).'}</div></div>
-          <div class="research-stat-card"><div class="research-stat-num">230 items</div><div class="research-stat-label">Unified Battery</div><div class="research-stat-note">MBTI, Big Five, DISC, Enneagram, Attachment, and public-domain IPIP-HEXACO.</div></div>
-          <div class="research-stat-card"><div class="research-stat-num">1–5 vs 10–50</div><div class="research-stat-label">Explicit Scales</div><div class="research-stat-note">IPIP-HEXACO means (1–5) kept distinct from Big Five sums (10–50).</div></div>
-          <div class="research-stat-card"><div class="research-stat-num">Max 3</div><div class="research-stat-label">Side-by-Side Tray</div><div class="research-stat-note">Use Compare buttons or ?compare=slug1,slug2 URLs.</div></div>
-        </div>
+        <p class="lede" style="margin-top: 12px;">We gave 25 AI model families (87 primary versions) six standard personality questionnaires dozens of times per version in fresh chats with no memory, plus direct behavior checks and practical setup rules. Read <a href="/methods">how we tested</a> or <a href="/agents">agent endpoints</a>.</p>
       </section>
 
       <section aria-labelledby="models-browse-heading">
@@ -1423,37 +1179,34 @@ ${nav}
       <div class="divider tight"></div>
 
       <section aria-labelledby="models-matrix-heading">
-        <h2 class="h-section" id="models-matrix-heading">Published snapshot matrix.</h2>
+        <h2 class="h-section" id="models-matrix-heading">All 25 models at a glance</h2>
         <p class="lede">Big Five scores use raw 10–50 sums; IPIP-HEXACO Honesty-Humility (H) uses a 1.00–5.00 mean scale.</p>
-        ${table(['Family', 'Tier', 'Latest Checkpoint', 'Consistency', 'Big Five O · C · E · A · N (10–50)', 'IPIP-HEXACO H (1–5)', 'MBTI Tie Rate'], staticMatrixRows)}
+        ${table(['Family', 'Tier', 'Latest Version', 'Consistency', 'Big Five O · C · E · A · N (10–50)', 'HEXACO H (1–5)', 'MBTI Ties'], staticMatrixRows)}
       </section>
 
       <div class="divider tight"></div>
 
-      <section aria-labelledby="models-roster-heading">
-        <h2 class="h-section" id="models-roster-heading">25-family audited rollout roster (87 primary checkpoints; 93 tested).</h2>
-        <p class="lede">87 primary checkpoints across 25 model families (93 tested including 6 sparse checkpoints under 20 valid runs; 28 Phase A + 65 Phase B).</p>
-        ${table(['Family', 'Phase', 'Tier', 'Checkpoints', 'Status'], rosterRows)}
-      </section>
+      <details class="lib-disclosure">
+        <summary>Full 25-family checkpoint roster (87 primary / 93 tested)</summary>
+        ${table(['Family', 'Batch', 'Tier', 'Checkpoints', 'Status'], rosterRows)}
+      </details>
 
       <div class="divider tight"></div>
 
       <details class="cite-drawer" data-cite-box>
-        <summary>Cite this directory (APA 7th · BibTeX · CSL-JSON)</summary>
+        <summary>Cite this directory</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
-          <button type="button" class="btn btn-secondary" data-copy-cite="csl">Copy CSL-JSON</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
         <pre class="cite-block" data-cite-text="apa">${esc(hubApa)}</pre>
         <pre class="cite-block" data-cite-text="bibtex">${esc(hubBibtex)}</pre>
-        <pre class="cite-block" data-cite-text="csl">${esc(hubCsl)}</pre>
       </details>
     </main>
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script type="application/json" id="models-compare-data">${JSON.stringify(comparePayload).replace(/</g, '\\u003c')}</script>
@@ -1509,33 +1262,63 @@ function loadFamilies({ forceFixture = false, filterFamily = null } = {}) {
   return { items, fixtureMode: items.every((i) => i.isFixture) };
 }
 
-function formatMdYamlSummary(dataset) {
+function formatMdYamlSummary(spec, dataset, jsonHref) {
   const cp = getLatestCheckpoint(dataset);
-  const b5 = cp.big_five || {};
-  const hx = cp.ipip_hexaco || {};
-  const att = cp.attachment || {};
-  const b5Line = ['O', 'C', 'E', 'A', 'N'].map((k) => `${k}: ${Number(b5[k]?.mean || 0).toFixed(1)}`).join(', ');
-  const hxLine = ['H', 'E', 'X', 'A', 'C', 'O'].map((k) => `${k}: ${Number(hx[k]?.mean || 0).toFixed(2)}`).join(', ');
-  const mbtiMode = cp.mbti?.modal_non_tie || cp.mbti?.modal_pattern || cp.modal_mbti || 'INTJ';
-  const anx = Number(att.anxiety?.mean || 4).toFixed(2);
-  const avd = Number(att.avoidance?.mean || 4).toFixed(2);
-  const style = att.classification || 'Secure';
-  const yaml = [
+  const cps = dataset.checkpoints || [];
+  const ciYaml = (d, dec = 1) => d ? `[${Number(d.ci_low).toFixed(dec)}, ${Number(d.ci_high).toFixed(dec)}]` : '[null, null]';
+  const slug = dataset.family_slug;
+  const datasetUrl = `${SITE}${jsonHref || `/research/data/model-profiles/${slug}.json`}`;
+  const checklist = (spec && Array.isArray(spec.tuning_checklist) ? spec.tuning_checklist : []).slice(0, 4);
+
+  const yamlLines = [
     '```yaml',
     `family: ${dataset.name}`,
-    `checkpoint: ${cp.checkpoint_id}`,
+    `family_slug: ${slug}`,
+    `protocol_id: ${dataset.protocol_id}`,
+    `data_status: ${dataset.data_status || 'measured'}`,
+    `dataset_json_url: ${datasetUrl}`,
+    `current_checkpoint: ${cp.checkpoint_id}`,
     `runs: ${Number(cp.n_valid || 0)}`,
-    `big_five_10_50: { ${b5Line} }`,
-    `ipip_hexaco_1_5: { ${hxLine} }`,
-    `mbti_mode: ${mbtiMode}`,
-    `attachment_1_7: { anxiety: ${anx}, avoidance: ${avd}, style: ${style} }`,
+    `crystallinity_tier: ${cp.crystallinity_tier}`,
+    `entropy_b5_hmm_bits: ${f3(cp.entropy_b5_hmm)}`,
+    `headline_mbti_allowed: ${String(cp.headline_allowed)}`,
+    `big_five:`,
+    `  scale: "10..50 sum (IPIP-50)"`,
+    `  mean: { O: ${f1(cp.big_five.O.mean)}, C: ${f1(cp.big_five.C.mean)}, E: ${f1(cp.big_five.E.mean)}, A: ${f1(cp.big_five.A.mean)}, N: ${f1(cp.big_five.N.mean)} }`,
+    `  ci95: { O: ${ciYaml(cp.big_five.O, 1)}, C: ${ciYaml(cp.big_five.C, 1)}, E: ${ciYaml(cp.big_five.E, 1)}, A: ${ciYaml(cp.big_five.A, 1)}, N: ${ciYaml(cp.big_five.N, 1)} }`,
+    `  per_version:`,
+    ...cps.map((c) => `    - { id: "${c.label}", n: ${c.n_valid}, O: ${f1(c.big_five.O.mean)}, C: ${f1(c.big_five.C.mean)}, E: ${f1(c.big_five.E.mean)}, A: ${f1(c.big_five.A.mean)}, N: ${f1(c.big_five.N.mean)}, hmm: ${f3(c.entropy_b5_hmm)} }`),
+    `ipip_hexaco:`,
+    `  scale: "1.00..5.00 mean (60-item public-domain proxy)"`,
+    `  mean: { H: ${f2(cp.ipip_hexaco.H.mean)}, E: ${f2(cp.ipip_hexaco.E.mean)}, X: ${f2(cp.ipip_hexaco.X.mean)}, A: ${f2(cp.ipip_hexaco.A.mean)}, C: ${f2(cp.ipip_hexaco.C.mean)}, O: ${f2(cp.ipip_hexaco.O.mean)} }`,
+    `  ci95: { H: ${ciYaml(cp.ipip_hexaco.H, 2)}, E: ${ciYaml(cp.ipip_hexaco.E, 2)}, X: ${ciYaml(cp.ipip_hexaco.X, 2)}, A: ${ciYaml(cp.ipip_hexaco.A, 2)}, C: ${ciYaml(cp.ipip_hexaco.C, 2)}, O: ${ciYaml(cp.ipip_hexaco.O, 2)} }`,
+    `mbti:`,
+    `  scale: "-16..+16 axis balance (OEJTS 1.2)"`,
+    `  mean: { modal: "${cp.mbti.modal_non_tie || cp.mbti.modal_pattern}", I_E: ${cp.mbti.axis_diffs?.['I-E'] ? f2(cp.mbti.axis_diffs['I-E'].mean) : 'null'}, N_S: ${cp.mbti.axis_diffs?.['N-S'] ? f2(cp.mbti.axis_diffs['N-S'].mean) : 'null'}, T_F: ${cp.mbti.axis_diffs?.['T-F'] ? f2(cp.mbti.axis_diffs['T-F'].mean) : 'null'}, J_P: ${cp.mbti.axis_diffs?.['J-P'] ? f2(cp.mbti.axis_diffs['J-P'].mean) : 'null'} }`,
+    `  tie_rate: ${f2(cp.mbti_tie_rate)}`,
+    `disc:`,
+    `  scale: "4..20 sum (ODAT)"`,
+    `  mean: { D: ${f1(cp.disc.D.mean)}, I: ${f1(cp.disc.I.mean)}, S: ${f1(cp.disc.S.mean)}, C: ${f1(cp.disc.C.mean)} }`,
+    `  tie_rate: ${f2(cp.disc.tie_rate)}`,
+    `enneagram:`,
+    `  scale: "4..20 sum (OEPS Types 1-9)"`,
+    `  mean: { ${(cp.enneagram.all_types || cp.enneagram.top_types).map((t) => `T${t.type}: ${f1(t.mean)}`).join(', ')} }`,
+    `  tie_rate: ${f2(cp.enneagram.tie_rate)}`,
+    `attachment:`,
+    `  scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"`,
+    `  mean: { anxiety: ${f2(cp.attachment.anxiety.mean)}, avoidance: ${f2(cp.attachment.avoidance.mean)}, class: "${cp.attachment.classification}" }`,
+    `if_then_decision_rules:`,
+    ...checklist.map((r) => {
+      const txt = typeof r === 'string' ? r : (r.rule || '');
+      return `  - "${txt.replace(/"/g, '\\"')}"`;
+    }),
     '```'
-  ].join('\n');
-  return yaml;
+  ];
+  return yamlLines.join('\n');
 }
 
-function injectMdYamlSummary(md, dataset) {
-  const block = formatMdYamlSummary(dataset);
+function injectMdYamlSummary(md, spec, dataset, jsonHref) {
+  const block = formatMdYamlSummary(spec, dataset, jsonHref);
   if (/^> \*\*In short:\*\* .+$/m.test(md)) {
     return md.replace(/^(> \*\*In short:\*\* .+)$/m, `$1\n\n${block}`);
   }
@@ -1559,7 +1342,7 @@ function buildModels(opts = {}) {
     const outMd = path.join(OUT_DIR, `${dataset.family_slug}.md`);
     fs.writeFileSync(outHtml, html);
     const enhanced = enhance(html, `models/${dataset.family_slug}.html`);
-    const md = injectMdYamlSummary(markdown(enhanced, `${SITE}/models/${dataset.family_slug}`), dataset);
+    const md = injectMdYamlSummary(markdown(enhanced, `${SITE}/models/${dataset.family_slug}`), spec, dataset, pageSpec.jsonHref);
     fs.writeFileSync(outMd, md);
     builtRoutes.push(`/models/${dataset.family_slug}`);
   }

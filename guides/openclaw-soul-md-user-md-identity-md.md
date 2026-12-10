@@ -4,9 +4,9 @@ Guide & Builder · OpenClaw
 
 # OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026 ·
 
-**Quick answer:** Drop SOUL.md, IDENTITY.md, and USER.md into your OpenClaw workspace root folder so boot hooks load them every session. Put your communication style and safety boundaries in SOUL.md, visual metadata (name, creature, emoji, avatar) in IDENTITY.md, and your timezone and tech stack in USER.md—then pair them with AGENTS.md for tool workflows.
+**Quick answer:** Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace root so each session loads them automatically. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.
 
 ## Build and download your OpenClaw 3-file bundle.
 
@@ -14,16 +14,16 @@ Pick an archetype, customize your agent name and working context, and switch bet
 
 Loading interactive OpenClaw builder…
 
-## How SOUL.md, IDENTITY.md, USER.md, and AGENTS.md divide responsibility.
+## What goes in SOUL.md, IDENTITY.md, USER.md, and AGENTS.md.
 
-| Workspace file | What belongs here | What to keep out |
+| File | Put this here | Keep out |
 | --- | --- | --- |
-| `SOUL.md` | Core truths, directness vs. warmth, pushback rules, hard safety boundaries, and continuity habits. | API keys, passwords, temporary task prompts, and visual avatar paths. |
-| `IDENTITY.md` | Agent display name, creature/role label, signature emoji, vibe keywords, and avatar path. | Long behavioral rubrics (which get clobbered if you regenerate visual identity). |
-| `USER.md` | Your name, timezone, active tech stack, decision cadence, and notification boundaries. | Credentials, raw secrets, or reusable agent rules meant for other teammates. |
-| `AGENTS.md` | Operational loops, repo build/test commands, sub-agent routing, and tool workflows. | Personal conversational flavor (keep that in `SOUL.md`). |
+| `SOUL.md` | Values, directness, pushback rules, and safety limits. | API keys, one-off tasks, and avatar paths. |
+| `IDENTITY.md` | Display name, role label, emoji, and avatar path. | Tone rules (which get overwritten when regenerating identity). |
+| `USER.md` | Your name, timezone, tech stack, and schedule preferences. | Secrets or shared rules meant for teammates. |
+| `AGENTS.md` | Build/test commands, repo routines, and tool workflows. | Personal tone rules (keep those in `SOUL.md`). |
 
-Using Meta Muse alongside OpenClaw? Notice the parallel: Meta Muse uses `Soul.md`, `Identity.md`, and `Memory.md` ([Meta Muse Soul.md guide](https://agent-tune.com/guides/muse-personality)), so your core behavioral bullets transfer straight across both platforms.
+Using Meta Muse too? Muse uses the same split with `Soul.md`, `Identity.md`, and `Memory.md` ([Meta Muse guide](https://agent-tune.com/guides/muse-personality)).
 
 ## Minimal production-ready SOUL.md template.
 
@@ -44,13 +44,13 @@ Keep `SOUL.md` crisp and checkable—ten clear rules outperform a three-page ess
 - Tell the user whenever you propose editing SOUL.md.
 ```
 
-## Verify your OpenClaw files after saving.
+## Check your OpenClaw files after saving.
 
-- **Start a fresh session** so boot hooks load the newly saved `SOUL.md`, `IDENTITY.md`, and `USER.md` cleanly.
-- **Run a premise-check probe:** Ask a flawed question (e.g., &ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo;) and verify the agent corrects it to **25%** directly without flattery.
-- **Audit conflicts:** Paste your combined `SOUL.md` and `AGENTS.md` into our [Instruction Checker](https://agent-tune.com/tools/instruction-checker) to catch duplicate or contradictory rules.
+- **Start a fresh session** so OpenClaw loads your saved files cleanly.
+- **Test pushback with wrong math:** Ask &ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo; and check that it corrects it to **25%** without flattery.
+- **Check for conflicts:** Paste `SOUL.md` and `AGENTS.md` into our [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
-## Questions people ask.
+## Questions people ask
 
 ### Where do SOUL.md, IDENTITY.md, and USER.md go in OpenClaw?
 
@@ -68,11 +68,11 @@ SOUL.md defines how the agent thinks, speaks, pushes back, and enforces personal
 
 Aim for 15 to 35 concise lines (~600 to 1,800 characters). Checkable behavioral rules persist far more reliably across multi-step sessions than long narrative backstories.
 
-## What changed.
+## What changed
 
 - November 20, 2026 First published with interactive 3-file OpenClaw SOUL.md, IDENTITY.md, and USER.md builder and verification checklist.
 
-## Sources.
+## Sources
 
 - [OpenClaw Documentation: Workspace Identity & SOUL.md](https://openclaw.ai/)
 
@@ -80,10 +80,8 @@ Aim for 15 to 35 concise lines (~600 to 1,800 characters). Checkable behavioral 
 
 - [AgentTune Guide: CLAUDE.md vs AGENTS.md vs .cursorrules Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
-## Keep going.
+## Keep going
 
 - [Interactive Quiz: OpenClaw & Muse SOUL.md Persona Quiz (90 sec)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Templates: 20 Meta Muse Soul.md templates (portable to OpenClaw)](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Generator: Custom Instructions Generator → Soul.md export](https://agent-tune.com/tools/custom-instructions-generator)
-- [Matrix: CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
-- [Free browser tool: Instruction Checker — catch conflicting rules](https://agent-tune.com/tools/instruction-checker)

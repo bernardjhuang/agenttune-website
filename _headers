@@ -166,3 +166,11 @@
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
+/methods.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/agents.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex

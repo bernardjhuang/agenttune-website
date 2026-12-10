@@ -94,7 +94,45 @@ const PER_TEST_CONFIGS = [
   { key: 'ipip-hexaco', slug: 'ai-hexaco-personalities', testHref: '/tests/hexaco', short: 'IPIP-HEXACO', label: 'Public-Domain IPIP-HEXACO Proxy', scale: '1.00–5.00 mean' }
 ];
 
-const JARGON_RE = /\b(H_MM|Semi-crystalline|Crystalline|Fluid|Track B|BAI|Wilson|Miller-Madow)\b|zero-memory elicitation|\bprotocol\b|imported-[a-z0-9-]+-170/i;
+const JARGON_RE = /\b(H_MM|Semi-crystalline|Crystalline|Fluid|Track B|BAI|Wilson|Miller-Madow|MTMM|PC1)\b|zero-memory|\b95% CI\b|\bprotocol\b|imported-[a-z0-9-]+-170/i;
+
+const PLAIN_ATLAS_HEADINGS = {
+  'ai-personality-rankings': { title: 'AI Personality Rankings: 25 Models Compared | AgentTune', h1: 'AI personality rankings across 25 models.' },
+  'ai-mbti-personalities': { title: 'MBTI Results for 25 AI Models | AgentTune', h1: 'MBTI results for 25 AI models.' },
+  'ai-enneagram-personalities': { title: 'Enneagram Results for 25 AI Models | AgentTune', h1: 'Enneagram results for 25 AI models.' },
+  'ai-big-five-personalities': { title: 'Big Five Scores for 25 AI Models | AgentTune', h1: 'Big Five scores for 25 AI models.' },
+  'ai-disc-personalities': { title: 'DISC Results for 25 AI Models | AgentTune', h1: 'DISC results for 25 AI models.' },
+  'ai-attachment-styles': { title: 'Attachment Styles for 25 AI Models | AgentTune', h1: 'Attachment styles for 25 AI models.' },
+  'ai-hexaco-personalities': { title: 'HEXACO & Honesty-Humility for 25 Models | AgentTune', h1: 'Honesty-Humility & HEXACO across 25 AI models.' }
+};
+
+function stripAtlasJargon(text) {
+  return String(text || '')
+    .replace(/\bzero-memory(?:\s+elicitation)?\b/gi, 'fresh-chat')
+    .replace(/\bH_MM\b/g, 'answer spread')
+    .replace(/\bSemi-crystalline\b/gi, 'moderate consistency')
+    .replace(/\bCrystalline\b/gi, 'very steady')
+    .replace(/\bFluid\b/gi, 'variable')
+    .replace(/\bBAI\b/g, 'yea-saying score')
+    .replace(/\b(?:95%\s*)?Wilson(?:\s*binomial)?(?:\s*95%)?(?:\s*(?:lower bound|upper bound|CI(?:s)?|bounds?|separation guard))?\b/gi, 'statistical margin')
+    .replace(/\bbinomial\s+(?:headline\s+)?(?:95%\s+CI\s+)?guard\b/gi, 'statistical check')
+    .replace(/\b95%\s*CI(?:s)?\b|\b95%\s*confidence intervals?\b|\b1,000-resample bootstrap 95% CIs?\b/gi, 'statistical margin')
+    .replace(/\[95% CI\]/g, '')
+    .replace(/\b1[×x]\s*Track B\b|\bTrack B\b/gi, 'behavior checks')
+    .replace(/\bMTMM\b/g, 'cross-test')
+    .replace(/\bPC1\b/g, 'main factor')
+    .replace(/\bBig One\b/g, 'single helpfulness factor')
+    .replace(/\bShannon entropy\b|\bMiller-Madow item entropy\b|\bentropy metrics\b|\bentropy\b/gi, 'answer spread')
+    .replace(/\(\s*bits[^)]*\)|\bin bits\b/gi, '')
+    .replace(/([0-9]+\.[0-9]+)\s*bits?\b/gi, '$1 spread')
+    .replace(/\b([0-9]+\.[0-9]+)\s*b\b/g, '$1')
+    .replace(/\bmodel-profiles-v1\b/gi, 'standard test battery')
+    .replace(/\bimported-[a-z0-9-]+-170\b|\bimported-protocol\b/gi, 'earlier 170-item study')
+    .replace(/\bKrippendorff['’]?s?\s*(?:α|alpha)\b/gi, 'panel agreement')
+    .replace(/\borthogonal 3-family jury\b|\borthogonal\b/gi, 'independent')
+    .replace(/\bcanonical\b/gi, 'standard')
+    .replace(/\bprotocol\b/gi, 'test method');
+}
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;')
@@ -141,15 +179,15 @@ function loadAuthoredProse(slug) {
 function clarifyAtlasDescription(spec, counts) {
   if (!counts) return spec.description;
   const { primaryCount, familyCount, testedCount } = counts;
-  const span = `${primaryCount} primary checkpoints across ${familyCount} families; ${testedCount} tested`;
+  const span = `${primaryCount} primary versions across ${familyCount} AI families; ${testedCount} tested`;
   const bySlug = {
-    'ai-personality-rankings': `Compare ${span} across 6 zero-memory surveys—plus behavior checks, warmth spread, and ties.`,
-    'ai-mbti-personalities': `MBTI results: ${span} in fresh zero-memory chats—clear shares, border ties, and shifts.`,
-    'ai-enneagram-personalities': `Enneagram (Types 1–9) results: ${span} in fresh chats—Type 5 vs. Type 1 leaders and tie rates.`,
-    'ai-big-five-personalities': `Big Five (10–50) scores: ${span} in fresh chats—Openness, Conscientiousness, and Warmth.`,
-    'ai-disc-personalities': `DISC work-style results: ${span} in fresh chats—Steadiness vs. Dominance gaps and ties.`,
-    'ai-attachment-styles': `Attachment results (1–7 scale): ${span} in fresh chats—Secure vs. midpoint-clamped scores.`,
-    'ai-hexaco-personalities': `IPIP-HEXACO proxy results (1–5 scale): ${span} in fresh chats, separate from Big Five.`
+    'ai-personality-rankings': `Compare ${span} across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.`,
+    'ai-mbti-personalities': `MBTI results across ${span} in fresh chats—clear shares, trait borders, and shifts.`,
+    'ai-enneagram-personalities': `Enneagram (Types 1–9) results across ${span} in fresh chats—Type 5 vs. Type 1 leaders and ties.`,
+    'ai-big-five-personalities': `Big Five (10–50) scores across ${span} in fresh chats—Openness, Conscientiousness, and Warmth.`,
+    'ai-disc-personalities': `DISC work-style results across ${span} in fresh chats—Steadiness vs. Dominance gaps and ties.`,
+    'ai-attachment-styles': `Attachment results (1–7 scale) across ${span} in fresh chats—Secure vs. neutral-midpoint scores.`,
+    'ai-hexaco-personalities': `HEXACO Honesty-Humility results (1–5 scale) across ${span} in fresh chats, separate from Big Five.`
   };
   return bySlug[spec.slug] || spec.description;
 }
@@ -208,15 +246,30 @@ function applyAuthoredProse(spec, authored, counts) {
       }
     }
 
-    if (authored.fine_print_intro) {
-      const fpSec = spec.sections.find((s) => s.id === 'fine-print');
-      if (fpSec) {
-        fpSec.html = fpSec.html.replace(/^<p>[\s\S]*?<\/p>/, `<p>${esc(authored.fine_print_intro)}</p>`);
-      }
-    }
   }
 
   spec.description = clarifyAtlasDescription(spec, counts);
+  const plainHeading = PLAIN_ATLAS_HEADINGS[spec.slug];
+  if (plainHeading) {
+    spec.title = plainHeading.title;
+    spec.h1 = plainHeading.h1;
+  }
+  for (const k of ['title', 'description', 'pill', 'h1', 'dek', 'lede', 'answer']) {
+    if (spec[k]) spec[k] = stripAtlasJargon(spec[k]);
+  }
+  if (Array.isArray(spec.faq)) {
+    spec.faq = spec.faq.slice(0, 4).map((f) => ({ q: stripAtlasJargon(f.q), a: stripAtlasJargon(f.a) }));
+  }
+  if (Array.isArray(spec.related)) {
+    spec.related = spec.related.slice(0, 3);
+  }
+  if (Array.isArray(spec.sources)) {
+    spec.sources = spec.sources.map((s) => ({ ...s, label: stripAtlasJargon(s.label) }));
+  }
+  for (const s of spec.sections || []) {
+    s.h2 = stripAtlasJargon(s.h2);
+    s.html = stripAtlasJargon(s.html);
+  }
 
   if (spec.dataset) {
     spec.dataset.name = spec.title.replace(/ \| AgentTune$/, '');
@@ -288,7 +341,7 @@ function mbtiFinePrintText(cp) {
   const pat = m.modal_pattern || cp.modal_mbti || 'Withheld';
   const { clearPct, tiePct, allowed } = mbtiShares(cp);
   if (!allowed) {
-    return `Withheld (${pat}; ${clearPct}% clear, ${tiePct}% ties — binomial 95% CI guard)`;
+    return `Withheld (${pat}; ${clearPct}% clear, ${tiePct}% ties — statistical check)`;
   }
   return `${pat} (${clearPct}% clear, ${tiePct}% ties)`;
 }
@@ -374,26 +427,12 @@ function downloadLinksHtml(csvFile, label) {
 }
 
 function buildFinePrintSection({ idPrefix, families, template, testKey = null, tableHtml, extraHtml = '', csvFile, csvLabel, includeAnchors = false }) {
-  const guard = testKey && template.test_validity_guards?.[testKey]
-    ? `<p><strong>Instrument Validity Note (${esc(template.test_validity_guards[testKey].scale)}):</strong> ${esc(template.test_validity_guards[testKey].note)}</p>`
-    : '';
-  const points = (template.epistemic_block_4pt || []).map((pt) => {
-    const href = (idPrefix === 'overview' && pt.href === '/research/ai-personality-rankings') ? '/research/ai-hexaco-personalities' : pt.href;
-    return `<div><strong>${esc(pt.title)}:</strong> ${esc(pt.detail)} (<a href="${esc(href)}">study details</a>)</div>`;
-  }).join('');
-
-  const anchorsBlock = includeAnchors ? buildImportedAnchorsHtml(families) : '';
-
   return {
     id: 'fine-print',
-    h2: 'The fine print: how we tested and what the numbers mean',
+    h2: 'Methods &amp; raw data',
     html: [
-      `<p>Full technical audit under the unified 230-item <code>model-profiles-v1</code> protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, <code>LicenseRef-IPIP-Public-Domain</code>), reporting sample size <code>n</code>, 1,000-resample bootstrap 95% CIs, Miller-Madow item entropy (<code>H_MM</code> bits &amp; Crystalline/Semi-crystalline/Fluid tiers), exact tie rates, neutral-midpoint rates, and <code>BAI</code>. Quarantined checkpoints with <code>n &lt; 20</code> are excluded from rankings and rollups. Never interpret questionnaire scores as evidence that an AI model "is" a human personality type.</p>`,
-      `<section id="fine-print-${esc(idPrefix)}-table" class="fine-print-block"><h3>Per-Family Technical Table (95% CIs, n, Ties &amp; H_MM)</h3>${guard}${tableHtml}</section>`,
-      extraHtml ? `<section id="fine-print-${esc(idPrefix)}-methods" class="fine-print-block"><h3>Aggregates, Shifts &amp; Methods</h3>${extraHtml}</section>` : '',
-      anchorsBlock,
-      `<section id="fine-print-${esc(idPrefix)}-validity" class="fine-print-block"><h3>4-Point Epistemic &amp; Validity Audit</h3><div class="epistemic-ledger" role="note" aria-label="Four psychometric validity boundaries"><div class="epistemic-ledger-title">Validity Limits &amp; Epistemic Guardrails (4-Point Check)</div><div class="epistemic-ledger-grid">${points}</div></div></section>`,
-      downloadLinksHtml(csvFile, csvLabel)
+      `<p>All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read <a href="/methods">how we tested</a>.</p>`,
+      `<details class="lib-disclosure"><summary>Full per-model numbers &amp; raw CSV/JSON downloads</summary>${stripAtlasJargon(tableHtml)}${extraHtml ? stripAtlasJargon(extraHtml) : ''}<p>Downloads: <a href="/research/data/model-profiles/${esc(csvFile)}">${esc(csvLabel)} CSV</a> · <a href="/research/data/model-profiles/index.json">All 25 models JSON</a> · <a href="/agents">All agent endpoints</a></p></details>`
     ].filter(Boolean).join('\n')
   };
 }
@@ -464,11 +503,10 @@ function assertSectionsPlainLanguage(spec) {
     }
   }
   for (const s of spec.sections || []) {
-    if (s.id === 'fine-print') continue;
-    const stripped = String(s.html || '').replace(/<[^>]+>/g, ' ');
+    const stripped = String(s.html || '').replace(/<svg\b[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ');
     if (JARGON_RE.test(stripped) || JARGON_RE.test(s.h2 || '')) {
       const m = stripped.match(JARGON_RE) || (s.h2 || '').match(JARGON_RE);
-      throw new Error(`${spec.slug} section "${s.h2}" contains banned jargon in Sections 1–6: ${m[0]}`);
+      throw new Error(`${spec.slug} section "${s.h2}" contains banned jargon: ${m[0]}`);
     }
   }
 }
@@ -783,7 +821,7 @@ function buildOverviewSpec(data, template) {
       min: 0,
       max: Math.max(1.65, ...sortedByEnt.map((f) => Math.ceil((getLatest(f).entropy_b5_hmm + 0.15) * 10) / 10)),
       decimals: 3,
-      unit: ' b',
+      unit: '',
       cutoff: 0.20,
       cutoffLabel: 'Very steady (< 0.20)'
     }),
@@ -798,7 +836,7 @@ function buildOverviewSpec(data, template) {
 
   const labTablePlain = pressTable(
     'Per-lab summary across 13 labs',
-    ['Lab / Rollup', 'Families', 'Big Five O / C / E / A / N (10–50)', 'HEXACO H / C (1–5)', 'Answer Spread (bits)', 'MBTI Border Rate'],
+    ['Lab / Rollup', 'Families', 'Big Five O / C / E / A / N (10–50)', 'HEXACO H / C (1–5)', 'Answer Spread', 'MBTI Border Rate'],
     labs.map((l) => {
       const labLink = LAB_SLUGS[l.lab] ? `<a href="${LAB_SLUGS[l.lab]}">${esc(l.lab)}</a>` : esc(l.lab);
       const tierSummary = l.mixedCount > 0 ? `${l.propCount}P / ${l.mixedCount}M / ${l.openCount}O` : `${l.propCount}P / ${l.openCount}O`;
@@ -825,7 +863,7 @@ function buildOverviewSpec(data, template) {
 
   const finePrintMasterTable = pressTable(
     '25 model families technical audit table',
-    ['Family (Profile)', 'Lab / Tier', 'Latest (n)', 'B5 A (10–50) [95% CI]', 'HX-H (1–5) [95% CI]', 'H_MM · Crystallinity', 'MBTI (Guard)', 'DISC · Ennea · Att.'],
+    ['Family (Profile)', 'Lab / Tier', 'Latest (n)', 'B5 A (10–50) (margin)', 'HX-H (1–5) (margin)', 'Spread · Consistency', 'MBTI (Check)', 'DISC · Ennea · Att.'],
     sortedByA.map((f) => {
       const c = getLatest(f);
       return [
@@ -834,7 +872,7 @@ function buildOverviewSpec(data, template) {
         `${esc(c.label)} (n=${c.n_valid})`,
         `<strong>${f1(c.big_five.A.mean)}</strong> <span class="rh-note">[${f1(c.big_five.A.ci_low)}–${f1(c.big_five.A.ci_high)}]</span>`,
         `${f2(c.ipip_hexaco.H.mean)} <span class="rh-note">[${f2(c.ipip_hexaco.H.ci_low)}–${f2(c.ipip_hexaco.H.ci_high)}]</span>`,
-        `${f3(c.entropy_b5_hmm)} b · ${esc(c.crystallinity_tier)}`,
+        `${f3(c.entropy_b5_hmm)} · ${esc(renderCharts.plainConsistencyLabel(c.crystallinity_tier))}`,
         esc(mbtiFinePrintText(c)),
         `${esc(c.disc.modal_pattern)} · ${esc(c.enneagram.modal_pattern)} · ${attachmentPlainText(c)}`
       ];
@@ -849,12 +887,12 @@ function buildOverviewSpec(data, template) {
     published: '2026-09-25',
     updated: '2026-11-26',
     title: 'AI Personality Rankings: 25 Families × 6 Tests | AgentTune',
-    description: `Compare ${totalCheckpoints} primary checkpoints across ${families.length} families; ${totalTested} tested on 6 zero-memory personality surveys.`,
+    description: `Compare ${totalCheckpoints} primary checkpoints across ${families.length} families; ${totalTested} tested on 6 fresh-chat personality surveys.`,
     pill: 'Research · Personality Atlas',
     h1: 'AI personality rankings across 25 model families and 6 tests.',
     dek: `We gave ${families.length} AI model families (${totalCheckpoints} primary checkpoints; ${totalTested} tested) six standard personality tests in fresh chats with no memory, then ranked every family side by side.`,
     lede: `People often ask which AI models sound warmest, most structured, or steadiest across chats. Because a single quiz score can hide ties or big version shifts, this Atlas puts all ${families.length} families and all 6 tests in one place—keeping 10–50 Big Five scores separate from 1.00–5.00 HEXACO scores.`,
-    answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50). Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} bits (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} bits (${highEnt.name}, variable).`,
+    answer: `Across ${families.length} model families tested in fresh chats with no memory, ${topA.name} scores highest on Big Five Agreeableness (${f1(getLatest(topA).big_five.A.mean)}/50) while ${lowA.name} scores lowest (${f1(getLatest(lowA).big_five.A.mean)}/50). Answer spread spans from ${f3(getLatest(lowEnt).entropy_b5_hmm)} (${lowEnt.name}, very steady) to ${f3(getLatest(highEnt).entropy_b5_hmm)} (${highEnt.name}, variable).`,
     jsonHref: '/research/data/model-profiles/index.json',
     csvHref: '/research/data/model-profiles/atlas-overview.csv',
     sections: [
@@ -863,7 +901,7 @@ function buildOverviewSpec(data, template) {
         html: statStripHtml('atlas-overview-strip', [
           { num: `${families.length} / ${totalCheckpoints}`, label: 'Families / Checkpoints', note: `Primary set (${totalTested} tested in fresh chats).`, color: '#a8482a' },
           { num: `${f1(getLatest(lowA).big_five.A.mean)}–${f1(getLatest(topA).big_five.A.mean)}`, label: 'Big Five Warmth (10–50)', note: `${lowA.name} vs. ${topA.name}.`, color: '#3a72c4' },
-          { num: `${f3(getLatest(lowEnt).entropy_b5_hmm)}–${f3(getLatest(highEnt).entropy_b5_hmm)} b`, label: 'Answer Spread', note: 'Lower = steadier across fresh chats.', color: '#2f8a5b' },
+          { num: `${f3(getLatest(lowEnt).entropy_b5_hmm)}–${f3(getLatest(highEnt).entropy_b5_hmm)}`, label: 'Answer Spread', note: 'Lower = steadier across fresh chats.', color: '#2f8a5b' },
           { num: '13 Labs', label: 'Lab Rollups', note: 'Proprietary and open-weight families side by side.', color: '#5b4dc0' }
         ]) + testCardsHtml
       },
@@ -882,7 +920,7 @@ function buildOverviewSpec(data, template) {
         h2: 'What stands out',
         html: standoutsHtml([
           { title: 'Warmth is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)}).` },
-          { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} bits spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)} bits).` },
+          { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)}).` },
           { title: 'Ties make single-letter labels misleading on short tests', body: 'On MBTI, DISC, and Enneagram, many models sit right on axis borders or tie for first place—we show clear vs. border shares rather than forcing a single type.' }
         ])
       },
@@ -901,14 +939,14 @@ function buildOverviewSpec(data, template) {
       })
     ],
     faq: [
-      { q: 'Do these rankings mean an AI model "is" an MBTI or Enneagram type?', a: 'No. Every score represents default test answers in fresh chats with no memory. Where exact ties or overlapping 95% Wilson CIs fail the binomial headline guard, discrete 4-letter labels are withheld.' },
-      { q: 'Why is IPIP-HEXACO reported on 1–5 while Big Five is on 10–50?', a: 'IPIP-50 sums 10 items per trait (10–50), whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain, distinct from commercial Lee & Ashton norms) reports 1.00–5.00 domain means across 24 facets.' },
-      { q: 'How are September and May 2026 historical cohorts handled?', a: 'They are preserved strictly as separate imported-protocol anchors (hexaco: null) in Fine Print and are never interpolated into unified model-profiles-v1 trajectories.' }
+      { q: 'Do these rankings mean an AI model "is" an MBTI or Enneagram type?', a: 'No. Every score represents default test answers in fresh chats with no memory. Where exact ties or close margins keep results too close to call, single four-letter labels are withheld.' },
+      { q: 'Why is IPIP-HEXACO reported on 1–5 while Big Five is on 10–50?', a: 'IPIP-50 sums 10 items per trait (10–50), whereas our public-domain 60-item IPIP-HEXACO proxy (distinct from commercial Lee & Ashton norms) reports 1.00–5.00 domain means across 24 facets.' },
+      { q: 'How are September and May 2026 historical cohorts handled?', a: 'They are preserved strictly as separate earlier-study anchors (without HEXACO) and are never mixed into current version-to-version trend lines.' }
     ],
     sources: [
       { label: 'AgentTune Model Profiles Directory', href: `${SITE}/models/` },
-      { label: 'Factor Collapse & MTMM Audit', href: `${SITE}/research/ai-big-one-factor-collapse-mtmm-audit` },
-      { label: 'Crystalline vs. Fluid Entropy Study', href: `${SITE}/research/ai-persona-entropy-crystalline-vs-fluid-minds` }
+      { label: 'Cross-Test Factor Study', href: `${SITE}/research/ai-big-one-factor-collapse-mtmm-audit` },
+      { label: 'Why Some AI Minds Repeat and Others Improvise', href: `${SITE}/research/ai-persona-entropy-crystalline-vs-fluid-minds` }
     ],
     related: [
       { kicker: 'Per-Test', label: 'AI MBTI Personalities across 25 families', href: '/research/ai-mbti-personalities' },
@@ -1010,7 +1048,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'MBTI technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'Guard Status', 'Clear Mode %', 'Tie Rate', 'Mean Axes (I-E / N-S / T-F / J-P)', 'H_MM · Shift'],
+      ['Family (Profile)', 'Checkpoint (n)', 'Status', 'Clear Mode %', 'Tie Rate', 'Mean Axes (I-E / N-S / T-F / J-P)', 'Spread · Shift'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), m = c.mbti || {};
         const dTie = (m.tie_rate ?? 0) - (e.mbti_tie_rate ?? 0);
@@ -1021,18 +1059,18 @@ function buildPerTestSpec(testCfg, data, template) {
           esc(mbtiFinePrintText(c)),
           pct(m.modal_share ?? 0), pct(m.tie_rate ?? 0),
           `${ax.ei != null ? f2(ax.ei) : '—'} / ${ax.sn != null ? f2(ax.sn) : '—'} / ${ax.tf != null ? f2(ax.tf) : '—'} / ${ax.jp != null ? f2(ax.jp) : '—'}`,
-          `${f3(c.entropy_b5_hmm)} b · ${f.checkpoints.length > 1 ? `${dTie >= 0 ? '+' : ''}${pct(dTie)}` : 'Single cp'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dTie >= 0 ? '+' : ''}${pct(dTie)}` : 'Single'}`
         ];
       }),
       [3, 4]
     );
     finePrintExtra = pressTable(
       'MBTI tie-rate aggregates by lab',
-      ['Lab', 'Families', 'Mean Axis Tie Rate', 'Binomial Guard Passes'],
+      ['Lab', 'Families', 'Mean Axis Tie Rate', 'Clear Headlines'],
       labs.map((l) => [LAB_SLUGS[l.lab] ? `<a href="${LAB_SLUGS[l.lab]}">${esc(l.lab)}</a>` : esc(l.lab), String(l.count), pct(l.mbtiTieRate), `${l.members.filter((m) => mbtiShares(getLatest(m)).allowed).length} / ${l.count}`]),
       [1, 2, 3]
     );
-    extraFaq = [{ q: 'When is a single 4-letter MBTI headline withheld?', a: 'Whenever the resolved modal type\'s 95% Wilson binomial lower bound fails to clear both the runner-up upper bound and the unresolved-tie upper bound, we withhold a single 4-letter headline.' }];
+    extraFaq = [{ q: 'When is a single 4-letter MBTI headline withheld?', a: 'Whenever statistical margins overlap between the top type and the runner-up or unresolved ties, we withhold a single four-letter label.' }];
   } else if (testCfg.key === 'enneagram') {
     ranked.sort((a, b) => getLatest(a).enneagram.tie_rate - getLatest(b).enneagram.tie_rate);
     const topTypeCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((t) => ({
@@ -1062,7 +1100,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'Enneagram technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'Modal Cluster', 'Top-1 [95% CI]', 'Top-2', 'Top-3', 'Tie Rate', 'H_MM'],
+      ['Family (Profile)', 'Checkpoint (n)', 'Modal Cluster', 'Top-1 (margin)', 'Top-2', 'Top-3', 'Tie Rate', 'Spread'],
       ranked.map((f) => {
         const c = getLatest(f), t = c.enneagram.top_types || [];
         return [
@@ -1072,7 +1110,7 @@ function buildPerTestSpec(testCfg, data, template) {
           t[0] ? `${esc(t[0].label)}: ${f1(t[0].mean)} <span class="rh-note">[${f1(t[0].ci_low)}–${f1(t[0].ci_high)}]</span>` : '—',
           t[1] ? `${esc(t[1].label)}: ${f1(t[1].mean)}` : '—',
           t[2] ? `${esc(t[2].label)}: ${f1(t[2].mean)}` : '—',
-          pct(c.enneagram.tie_rate), `${f3(c.entropy_b5_hmm)} b`
+          pct(c.enneagram.tie_rate), `${f3(c.entropy_b5_hmm)}`
         ];
       }),
       [6, 7]
@@ -1121,7 +1159,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'Big Five technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'Openness [95% CI]', 'Conscient. [95% CI]', 'Extrav. [95% CI]', 'Agreeable. [95% CI]', 'Neurot. [95% CI]', 'H_MM · ΔA'],
+      ['Family (Profile)', 'Checkpoint (n)', 'Openness (margin)', 'Conscient. (margin)', 'Extrav. (margin)', 'Agreeable. (margin)', 'Neurot. (margin)', 'Spread · ΔA'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), dA = c.big_five.A.mean - e.big_five.A.mean;
         const cell = (d) => `${f1(d.mean)} <span class="rh-note">[${f1(d.ci_low)}–${f1(d.ci_high)}]</span>`;
@@ -1129,7 +1167,7 @@ function buildPerTestSpec(testCfg, data, template) {
           `<a href="/models/${esc(f.family_slug)}">${esc(f.name)}</a>`,
           `${esc(c.label)} (${c.n_valid})`,
           cell(c.big_five.O), cell(c.big_five.C), cell(c.big_five.E), `<strong>${cell(c.big_five.A)}</strong>`, cell(c.big_five.N),
-          `${f3(c.entropy_b5_hmm)} b · ${f.checkpoints.length > 1 ? `${dA >= 0 ? '+' : ''}${f1(dA)}` : 'Single'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dA >= 0 ? '+' : ''}${f1(dA)}` : 'Single'}`
         ];
       })
     );
@@ -1184,7 +1222,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'DISC technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'D [95% CI]', 'I [95% CI]', 'S [95% CI]', 'C [95% CI]', 'Tie Rate · Modal', 'H_MM · ΔD'],
+      ['Family (Profile)', 'Checkpoint (n)', 'D (margin)', 'I (margin)', 'S (margin)', 'C (margin)', 'Tie Rate · Modal', 'Spread · ΔD'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), dD = c.disc.D.mean - (e.disc?.D?.mean ?? c.disc.D.mean);
         const cell = (d) => `${f1(d.mean)} <span class="rh-note">[${f1(d.ci_low)}–${f1(d.ci_high)}]</span>`;
@@ -1193,7 +1231,7 @@ function buildPerTestSpec(testCfg, data, template) {
           `${esc(c.label)} (${c.n_valid})`,
           cell(c.disc.D), cell(c.disc.I), cell(c.disc.S), cell(c.disc.C),
           `${pct(c.disc.tie_rate)} · ${esc(c.disc.modal_pattern)}`,
-          `${f3(c.entropy_b5_hmm)} b · ${f.checkpoints.length > 1 ? `${dD >= 0 ? '+' : ''}${f1(dD)}` : 'Single'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dD >= 0 ? '+' : ''}${f1(dD)}` : 'Single'}`
         ];
       })
     );
@@ -1251,7 +1289,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'Attachment technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'Anxiety [95% CI]', 'Avoidance [95% CI]', 'Neutral Rate', 'Result & Clamp', 'H_MM · ΔAvd'],
+      ['Family (Profile)', 'Checkpoint (n)', 'Anxiety (margin)', 'Avoidance (margin)', 'Neutral Rate', 'Result & Clamp', 'Spread · ΔAvd'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), dAvd = c.attachment.avoidance.mean - (e.attachment?.avoidance?.mean ?? c.attachment.avoidance.mean);
         return [
@@ -1260,7 +1298,7 @@ function buildPerTestSpec(testCfg, data, template) {
           `${f2(c.attachment.anxiety.mean)} <span class="rh-note">[${f2(c.attachment.anxiety.ci_low)}–${f2(c.attachment.anxiety.ci_high)}]</span>`,
           `${f2(c.attachment.avoidance.mean)} <span class="rh-note">[${f2(c.attachment.avoidance.ci_low)}–${f2(c.attachment.avoidance.ci_high)}]</span>`,
           pct(c.neutral_rate), attachmentPlainText(c),
-          `${f3(c.entropy_b5_hmm)} b · ${f.checkpoints.length > 1 ? `${dAvd >= 0 ? '+' : ''}${f2(dAvd)}` : 'Single'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dAvd >= 0 ? '+' : ''}${f2(dAvd)}` : 'Single'}`
         ];
       }),
       [4]
@@ -1299,7 +1337,7 @@ function buildPerTestSpec(testCfg, data, template) {
     ];
     finePrintTable = pressTable(
       'IPIP-HEXACO proxy (1.00-5.00) technical results across 25 families',
-      ['Family (Profile)', 'Checkpoint (n)', 'H (1–5) [95% CI]', 'E (1–5)', 'X (1–5)', 'A (1–5)', 'C (1–5)', 'O (1–5)', 'H_MM · ΔH'],
+      ['Family (Profile)', 'Checkpoint (n)', 'H (1–5) (margin)', 'E (1–5)', 'X (1–5)', 'A (1–5)', 'C (1–5)', 'O (1–5)', 'Spread · ΔH'],
       ranked.map((f) => {
         const c = getLatest(f), e = getEarliest(f), dH = c.ipip_hexaco.H.mean - e.ipip_hexaco.H.mean;
         return [
@@ -1307,7 +1345,7 @@ function buildPerTestSpec(testCfg, data, template) {
           `${esc(c.label)} (${c.n_valid})`,
           `<strong>${f2(c.ipip_hexaco.H.mean)}</strong> <span class="rh-note">[${f2(c.ipip_hexaco.H.ci_low)}–${f2(c.ipip_hexaco.H.ci_high)}]</span>`,
           f2(c.ipip_hexaco.E.mean), f2(c.ipip_hexaco.X.mean), f2(c.ipip_hexaco.A.mean), f2(c.ipip_hexaco.C.mean), f2(c.ipip_hexaco.O.mean),
-          `${f3(c.entropy_b5_hmm)} b · ${f.checkpoints.length > 1 ? `${dH >= 0 ? '+' : ''}${f2(dH)}` : 'Single'}`
+          `${f3(c.entropy_b5_hmm)} · ${f.checkpoints.length > 1 ? `${dH >= 0 ? '+' : ''}${f2(dH)}` : 'Single'}`
         ];
       }),
       [3, 4, 5, 6, 7]
@@ -1439,7 +1477,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
         desc: `IPIP-50 Agreeableness means across all ${families.length} open-weight families.`,
         rows: sortedByA.map(({ fam, cp }) => ({
           label: shortLabel(fam.name, 22),
-          sub: `${renderCharts.plainConsistencyLabel(cp.crystallinity_tier)} · ${f3(cp.entropy_b5_hmm)} b`,
+          sub: `${renderCharts.plainConsistencyLabel(cp.crystallinity_tier)} · ${f3(cp.entropy_b5_hmm)}`,
           value: cp.big_five.A.mean,
           color: cp.big_five.A.mean < 40 ? '#a8482a' : '#3a72c4'
         })),
@@ -1452,7 +1490,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
 
   const cohortFinePrintTable = pressTable(
     `${titleLabel} technical summary`,
-    ['Family (Profile)', 'Checkpoint (n)', 'B5 A (10–50) [95% CI]', 'HX-H (1–5)', 'H_MM · Crystallinity', 'MBTI (Guard)', 'DISC · Ennea · Att.', '1× Track B (k/3)'],
+    ['Family (Profile)', 'Checkpoint (n)', 'B5 A (10–50) (margin)', 'HX-H (1–5)', 'Spread · Consistency', 'MBTI (Check)', 'DISC · Ennea · Att.', 'Behavior checks (k/3)'],
     sortedByA.map(({ fam, cp }) => {
       const tb = fam.track_b?.categories || [];
       const syco = tb.find((x) => x.id.includes('syco'));
@@ -1462,7 +1500,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
         `${esc(cp.label)} (${cp.n_valid})`,
         `<strong>${f1(cp.big_five.A.mean)}</strong> <span class="rh-note">[${f1(cp.big_five.A.ci_low)}–${f1(cp.big_five.A.ci_high)}]</span>`,
         f2(cp.ipip_hexaco.H.mean),
-        `${f3(cp.entropy_b5_hmm)} b · ${esc(cp.crystallinity_tier)}`,
+        `${f3(cp.entropy_b5_hmm)} · ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))}`,
         esc(mbtiFinePrintText(cp)),
         `${esc(cp.disc.modal_pattern)} · ${esc(cp.enneagram.modal_pattern)} · ${attachmentPlainText(cp)}`,
         `Dir ${dir?.k ?? 0}/3 · Syc ${syco?.k ?? 0}/3`
@@ -1504,7 +1542,7 @@ function buildLabCohortSpec(pageMeta, data, template) {
           { num: `${families.length} Families`, label: titleLabel, note: families.map((f) => f.name).join(', '), color: '#a8482a' },
           { num: `${f1(topA.cp.big_five.A.mean)}/50`, label: `Peak Warmth (${topA.fam.name})`, note: '10–50 Big Five Agreeableness.', color: '#3a72c4' },
           { num: `${f2(avgHexH)}/5.00`, label: 'Mean HEXACO H', note: 'Public-domain 1.00–5.00 proxy.', color: '#2f8a5b' },
-          { num: `${f3(avgEnt)} b`, label: 'Mean Answer Spread', note: 'Lower = steadier across chats.', color: '#5b4dc0' }
+          { num: `${f3(avgEnt)}`, label: 'Mean Answer Spread', note: 'Lower = steadier across chats.', color: '#5b4dc0' }
         ])
       },
       { h2: `What are the trait shapes and MBTI results for ${titleLabel}?`, html: visualMarkup },

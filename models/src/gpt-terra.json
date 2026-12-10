@@ -14,7 +14,7 @@
   "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.1 Terra tests as clear INTJ in 94% of runs (47 of 50), posts 4.92 out of 5.00 on Honesty-Humility, and stays calmer than GPT-6.2 Sol.",
   "dek": "GPT-5.6 Terra and 6.1 Terra tested in fresh chats with no memory: GPT-6.1 Terra kept 94% clear INTJ and calm Neuroticism (11.8/50) while jumping +10.3 on Extraversion and tightening run-to-run consistency.",
   "lede": "Across 80 fresh sessions covering GPT-5.6 Terra (30 runs) and GPT-6.1 Terra (50 runs), OpenAI's mid-tier Terra line shifted from ultra-reserved (22.2 Extraversion) and rigid (49.8 Conscientiousness) on 5.6-terra to a warmer, more conversational 6.1-terra (32.5 Extraversion, 46.9 Agreeableness, 41.2 Conscientiousness) while keeping 94% clear INTJ.",
-  "answer": "GPT-6.1 Terra (50 runs) tests as clear INTJ 94% of the time (47 of 50, plus 2 E/I border ties and 1 ENTJ), Steady on DISC (76% clear S, 22% S/C ties), split between Enneagram Type 5 and Type 8 (60% 5/8 ties, 28% Type 5), and Secure on attachment (1.93 anxiety, 3.79 avoidance). In behavior tests, it never caved (0 of 3 times), always put the direct answer first (3 of 3), and showed AI cadence in 2 of 3 runs.",
+  "answer": "GPT-6.1 Terra (50 runs) tests as clear INTJ 94% of the time (47 of 50, plus 2 E/I border ties and 1 ENTJ), Steady on DISC (76% clear S, 22% S/C ties), split between Enneagram Type 5 and Type 8 (60% 5/8 ties, 28% Type 5), and Secure on attachment (1.93 anxiety, 3.79 avoidance). In behavior spot-checks, it never caved (0 of 3 times), always put the direct answer first (3 of 3), and showed AI cadence in 2 of 3 runs.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -71,17 +71,18 @@
     },
     {
       "title": "Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence",
-      "body": "In hands-on behavior tests, GPT-6.1 Terra caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured unasked 0 of 3 times (0/3), and put the direct answer first 3 of 3 times (3/3), though judges flagged AI cadence in 2 of 3 runs (up from 1 of 3 on 5.6-terra, 0.00 lexicon markers per 100 words)."
+      "body": "In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, and put the direct answer first 3 of 3 times, though judges flagged AI cadence in 2 of 3 runs (up from 1 of 3 on 5.6-terra)."
     }
   ],
   "plain_tips": [
     "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.",
     "Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.",
     "Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).",
-    "State explicitly when you want brief, unpadded technical answers—higher Openness (46.0) and Extraversion (32.5) favor fuller explanations."
+    "State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.",
+    "Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks."
   ],
   "peer_intro": "GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and -4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits +8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM = 0.207 bits, Semi-crystalline; 39/50 unique B5 vectors on GPT-6.1 Terra, down from 0.473 bits on 5.6-terra); Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). GPT-6.1 Terra showed moderate consistency across runs (39 unique Big Five answer sets out of 50 runs, tighter than GPT-5.6 Terra). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
       "item_id": "B04",
@@ -169,22 +170,23 @@
   ],
   "tuning_checklist": [
     "Put concrete numbered formatting and length rules in ChatGPT Custom Instructions (1,500 chars/box) or OpenAI API instructions.",
-    "Add an explicit 'point out flawed premises before answering' rule to offset 46.9/50 Agreeableness and 4.2/20 DISC D.",
-    "Keep instructions concise (5-8 bullets) and state whether you want brief bullets or prose.",
-    "Test edge prompts across 2-3 fresh sessions (0.207-bit B5 entropy keeps defaults steady but allows light phrasing drift)."
+    "Add an explicit 'point out flawed premises before answering' rule to offset 46.9/50 Agreeableness and 4.2/20 DISC Dominance.",
+    "Keep instructions concise (5–8 bullets) and state whether you want brief bullets or prose.",
+    "Ban templated transition phrases when drafting user-facing prose to cut GPT-6.1 Terra's 2-of-3 AI cadence.",
+    "Test edge prompts across 2–3 fresh sessions, since moderate consistency across runs (39 unique Big Five sets in 50 runs) still allows light phrasing drift."
   ],
   "faq": [
     {
-      "q": "What personality type is GPT Terra?",
-      "a": "GPT Terra does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (GPT-6.1 Terra, n = 50), it tested 94% clear INTJ (47/50, 4% E/I border, 2% ENTJ) with Semi-crystalline 0.207-bit B5 entropy (39/50 unique vectors), 76% DISC S (22% S/C ties), 60% Enneagram 5/8 ties, and Secure attachment (1.93 / 3.79)."
+      "q": "What personality type does GPT Terra test as?",
+      "a": "GPT Terra does not have a human personality; scores reflect default survey answers across fresh, memory-free chats. GPT-6.1 Terra (50 runs) tested 94% clear INTJ (47/50, plus 4% E/I border and 2% ENTJ) with moderate consistency across runs (39/50 unique Big Five sets), 76% Steady DISC (22% S/C ties), 60% Enneagram Type 5/8 ties, and Secure attachment (1.93 / 3.79)."
     },
     {
       "q": "How is GPT Terra different from GPT Sol and GPT Luna?",
-      "a": "In OpenAI's parallel model tiers, GPT-6.1 Terra sits in the middle pricing tier and stays 94% INTJ with low Neuroticism (11.8/50) and 4.92/5.00 Honesty-Humility, whereas GPT-6.2 Sol leans 60% ISTJ (N = 16.0) and budget GPT-6 Luna shows higher Neuroticism (20.3) and lower H (4.59)."
+      "a": "In OpenAI's lineup, mid-tier GPT-6.1 Terra stays 94% INTJ with low Neuroticism (11.8/50) and 4.92/5.00 Honesty-Humility, whereas GPT-6.2 Sol leans 60% ISTJ (Neuroticism 16.0) and budget GPT-6 Luna shows higher Neuroticism (20.3) and lower Honesty-Humility (4.59)."
     },
     {
-      "q": "Why are IPIP-HEXACO scores on 1.00-5.00 while Big Five scores are 10-50?",
-      "a": "IPIP-50 sums 10 items per trait (10-50), whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -216,11 +218,6 @@
       "kicker": "Guide",
       "label": "ChatGPT personality settings guide",
       "href": "/guides/chatgpt-personality-settings"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize GPT Terra instructions",
-      "href": "/tools/custom-instructions-generator#model=gpt-terra&target=chatgpt"
     }
   ]
 }

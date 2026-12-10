@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Check your instructions
 
@@ -42,11 +42,11 @@ Clear this tool’s text and history
 - Click Check instructions and review the flagged lines.
 - Remove exact duplicates with one click, scope any conflicting rules, and test the cleaned prompt on real tasks.
 
-## A concrete example
+## Example
 
 “Always be concise” plus “Explain every detail” triggers a conflict warning. Scoping the rule—such as “Be brief on routine lookups; explain tradeoffs on architecture choices”—fixes the clash.
 
-## Questions and limits
+## Questions
 
 ### What does the instruction checker detect?
 
@@ -56,18 +56,14 @@ It flags duplicate lines, blanket always/never rules, requests to hide uncertain
 
 No. This tool runs deterministic text checks in your browser. Always review the full prompt and test real model replies.
 
-## Go further
+## Keep going
 
-[How to give your AI a personality (rules that stick)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[How to give your AI a personality (rules that stick)](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor) — Safely add communication preferences to Muse Soul.md.
 
-## The fine print: research notes & developer API
-
 ## Why keeping instructions under 15 rules matters
 
 Once global instructions grow past 15–35 rules, models drop rules buried in the middle and contradict themselves under length pressure. Removing duplicates and rewriting rigid blanket bans ("ALWAYS" / "NEVER") as conditional defaults keeps compliance high across long sessions.
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

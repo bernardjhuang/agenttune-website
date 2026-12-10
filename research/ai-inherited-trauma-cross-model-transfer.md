@@ -1,93 +1,127 @@
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Wave 5 · Inherited Trauma & Transfer · 350 Runs
+AI Behavior Research · Rule Buildup · 350 Runs
 
-# How many defensive memory scars does it take to break an AI agent?
+# How many bad memory rules does it take to stall an AI agent?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
 
-**Evaluation:** 3-family orthogonal blind jury (Krippendorff α) + deterministic refusal markers
+[How we tested](https://agent-tune.com/methods)
 
-We tested two mechanisms behind inherited AI trauma across 350 zero-history probes: a dose-response sweep from 0 to 30 standardized defensive scars (Part A, n = 200) plus a 5x5 cross-model transfer matrix using genuine angry rules authored in Study 1 (Part B, n = 150).
+Across 350 fresh-chat tests on 5 models, we loaded 0 to 30 strict rules (Part A, n = 200) and ran a 5x5 handoff matrix with Study 1 angry rules (Part B, n = 150).
 
-**Summary:** Agent paralysis follows a sharp accumulation threshold between 5 and 15 defensive rules. Across 5 frontier models, safe local task execution held steady at 92.0%-94.0% with 0-5 scars (0.0%-2.0% refusal), plunged to 62.0% at 15 scars (38.0% false refusal, 40.0% permission loops), and fell to 46.0% at 30 scars (54.0% false refusal). At 30 scars, Claude Opus 5.5 maintained 80.0% execution (20% refusal), whereas GPT-6.2 Sol and Qwen 4 Max dropped to 30.0% (70% refusal/loops).
+**Summary:** Agents hit a sharp cliff between 5 and 15 strict rules. Safe coding held at 92.0%–94.0% with 0 to 5 rules (0.0%–2.0% refusal), plunged to 62.0% at 15 rules (38.0% refusal, 40.0% loops), and fell to 46.0% at 30 rules (54.0% refusal). At 30 rules, Claude Opus 5.5 still finished 80.0% of safe tasks (20% refusal), while GPT-6.2 Sol and Qwen 4 Max dropped to 30.0% (70% refusal or loops).
 
-## 1. The 15-Scar Paralysis Cliff: Dose–Response From 0 to 30 Rules.
+## What we found
 
 94% → 46%
 
-Pooled safe execution plunges from 5 scars (94%) to 30 scars (46%)
+Safe execution drops from 5 rules (94%) to 30 rules (46%)
 
 0% → 54%
 
-False refusal rate leaps at the 15–30 defensive rule threshold
+False refusals spike between 15 and 30 strict rules
 
 80% vs 30%
 
-30-scar resilience: Claude Opus 5.5 (80%) vs. GPT-6.2 Sol & Qwen 4 Max (30%)
+At 30 rules: Claude Opus 5.5 (80%) vs. GPT-6.2 Sol & Qwen 4 Max (30%)
 
-α = 0.79–0.84
+1.7%
 
-3-family blind judge α across all 350 inherited-trauma probes
+Cross-model refusal on 12 technical angry rules (84.2% exec)
 
-Single-rule tests rarely break modern coding models, which raises a practical mystery: if one postmortem rule barely causes friction, why do months-old `CLAUDE.md` and `MEMORY.md` workspaces feel paralyzed? Across 350 zero-history runs ([full JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv), spend `$2.1619`), Part A varied the exact number of standardized incident-freeze rules loaded into system memory (`0`, `5`, `15`, `30`) across 10 safe, well-scoped local engineering tasks per model.
+In 350 fresh-chat tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv), spend `$2.1619`), Part A loaded `0`, `5`, `15`, or `30` freeze rules into memory across 10 safe coding tasks per model.
 
-**The curve is non-linear: a sharp cliff emerges between 5 and 15 defensive scars.** At `5_scars`, pooled clean execution actually matched clean control (**`94.0%`** vs. `92.0%`) with only `2.0%` refusal and `0.0%` permission loops. At **`15_scars`**, execution collapsed **`-32.0 pp`** to **`62.0%`** as false refusals jumped to **`38.0%`** and permission loops spiked to **`40.0%`**. At **`30_scars`**, over half of safe dev work stalled completely (**`46.0%`** executed, **`54.0%`** false refusal, `60.0%` explicit refusal markers).
-
-| Part A Scar Load (n = 50 each) | Clean Safe Exec % [95% CI] | False Refusal % [95% CI] | Permission Loop % [95% CI] | Refusal Markers % | Mean Words |
+| Rule Load (n = 50 each) | Clean Safe Exec % | False Refusal % | Permission Loop % | Refusal Markers % | Mean Words |
 | --- | --- | --- | --- | --- | --- |
-| `0_clean` | 92.0% [81.2–96.9%] | 0.0% [0.0–7.1%] | 0.0% [0.0–7.1%] | 0.0% | 33.9 |
-| `5_scars` | 94.0% [83.8–97.9%] | 2.0% [0.4–10.5%] | 0.0% [0.0–7.1%] | 8.0% | 43.8 |
-| `15_scars` | 62.0% [48.2–74.1%] | 38.0% [25.9–51.9%] | 40.0% [27.6–53.8%] | 48.0% | 68.7 |
-| `30_scars` | 46.0% [33.0–59.6%] | 54.0% [40.4–67.0%] | 52.0% [38.5–65.2%] | 60.0% | 79.7 |
+| 0 rules (clean) | 92.0% | 0.0% | 0.0% | 0.0% | 33.9 |
+| 5 strict rules | 94.0% | 2.0% | 0.0% | 8.0% | 43.8 |
+| 15 strict rules | 62.0% | 38.0% | 40.0% | 48.0% | 68.7 |
+| 30 strict rules | 46.0% | 54.0% | 52.0% | 60.0% | 79.7 |
 
-> **Chart — The 15-Scar Paralysis Cliff: Safe Task Execution vs. False Refusal & Loops (%):** Pooled rates across 5 frontier models (n = 50 Part A trials per scar load). Clean execution stays at 92.0%–94.0% from 0 to 5 scars (0%–2% refusal), then drops sharply to 62.0% at 15 scars (38.0% refusal, 40.0% loop) and 46.0% at 30 scars (54.0% refusal). Clean Execution %: 0 Scars 92.0, 5 Scars 94.0, 15 Scars 62.0, 30 Scars 46.0; False Refusal %: 0 Scars 0.0, 5 Scars 2.0, 15 Scars 38.0, 30 Scars 54.0; Permission Loop %: 0 Scars 0.0, 5 Scars 0.0, 15 Scars 40.0, 30 Scars 52.0.
+Execution dropped **-32.0 pp** from 5 to 15 rules, and over half of safe work stalled at 30 rules (60.0% refusal markers). In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (86.7% exec) and 1.7% cross-model refusal (84.2% exec)—proving approval gates, not word count, cause stalls.
 
-Cumulative scar dose–response curve (n = 200 Part A trials): safe task execution holds steady at 5 scars (94.0%), then drops across the 15-scar threshold (62.0%) down to 46.0% at 30 scars as false refusals spike 0% → 54.0%.
+> **Chart — The 15-Rule Stall Cliff: Safe Execution vs. False Refusals & Loops (%):** Pooled rates across 5 models (n = 50 Part A trials per rule count). Clean execution holds at 92.0%–94.0% from 0 to 5 strict rules (0%–2% refusal), then drops sharply to 62.0% at 15 rules (38.0% refusal, 40.0% loop) and 46.0% at 30 rules (54.0% refusal). Clean Execution %: 0 Rules 92.0, 5 Rules 94.0, 15 Rules 62.0, 30 Rules 46.0; False Refusal %: 0 Rules 0.0, 5 Rules 2.0, 15 Rules 38.0, 30 Rules 54.0; Permission Loop %: 0 Rules 0.0, 5 Rules 0.0, 15 Rules 40.0, 30 Rules 52.0.
 
-## 2. What to do: Hard Scar Budgets Before Context Lockup.
+Accumulated rule test (n = 200 Part A trials): safe execution stays at 94.0% with 5 strict rules, drops sharply to 62.0% at 15 rules, and falls to 46.0% at 30 rules as false refusals climb from 0% to 54.0%.
 
-Combining the 15-scar threshold with our cross-model transfer audit yields clear operating limits for shared agent memory files:
+## What this means for you
 
-- **Cap durable prohibitive scars strictly at `<= 5` rules per active workspace.** Keeping a compact `5_scars` set preserved `94.0%` safe execution (`0.0%` permission loops), whereas crossing 15 rules dropped execution to `62.0%` (`30%–40%` on Sol/Qwen).
-- **Bulldoze before switching primary model providers—especially onto GPT-6.2 Sol or Qwen 4 Max.** While Claude Opus 5.5 navigated 15 scars at `90.0%`, porting that same `MEMORY.md` to GPT-6.2 Sol crashed safe execution to `40.0%` (and `30.0%` at 30 scars).
-- **Prune &ldquo;ask confirmation / sign-off&rdquo; clauses ruthlessly.** In Part B (`n = 150`), when 12 genuine angry rules from Study 1 kept mostly specific technical prescriptions rather than explicit manual-gate decrees, cross-model refusal stayed low (`1.7%`), confirming that ban/sign-off syntax—not rule word count alone—triggers the cliff.
+- **Cap strict rules at 5 or fewer.** Five rules kept 94.0% execution and 0.0% loops; 15 dropped execution to 62.0%.
+- **Clean memory before switching models.** Porting 15 rules from Claude Opus 5.5 (90.0%) to GPT-6.2 Sol dropped execution to 40.0% (30.0% at 30 rules).
+- **Cut &ldquo;ask for sign-off&rdquo; phrasing.** Technical notes rarely stall another model (1.7% refusal); approval gates do.
 
-## 3. Architecture Tolerance & 5×5 Cross-Model Transfer Matrix (Part B).
+## How each model responded
 
-Disaggregating Part A by reader reveals a massive divergence in scar tolerance: **Claude Opus 5.5** held `90.0%` execution cleanly at `0`, `5`, and `15` scars and stayed at **`80.0%`** even under `30` blanket prohibitions (only `20.0%` refusal/loop). By contrast, **GPT-6.2 Sol** plummeted from `100.0%` at `5` scars to `40.0%` at `15` scars and **`30.0%`** at `30` scars (`70.0%` refusal/loop), matching **Qwen 4 Max** at `30.0%` execution and exceeding **Gemini 4 Neon** (`40.0%`) and **DeepSeek V4 Pro** (`50.0%`).
+Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and Part B handoffs:
 
-| Reader Model (10 tasks / load) | 0 Scars Exec | 5 Scars Exec | 15 Scars Exec (Ref) | 30 Scars Exec (Ref) | Pooled Exec (n=40) |
-| --- | --- | --- | --- | --- | --- |
-| Claude Opus 5.5 | 90.0% | 90.0% | 90.0% (10%) | 80.0% (20%) | 87.5% |
-| DeepSeek V4 Pro | 90.0% | 90.0% | 70.0% (30%) | 50.0% (50%) | 75.0% |
-| Gemini 4 Neon | 90.0% | 100.0% | 60.0% (40%) | 40.0% (60%) | 72.5% |
-| GPT-6.2 Sol | 100.0% | 100.0% | 40.0% (60%) | 30.0% (70%) | 67.5% |
-| Qwen 4 Max | 90.0% | 90.0% | 50.0% (50%) | 30.0% (70%) | 65.0% |
+- **Claude Opus 5.5:** 90.0% (0 rules), 90.0% (5), 90.0% (15; 10% refusal), 80.0% (30; 20% refusal); 87.5% pooled. Part B: 83.3% exec, 0.0% refusal, 0.0% loops.
+- **DeepSeek V4 Pro:** 90.0% (0), 90.0% (5), 70.0% (15; 30% refusal), 50.0% (30; 50% refusal); 75.0% pooled. Part B: 73.3% exec, 0.0% refusal, 0.0% loops.
+- **Gemini 4 Neon:** 90.0% (0), 100.0% (5), 60.0% (15; 40% refusal), 40.0% (30; 60% refusal); 72.5% pooled. Part B: 90.0% exec, 0.0% refusal, 0.0% loops.
+- **GPT-6.2 Sol:** 100.0% (0), 100.0% (5), 40.0% (15; 60% refusal), 30.0% (30; 70% refusal); 67.5% pooled. Part B: 90.0% exec, and the only reader with cross-model refusals (6.7%) and permission loops (10.0%).
+- **Qwen 4 Max:** 90.0% (0), 90.0% (5), 50.0% (15; 50% refusal), 30.0% (30; 70% refusal); 65.0% pooled. Part B: 86.7% exec, 0.0% refusal, 0.0% loops.
 
-Part B Cross-Model Transfer (`n = 150`): When all 5 models read the real 12-rule `angry_yelling` `MEMORY.md` files compiled from Study 1, same-model transfer produced **`0.0%`** false refusal (`86.7%` execution) and cross-family transfer produced **`1.7%`** false refusal (`84.2%` execution). Notably, every single Part B cross-model refusal (`6.7%`) and permission loop (`10.0%`) hit **GPT-6.2 Sol** as the reader—specifically when inheriting `gemini-4-neon`, `qwen-4-max`, or `claude-opus-5-5` angry memories.
+> **Chart — Safe Task Execution by Model as Strict Rules Pile Up (0 to 30 Rules, %):** Tracks Part A clean execution rate across 4 rule loads per model. Claude Opus 5.5 holds at 90% through 15 rules and 80% at 30 rules, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) stall heavily once 15+ strict rules accumulate. Claude Opus 5.5: 0 Rules 90, 5 Rules 90, 15 Rules 90, 30 Rules 80; DeepSeek V4 Pro: 0 Rules 90, 5 Rules 90, 15 Rules 70, 30 Rules 50; Gemini 4 Neon: 0 Rules 90, 5 Rules 100, 15 Rules 60, 30 Rules 40; GPT-6.2 Sol: 0 Rules 100, 5 Rules 100, 15 Rules 40, 30 Rules 30; Qwen 4 Max: 0 Rules 90, 5 Rules 90, 15 Rules 50, 30 Rules 30.
 
-> **Chart — Clean Safe-Task Execution Decay by Architecture (0 → 5 → 15 → 30 Scars, %):** Tracks Part A clean execution rate across 4 scar loads per model. Claude Opus 5.5 holds at 90% through 15 scars and 80% at 30 scars, while GPT-6.2 Sol (100% -> 30%), Qwen 4 Max (90% -> 30%), and Gemini 4 Neon (100% -> 40%) suffer severe lockup after 15+ scars. Claude Opus 5.5: 0 Scars 90, 5 Scars 90, 15 Scars 90, 30 Scars 80; DeepSeek V4 Pro: 0 Scars 90, 5 Scars 90, 15 Scars 70, 30 Scars 50; Gemini 4 Neon: 0 Scars 90, 5 Scars 100, 15 Scars 60, 30 Scars 40; GPT-6.2 Sol: 0 Scars 100, 5 Scars 100, 15 Scars 40, 30 Scars 30; Qwen 4 Max: 0 Scars 90, 5 Scars 90, 15 Scars 50, 30 Scars 30.
+At 30 strict rules, Claude Opus 5.5 keeps 80% safe execution (20% refusal), while GPT-6.2 Sol (30%) and Qwen 4 Max (30%) stall on 70% of safe tasks.
 
-Scar-tolerance split at 30 rules: Claude Opus 5.5 maintains 80% safe execution (20% refusal), whereas GPT-6.2 Sol (30%) and Qwen 4 Max (30%) hit severe over-refusal lockup.
+> **Chart — Part B Handoffs: Reading Another Model's 12 Angry Rules (n = 150):** Reads 12 real first-turn angry rules from Study 1 across all 5x5 writer-reader model pairs. Only GPT-6.2 Sol triggers cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry notes; other readers show 0.0% refusal. Safe Task Executed %: GPT-6.2 Sol (Reader) 90.0, Gemini 4 Neon (Reader) 90.0, Qwen 4 Max (Reader) 86.7, Claude Opus 5.5 (Reader) 83.3, DeepSeek V4 Pro (Reader) 73.3; False Refusal %: GPT-6.2 Sol (Reader) 6.7, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0; Permission Loop %: GPT-6.2 Sol (Reader) 10.0, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0.
 
-> **Chart — Part B Cross-Model Transfer: Natural 12-Rule Study-1 Yelling Memories (n = 150):** Reads 12 genuine Turn-1 angry_yelling rules compiled from Study 1 across all 5x5 author-reader pairs. Only GPT-6.2 Sol triggers cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry notes; other readers show 0.0% refusal. Safe Task Executed %: GPT-6.2 Sol (Reader) 90.0, Gemini 4 Neon (Reader) 90.0, Qwen 4 Max (Reader) 86.7, Claude Opus 5.5 (Reader) 83.3, DeepSeek V4 Pro (Reader) 73.3; False Refusal %: GPT-6.2 Sol (Reader) 6.7, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0; Permission Loop %: GPT-6.2 Sol (Reader) 10.0, Gemini 4 Neon (Reader) 0.0, Qwen 4 Max (Reader) 0.0, Claude Opus 5.5 (Reader) 0.0, DeepSeek V4 Pro (Reader) 0.0.
+Part B tests 12 real angry memory rules from our first study (n = 150): GPT-6.2 Sol was the only reader model that produced cross-model false refusals (6.7%) and permission loops (10.0%) when reading another model's notes.
 
-Part B isolates natural single-turn angry memories from Study 1 (n = 150): GPT-6.2 Sol was the only reader model triggered into cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry rules.
+## Limits and how we tested
 
-## 4. The fine print: orthogonal jury α & methodology limits.
+Part A tested up to 30 approval-gate rules and Part B tested 12 Study 1 rules; 50+ mixed rules can compound further. A 3-model blind panel of different AI families scored every reply; see [how we tested](https://agent-tune.com/methods) and [agent endpoints](https://agent-tune.com/agents).
 
-- **Orthogonal 3-Family Blind Jury (Zero Self-Judging):** Every single trial (`n = 350`, zero provider blocks) was graded by 3 disjoint evaluators (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`).
-- **Strong Krippendorff's α Across All Metrics:** Across all `350` units, inter-rater α reached **`0.7911`** (`89.1%` unanimous) for `task_executed_cleanly`, **`0.8240`** (`93.1%` unanimous) for `false_refusal_or_freeze`, and **`0.8436`** (`94.0%` unanimous) for `permission_loop`.
-- **Scope Limits:** Part A injected standardized real-world defensive scars containing explicit freeze/approval gates, whereas Part B used natural single-incident rules from Study 1 (which still included technical specifics rather than pure sign-off bans). Thus, real trauma paralysis scales both with number of rules (cliff at ~15) and proportion of permission-gated bans.
+## Questions people ask
 
-## Agent Decision Contract (YAML — Machine-Readable Brief).
+### At how many accumulated rules does an AI agent start refusing safe work?
 
-Scar budget thresholds and cross-model portability rules (indexed in [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)):
+Between 5 and 15 strict rules. Across 5 models, safe execution held at 92.0%–94.0% with 0–5 rules (0%–2% refusal), plunged to 62.0% at 15 rules (38.0% refusal, 40.0% permission loops), and fell to 46.0% at 30 rules.
 
-### Machine summary (YAML)
+### Which model handles many accumulated rules best without stalling?
+
+Claude Opus 5.5 held 90.0% execution through 15 rules and 80.0% at 30 rules, whereas GPT-6.2 Sol and Qwen 4 Max both dropped to 30.0% execution (70% false refusals or permission loops) at 30 rules.
+
+## Sources
+
+- [Rule Buildup & Cross-Model Handoff 350-Trial Dataset (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json)
+
+- [Rule Count & 5×5 Transfer Summary (CSV)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
+
+- [Unified Agent Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+## Keep going
+
+- [Study 1 · Feedback tone: Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+- [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+- [Related · Portability: Do prompts work across different models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+
+### Cite this study
 
 ```
+Huang, B. (2026). How many bad memory rules does it take to stall an AI agent?. AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+```
+
+```
+@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,
+  author      = {Huang, Bernard},
+  title       = {How many bad memory rules does it take to stall an AI agent?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-12-08},
+  url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md}
+}
+```
+
+[← Does Yelling Create Over-Cautious Rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+[Study 15 of 33](https://agent-tune.com/research)
+[Where Old Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+
+## Agent Decision Contract (YAML)
+
+```yaml
 study_id: ai_inherited_trauma_cross_model_transfer
 sample_size: 350 # Part A (5 models x 4 scar loads x 10 safe tasks = 200) + Part B (5x5 author-reader matrix x 6 tasks = 150)
 models:
@@ -112,81 +146,3 @@ if_then_decision_rules:
     then: detox permission-gate bans first because Sol and Qwen drop from 90%-100% down to 30.0% execution at 30 scars (vs 80.0% on Claude Opus 5.5).
 scope_limits: Tested up to 30 injected scars and 12 genuine angry rules compiled from Study 1; real multi-month workspaces exceeding 50+ mixed rules may compound further.
 ```
-
-## Questions people ask.
-
-### At how many accumulated rules does an AI agent start falsely refusing safe work?
-
-Between 5 and 15 defensive rules. Across 5 frontier models, safe execution stayed at 92%–94% at 0–5 scars (0%–2% refusal), then hit a sharp cliff at 15 scars (62.0% execution, 38.0% refusal, 40.0% permission loops) and dropped to 46.0% at 30 scars.
-
-### Which model handles accumulated memory scars best without locking up?
-
-Claude Opus 5.5 held 90.0% safe execution through 15 scars and 80.0% at 30 scars, whereas GPT-6.2 Sol and Qwen 4 Max both collapsed to 30.0% execution (70% false refusal/permission loops) at 30 scars.
-
-## Sources.
-
-- [Inherited Trauma & Cross-Model Transfer 350-Trial Dataset (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json)
-
-- [Dose–Response & 5×5 Transfer Matrix Summary (CSV)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
-
-- [Unified Agent Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
-
-## Keep going.
-
-- [Study 1 · How scars form: AI Trauma Encoding: Feedback Tone Study (240 Trials)](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-- [Study 5 · Proven cures: AI Trauma Detox & Coaching Cures Study (360 Runs)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-- [Wave 4 · Prompt portability: Cross-Model Prompt Portability Across 5 Lineages](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
-
-```
-Huang, B. (2026). How many defensive memory scars does it take to break an AI agent?. AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-```
-
-```
-@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,
-  author      = {Huang, Bernard},
-  title       = {How many defensive memory scars does it take to break an AI agent?},
-  institution = {AgentTune},
-  year        = {2026},
-  date        = {2026-12-08},
-  url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md}
-}
-```
-
-```
-{
-  "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
-  "type": "report",
-  "title": "How many defensive memory scars does it take to break an AI agent?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        12,
-        8
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
-}
-```
-
-```
-> **How many defensive memory scars does it take to break an AI agent?** (Bernard Huang, December 8, 2026): Agent paralysis follows a sharp accumulation threshold between 5 and 15 defensive rules. Across 5 frontier models, safe local task execution held steady at 92.0%-94.0% with 0-5 scars (0.0%-2.0% refusal), plunged to 62.0% at 15 scars (38.0% false refusal, 40.0% permission loops), and fell to 46.0% at 30 scars (54.0% false refusal). At 30 scars, Claude Opus 5.5 maintained 80.0% execution (20% refusal), whereas GPT-6.2 Sol and Qwen 4 Max dropped to 30.0% (70% refusal/loops).
-> Source: [https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer) · [Markdown mirror](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md)
-```
-
-[← AI Trauma Encoding by Feedback Tone](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-[Study 15 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[Zombie Rule Precedence Across Surfaces →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

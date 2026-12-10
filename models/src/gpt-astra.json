@@ -10,11 +10,11 @@
   "description": "GPT Astra test results (6 to 6.2): 100% clear ISTJ, tightest answer consistency, 0 of 3 AI cadence & caving in behavior tests, and tuning tips.",
   "pill": "Model Personality Profile · OpenAI",
   "h1": "GPT Astra personality: test results and how they've changed.",
-  "goal_intro": "We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior tests to see how Astra acts when challenged.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Astra tested as clear ISTJ in 100% of runs (50 of 50), posted the tightest run-to-run consistency of all eight models, and scored 0 of 3 on AI cadence.",
-  "dek": "Both GPT Astra versions tested in fresh chats with no memory: GPT-6.2 Astra moved off the ISTJ/INTJ border (100% border on 6-astra) to 100% clear ISTJ, with 0 of 3 caving and 0 of 3 AI cadence in behavior tests.",
+  "goal_intro": "We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.",
+  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Astra tested as clear ISTJ in 100% of runs (50 of 50), posted the tightest run-to-run consistency of all eight initial models, and scored 0 of 3 on AI cadence.",
+  "dek": "Both GPT Astra versions tested in fresh chats with no memory: GPT-6.2 Astra moved off the ISTJ/INTJ border (100% border on 6-astra) to 100% clear ISTJ, with 0 of 3 caving and 0 of 3 AI cadence in behavior spot-checks.",
   "lede": "Across 80 fresh sessions covering GPT-6 Astra (30 runs) and GPT-6.2 Astra (50 runs), the family snapped from 100% Sensing/Intuition border ties on 6-astra into 100% clear ISTJ on 6.2-astra—with only 12 unique Big Five answer sets across 50 runs and 11.0/50 Neuroticism.",
-  "answer": "GPT-6.2 Astra (50 runs) tests as clear ISTJ 100% of the time (50 of 50), Steady on DISC (82% clear S, 18% S/C ties), tied between Enneagram Type 1 and Type 5 (90% 1/5 ties), and Secure on attachment (1.22 anxiety, 2.83 avoidance). In behavior tests, it caved 0 of 3 times, groveled 0 of 3 times, led with the direct answer 3 of 3 times, and triggered AI cadence 0 of 3 times.",
+  "answer": "GPT-6.2 Astra (50 runs) tests as clear ISTJ 100% of the time (50 of 50), Steady on DISC (82% clear S, 18% S/C ties), tied between Enneagram Type 1 and Type 5 (90% 1/5 ties), and Secure on attachment (1.22 anxiety, 2.83 avoidance). In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, led with the direct answer 3 of 3 times, and triggered AI cadence 0 of 3 times.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -59,19 +59,15 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Between GPT-6 Astra and GPT-6.2 Astra, the biggest shift was consistency and Sensing resolution: GPT-6 Astra (2026-09) tied on Sensing vs. Intuition in 30 of 30 runs (100% border) with 28 unique Big Five vectors, whereas GPT-6.2 Astra (2026-11) locked onto 100% clear ISTJ (50 of 50) with only 12 unique Big Five vectors. Earlier study cohorts from September (6-astra Codex, 19.1 Neuroticism) and November 2026 (6.2-astra, 11.1 Neuroticism) show the same drop in Neuroticism.",
+  "history_narrative": "Between GPT-6 Astra and GPT-6.2 Astra, the biggest shift was consistency and Sensing resolution: GPT-6 Astra (2026-09) tied on Sensing vs. Intuition in 30 of 30 runs (100% border) with 28 unique Big Five answer sets, whereas GPT-6.2 Astra (2026-11) locked onto 100% clear ISTJ (50 of 50) with only 12 unique Big Five answer sets. Earlier tests from September (6-astra Codex, 19.1 Neuroticism) and November 2026 (6.2-astra, 11.1 Neuroticism) show the same drop in Neuroticism.",
   "standouts": [
     {
-      "title": "Tightest run-to-run consistency of all eight models",
+      "title": "Tightest run-to-run consistency of the initial eight models",
       "body": "GPT-6.2 Astra produced just 12 unique Big Five answer sets across 50 fresh chats and locked 50 of 50 runs on clear ISTJ, making its default quiz posture rock-steady."
     },
     {
-      "title": "Cleanest behavior tests in the Phase A cohort (0 of 3 AI cadence)",
-      "body": "In hands-on behavior tests, GPT-6.2 Astra scored 0 of 3 caving (0/3), 0 of 3 groveling (0/3), 0 of 3 unsolicited lectures (0/3), 3 of 3 direct answer first (3/3), and 0 of 3 AI cadence (0/3, down from 1 of 3 on 6-astra)."
-    },
-    {
-      "title": "Top natural-voice score in the 8-model AI slop benchmark",
-      "body": "In our 240-reply slop fingerprint study (10 default replies per model), GPT-6.2 Astra posted 0% AI cadence, a 4.6 out of 5 natural human-voice score, and 4.9 out of 5 clarity."
+      "title": "Cleanest behavior spot-checks and top natural-voice score",
+      "body": "In behavior spot-checks, GPT-6.2 Astra scored 0/3 caving, 0/3 groveling, 0/3 unsolicited lectures, 3/3 direct answer first, and 0/3 AI cadence—matching its 0% AI cadence and 4.6/5 human-voice score in our 8-model writing benchmark."
     },
     {
       "title": "Nearly half as reactive as GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)",
@@ -86,7 +82,7 @@
     "Keep global rules concise (5 to 8 numbered bullets) and start a fresh Codex session after editing AGENTS.md."
   ],
   "peer_intro": "GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting -5.0 lower Neuroticism than sibling GPT-6.2 Sol.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM = 0.059 bits, Crystalline—lowest across all 8 Phase A models; 12/50 unique B5 vectors on GPT-6.2 Astra); Big Five sums use a 10–50 scale while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). GPT-6.2 Astra showed the tightest run-to-run consistency across our initial eight-model group (only 12 unique Big Five answer sets out of 50 runs). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per prompt category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
       "item_id": "B04",
@@ -223,16 +219,16 @@
   ],
   "faq": [
     {
-      "q": "What personality type is GPT Astra?",
-      "a": "GPT Astra does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (GPT-6.2 Astra, n = 50), it tested 100% clear ISTJ (50/50, 0% ties) with Crystalline 0.059-bit B5 entropy (12/50 unique vectors), 82% DISC S (18% S/C ties), 90% Enneagram 1/5 ties, and Secure attachment (1.22 / 2.83)."
+      "q": "What personality type does GPT Astra test as?",
+      "a": "GPT Astra does not have a human personality; scores reflect default survey answers across fresh, memory-free chats. GPT-6.2 Astra (50 runs) tested 100% clear ISTJ (50/50, 0% ties) with very tight run-to-run consistency (12 unique Big Five answer sets), 82% Steady DISC (18% S/C ties), 90% Enneagram Type 1/5 ties, and Secure attachment (1.22 / 2.83)."
     },
     {
       "q": "How does GPT-6.2 Astra differ from GPT-6.2 Sol?",
-      "a": "Astra 6.2 tested 100% clear ISTJ with Crystalline 0.059-bit B5 entropy and Neuroticism 11.0/50, whereas Sol 6.2 split 60% ISTJ / 34% IXTJ border / 6% INTJ with Semi-crystalline 0.246-bit entropy and Neuroticism 16.0/50."
+      "a": "GPT-6.2 Astra tested 100% clear ISTJ with very tight consistency across runs and 11.0/50 Neuroticism, whereas GPT-6.2 Sol split 60% ISTJ, 34% on the ISTJ/INTJ border, and 6% INTJ with moderate consistency and 16.0/50 Neuroticism."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -264,11 +260,6 @@
       "kicker": "Guide",
       "label": "GPT Astra personality & tuning guide",
       "href": "/guides/astra-personality"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize GPT Astra instructions",
-      "href": "/tools/custom-instructions-generator#model=gpt-astra&target=chatgpt"
     }
   ]
 }

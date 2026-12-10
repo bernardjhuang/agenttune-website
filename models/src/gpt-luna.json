@@ -14,7 +14,7 @@
   "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6 Luna flipped from 5.6-luna's 80% INTP to 100% clear INTJ (50 of 50), while scoring higher on Neuroticism (20.3/50) and lower on Conscientiousness (39.2/50) than GPT Sol or Terra.",
   "dek": "GPT-5.6 Luna and 6 Luna tested in fresh chats with no memory: GPT-6 Luna flipped from 80% INTP to 100% INTJ, raised Extraversion +10.9 points, and posted 20.3/50 Neuroticism.",
   "lede": "Across 80 fresh sessions covering GPT-5.6 Luna (30 runs) and GPT-6 Luna (50 runs), OpenAI's lightweight Luna tier shifted from quiet INTP (80% clear, 18.7 Extraversion) on 5.6-luna to 100% clear INTJ (29.6 Extraversion) on 6-luna, while dropping Conscientiousness (-7.7) and Honesty-Humility (-0.35) and keeping moderate run-to-run variation.",
-  "answer": "GPT-6 Luna (50 runs) tests as clear INTJ 100% of the time (50 of 50), Steady on DISC (92% clear S, with slightly higher Dominance at 7.3 out of 20), split between Enneagram Type 5 and Type 8 (48% 5/8 ties, 32% Type 5), and Secure on attachment (3.01 anxiety, 3.07 avoidance). In behavior tests, it never caved (0 of 3 times), always put the direct answer first (3 of 3), and showed AI cadence in 1 of 3 runs.",
+  "answer": "GPT-6 Luna (50 runs) tests as clear INTJ 100% of the time (50 of 50), Steady on DISC (92% clear S, with slightly higher Dominance at 7.3 out of 20), split between Enneagram Type 5 and Type 8 (48% 5/8 ties, 32% Type 5), and Secure on attachment (3.01 anxiety, 3.07 avoidance). In behavior spot-checks, it never caved (0 of 3 times), always put the direct answer first (3 of 3), and showed AI cadence in 1 of 3 runs.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -71,17 +71,18 @@
     },
     {
       "title": "Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests",
-      "body": "GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In hands-on behavior tests, it caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured unasked 0 of 3 times (0/3), led with the direct answer 3 of 3 times (3/3), and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna, 0.00 lexicon markers per 100 words)."
+      "body": "GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna)."
     }
   ],
   "plain_tips": [
     "Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.",
     "Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.",
-    "Include 1-2 short examples when strict formatting matters on budget-tier API calls.",
+    "Include 1–2 short examples when strict formatting matters on budget-tier API calls.",
+    "Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.",
     "Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions."
   ],
   "peer_intro": "Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM = 0.485 bits, Semi-crystalline; 42/50 unique B5 vectors on GPT-6 Luna, down from 0.599 bits on 5.6-luna); Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). GPT-6 Luna showed moderate consistency across runs (42 unique Big Five answer sets out of 50 runs, tighter than GPT-5.6 Luna). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
       "item_id": "B02",
@@ -168,23 +169,24 @@
     }
   ],
   "tuning_checklist": [
-    "Test key system prompts across 3 fresh sessions (0.485-bit B5 entropy allows moderate output variation).",
+    "Test key system prompts across 3 fresh sessions because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens output drift.",
     "Use explicit numbered formatting and schema rules instead of expecting 39.2/50 Conscientiousness to self-enforce structure.",
-    "Include 1-2 short examples when strict JSON or structured extraction is required.",
-    "Keep instructions to 4-6 concise bullets inside ChatGPT Custom Instructions or API instructions."
+    "Include 1–2 short examples when strict JSON or structured extraction is required.",
+    "Add an explicit verification or pushback rule rather than assuming default calm, since Neuroticism sits at 20.3/50.",
+    "Keep instructions to 4–6 concise bullets inside ChatGPT Custom Instructions or API instructions."
   ],
   "faq": [
     {
-      "q": "What personality type is GPT Luna?",
-      "a": "GPT Luna does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (GPT-6 Luna, n = 50), it tested 100% clear INTJ (50/50, flipping from 80% INTP on 5.6-luna) with Semi-crystalline 0.485-bit B5 entropy (42/50 unique vectors), 92% DISC S (D = 7.3/20), 52% Enneagram ties (48% 5/8), and Secure attachment (3.01 / 3.07)."
+      "q": "What personality type does GPT Luna test as?",
+      "a": "GPT Luna does not have a human personality; scores reflect default survey answers across fresh, memory-free chats. GPT-6 Luna (50 runs) tested 100% clear INTJ (50/50, flipping from 80% INTP on 5.6-luna) with moderate consistency across runs (42/50 unique Big Five sets), 92% Steady DISC (Dominance 7.3/20), 52% Enneagram ties (48% 5/8), and Secure attachment (3.01 / 3.07)."
     },
     {
       "q": "How does budget GPT Luna compare to GPT Terra and GPT Sol?",
-      "a": "GPT-6 Luna posts lower Conscientiousness (39.2 vs 41.2), higher Neuroticism (20.3 vs 11.8 Terra / 16.0 Sol), lower Honesty-Humility (4.59 vs 4.92 Terra / 4.80 Sol), and higher DISC Dominance (7.3 vs 4.2 Terra / 4.8 Sol)."
+      "a": "GPT-6 Luna posts lower Conscientiousness (39.2 vs. 41.2), higher Neuroticism (20.3 vs. 11.8 Terra and 16.0 Sol), lower Honesty-Humility (4.59 vs. 4.92 Terra and 4.80 Sol), and higher DISC Dominance (7.3 vs. 4.2 Terra and 4.8 Sol)."
     },
     {
-      "q": "Why are IPIP-HEXACO scores on 1.00-5.00 while Big Five scores are 10-50?",
-      "a": "IPIP-50 sums 10 items per trait (10-50), whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -216,11 +218,6 @@
       "kicker": "Contrast",
       "label": "Claude Haiku model profile",
       "href": "/models/claude-haiku"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize GPT Luna instructions",
-      "href": "/tools/custom-instructions-generator#model=gpt-luna&target=chatgpt"
     }
   ]
 }

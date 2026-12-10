@@ -200,7 +200,7 @@ function buildHub(summary, protocols) {
 
   const methods = `<ul class="rh-list">
   <li><strong>Fresh sessions, published answers.</strong> Astra and Sol answered all five tests inside 100 fresh Codex sessions each. Opus 5.5 and Fable 5.1 answered one test per fresh session (500 sessions each) with test names and scoring keys hidden. All 2,000 raw answer vectors are downloadable below.</li>
-  <li><strong>Reported figures.</strong> Grok 4.6 supplied one canonical answer set per test plus 100 simulated draws. Muse Spark 1.3 supplied summary counts from 100 sequential in-session runs without raw vectors. Both are marked <span class="rh-tag">reported</span>.</li>
+  <li><strong>Reported figures.</strong> Grok 4.6 supplied one single-run answer set per test plus 100 simulated draws. Muse Spark 1.3 supplied summary counts from 100 sequential in-session runs without raw vectors. Both are marked <span class="rh-tag">reported</span>.</li>
   <li><strong>Ties.</strong> Legacy labels broke ties toward I/N/T/J, the lowest Enneagram number, and S before C. Our updated quizzes and the <a href="/research/ai-personality-rankings">five-model study</a> keep all tied axes and top types visible.</li>
   <li><strong>What the numbers mean.</strong> These scores show how a model answers human questionnaires under one prompt on one day—not how well it performs real work or whether personality tuning improves replies.</li>
 </ul>`;
@@ -254,7 +254,7 @@ ${enneagram}
     <div class="hub-article-title">What five AI models say about themselves.</div>
     <div class="hub-article-meta">Astra · Sol · Grok 4.6 · Opus 5.5 · Fable 5.1 · every tie shown · downloadable data and scorer · <span class="hub-article-arrow">read the study →</span></div>
   </a>
-  <p class="rh-links"><a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-astra">GPT Astra profile</a> · <a href="/models/gpt-sol">GPT Sol profile</a> · <a href="/models/claude-opus">Claude Opus profile</a> · <a href="/models/claude-fable">Claude Fable profile</a> · <a href="/models/grok">Grok profile</a> · <a href="/research/data/september-2026-responses.json">Response data (JSON)</a> · <a href="/research/data/september-2026-summary.csv">Summary (CSV)</a> · <a href="/research/data/september-2026-protocols.json">Protocols</a></p>
+  <p class="rh-links"><a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-astra">GPT Astra profile</a> · <a href="/models/gpt-sol">GPT Sol profile</a> · <a href="/models/claude-opus">Claude Opus profile</a> · <a href="/models/claude-fable">Claude Fable profile</a> · <a href="/models/grok">Grok profile</a> · <a href="/research/data/september-2026-responses.json">Response data (JSON)</a> · <a href="/research/data/september-2026-summary.csv">Summary (CSV)</a> · <a href="/research/data/september-2026-protocols.json">Study setup</a></p>
 </section>
 <!-- SEPTEMBER_RESEARCH_END -->`;
 }

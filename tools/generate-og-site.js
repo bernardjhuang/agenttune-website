@@ -215,6 +215,8 @@ async function runPool(jobs) {
 function ogRelForHtml(relFile) {
   if (relFile === "about.html") return "og/hubs/about.png";
   if (relFile === "about/bernard-huang.html") return "og/hubs/about-bernard-huang.png";
+  if (relFile === "methods.html") return "og/hubs/methods.png";
+  if (relFile === "agents.html") return "og/hubs/agents.png";
   if (relFile === "research.html") return "og/hubs/research.png";
   if (relFile === "models/index.html") return "og/hubs/models.png";
   if (relFile === "guides/index.html") return "og/hubs/guides.png";
@@ -272,6 +274,8 @@ async function main() {
   const hubs = [
     ["about.html", "og/hubs/about.png", ACCENTS.hub, "About AgentTune & Methodology", "/about", "28 Studies · 25 Models · 68 MIT Templates"],
     ["about/bernard-huang.html", "og/hubs/about-bernard-huang.png", ACCENTS.hub, "Bernard Huang — Creator & Researcher", "/about/bernard-huang", "Independent AI behavioral research, open MIT prompt libraries, and reproducible datasets at AgentTune."],
+    ["methods.html", "og/hubs/methods.png", ACCENTS.research, "Research Methods & Scoring Notes", "/methods", "Fresh Chats · Blind Judging · Open Raw Datasets"],
+    ["agents.html", "og/hubs/agents.png", ACCENTS.tool, "AgentTune for AI Agents", "/agents", "Stateless MCP · SKILL.md · Markdown & JSON"],
     ["research.html", "og/hubs/research.png", ACCENTS.research, "Empirical AI Psychology Archive · 28 Studies", "/research", "10,000+ Psychometric Sheets · Raw Data"],
     ["models/index.html", "og/hubs/models.png", ACCENTS.model, "25-Family AI Personality Atlas · 93 Checkpoints", "/models/", "Big Five · HEXACO · MBTI · Entropy"],
     ["guides/index.html", "og/hubs/guides.png", ACCENTS.guide, "39 Step-by-Step AI Tuning & Setup Guides", "/guides/", "ChatGPT · Claude · Muse · Coding Agents"],

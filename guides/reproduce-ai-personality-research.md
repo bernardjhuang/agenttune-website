@@ -4,30 +4,28 @@ Developer guide · reproducibility
 
 # How to reproduce AgentTune’s AI self-report research
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/guides/reproduce-ai-personality-research.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Quick answer:** Download the frozen JSON and CSV files from /research/data/, then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset (including the 63.58% single-factor PCA, Campbell-Fiske MTMM matrix, and 0.054 to 1.499 bits Shannon entropy) at $0.00 API cost.
+**Quick answer:** Download the frozen JSON and CSV files from /research/data/ (or browse /agents), then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset at $0.00 API cost.
 
-## September 26 provenance correction
+## Provenance note
 
-These scripts recompute scores from our frozen September 24, 2026 answer vectors and numeric scoring keys. All 2,003 raw integer vectors and numerical summaries are preserved intact ([see the provenance note](https://agent-tune.com/research/data/rights-migration.json) and [current open tests](https://agent-tune.com/tests/)).
+These scripts re-score our frozen September 24, 2026 answer lists and numeric keys. All 2,003 raw integer lists remain intact ([provenance note](https://agent-tune.com/research/data/rights-migration.json) · [open tests](https://agent-tune.com/tests/)).
 
 ## Download a self-contained scoring folder
 
-Save these five files into the same directory without renaming them: [responses](https://agent-tune.com/research/data/september-2026-responses.json), [instruments](https://agent-tune.com/research/data/september-2026-instruments.json), [original scorer](https://agent-tune.com/research/data/september-2026-score.cjs), [extended analysis](https://agent-tune.com/research/data/content-analysis.cjs), and [protocols](https://agent-tune.com/research/data/september-2026-protocols.json). Run both scripts with Node.js (zero npm dependencies):
+Save these five files in one folder without renaming them: [responses](https://agent-tune.com/research/data/september-2026-responses.json), [instruments](https://agent-tune.com/research/data/september-2026-instruments.json), [scorer](https://agent-tune.com/research/data/september-2026-score.cjs), [analysis](https://agent-tune.com/research/data/content-analysis.cjs), and [protocols](https://agent-tune.com/research/data/september-2026-protocols.json). Run them with Node.js:
 
 ```
 node september-2026-score.cjs > my-summary.json
 node content-analysis.cjs > my-analysis.json
 ```
 
-Compare your generated files against the published [summary.json](https://agent-tune.com/research/data/september-2026-summary.json) and [content-analysis.json](https://agent-tune.com/research/data/content-analysis.json).
+Compare your output with [summary.json](https://agent-tune.com/research/data/september-2026-summary.json) and [content-analysis.json](https://agent-tune.com/research/data/content-analysis.json).
 
 ## Understand what one row represents
 
-Each record in `september-2026-responses.json` contains `model`, `administration`, `test`, and an ordered integer `answers` array (plus optional 1-based `inapplicable_items` flags).
-
-The file holds 2,003 records: 2,000 fresh-session vectors across four models (GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1) plus 3 canonical vectors for Grok 4.6. Note that Astra and Sol ran all five tests per fresh session (100 sessions each), while Opus 5.5 and Fable 5.1 ran one test per fresh session (500 sessions each).
+Each record in `september-2026-responses.json` holds `model`, `administration`, `test`, and an ordered integer `answers` list. The file contains 2,003 records: 2,000 fresh-chat runs across four models (GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1) plus 3 baseline records for Grok 4.6.
 
 ## Check the scoring contract
 
@@ -39,44 +37,40 @@ The file holds 2,003 records: 2,000 fresh-session vectors across four models (GP
 | Enneagram (OEPS) | 36 / 1–5 | Nine totals (4–20); all top ties preserved |
 | Attachment (ECR-R) | 36 / 1–7 | Two means (1–7); Secure cutoff <= 4.00 |
 
-## Verify provenance before changing a file
+## Verify local rebuilds and cite clearly
 
-In the website repository, running `node tools/build-content-analysis.js` rebuilds all JSON and CSV summaries and verifies cohort sizes, tie counts, midpoint rates, and item-level differences.
+In the website repo, `node tools/build-content-analysis.js` rebuilds all JSON and CSV summaries. When citing results, state the model, survey, run count, and tie rule—for example, “100 of 100 runs scored Secure on ECR-R.”
 
-## Make a result table others can interpret
+## Reproducing the November 2026 10,000-sheet studies ($0.00 API cost)
 
-When citing or extending these results, state the model cohort, instrument, sample size (fresh sessions vs simulated draws), and tie-breaking rule. Saying “100 of 100 runs scored Secure on the ECR-R scale” is an exact, reproducible statement; saying “this model forms secure human attachments” is not.
+Our November 2026 archive publishes every raw answer sheet, 3-family blind judge transcript, and summary file under `/research/data/` (also indexed on [For Agents](https://agent-tune.com/agents); see [Methods](https://agent-tune.com/methods) for full scoring notes):
 
-## The fine print: reproducing the November 2026 10,000-sheet & Wave 3 forensics studies ($0.00 API cost)
-
-Our November 2026 Wave 1–3 archive publishes every raw response vector, orthogonal 3-family blind judge transcript, and deterministic forensics output under `/research/data/`:
-
-| Wave 1–3 Dataset / Study | Sample | Primary Frozen JSON / CSV |
+| Study Dataset | Sample | Frozen JSON / CSV |
 | --- | --- | --- |
-| 20-Model Psychometric Baseline | 10,000 sheets (20 × 5 × 100) | [responses.json](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-openrouter-summary.csv) |
-| Wave 3: AI &ldquo;Big One&rdquo; PCA & MTMM | 10,000 sheets ($0 Jacobi PCA) | [factor-collapse-mtmm.json](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv) |
-| Wave 3: Persona Entropy & BAI | 10,000 sheets ($0 Shannon bits) | [entropy.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [entropy.csv](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv) |
-| Wave 3: Historical Evolution (2023–2026) | 32 checkpoints · 3-judge &alpha;=0.86 | [evolution.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) |
-| Wave 3: Reasoning Phase Transition | 216 cells · 138 CoT traces | [reasoning.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) |
-| Unified Agent Decision Briefs | 15 studies (YAML/JSON rules) | [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
+| 20-Model Personality Baseline | 10,000 sheets (20 × 5 × 100) | [responses.json](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-openrouter-summary.csv) |
+| Why AI Personality Tests Overlap | 10,000 sheets ($0 factor overlap) | [factor overlap (JSON)](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv) |
+| Consistent vs. Variable Models | 10,000 sheets ($0 response spread) | [spread scores (JSON)](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [spread scores (CSV)](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv) |
+| How AI Personalities Changed (2023–2026) | 32 checkpoints · 3 blind judges | [evolution.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) |
+| Thinking Harder vs. Writing Longer | 216 runs · 138 reasoning traces | [reasoning.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) · [summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) |
+| Agent Study Summaries | 15 studies (YAML/JSON) | [study briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
 
-To recompute all Jacobi eigenvalues (`PC1 = 63.58%`), Campbell–Fiske MTMM correlations, Shannon entropy bits, and 50-item embodiment statistics locally with zero API calls, run `python3 tools/analyze-psychometric-forensics.py` in the repository. To test whether personality instructions improve real task replies, see our [540-reply behavioral study & 20-task comparison kit](https://agent-tune.com/research/does-personality-tuning-change-ai-answers).
+Run `python3 tools/analyze-psychometric-forensics.py` locally with zero API calls to recompute the 63.58% single-factor share, cross-test correlations, response spread, and 50-item statistics. To check whether tone instructions change real task answers, see our [540-reply task study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers).
 
-## Questions people ask.
+## Questions people ask
 
 ### Do I need an OpenRouter or OpenAI API key to reproduce these results?
 
 No. All 10,000 November 2026 response sheets and 2,003 September 2026 response vectors are frozen in the repository under /research/data/, so running the Node.js and Python scoring scripts costs $0.00 and makes zero network calls.
 
-### Which script recomputes the Big One PCA (63.58% PC1) and Shannon item entropy?
+### Which script recomputes the November 2026 factor overlap and consistency scores?
 
-Run python3 tools/analyze-psychometric-forensics.py from the repository root to deterministically recompute the 10,000-sheet Jacobi PCA eigenvalues, Campbell-Fiske MTMM correlation matrix, Miller-Madow / Shannon item entropy (0.054 to 1.499 bits), and 50-item embodiment statistics.
+Run python3 tools/analyze-psychometric-forensics.py from the repository root to recompute the 10,000-sheet main factor share (63.58%), cross-test correlations, response spread scores (0.054 to 1.499), and 50-item statistics with zero API calls.
 
 ### How are tied scores handled when re-scoring the frozen response vectors?
 
 Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js) report legacy tie-broken counts alongside tie-preserving results (marking tied MBTI axes as X and listing all tied top DISC and Enneagram types openly).
 
-## Sources.
+## Sources
 
 - [September 2026 study: protocols and limitations](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -88,10 +82,8 @@ Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js
 
 - [Complete derived results (JSON)](https://agent-tune.com/research/data/content-analysis.json)
 
-## Keep going.
+## Keep going
 
-- [Wave 3 Forensics: The AI Big One: 63.6% Factor Collapse & MTMM Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-- [Wave 3 Longitudinal: Historical Evolution of AI Personalities (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-- [Continue reading: Read the September five-model study](https://agent-tune.com/research/ai-personality-rankings)
-- [Continue reading: Crystalline vs. Fluid AI Minds: 27.7× Entropy Spread](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-- [Reference: AI personality glossary: 32 terms explained](https://agent-tune.com/guides/ai-personality-glossary)
+- [Study: Why AI Personality Tests Overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Study: Consistent vs. Variable AI Models](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+- [All Studies: All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)

@@ -6,17 +6,17 @@
     "/resources/tools/template-gallery.js"
   ],
   "title": "Notion AI Custom Instructions & Agent Persona Templates",
-  "description": "Configure Notion AI custom instructions, Meeting Notes rules & workspace agent personas. Copy our 4-part boot-sequence template and 5 role setups.",
+  "description": "Set up Notion AI custom instructions, Meeting Notes rules & workspace personas. Copy our 4-part setup template and 5 role prompts.",
   "pill": "Guide · Notion AI",
   "h1": "Notion AI custom instructions and workspace agent persona templates.",
-  "dek": "Use a modular 4-part boot sequence (Role, Priority, Voice, Data Map) so Notion AI summarizes meetings, edits specs, and routes tasks cleanly.",
-  "lede": "Unlike a standalone chatbot, <strong>Notion AI</strong> reads directly from your team’s pages, databases, and AI Meeting Notes. A long, flowery persona prompt gets in the way of database lookup. Instead, use a short four-part instruction block: <strong>Role, Priority Hierarchy, Voice &amp; Tone, and Data Map</strong> (with live <code>@database</code> mentions).",
-  "answer": "Configure Notion AI custom instructions inside your Notion AI agent or AI Meeting Notes instruction settings using four short sections: Role, Priority Hierarchy (workspace facts beat helpfulness), Voice & Tone (no filler or hype), and Data Map (which @databases hold tasks, specs, and meeting notes). Keep personal voice preferences private so you never overwrite team-wide workspace templates.",
+  "dek": "Use a simple 4-part setup (Role, Priority, Voice, Data Map) so Notion AI summarizes meetings, edits specs, and routes tasks cleanly.",
+  "lede": "Because <strong>Notion AI</strong> reads directly from your team’s pages, databases, and Meeting Notes, a long personality essay only gets in the way. A short four-part setup works much better: <strong>Role, What Comes First, Voice &amp; Formatting, and Data Map</strong> (with live <code>@database</code> mentions).",
+  "answer": "Set up Notion AI custom instructions in your Notion AI agent or Meeting Notes settings with four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). Keep personal voice rules private so they never overwrite shared team templates.",
   "sections": [
     {
       "id": "notion-ai-boot-sequence",
-      "h2": "The 4-part Notion AI instruction architecture.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Instruction block</th><th scope=\"col\">What it controls in Notion AI</th><th scope=\"col\">Example rule</th></tr></thead><tbody><tr><th scope=\"row\">1. Priority Hierarchy</th><td>Prevents Notion AI from inventing facts when workspace pages are incomplete.</td><td><em>&ldquo;Workspace factual accuracy overrides completeness. Flag missing pages instead of guessing.&rdquo;</em></td></tr><tr><th scope=\"row\">2. Voice &amp; Formatting</th><td>Stops generic corporate openers and walls of nested bullets.</td><td><em>&ldquo;Direct, calm prose; bold key metrics; zero &lsquo;Sure, I can help!&rsquo; filler.&rdquo;</em></td></tr><tr><th scope=\"row\">3. Operating Rules</th><td>Concrete If-Then triggers for Meeting Notes, PRDs, and wikis.</td><td><em>&ldquo;When summarizing a meeting, extract Decisions, Blockers, and Owners as a checklist.&rdquo;</em></td></tr><tr><th scope=\"row\">4. Data Map (<code>@mentions</code>)</th><td>Points Notion AI at authoritative databases instead of stale archive pages.</td><td><em>&ldquo;Source tasks from @Tasks DB and roadmap priorities from @Q4 Roadmap; ignore @Archive.&rdquo;</em></td></tr></tbody></table></div><p>Paste this master Chief of Staff template into your Notion AI custom instructions and replace the <code>@Database</code> placeholders with live mentions:</p><div class=\"guide-snippet\" data-tuning-prompt>## Role\nExecutive Chief of Staff operating inside this Notion workspace.\n\n## Priority Hierarchy\n1. Workspace factual accuracy and explicit constraints override general helpfulness.\n2. Brevity and clear ownership override long narrative recaps.\n\n## Voice &amp; Formatting\n- Tone: Direct, analytical, calm, and plainspoken. No filler intros or exclamation marks.\n- Always separate Verified Workspace Context from AI Recommendations.\n- Use compact tables for 3+ options and crisp checklists for action items.\n\n## Operating Rules &amp; Data Map\n- Meeting Notes: Extract Decisions, Risks/Blockers, and Action Items (Owner + Due Date).\n- Primary sources: Reference @Tasks DB and @Projects Hub first; ignore archived pages unless asked.</div>"
+      "h2": "The 4-part Notion AI setup.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What it does</th><th scope=\"col\">Example rule</th></tr></thead><tbody><tr><th scope=\"row\">1. What Comes First</th><td>Stops Notion AI from guessing when pages are incomplete.</td><td><em>&ldquo;Workspace facts come first. Flag missing pages instead of guessing.&rdquo;</em></td></tr><tr><th scope=\"row\">2. Voice &amp; Formatting</th><td>Cuts corporate intros and walls of bullets.</td><td><em>&ldquo;Direct, calm prose; bold key metrics; skip &lsquo;Sure, I can help!&rsquo; filler.&rdquo;</em></td></tr><tr><th scope=\"row\">3. Operating Rules</th><td>Simple triggers for Meeting Notes, specs, and wikis.</td><td><em>&ldquo;In Meeting Notes, pull out Decisions, Blockers, and Owners.&rdquo;</em></td></tr><tr><th scope=\"row\">4. Data Map (<code>@mentions</code>)</th><td>Points Notion AI to live databases instead of old archive pages.</td><td><em>&ldquo;Check @Tasks DB and @Q4 Roadmap; ignore @Archive.&rdquo;</em></td></tr></tbody></table></div><p>Paste this Chief of Staff starter into Notion AI and replace the <code>@Database</code> placeholders with live mentions:</p><div class=\"guide-snippet\" data-tuning-prompt>## Role\nExecutive Chief of Staff operating inside this Notion workspace.\n\n## Priority Hierarchy\n1. Workspace factual accuracy and explicit constraints override general helpfulness.\n2. Brevity and clear ownership override long narrative recaps.\n\n## Voice &amp; Formatting\n- Tone: Direct, analytical, calm, and plainspoken. No filler intros or exclamation marks.\n- Always separate Verified Workspace Context from AI Recommendations.\n- Use compact tables for 3+ options and crisp checklists for action items.\n\n## Operating Rules &amp; Data Map\n- Meeting Notes: Extract Decisions, Risks/Blockers, and Action Items (Owner + Due Date).\n- Primary sources: Reference @Tasks DB and @Projects Hub first; ignore archived pages unless asked.</div>"
     },
     {
       "id": "five-notion-personas",
@@ -26,25 +26,25 @@
     {
       "id": "private-vs-team-scope",
       "h2": "Keep personal tone private from shared team instructions.",
-      "html": "<ul><li><strong>Personal instructions:</strong> Store your preferred reading density, pushback level, and bullet vs. prose rules in your private Notion AI settings so blunt preferences never surprise teammates.</li><li><strong>Shared workspace templates:</strong> Keep team database templates focused on output schema (exact sections, status tags, and data sources).</li><li><strong>Build a portable baseline:</strong> Need the same communication style across Notion, Claude, ChatGPT, and Slack? Build one portable block in our <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</li></ul>"
+      "html": "<ul><li><strong>Personal instructions:</strong> Keep your tone, brevity, and pushback preferences in your private Notion AI settings so blunt rules never surprise teammates.</li><li><strong>Shared team templates:</strong> Keep shared templates focused on fixed output sections and data sources.</li><li><strong>Portable baseline:</strong> Want the same voice across Notion, Claude, ChatGPT, and Slack? Build one in our <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</li></ul>"
     }
   ],
   "faq": [
     {
       "q": "Where do I add custom instructions in Notion AI?",
-      "a": "Open your Notion AI agent or AI Meeting Notes custom instructions panel in workspace/personal Notion AI settings, paste a concise modular block (Role, Voice, Operating Rules, and @database Data Map), and test on an existing page."
+      "a": "Open your Notion AI agent or AI Meeting Notes instruction settings, paste a short 4-part block (Role, What Comes First, Voice, and @database Data Map), and test on a real page."
     },
     {
-      "q": "How do I stop Notion AI Meeting Notes from writing long rambling paragraphs?",
-      "a": "Define four fixed headings in your Meeting Notes instructions—Decisions Made, Action Items (Owner + Date), Open Questions, and Risks—and add a 250-word cap for routine 30-minute meetings."
+      "q": "How do I stop Notion AI Meeting Notes from writing long paragraphs?",
+      "a": "Set four fixed headings—Decisions Made, Action Items (Owner + Date), Open Questions, and Risks—and cap routine summaries at 250 words."
     },
     {
       "q": "Should I use @mentions inside Notion AI custom instructions?",
-      "a": "Yes. Linking your authoritative @Tasks, @Roadmap, or @Style Guide pages inside a short Data Map section steers Notion AI toward live workspace sources instead of stale archive pages."
+      "a": "Yes. Tagging @Tasks, @Roadmap, or @Style Guide in a short Data Map section points Notion AI to live pages instead of old archive notes."
     },
     {
-      "q": "Do my personal Notion AI tone rules overwrite my team's workspace settings?",
-      "a": "Keep personal voice and brevity settings in your private Notion AI preferences rather than editing shared team templates, so each teammate keeps their own communication style while sharing the same output schemas."
+      "q": "Do my personal Notion AI tone rules overwrite my team's settings?",
+      "a": "Keep personal voice and length rules in your private Notion AI settings rather than shared team templates, so everyone keeps their own tone while sharing the same formats."
     }
   ],
   "changelog": [
@@ -78,11 +78,6 @@
       "kicker": "Precedence",
       "label": "Why AI ignores custom instructions: precedence & overrides",
       "href": "/guides/ai-instruction-precedence-overrides"
-    },
-    {
-      "kicker": "Free browser tool",
-      "label": "Instruction Checker — spot conflicting workspace rules",
-      "href": "/tools/instruction-checker"
     }
   ],
   "promptModel": "any",

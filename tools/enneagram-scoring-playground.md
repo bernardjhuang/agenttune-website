@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Test how our open-source 36-item Enneagram scorer calculates nine type totals and preserves exact ties. To take the actual quiz, visit /tests/enneagram.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · [How we tested](https://agent-tune.com/methods)
 
 ## Enter or import demo values
 
@@ -61,11 +61,11 @@ Clear this tool’s text and history
 - Inspect the nine type totals (4 to 20) and see how tied top scores are preserved without forcing a winner.
 - Copy the JSON output or download the MIT-licensed JavaScript scorer and React TypeScript starter below.
 
-## A concrete example
+## Example
 
 Thirty-six answers of 3 produce nine equal totals of 12—a nine-way tie that legacy scorers hid by picking Type 1.
 
-## Questions and limits
+## Questions
 
 ### Does this playground include OEPS questions?
 
@@ -79,14 +79,10 @@ Each of the nine types sums four 1–5 items (score range 4–20). Whenever two 
 
 Yes. The scoring engine and React TypeScript starter are MIT-licensed.
 
-## Go further
+## Keep going
 
-[Build the React and TypeScript Enneagram starter](https://agent-tune.com/guides/enneagram-test-react-typescript) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings). See also [Open Psychometrics: OEPS development](https://openpsychometrics.org/tests/OEPS/development/).
+[Build the React and TypeScript Enneagram starter](https://agent-tune.com/guides/enneagram-test-react-typescript) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents). See also [Open Psychometrics: OEPS development](https://openpsychometrics.org/tests/OEPS/development/).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-
-## The fine print: research notes & developer API
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

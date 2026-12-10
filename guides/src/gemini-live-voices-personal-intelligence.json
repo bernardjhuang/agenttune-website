@@ -6,9 +6,9 @@
   "description": "Compare every Google Gemini Live voice (female, male, and British accents), switch voices on iOS/Android, and fix the bug where Live ignores saved rules.",
   "pill": "Guide & Picker · Gemini Live",
   "h1": "Google Gemini Live voices: full voice list, setup, and sync fix.",
-  "dek": "Compare female, male, and British voices in Gemini Live, switch voices in 3 taps, and fix the bug where Live ignores Personal Intelligence rules.",
-  "lede": "Google Gemini lets you pick a spoken voice across Gemini Live and text-chat Listen playback, while grouping persistent rules and memory under <strong>Settings &amp; help → Personal Intelligence</strong>. Below is the complete voice comparison, an interactive voice filter, and the 10-second fix when Gemini Live ignores your saved instructions.",
-  "answer": "Open the Gemini app → Profile → Settings → Gemini's voice (or the three-dot menu inside an active Live call) to pick from 10 voices spanning female, male, and British registers. Save permanent brevity and tone rules under Settings & help → Personal Intelligence → Instructions for Gemini.",
+  "dek": "Compare female, male, and British voices in Gemini Live, switch voices in 3 taps, and fix the bug where Live ignores your saved rules.",
+  "lede": "Google Gemini lets you pick a voice for Gemini Live and Listen playback while saving your preferences under <strong>Settings &amp; help → Personal Intelligence</strong>. Here is the full voice list, an interactive filter, and a 10-second fix when Live ignores your saved rules.",
+  "answer": "Open the Gemini app → Profile → Settings → Gemini's voice (or tap the three-dot menu during a Live call) to pick from 10 voices across female, male, and British styles. Save tone and length rules under Settings & help → Personal Intelligence → Instructions for Gemini.",
   "scripts": [
     "/resources/tools/ai-voice-picker.js"
   ],
@@ -16,35 +16,35 @@
     {
       "id": "gemini-live-voice-list",
       "h2": "All Google Gemini Live voices (female, male, British & refreshed).",
-      "html": "<p>Google shifted Gemini’s voice picker from a horizontal carousel to a vertical list and replaced earlier names like <em>Lyra</em> and <em>Nova</em> with refreshed options such as <strong>Flare</strong> and <strong>Glow</strong> depending on app version and region:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Voice</th><th scope=\"col\">Register &amp; cadence</th><th scope=\"col\">Best paired with</th></tr></thead><tbody><tr><th scope=\"row\">Ursa</th><td>Female · Engaged, mid-range</td><td>Balanced everyday assistant conversations</td></tr><tr><th scope=\"row\">Vega</th><td>Female · Bright, higher-pitched</td><td>Crisp factual Q&amp;A and quick lookups</td></tr><tr><th scope=\"row\">Capella</th><td>Female · British accent, serene</td><td>Reading summaries, study sessions, and calm critique</td></tr><tr><th scope=\"row\">Eclipse</th><td>Female · Energetic, mid-range</td><td>Brainstorming and active coaching</td></tr><tr><th scope=\"row\">Dipper / Pegasus</th><td>Male · Engaged, deeper</td><td>Structured work planning and steady walkthroughs</td></tr><tr><th scope=\"row\">Orbit / Orion</th><td>Male · Energetic or bright, deeper</td><td>Technical explanations and high-momentum ideation</td></tr><tr><th scope=\"row\">Flare / Glow</th><td>Female · Refreshed lineup</td><td>Updated lively (Flare) and calm (Glow) replacements for Lyra/Nova</td></tr></tbody></table></div><p><strong>How to switch:</strong> Open the Gemini app → tap your <strong>Profile icon → Settings → Gemini’s voice</strong> (or tap the three-dot menu mid-call in Gemini Live). <em>Android tip:</em> if a newly picked voice reverts, toggle to another voice and back or clear the Gemini app cache to force an account sync.</p>"
+      "html": "<p>Google moved Gemini’s voice picker to a vertical list and updated older names like <em>Lyra</em> and <em>Nova</em> to newer options like <strong>Flare</strong> and <strong>Glow</strong> depending on your app version:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Voice</th><th scope=\"col\">Style &amp; tone</th><th scope=\"col\">Best for</th></tr></thead><tbody><tr><th scope=\"row\">Ursa</th><td>Female · Engaged, mid-range</td><td>Balanced everyday chats</td></tr><tr><th scope=\"row\">Vega</th><td>Female · Bright, higher-pitched</td><td>Crisp Q&amp;A and quick lookups</td></tr><tr><th scope=\"row\">Capella</th><td>Female · British accent, calm</td><td>Reading summaries, studying, and review</td></tr><tr><th scope=\"row\">Eclipse</th><td>Female · Energetic, mid-range</td><td>Brainstorming and active coaching</td></tr><tr><th scope=\"row\">Dipper / Pegasus</th><td>Male · Engaged, deeper</td><td>Structured planning and walkthroughs</td></tr><tr><th scope=\"row\">Orbit / Orion</th><td>Male · Energetic or bright, deeper</td><td>Technical explanations and fast ideation</td></tr><tr><th scope=\"row\">Flare / Glow</th><td>Female · Refreshed lineup</td><td>Lively (Flare) and calm (Glow) replacements for Lyra/Nova</td></tr></tbody></table></div><p><strong>How to switch:</strong> Open the Gemini app → <strong>Profile → Settings → Gemini’s voice</strong> (or use the three-dot menu mid-call). <em>Android tip:</em> if a new voice flips back, switch to another voice and back or clear the Gemini app cache.</p>"
     },
     {
       "id": "interactive-gemini-voice-picker",
       "h2": "Filter Gemini Live voices & build a spoken-tone prompt.",
-      "html": "<p>Filter Gemini’s voice lineup by register or accent and copy a short Personal Intelligence block so Live stops giving long spoken monologues:</p><div class=\"at-widget\" id=\"at-voice-picker\" data-platform=\"gemini\" role=\"region\" aria-label=\"Interactive Gemini Live Voice Filter\"><p class=\"tools-help\">Loading interactive Gemini voice filter…</p></div><noscript><p>Enable JavaScript to filter voices interactively, or copy the spoken-cadence rules below.</p></noscript>"
+      "html": "<p>Filter Gemini’s voices by style or accent and copy a short rule block so Live stops giving long spoken monologues:</p><div class=\"at-widget\" id=\"at-voice-picker\" data-platform=\"gemini\" role=\"region\" aria-label=\"Interactive Gemini Live Voice Filter\"><p class=\"tools-help\">Loading interactive Gemini voice filter…</p></div><noscript><p>Enable JavaScript to filter voices interactively, or copy the spoken-length rules below.</p></noscript>"
     },
     {
       "id": "gemini-live-sync-fix",
       "h2": "Fix: why Gemini Live ignores saved Personal Intelligence rules.",
-      "html": "<p>Many users add rules under <strong>Settings &amp; help → Personal Intelligence → Instructions for Gemini</strong> (formerly <em>Saved info</em>) and see them work in text chats—only for <strong>Gemini Live</strong> to revert to chatty, verbose answers.</p><p><strong>Why it happens:</strong> Gemini Live runs low-latency streaming sessions that sometimes skip hydrating background Personal Intelligence entries on a cold start.</p><p><strong>The 10-second fix:</strong> Add a spoken-length rule in Instructions for Gemini (<em>&ldquo;Keep spoken replies to 2–4 natural sentences and lead with the direct takeaway&rdquo;</em>), then before tapping Live, send this one message in text chat:</p><div class=\"guide-snippet\">What instructions have I saved under Personal Intelligence? List them in two short lines and follow them when I switch to Live mode now.</div><p>Once Gemini echoes your rules back into the thread, tap <strong>Gemini Live</strong>—the voice session inherits the active conversation window immediately.</p>"
+      "html": "<p>Many users add rules under <strong>Settings &amp; help → Personal Intelligence → Instructions for Gemini</strong> (formerly <em>Saved info</em>) and see them work in text chat—only for <strong>Gemini Live</strong> to revert to chatty answers.</p><p><strong>Why it happens:</strong> Live calls optimize for fast audio replies and sometimes skip loading your saved Personal Intelligence rules on a fresh start.</p><p><strong>The 10-second fix:</strong> Add a spoken-length rule in Instructions for Gemini (<em>&ldquo;Keep spoken replies to 2–4 natural sentences and lead with the takeaway&rdquo;</em>), then before tapping Live, send this message in text chat:</p><div class=\"guide-snippet\">What instructions have I saved under Personal Intelligence? List them in two short lines and follow them when I switch to Live mode now.</div><p>Once Gemini repeats your rules back, tap <strong>Gemini Live</strong>—the voice call picks up the active chat right away.</p>"
     }
   ],
   "faq": [
     {
       "q": "How do I change Google Gemini's voice on Android or iOS?",
-      "a": "Open the Gemini app, tap your profile picture → Settings → Gemini's voice, preview the options (female, male, and British Capella), and select one. You can also switch mid-call via the three-dot menu inside Gemini Live."
+      "a": "Open the Gemini app, tap your profile picture → Settings → Gemini's voice, preview the choices, and pick one. You can also switch mid-call via the three-dot menu in Gemini Live."
     },
     {
       "q": "Where did Gemini 'Saved info' move?",
-      "a": "Google groups Saved info and chat Memory under Settings & help → Personal Intelligence, with separate toggles for Instructions for Gemini (manual rules) and Memory (facts learned from chats). Work, school, and supervised accounts may restrict these toggles."
+      "a": "Google groups Saved info and Memory under Settings & help → Personal Intelligence, with separate toggles for Instructions for Gemini (your rules) and Memory (facts learned from chats). Work or school accounts may restrict these toggles."
     },
     {
       "q": "Which Gemini voice has a British accent?",
-      "a": "Capella offers a calm British accent in Gemini's core lineup, alongside expanded regional accents rolling out in newer Gemini app updates."
+      "a": "Capella offers a calm British accent in Gemini's main lineup, with more regional accents rolling out in newer app updates."
     },
     {
       "q": "How do I make Gemini Live stop talking so much?",
-      "a": "Save a spoken-length rule ('Keep spoken answers to 2–4 sentences and lead with the takeaway') under Personal Intelligence → Instructions for Gemini, and seed the text thread before tapping Live if it forgets."
+      "a": "Save a spoken-length rule ('Keep spoken answers to 2–4 sentences and lead with the takeaway') under Personal Intelligence → Instructions for Gemini, and nudge the text chat before tapping Live if it forgets."
     }
   ],
   "changelog": [
@@ -86,11 +86,6 @@
       "kicker": "Claude Voice",
       "label": "Claude Voice Mode: all 5 voices & how to switch",
       "href": "/guides/claude-voice-mode-voices"
-    },
-    {
-      "kicker": "ChatGPT Voice",
-      "label": "ChatGPT Voice Mode: all 9 voices & tone setup",
-      "href": "/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices"
     }
   ],
   "promptModel": "any",

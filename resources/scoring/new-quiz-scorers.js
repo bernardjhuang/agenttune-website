@@ -751,7 +751,7 @@
     },
     {
       id: 'pb-05',
-      prompt: 'Optional 85/15 bounded voice flavor (85% clean analytical rules, max 15% dry voice — avoids Roleplay Tax):',
+      prompt: 'Optional 85/15 bounded voice flavor (85% clean analytical rules, max 15% dry voice — avoids the roleplay penalty):',
       options: [
         { id: 'plain', label: 'None — plain, clean neutral prose (recommended default)', rule: '- **Plain voice:** Keep wording crisp and natural with zero character roleplay.' },
         { id: 'tars', label: 'TARS Orbital Deadpan — high honesty, bone-dry understatement, mission-control brevity', rule: '- **85/15 TARS cadence:** Keep 85%+ of output plain factual analysis; allow brief dry understatement without theatrical sci-fi LARP.' },
@@ -870,9 +870,9 @@
     },
     {
       id: 'sc-05',
-      topic: 'The AI Roleplay Tax (85/15 Rule)',
+      topic: 'The Character Roleplay Penalty (85/15 Rule)',
       studyUrl: '/research/ai-roleplay-tax-fictional-character-prompts',
-      studyLabel: 'The AI Roleplay Tax (300 Replies)',
+      studyLabel: 'Character Roleplay Study (300 Replies)',
       prompt: 'What happened when models were prompted with naive 100% fictional character roleplay vs. a calibrated 85/15 voice prompt?',
       options: [
         { id: 'a', label: '100% roleplay boosted correctness because characters stay focused in persona.' },

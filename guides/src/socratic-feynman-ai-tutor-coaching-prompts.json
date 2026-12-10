@@ -4,11 +4,11 @@
   "updated": "2026-12-03",
   "title": "Socratic & Feynman AI Tutor Prompts: 14 Coaching Templates",
   "h1": "Socratic, Feynman & differential-diagnosis AI coaching prompts.",
-  "dek": "Turn ChatGPT, Claude Projects, Gemini Gems & Meta Muse from passive answer-dispensers into active tutors, Socratic sparring partners, and sharp debuggers.",
+  "dek": "Turn ChatGPT, Claude Projects, Gemini Gems & Meta Muse into active tutors, sparring partners, and sharp debuggers.",
   "description": "14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.",
   "pill": "Templates · Coaching & Learning Modes",
-  "lede": "Ask a default AI how backpropagation or React reconciliation works, and it prints a polished 600-word summary. You nod, close the tab—and realize two hours later you still can’t explain it from scratch. Real learning needs calibrated friction: one everyday analogy before the math, one diagnostic question before the solution, and a one-word escape hatch (<code>BLUF</code> or <code>URGENT</code>) when you just need an instant answer.",
-  "answer": "Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it never interferes with urgent work chats, and always include a keyword escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').",
+  "lede": "Ask a default AI how something works and it prints a polished essay you forget an hour later. Real learning needs gentle friction: one everyday analogy before the math, one question before the answer, and a quick escape word (<code>BLUF</code> or <code>URGENT</code>) when you just need help fast.",
+  "answer": "Put your Socratic or Feynman prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it stays out of urgent work chats, and add an escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').",
   "scripts": [
     "/resources/tools/alignment-archetype-quiz.js",
     "/resources/tools/template-gallery.js"
@@ -22,7 +22,7 @@
     {
       "id": "dedicated-coaching-room-setup",
       "h2": "How to set up a dedicated Coaching Room (without slowing down normal chats).",
-      "html": "<span id=\"the-answer-dispenser-trap\"></span><p>Never paste a Socratic tutor into global account settings—isolate it inside a 60-second workspace so everyday lookups stay fast:</p><ol><li><strong>Claude Projects / ChatGPT Projects:</strong> Create a Project titled <em>\"Feynman Study Room\"</em> or <em>\"Interview Sparring,\"</em> paste Template #1, #2, or #10 into Project Instructions, and upload your PDFs or lecture notes.</li><li><strong>Google Gemini Gems:</strong> Save Template #3 (tested 100% accuracy Feynman 85/15) or Template #6 (Language Coach) as a pinned Gem.</li><li><strong>Meta Muse or Local Ollama:</strong> Use <a href=\"/resources/characters/feynman-whimsical-tutor.md\" download>feynman-whimsical-tutor.md</a> inside a dedicated study workspace.</li></ol>"
+      "html": "<span id=\"the-answer-dispenser-trap\"></span><p>Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead (<a href=\"/methods\">see how we tested the Feynman prompt</a>):</p><ol><li><strong>Claude / ChatGPT Projects:</strong> Make a Project called <em>\"Study Room\"</em> and paste Template #1, #2, or #10.</li><li><strong>Gemini Gems:</strong> Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.</li><li><strong>Meta Muse or Ollama:</strong> Use <a href=\"/resources/characters/feynman-whimsical-tutor.md\" download>feynman-whimsical-tutor.md</a> in a dedicated workspace.</li></ol>"
     },
     {
       "id": "interactive-coaching-matcher",
@@ -33,16 +33,16 @@
   "faq": [
     {
       "q": "Should Socratic mode apply to urgent coding fixes?",
-      "a": "No—put an explicit escape hatch in your Socratic rule ('If I start with BLUF or URGENT, skip questions and give the direct fix'). Otherwise Socratic coaching gets frustrating during outages."
+      "a": "No—add an escape hatch ('If I start with BLUF or URGENT, skip questions and give the direct fix') so urgent work stays fast."
     },
     {
-      "q": "Where do these tutoring prompts fit best?",
-      "a": "Claude Projects, ChatGPT Projects, and Gemini Gems are ideal because you can keep strict answer-first rules in global preferences while isolating Socratic/Feynman prompts inside a dedicated Study room."
+      "q": "Where do these tutoring prompts work best?",
+      "a": "Claude Projects, ChatGPT Projects, and Gemini Gems let you keep Socratic coaching in a dedicated study room without slowing down normal chats."
     }
   ],
   "sources": [
     {
-      "label": "The Roleplay Tax Study (Tested Feynman Whimsy vs Baseline)",
+      "label": "The Hidden Accuracy Cost of Roleplay (Feynman vs. Baseline)",
       "href": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
     },
     {
@@ -65,11 +65,6 @@
       "kicker": "Claude Projects",
       "label": "How to change Claude's personality & Project templates",
       "href": "/guides/claude-personality"
-    },
-    {
-      "kicker": "NotebookLM",
-      "label": "NotebookLM custom instructions & Audio Overview prompts",
-      "href": "/guides/notebooklm-custom-instructions-audio-overview"
     }
   ]
 }

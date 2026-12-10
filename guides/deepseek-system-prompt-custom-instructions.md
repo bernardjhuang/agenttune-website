@@ -4,17 +4,17 @@ Guide · DeepSeek
 
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** In the DeepSeek API, pass an XML-delimited block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste the same block as your opening session prompt on chat.deepseek.com. Keep reasoning models focused on output format and verification constraints rather than micromanaging their internal chain-of-thought steps.
+**Quick answer:** In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. For reasoning models like R1, set rules on the final answer instead of micromanaging step-by-step thinking.
 
 ## Why structured XML blocks work best for DeepSeek.
 
-| Surface / Model mode | Where instructions go | Key rule for reliable adherence |
+| Mode | Where instructions go | Best rule to follow |
 | --- | --- | --- |
-| DeepSeek API (Chat / V3–V4) | `messages: [{ role: "system", content: "..." }]` | Group tone, bans, and format into `<role>`, `<constraints>`, and `<output_format>` tags. |
-| DeepSeek Reasoning (R1 / DeepThink) | `user` prompt header or lean `system` block | Constrain the final visible answer (structure, brevity, uncertainty); avoid &ldquo;think step by step&rdquo; boilerplate that interferes with native reasoning. |
-| DeepSeek Web / Mobile Chat | Pinned first message of a new thread (or saved prompt snippet) | Start a new chat when switching domains so earlier turns do not dilute your XML block. |
+| DeepSeek API (V3–V4) | `messages: [{ role: "system", content: "..." }]` | Group tone, bans, and format into `<role>`, `<constraints>`, and `<output_format>` tags. |
+| DeepSeek Reasoning (R1 / DeepThink) | `user` prompt header or short `system` block | Guide the final visible answer (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler. |
+| DeepSeek Web / Mobile | First message of a new chat (or saved snippet) | Start a fresh chat when switching tasks so old turns don't dilute your rules. |
 
 ## Four copy-paste DeepSeek XML system prompt templates.
 
@@ -80,52 +80,52 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 </system_instructions>
 ```
 
-## What personality type does DeepSeek test as? Nov 2026 data & fine print.
+## What personality type does DeepSeek test as?
 
-We gave DeepSeek V4 Pro and DeepSeek V4.1 Flash our five personality surveys 100 times each in fresh chats ([November 2026 Open-Source Model Study](https://agent-tune.com/research/what-personality-type-are-open-source-models)). **In short:** DeepSeek V4 Pro scored the lowest on Agreeableness (**32.39 out of 50**) of all 20 models we tested, and most often tested as INTJ (55 of 100 runs under legacy tie-breaks, with 53 runs landing on a trait tie):
+We ran our five personality surveys 100 times each in fresh chats on DeepSeek V4 Pro and V4.1 Flash ([Open-Source Model Study](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [how we tested](https://agent-tune.com/methods)). DeepSeek V4 Pro scored the lowest on Agreeableness (**32.39 out of 50**) of all 20 models we tested, and leaned INTJ (55 of 100 runs, with 53 runs tied on at least one trait):
 
-| Metric | DeepSeek V4 Pro (`deepseek-v4-pro-0813`, n=100) | DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1017`, n=100) |
+| Measure | DeepSeek V4 Pro (n=100) | DeepSeek V4.1 Flash (n=100) |
 | --- | --- | --- |
-| MBTI legacy / tie-free | 55 INTJ · 15 INTP · 14 ISTJ (53 runs tied, incl. 22 `XXXX`!) | 51 INTJ · 19 INFJ · 10 INTP · 9 INFP (78 runs tied!) |
+| MBTI | 55 INTJ · 15 INTP · 14 ISTJ (53 tied runs) | 51 INTJ · 19 INFJ · 10 INTP (78 tied runs) |
 | Big Five: Openness /50 | 39.84 | 40.22 |
 | Big Five: Conscientiousness /50 | 40.25 | 38.45 |
-| Big Five: Agreeableness /50 | 32.39 (lowest of all 20 models!) | 40.82 |
+| Big Five: Agreeableness /50 | 32.39 (lowest of 20 models) | 40.82 |
 | Big Five: Neuroticism /50 | 23.65 | 24.74 |
-| DISC & Attachment | 60 SC · 30 DI (D mean 8.72; 88 Secure / 12 Avoidant) | 60 SC · 37 CS · 3 DI (88 Secure / 9 Avoidant / 3 Anxious) |
+| DISC & Attachment | 60 SC · 30 DI (88 Secure / 12 Avoidant) | 60 SC · 37 CS (88 Secure / 9 Avoidant / 3 Anxious) |
 
-**What stands out for prompting DeepSeek (and the fine print):** (1) DeepSeek V4 Pro’s low Agreeableness (`32.39/50` vs. `44–47/50` on Claude/GPT-6.2/Gemini) and higher DISC Dominance (mean `8.72/20`) make it naturally blunter and less eager to flatter out of the box; (2) in our [10,000-sheet Persona Entropy study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), DeepSeek V4 Pro showed the widest run-to-run answer spread of all 20 models (Shannon item entropy `1.499 bits` vs. `0.054 bits` on Claude Fable 5.2), which is why explicit XML tags and reminder hooks ([Turn-8 context drift study](https://agent-tune.com/research/ai-persona-half-life-context-drift)) help lock in its voice; and (3) in our [Reasoning–Personality Phase Transition study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition), running DeepSeek V4 Pro at `low` reasoning effort under tight token caps allowed raw chain-of-thought text to bleed into visible replies (resolved at `medium` effort, lifting directness from `4.22 → 4.81/5`), while destructive Git commands still needed explicit safety rules. [Open the OpenRouter Open-Source Model Matcher & Templates →](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
+**What this means for your prompts:** DeepSeek V4 Pro is naturally more direct and less eager to flatter than Claude or ChatGPT. However, in our [consistency study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), it also varied the most from run to run (1.499 spread score vs. 0.054 on Claude Fable 5.2)—so clear XML tags and [mid-chat reminders](https://agent-tune.com/research/ai-persona-half-life-context-drift) really help. Also, our [reasoning effort test](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) found that `low` effort under tight token limits let raw thinking leak into replies; using `medium` effort fixed it. [See all OpenRouter templates →](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
 > **Chart — DeepSeek V4 Pro & Flash vs. Proprietary Median Personality DNA (Nov 2026):** Shows DeepSeek V4 Pro dropping to 32.4 Agreeableness (vs 44.8 proprietary median) and scoring higher Neuroticism (23.7 vs 12.1), with low Extraversion (23.7). DeepSeek V4 Pro (MIT): Openness 39.8, Conscientious 40.3, Extraversion 23.7, Agreeable 32.4, Neuroticism 23.7; DeepSeek V4.1 Flash (MIT): Openness 40.2, Conscientious 38.5, Extraversion 25.6, Agreeable 40.8, Neuroticism 24.7; Proprietary Median (8 models): Openness 43.8, Conscientious 44.8, Extraversion 30.3, Agreeable 44.7, Neuroticism 11.6.
 
-DeepSeek V4 Pro is a clear statistical outlier: lowest Agreeableness (32.4 vs 44.8 proprietary median) and lowest Extraversion (23.7), making it naturally more direct and less deferential.
+DeepSeek V4 Pro stands out clearly: lowest Agreeableness (32.4 vs 44.8 median) and lowest Extraversion (23.7), making it naturally more direct.
 
 ## Test your DeepSeek prompt before deploying.
 
-Build a custom rule block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator), lint for contradictions in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), and verify baseline vs. tuned replies side by side in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench).
+Build a custom block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator), check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), or compare replies side by side in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
-## Questions people ask.
+## Questions people ask
 
-### Does DeepSeek have a built-in Custom Instructions box like ChatGPT?
+### Does DeepSeek have a Custom Instructions box like ChatGPT?
 
-DeepSeek's API supports a native system message on every request. On chat.deepseek.com, users typically paste a short XML system block at the start of a fresh chat thread or use an API client with saved system presets.
+DeepSeek's API takes a system message on every call. On chat.deepseek.com, paste a short XML block at the start of a fresh chat or save it as a preset in an API client.
 
 ### Why use XML tags like  in DeepSeek prompts?
 
-Clear structural tags separate role identity, hard rules, and output formatting cleanly, reducing prompt drift on long technical or coding conversations compared with unstructured paragraphs.
+Tags separate role, hard rules, and output formatting so rules don't drift during long coding or research chats.
 
-### Should I include 'think step by step' in DeepSeek R1 / DeepThink prompts?
+### Should I add 'think step by step' to DeepSeek R1 prompts?
 
-No. Reasoning models already run internal chain-of-thought reasoning natively—extra step-by-step instructions often add redundant verbosity. Constrain the final output format, length, and epistemic honesty instead.
+No. Reasoning models already think step by step on their own, so adding that line just makes answers longer. Set rules for the final format and honesty instead.
 
-### Can I use AgentTune's 43 MIT personality templates with DeepSeek?
+### Can I use AgentTune's personality templates with DeepSeek?
 
-Yes. Open any profile in the AgentTune library or Custom Instructions Generator and select API / Markdown export to wrap the behavioral rules cleanly inside your DeepSeek system message.
+Yes. Open any profile in our library or generator and copy the API / Markdown export into your DeepSeek system message.
 
-## What changed.
+## What changed
 
 - November 20, 2026 First published with XML-tagged DeepSeek system prompt templates for API, reasoning modes, and web threads.
 
-## Sources.
+## Sources
 
 - [DeepSeek API Documentation](https://api-docs.deepseek.com/)
 
@@ -133,13 +133,8 @@ Yes. Open any profile in the AgentTune library or Custom Instructions Generator 
 
 - [AgentTune Tool: Blind Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench)
 
-## Keep going.
+## Keep going
 
-- [Model profile: DeepSeek Pro — baseline & tuning](https://agent-tune.com/models/deepseek-pro)
-- [Model profile: DeepSeek Flash — baseline & tuning](https://agent-tune.com/models/deepseek-flash)
+- [Model profile: DeepSeek Pro — default profile & tuning](https://agent-tune.com/models/deepseek-pro)
 - [OpenRouter Hub: 20 OpenRouter & Open-Source System Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-- [Research: What personality type are open-source AI models? (12 models)](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-- [Entropy Forensics: Crystalline vs. Fluid AI Minds (DeepSeek 1.499 bits)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-- [Reasoning Audit: Reasoning–Personality Phase Transition & CoT Bleed](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
-- [Atlas: All 25 AI model personality profiles](https://agent-tune.com/models/)
-- [Tool: Instruction A/B Test Bench — compare before & after](https://agent-tune.com/tools/instruction-test-bench)
+- [Research: What personality type are open-source AI models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)

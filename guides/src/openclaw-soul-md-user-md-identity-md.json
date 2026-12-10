@@ -6,9 +6,9 @@
   "description": "Free interactive OpenClaw SOUL.md, IDENTITY.md & USER.md builder and templates. Separate agent values, avatar metadata & human context cleanly.",
   "pill": "Guide & Builder · OpenClaw",
   "h1": "OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.",
-  "dek": "Generate all three OpenClaw root personality files together—SOUL.md for values and boundaries, IDENTITY.md for visuals, and USER.md for human context.",
-  "lede": "OpenClaw loads three plain-Markdown files from your workspace root at boot: <code>SOUL.md</code> (values, tone, and boundaries), <code>IDENTITY.md</code> (name, emoji, and avatar metadata), and <code>USER.md</code> (context about you, the human operator). Splitting rules cleanly across all three files stops avatar changes from erasing tone rules and keeps private details out of shared persona templates.",
-  "answer": "Drop SOUL.md, IDENTITY.md, and USER.md into your OpenClaw workspace root folder so boot hooks load them every session. Put your communication style and safety boundaries in SOUL.md, visual metadata (name, creature, emoji, avatar) in IDENTITY.md, and your timezone and tech stack in USER.md—then pair them with AGENTS.md for tool workflows.",
+  "dek": "Generate all three OpenClaw personality files together—SOUL.md for values, IDENTITY.md for visuals, and USER.md for your context.",
+  "lede": "OpenClaw loads three Markdown files from your workspace root on startup: <code>SOUL.md</code> (values, tone, and boundaries), <code>IDENTITY.md</code> (name, emoji, and avatar), and <code>USER.md</code> (context about you). Keeping them separate prevents avatar edits from wiping your tone rules.",
+  "answer": "Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace root so each session loads them automatically. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.",
   "scripts": [
     "/resources/tools/openclaw-bundle-builder.js",
     "/resources/tools/template-gallery.js"
@@ -21,8 +21,8 @@
     },
     {
       "id": "three-files-plus-agents-md",
-      "h2": "How SOUL.md, IDENTITY.md, USER.md, and AGENTS.md divide responsibility.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Workspace file</th><th scope=\"col\">What belongs here</th><th scope=\"col\">What to keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>SOUL.md</code></th><td>Core truths, directness vs. warmth, pushback rules, hard safety boundaries, and continuity habits.</td><td>API keys, passwords, temporary task prompts, and visual avatar paths.</td></tr><tr><th scope=\"row\"><code>IDENTITY.md</code></th><td>Agent display name, creature/role label, signature emoji, vibe keywords, and avatar path.</td><td>Long behavioral rubrics (which get clobbered if you regenerate visual identity).</td></tr><tr><th scope=\"row\"><code>USER.md</code></th><td>Your name, timezone, active tech stack, decision cadence, and notification boundaries.</td><td>Credentials, raw secrets, or reusable agent rules meant for other teammates.</td></tr><tr><th scope=\"row\"><code>AGENTS.md</code></th><td>Operational loops, repo build/test commands, sub-agent routing, and tool workflows.</td><td>Personal conversational flavor (keep that in <code>SOUL.md</code>).</td></tr></tbody></table></div><p>Using Meta Muse alongside OpenClaw? Notice the parallel: Meta Muse uses <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Meta Muse Soul.md guide</a>), so your core behavioral bullets transfer straight across both platforms.</p>"
+      "h2": "What goes in SOUL.md, IDENTITY.md, USER.md, and AGENTS.md.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Put this here</th><th scope=\"col\">Keep out</th></tr></thead><tbody><tr><th scope=\"row\"><code>SOUL.md</code></th><td>Values, directness, pushback rules, and safety limits.</td><td>API keys, one-off tasks, and avatar paths.</td></tr><tr><th scope=\"row\"><code>IDENTITY.md</code></th><td>Display name, role label, emoji, and avatar path.</td><td>Tone rules (which get overwritten when regenerating identity).</td></tr><tr><th scope=\"row\"><code>USER.md</code></th><td>Your name, timezone, tech stack, and schedule preferences.</td><td>Secrets or shared rules meant for teammates.</td></tr><tr><th scope=\"row\"><code>AGENTS.md</code></th><td>Build/test commands, repo routines, and tool workflows.</td><td>Personal tone rules (keep those in <code>SOUL.md</code>).</td></tr></tbody></table></div><p>Using Meta Muse too? Muse uses the same split with <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code> (<a href=\"/guides/muse-personality\">Meta Muse guide</a>).</p>"
     },
     {
       "id": "starter-soul-md-template",
@@ -31,8 +31,8 @@
     },
     {
       "id": "testing-boot-hooks",
-      "h2": "Verify your OpenClaw files after saving.",
-      "html": "<ol><li><strong>Start a fresh session</strong> so boot hooks load the newly saved <code>SOUL.md</code>, <code>IDENTITY.md</code>, and <code>USER.md</code> cleanly.</li><li><strong>Run a premise-check probe:</strong> Ask a flawed question (e.g., <em>&ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo;</em>) and verify the agent corrects it to <strong>25%</strong> directly without flattery.</li><li><strong>Audit conflicts:</strong> Paste your combined <code>SOUL.md</code> and <code>AGENTS.md</code> into our <a href=\"/tools/instruction-checker\">Instruction Checker</a> to catch duplicate or contradictory rules.</li></ol>"
+      "h2": "Check your OpenClaw files after saving.",
+      "html": "<ol><li><strong>Start a fresh session</strong> so OpenClaw loads your saved files cleanly.</li><li><strong>Test pushback with wrong math:</strong> Ask <em>&ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo;</em> and check that it corrects it to <strong>25%</strong> without flattery.</li><li><strong>Check for conflicts:</strong> Paste <code>SOUL.md</code> and <code>AGENTS.md</code> into our <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</li></ol>"
     }
   ],
   "faq": [
@@ -88,16 +88,6 @@
       "kicker": "Generator",
       "label": "Custom Instructions Generator → Soul.md export",
       "href": "/tools/custom-instructions-generator"
-    },
-    {
-      "kicker": "Matrix",
-      "label": "CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix",
-      "href": "/guides/ai-coding-agent-rules-files-matrix"
-    },
-    {
-      "kicker": "Free browser tool",
-      "label": "Instruction Checker — catch conflicting rules",
-      "href": "/tools/instruction-checker"
     }
   ],
   "promptModel": "any",

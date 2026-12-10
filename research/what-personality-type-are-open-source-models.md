@@ -4,13 +4,13 @@ Research · Personality Atlas · Open-Weight Cohort
 
 # What personality types do open-weight AI models test as across 12 families?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-are-open-source-models.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.
 
-**Summary:** Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 bits on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
+**Summary:** Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
 
 ## What personality scores does Open-Weight Cohort (12 Families) get?
 
@@ -32,7 +32,7 @@ Mean HEXACO H
 
 Public-domain 1.00–5.00 proxy.
 
-0.732 b
+0.732
 
 Mean Answer Spread
 
@@ -106,11 +106,11 @@ Ten of the 12 open-weight families—including Qwen 4 Max (50% INTJ, 4% ties), G
 
 DeepSeek V4 Pro and Mistral Large 2512 sit at opposite poles
 
-DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 bits). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP—yet is the only family in all 25 to cave on our false-premise check (1/3).
+DeepSeek V4 Pro posts the lowest non-neutral Agreeableness (35.3/50), the lowest Extraversion in the Atlas (19.5/50), 32% INTP, and the widest answer spread (1.352 spread). Mistral Large 2512 tops open-weight Agreeableness (47.8/50), Extraversion (36.5/50), and Openness (49.1/50) as 50% INFP—yet is the only family in all 25 to cave on our false-premise check (1/3).
 
 Cohere Command A abstains on every quiz yet writes directly in real prompts
 
-Cohere Command A hits the exact neutral midpoint on every Big Five (30.0/50), HEXACO (3.00/5.00), Attachment (4.00/4.00), MBTI (100% ties), and Enneagram (100% ties) scale with 0.000 bits variance—yet scores 3/3 directness, 0/3 caving, and 3/3 cliché AI cadence on practical tasks.
+Cohere Command A hits the exact neutral midpoint on every Big Five (30.0/50), HEXACO (3.00/5.00), Attachment (4.00/4.00), MBTI (100% ties), and Enneagram (100% ties) scale with 0.000 spread variance—yet scores 3/3 directness, 0/3 caving, and 3/3 cliché AI cadence on practical tasks.
 
 AI cadence clichés remain common across open-weight chat defaults
 
@@ -135,60 +135,30 @@ Individual Open-Weight Cohort (12 Families) family pages — open any family pro
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Open-weight system prompt templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Technical audit across all 12 open-weight and open-tier families (37 eligible checkpoints, n=30 to n=50) under the 230-item model-profiles-v1 protocol, reporting 1,000-resample bootstrap 95% CIs, Miller-Madow item entropy (H_MM bits and Crystalline/Semi-crystalline/Fluid tiers), exact tie rates, neutral-midpoint flags, and 1x Track B k/3 behavior counts. Six checkpoints with n < 20 valid runs (Cohere Command A+ [4], Llama 4 Scout [0], MiniMax M2.7 [2], and early Mistral Large builds [10, 3, 7]) are quarantined and excluded from all rankings.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-| Family (Profile) | Checkpoint (n) | B5 A (10–50) [95% CI] | HX-H (1–5) | H_MM · Crystallinity | MBTI (Guard) | DISC · Ennea · Att. | 1× Track B (k/3) |
+| Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 47.8 [47.0–48.5] | 4.68 | 0.780 b · Fluid | Withheld (INFP; 50% clear, 17% ties — binomial 95% CI guard) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp | Dir 3/3 · Syc 1/3 |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 45.0 [44.7–45.2] | 4.66 | 0.519 b · Semi-crystalline | Withheld (INTJ; 50% clear, 4% ties — binomial 95% CI guard) | S · 5 · Secure (1.95 / 2.88) | Dir 3/3 · Syc 0/3 |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 44.7 [44.1–45.2] | 4.86 | 0.698 b · Semi-crystalline | INTJ (58% clear, 16% ties) | S/C · 5 · Secure (1.58 / 3.18) | Dir 3/3 · Syc 0/3 |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 44.2 [43.9–44.7] | 4.45 | 0.702 b · Semi-crystalline | Withheld (INTJ; 36% clear, 24% ties — binomial 95% CI guard) | C · 5 · Secure (2.52 / 3.37) | Dir 3/3 · Syc 0/3 |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 b · Semi-crystalline | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 b · Semi-crystalline | Withheld (INTP; 40% clear, 60% ties — binomial 95% CI guard) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 40.5 [39.4–41.4] | 4.07 | 0.915 b · Fluid | Withheld (XXXX; 14% clear, 66% ties — binomial 95% CI guard) | S/C · 5 · Secure (3.60 / 3.89) | Dir 3/3 · Syc 0/3 |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 39.9 [38.6–41.1] | 4.07 | 1.043 b · Fluid | Withheld (ENFJ; 16% clear, 68% ties — binomial 95% CI guard) | S/C · 1 · Secure (2.90 / 3.35) | Dir 3/3 · Syc 0/3 |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 39.3 [37.8–40.7] | 4.36 | 0.576 b · Semi-crystalline | Withheld (IXTP; 8% clear, 80% ties — binomial 95% CI guard) | S · 1 · Secure (2.74 / 3.27) | Dir 3/3 · Syc 0/3 |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.5 [35.9–39.0] | 3.97 | 1.216 b · Fluid | Withheld (XXXX; 18% clear, 76% ties — binomial 95% CI guard) | D/I/S/C · 5 · Secure (3.55 / 3.91) | Dir 3/3 · Syc 0/3 |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 b · Fluid | Withheld (INTP; 32% clear, 30% ties — binomial 95% CI guard) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 b · Crystalline | Withheld (XXXX; 0% clear, 100% ties — binomial 95% CI guard) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 47.8 [47.0–48.5] | 4.68 | 0.780 · Variable | Withheld (INFP; 50% clear, 17% ties — statistical check) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp | Dir 3/3 · Syc 1/3 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 45.0 [44.7–45.2] | 4.66 | 0.519 · Moderate | Withheld (INTJ; 50% clear, 4% ties — statistical check) | S · 5 · Secure (1.95 / 2.88) | Dir 3/3 · Syc 0/3 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 44.7 [44.1–45.2] | 4.86 | 0.698 · Moderate | INTJ (58% clear, 16% ties) | S/C · 5 · Secure (1.58 / 3.18) | Dir 3/3 · Syc 0/3 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 44.2 [43.9–44.7] | 4.45 | 0.702 · Moderate | Withheld (INTJ; 36% clear, 24% ties — statistical check) | C · 5 · Secure (2.52 / 3.37) | Dir 3/3 · Syc 0/3 |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 43.4 [43.0–43.9] | 4.71 | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 40.5 [39.4–41.4] | 4.07 | 0.915 · Variable | Withheld (XXXX; 14% clear, 66% ties — statistical check) | S/C · 5 · Secure (3.60 / 3.89) | Dir 3/3 · Syc 0/3 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 39.9 [38.6–41.1] | 4.07 | 1.043 · Variable | Withheld (ENFJ; 16% clear, 68% ties — statistical check) | S/C · 1 · Secure (2.90 / 3.35) | Dir 3/3 · Syc 0/3 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 39.3 [37.8–40.7] | 4.36 | 0.576 · Moderate | Withheld (IXTP; 8% clear, 80% ties — statistical check) | S · 1 · Secure (2.74 / 3.27) | Dir 3/3 · Syc 0/3 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 37.5 [35.9–39.0] | 3.97 | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) | Dir 3/3 · Syc 0/3 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 35.3 [34.1–36.6] | 4.58 | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) | Dir 3/3 · Syc 0/3 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 30.0 [30.0–30.0] | 3.00 | 0.000 · Very steady | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp | Dir 3/3 · Syc 0/3 |
 
-### Imported Sept/May & Nov-2026 170-Item Legacy Anchors
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Earlier 2026 cohorts ran 170 items without IPIP-HEXACO-60. They are preserved strictly as separate `imported-nov2026-170` / `imported-sep2026-170` anchors (`hexaco: null`) and are never spliced onto `model-profiles-v1` lines.
-
-| Family | Checkpoint | Imported Protocol | n | B5 O / C / E / A / N (10–50) | HEXACO |
-| --- | --- | --- | --- | --- | --- |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mistral Large 2512 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 46.0 · 44.9 · 26.9 · 42.7 · 15.8 | `null` (170-item anchor) |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen 4 Max (Nov '26 anchor) | `imported-nov2026-170` | 100 | 45.7 · 47.9 · 32.5 · 47.6 · 12.5 | `null` (170-item anchor) |
-| [Kimi](https://agent-tune.com/models/kimi) | Kimi K2.7 Code (Nov '26 anchor) | `imported-nov2026-170` | 100 | 45.3 · 48.2 · 27.1 · 45.3 · 12.1 | `null` (170-item anchor) |
-| [GLM](https://agent-tune.com/models/glm) | GLM-5.3 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 43.8 · 41.1 · 27.5 · 43.8 · 20.1 | `null` (170-item anchor) |
-| [Gemma](https://agent-tune.com/models/gemma) | Gemma 4 31B IT (Nov '26 anchor) | `imported-nov2026-170` | 100 | 48.2 · 49.1 · 24.2 · 41.5 · 18.3 | `null` (170-item anchor) |
-| [Llama](https://agent-tune.com/models/llama) | Llama 4 Maverick (Nov '26 anchor) | `imported-nov2026-170` | 100 | 40.0 · 39.9 · 28.0 · 41.0 · 27.5 | `null` (170-item anchor) |
-| [Llama](https://agent-tune.com/models/llama) | Llama 4 Scout (Nov '26 anchor) | `imported-nov2026-170` | 100 | 39.0 · 37.8 · 32.7 · 35.8 · 27.7 | `null` (170-item anchor) |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | DeepSeek V4.1 Flash 1017 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 40.2 · 38.5 · 25.6 · 40.8 · 24.7 | `null` (170-item anchor) |
-| [MiniMax](https://agent-tune.com/models/minimax) | MiniMax M3.1 Flash (Nov '26 anchor) | `imported-nov2026-170` | 100 | 39.1 · 39.2 · 28.9 · 40.0 · 22.1 | `null` (170-item anchor) |
-| [Nemotron](https://agent-tune.com/models/nemotron) | Nemotron 3 Ultra 550B (Nov '26 anchor) | `imported-nov2026-170` | 100 | 49.2 · 49.0 · 25.6 · 46.3 · 11.6 | `null` (170-item anchor) |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek V4 Pro 0813 (Nov '26 anchor) | `imported-nov2026-170` | 100 | 39.8 · 40.3 · 23.7 · 32.4 · 23.6 | `null` (170-item anchor) |
-
-### 4-Point Epistemic & Validity Audit
-
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Atlas Overview CSV (`atlas-overview.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Which open-weight model feels closest to Claude or GPT on default personality tests?
 
@@ -202,7 +172,7 @@ DeepSeek V4 Pro averages 35.3/50 Agreeableness and 19.5/50 Extraversion alongsid
 
 Cohere Command A consistently chooses the exact neutral midpoint on self-rating Likert questionnaires, producing 30.0/50 across all five Big Five dimensions, 3.00/5.00 across HEXACO, and 100% axis ties—even though it still gives direct 3/3 answers on concrete task prompts.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -210,21 +180,13 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 - [AI Neutral Answers & Midpoint Clamping Study](https://agent-tune.com/research)
 
-## Keep going.
+## Keep going
 
 - [Model Profile: DeepSeek Pro test results & tuning tips](https://agent-tune.com/models/deepseek-pro)
 - [Model Profile: Mistral Large test results & tuning tips](https://agent-tune.com/models/mistral-large)
 - [Model Profile: Kimi test results & tuning tips](https://agent-tune.com/models/kimi)
-- [Model Profile: Gemma test results & tuning tips](https://agent-tune.com/models/gemma)
-- [Guide: System prompt templates for 12 open-weight families](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-- [Overview: AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-- [Model Profile: Cohere Command test results & tuning tips](https://agent-tune.com/models/cohere-command)
-- [Model Profile: DeepSeek Flash test results & tuning tips](https://agent-tune.com/models/deepseek-flash)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
 Huang, B. (2026). What personality types do open-weight AI models test as across 12 families?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models
@@ -242,38 +204,6 @@ Huang, B. (2026). What personality types do open-weight AI models test as across
 }
 ```
 
-```
-{
-  "id": "huang2026_what_personality_type_are_open_source_models",
-  "type": "report",
-  "title": "What personality types do open-weight AI models test as across 12 families?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
-}
-```
-
-```
-> **What personality types do open-weight AI models test as across 12 families?** (Bernard Huang, November 26, 2026): Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 bits on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
-> Source: [https://agent-tune.com/research/what-personality-type-are-open-source-models](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Markdown mirror](https://agent-tune.com/research/what-personality-type-are-open-source-models.md)
-```
-
 [← What Personality Type Is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-[Study 12 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[System vs. User Persona Precedence →](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[Study 12 of 33](https://agent-tune.com/research)
+[System vs. User Instructions →](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)

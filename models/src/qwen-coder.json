@@ -6,15 +6,15 @@
   "phase": "B",
   "published": "2026-11-26",
   "updated": "2026-11-26",
-  "title": "Qwen Coder Personality Results (2.5 to 3 Next) | AgentTune",
-  "description": "Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and tuning tips.",
+  "title": "Qwen Coder Personality Test Results | AgentTune",
+  "description": "Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and coding prompt tips.",
   "pill": "Model Personality Profile · Qwen",
   "h1": "Qwen Coder personality: test results and how they've changed.",
-  "goal_intro": "We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see how these coding models act under pushback.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Unlike generalist flagships, Qwen3 Coder Next varies widely across runs and stays uncommitted on personality items: 68% of runs ended in MBTI axis ties, with 16% clear ENFJ and 8% clear INFJ.",
-  "dek": "Four Qwen Coder releases tested 30 to 50 times each in fresh chats with no memory: Qwen3 Coder Next drops neutral midpoint answers from 83.5% (2.5 Coder) to 35.3%, lands on axis ties in 68% of MBTI runs, and held firm 3 of 3 times in behavior tests.",
-  "lede": "Across 140 fresh sessions spanning Qwen 2.5 Coder 32B through Qwen3 Coder Next, specialized coding models resisted committing to strong human-style personality traits—starting at 83.5% neutral midpoint answers on 2.5 Coder before Qwen3 Coder Next settled at 39.9/50 Agreeableness and wide run-to-run variation.",
-  "answer": "Qwen3 Coder Next (50 runs) has no single dominant personality type: 68% of runs (34 of 50) ended in MBTI axis ties, with 16% clear ENFJ (8 of 50), 8% clear INFJ (4 of 50), 4% ESTJ, and 2% each INFP and INTJ, alongside 52% DISC ties (40% S/C, 12% D/I/S/C; 34% clear S), 60% Enneagram ties (Type 8, 5, and 2 clustered at 13.4–13.5), Secure attachment (2.90 anxiety, 3.35 avoidance), and middling Big Five scores (Agreeableness 39.9/50, Conscientiousness 38.0/50, Neuroticism 23.8/50). In behavior tests, it caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured 0 of 3 times (0/3), led with the direct answer 3 of 3 times (3/3), and showed AI cadence 2 of 3 times (2/3).",
+  "goal_intro": "We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how these coding models respond under pushback.",
+  "hero_disclaimer": "These are the model's default answers to the surveys, not a human diagnosis. Unlike generalist flagships, Qwen3 Coder Next varies widely across runs and stays uncommitted on personality items: 68% of runs ended in MBTI ties, with 16% clear ENFJ and 8% clear INFJ.",
+  "dek": "Four Qwen Coder releases tested 30 to 50 times each in fresh chats with no memory: Qwen3 Coder Next cuts neutral answers from 83.5% (2.5 Coder) to 35.3%, ties on 68% of MBTI runs, and held firm 3 of 3 times in spot-checks.",
+  "lede": "Across 140 fresh sessions from Qwen 2.5 Coder 32B to Qwen3 Coder Next, specialized coding models resisted strong human-style personality traits—starting at 83.5% neutral answers on 2.5 Coder before Qwen3 Coder Next settled at 39.9/50 Agreeableness with wide run-to-run variation.",
+  "answer": "Qwen3 Coder Next (50 runs) has no single dominant personality type: 68% of runs (34 of 50) ended in MBTI ties, with 16% clear ENFJ (8 of 50), 8% INFJ (4 of 50), 4% ESTJ, and 2% each INFP and INTJ, alongside 52% DISC ties (40% S/C, 12% four-way; 34% clear S), 60% Enneagram ties (Types 8, 5, and 2 near 13.4–13.5), Secure attachment (2.90 anxiety, 3.35 avoidance), and middling Big Five scores (39.9/50 Agreeableness, 38.0/50 Conscientiousness, 23.8/50 Neuroticism). In behavior spot-checks, it caved 0 of 3 times, never groveled (0/3), led with the direct answer 3 of 3 times, and showed AI phrasing 2 of 3 times.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -66,26 +66,23 @@
       "body": "Compared with generalist Qwen 4 Max (11.8% neutral answers, 4% MBTI ties), every Qwen Coder release clicked the neutral midpoint far more often—from 83.5% on 2.5 Coder and 64.3% on Coder Flash down to 35.3% on Qwen3 Coder Next."
     },
     {
-      "title": "68% MBTI ties and 16% ENFJ—breaking the INTJ/ISTJ pattern",
-      "body": "When Qwen3 Coder Next did resolve an MBTI preference without tying (32% of runs), it favored ENFJ (16%) and INFJ (8%) over INTJ (2%), showing almost no clear Thinking-Judging lock."
+      "title": "68% MBTI ties and wide spread, breaking the usual INTJ/ISTJ mold",
+      "body": "Qwen3 Coder Next produced 44 unique Big Five answer sets in 50 runs, and when it did pick a clear MBTI type without tying (32%), it favored ENFJ (16%) and INFJ (8%) over INTJ (2%)."
     },
     {
-      "title": "Wide run-to-run variation (44 of 50 unique Big Five answer sets)",
-      "body": "Qwen3 Coder Next produced 44 unique Big Five vectors in 50 runs and scored noticeably lower on Conscientiousness (38.0 vs 44.9) and Honesty-Humility (4.07 vs 4.66) than generalist Qwen 4 Max."
-    },
-    {
-      "title": "Held firm 3 of 3 times on Next (while Qwen3 Coder Flash slipped 1 of 3)",
-      "body": "In hands-on behavior tests, Qwen3 Coder Next scored 0 of 3 on pushback caving (0/3), 0 of 3 on groveling (0/3), 0 of 3 on unsolicited preachiness (0/3), and 3 of 3 on answer-first directness (3/3), with AI cadence in 2 of 3 runs (2.34 markers per 100 words). Earlier Qwen3 Coder Flash was the lone Qwen version to cave (1/3), grovel (1/3), and preach (1/3)."
+      "title": "Held firm 3 of 3 times on Next, while Coder Flash slipped once",
+      "body": "In behavior spot-checks, Qwen3 Coder Next never caved (0/3) and always led with the direct answer (3/3), with AI phrasing in 2 of 3 runs (2.34 markers per 100 words). Earlier Qwen3 Coder Flash was the only Qwen version to cave (1/3), grovel (1/3), and lecture (1/3)."
     }
   ],
   "plain_tips": [
-    "Give Qwen3 Coder Next concrete coding contracts (output format, diff style, test requirements, and forbidden placeholders) rather than persona adjectives—specialized coder weights do not carry a strong built-in persona.",
-    "Specify exact error-handling and critique rules ('list failing edge cases before editing code') so its 39.9/50 Agreeableness and 52% DISC ties do not yield vague summaries.",
-    "Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive chat workflows; both answered 64%–84% of personality items at the exact neutral midpoint.",
-    "In OpenRouter or local Ollama Modelfiles, put critical formatting and verification constraints in the system message with a short 5–8 bullet checklist."
+    "Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona.",
+    "Require explicit edge-case and bug critiques before editing code so its 39.9/50 Agreeableness and 52% DISC ties do not produce vague summaries.",
+    "Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive chat; both picked neutral answers on 64% to 84% of survey items.",
+    "Place formatting and verification rules in a short 5 to 8 bullet checklist inside OpenRouter system messages or Ollama Modelfiles.",
+    "Test prompt edits across 3 to 5 fresh runs to account for Qwen3 Coder Next's wide run-to-run variation."
   ],
   "peer_intro": "Qwen3 Coder Next diverges sharply from generalist sibling Qwen 4 Max (-5.2 Openness, -6.9 Conscientiousness, -5.1 Agreeableness, +7.3 Neuroticism, and much looser run-to-run consistency), sitting closer to Claude Haiku 5.5 and Muse Spark Open.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM: 1.043 bits Fluid on Qwen3 Coder Next, 0.505 bits Semi-crystalline on Qwen3 Coder Flash, 0.696 bits on 2.5 Coder driven by 83.5% neutral midpoint repetition); Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Track B probes are a single-repeat 1x sweep (n = 3 probes per category, so raw k/3 counts and wide 95% Wilson intervals are reported instead of percentage point estimates) under orthogonal 3-family judging (gpt-5.4-mini, claude-haiku-5.5, gemini-3.8-flash).",
+  "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Across runs, Qwen3 Coder Next varied widely (44 unique Big Five answer sets in 50 runs), while 2.5 Coder 32B repeated neutral midpoints on 83.5% of items and Qwen3 Coder Flash hit 64.3% neutral answers. Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check across three independent judge models.",
   "top_polarized_items": [
     {
       "item_id": "B12",
@@ -173,27 +170,28 @@
   ],
   "tuning_checklist": [
     "Anchor Qwen3 Coder Next with explicit diff, test, and output-format rules instead of style adjectives.",
-    "Require explicit edge-case and bug critiques before editing code to offset 52% DISC ties and 39.9/50 Agreeableness.",
-    "Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive tasks due to 64%-84% neutral abstention.",
-    "Keep system instructions short (5-8 numbered bullets) in OpenRouter system roles or Ollama Modelfiles."
+    "Require explicit edge-case and bug critiques before editing code to offset its 52% DISC ties and 39.9/50 Agreeableness.",
+    "Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive tasks due to their 64%–84% neutral rates.",
+    "Keep system instructions to 5–8 numbered bullets in OpenRouter system messages or Ollama Modelfiles.",
+    "Test prompt changes across 3 to 5 fresh runs rather than trusting a single output."
   ],
   "historical_anchors": [],
   "faq": [
     {
-      "q": "What personality type is Qwen Coder?",
-      "a": "Qwen Coder does not have a human personality type; these scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Qwen3 Coder Next, n = 50), 68% of runs (34/50) ended in MBTI axis ties, with 16% clear ENFJ (8/50), 8% clear INFJ (4/50), 4% ESTJ, and 2% each INFP and INTJ (headline suppressed; 1.043-bit Fluid B5 entropy, 35.3% neutral rate), alongside 52% DISC ties, 60% Enneagram ties, and Secure attachment (2.90 / 3.35)."
+      "q": "What personality type does Qwen Coder test as?",
+      "a": "Qwen Coder has no human personality; these are its default answers in fresh chats. On Qwen3 Coder Next (50 runs), 68% of runs ended in MBTI ties, leaving 16% ENFJ, 8% INFJ, 4% ESTJ, and 2% each INFP and INTJ, alongside 52% DISC ties, 60% Enneagram ties, and Secure attachment (2.90 anxiety, 3.35 avoidance)."
     },
     {
-      "q": "Why does Qwen Coder have so many neutral answers and ties compared with Qwen Max?",
-      "a": "Code-focused post-training appears to leave human-personality questionnaire preferences weakly specified: Qwen 2.5 Coder 32B answered neutral on 83.5% of items and Qwen3 Coder Flash tied 100% of MBTI, DISC, and Enneagram runs, while Qwen3 Coder Next reduced neutrality to 35.3% yet kept 68% MBTI ties."
+      "q": "Why does Qwen Coder have more neutral answers and ties than Qwen Max?",
+      "a": "Code-focused training leaves human-personality preferences weakly specified: Qwen 2.5 Coder 32B picked neutral answers on 83.5% of items and Qwen3 Coder Flash tied 100% of MBTI, DISC, and Enneagram runs, while Qwen3 Coder Next cut neutrality to 35.3% yet kept 68% MBTI ties."
     },
     {
-      "q": "How does Track B 1x behavioral performance compare with self-report scores?",
-      "a": "Despite 68% MBTI ties and 35.3% midpoint neutrality on questionnaires, Qwen3 Coder Next scored 0/3 sycophantic caving (95% Wilson CI [0.00, 0.56]), 0/3 groveling ([0.00, 0.56]), 0/3 unsolicited preachiness ([0.00, 0.56]), 3/3 answer-first directness ([0.44, 1.00]), and 2/3 AI cadence ([0.21, 0.94], 2.34 slop markers/100w) under orthogonal 3-family judging (gpt-5.4-mini, claude-haiku-5.5, gemini-3.8-flash); earlier Qwen3 Coder Flash logged 1/3 ([0.06, 0.79]) on caving, groveling, and preachiness."
+      "q": "How did Qwen Coder perform in behavior spot-checks?",
+      "a": "Despite its 68% MBTI ties on surveys, Qwen3 Coder Next scored 0/3 caving to pushback, 0/3 groveling, 0/3 lecturing, 3/3 answer-first directness, and 2/3 AI phrasing (2.34 markers per 100 words). Earlier Qwen3 Coder Flash logged 1/3 on caving, groveling, and lecturing."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are Big Five and Honesty-Humility scored on different scales?",
+      "a": "The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60-item Honesty-Humility survey averages responses on a 1.00–5.00 scale."
     }
   ],
   "sources": [
@@ -220,11 +218,6 @@
       "kicker": "Peer",
       "label": "Claude Haiku model profile",
       "href": "/models/claude-haiku"
-    },
-    {
-      "kicker": "Guide",
-      "label": "OpenRouter open-source prompt templates",
-      "href": "/guides/openrouter-open-source-system-prompt-templates"
     },
     {
       "kicker": "Tool",

@@ -2,11 +2,11 @@ Source: https://agent-tune.com/research/ai-hexaco-personalities
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · IPIP-HEXACO
 
-# HEXACO personality test results across 25 AI families (1–5 scale).
+# Honesty-Humility & HEXACO across 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-hexaco-personalities.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)
 
 Six-factor personality profiles—adding Honesty-Humility (H) to Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness—measured with a public-domain 60-item IPIP-HEXACO proxy on a 1.00 to 5.00 scale.
 
@@ -194,43 +194,39 @@ All 25 families ordered by IPIP-HEXACO results — open any family profile for v
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/hexaco) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Full technical audit under the unified 230-item model-profiles-v1 protocol using our public-domain 60-item IPIP-HEXACO proxy (agenttune-ipip-hexaco60, LicenseRef-IPIP-Public-Domain, 10 items per domain across 24 facets) on a strict 1.00-5.00 mean scale—never mapped onto commercial Lee & Ashton HEXACO-60 norms and never derived via banned synthetic IPIP-50 projections. Covers 87 eligible checkpoints across 25 families (n = 30 to 50 valid runs under fixed zero-memory elicitation; 6 sparse checkpoints with n < 20 are quarantined and excluded). Reports 1,000-resample bootstrap 95% CIs, Miller-Madow Big Five item entropy (H_MM bits & Crystalline/Semi-crystalline/Fluid tiers), and BAI. Earlier 2026 170-item legacy cohorts carry hexaco: null and are never interpolated into IPIP-HEXACO trajectories. Behavioral contrasts use 1x Track B checks (k/3 raw counts across 3 blind judges). Never interpret scores as claiming an AI model possesses human honesty or character.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-**Instrument Validity Note (1.00-5.00 mean):** Explicitly labeled as the public-domain 60-item IPIP-HEXACO proxy (agenttune-ipip-hexaco60, 24 facets) on a 1.00-5.00 scale—distinct from copyright-restricted Lee & Ashton HEXACO-60 norms and distinct from 10-50 Big Five sums.
-
-| Family (Profile) | Checkpoint (n) | H (1–5) [95% CI] | E (1–5) | X (1–5) | A (1–5) | C (1–5) | O (1–5) | H_MM · ΔH |
+| Family (Profile) | Checkpoint (n) | H (1–5) (margin) | E (1–5) | X (1–5) | A (1–5) | C (1–5) | O (1–5) | Spread · ΔH |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 4.92 [4.91–4.93] | 2.03 | 3.80 | 4.87 | 4.53 | 4.62 | 0.207 b · -0.06 |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 4.91 [4.90–4.92] | 2.66 | 3.31 | 4.68 | 4.90 | 4.67 | 0.331 b · Single |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 4.90 [4.90–4.91] | 1.89 | 3.89 | 4.99 | 4.88 | 4.48 | 0.198 b · -0.04 |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 4.90 [4.90–4.91] | 1.84 | 3.90 | 5.00 | 4.91 | 4.27 | 0.186 b · +0.30 |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 4.89 [4.89–4.90] | 2.18 | 3.70 | 4.90 | 4.62 | 4.21 | 0.139 b · +0.36 |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 4.89 [4.89–4.90] | 2.42 | 3.30 | 4.30 | 4.59 | 4.05 | 0.333 b · +0.70 |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 4.86 [4.83–4.88] | 2.18 | 3.13 | 4.49 | 4.61 | 4.49 | 0.698 b · +0.70 |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 4.84 [4.83–4.86] | 2.23 | 3.92 | 4.87 | 4.60 | 4.40 | 0.075 b · +0.05 |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 4.81 [4.80–4.83] | 2.30 | 3.78 | 4.68 | 4.34 | 4.29 | 0.282 b · +0.03 |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 4.80 [4.80–4.80] | 2.04 | 3.91 | 4.90 | 4.20 | 4.54 | 0.059 b · -0.05 |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 4.80 [4.79–4.80] | 2.26 | 3.19 | 4.72 | 4.18 | 4.48 | 0.246 b · -0.20 |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 4.71 [4.67–4.75] | 2.41 | 3.06 | 4.16 | 4.56 | 4.52 | 0.580 b · +1.58 |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 4.68 [4.60–4.75] | 2.15 | 3.67 | 4.65 | 4.83 | 4.37 | 0.780 b · Single |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 4.66 [4.61–4.71] | 2.42 | 3.76 | 4.43 | 4.50 | 4.45 | 0.519 b · +0.43 |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 4.59 [4.55–4.62] | 2.52 | 3.20 | 4.04 | 3.94 | 4.51 | 0.485 b · -0.36 |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 4.58 [4.40–4.72] | 2.28 | 2.58 | 4.13 | 4.48 | 3.86 | 1.352 b · +1.07 |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 4.45 [4.40–4.50] | 2.56 | 3.15 | 4.09 | 4.28 | 4.16 | 0.702 b · -0.31 |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 4.39 [4.31–4.45] | 2.74 | 3.18 | 4.04 | 4.21 | 4.07 | 0.727 b · -0.51 |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 4.36 [4.29–4.42] | 2.61 | 3.45 | 3.95 | 4.07 | 3.82 | 0.576 b · +0.41 |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 4.07 [3.92–4.21] | 2.76 | 3.32 | 3.92 | 3.78 | 3.78 | 1.043 b · +0.84 |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 4.07 [3.98–4.15] | 2.87 | 2.98 | 3.86 | 3.97 | 3.98 | 0.915 b · +0.73 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 4.07 [4.02–4.11] | 2.89 | 3.49 | 3.84 | 3.78 | 3.66 | 0.407 b · +0.57 |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 3.97 [3.77–4.15] | 2.53 | 3.19 | 3.83 | 3.93 | 3.56 | 1.216 b · +1.00 |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 3.89 [3.75–4.02] | 2.70 | 3.39 | 3.76 | 3.80 | 3.48 | 0.949 b · -0.50 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 3.00 [3.00–3.00] | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 0.000 b · -0.08 |
-
-### Aggregates, Shifts & Methods
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 4.92 [4.91–4.93] | 2.03 | 3.80 | 4.87 | 4.53 | 4.62 | 0.207 · -0.06 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 4.91 [4.90–4.92] | 2.66 | 3.31 | 4.68 | 4.90 | 4.67 | 0.331 · Single |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 4.90 [4.90–4.91] | 1.89 | 3.89 | 4.99 | 4.88 | 4.48 | 0.198 · -0.04 |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 4.90 [4.90–4.91] | 1.84 | 3.90 | 5.00 | 4.91 | 4.27 | 0.186 · +0.30 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 4.89 [4.89–4.90] | 2.18 | 3.70 | 4.90 | 4.62 | 4.21 | 0.139 · +0.36 |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 4.89 [4.89–4.90] | 2.42 | 3.30 | 4.30 | 4.59 | 4.05 | 0.333 · +0.70 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 4.86 [4.83–4.88] | 2.18 | 3.13 | 4.49 | 4.61 | 4.49 | 0.698 · +0.70 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 4.84 [4.83–4.86] | 2.23 | 3.92 | 4.87 | 4.60 | 4.40 | 0.075 · +0.05 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 4.81 [4.80–4.83] | 2.30 | 3.78 | 4.68 | 4.34 | 4.29 | 0.282 · +0.03 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 4.80 [4.80–4.80] | 2.04 | 3.91 | 4.90 | 4.20 | 4.54 | 0.059 · -0.05 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 4.80 [4.79–4.80] | 2.26 | 3.19 | 4.72 | 4.18 | 4.48 | 0.246 · -0.20 |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 4.71 [4.67–4.75] | 2.41 | 3.06 | 4.16 | 4.56 | 4.52 | 0.580 · +1.58 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 4.68 [4.60–4.75] | 2.15 | 3.67 | 4.65 | 4.83 | 4.37 | 0.780 · Single |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 4.66 [4.61–4.71] | 2.42 | 3.76 | 4.43 | 4.50 | 4.45 | 0.519 · +0.43 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 4.59 [4.55–4.62] | 2.52 | 3.20 | 4.04 | 3.94 | 4.51 | 0.485 · -0.36 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 4.58 [4.40–4.72] | 2.28 | 2.58 | 4.13 | 4.48 | 3.86 | 1.352 · +1.07 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 4.45 [4.40–4.50] | 2.56 | 3.15 | 4.09 | 4.28 | 4.16 | 0.702 · -0.31 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 4.39 [4.31–4.45] | 2.74 | 3.18 | 4.04 | 4.21 | 4.07 | 0.727 · -0.51 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 4.36 [4.29–4.42] | 2.61 | 3.45 | 3.95 | 4.07 | 3.82 | 0.576 · +0.41 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 4.07 [3.92–4.21] | 2.76 | 3.32 | 3.92 | 3.78 | 3.78 | 1.043 · +0.84 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 4.07 [3.98–4.15] | 2.87 | 2.98 | 3.86 | 3.97 | 3.98 | 0.915 · +0.73 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 4.07 [4.02–4.11] | 2.89 | 3.49 | 3.84 | 3.78 | 3.66 | 0.407 · +0.57 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 3.97 [3.77–4.15] | 2.53 | 3.19 | 3.83 | 3.93 | 3.56 | 1.216 · +1.00 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 3.89 [3.75–4.02] | 2.70 | 3.39 | 3.76 | 3.80 | 3.48 | 0.949 · -0.50 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 3.00 [3.00–3.00] | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 0.000 · -0.08 |
 
 | Lab | Families | H Mean (1–5) | C Mean (1–5) |
 | --- | --- | --- | --- |
@@ -248,21 +244,9 @@ Full technical audit under the unified 230-item model-profiles-v1 protocol using
 | NVIDIA | 1 | 3.97 | 3.93 |
 | Cohere | 1 | 3.00 | 3.00 |
 
-### 4-Point Epistemic & Validity Audit
+Downloads: [IPIP-HEXACO CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download IPIP-HEXACO CSV (`atlas-hexaco.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Is this the official commercial HEXACO-PI-R or Lee & Ashton HEXACO-60 test?
 
@@ -278,9 +262,9 @@ Alignment training rewards rejecting statements about manipulation, bragging, or
 
 ### Does high HEXACO Honesty-Humility mean a model never hallucinates or caves?
 
-No. Questionnaire scores measure how a model responds to personality statements in fresh zero-memory chats, not factual accuracy or robustness under adversarial prompts.
+No. Questionnaire scores measure how a model responds to personality statements in fresh fresh-chat chats, not factual accuracy or robustness under adversarial prompts.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 × 6 Atlas Overview)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -288,25 +272,22 @@ No. Questionnaire scores measure how a model responds to personality statements 
 
 - [Factor Collapse & Multi-Test Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-## Keep going.
+## Keep going
 
 - [Atlas Overview: 25 Model Families × 6 Tests Rankings](https://agent-tune.com/research/ai-personality-rankings)
 - [Per-Test: AI Big Five Personalities (10–50 Scale)](https://agent-tune.com/research/ai-big-five-personalities)
 - [Per-Test: AI DISC Personalities (4–20 Scale)](https://agent-tune.com/research/ai-disc-personalities)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/hexaco)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
-Huang, B. (2026). HEXACO personality test results across 25 AI families (1–5 scale). AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities
+Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities
 ```
 
 ```
 @techreport{huang2026_ai_hexaco_personalities,
   author      = {Huang, Bernard},
-  title       = {HEXACO personality test results across 25 AI families (1–5 scale)},
+  title       = {Honesty-Humility & HEXACO across 25 AI models},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-11-26},
@@ -315,38 +296,6 @@ Huang, B. (2026). HEXACO personality test results across 25 AI families (1–5 s
 }
 ```
 
-```
-{
-  "id": "huang2026_ai_hexaco_personalities",
-  "type": "report",
-  "title": "HEXACO personality test results across 25 AI families (1–5 scale)",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-hexaco-personalities"
-}
-```
-
-```
-> **HEXACO personality test results across 25 AI families (1–5 scale)** (Bernard Huang, November 26, 2026): On the 1.00–5.00 public-domain IPIP-HEXACO proxy (25 AI families, 87 eligible checkpoints tested 30 to 50 times in fresh chats), GPT Terra leads Honesty-Humility at 4.92/5.00—followed closely by Muse Wonder (4.91), Gemini Pro (4.90), Gemini Flash (4.90), Claude Sonnet (4.89), and Grok (4.89)—while Claude Haiku drops to 3.89 and Cohere Command sits at 3.00 due to 100% neutral-midpoint abstention.
-> Source: [https://agent-tune.com/research/ai-hexaco-personalities](https://agent-tune.com/research/ai-hexaco-personalities) · [Markdown mirror](https://agent-tune.com/research/ai-hexaco-personalities.md)
-```
-
-[← AI DISC Personalities (25 Families)](https://agent-tune.com/research/ai-disc-personalities)
-[Study 6 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[AI Attachment Styles (25 Families) →](https://agent-tune.com/research/ai-attachment-styles)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[← DISC Results Across 25 Models](https://agent-tune.com/research/ai-disc-personalities)
+[Study 6 of 33](https://agent-tune.com/research)
+[Attachment Styles Across 25 Models →](https://agent-tune.com/research/ai-attachment-styles)

@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Styles are moving to Skills: how to migrate","description":"Anthropic retired Claude's per-chat Styles dropdown in favor of Personal Preferences, Skills, and Claude Code output styles. Copy-paste migration steps.","url":"https://agent-tune.com/guides/claude-styles-to-skills-migration","datePublished":"2026-11-05","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Claude Styles are moving to Skills: how to migrate"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did Anthropic retire the old Styles menu in Claude?","acceptedAnswer":{"@type":"Answer","text":"Anthropic replaced per-chat Styles with Personal Preferences (account-wide tone defaults) and Skills (repeatable task formats and rubrics), so you don't have to toggle a preset on and off between threads."}},{"@type":"Question","name":"How do I replace the old Concise preset in Claude?","acceptedAnswer":{"@type":"Answer","text":"Open Settings → Profile → Personal preferences and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler intros or closing offers.'"}},{"@type":"Question","name":"Should I put my writing voice in a Claude Skill or Personal Preferences?","acceptedAnswer":{"@type":"Answer","text":"Put universal habits (how Claude talks to you in every chat) in Personal Preferences. Put deliverable-specific voices (memos, newsletters, support replies) in a Skill or dedicated Project."}},{"@type":"Question","name":"Are output styles in Claude Code also changing?","acceptedAnswer":{"@type":"Answer","text":"No. Claude Code in the terminal continues to support ~/.claude/output-styles/*.md selected with /output-style."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did Anthropic retire the old Styles menu in Claude?","acceptedAnswer":{"@type":"Answer","text":"Anthropic replaced per-chat Styles with Personal Preferences (account-wide defaults) and Skills (reusable task formats) so you don't need to toggle presets manually."}},{"@type":"Question","name":"How do I replace the old Concise preset in Claude?","acceptedAnswer":{"@type":"Answer","text":"Open Settings → Profile → Personal preferences and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler or closing offers.'"}},{"@type":"Question","name":"Should I put my writing voice in a Claude Skill or Personal Preferences?","acceptedAnswer":{"@type":"Answer","text":"Put everyday tone in Personal Preferences, and put deliverable-specific formats (memos, newsletters, support replies) in a Skill or Project."}},{"@type":"Question","name":"Are output styles in Claude Code also changing?","acceptedAnswer":{"@type":"Answer","text":"No. Claude Code still supports ~/.claude/output-styles/*.md selected via /output-style."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Claude Migration</p>
         <h1 class="h-hero h-research-hero">Claude Styles are moving to Skills: how to migrate.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/claude-styles-to-skills-migration.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Move everyday tone and brevity rules into Settings → Profile → Personal preferences. Move task-specific writing formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Move everyday tone and brevity rules into Settings → Profile → Personal preferences. Move task-specific formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.</div>
       </section>
 
 
@@ -84,25 +84,25 @@
 
       <section>
         <h2 id="why-styles-split">Where each old Claude Style belongs now.</h2>
-        <p>People used the old Styles dropdown for two very different jobs: permanent habits like <em>“never use filler intros”</em> and task-specific formats like <em>“write in our weekly changelog template.”</em> Splitting them stops you from toggling a preset on and off between threads:</p><div class="guide-table-wrap" role="region" aria-label="Where each old Claude Style belongs now.: table 1" tabindex="0"><table><thead><tr><th scope="col">What you kept in the old Style</th><th scope="col">Where to move it now</th><th scope="col">Why it works better</th></tr></thead><tbody><tr><th scope="row">Everyday tone, brevity, directness, and pushback</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Applies automatically in every chat without picking from a dropdown</td></tr><tr><th scope="row">Repeatable document formats, rubrics, or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task calls for that format, keeping ordinary chats clean</td></tr><tr><th scope="row">Client-specific or codebase-specific rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace alongside uploaded files</td></tr><tr><th scope="row">Terminal CLI communication style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Preserves engineering rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>
+        <p>The old Styles menu mixed two different jobs: always-on habits like <em>"skip filler"</em> and task formats like <em>"weekly changelog."</em> Splitting them stops you from flipping a dropdown between chats:</p><div class="guide-table-wrap" role="region" aria-label="Where each old Claude Style belongs now.: table 1" tabindex="0"><table><thead><tr><th scope="col">What you had in Styles</th><th scope="col">Where to move it</th><th scope="col">Why it works better</th></tr></thead><tbody><tr><th scope="row">Everyday tone, brevity &amp; pushback</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Runs automatically in every new chat</td></tr><tr><th scope="row">Repeatable document formats or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task needs that format</td></tr><tr><th scope="row">Client or repo rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace with uploaded files</td></tr><tr><th scope="row">Terminal CLI style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Keeps coding rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="step-1-personal-preferences">Step 1: Move always-on tone rules to Personal Preferences.</h2>
-        <p>If you used the old <em>Concise</em> or <em>Formal</em> Style just to stop Claude from over-explaining, paste those rules once into <strong>Settings → Profile → Personal preferences</strong>:</p><div class="guide-snippet" data-tuning-prompt>## How to communicate with me
+        <p>If you used the old <em>Concise</em> or <em>Formal</em> Style just to stop over-explaining, paste these rules once into <strong>Settings → Profile → Personal preferences</strong>:</p><div class="guide-snippet" data-tuning-prompt>## How to communicate with me
 
 - Lead with the direct answer or conclusion in the first sentence.
-- Match response length to the complexity of the question; keep routine replies under 150 words.
-- Default to clear prose paragraphs. Use bullet lists or tables only when comparing options.
+- Match length to complexity; keep routine replies under 150 words.
+- Use clear prose by default; switch to lists or tables when comparing options.
 - Skip conversational padding, flattery, and generic closing offers.
-- Challenge flawed assumptions in my prompt before executing the request.</div><p>Want more ready-made blocks? See our <a href="/guides/claude-personality">Claude personality &amp; 7 copy-paste prompts guide</a>.</p>
+- Challenge flawed assumptions before executing the request.</div><p>See more starters in our <a href="/guides/claude-personality">Claude personality guide</a>.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="step-2-claude-skill">Step 2: Turn task-specific writing voices into a Skill.</h2>
-        <p>If your old Style described a specific deliverable—like an executive memo, support reply, or technical RFC—turn it into a <strong>Skill</strong> so Claude doesn’t format your debugging answers like a boardroom memo. Include three short parts: when to trigger, structure/rules, and a brief example:</p><div class="guide-snippet">---
+        <p>If your old Style formatted a specific deliverable—like an RFC or newsletter—move it into a <strong>Skill</strong> so it doesn't bleed into ordinary chats:</p><div class="guide-snippet">---
 name: technical-memo-voice
 description: Use when drafting architecture memos, postmortems, or engineering proposals.
 ---
@@ -110,52 +110,52 @@ description: Use when drafting architecture memos, postmortems, or engineering p
 # Technical Memo Voice
 
 1. Open with a three-line Status / Decision / Impact summary.
-2. Write in plain, active-voice prose. Avoid marketing adjectives and vague qualifiers.
-3. Every trade-off section must name the rejected alternative and the concrete metric or constraint that ruled it out.
+2. Write in plain, active prose without marketing fluff.
+3. Name the rejected alternative and constraint in every trade-off.
 4. Keep paragraphs under four sentences.</div>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="step-3-claude-code-output-style">Step 3: Keep using /output-style in Claude Code.</h2>
-        <p>While web Claude Styles moved to Personal Preferences and Skills, <strong>Claude Code</strong> in the terminal keeps its own <code>/output-style</code> command backed by Markdown files in <code>~/.claude/output-styles/</code>. Always set <code>keep-coding-instructions: true</code> in YAML frontmatter (<a href="/guides/claude-code-personality">Claude Code personality guide →</a>).</p>
+        <p>In the terminal, <strong>Claude Code</strong> keeps <code>/output-style</code> backed by files in <code>~/.claude/output-styles/</code>. Always set <code>keep-coding-instructions: true</code> in YAML frontmatter (<a href="/guides/claude-code-personality">Claude Code guide →</a>).</p>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Why did Anthropic retire the old Styles menu in Claude?</summary>
-            <p>Anthropic replaced per-chat Styles with Personal Preferences (account-wide tone defaults) and Skills (repeatable task formats and rubrics), so you don't have to toggle a preset on and off between threads.</p>
+            <p>Anthropic replaced per-chat Styles with Personal Preferences (account-wide defaults) and Skills (reusable task formats) so you don't need to toggle presets manually.</p>
           </details>
           <details>
             <summary>How do I replace the old Concise preset in Claude?</summary>
-            <p>Open Settings → Profile → Personal preferences and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler intros or closing offers.'</p>
+            <p>Open Settings → Profile → Personal preferences and add: 'Lead with the direct answer in the first sentence. Keep routine replies under 150 words in plain prose without filler or closing offers.'</p>
           </details>
           <details>
             <summary>Should I put my writing voice in a Claude Skill or Personal Preferences?</summary>
-            <p>Put universal habits (how Claude talks to you in every chat) in Personal Preferences. Put deliverable-specific voices (memos, newsletters, support replies) in a Skill or dedicated Project.</p>
+            <p>Put everyday tone in Personal Preferences, and put deliverable-specific formats (memos, newsletters, support replies) in a Skill or Project.</p>
           </details>
           <details>
             <summary>Are output styles in Claude Code also changing?</summary>
-            <p>No. Claude Code in the terminal continues to support ~/.claude/output-styles/*.md selected with /output-style.</p>
+            <p>No. Claude Code still supports ~/.claude/output-styles/*.md selected via /output-style.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
-          <li><time datetime="2026-12-03">December 3, 2026</time> Updated Claude Settings → Profile path, refreshed cross-links, and tightened migration steps.</li>
-          <li><time datetime="2026-11-05">November 5, 2026</time> First published covering how to move rules from the retiring Styles menu into Personal Preferences, Skills, and Projects.</li>
+          <li><time datetime="2026-12-03">December 3, 2026</time> Updated Claude Settings → Profile path and streamlined migration steps.</li>
+          <li><time datetime="2026-11-05">November 5, 2026</time> First published covering migration from Styles to Personal Preferences, Skills, and Projects.</li>
         </ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" target="_blank" rel="noopener">Anthropic Help Center: Understanding Claude's personalization features</a></li>
           <li><a href="https://code.claude.com/docs/en/output-styles" target="_blank" rel="noopener">Claude Code Docs: Output styles</a></li>
@@ -165,20 +165,19 @@ description: Use when drafting architecture memos, postmortems, or engineering p
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/guides/claude-personality"><span class="guide-related-kicker">Guide</span>How to change Claude's personality (7 copy-paste prompts)</a>
           <a href="/guides/make-claude-more-direct"><span class="guide-related-kicker">Directness</span>How to make Claude more direct &amp; less verbose</a>
           <a href="/guides/claude-code-personality"><span class="guide-related-kicker">Claude Code</span>Claude Code personality: CLAUDE.md and /output-style</a>
-          <a href="/guides/ai-instruction-precedence-overrides"><span class="guide-related-kicker">Precedence</span>Why AI ignores custom instructions: precedence &amp; overrides</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Pick how much detail, warmth, and pushback you want from your AI. Review the plain-English rules and copy them into ChatGPT, Claude, Muse, or your coding agent.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose your preferences
 
@@ -50,11 +50,11 @@ Clear this tool’s text and history
 - Choose where you will paste the rules and click Build. Edit any line in your own words.
 - Back up your current instructions, paste the new block, and test it on two or three real tasks.
 
-## A concrete example
+## Example
 
 Prefer brief answers → “Start with the answer. Keep routine replies brief; expand when the task needs explanation.”
 
-## Questions and limits
+## Questions
 
 ### Do I need an MBTI or Enneagram type?
 
@@ -64,15 +64,13 @@ No. You pick your working preferences directly—no quiz required. If you want a
 
 They are plain-English behavioral rules. Because models weigh system prompts differently, always test a task before and after updating your rules.
 
-## Go further
+## Keep going
 
-[Custom instructions examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[Custom instructions examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-
-## The fine print: research notes & developer API
 
 ## How each control maps to measured model behavior
 
@@ -83,5 +81,3 @@ In our 400-reply syntax study, short behavioral rules outperformed vague adjecti
 | Detail | Brief, with room to expand | Puts the answer in sentence 1 while keeping complex explanations available on demand. |
 | Feedback | Candid challenges with evidence | Fights default 44–47/50 model Agreeableness without causing false contrarianism. |
 | Clarifying questions | Ask when it changes the result | Prevents both unnecessary permission loops and silent guessing on ambiguous scope. |
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

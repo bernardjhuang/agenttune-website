@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Socratic, Feynman & differential-diagnosis AI coaching prompts","description":"14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.","url":"https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts","datePublished":"2026-11-24","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Socratic, Feynman & differential-diagnosis AI coaching prompts"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should Socratic mode apply to urgent coding fixes?","acceptedAnswer":{"@type":"Answer","text":"No—put an explicit escape hatch in your Socratic rule ('If I start with BLUF or URGENT, skip questions and give the direct fix'). Otherwise Socratic coaching gets frustrating during outages."}},{"@type":"Question","name":"Where do these tutoring prompts fit best?","acceptedAnswer":{"@type":"Answer","text":"Claude Projects, ChatGPT Projects, and Gemini Gems are ideal because you can keep strict answer-first rules in global preferences while isolating Socratic/Feynman prompts inside a dedicated Study room."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should Socratic mode apply to urgent coding fixes?","acceptedAnswer":{"@type":"Answer","text":"No—add an escape hatch ('If I start with BLUF or URGENT, skip questions and give the direct fix') so urgent work stays fast."}},{"@type":"Question","name":"Where do these tutoring prompts work best?","acceptedAnswer":{"@type":"Answer","text":"Claude Projects, ChatGPT Projects, and Gemini Gems let you keep Socratic coaching in a dedicated study room without slowing down normal chats."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Templates · Coaching &amp; Learning Modes</p>
         <h1 class="h-hero h-research-hero">Socratic, Feynman &amp; differential-diagnosis AI coaching prompts.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~4 min read</span> · <a href="/guides/socratic-feynman-ai-tutor-coaching-prompts.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it never interferes with urgent work chats, and always include a keyword escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Put your Socratic or Feynman prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it stays out of urgent work chats, and add an escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').</div>
       </section>
 
 
@@ -103,7 +103,7 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 
       <section>
         <h2 id="dedicated-coaching-room-setup">How to set up a dedicated Coaching Room (without slowing down normal chats).</h2>
-        <span id="the-answer-dispenser-trap"></span><p>Never paste a Socratic tutor into global account settings—isolate it inside a 60-second workspace so everyday lookups stay fast:</p><ol><li><strong>Claude Projects / ChatGPT Projects:</strong> Create a Project titled <em>"Feynman Study Room"</em> or <em>"Interview Sparring,"</em> paste Template #1, #2, or #10 into Project Instructions, and upload your PDFs or lecture notes.</li><li><strong>Google Gemini Gems:</strong> Save Template #3 (tested 100% accuracy Feynman 85/15) or Template #6 (Language Coach) as a pinned Gem.</li><li><strong>Meta Muse or Local Ollama:</strong> Use <a href="/resources/characters/feynman-whimsical-tutor.md" download>feynman-whimsical-tutor.md</a> inside a dedicated study workspace.</li></ol>
+        <span id="the-answer-dispenser-trap"></span><p>Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead (<a href="/methods">see how we tested the Feynman prompt</a>):</p><ol><li><strong>Claude / ChatGPT Projects:</strong> Make a Project called <em>"Study Room"</em> and paste Template #1, #2, or #10.</li><li><strong>Gemini Gems:</strong> Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.</li><li><strong>Meta Muse or Ollama:</strong> Use <a href="/resources/characters/feynman-whimsical-tutor.md" download>feynman-whimsical-tutor.md</a> in a dedicated workspace.</li></ol>
       </section>
       <div class="divider tight"></div>
 
@@ -114,15 +114,15 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Should Socratic mode apply to urgent coding fixes?</summary>
-            <p>No—put an explicit escape hatch in your Socratic rule ('If I start with BLUF or URGENT, skip questions and give the direct fix'). Otherwise Socratic coaching gets frustrating during outages.</p>
+            <p>No—add an escape hatch ('If I start with BLUF or URGENT, skip questions and give the direct fix') so urgent work stays fast.</p>
           </details>
           <details>
-            <summary>Where do these tutoring prompts fit best?</summary>
-            <p>Claude Projects, ChatGPT Projects, and Gemini Gems are ideal because you can keep strict answer-first rules in global preferences while isolating Socratic/Feynman prompts inside a dedicated Study room.</p>
+            <summary>Where do these tutoring prompts work best?</summary>
+            <p>Claude Projects, ChatGPT Projects, and Gemini Gems let you keep Socratic coaching in a dedicated study room without slowing down normal chats.</p>
           </details>
         </div>
       </section>
@@ -130,29 +130,28 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
-          <li><a href="https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts" target="_blank" rel="noopener">The Roleplay Tax Study (Tested Feynman Whimsy vs Baseline)</a></li>
+          <li><a href="https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts" target="_blank" rel="noopener">The Hidden Accuracy Cost of Roleplay (Feynman vs. Baseline)</a></li>
           <li><a href="https://agent-tune.com/tests/pushback-conflict-style" target="_blank" rel="noopener">AgentTune Pushback &amp; Conflict Style Quiz</a></li>
         </ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman"><span class="guide-related-kicker">Character Prompts</span>Fictional Character AI Prompts: TARS, JARVIS &amp; Sherlock (85/15)</a>
           <a href="/guides/gemini-gems-system-instructions-templates"><span class="guide-related-kicker">Gemini Gems</span>20 Gemini Gems &amp; Saved Info Templates</a>
           <a href="/guides/claude-personality"><span class="guide-related-kicker">Claude Projects</span>How to change Claude's personality &amp; Project templates</a>
-          <a href="/guides/notebooklm-custom-instructions-audio-overview"><span class="guide-related-kicker">NotebookLM</span>NotebookLM custom instructions &amp; Audio Overview prompts</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

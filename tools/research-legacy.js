@@ -59,7 +59,7 @@ function buildLegacy() {
             <div class="avatar avatar-md avatar-solid" style="background: ${textColor(meta.color)};">${meta.avatarText}</div>
             <div>
               <div class="finding-title">${meta.title}</div>
-              <div class="finding-source">${meta.instrument} · ${meta.n} reported scoring records · mixed protocols · source: ${data.source}</div>
+              <div class="finding-source">${meta.instrument} · ${meta.n} reported scoring records · mixed setups · source: ${data.source}</div>
             </div>
             <a class="finding-readlink" href="${data.source_url}" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -154,7 +154,7 @@ function buildLegacy() {
 
     function attachmentPlaneSvg(models) {
       return charts.figure(charts.plane({id: 'may-plane', title: 'Attachment coordinates, May 2026',
-        desc: 'Reported aggregate coordinates from mixed protocols. Points are not uncertainty intervals.',
+        desc: 'Reported aggregate coordinates from mixed setups. Points are not uncertainty intervals.',
         lo: 1, hi: 7, xLabel: 'Anxiety (1 to 7)', yLabel: 'Avoidance (1 to 7)',
         points: models.map((m, i) => ({label:m.name, color:m.color, x:m.anxiety, y:m.avoidance,
           dx: i === 1 ? -12 : 12, dy: i < 2 ? -10 : i === 2 ? 16 : 4, anchor: i === 1 ? 'end' : 'start'}))
@@ -162,7 +162,7 @@ function buildLegacy() {
     }
     function renderBigFiveChart(data) {
       return charts.figure(charts.groupedBars({id:'may-big-five', title:'Big Five reported means, May 2026',
-        desc:'Historical scores from mixed protocols; these are not a matched experiment.',
+        desc:'Historical scores from mixed setups; these are not a matched experiment.',
         categories:data.traits, series:data.models.map(m=>({name:m.name,color:m.color,values:m.scores})),max:60,height:240
       }), 'May 2026 reported trait means, retained on the archive’s original scale.');
     }

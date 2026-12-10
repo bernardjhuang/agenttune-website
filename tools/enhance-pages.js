@@ -5,6 +5,8 @@ function bespokeOgRel(file){
   if(!file)return null;
   if(file==='about.html')return 'og/hubs/about.png';
   if(file==='about/bernard-huang.html')return 'og/hubs/about-bernard-huang.png';
+  if(file==='methods.html')return 'og/hubs/methods.png';
+  if(file==='agents.html')return 'og/hubs/agents.png';
   if(file==='research.html')return 'og/hubs/research.png';
   if(file==='models/index.html')return 'og/hubs/models.png';
   if(file==='guides/index.html')return 'og/hubs/guides.png';
@@ -90,6 +92,8 @@ function enhance(html,file){
     else if(file==='index.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="Home page as Markdown" href="https://agent-tune.com/index.md" />\n</head>');
     else if(file==='research.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="Research synthesis as Markdown" href="https://agent-tune.com/research.md" />\n</head>');
     else if(file==='about.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="About AgentTune as Markdown" href="https://agent-tune.com/about.md" />\n</head>');
+    else if(file==='methods.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="Research methods as Markdown" href="https://agent-tune.com/methods.md" />\n</head>');
+    else if(file==='agents.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="Agent endpoints as Markdown" href="https://agent-tune.com/agents.md" />\n</head>');
     else if(/^tests\/(?!index\.html$)[^/]+\.html$/.test(file)) html=html.replace('</head>',`<link rel="alternate" type="text/markdown" title="Questionnaire specification as Markdown" href="https://agent-tune.com/${file.replace(/\.html$/,'.md')}" />\n</head>`);
   }
   if(/^research\/(?!index\.html$).+\.html$/.test(file)&&!html.includes('name="citation_title"')&&html.includes('</head>')){
@@ -131,7 +135,9 @@ function enhance(html,file){
     html=html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g,(m,attrs,text)=>{
       let id=/\bid="([^"]+)"/.exec(attrs)?.[1];if(!id){let base=slug(text)||'section';id=base;for(let n=2;ids.has(id);n++)id=base+'-'+n;ids.add(id);attrs+=' id="'+id+'"';}headings.push({id,text:plain(text)});return '<h2'+attrs+'>'+text+'</h2>';
     });
-    if(headings.length>=4){
+    const mainBody=/<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1]||'';
+    const mainWords=plain(mainBody.replace(/<svg[\s\S]*?<\/svg>/g,'')).split(/\s+/).filter(Boolean).length;
+    if(headings.length>=4 && (mainWords>=700 || file.startsWith('models/') || file==='guides/claude-personality.html')){
       const openAttr=(file==='research.html'||!/^(guides|research|models)\//.test(file))?'':' open';
       const toc='<details class="article-toc"'+openAttr+'><summary>On this page</summary><nav aria-label="On this page"><ol>'+headings.map(h=>'<li><a href="#'+h.id+'">'+esc(h.text)+'</a></li>').join('')+'</ol></nav></details>';
       html=html.replace(/(<main[^>]*>[\s\S]*?<\/section>)/,'$1\n'+toc);
@@ -143,11 +149,8 @@ function enhance(html,file){
   if(html.includes('</head>')&&!html.includes('href="https://agent-tune.com/feed.xml"')){
     html=html.replace('</head>','  <link rel="alternate" type="application/atom+xml" title="AgentTune Research &amp; Guides (Atom)" href="https://agent-tune.com/feed.xml" />\n  <link rel="alternate" type="application/feed+json" title="AgentTune Research &amp; Guides (JSON Feed)" href="https://agent-tune.com/feed.json" />\n</head>');
   }
-  if((file.startsWith('research/')||file==='research.html')&&!file.startsWith('models/')&&!html.includes('id="instrument-correction"')){
-    const note='<section id="instrument-correction" class="questionnaire-status provenance-colophon"><p style="margin:0;font-size:14px;line-height:1.6;color:var(--text)"><strong style="color:var(--ink)">Provenance &amp; scoring note:</strong> These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on <a href="/tests/">Tests</a> and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. <a href="/research/data/rights-migration.json">Read the provenance note</a>.</p></section>';
-    html=html.replace('</main>',note+'\n</main>');
-  }
-  if(!html.includes('href="/about"')) html=html.replace(/<a href="\/privacy">/g,'<a href="/about">About</a> · <a href="/privacy">');
+  if(!html.includes('href="/about"')) html=html.replace(/<a href="\/privacy">/g,'<a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">');
+  else if(!html.includes('href="/methods"')&&html.includes('<span class="footer-legal">')) html=html.replace(/(<span class="footer-legal">[\s\S]*?)<a href="\/privacy">/,'$1<a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">');
   html=html.replace(/<a\b([^>]*\bhref="([^"]+)"[^>]*)>/gi,(tag,attrs,href)=>{
     const clean=href.replace(/^https?:\/\/agent-tune\.com/i,'').split('#')[0].split('?')[0];
     const isRawAsset=/\.(?:md|json|csv|zip)$/i.test(clean)||/^\/(?:llms(?:-full)?\.txt|SKILL\.md|tunings\/|output-styles\/|resources\/|research\/data\/)/i.test(clean);
@@ -244,6 +247,17 @@ function markdown(html,url){
   .replace(/\n{3,}/g,'\n\n').trim();
  const isToolPage=/\/tools\/[^/]+$/.test(url);
  const agentNote=isToolPage?`\n> **Agent & MCP equivalent:** Connect to \`https://agent-tune.com/mcp\` (Streamable HTTP, zero auth) to call \`build_preferences\`, \`check_instructions\`, \`convert_instructions\`, \`list_roles\`, \`get_role\`, or \`get_free_tools\` deterministically, or import \`https://agent-tune.com/resources/tools/core.js\` locally.\n`:'';
- return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.${agentNote}\n${text}\n`;
+ let yamlSuffix='';
+ const researchMatch=/\/research\/([^/]+)$/.exec(url);
+ if(researchMatch&&!text.includes('study_id:')){
+   try{
+     const specFile=path.join(ROOT_DIR,'research','src',researchMatch[1]+'.json');
+     if(fs.existsSync(specFile)){
+       const spec=JSON.parse(fs.readFileSync(specFile,'utf8'));
+       if(spec.agentYaml)yamlSuffix=`\n\n## Agent Decision Contract (YAML)\n\n\`\`\`yaml\n${String(spec.agentYaml).trim()}\n\`\`\``;
+     }
+   }catch{}
+ }
+ return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.${agentNote}\n${text}${yamlSuffix}\n`;
 }
 module.exports={enhance,markdown,plain,decodeEntities};

@@ -10,19 +10,19 @@ Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Enginee
 
 ## What I have built here
 
-- **bernardjhuang/agenttune:** 25 MIT Specialist Role prompts (selected from a 72-role taxonomy), 43 MIT communication preference tunings, Claude Code subagent/plugin packaging, and deterministic scoring modules.
+- **bernardjhuang/agenttune:** 25 MIT Specialist Role prompts, 43 MIT communication style templates, Claude Code plugin bundles, and scoring helpers.
 
-- **bernardjhuang/agenttune-benchmarks:** Open CSV and JSON datasets covering 25 AI model families (87 primary / 93 total checkpoints across 2023–2026), factor-collapse forensics, and 15 Wave 1–4 behavioral prompt studies.
+- **bernardjhuang/agenttune-benchmarks:** Open CSV and JSON datasets covering 25 AI model families and 33 behavior studies.
 
-- **bernardjhuang/agenttune-website:** The static site, reproducible build/check pipeline, 12 local browser quizzes, 10 instruction tools, and stateless Streamable HTTP MCP server at `https://agent-tune.com/mcp`.
+- **bernardjhuang/agenttune-website:** This site, 12 browser quizzes, 10 prompt tools, and the free MCP server at `https://agent-tune.com/mcp`.
 
 ## Research standards & disclosure
 
-- **Self-funded & independent:** AgentTune accepts zero sponsorships, paid placements, model-lab grants, or affiliate fees. All OpenRouter API runs are paid directly out of pocket, with per-study spend ($1–$5) published alongside raw JSON/CSV artifacts.
+- **Self-funded & independent:** AgentTune accepts zero sponsorships, paid placements, model-lab grants, or affiliate fees.
 
-- **No affiliation:** Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab evaluated on this site. Results reflect API behavior on the run dates and OpenRouter endpoints recorded in each study.
+- **No affiliation:** Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab evaluated here.
 
-- **Transparent judging tiers:** Of 28 studies in the [Research Hub](https://agent-tune.com/research), 6 use an orthogonal 3-family blind jury (reporting Krippendorff’s α), 8 use disclosed single blind judges (explicitly flagging any same-family overlap with Gemini 4 Neon), and 14 use deterministic computations or zero-memory self-report surveys.
+- **Open grading:** Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Read full details in [How we tested](https://agent-tune.com/methods).
 
 ## Links & contact
 
@@ -30,6 +30,6 @@ Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Enginee
 
 - X / Twitter: [@bernardjhuang](https://x.com/bernardjhuang)
 
-- Email: [hello@agent-tune.com](mailto:hello@agent-tune.com) (bug reports, replication checks, or corrections)
+- Email: [hello@agent-tune.com](mailto:hello@agent-tune.com)
 
-- Project overview: [About AgentTune →](https://agent-tune.com/about) · [28 Studies →](https://agent-tune.com/research) · [25 Model Profiles →](https://agent-tune.com/models/)
+- Explore: [About →](https://agent-tune.com/about) · [33 Studies →](https://agent-tune.com/research) · [25 Model Profiles →](https://agent-tune.com/models/)

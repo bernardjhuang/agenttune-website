@@ -49,6 +49,8 @@
 /pricing.md  /  301
 /developers  /  301
 /developers.md  /  301
+/research/methods  /methods  301
+/research/methods.md  /methods.md  301
 
 # Legacy & Phase C consolidated model profile routes → canonical /models/* (301, zero 2-hop chains)
 /research/claude-opus-5-5-personality  /models/claude-opus  301

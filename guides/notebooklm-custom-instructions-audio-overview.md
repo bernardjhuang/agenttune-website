@@ -4,9 +4,9 @@ Guide & Builder · NotebookLM
 
 # NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** To customize a NotebookLM Audio Overview, open the Studio panel → Audio Overview → Customize and paste a 4-line directive naming the episode format, priority angle, audience level, and host banter limit. You can inspect and reuse the exact prompt tied to any saved audio file from the Studio panel menu later.
+**Quick answer:** Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.
 
 ## Build your NotebookLM Audio Overview steering prompt.
 
@@ -52,29 +52,29 @@ Answer in sentence one with exact source citations. Split supporting points into
 
 Want to check whether your prompt wording has conflicting instructions? Run it through our [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
-## Questions people ask.
+## Questions people ask
 
-### How do I stop NotebookLM Audio Overview hosts from doing generic small talk?
+### How do I stop NotebookLM hosts from doing small talk?
 
-Click Customize before generating the Audio Overview and add an explicit opening rule: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'
+Click Customize before generating and add: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'
 
-### Can I see the custom instructions I used for an older NotebookLM Audio Overview?
+### Can I see the prompt I used for an older Audio Overview?
 
-Yes. Open the Studio panel menu next to a generated Audio Overview artifact to view the custom focus prompt used to create it, so you can reuse or refine the same framing on future notebooks.
+Yes. Open the Studio panel menu next to any generated Audio Overview to view and reuse the custom prompt that created it.
 
-### Do Google Gemini Personal Intelligence settings automatically apply inside NotebookLM?
+### Do Gemini Personal Intelligence settings apply in NotebookLM?
 
-NotebookLM uses its own notebook-scoped source grounding and Audio Overview Customize prompts rather than pulling your general Gemini Personal Intelligence tone rules automatically.
+No—NotebookLM uses its own notebook sources and Audio Overview Customize prompts rather than pulling your general Gemini tone settings automatically.
 
-### Can NotebookLM Audio Overview focus on just one PDF in a multi-source notebook?
+### Can Audio Overview focus on just one PDF in a notebook?
 
-Yes. Uncheck the sources you want to exclude in the Sources panel, or explicitly name the target document and section inside the Audio Overview Customize prompt.
+Yes. Uncheck the other sources in the Sources panel, or name the exact document you want inside the Audio Overview Customize prompt.
 
-## What changed.
+## What changed
 
 - November 20, 2026 First published with interactive NotebookLM Audio Overview prompt builder and 4 reusable studio templates.
 
-## Sources.
+## Sources
 
 - [Google NotebookLM Help Center](https://support.google.com/notebooklm/)
 
@@ -82,9 +82,8 @@ Yes. Uncheck the sources you want to exclude in the Sources panel, or explicitly
 
 - [AgentTune Guide: How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 
-## Keep going.
+## Keep going
 
 - [Gemini: How to change Google Gemini's personality (Settings, Gems & Prompts)](https://agent-tune.com/guides/gemini-personality)
 - [Gemini Live: Google Gemini Live voices list & Personal Intelligence sync fix](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 - [Research AI: Perplexity Spaces custom instructions & prompts](https://agent-tune.com/guides/perplexity-spaces-custom-instructions)
-- [Generator: Custom Instructions Generator → Copyable Prompt](https://agent-tune.com/tools/custom-instructions-generator)

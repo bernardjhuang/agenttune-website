@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Methods &amp; Scoring Notes | AgentTune</title>
+  <meta name="description" content="How AgentTune tests 25 AI model families and 33 behavioral experiments: fresh-chat sampling, blind judging tiers, tie handling, and score scales." />
+
+  <meta property="og:title" content="Research Methods &amp; Scoring Notes — AgentTune" />
+  <meta property="og:description" content="How we test 25 AI models and 33 experiments: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://agent-tune.com/methods" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/hubs/methods.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Research Methods &amp; Scoring Notes — AgentTune" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Research Methods &amp; Scoring Notes — AgentTune" />
+  <meta name="twitter:description" content="How we test 25 AI models and 33 experiments with fresh-chat sampling, blind judging tiers, and open raw datasets." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/hubs/methods.png" />
+
+  <link rel="canonical" href="https://agent-tune.com/methods" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How we test AI models and instructions",
+    "description": "Plain-language methodology for AgentTune benchmarks: fresh-session sampling, blind jury tiers, tie preservation, and raw survey scales.",
+    "url": "https://agent-tune.com/methods",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": {
+      "@type": "Person",
+      "name": "Bernard Huang",
+      "url": "https://agent-tune.com/about/bernard-huang"
+    },
+    "publisher": { "@type": "Organization", "name": "AgentTune", "url": "https://agent-tune.com/" }
+  }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"Methods"}]}</script>
+
+  <script defer src="/consent.js" fetchpriority="low"></script>
+  <link rel="stylesheet" href="/resources/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary"></nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/research">Research</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Methods</span>
+    </nav>
+
+    <main class="article-wrap guide-prose" id="main" tabindex="-1">
+      <section class="hero" style="padding-bottom: 4px;">
+        <p class="page-eyebrow">Methodology &amp; Uncertainty</p>
+        <h1 class="h-hero h-research-hero">How we test AI models and instructions.</h1>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-09">December 9, 2026</time></p>
+        <div class="guide-tldr" role="note" aria-label="Summary"><strong>In short:</strong> Every study runs in fresh chats with zero prior memory so earlier answers cannot bleed into the next trial. All raw data, survey keys, and judge scores live in open files linked from each page and <a href="/agents">For Agents</a>.</div>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="sampling">Fresh chats, repeated trials, and quotas</h2>
+        <p>Every personality survey across our <a href="/models/">25 model profiles</a> ran through OpenRouter in isolated, single-turn calls (typically 100 fresh runs per survey per checkpoint). Eighty-seven checkpoints met our minimum sample threshold (<code>n &ge; 20</code> per scale); six sparse checkpoints with fewer complete runs are marked with a limited-data notice and excluded from headline rankings.</p>
+        <p>Behavioral studies use fixed prompts, fixed grading rubrics, and temperature settings recorded in each study's JSON file. When comparing prompt styles, all conditions run against the same tasks on the same day so API updates cannot skew one arm against another.</p>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="judging">Three ways we grade answers</h2>
+        <ul>
+          <li><strong>3-judge blind panels (11 studies):</strong> Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.</li>
+          <li><strong>Single blind judge + deterministic checks (8 studies):</strong> Exact regex/length/format rules run automatically, paired with one blind grader (clearly disclosed; where a judge shares a family with Gemini 4 Neon, that overlap is flagged).</li>
+          <li><strong>Direct computation &amp; fixed scoring keys (14 studies):</strong> Open survey totals, tie rates, word counts, and code checks computed with zero LLM judging.</li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="scales">What the personality scores actually mean</h2>
+        <p>Personality survey scores measure <strong>what an AI says about itself under a blank prompt</strong>—not human clinical traits or guaranteed coding performance. Five rules govern how we report every number:</p>
+        <ul>
+          <li><strong>Big Five (IPIP-50):</strong> Raw totals run from <code>10</code> to <code>50</code> per trait (midpoint <code>30</code>), not human population percentiles. One general helpfulness factor accounts for roughly <code>64%</code> of variance across models, so treat narrow trait differences cautiously.</li>
+          <li><strong>Honesty-Humility &amp; HEXACO:</strong> Measured directly with the 24-item IPIP-HEXACO public-domain items on a <code>1.00</code> to <code>5.00</code> mean scale—never estimated from safety or refusal proxies.</li>
+          <li><strong>MBTI (OEJTS) &amp; tie preservation:</strong> Traditional quizzes break ties silently by flipping a coin toward letters like <code>INTJ</code>. We keep ties open and report exact tied counts alongside headline types.</li>
+          <li><strong>Uncertainty &amp; consistency bounds:</strong> Because deterministic models repeat the same answer more often than high-variance open-weight models, headline tables show dispersion (95% confidence ranges and response variety) in the underlying CSVs and <a href="/models/">model profiles</a>.</li>
+          <li><strong>Real-task checks:</strong> Small <code>k/3</code> probe sets verify concrete behaviors (correctness, pushing back on errors, following length caps) directly, rather than inferring them from survey answers.</li>
+        </ul>
+      </section>
+
+      <div class="divider tight"></div>
+
+      <section>
+        <h2 id="provenance">Open data, licensing, and corrections</h2>
+        <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R). AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
+        <p>Spot an error or stale endpoint? Email <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--> or inspect the full provenance note in <a href="/research/data/rights-migration.json">rights-migration.json</a>.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+  </div>
+</body>
+</html>

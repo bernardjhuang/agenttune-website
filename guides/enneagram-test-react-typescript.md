@@ -4,22 +4,20 @@ Developer resource · runnable starter & JS scorer
 
 # Open-source Enneagram test & scorer (React + TypeScript + JS).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026 · [Markdown (.md)](https://agent-tune.com/guides/enneagram-test-react-typescript.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026 ·
 
-**Quick answer:** Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci && npm run dev) for a 6-page React + TypeScript Enneagram app. Pass 36 whole-number answers (1–5) to score() to get all nine type totals (4–20) and every tied leader without forcing a fake winner. The code and synthetic demo inputs are MIT-licensed; see the fine print below for OEPS question-text terms.
+**Quick answer:** Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci && npm run dev) for a 6-page React + TypeScript app. Pass 36 integers (1–5) to score() to get all nine totals (4–20) and every tied leader. Code and demo inputs are MIT-licensed; see below for OEPS question-text terms.
 
-## Download the standalone JS scorer or full React + TypeScript starter.
-
-Pick either the full React + TypeScript starter ZIP or the dependency-free CommonJS/browser files:
+## Download the JS scorer or React + TypeScript starter.
 
 | Download | What it includes |
 | --- | --- |
-| [enneagram-react-typescript.zip](https://agent-tune.com/resources/enneagram/enneagram-react-typescript.zip) | Full Vite + React + TypeScript starter with accessible fieldsets, validation, lockfile, and `public/score.js`. |
-| [score.js](https://agent-tune.com/resources/enneagram/score.js) | Zero-dependency MIT JavaScript scorer for Node and browsers: strict input validation, 9 totals (4–20), and explicit tie reporting. |
-| [questions.json](https://agent-tune.com/resources/enneagram/questions.json) | 36 synthetic demo inputs, type keys (4 per type), and scale metadata. |
-| [README.md](https://agent-tune.com/resources/enneagram/README.md) & [LICENSE-code.txt](https://agent-tune.com/resources/enneagram/LICENSE-code.txt) | Integration examples, API contract, and MIT license boundary. |
+| [enneagram-react-typescript.zip](https://agent-tune.com/resources/enneagram/enneagram-react-typescript.zip) | Vite + React + TypeScript starter with accessible forms, validation, lockfile, and `public/score.js`. |
+| [score.js](https://agent-tune.com/resources/enneagram/score.js) | Zero-dependency MIT JavaScript scorer for Node and browsers: input validation, 9 totals (4–20), and tie reporting. |
+| [questions.json](https://agent-tune.com/resources/enneagram/questions.json) | 36 synthetic demo inputs, type keys (4 per type), and scale details. |
+| [README.md](https://agent-tune.com/resources/enneagram/README.md) & [LICENSE-code.txt](https://agent-tune.com/resources/enneagram/LICENSE-code.txt) | Usage examples, API details, and MIT license boundary. |
 
-To run the React starter locally with Node.js 22.12+, extract the archive and run:
+Run the React starter locally with Node.js 22.12+:
 
 ```
 cd enneagram-react-typescript
@@ -27,15 +25,15 @@ npm ci
 npm run dev
 ```
 
-Serve the built `dist/` folder over HTTP (never open the raw HTML file over `file://`). Want to take the live 36-question OEPS test without code? Visit [the live 36-question Enneagram test](https://agent-tune.com/tests/enneagram).
+Serve the built `dist/` folder over HTTP (not `file://`). Want to take the quiz without writing code? Try [the live 36-question Enneagram test](https://agent-tune.com/tests/enneagram).
 
 ## Try the JavaScript scorer live in your browser.
 
-Edit the 36-item array or load a preset below. This widget parses and scores numbers locally using `score.js` without sending or storing answers.
+Edit the 36-item array or load a preset below. Everything runs locally in your browser using `score.js`—no answers are sent or saved.
 
 **Answers in item order (JSON array)**
 
-Exactly 36 whole numbers from 1 to 5. Examples are synthetic test inputs.
+Exactly 36 whole numbers from 1 to 5 (synthetic test inputs).
 
 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]Score answers
 
@@ -49,7 +47,7 @@ Types 1 + 5 tie
 
 ```
 
-## Use the scorer in Node or a browser (with a TypeScript boundary).
+## Use the scorer in Node or a browser.
 
 In Node CommonJS, load `score.js` directly:
 
@@ -61,7 +59,7 @@ console.log(score(answers));
 // leaders: [5], dominantType: 5, topScore: 20
 ```
 
-In the React + TypeScript starter, `public/score.js` loads once and `src/scorer.ts` wraps the single canonical implementation:
+In the React + TypeScript starter, `public/score.js` loads once and `src/scorer.ts` wraps it:
 
 ```
 interface Score {
@@ -74,64 +72,49 @@ interface Score {
 }
 ```
 
-| Field | Contract |
+| Field | Meaning |
 | --- | --- |
-| `version` | `agenttune-enneagram-36-v1` identifying the 36-input 9-group contract. |
-| `scores` | Raw integer totals (4–20) keyed by Enneagram type `1`–`9` (no reversed items). |
-| `topScore` | Highest raw integer total across the nine groups. |
-| `leaders` | Sorted array of every type sharing `topScore`. |
-| `tied` | `true` whenever two or more types share `topScore`. |
-| `dominantType` | Unique leader integer `1`–`9`, or `null` when tied. |
+| `version` | `agenttune-enneagram-36-v1` (36-input, 9-type format). |
+| `scores` | Raw totals (4–20) for types `1`–`9` (no reversed items). |
+| `topScore` | Highest total across all nine types. |
+| `leaders` | Sorted list of every type matching `topScore`. |
+| `tied` | `true` when two or more types share `topScore`. |
+| `dominantType` | Single winner `1`–`9`, or `null` when tied. |
 
-The scorer rejects incomplete or sparse arrays, strings, fractions, and values outside 1–5 so missing responses never coerce silently to neutral.
+The scorer rejects short arrays, strings, decimals, and numbers outside 1–5 so missing answers never silently turn into neutral.
 
-## Preserve uncertainty in the result.
+## Keep ties honest and make forms keyboard-friendly.
 
-Each of the nine groups has four inputs and a raw score from 4 to 20. A result of 16/20 is a raw total, not an 80th percentile or an 80% probability of being that type. None of the 36 items are reverse-scored.
+Each type has four questions (raw score 4–20; no reversed items). When two or more types tie for first, the app lists every leader and sets `dominantType` to `null`—never breaking ties secretly by array order. That matters in practice: in our AI test runs, Claude Opus 5.5 tied on 65 of 100 runs and Fable 5.1 tied on 44 ([how we score](https://agent-tune.com/methods)).
 
-When two or more groups share the maximum total, the app lists every leader and leaves `dominantType` set to `null`. Answering Neutral (3) to all 36 items gives all nine groups 12 points; the result screen explicitly reports a nine-way tie and displays all nine totals instead of picking Type 1 by array order.
+For accessibility, every question uses a native `<fieldset>` and `<legend>` with labeled radio buttons so keyboard users can tab and arrow cleanly across 6-question pages. Incomplete submissions move focus straight to the first missed item.
 
-This matters in empirical testing: in our September 2026 AI archive, Opus 5.5 had 65 tied Enneagram administrations out of 100 and Fable 5.1 had 44. Forcing a single winner hides real ties.
+## Files to customize & licensing notes.
 
-## Make the questionnaire usable with a keyboard.
+- `src/App.tsx` — 6-page layout, radio state, validation, and results screen.
+- `src/styles.css` — colors, spacing, and focus rings.
+- `src/questions.json` — 36 synthetic demo inputs and type mapping.
+- `src/scorer.ts` & `public/score.js` — TypeScript wrapper and scoring logic.
 
-Each item is rendered as the `<legend>` of a native `<fieldset>`, and each response option is a labeled radio button. Keyboard users can tab between groups and arrow through options using standard browser controls. The starter displays six items per page and preserves selections when navigating back.
+**Licensing note:** The MIT license covers our JavaScript scorer and synthetic demo inputs, not third-party questionnaire wording. Our live quiz at [/tests/enneagram](https://agent-tune.com/tests/enneagram) ([questions.json](https://agent-tune.com/resources/scoring/questions.json)) adapts 36 items attributed to the Open-Source Psychometrics Project's OEPS (upstream has 54 items). Check [instrument-rights.json](https://agent-tune.com/resources/content/instrument-rights.json) before redistributing wording, and see [/agents](https://agent-tune.com/agents) for all JSON endpoints.
 
-Submitting an incomplete page identifies the first unanswered item and moves focus to its first radio control. Advancing to the next page or the results view moves focus to the new section heading. Validation messages use an alert region, and the score table uses semantic row and column headers.
-
-## Know which files to customize.
-
-- `src/App.tsx` controls six-page pagination, radio state, validation and the result view.
-- `src/styles.css` controls layout, color contrast and focus rings.
-- `src/questions.json` holds the 36 synthetic demo inputs and group mapping.
-- `src/scorer.ts` declares the TypeScript types and calls the global scorer.
-- `public/score.js` provides the dependency-free scoring implementation.
-
-If you replace the synthetic demo controls in `src/questions.json` with a licensed questionnaire, verify the instrument’s redistribution terms and bump the version identifier so scores from different instruments are never mixed.
-
-## The fine print: provenance, OEPS scope, and MIT licensing.
-
-The developer bundle in `/resources/enneagram/` provides MIT-licensed JavaScript arithmetic and 36 synthetic demo controls for testing form state and tie handling. The separate interactive questionnaire at [the interactive Enneagram questionnaire](https://agent-tune.com/tests/enneagram) and versioned definitions in [the versioned questions.json specification](https://agent-tune.com/resources/scoring/questions.json) use AgentTune’s 36-item adaptation of material attributed to the Open-Source Psychometrics Project’s OEPS (whose live upstream instrument has 54 items).
-
-The MIT code license applies to the original JavaScript implementation and synthetic inputs; it does not relicense third-party questionnaire wording. Review [instrument-rights.json](https://agent-tune.com/resources/content/instrument-rights.json) and [the historical provenance record](https://agent-tune.com/research/data/rights-migration.json) before redistributing questionnaire text.
-
-## Questions people ask.
+## Questions people ask
 
 ### Does the starter ZIP include OEPS question text?
 
-No. The starter ships with 36 original synthetic controls in src/questions.json so you can test pagination, validation, and tie rendering under the MIT license. Verify instrument rights before adding third-party questionnaire wording.
+No. The starter uses 36 synthetic placeholder controls in src/questions.json under the MIT license. Check wording rights before adding third-party items.
 
 ### Where can I take the full interactive Enneagram test?
 
-Take the 36-item Enneagram questionnaire directly in your browser at /tests/enneagram, or choose communication preferences without a test in the generator.
+Take the 36-item test in your browser at /tests/enneagram, or pick communication rules directly in the generator.
 
-## What changed.
+## What changed
 
-- November 16, 2026 Consolidated the standalone JS scorer download table, Node/browser code examples, scoring contract, and live browser scorer widget into this page.
+- November 16, 2026 Consolidated the standalone JS scorer download table, Node/browser code examples, scoring format, and live browser scorer widget into this page.
 
 - September 26, 2026 Documented the React + TypeScript architecture, keyboard accessibility, and synthetic demo inputs.
 
-## Sources.
+## Sources
 
 - [AgentTune Interactive 36-Item Enneagram Test (/tests/enneagram)](https://agent-tune.com/tests/enneagram)
 
@@ -143,9 +126,8 @@ Take the 36-item Enneagram questionnaire directly in your browser at /tests/enne
 
 - [September 2026 research: tied Enneagram results across AI models](https://agent-tune.com/research/ai-personality-rankings)
 
-## Keep going.
+## Keep going
 
 - [Free browser tool: Try the Enneagram scoring playground](https://agent-tune.com/tools/enneagram-scoring-playground)
 - [Interactive test: Take the free 36-item Enneagram test (no email)](https://agent-tune.com/tests/enneagram)
 - [9-type guide: Enneagram AI prompts for all 9 types, wings & ties](https://agent-tune.com/guides/enneagram-ai-prompts)
-- [Research: Reproduce the raw questionnaire results](https://agent-tune.com/guides/reproduce-ai-personality-research)

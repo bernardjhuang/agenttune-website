@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Perplexity Spaces custom instructions: setup, citation rules & 5 templates","description":"How to set up Perplexity AI Profile vs. Space Custom Instructions (4,000-char limit)—plus 5 copy-paste templates for primary sources, docs, and citations.","url":"https://agent-tune.com/guides/perplexity-spaces-custom-instructions","datePublished":"2026-11-16","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Perplexity Spaces custom instructions: setup, citation rules & 5 templates"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I put custom instructions in Perplexity Spaces?","acceptedAnswer":{"@type":"Answer","text":"Open any Space, select its Instructions box in the Space settings panel (up to 4,000 characters), and paste your source-priority and formatting rules. They apply automatically to new threads inside that Space."}},{"@type":"Question","name":"Do Space instructions override Perplexity AI Profile settings?","acceptedAnswer":{"@type":"Answer","text":"Space instructions narrow task and retrieval behavior inside that workspace, while your global AI Profile sets overall user background and general preferences across threads."}},{"@type":"Question","name":"How do I stop Perplexity from citing weak SEO listicles?","acceptedAnswer":{"@type":"Answer","text":"Add a source hierarchy rule directly in Space Instructions prioritizing official docs, primary standards, SEC/government filings, and peer-reviewed journals over secondary blogs, and require publication dates next to claims."}},{"@type":"Question","name":"Can I use MBTI, DISC, or Enneagram tunings in Perplexity?","acceptedAnswer":{"@type":"Answer","text":"Yes—combine any concise communication style block from our library with Space-specific citation rules so you control both epistemic rigor and writing cadence."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I put custom instructions in Perplexity Spaces?","acceptedAnswer":{"@type":"Answer","text":"Open any Space, open its Instructions box (up to 4,000 characters), and paste your source and format rules. They apply to new threads in that Space."}},{"@type":"Question","name":"Do Space instructions override my global AI Profile?","acceptedAnswer":{"@type":"Answer","text":"Space instructions narrow how a specific Space searches and formats answers, while your AI Profile sets your general background and default tone."}},{"@type":"Question","name":"How do I stop Perplexity from citing thin SEO blogs?","acceptedAnswer":{"@type":"Answer","text":"Add a source rule prioritizing official docs, standards, filings, and peer-reviewed papers over secondary blogs, and ask for dates next to claims."}},{"@type":"Question","name":"Can I use MBTI, DISC, or Enneagram tunings in Perplexity?","acceptedAnswer":{"@type":"Answer","text":"Yes—pair any short style block from our library with Space citation rules so you control both writing cadence and source quality."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Perplexity Spaces</p>
         <h1 class="h-hero h-research-hero">Perplexity Spaces custom instructions: setup, citation rules &amp; 5 templates.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/perplexity-spaces-custom-instructions.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Set everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).</div>
       </section>
 
 
@@ -117,35 +117,35 @@
 
       <section>
         <h2 id="reducing-retrieval-drift">Three tweaks that cut Perplexity fluff and stale citations.</h2>
-        <ul><li><strong>Ban unverified extrapolation:</strong> Add <em>“If no authoritative source confirms a number or date, write ‘Not verified in retrieved sources.’”</em></li><li><strong>Surface source disagreements:</strong> Require Perplexity to name conflicts rather than smoothing them over (<a href="/guides/stop-ai-sycophancy-make-ai-push-back">anti-sycophancy rules →</a>).</li><li><strong>Keep rules concise:</strong> Check your Space instructions for bloat or contradictions in the <a href="/tools/instruction-checker">Instruction Checker</a>, or build a custom tone block in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</li></ul>
+        <ul><li><strong>Ban guessing:</strong> Add <em>“If no primary source confirms a number or date, write ‘Not verified in retrieved sources.’”</em></li><li><strong>Show disagreements:</strong> Tell Perplexity to flag conflicts instead of smoothing them over (<a href="/guides/stop-ai-sycophancy-make-ai-push-back">pushback rules →</a>).</li><li><strong>Keep rules tight:</strong> Spot rule conflicts with the <a href="/tools/instruction-checker">Instruction Checker</a>, or build a tone block in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</li></ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Where do I put custom instructions in Perplexity Spaces?</summary>
-            <p>Open any Space, select its Instructions box in the Space settings panel (up to 4,000 characters), and paste your source-priority and formatting rules. They apply automatically to new threads inside that Space.</p>
+            <p>Open any Space, open its Instructions box (up to 4,000 characters), and paste your source and format rules. They apply to new threads in that Space.</p>
           </details>
           <details>
-            <summary>Do Space instructions override Perplexity AI Profile settings?</summary>
-            <p>Space instructions narrow task and retrieval behavior inside that workspace, while your global AI Profile sets overall user background and general preferences across threads.</p>
+            <summary>Do Space instructions override my global AI Profile?</summary>
+            <p>Space instructions narrow how a specific Space searches and formats answers, while your AI Profile sets your general background and default tone.</p>
           </details>
           <details>
-            <summary>How do I stop Perplexity from citing weak SEO listicles?</summary>
-            <p>Add a source hierarchy rule directly in Space Instructions prioritizing official docs, primary standards, SEC/government filings, and peer-reviewed journals over secondary blogs, and require publication dates next to claims.</p>
+            <summary>How do I stop Perplexity from citing thin SEO blogs?</summary>
+            <p>Add a source rule prioritizing official docs, standards, filings, and peer-reviewed papers over secondary blogs, and ask for dates next to claims.</p>
           </details>
           <details>
             <summary>Can I use MBTI, DISC, or Enneagram tunings in Perplexity?</summary>
-            <p>Yes—combine any concise communication style block from our library with Space-specific citation rules so you control both epistemic rigor and writing cadence.</p>
+            <p>Yes—pair any short style block from our library with Space citation rules so you control both writing cadence and source quality.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
           <li><time datetime="2026-12-03">December 3, 2026</time> Added the 4,000-character Space instructions cap to the setup table and updated tool links.</li>
           <li><time datetime="2026-11-16">November 16, 2026</time> First published covering Perplexity Profile AI vs Space Custom Instructions and 5 templates tuned for primary-source retrieval.</li>
@@ -154,7 +154,7 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" target="_blank" rel="noopener">AgentTune: How to Give Your AI a Personality</a></li>
           <li><a href="https://agent-tune.com/guides/ai-custom-instructions-character-limits" target="_blank" rel="noopener">AgentTune: AI Custom Instructions Character Limits (2026)</a></li>
@@ -163,21 +163,19 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/tools/instruction-checker"><span class="guide-related-kicker">Tool</span>Instruction Checker (catch conflicting rules)</a>
           <a href="/guides/ai-custom-instructions-character-limits"><span class="guide-related-kicker">Reference</span>AI custom instructions character limits &amp; templates</a>
           <a href="/guides/stop-ai-sycophancy-make-ai-push-back"><span class="guide-related-kicker">Guide</span>How to stop AI sycophancy &amp; make AI push back</a>
-          <a href="/guides/muse-vs-chatgpt-vs-claude-personality"><span class="guide-related-kicker">Comparison</span>Meta Muse vs ChatGPT vs Claude: personality &amp; memory</a>
-          <a href="/guides/notebooklm-custom-instructions-audio-overview"><span class="guide-related-kicker">Guide &amp; Builder</span>NotebookLM custom instructions &amp; Audio Overview prompts</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

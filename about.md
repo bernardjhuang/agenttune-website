@@ -16,13 +16,13 @@ Find the source repositories on GitHub ([bernardjhuang/agenttune](https://github
 
 ## How we run our experiments
 
-- **Fresh-chat isolation:** All 25 model-family profiles in our [Models directory](https://agent-tune.com/models/) and 33 studies in the [Research Hub](https://agent-tune.com/research) are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n ≥ 20 threshold; 93 total tested including 6 quarantined sparse runs).
+- **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 33 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
 
-- **Disclosed evaluation tiers:** Across our 33 studies, 11 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.
+- **Independent grading:** Task studies use blind grading across separate AI models (11 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read [How we tested](https://agent-tune.com/methods).
 
-- **Limits shown alongside headlines:** Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.
+- **Ties stay visible:** When an MBTI letter would hide a near-tie on an axis (common across 16 of 25 model families), we report exact tie counts rather than silently rounding.
 
-- **Local-first privacy:** All 12 [interactive quizzes and personality tests](https://agent-tune.com/tests/) and 10 [browser utilities](https://agent-tune.com/tools/) score completely inside your tab, while the zero-auth AgentTune MCP server (`https://agent-tune.com/mcp`) processes tool calls statelessly in memory without storing inputs.
+- **Runs in your browser:** All 12 [personality quizzes](https://agent-tune.com/tests/) and 10 [prompt tools](https://agent-tune.com/tools/) run inside your browser tab, and our free [MCP endpoint](https://agent-tune.com/agents) stores zero prompts.
 
 ## What personality templates are (and are not)
 
@@ -30,12 +30,12 @@ Our 68 [Library templates](https://agent-tune.com/library/) (25 [specialist role
 
 ## Start exploring
 
-- [Empirical AI Psychology Archive (33 Studies)](https://agent-tune.com/research) — raw datasets, methodology, and reproducible benchmarks.
+- [Research Hub (33 Studies)](https://agent-tune.com/research) — plain-language findings and open data.
 
-- [25 Model-Family Personality Profiles](https://agent-tune.com/models/) — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.
+- [25 Model Profiles](https://agent-tune.com/models/) — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.
 
-- [39 Setup Guides](https://agent-tune.com/guides/) — exact paste paths and character budgets across every AI client and coding agent.
+- [39 Setup Guides](https://agent-tune.com/guides/) — copy-paste instructions and exact settings paths.
 
-- [25 Specialist Role Templates](https://agent-tune.com/library/roles/) & [43 Personality Tunings](https://agent-tune.com/library/) — MIT-licensed rules ready to paste.
+- [Template Library (68 MIT Setups)](https://agent-tune.com/library/) — 25 specialist roles and 43 style templates.
 
-- [Agent Skill Manifest (SKILL.md)](https://agent-tune.com/SKILL.md) & [llms.txt](https://agent-tune.com/llms.txt) — machine-readable entrypoints and MCP integration.
+- [How We Test](https://agent-tune.com/methods) & [For Agents (MCP & Datasets)](https://agent-tune.com/agents).

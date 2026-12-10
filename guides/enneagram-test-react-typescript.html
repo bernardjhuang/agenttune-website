@@ -31,7 +31,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Open-source Enneagram test & scorer (React + TypeScript + JS)","description":"Copy-paste MIT JavaScript Enneagram scorer (score.js), live 36-item tie-preserving demo & runnable React + TypeScript ZIP. Zero backend or API keys.","url":"https://agent-tune.com/guides/enneagram-test-react-typescript","datePublished":"2026-09-25","dateModified":"2026-11-20","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Open-source Enneagram test & scorer (React + TypeScript + JS)"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the starter ZIP include OEPS question text?","acceptedAnswer":{"@type":"Answer","text":"No. The starter ships with 36 original synthetic controls in src/questions.json so you can test pagination, validation, and tie rendering under the MIT license. Verify instrument rights before adding third-party questionnaire wording."}},{"@type":"Question","name":"Where can I take the full interactive Enneagram test?","acceptedAnswer":{"@type":"Answer","text":"Take the 36-item Enneagram questionnaire directly in your browser at /tests/enneagram, or choose communication preferences without a test in the generator."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the starter ZIP include OEPS question text?","acceptedAnswer":{"@type":"Answer","text":"No. The starter uses 36 synthetic placeholder controls in src/questions.json under the MIT license. Check wording rights before adding third-party items."}},{"@type":"Question","name":"Where can I take the full interactive Enneagram test?","acceptedAnswer":{"@type":"Answer","text":"Take the 36-item test in your browser at /tests/enneagram, or pick communication rules directly in the generator."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -74,9 +74,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Developer resource · runnable starter &amp; JS scorer</p>
         <h1 class="h-hero h-research-hero">Open-source Enneagram test &amp; scorer (React + TypeScript + JS).</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-20">November 20, 2026</time> · <span class="guide-readtime">~5 min read</span> · <a href="/guides/enneagram-test-react-typescript.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-20">November 20, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci &amp;&amp; npm run dev) for a 6-page React + TypeScript Enneagram app. Pass 36 whole-number answers (1–5) to score() to get all nine type totals (4–20) and every tied leader without forcing a fake winner. The code and synthetic demo inputs are MIT-licensed; see the fine print below for OEPS question-text terms.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci &amp;&amp; npm run dev) for a 6-page React + TypeScript app. Pass 36 integers (1–5) to score() to get all nine totals (4–20) and every tied leader. Code and demo inputs are MIT-licensed; see below for OEPS question-text terms.</div>
       </section>
 
 
@@ -84,86 +84,74 @@
 
 
       <section>
-        <h2>Download the standalone JS scorer or full React + TypeScript starter.</h2>
-        <p>Pick either the full React + TypeScript starter ZIP or the dependency-free CommonJS/browser files:</p><div class="guide-table-wrap" role="region" aria-label="Download the standalone JS scorer or full React + TypeScript starter.: table 1" tabindex="0"><table><thead><tr><th scope="col">Download</th><th scope="col">What it includes</th></tr></thead><tbody><tr><th scope="row"><a href="/resources/enneagram/enneagram-react-typescript.zip" download>enneagram-react-typescript.zip</a></th><td>Full Vite + React + TypeScript starter with accessible fieldsets, validation, lockfile, and <code>public/score.js</code>.</td></tr><tr><th scope="row"><a href="/resources/enneagram/score.js" download>score.js</a></th><td>Zero-dependency MIT JavaScript scorer for Node and browsers: strict input validation, 9 totals (4–20), and explicit tie reporting.</td></tr><tr><th scope="row"><a href="/resources/enneagram/questions.json" download>questions.json</a></th><td>36 synthetic demo inputs, type keys (4 per type), and scale metadata.</td></tr><tr><th scope="row"><a href="/resources/enneagram/README.md" download>README.md</a> &amp; <a href="/resources/enneagram/LICENSE-code.txt" download>LICENSE-code.txt</a></th><td>Integration examples, API contract, and MIT license boundary.</td></tr></tbody></table></div><p>To run the React starter locally with Node.js 22.12+, extract the archive and run:</p><pre><code>cd enneagram-react-typescript
+        <h2>Download the JS scorer or React + TypeScript starter.</h2>
+        <div class="guide-table-wrap" role="region" aria-label="Download the JS scorer or React + TypeScript starter.: table 1" tabindex="0"><table><thead><tr><th scope="col">Download</th><th scope="col">What it includes</th></tr></thead><tbody><tr><th scope="row"><a href="/resources/enneagram/enneagram-react-typescript.zip" download>enneagram-react-typescript.zip</a></th><td>Vite + React + TypeScript starter with accessible forms, validation, lockfile, and <code>public/score.js</code>.</td></tr><tr><th scope="row"><a href="/resources/enneagram/score.js" download>score.js</a></th><td>Zero-dependency MIT JavaScript scorer for Node and browsers: input validation, 9 totals (4–20), and tie reporting.</td></tr><tr><th scope="row"><a href="/resources/enneagram/questions.json" download>questions.json</a></th><td>36 synthetic demo inputs, type keys (4 per type), and scale details.</td></tr><tr><th scope="row"><a href="/resources/enneagram/README.md" download>README.md</a> &amp; <a href="/resources/enneagram/LICENSE-code.txt" download>LICENSE-code.txt</a></th><td>Usage examples, API details, and MIT license boundary.</td></tr></tbody></table></div><p>Run the React starter locally with Node.js 22.12+:</p><pre><code>cd enneagram-react-typescript
 npm ci
-npm run dev</code></pre><p>Serve the built <code>dist/</code> folder over HTTP (never open the raw HTML file over <code>file://</code>). Want to take the live 36-question OEPS test without code? Visit <a href="/tests/enneagram">the live 36-question Enneagram test</a>.</p>
+npm run dev</code></pre><p>Serve the built <code>dist/</code> folder over HTTP (not <code>file://</code>). Want to take the quiz without writing code? Try <a href="/tests/enneagram">the live 36-question Enneagram test</a>.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2>Try the JavaScript scorer live in your browser.</h2>
-        <p>Edit the 36-item array or load a preset below. This widget parses and scores numbers locally using <code>score.js</code> without sending or storing answers.</p><form id="enneagram-demo" class="resource-demo"><label for="enneagram-answers"><strong>Answers in item order (JSON array)</strong></label><p id="enneagram-input-help">Exactly 36 whole numbers from 1 to 5. Examples are synthetic test inputs.</p><textarea id="enneagram-answers" rows="5" spellcheck="false" aria-describedby="enneagram-input-help enneagram-message">[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]</textarea><div class="resource-actions"><button type="submit">Score answers</button><button type="button" data-sample="neutral">All neutral</button><button type="button" data-sample="five">Type 5 example</button><button type="button" data-sample="tie">Types 1 + 5 tie</button></div><p id="enneagram-message" role="status" aria-live="polite" aria-atomic="true"></p><pre id="enneagram-output" tabindex="0" aria-label="Scoring result"></pre></form><noscript><p>Enable JavaScript to test the live scoring widget, or download <code>score.js</code> to run in Node.</p></noscript>
+        <p>Edit the 36-item array or load a preset below. Everything runs locally in your browser using <code>score.js</code>—no answers are sent or saved.</p><form id="enneagram-demo" class="resource-demo"><label for="enneagram-answers"><strong>Answers in item order (JSON array)</strong></label><p id="enneagram-input-help">Exactly 36 whole numbers from 1 to 5 (synthetic test inputs).</p><textarea id="enneagram-answers" rows="5" spellcheck="false" aria-describedby="enneagram-input-help enneagram-message">[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]</textarea><div class="resource-actions"><button type="submit">Score answers</button><button type="button" data-sample="neutral">All neutral</button><button type="button" data-sample="five">Type 5 example</button><button type="button" data-sample="tie">Types 1 + 5 tie</button></div><p id="enneagram-message" role="status" aria-live="polite" aria-atomic="true"></p><pre id="enneagram-output" tabindex="0" aria-label="Scoring result"></pre></form><noscript><p>Enable JavaScript to use the live scorer, or download <code>score.js</code> for Node.</p></noscript>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2>Use the scorer in Node or a browser (with a TypeScript boundary).</h2>
+        <h2>Use the scorer in Node or a browser.</h2>
         <p>In Node CommonJS, load <code>score.js</code> directly:</p><div class="guide-snippet">const { score } = require('./score.js');
 const answers = Array(36).fill(3);
 answers.fill(5, 16, 20); // Type 5 items (indices 16-19)
 console.log(score(answers));
-// leaders: [5], dominantType: 5, topScore: 20</div><p>In the React + TypeScript starter, <code>public/score.js</code> loads once and <code>src/scorer.ts</code> wraps the single canonical implementation:</p><pre><code>interface Score {
+// leaders: [5], dominantType: 5, topScore: 20</div><p>In the React + TypeScript starter, <code>public/score.js</code> loads once and <code>src/scorer.ts</code> wraps it:</p><pre><code>interface Score {
   version: string;
   scores: Record&lt;string, number&gt;;
   topScore: number;
   leaders: number[];
   tied: boolean;
   dominantType: number | null;
-}</code></pre><div class="guide-table-wrap" role="region" aria-label="Use the scorer in Node or a browser (with a TypeScript boundary).: table 2" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Contract</th></tr></thead><tbody><tr><th scope="row"><code>version</code></th><td><code>agenttune-enneagram-36-v1</code> identifying the 36-input 9-group contract.</td></tr><tr><th scope="row"><code>scores</code></th><td>Raw integer totals (4–20) keyed by Enneagram type <code>1</code>–<code>9</code> (no reversed items).</td></tr><tr><th scope="row"><code>topScore</code></th><td>Highest raw integer total across the nine groups.</td></tr><tr><th scope="row"><code>leaders</code></th><td>Sorted array of every type sharing <code>topScore</code>.</td></tr><tr><th scope="row"><code>tied</code></th><td><code>true</code> whenever two or more types share <code>topScore</code>.</td></tr><tr><th scope="row"><code>dominantType</code></th><td>Unique leader integer <code>1</code>–<code>9</code>, or <code>null</code> when tied.</td></tr></tbody></table></div><p>The scorer rejects incomplete or sparse arrays, strings, fractions, and values outside 1–5 so missing responses never coerce silently to neutral.</p>
+}</code></pre><div class="guide-table-wrap" role="region" aria-label="Use the scorer in Node or a browser.: table 2" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>version</code></th><td><code>agenttune-enneagram-36-v1</code> (36-input, 9-type format).</td></tr><tr><th scope="row"><code>scores</code></th><td>Raw totals (4–20) for types <code>1</code>–<code>9</code> (no reversed items).</td></tr><tr><th scope="row"><code>topScore</code></th><td>Highest total across all nine types.</td></tr><tr><th scope="row"><code>leaders</code></th><td>Sorted list of every type matching <code>topScore</code>.</td></tr><tr><th scope="row"><code>tied</code></th><td><code>true</code> when two or more types share <code>topScore</code>.</td></tr><tr><th scope="row"><code>dominantType</code></th><td>Single winner <code>1</code>–<code>9</code>, or <code>null</code> when tied.</td></tr></tbody></table></div><p>The scorer rejects short arrays, strings, decimals, and numbers outside 1–5 so missing answers never silently turn into neutral.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2>Preserve uncertainty in the result.</h2>
-        <p>Each of the nine groups has four inputs and a raw score from 4 to 20. A result of 16/20 is a raw total, not an 80th percentile or an 80% probability of being that type. None of the 36 items are reverse-scored.</p><p>When two or more groups share the maximum total, the app lists every leader and leaves <code>dominantType</code> set to <code>null</code>. Answering Neutral (3) to all 36 items gives all nine groups 12 points; the result screen explicitly reports a nine-way tie and displays all nine totals instead of picking Type 1 by array order.</p><p>This matters in empirical testing: in our September 2026 AI archive, Opus 5.5 had 65 tied Enneagram administrations out of 100 and Fable 5.1 had 44. Forcing a single winner hides real ties.</p>
+        <h2>Keep ties honest and make forms keyboard-friendly.</h2>
+        <p>Each type has four questions (raw score 4–20; no reversed items). When two or more types tie for first, the app lists every leader and sets <code>dominantType</code> to <code>null</code>—never breaking ties secretly by array order. That matters in practice: in our AI test runs, Claude Opus 5.5 tied on 65 of 100 runs and Fable 5.1 tied on 44 (<a href="/methods">how we score</a>).</p><p>For accessibility, every question uses a native <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> with labeled radio buttons so keyboard users can tab and arrow cleanly across 6-question pages. Incomplete submissions move focus straight to the first missed item.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2>Make the questionnaire usable with a keyboard.</h2>
-        <p>Each item is rendered as the <code>&lt;legend&gt;</code> of a native <code>&lt;fieldset&gt;</code>, and each response option is a labeled radio button. Keyboard users can tab between groups and arrow through options using standard browser controls. The starter displays six items per page and preserves selections when navigating back.</p><p>Submitting an incomplete page identifies the first unanswered item and moves focus to its first radio control. Advancing to the next page or the results view moves focus to the new section heading. Validation messages use an alert region, and the score table uses semantic row and column headers.</p>
-      </section>
-      <div class="divider tight"></div>
-
-      <section>
-        <h2>Know which files to customize.</h2>
-        <ul><li><code>src/App.tsx</code> controls six-page pagination, radio state, validation and the result view.</li><li><code>src/styles.css</code> controls layout, color contrast and focus rings.</li><li><code>src/questions.json</code> holds the 36 synthetic demo inputs and group mapping.</li><li><code>src/scorer.ts</code> declares the TypeScript types and calls the global scorer.</li><li><code>public/score.js</code> provides the dependency-free scoring implementation.</li></ul><p>If you replace the synthetic demo controls in <code>src/questions.json</code> with a licensed questionnaire, verify the instrument’s redistribution terms and bump the version identifier so scores from different instruments are never mixed.</p>
-      </section>
-      <div class="divider tight"></div>
-
-      <section>
-        <h2>The fine print: provenance, OEPS scope, and MIT licensing.</h2>
-        <p>The developer bundle in <code>/resources/enneagram/</code> provides MIT-licensed JavaScript arithmetic and 36 synthetic demo controls for testing form state and tie handling. The separate interactive questionnaire at <a href="/tests/enneagram">the interactive Enneagram questionnaire</a> and versioned definitions in <a href="/resources/scoring/questions.json">the versioned questions.json specification</a> use AgentTune’s 36-item adaptation of material attributed to the Open-Source Psychometrics Project’s OEPS (whose live upstream instrument has 54 items).</p><p>The MIT code license applies to the original JavaScript implementation and synthetic inputs; it does not relicense third-party questionnaire wording. Review <a href="/resources/content/instrument-rights.json">instrument-rights.json</a> and <a href="/research/data/rights-migration.json">the historical provenance record</a> before redistributing questionnaire text.</p>
+        <h2>Files to customize & licensing notes.</h2>
+        <ul><li><code>src/App.tsx</code> — 6-page layout, radio state, validation, and results screen.</li><li><code>src/styles.css</code> — colors, spacing, and focus rings.</li><li><code>src/questions.json</code> — 36 synthetic demo inputs and type mapping.</li><li><code>src/scorer.ts</code> &amp; <code>public/score.js</code> — TypeScript wrapper and scoring logic.</li></ul><p><strong>Licensing note:</strong> The MIT license covers our JavaScript scorer and synthetic demo inputs, not third-party questionnaire wording. Our live quiz at <a href="/tests/enneagram">/tests/enneagram</a> (<a href="/resources/scoring/questions.json">questions.json</a>) adapts 36 items attributed to the Open-Source Psychometrics Project's OEPS (upstream has 54 items). Check <a href="/resources/content/instrument-rights.json">instrument-rights.json</a> before redistributing wording, and see <a href="/agents">/agents</a> for all JSON endpoints.</p>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Does the starter ZIP include OEPS question text?</summary>
-            <p>No. The starter ships with 36 original synthetic controls in src/questions.json so you can test pagination, validation, and tie rendering under the MIT license. Verify instrument rights before adding third-party questionnaire wording.</p>
+            <p>No. The starter uses 36 synthetic placeholder controls in src/questions.json under the MIT license. Check wording rights before adding third-party items.</p>
           </details>
           <details>
             <summary>Where can I take the full interactive Enneagram test?</summary>
-            <p>Take the 36-item Enneagram questionnaire directly in your browser at /tests/enneagram, or choose communication preferences without a test in the generator.</p>
+            <p>Take the 36-item test in your browser at /tests/enneagram, or pick communication rules directly in the generator.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
-          <li><time datetime="2026-11-16">November 16, 2026</time> Consolidated the standalone JS scorer download table, Node/browser code examples, scoring contract, and live browser scorer widget into this page.</li>
+          <li><time datetime="2026-11-16">November 16, 2026</time> Consolidated the standalone JS scorer download table, Node/browser code examples, scoring format, and live browser scorer widget into this page.</li>
           <li><time datetime="2026-09-26">September 26, 2026</time> Documented the React + TypeScript architecture, keyboard accessibility, and synthetic demo inputs.</li>
         </ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="/tests/enneagram" target="_blank" rel="noopener">AgentTune Interactive 36-Item Enneagram Test (/tests/enneagram)</a></li>
           <li><a href="https://react.dev/learn/typescript" target="_blank" rel="noopener">React documentation: using TypeScript</a></li>
@@ -175,20 +163,19 @@ console.log(score(answers));
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/tools/enneagram-scoring-playground"><span class="guide-related-kicker">Free browser tool</span>Try the Enneagram scoring playground</a>
           <a href="/tests/enneagram"><span class="guide-related-kicker">Interactive test</span>Take the free 36-item Enneagram test (no email)</a>
           <a href="/guides/enneagram-ai-prompts"><span class="guide-related-kicker">9-type guide</span>Enneagram AI prompts for all 9 types, wings &amp; ties</a>
-          <a href="/guides/reproduce-ai-personality-research"><span class="guide-related-kicker">Research</span>Reproduce the raw questionnaire results</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

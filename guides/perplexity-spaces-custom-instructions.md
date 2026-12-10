@@ -4,9 +4,9 @@ Guide · Perplexity Spaces
 
 # Perplexity Spaces custom instructions: setup, citation rules & 5 templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** Set everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
+**Quick answer:** Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
 
 ## Global AI Profile vs. Perplexity Spaces instructions.
 
@@ -73,44 +73,42 @@ Because Perplexity synthesizes live search snippets, rules that tell it how to h
 
 ## Three tweaks that cut Perplexity fluff and stale citations.
 
-- **Ban unverified extrapolation:** Add “If no authoritative source confirms a number or date, write ‘Not verified in retrieved sources.’”
-- **Surface source disagreements:** Require Perplexity to name conflicts rather than smoothing them over ([anti-sycophancy rules →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
-- **Keep rules concise:** Check your Space instructions for bloat or contradictions in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), or build a custom tone block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
+- **Ban guessing:** Add “If no primary source confirms a number or date, write ‘Not verified in retrieved sources.’”
+- **Show disagreements:** Tell Perplexity to flag conflicts instead of smoothing them over ([pushback rules →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
+- **Keep rules tight:** Spot rule conflicts with the [Instruction Checker](https://agent-tune.com/tools/instruction-checker), or build a tone block in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
 
-## Questions people ask.
+## Questions people ask
 
 ### Where do I put custom instructions in Perplexity Spaces?
 
-Open any Space, select its Instructions box in the Space settings panel (up to 4,000 characters), and paste your source-priority and formatting rules. They apply automatically to new threads inside that Space.
+Open any Space, open its Instructions box (up to 4,000 characters), and paste your source and format rules. They apply to new threads in that Space.
 
-### Do Space instructions override Perplexity AI Profile settings?
+### Do Space instructions override my global AI Profile?
 
-Space instructions narrow task and retrieval behavior inside that workspace, while your global AI Profile sets overall user background and general preferences across threads.
+Space instructions narrow how a specific Space searches and formats answers, while your AI Profile sets your general background and default tone.
 
-### How do I stop Perplexity from citing weak SEO listicles?
+### How do I stop Perplexity from citing thin SEO blogs?
 
-Add a source hierarchy rule directly in Space Instructions prioritizing official docs, primary standards, SEC/government filings, and peer-reviewed journals over secondary blogs, and require publication dates next to claims.
+Add a source rule prioritizing official docs, standards, filings, and peer-reviewed papers over secondary blogs, and ask for dates next to claims.
 
 ### Can I use MBTI, DISC, or Enneagram tunings in Perplexity?
 
-Yes—combine any concise communication style block from our library with Space-specific citation rules so you control both epistemic rigor and writing cadence.
+Yes—pair any short style block from our library with Space citation rules so you control both writing cadence and source quality.
 
-## What changed.
+## What changed
 
 - December 3, 2026 Added the 4,000-character Space instructions cap to the setup table and updated tool links.
 
 - November 16, 2026 First published covering Perplexity Profile AI vs Space Custom Instructions and 5 templates tuned for primary-source retrieval.
 
-## Sources.
+## Sources
 
 - [AgentTune: How to Give Your AI a Personality](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 
 - [AgentTune: AI Custom Instructions Character Limits (2026)](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 
-## Keep going.
+## Keep going
 
 - [Tool: Instruction Checker (catch conflicting rules)](https://agent-tune.com/tools/instruction-checker)
 - [Reference: AI custom instructions character limits & templates](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 - [Guide: How to stop AI sycophancy & make AI push back](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
-- [Comparison: Meta Muse vs ChatGPT vs Claude: personality & memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
-- [Guide & Builder: NotebookLM custom instructions & Audio Overview prompts](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)

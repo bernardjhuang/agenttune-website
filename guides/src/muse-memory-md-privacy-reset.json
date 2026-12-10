@@ -6,47 +6,47 @@
   "description": "View, prune, or reset Meta Muse's Memory.md without losing Soul.md—plus how to turn off model training and avoid an accidental full account wipe.",
   "pill": "Guide · Meta Muse",
   "h1": "Meta Muse Memory.md: privacy, training opt-out, and safe reset.",
-  "dek": "Audit and clear stale memories in two minutes without touching Soul.md—and know the difference between clearing Memory.md and hitting Reset Muse.",
-  "lede": "Meta Muse saves ongoing facts about you in <strong>Memory.md</strong> under Assistant Identity. After a few weeks, stale project notes or one-off chats can bleed into unrelated threads. Here is how to audit or reset <code>Memory.md</code> safely without losing your <code>Soul.md</code> personality, plus how to turn off model training.",
-  "answer": "Tap Assistant icon → Identity → Memory (or Settings → Personalization → Assistant Identity → Memory.md) to edit or clear saved facts without touching Soul.md or Identity.md. To stop Meta from training on your chats, toggle off 'Help improve our AI models' under Settings → Data controls. Avoid Settings → Data Controls → Reset Muse unless you want to permanently wipe Main Chat, files, and active Tasks.",
+  "dek": "Clean up stale memories in two minutes without touching Soul.md—and know the difference between clearing Memory.md and hitting Reset Muse.",
+  "lede": "Meta Muse stores ongoing facts about you in <strong>Memory.md</strong>. Over time, old project notes or one-off chats can creep into unrelated threads. Here is how to trim or clear <code>Memory.md</code> safely without losing <code>Soul.md</code>, and how to turn off model training.",
+  "answer": "Tap Assistant icon → Identity → Memory to edit or clear saved facts without touching Soul.md or Identity.md. To opt out of training, toggle off 'Help improve our AI models' under Settings → Data controls. Avoid Settings → Data Controls → Reset Muse unless you want to permanently wipe your Main Chat, files, and active Tasks.",
   "sections": [
     {
       "id": "how-to-audit-or-reset-memory-md",
-      "h2": "How to audit or reset Memory.md without wiping Soul.md.",
-      "html": "<p>You can clean up <code>Memory.md</code> directly in settings or through Main Chat:</p><ol><li>Open <strong>Assistant icon → Identity → Memory</strong> (or <strong>Settings → Personalization → Assistant Identity → Memory.md</strong>).</li><li>Delete outdated bullets, finished sprints, or awkward one-off notes while leaving <code>Soul.md</code> and <code>Identity.md</code> untouched.</li></ol><p>If you prefer cleaning it in Main Chat, name <code>Memory.md</code> explicitly so Muse never rewrites your personality file:</p><div class=\"guide-snippet\">Show me the current contents of Memory.md grouped into: (1) durable work context, (2) personal preferences, and (3) one-off task notes. Do not edit Soul.md or Identity.md.</div><p>To prune stale notes while keeping your role and tools:</p><div class=\"guide-snippet\">Clear all finished projects and temporary notes from Memory.md, keeping only my role and primary tools. Leave Soul.md and Identity.md unchanged, and show me the updated Memory.md before saving.</div>"
+      "h2": "Clean up or reset Memory.md without wiping Soul.md.",
+      "html": "<p>Open <strong>Assistant icon → Identity → Memory</strong> to delete outdated bullets while leaving <code>Soul.md</code> and <code>Identity.md</code> intact—or inspect and prune it in Main Chat:</p><div class=\"guide-snippet\">Show me the current contents of Memory.md grouped into: (1) durable work context, (2) personal preferences, and (3) one-off task notes. Do not edit Soul.md or Identity.md.</div><div class=\"guide-snippet\">Clear all finished projects and temporary notes from Memory.md, keeping only my role and primary tools. Leave Soul.md and Identity.md unchanged, and show me the updated Memory.md before saving.</div>"
     },
     {
       "id": "privacy-training-opt-out-and-full-reset-warning",
-      "h2": "Privacy controls: model training opt-out vs. full Reset Muse.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">Where to find it</th><th scope=\"col\">What it affects</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Opt out of model training</strong></th><td><strong>Settings → Data controls → Help improve our AI models</strong></td><td>Starts enabled by default; toggle off anytime without deleting memories or files.</td></tr><tr><th scope=\"row\"><strong>Forget a single topic</strong></th><td>Ask in chat or delete lines in <code>Memory.md</code></td><td>Removes only that fact; keeps <code>Soul.md</code>, <code>Identity.md</code>, and Tasks intact.</td></tr><tr><th scope=\"row\"><strong>Use disposable Side Chats</strong></th><td>Open a Side Chat for sensitive/throwaway work</td><td>Keeps one-off threads out of Main Chat; delete the Side Chat when done.</td></tr><tr><th scope=\"row\"><strong>Download your data</strong></th><td><strong>Settings → Data Controls</strong></td><td>Export a backup copy of your files and history before making major changes.</td></tr><tr><th scope=\"row\"><strong>Full Reset Muse (destructive)</strong></th><td><strong>Settings → Data Controls → Reset Muse</strong></td><td><strong>Permanently deletes</strong> Main Chat history, files (including <code>Soul.md</code>), and active Tasks. Back up first.</td></tr></tbody></table></div>"
+      "h2": "Privacy controls: training opt-out vs. Reset Muse.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">Where</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Opt out of training</strong></th><td><strong>Settings → Data controls → Help improve our AI models</strong></td><td>On by default; toggle off without deleting files or memories.</td></tr><tr><th scope=\"row\"><strong>Forget a topic</strong></th><td>Ask in chat or edit <code>Memory.md</code></td><td>Removes that fact; keeps <code>Soul.md</code> and Tasks intact.</td></tr><tr><th scope=\"row\"><strong>Side Chats</strong></th><td>Open a Side Chat for throwaway work</td><td>Keeps one-off threads out of Main Chat.</td></tr><tr><th scope=\"row\"><strong>Full Reset Muse</strong></th><td><strong>Settings → Data Controls → Reset Muse</strong></td><td><strong>Permanently deletes</strong> Main Chat, files, and Tasks. Back up first under Data Controls.</td></tr></tbody></table></div>"
     },
     {
       "id": "what-belongs-in-memory-md",
-      "h2": "What belongs in Memory.md vs. Soul.md (and what to delete).",
-      "html": "<p>When temporary tasks get saved into <code>Memory.md</code>, Muse loads them into future chats and forces repetitive callbacks. Keep the three boundaries clean:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Keep in Memory.md</th><th scope=\"col\">Move to Soul.md</th><th scope=\"col\">Delete from both</th></tr></thead><tbody><tr><td>Your role, primary stack, and recurring deliverables</td><td>Rules like \"lead with the answer\" or \"use plain prose\"</td><td>One-time trip dates, finished tasks, old debug logs</td></tr><tr><td>Standing audience or style guide context</td><td>How strongly Muse should push back on weak premises</td><td>Passwords, API keys, client secrets, private IDs</td></tr><tr><td>Tools you use every week</td><td>Formatting defaults for code, tables, and summaries</td><td>Contradictory notes saved from a single brainstorm</td></tr></tbody></table></div>"
+      "h2": "What belongs in Memory.md vs. Soul.md.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Keep in Memory.md</th><th scope=\"col\">Put in Soul.md</th><th scope=\"col\">Delete</th></tr></thead><tbody><tr><td>Role, stack &amp; weekly tools</td><td>Length, prose &amp; pushback rules</td><td>Finished tasks &amp; old logs</td></tr><tr><td>Ongoing project context</td><td>Formatting defaults</td><td>Passwords, keys &amp; secrets</td></tr></tbody></table></div>"
     },
     {
       "id": "clean-memory-md-template",
-      "h2": "A clean 2-section Memory.md template + anti-callback rule.",
-      "html": "<p>Split <code>Memory.md</code> into two short headings so monthly pruning takes 30 seconds:</p><div class=\"guide-snippet\"># Memory\n\n## Durable context\n- Role: Product engineer working on web applications in TypeScript and Python.\n- Audience: Technical teammates; skip beginner explanations of standard APIs.\n\n## Active projects (review monthly)\n- Current focus: Static site build tooling and search analytics.</div><p>Then add these lines to your <code>Soul.md</code> so Muse stops forcing past projects into unrelated chats:</p><div class=\"guide-snippet\" data-tuning-prompt>## How to work with me\n\n- Answer the question first, then give supporting detail only when needed.\n- Use saved facts from Memory.md only when directly relevant to the current task.\n- Do not force connections to past projects in unrelated conversations.\n- Ask before saving temporary constraints to Memory.md.</div>"
+      "h2": "A clean 2-section Memory.md template.",
+      "html": "<p>Split <code>Memory.md</code> into two short headings so monthly cleanup takes 30 seconds:</p><div class=\"guide-snippet\"># Memory\n\n## Durable context\n- Role: Product engineer working on web applications in TypeScript and Python.\n- Audience: Technical teammates; skip beginner explanations of standard APIs.\n\n## Active projects (review monthly)\n- Current focus: Static site build tooling and search analytics.</div><p>Then add these lines to <code>Soul.md</code> so Muse stops pulling past projects into unrelated chats:</p><div class=\"guide-snippet\" data-tuning-prompt>## How to work with me\n\n- Answer the question first, then give supporting detail only when needed.\n- Use saved facts from Memory.md only when directly relevant to the current task.\n- Do not force connections to past projects in unrelated conversations.\n- Ask before saving temporary constraints to Memory.md.</div>"
     }
   ],
   "faq": [
     {
       "q": "How do I see what Meta Muse remembers about me?",
-      "a": "Open Assistant icon → Identity → Memory (or Settings → Personalization → Assistant Identity → Memory.md), or ask Muse in chat to print the current contents of Memory.md."
+      "a": "Open Assistant icon → Identity → Memory, or ask Muse in chat to print Memory.md."
     },
     {
       "q": "Does clearing Memory.md delete my Soul.md personality?",
-      "a": "No—editing or clearing Memory.md leaves Soul.md and Identity.md intact. Only Settings → Data Controls → Reset Muse wipes everything."
+      "a": "No—editing or clearing Memory.md leaves Soul.md and Identity.md untouched. Only Settings → Data Controls → Reset Muse wipes everything."
     },
     {
       "q": "How do I stop Meta from training on my Muse chats?",
-      "a": "Go to Settings → Data controls and switch off 'Help improve our AI models' (which starts enabled by default). Turning it off does not delete your files or memories."
+      "a": "Go to Settings → Data controls and switch off 'Help improve our AI models' (on by default). Turning it off keeps your files and memories intact."
     },
     {
-      "q": "How do I stop Meta Muse from bringing up old topics in every chat?",
-      "a": "Delete finished projects from Memory.md, and add a rule in Soul.md instructing Muse to reference Memory.md only when directly relevant to the current prompt."
+      "q": "How do I stop Muse from bringing up old topics?",
+      "a": "Remove finished projects from Memory.md, and add a line in Soul.md telling Muse to use Memory.md only when it directly fits the current prompt."
     }
   ],
   "changelog": [
@@ -88,16 +88,6 @@
       "kicker": "Templates",
       "label": "Meta Muse Soul.md templates",
       "href": "/guides/muse-soul-md-templates"
-    },
-    {
-      "kicker": "Comparison",
-      "label": "Meta AI vs Meta Muse: how to change personality and tone",
-      "href": "/guides/meta-ai-vs-meta-muse-personality"
-    },
-    {
-      "kicker": "Guide",
-      "label": "Project vs account instructions: what overrides what",
-      "href": "/guides/ai-instruction-precedence-overrides"
     }
   ],
   "promptModel": "muse",

@@ -6,60 +6,60 @@
   "description": "Compare CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, copilot-instructions.md, GEMINI.md, Windsurf, and Cline: paths, frontmatter, limits, and templates.",
   "pill": "Reference · Coding Agent Rules",
   "h1": "CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.",
-  "dek": "File locations, YAML frontmatter, size limits, and single-source templates across all 7 major coding agents.",
-  "lede": "Most engineering teams juggle multiple coding agents—Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and Cline. Shared repo files tell every agent how to build and test your code; a short personal block tells it how to talk to you and flag risk. Below is the complete 7-agent matrix, exact frontmatter formats, and an interactive rules builder.",
-  "answer": "Use AGENTS.md as your shared repo rules file across tools (Codex CLI caps combined AGENTS.md files at 32 KiB; Cursor, Cline, and Copilot read it too). Add tool-specific files only where needed—CLAUDE.md for Claude Code, .cursor/rules/*.mdc with alwaysApply/globs frontmatter for Cursor, .github/copilot-instructions.md for Copilot, GEMINI.md for Gemini CLI, .windsurf/rules/*.md for Windsurf, and .clinerules/ for Cline.",
+  "dek": "File locations, YAML frontmatter, size caps, and clean single-source templates across all 7 major coding agents.",
+  "lede": "Most teams use more than one coding agent—Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, or Cline. Keep shared build and test rules in one repo file, and put your personal tone rules in your own user-global config. Below is the 7-agent cheat sheet, exact file syntax, and an interactive builder.",
+  "answer": "Put shared repository rules in AGENTS.md (Codex CLI caps combined AGENTS.md files at 32 KiB; Cursor, Cline, and Copilot read it too). Add tool-specific files only when needed: CLAUDE.md for Claude Code, .cursor/rules/*.mdc for Cursor, .github/copilot-instructions.md for Copilot, GEMINI.md for Gemini CLI, .windsurf/rules/*.md for Windsurf, and .clinerules/ for Cline.",
   "promptModel": "astra-6",
   "promptDestination": "codex-cli",
   "sections": [
     {
       "id": "complete-rules-matrix",
-      "h2": "Complete repository rules matrix across 7 coding agents.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Coding agent</th><th scope=\"col\">Primary repo file(s)</th><th scope=\"col\">User / global scope</th><th scope=\"col\">Size &amp; frontmatter notes</th><th scope=\"col\">Details</th></tr></thead><tbody><tr><th scope=\"row\">Claude Code</th><td><code>CLAUDE.md</code>, <code>CLAUDE.local.md</code>, <code>.claude/rules/*.md</code></td><td><code>~/.claude/CLAUDE.md</code> &amp; <code>~/.claude/output-styles/</code></td><td>Modular <code>@path</code> imports; nested dir load</td><td><a href=\"/guides/claude-code-personality\">CLAUDE.md guide →</a></td></tr><tr><th scope=\"row\">OpenAI Codex CLI</th><td><code>AGENTS.md</code>, <code>AGENTS.override.md</code></td><td><code>~/.codex/AGENTS.md</code></td><td>32 KiB combined cap (<code>project_doc_max_bytes</code>)</td><td><a href=\"/guides/codex-agents-md-guide\">AGENTS.md guide →</a></td></tr><tr><th scope=\"row\">Cursor</th><td><code>.cursor/rules/*.mdc</code> (legacy <code>.cursorrules</code>)</td><td>Cursor Settings → Rules for AI</td><td>YAML <code>alwaysApply</code>, <code>globs</code>, <code>description</code></td><td><a href=\"#cursor-copilot-gemini-formats\">Cursor .mdc syntax ↓</a></td></tr><tr><th scope=\"row\">GitHub Copilot</th><td><code>.github/copilot-instructions.md</code> &amp; <code>.github/instructions/*.instructions.md</code></td><td>VS Code / IDE user instructions</td><td>Plain Markdown; optional <code>applyTo</code> globs</td><td><a href=\"#cursor-copilot-gemini-formats\">Copilot snippet ↓</a></td></tr><tr><th scope=\"row\">Gemini CLI / Code Assist</th><td><code>GEMINI.md</code> (root &amp; subdirs)</td><td><code>~/.gemini/GEMINI.md</code></td><td>Plain Markdown; hierarchical load</td><td><a href=\"/guides/gemini-personality\">Gemini guide →</a></td></tr><tr><th scope=\"row\">Windsurf (Cascade)</th><td><code>.windsurf/rules/*.md</code> (legacy <code>.windsurfrules</code>)</td><td>Windsurf Global Rules</td><td>Modular always-on &amp; glob Markdown rules</td><td><a href=\"#windsurf-cline-templates-builder\">Windsurf &amp; Cline ↓</a></td></tr><tr><th scope=\"row\">Cline (VS Code)</th><td><code>.clinerules/</code> (or <code>.cline/rules/</code>)</td><td>Cline Global Rules</td><td>Auto-reads legacy <code>.windsurfrules</code> &amp; <code>.cursorrules</code></td><td><a href=\"#windsurf-cline-templates-builder\">Cline workflow ↓</a></td></tr></tbody></table></div>"
+      "h2": "Rules file cheat sheet across 7 coding agents.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Coding agent</th><th scope=\"col\">Repo file(s)</th><th scope=\"col\">Personal global file</th><th scope=\"col\">Key notes</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"/guides/claude-code-personality\">Claude Code</a></th><td><code>CLAUDE.md</code>, <code>CLAUDE.local.md</code>, <code>.claude/rules/*.md</code></td><td><code>~/.claude/CLAUDE.md</code> &amp; <code>~/.claude/output-styles/</code></td><td>Supports <code>@path</code> imports and nested folder loading</td></tr><tr><th scope=\"row\"><a href=\"/guides/codex-agents-md-guide\">OpenAI Codex CLI</a></th><td><code>AGENTS.md</code>, <code>AGENTS.override.md</code></td><td><code>~/.codex/AGENTS.md</code></td><td>32 KiB combined cap (<code>project_doc_max_bytes</code>)</td></tr><tr><th scope=\"row\">Cursor</th><td><code>.cursor/rules/*.mdc</code> (legacy <code>.cursorrules</code>)</td><td>Settings → Rules for AI</td><td>YAML <code>alwaysApply</code>, <code>globs</code>, <code>description</code></td></tr><tr><th scope=\"row\">GitHub Copilot</th><td><code>.github/copilot-instructions.md</code> &amp; <code>.github/instructions/*.instructions.md</code></td><td>VS Code / IDE user settings</td><td>Plain Markdown; optional <code>applyTo</code> globs</td></tr><tr><th scope=\"row\"><a href=\"/guides/gemini-personality\">Gemini CLI / Code Assist</a></th><td><code>GEMINI.md</code> (root &amp; subfolders)</td><td><code>~/.gemini/GEMINI.md</code></td><td>Plain Markdown loaded hierarchically</td></tr><tr><th scope=\"row\">Windsurf (Cascade)</th><td><code>.windsurf/rules/*.md</code> (legacy <code>.windsurfrules</code>)</td><td>Windsurf Global Rules</td><td>Always-on or glob-scoped Markdown rules</td></tr><tr><th scope=\"row\">Cline (VS Code)</th><td><code>.clinerules/</code> (or <code>.cline/rules/</code>)</td><td>Cline Global Rules</td><td>Also reads <code>.windsurfrules</code> &amp; <code>.cursorrules</code></td></tr></tbody></table></div>"
     },
     {
       "id": "single-source-of-truth-pattern",
-      "h2": "How to keep one single source of truth across tools without drift.",
-      "html": "<p>Two simple habits keep multi-agent repos clean:</p><ol><li><strong>Keep shared repo rules in <code>AGENTS.md</code>:</strong> Put build commands, test runners, protected directories, and commit rules in root <code>AGENTS.md</code>. Keep <code>CLAUDE.md</code> short with an <code>@AGENTS.md</code> import plus any Claude-only notes.</li><li><strong>Keep personal tone in user-global files:</strong> Never commit personal verbosity or tone preferences to the team repo. Put personal communication style in <code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>~/.gemini/GEMINI.md</code>, Cursor's <em>Rules for AI</em>, or a gitignored <code>CLAUDE.local.md</code>.</li></ol><p>Portable starter block for personal global coding-agent files (~360 chars):</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"codex-cli\">## Personal Engineering Communication Style\n\n- Give root cause, exact file paths, and minimal diff or command first.\n- Keep prose under 4 sentences unless I ask for architectural walkthroughs.\n- Never extrapolate test outputs or claim checks passed unless executed after the final edit.\n- Ask before refactoring unrelated files or changing public APIs.</div>"
+      "h2": "Keep one source of truth without duplicating rules.",
+      "html": "<p>Two simple habits stop rules from drifting across tools:</p><ol><li><strong>Keep shared repo rules in <code>AGENTS.md</code>:</strong> Put build commands, test runners, protected directories, and commit rules in root <code>AGENTS.md</code>. Keep <code>CLAUDE.md</code> short with an <code>@AGENTS.md</code> import plus any Claude-only notes.</li><li><strong>Keep personal tone in global user files:</strong> Never commit your personal brevity or review style to the team repo. Put it in <code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>~/.gemini/GEMINI.md</code>, Cursor's <em>Rules for AI</em>, or a gitignored <code>CLAUDE.local.md</code>.</li></ol><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"codex-cli\">## Personal Engineering Communication Style\n\n- Give root cause, exact file paths, and minimal diff or command first.\n- Keep routine prose under 4 sentences unless I ask for a deep walkthrough.\n- Never guess test outputs or claim checks passed unless run after the final edit.\n- Ask before refactoring unrelated files or changing public APIs.</div>"
     },
     {
       "id": "cursor-copilot-gemini-formats",
-      "h2": "Cursor .mdc attachment modes, GitHub Copilot, and GEMINI.md.",
-      "html": "<span id=\"cursor-agent-mode-mdc-modes\"></span><h3>Cursor: <code>.cursor/rules/*.mdc</code> (replaces legacy <code>.cursorrules</code>)</h3><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Rule mode</th><th scope=\"col\">YAML frontmatter</th><th scope=\"col\">When loaded</th><th scope=\"col\">Best used for</th></tr></thead><tbody><tr><th scope=\"row\">Always</th><td><code>alwaysApply: true</code></td><td>Every Agent &amp; Chat turn</td><td>Core test commands, diff boundaries &amp; tone</td></tr><tr><th scope=\"row\">Auto Attached</th><td><code>globs: [&quot;src/api/**/*.ts&quot;]</code>, <code>alwaysApply: false</code></td><td>Matching file in context</td><td>API schemas, SQL migrations, UI conventions</td></tr><tr><th scope=\"row\">Agent Requested</th><td><code>description: &quot;...&quot;</code>, <code>alwaysApply: false</code></td><td>Agent pulls when relevant</td><td>Release checklists, deployment steps</td></tr><tr><th scope=\"row\">Manual</th><td>No <code>globs</code>, <code>alwaysApply: false</code></td><td>Invoked via <code>@rule-name</code></td><td>Occasional migrations or strict audit passes</td></tr></tbody></table></div><div class=\"guide-snippet\">---\ndescription: Direct engineering communication &amp; verification rules\nalwaysApply: true\n---\n\n- Show the minimal diff or command first, followed by a brief note on non-obvious choices.\n- Flag breaking changes, edge cases, or missing tests in one sentence before editing.\n- Ask only when ambiguity changes a public interface or data model.</div><h3>GitHub Copilot (<code>.github/copilot-instructions.md</code>) &amp; <code>GEMINI.md</code></h3><p>Copilot reads <code>.github/copilot-instructions.md</code> across VS Code, JetBrains, and GitHub.com (and supports path-scoped <code>applyTo</code> globs under <code>.github/instructions/*.instructions.md</code>). Gemini CLI and Code Assist read <code>~/.gemini/GEMINI.md</code> globally plus project <code>GEMINI.md</code> in the working tree—both use plain Markdown with no required frontmatter:</p><div class=\"guide-snippet\">## Communication &amp; review style\n\n- Lead with the proposed fix or root cause before explaining background context.\n- Prefer small, targeted diffs over unrelated refactors.\n- State assumptions explicitly when test coverage or types are incomplete.</div>"
+      "h2": "Cursor .mdc, GitHub Copilot, and GEMINI.md formats.",
+      "html": "<span id=\"cursor-agent-mode-mdc-modes\"></span><p><strong>Cursor (<code>.cursor/rules/*.mdc</code>)</strong> uses YAML frontmatter to control when a rule loads: <code>alwaysApply: true</code> (every turn), <code>globs: [\"src/api/**/*.ts\"]</code> with <code>alwaysApply: false</code> (matching files only), <code>description: \"...\"</code> (loaded when relevant), or neither (manual <code>@rule-name</code>):</p><div class=\"guide-snippet\">---\ndescription: Direct engineering communication &amp; verification rules\nalwaysApply: true\n---\n\n- Show the minimal diff or command first, then a brief note on non-obvious choices.\n- Flag breaking changes, edge cases, or missing tests in one sentence before editing.\n- Ask only when ambiguity changes a public interface or data model.</div><p><strong>GitHub Copilot</strong> reads <code>.github/copilot-instructions.md</code> (and <code>applyTo</code> globs under <code>.github/instructions/*.instructions.md</code>). <strong>Gemini CLI</strong> reads <code>~/.gemini/GEMINI.md</code> and repo <code>GEMINI.md</code> in plain Markdown:</p><div class=\"guide-snippet\">## Communication &amp; review style\n\n- Lead with the proposed fix or root cause before background context.\n- Prefer small, targeted diffs over unrelated refactors.\n- State assumptions clearly when test coverage or types are incomplete.</div>"
     },
     {
       "id": "windsurf-cline-templates-builder",
-      "h2": "Windsurf (.windsurf/rules), Cline (.clinerules) & interactive rules builder.",
-      "html": "<p>Split Cascade rules under <code>.windsurf/rules/*.md</code> and Cline Plan/Act gates under <code>.clinerules/*.md</code> (Cline also auto-reads legacy <code>.windsurfrules</code> and <code>.cursorrules</code>), or generate a ready-to-paste file for any of the 7 agents below:</p><div class=\"at-widget\" id=\"at-coding-rules-builder\" data-default-target=\"cursor\" role=\"region\" aria-label=\"Interactive Coding Rules Builder\"><p class=\"tools-help\">Loading interactive coding-agent rules builder…</p></div><h3>Cline Plan &amp; Act Workflow (<code>.clinerules/workflow.md</code>)</h3><div class=\"guide-snippet\"># Cline Plan &amp; Act Rules\n- Plan Mode first: list exact files to edit and the verification command before switching to Act Mode.\n- Verification gate: run tests after the final edit and report exact pass/fail lines.\n- State blocking bugs first; skip filler intros.</div>"
+      "h2": "Windsurf, Cline & interactive rules builder.",
+      "html": "<p>Split Windsurf rules under <code>.windsurf/rules/*.md</code> and Cline workflows under <code>.clinerules/*.md</code>, or generate ready-to-paste files for all 7 agents here:</p><div class=\"at-widget\" id=\"at-coding-rules-builder\" data-default-target=\"cursor\" role=\"region\" aria-label=\"Interactive Coding Rules Builder\"><p class=\"tools-help\">Loading interactive coding-agent rules builder…</p></div><div class=\"guide-snippet\"># Cline Plan &amp; Act Rules\n- Plan Mode first: list exact files to edit and the test command before switching to Act Mode.\n- Run tests after the final edit and report exact pass/fail lines.\n- State blocking bugs first; skip filler intros.</div>"
     },
     {
       "id": "avoiding-silent-truncation",
-      "h2": "What to leave out of coding-agent rules files (and the 32 KiB cap).",
-      "html": "<ul><li><strong>Secrets &amp; credentials:</strong> Never put API keys, tokens, or connection strings in instruction files.</li><li><strong>Rules a linter already enforces:</strong> If Prettier, Ruff, or ESLint handles formatting automatically, delete the prose duplicate so the agent preserves context budget for architectural constraints.</li><li><strong>Novel-length docs:</strong> OpenAI Codex CLI stops reading <code>AGENTS.md</code> once the combined chain hits <code>project_doc_max_bytes</code> (32 KiB default). Keep root files under 100–250 lines and move path-specific rules into glob files (<code>.cursor/rules/*.mdc</code>, <code>.claude/rules/*.md</code>, <code>.windsurf/rules/*.md</code>).</li><li><strong>Role-play costumes:</strong> Vague persona adjectives fade fast; checkable rules like <em>&ldquo;state assumptions before editing files&rdquo;</em> hold up across long agent loops.</li></ul><p>Need a fuller project starter? Try our <a href=\"/tools/claude-md-generator\">CLAUDE.md &amp; Coding Rules Generator</a> or test your rules for contradictions in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
+      "h2": "What to leave out (and the 32 KiB cap).",
+      "html": "<ul><li><strong>Secrets:</strong> Never put API keys, tokens, or passwords in rules files.</li><li><strong>Formatter rules:</strong> Let Prettier, Ruff, or ESLint handle formatting so you save context for real architecture rules.</li><li><strong>Novel-length docs:</strong> Codex stops reading <code>AGENTS.md</code> once the chain hits <code>project_doc_max_bytes</code> (32 KiB default). Keep root files under 150 lines and move path rules into glob files.</li><li><strong>Vague personas:</strong> Skip role-play fluff; use concrete checks like <em>\"state assumptions before editing.\"</em></li></ul><p>Check your rules for conflicts in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
     }
   ],
   "faq": [
     {
       "q": "Did .cursor/rules/*.mdc replace .cursorrules in Cursor?",
-      "a": "Yes. Cursor uses modular .cursor/rules/*.mdc files with YAML frontmatter (description, globs, and alwaysApply: true/false) so teams can separate always-on rules from path-scoped globs."
+      "a": "Yes. Cursor now recommends modular .cursor/rules/*.mdc files with YAML frontmatter (description, globs, and alwaysApply) so you can split always-on rules from folder-specific ones."
     },
     {
       "q": "Does Cursor read AGENTS.md or only .cursor/rules?",
-      "a": "Cursor natively uses .cursor/rules/*.mdc alongside AGENTS.md compatibility in newer agent workflows. Keeping AGENTS.md canonical and keeping Cursor .mdc files focused on glob-scoped rules prevents drift."
+      "a": "Cursor uses .cursor/rules/*.mdc natively and also supports AGENTS.md. Making AGENTS.md your main shared repo file and keeping .mdc files for Cursor-only globs prevents drift."
     },
     {
       "q": "Should personal tone rules be committed into repo AGENTS.md or CLAUDE.md?",
-      "a": "No. Keep repo-committed AGENTS.md and CLAUDE.md focused on build commands, test runners, security constraints, and architecture. Save personal tone in ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.gemini/GEMINI.md, Cursor Rules for AI, or a gitignored CLAUDE.local.md."
+      "a": "No. Keep committed repo files focused on build commands, tests, and architecture. Put personal style in ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.gemini/GEMINI.md, Cursor Rules for AI, or a gitignored CLAUDE.local.md."
     },
     {
       "q": "What happens if AGENTS.md exceeds 32 KiB in Codex CLI?",
-      "a": "Codex CLI stops loading additional AGENTS.md bytes past project_doc_max_bytes (32 KiB default), which silently truncates nested directory rules unless you trim the files or raise the limit in ~/.codex/config.toml."
+      "a": "Codex stops loading additional AGENTS.md files once combined bytes pass project_doc_max_bytes (32 KiB default). Trim root files or raise the limit in ~/.codex/config.toml."
     }
   ],
   "changelog": [
     {
       "date": "2026-12-03",
-      "note": "Consolidated Cursor .cursor/rules/*.mdc frontmatter modes, GitHub Copilot .github/copilot-instructions.md, and GEMINI.md snippets into the 7-agent matrix."
+      "note": "Consolidated Cursor .cursor/rules/*.mdc modes, GitHub Copilot, and GEMINI.md snippets into the 7-agent matrix."
     },
     {
       "date": "2026-11-16",
@@ -87,11 +87,6 @@
       "href": "/tools/claude-md-generator"
     },
     {
-      "kicker": "Coding Quiz",
-      "label": "Coding Agent Style Quiz (CLAUDE.md / AGENTS.md / Cursor)",
-      "href": "/tests/coding-agent-style"
-    },
-    {
       "kicker": "Claude Code",
       "label": "CLAUDE.md examples & /output-style setup",
       "href": "/guides/claude-code-personality"
@@ -100,21 +95,6 @@
       "kicker": "Codex CLI",
       "label": "OpenAI Codex AGENTS.md guide: 32 KiB limit & templates",
       "href": "/guides/codex-agents-md-guide"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Claude Opus — coding & IDE baseline",
-      "href": "/models/claude-opus"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "GPT Astra — Codex & execution baseline",
-      "href": "/models/gpt-astra"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Qwen Coder — open-weight coding profile",
-      "href": "/models/qwen-coder"
     }
   ],
   "scripts": [

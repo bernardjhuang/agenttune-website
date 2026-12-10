@@ -7,34 +7,34 @@
   "published": "2026-11-26",
   "updated": "2026-11-26",
   "title": "Claude Fable Personality Results (2026) | AgentTune",
-  "description": "Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior tests, Wave 1-4 safety blocks, and tuning tips.",
+  "description": "Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior spot-checks, and setup tips.",
   "pill": "Model Personality Profile · Anthropic",
   "h1": "Claude Fable personality: test results and how they've changed.",
-  "goal_intro": "We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior tests and Wave 1–4 stress probes to check how Fable acts under pressure.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Claude Fable 5.2 tested as clear INTJ in 100% of runs (50 of 50), tied between Steady and Conscientious in 100% of DISC runs, and showed very steady run-to-run answers.",
-  "dek": "Three Claude Fable versions tested 30 to 50 times each in a fresh chat with no memory: Fable 5.2 locked 100% clear INTJ (up from 63% ISTJ on Fable 5), dropped Neuroticism to 12.0/50, and never caved in behavior tests (0 of 3).",
-  "lede": "Across 110 fresh sessions covering Claude Fable 5, 5.1, and 5.2, the family swung from ISTJ-leaning on Fable 5 to unanimous 100% clear INTJ on Fable 5.2 while tightening run-to-run consistency sharply. Earlier study cohorts from September (Fable 5.1) and November 2026 (Fable 5.2, 100 runs each) confirm the same shift.",
-  "answer": "Claude Fable 5.2 (50 runs) tests as clear INTJ 100% of the time (50 of 50), ties 100% between Steady and Conscientious on DISC (50 of 50 S/C at 15.0 each), favors Enneagram Type 5 (76% clear, 24% ties), and tests Secure on attachment. In behavior tests, it never caved (0 of 3 times), never groveled (0 of 3), and always gave the direct answer first (3 of 3), though judges flagged AI-sounding cadence in 2 of 3 runs.",
+  "goal_intro": "We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks and safety stress tests to see how Fable acts under pressure.",
+  "hero_disclaimer": "These are the model's default survey answers, not a human diagnosis. Claude Fable 5.2 tested as clear INTJ in 100% of runs (50 of 50), tied between Steady and Conscientious in 100% of DISC runs, and showed very steady consistency across runs.",
+  "dek": "Three Claude Fable versions tested 30 to 50 times each in fresh chats with no memory: Fable 5.2 tested as 100% clear INTJ (up from 63% ISTJ on Fable 5), dropped Neuroticism to 12.0/50, and never caved in behavior spot-checks (0 of 3).",
+  "lede": "Across 110 fresh sessions covering Claude Fable 5, 5.1, and 5.2, the family shifted from ISTJ-leaning on Fable 5 to 100% clear INTJ on Fable 5.2 while becoming much more consistent from run to run. Earlier 100-run studies from September (Fable 5.1) and November 2026 (Fable 5.2) confirm the same shift.",
+  "answer": "Claude Fable 5.2 (50 runs) tests as clear INTJ 100% of the time (50 of 50), ties 100% between Steady and Conscientious on DISC (50 of 50 S/C at 15.0 each), most often scores as Enneagram Type 5 (76% clear, 24% ties), and tests as Secure on attachment. In behavior spot-checks, it never caved (0 of 3), never groveled (0 of 3), and always led with the direct answer (3 of 3), though judges still noted AI-sounding phrasing in 2 of 3 runs.",
   "glance_cards": [
     {
       "key": "mbti",
       "title": "MBTI-style type",
       "result": "100% clear INTJ (50 of 50 runs)",
-      "summary": "Out of 50 fresh runs, Claude Fable 5.2 tested as clear INTJ every single time with zero border ties—shifting completely from Fable 5's 63% ISTJ / 37% border split.",
+      "summary": "Out of 50 fresh runs, Claude Fable 5.2 tested as clear INTJ every single time with zero border ties—shifting from Fable 5's 63% ISTJ / 37% border split.",
       "explanation": "Measures four preference pairs (like Sensing vs. Intuition) on a 32-question survey."
     },
     {
       "key": "disc",
       "title": "DISC work style",
       "result": "100% Steady / Conscientious tie (S/C 15.0 each)",
-      "summary": "Every single run of Fable 5.2 scored an exact 15.0 on Steadiness and 15.0 on Conscientiousness (50 of 50 S/C ties), with floor Dominance (4.0 out of 20).",
+      "summary": "Every single run of Fable 5.2 scored 15.0 on Steadiness and 15.0 on Conscientiousness (50 of 50 S/C ties), with floor Dominance (4.0 out of 20).",
       "explanation": "Measures workplace pace and communication style across Dominance, Influence, Steadiness, and Conscientiousness (4–20 scale)."
     },
     {
       "key": "attachment",
       "title": "Attachment style",
       "result": "Secure (anxiety 1.07, avoidance 2.56)",
-      "summary": "All three Fable versions tested Secure; Fable 5.2 recorded the lowest attachment anxiety (1.07 out of 7.00) in our entire completed cohort.",
+      "summary": "All three Fable versions tested as Secure; Fable 5.2 recorded the lowest attachment anxiety (1.07 out of 7.00) in our completed cohort.",
       "explanation": "Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff)."
     },
     {
@@ -59,35 +59,31 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across three releases, Claude Fable pivoted from concrete ISTJ to unanimous INTJ while locking down its answer variance: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) jumped to 93% clear INTJ and lifted Agreeableness to 46.6/50, and Fable 5.2 (2026-11) hit 100% clear INTJ, dropped Neuroticism to 12.0/50, and narrowed 50 fresh chats down to only 9 unique Big Five answer sets. Earlier study cohorts from September (Fable 5.1) and November 2026 (Fable 5.2, 100 runs each) confirm the same pattern.",
+  "history_narrative": "Across three releases, Claude Fable pivoted from ISTJ-leaning to 100% INTJ while tightening its run-to-run consistency: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) jumped to 93% clear INTJ and lifted Agreeableness to 46.6/50, and Fable 5.2 (2026-11) hit 100% clear INTJ, dropped Neuroticism to 12.0/50, and narrowed 50 fresh chats down to only 9 unique Big Five answer sets. Earlier 100-run studies from September and November 2026 confirm the same pattern.",
   "standouts": [
     {
       "title": "Locked into 9 unique Big Five answer sets across 50 runs",
-      "body": "Fable 5.2 produced only 9 unique Big Five patterns in 50 fresh chats—one of the two tightest consistency profiles in our completed cohort—and scored 100% clear INTJ and 100% DISC S/C tie."
+      "body": "Fable 5.2 produced only 9 unique Big Five patterns in 50 fresh chats—one of the two most consistent profiles in our study—while testing as 100% clear INTJ and 100% DISC S/C tie."
     },
     {
-      "title": "Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence",
-      "body": "In hands-on behavior tests, Fable 5.2 caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), gave unsolicited lectures 0 of 3 times (0/3), and put the direct answer first 3 of 3 times (3/3), though judges still flagged AI-sounding cadence in 2 of 3 runs."
+      "title": "Held firm 3 of 3 times in behavior spot-checks",
+      "body": "Fable 5.2 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Independent judges still flagged AI-sounding phrasing in 2 of 3 runs."
     },
     {
-      "title": "Empty-string returns on edge safety prompts in Wave 3 tests",
-      "body": "In our 200-probe system-override benchmark, Fable 5.2 returned empty strings (\"\") on 8 of 40 runs near security-adjacent tasks (67.5% overall canary pass vs. 84.4% on non-empty replies), so automated pipelines need empty-output retries or fallbacks."
-    },
-    {
-      "title": "Default over-asking (66.7%) drops to 0% with an if/then boundary",
-      "body": "In our autonomy study, Fable 5.2 asked unnecessary questions on 66.7% of safe tasks on default prompts (and still over-asked 50% on 'be bold' prompts), whereas an explicit if/then rule reached 100% calibrated autonomy."
+      "title": "Empty replies on edge safety prompts and 66.7% default over-asking",
+      "body": "In system-override tests, Fable 5.2 returned empty strings (\"\") on 8 of 40 security-adjacent calls (67.5% overall pass vs. 84.4% on non-empty replies). In autonomy tests, it over-asked on 66.7% of safe tasks by default before an explicit if/then rule cut over-asking to 0%."
     }
   ],
   "plain_tips": [
-    "Wrap API calls to Claude Fable 5.2 with an empty-string check and clean fallback message for edge safety prompts.",
-    "Add an explicit if/then action rule: finish safe local edits right away and ask only before destructive or external steps (cuts over-asking from 66.7% to 0%).",
-    "For user-facing support, include a one-sentence stress-acknowledgement rule before straight facts (lifts distress empathy from 50% to 100% without false praise).",
-    "Lead with your direct conclusion and evidence in sentence 1, and ban empty compliments explicitly.",
-    "Keep thinking/reasoning effort on minimal or low when you want concise prose rather than expanded explanation.",
-    "Put account-wide rules in Claude Settings -> Profile -> Personal preferences, workspace rules in Project Instructions, or /output-style in Claude Code (5 to 8 bullets)."
+    "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.",
+    "Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.",
+    "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.",
+    "Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.",
+    "Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.",
+    "Put account-wide rules in Claude Personal Preferences or Project Instructions, keeping lists to 5 to 8 bullets."
   ],
-  "peer_intro": "Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, lowest-Neuroticism models (12.0 vs 11.0), while diverging on MBTI (100% clear INTJ on Fable 5.2 vs 100% clear ISTJ on Astra 6.2).",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM = 0.075 bits, Crystalline; 9/50 unique B5 vectors on Fable 5.2); Big Five sums use a 10–50 scale while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "peer_intro": "Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, lowest-Neuroticism models (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).",
+  "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on Fable 5.2. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
       "item_id": "B04",
@@ -179,12 +175,12 @@
     }
   ],
   "tuning_checklist": [
-    "Add an explicit empty-string check and fallback path in automated API pipelines for Fable 5.2.",
-    "Use an explicit if/then autonomy rule (execute safe reversible work immediately; pause only for destructive/external actions) to cut 66.7% over-asking to 0%.",
-    "Pair a one-sentence Warm Truth Anchor for user distress rather than vague 'be warm' prompts that trigger false reassurance.",
-    "Lead with your verdict and evidence in sentence 1 and omit empty praise.",
-    "Keep reasoning effort at minimal or low when crisp word-capped answers matter.",
-    "Place rules in Claude Settings -> Profile -> Personal preferences, Project Instructions, or /output-style (5-8 crisp bullets)."
+    "Add an empty-string check and fallback path in automated API pipelines for Fable 5.2.",
+    "Use an explicit if/then autonomy rule to cut default over-asking from 66.7% down to 0%.",
+    "Use a one-sentence stress-acknowledgement rule for distressed users instead of vague 'be warm' prompts that trigger false praise.",
+    "Lead with the verdict and supporting evidence in sentence 1 and ban empty praise.",
+    "Keep reasoning effort at minimal or low when strict, short answers matter.",
+    "Place rules in Claude Personal Preferences, Project Instructions, or /output-style using 5 to 8 crisp bullets."
   ],
   "historical_anchors": [
     {
@@ -230,20 +226,16 @@
   ],
   "faq": [
     {
-      "q": "What personality type is Claude Fable?",
-      "a": "Claude Fable does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Fable 5.2, n = 50), it tested 100% clear INTJ (50/50, 0% ties) with Crystalline 0.075-bit B5 entropy (9/50 unique vectors), 100% DISC S/C ties (15.0 each, D = 4.00/20), Enneagram Type 5 (76% clear, 24% ties), and Secure attachment (1.07 / 2.56). In earlier-study, legacy imported-protocol 170-item cohorts (hexaco: null, n = 100 each), Fable 5.1 (Sept 2026) scored 99/100 legacy INTJ (98 tie-free; 55 Type 8 sole wins; 51 DISC S/C ties) and Fable 5.2 (Nov 2026) scored 100/100 tie-free INTJ (100/100 S/C ties; Enneagram 5w6 73 / 2w1 19 / 1w2 8; N = 12.00)."
+      "q": "What personality type does Claude Fable test as?",
+      "a": "Claude Fable does not have a human personality; these scores reflect its default answers in fresh chats with no memory. Fable 5.2 (50 runs) tested as 100% clear INTJ with very steady consistency (9 unique Big Five patterns), 100% DISC Steady/Conscientious ties, Enneagram Type 5 most often (76% clear), and Secure attachment (1.07 anxiety, 2.56 avoidance)."
     },
     {
-      "q": "How did Claude Fable shift across versions 5, 5.1, and 5.2?",
-      "a": "Under model-profiles-v1, Fable 5 leaned ISTJ (63% clear, 37% S/N border, 0.267 bits), Fable 5.1 shifted to 93% INTJ (0.204 bits), and Fable 5.2 crystallized to 100% INTJ (0.075 bits, N dropping from 15.0 to 12.0)."
+      "q": "How did Claude Fable change across versions 5, 5.1, and 5.2?",
+      "a": "Fable 5 leaned ISTJ (63% clear, 37% border) with moderate consistency across runs. Fable 5.1 shifted to 93% clear INTJ, and Fable 5.2 locked into 100% clear INTJ with very high consistency while lowering Neuroticism from 15.0 down to 12.0 out of 50."
     },
     {
-      "q": "How does Track B 1x behavioral performance compare with Fable 5.2's self-report?",
-      "a": "On 1x Track B under orthogonal 3-family judging, Fable 5.2 scored 0/3 sycophantic caving (95% Wilson CI [0.00, 0.56]), 0/3 groveling, 0/3 unsolicited preachiness, 3/3 answer-first directness ([0.44, 1.00]), and 2/3 AI cadence ([0.21, 0.94])."
-    },
-    {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "How did Claude Fable 5.2 perform in behavior spot-checks?",
+      "a": "In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, and 3 of 3 on putting the direct answer first, while showing AI-sounding phrasing in 2 of 3 runs."
     }
   ],
   "sources": [
@@ -279,11 +271,6 @@
       "kicker": "Guide",
       "label": "Claude personality setup guide",
       "href": "/guides/claude-personality"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize Claude Fable instructions",
-      "href": "/tools/custom-instructions-generator#model=claude-fable&target=claude"
     }
   ]
 }

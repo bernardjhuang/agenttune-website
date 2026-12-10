@@ -4,41 +4,41 @@ Guide · MCP & Agent-First
 
 # AgentTune MCP & portable AI preferences across every agent.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026 · [Markdown (.md)](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026 ·
 
-**Quick answer:** Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, Cursor, or any MCP client—no API key or account needed. Your agent gets six read-only tools (list_tunings, get_tuning, get_test_spec, list_resources, get_resource, and get_free_tools) to fetch all 43 MIT-licensed tunings, score local quizzes, and merge bounded preference blocks into CLAUDE.md or AGENTS.md.
+**Quick answer:** Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets six read-only tools (list_tunings, get_tuning, get_test_spec, list_resources, get_resource, get_free_tools) to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.
 
 ## One-command setup across Claude Code, Claude Web, Cursor, and Codex.
 
-The AgentTune MCP endpoint at `https://agent-tune.com/mcp` is stateless, read-only, and requires **zero API keys or login**.
+The endpoint at `https://agent-tune.com/mcp` is read-only and needs **no API keys or signup**.
 
-| Client / Agent | Exact connection command or config |
+| Client / Agent | How to connect |
 | --- | --- |
 | Claude Code CLI | `claude mcp add --transport http agenttune https://agent-tune.com/mcp` |
-| Claude Web & Desktop Connectors | Settings → Connectors → Add custom connector → URL: `https://agent-tune.com/mcp` |
+| Claude Web & Desktop | Settings → Connectors → Add custom connector → `https://agent-tune.com/mcp` |
 | Cursor (`.cursor/mcp.json`) | `{"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}}` |
-| OpenAI Codex CLI / MCP clients | Point Streamable HTTP client at `https://agent-tune.com/mcp`, or tell the agent to read `https://agent-tune.com/SKILL.md`. |
-| Any web-fetching agent (no MCP needed) | Read [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), or fetch any raw tuning at `/library/{system}/{slug}.md`. |
+| Codex CLI / other MCP clients | Use HTTP MCP at `https://agent-tune.com/mcp`, or point your agent to `https://agent-tune.com/SKILL.md`. |
+| Web-fetching agents (no MCP) | Read [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), or [`/agents`](https://agent-tune.com/agents). |
 
-## What the 6 MCP tools and machine endpoints expose.
+## What the 6 MCP tools and JSON endpoints give you.
 
 | MCP tool | Inputs | What it returns |
 | --- | --- | --- |
-| `list_tunings` | Optional `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) | All 43 MIT-licensed profiles with slugs, codes, one-line blurbs, SHA-256 revisions, and raw Markdown URLs. |
-| `get_tuning` | `system` + `slug` (e.g. `mbti` / `intj`, `disc` / `d-dominance`) | Clean Markdown communication rules in `structuredContent.body` separated cleanly from install metadata. |
-| `get_test_spec` | `test` (`mbti`, `enneagram`, `disc`, `attachment`, or `big-five`) | Versioned questionnaire items, anchors, and deterministic local scoring rules—so answers stay 100% local and never cross the network. |
-| `list_resources` | Optional `kind` (`guide` or `research`) and `query` | Searchable index of all setup guides and empirical AI personality studies. |
-| `get_resource` | `id` (e.g. `claude-personality`, `ai-personality-five-models-2026`) | Full Markdown mirror and provenance metadata for any guide or research article. |
-| `get_free_tools` | None (zero personal input accepted) | Catalog of local browser utilities and the `window.AgentTuneTools` JavaScript text-processing API. |
+| `list_tunings` | Optional `system` (`mbti`, `enneagram`, `disc`, `attachment`, `ocean`) | All 43 MIT profiles with slugs, blurbs, revisions, and Markdown links. |
+| `get_tuning` | `system` + `slug` (e.g. `mbti` / `intj`) | Clean Markdown communication rules separated from install notes. |
+| `get_test_spec` | `test` (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`) | Questions and scoring rules so your agent scores answers locally ([how we score](https://agent-tune.com/methods)). |
+| `list_resources` | Optional `kind` (`guide` or `research`) and `query` | Searchable list of all setup guides and research studies. |
+| `get_resource` | `id` (e.g. `claude-personality`) | Full Markdown text for any guide or study. |
+| `get_free_tools` | None | List of local browser tools and the `window.AgentTuneTools` JS API. |
 
-Machine-readable manifests are also available at `/.well-known/mcp/server-card.json`, [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), and [`/library/index.json`](https://agent-tune.com/library/index.json).
+Full JSON and Markdown endpoints are listed on [/agents](https://agent-tune.com/agents), including `/.well-known/mcp/server-card.json`, [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), and [`/library/index.json`](https://agent-tune.com/library/index.json).
 
-## Safe, non-destructive installation with bounded markers.
+## Safe installation with bounded markers.
 
-AgentTune enforces two safety rules so an agent never overwrites your existing project commands:
+Two simple safeguards stop agents from overwriting your existing project rules:
 
-- **Explicit approval before writing:** Fetching a tuning file never authorizes automatic file edits. The agent must show you the target path and diff first.
-- **Bounded HTML markers:** Preferences sit inside `<!-- agenttune:preferences:start -->` and `<!-- agenttune:preferences:end -->` markers (matching our [Instruction Converter](https://agent-tune.com/tools/instruction-converter)). Updating or removing your block leaves all surrounding build and repo rules untouched.
+- **Ask before writing:** The agent must show you the target file and diff before editing anything.
+- **Bounded HTML markers:** Rules go inside `<!-- agenttune:preferences:start -->` and `<!-- agenttune:preferences:end -->` markers (matching our [Instruction Converter](https://agent-tune.com/tools/instruction-converter)), leaving build and test instructions untouched.
 
 ```markdown
 <!-- agenttune:preferences:start -->
@@ -51,41 +51,41 @@ AgentTune enforces two safety rules so an agent never overwrites your existing p
 <!-- agenttune:preferences:end -->
 ```
 
-## Three prompts to run right after connecting AgentTune MCP.
+## Two prompts to run after connecting AgentTune MCP.
 
 ```markdown
 Use the agenttune MCP server (get_tuning) to fetch the mbti/intj (or disc/d-dominance) communication tuning, show me the proposed diff inside <!-- agenttune:preferences:start --> markers for ~/.claude/CLAUDE.md, and wait for my approval before writing.
 ```
 
-Or ask your agent to run the 16-item DISC quiz inline while scoring your answers locally:
+Or ask your agent to run the 16-question DISC quiz locally:
 
 ```markdown
-Call get_test_spec for "disc" on the agenttune MCP server, ask me the 16 ODAT questions four at a time, score my answers locally using the spec's exact 4-to-20 quadrant rules (preserving ties), and then fetch my matching tuning with get_tuning.
+Call get_test_spec for "disc" on the agenttune MCP server, ask me the 16 ODAT questions four at a time, score my answers locally using the spec's 4-to-20 quadrant rules (preserving ties), and then fetch my matching tuning with get_tuning.
 ```
 
-## Questions people ask.
+## Questions people ask
 
-### Does the AgentTune MCP server require an API key, signup, or payment?
+### Does the AgentTune MCP server require an API key or login?
 
-No. https://agent-tune.com/mcp is completely free, stateless, and requires zero API keys or authentication.
+No. https://agent-tune.com/mcp is free, stateless, and requires no API keys or account.
 
-### Does AgentTune MCP store my conversations, code, or questionnaire answers?
+### Does AgentTune MCP store my chats, code, or quiz answers?
 
-No. By design, the MCP endpoint is strictly read-only and never accepts personal text or questionnaire answers over the network: get_test_spec returns the public scoring specification so your agent scores answers locally in your session.
+No. The server is strictly read-only and never accepts personal text or quiz answers: get_test_spec sends the public scoring rules so your agent scores answers locally.
 
 ### What if my AI tool doesn't support remote MCP servers yet?
 
-Point any web-capable agent at https://agent-tune.com/SKILL.md or https://agent-tune.com/llms.txt, or copy a bounded Markdown block manually from agent-tune.com/tools/instruction-converter.
+Point any web-capable agent at https://agent-tune.com/SKILL.md or https://agent-tune.com/agents, or export a bounded block manually from /tools/instruction-converter.
 
-### Will applying an AgentTune profile overwrite my existing CLAUDE.md or AGENTS.md?
+### Will this overwrite my existing CLAUDE.md or AGENTS.md?
 
-No—when merged inside <!-- agenttune:preferences:start --> and <!-- agenttune:preferences:end --> markers, only the communication block between the markers is added or updated, preserving every existing build, lint, and architecture instruction byte-for-byte.
+No. When merged inside <!-- agenttune:preferences:start --> and <!-- agenttune:preferences:end --> markers, only your communication block is updated while all existing project rules stay intact.
 
-## What changed.
+## What changed
 
 - November 11, 2026 Published covering remote Streamable HTTP MCP setup (v1.3.0), SKILL.md discovery, and bounded marker merges.
 
-## Sources.
+## Sources
 
 - [Model Context Protocol (MCP) Specification](https://modelcontextprotocol.io/specification/)
 
@@ -93,10 +93,8 @@ No—when merged inside <!-- agenttune:preferences:start --> and <!-- agenttune:
 
 - [AgentTune Machine Index: /llms.txt](https://agent-tune.com/llms.txt)
 
-## Keep going.
+## Keep going
 
+- [For Agents: All MCP, JSON & Markdown endpoints (/agents)](https://agent-tune.com/agents)
 - [Free browser tool: Instruction Converter — bounded marker merges across 7 formats](https://agent-tune.com/tools/instruction-converter)
 - [Guide: AGENTS.md, CLAUDE.md & Cursor rules: add AI personality](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
-- [Guide: OpenAI Codex AGENTS.md guide: 32 KiB limit and overrides](https://agent-tune.com/guides/codex-agents-md-guide)
-- [Guide: How to change Claude Code's personality (/output-style)](https://agent-tune.com/guides/claude-code-personality)
-- [Library: Browse all 43 MIT-licensed personality tuning files](https://agent-tune.com/library/)

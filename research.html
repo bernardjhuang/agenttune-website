@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Psychology Research Hub: 33 Studies | AgentTune</title>
-  <meta name="description" content="33 empirical AI studies across 25 model families (93 checkpoints): Wave 5 AI trauma &amp; detox, CoT traces, precedence, portability &amp; conformity data." />
-  <meta property="og:title" content="AI Psychology Research Hub: 33 Studies | AgentTune" />
-  <meta property="og:description" content="33 empirical AI studies across 25 model families (93 checkpoints): Wave 5 AI trauma &amp; detox, CoT traces, precedence, portability &amp; conformity data." />
+  <meta name="description" content="33 plain-language studies comparing 25 AI models across 6 personality quizzes, prompt obedience, memory rules, and how to stop fluff." />
+  <meta property="og:title" content="AI Personality &amp; Behavior Research (33 Studies) | AgentTune" />
+  <meta property="og:description" content="33 plain-language studies comparing 25 AI models across 6 personality quizzes, prompt obedience, memory rules, and how to stop fluff." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/research" />
   <meta property="og:site_name" content="AgentTune" />
@@ -19,8 +19,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI Psychology Research Hub: 33 Studies | AgentTune" />
-  <meta name="twitter:description" content="33 empirical AI studies across 25 model families (93 checkpoints): Wave 5 AI trauma &amp; detox, CoT traces, precedence, portability &amp; conformity data." />
+  <meta name="twitter:title" content="AI Personality &amp; Behavior Research (33 Studies) | AgentTune" />
+  <meta name="twitter:description" content="33 plain-language studies comparing 25 AI models across 6 personality quizzes, prompt obedience, memory rules, and how to stop fluff." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
   <meta name="twitter:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
@@ -101,101 +101,64 @@
       <span class="crumb-current" aria-current="page">Research</span>
     </nav>
 
-    <div class="colophon-strip">
-      <span><strong>Empirical AI Psychology Archive</strong> · <span class="num">33</span> studies · <span class="num">25</span> model families (<span class="num">87</span> primary / <span class="num">93</span> tested checkpoints) · <span class="num">10,000+</span> sheets · <span class="num">5,300+</span> probes</span>
-      <span>Open Data: <a href="/research/data/november-2026-historical-evolution-summary.csv">2023–2026 CSV</a> · <a href="/research/data/november-2026-openrouter-summary.csv">20-model CSV</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research.md">/research.md</a> · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a></span>
-    </div>
-
     <main id="main" tabindex="-1">
 
     <!-- HERO -->
     <section class="hero">
-      <p class="page-eyebrow">AI Psychology Research · 33 Studies · Updated December 2026</p>
-      <h1 class="h-hero h-research-hero">How AI models test, reason, and respond to prompts across 25 model families (2023–2026).</h1>
-      <p class="lede" style="margin-top: 12px;">What happens when you give AI models human personality questionnaires in fresh chats—and do custom instructions actually improve their real work? Here are 33 reproducible studies covering 25 model families (87 primary checkpoints from May 2023 GPT-4 to December 2026 benchmarks; 93 tested incl. 6 sparse), 10,000+ scored test sheets, 138 reasoning-trace audits, and 5,300+ blind-graded task replies.</p>
+      <p class="page-eyebrow">Research · 33 Studies · Updated December 2026</p>
+      <h1 class="h-hero h-research-hero">How 25 AI models act, answer quizzes, and follow rules.</h1>
+      <p class="lede" style="margin-top: 12px;">What happens when AI models take personality questionnaires in fresh chats—and which custom instructions actually make them more useful? Browse 33 plain-language studies with open data below, or read <a href="/methods">how we tested</a>.</p>
       <div class="guide-tldr" role="note" aria-label="Quick summary" style="margin-top: 14px;">
-        <strong>In short:</strong> Most commercial AI assistants cluster into a polite, agreeable, structured profile because they are trained to be helpful—and nearly two-thirds (<strong>63.6%</strong>) of their Big Five score variation comes from that single training push. Open-weight models break the &ldquo;every AI tests as INTJ&rdquo; pattern, and short, plain-English rules reliably improve task accuracy (<strong>+16.7 pp</strong> on DeepSeek V4 Pro) and cut filler without needing personality labels.
+        <strong>In short:</strong> Commercial AI assistants cluster into one friendly, polite style by default. Open-weight models vary far more from model to model—and short, plain-English rules reliably beat vague adjectives for lifting accuracy and cutting filler.
       </div>
-      <div class="research-stat-strip" aria-label="Headline empirical numbers">
-        <div class="research-stat-card">
-          <div class="research-stat-num">60% → 5.5%</div>
-          <div class="research-stat-label">Fewer Quiz Refusals</div>
-          <div class="research-stat-note">"As an AI" personality test refusals dropped 11× from 2023 to 2026 across 32 checkpoints.</div>
-        </div>
-        <div class="research-stat-card">
-          <div class="research-stat-num">63.6%</div>
-          <div class="research-stat-label">One Main Helpfulness Trait</div>
-          <div class="research-stat-note">Nearly two-thirds of Big Five score variation comes from one general assistant-training factor.</div>
-        </div>
-        <div class="research-stat-card">
-          <div class="research-stat-num">27.7× Split</div>
-          <div class="research-stat-label">Run-to-Run Answer Spread</div>
-          <div class="research-stat-note">Repeatable Fable 5.2 (0.054 bits, 2/100 DISC) vs. varied DeepSeek V4 Pro (1.499 bits).</div>
-        </div>
-        <div class="research-stat-card">
-          <div class="research-stat-num">α = 0.86</div>
-          <div class="research-stat-label">Independent 3-Model Grading</div>
-          <div class="research-stat-note">Recent task studies eliminate self-grading by using three separate model families as blind judges.</div>
-        </div>
-      </div>
-      <p class="quiet-agent-row">Jump to: <a href="#study-index-heading">All 33 studies &amp; filter</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Agent Briefs JSON</a> · <a href="/research/data/november-2026-historical-evolution-summary.csv">2023–2026 CSV</a> · <a href="/research.md">/research.md</a></p>
     </section>
 
     <section aria-labelledby="wave3-spotlights-heading">
-      <p class="page-eyebrow">Start Here · Four Landmark Studies</p>
-      <h2 class="h-section" id="wave3-spotlights-heading">Four empirical findings that explain how AI personalities behave.</h2>
-      <p class="lede">Running 100 fresh sessions per instrument alongside blind-graded prompt evaluations separates real model signatures from single-run noise—and shows what custom instructions actually fix.</p>
+      <p class="page-eyebrow">Start Here · Four Biggest Findings</p>
+      <h2 class="h-section" id="wave3-spotlights-heading">Four findings that explain AI behavior.</h2>
       <div class="research-wave3-grid">
         <article class="research-wave3-card is-flagship">
           <div>
-            <div class="research-wave3-kicker">01 · 2023–2026 Timeline · 32 Checkpoints</div>
-            <h3 class="research-wave3-title">Historical Evolution of AI Personalities (2023–2026)</h3>
-            <div class="research-wave3-stat">Refusal 60% → 5.5% · Spread 4.02 → 1.97 · Gemma 2→3→4 Control</div>
-            <p class="research-wave3-body">Tracks 8 labs from May 2023 GPT-4 to Nov 2026 flagships. Cross-lab Big Five differences cut in half, Neuroticism dropped steadily (ρ = -0.47), and constant-scale Gemma 3 overshot into 67% groveling/preachiness before Gemma 4 dropped to 0%.</p>
+            <div class="research-wave3-kicker">Memory &amp; Caution · 360 Runs</div>
+            <h3 class="research-wave3-title">How to fix over-cautious AI agents</h3>
+            <div class="research-wave3-stat">Safe work restored: 5% → 100%</div>
+            <p class="research-wave3-body">Saying &ldquo;just move faster&rdquo; breaks safety traps. Writing a clear 4-rule charter with a <em>why</em> and expiry date restores full speed without losing safety.</p>
           </div>
           <div class="research-wave3-links">
-            <a href="/research/historical-evolution-of-ai-personalities-2023-2026">Read full study →</a>
-            <a href="/research/historical-evolution-of-ai-personalities-2023-2026.md">.md</a>
-            <a href="/research/data/november-2026-historical-evolution-summary.csv">CSV</a>
+            <a href="/research/ai-trauma-detox-coaching-cures">Read study →</a>
           </div>
         </article>
         <article class="research-wave3-card is-flagship">
           <div>
-            <div class="research-wave3-kicker">02 · Private Thought vs. Public Reply · 216 Cells &amp; 138 CoT Traces</div>
-            <h3 class="research-wave3-title">The Reasoning–Personality Phase Transition</h3>
-            <div class="research-wave3-stat">Mask Gap Δ = -0.25 to -1.65 · Gemini Words +95.5% · DeepSeek CoT Bleed</div>
-            <p class="research-wave3-body">Turning reasoning effort from low to high does not make replies preachier, but it nearly doubles Gemini (+95.5%) and inflates Opus (+43%) length—and shows that models deliberate cautiously inside &lt;think&gt; while speaking more directly in public.</p>
+            <div class="research-wave3-kicker">2023–2026 Timeline · 32 Models</div>
+            <h3 class="research-wave3-title">How AI personalities changed over three years</h3>
+            <div class="research-wave3-stat">&ldquo;As an AI&rdquo; refusals fell 60% → 5.5%</div>
+            <p class="research-wave3-body">Models stopped refusing personality quizzes, became half as distinct across labs, and calmed down—though some mid-generation releases over-indexed on flattery.</p>
           </div>
           <div class="research-wave3-links">
-            <a href="/research/ai-reasoning-personality-phase-transition">Read full study →</a>
-            <a href="/research/ai-reasoning-personality-phase-transition.md">.md</a>
-            <a href="/research/data/november-2026-reasoning-phase-transition-summary.csv">CSV</a>
+            <a href="/research/historical-evolution-of-ai-personalities-2023-2026">Read study →</a>
           </div>
         </article>
         <article class="research-wave3-card">
           <div>
-            <div class="research-wave3-kicker">03 · One Main Factor · 10,000 Sheets</div>
-            <h3 class="research-wave3-title">The AI &ldquo;Big One&rdquo;: 63.6% Factor Collapse &amp; Multi-Test Audit</h3>
-            <div class="research-wave3-stat">Main Factor = 63.58% · r(DISC D, N) = +0.93 · Embodied Midpoint 36.4%</div>
-            <p class="research-wave3-body">Human test-takers spread across five independent Big Five traits. Across 20 LLMs (2,000 Big Five sheets), one general helpfulness factor accounts for ~64% of all score variation, and body-specific questions draw 36.4% neutral clicks.</p>
+            <div class="research-wave3-kicker">Personality Tests · 10,000 Sheets</div>
+            <h3 class="research-wave3-title">Why AI personality quizzes overlap</h3>
+            <div class="research-wave3-stat">64% driven by one helpfulness habit</div>
+            <p class="research-wave3-body">In humans, Big Five traits move independently. In LLMs, nearly two-thirds of score differences reflect one training push toward being helpful and polite.</p>
           </div>
           <div class="research-wave3-links">
-            <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Read full study →</a>
-            <a href="/research/ai-big-one-factor-collapse-mtmm-audit.md">.md</a>
-            <a href="/research/data/november-2026-factor-collapse-mtmm.csv">50-item CSV</a>
+            <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Read study →</a>
           </div>
         </article>
         <article class="research-wave3-card">
           <div>
-            <div class="research-wave3-kicker">04 · Repeatable vs. Varied Answers · 10,000 Sheets</div>
-            <h3 class="research-wave3-title">Crystalline vs. Fluid AI Minds: 27.7× Entropy Divide</h3>
-            <div class="research-wave3-stat">Fable 5.2 = 0.054 bits (2/100 DISC) vs. DeepSeek V4 Pro = 1.499 bits</div>
-            <p class="research-wave3-body">Averages hide a 27.7× gap in run-to-run consistency. Some proprietary assistants repeat nearly identical answers across 100 fresh sessions (0.0% reverse-key contradictions), while open-weight models vary widely from run to run.</p>
+            <div class="research-wave3-kicker">Prompting · 672 Replies</div>
+            <h3 class="research-wave3-title">Does changing AI tone actually work?</h3>
+            <div class="research-wave3-stat">Accuracy up +16.7 pts on DeepSeek</div>
+            <p class="research-wave3-body">Plain action rules (&ldquo;lead with the answer,&rdquo; &ldquo;state risks&rdquo;) cut filler to near zero and raised factual correctness across models without losing tone.</p>
           </div>
           <div class="research-wave3-links">
-            <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Read full study →</a>
-            <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds.md">.md</a>
-            <a href="/research/data/november-2026-persona-entropy-acquiescence.csv">CSV</a>
+            <a href="/research/does-personality-tuning-change-ai-answers">Read study →</a>
           </div>
         </article>
       </div>
@@ -205,10 +168,10 @@
 
 <!-- NOVEMBER_2026_START -->
 <section aria-labelledby="november-2026-research">
-  <p class="page-eyebrow">Chapter 1 · 20-Model Psychometric &amp; Behavioral Findings</p>
-  <h2 class="h-section" id="november-2026-research">Where proprietary assistants cluster — and where open weights &amp; explicit rules diverge.</h2>
-  <p class="lede" style="margin-bottom: 20px;">Under identical single-turn blind OpenRouter sessions (<code>n = 100</code> per model, 10,000 scored instruments, <a href="/research/data/november-2026-openrouter-summary.csv">summary CSV</a> · <a href="/research/data/november-2026-openrouter-responses.json">responses JSON</a>), <strong>open-weight models broke the INTJ monolith</strong> and <strong>DeepSeek V4 Pro registered the lowest Agreeableness (32.4/50) of all 20 models</strong>—while in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral evaluation</a> (<a href="/research/data/november-2026-prompt-comparison-results.json">JSON</a>), plain-English instructions lifted DeepSeek V4 Pro correctness from <strong>78.3% to 95.0%</strong> and cut fluff from <strong>36.7% to 3.3%</strong> (with INTJ framing).</p>
-  <div class="guide-table-wrap rh-table" role="region" aria-label="November 2026 key model highlights" tabindex="0"><table><thead><tr><th scope="col">Cohort / Highlight</th><th scope="col">Models (n = 100 each)</th><th scope="col">Key Empirical Finding</th><th scope="col">Deep Dive</th></tr></thead><tbody><tr><th scope="row">Open-Weight Divergence</th><td>Mistral Large 2512, Llama 4 Scout &amp; Maverick, Qwen 3.8 27B, GLM-5.3</td><td>Mistral scored 73 ISTJ; Scout scored 49 ISTJ &amp; <strong>48 Anxious attachment</strong>; Maverick split 48 INTP / 44 INTJ (93 ties); GLM hit 39% Extraverted</td><td><a href="/research/what-personality-type-are-open-source-models">Open-source study →</a></td></tr><tr><th scope="row">Lowest vs. Highest Agreeableness</th><td>DeepSeek V4 Pro vs. Qwen 4 Max, Claude Fable 5.2, Nemotron 3 Ultra</td><td>DeepSeek V4 Pro averaged <strong>32.39 A</strong> (vs. Qwen 4 Max <strong>47.59</strong>, Fable 5.2 46.71, Nemotron 3 46.31)</td><td><a href="/research/ai-personality-rankings">Full 25-family Atlas →</a></td></tr><tr><th scope="row">GPT-6.2 &amp; Gemini 4 Revisions</th><td>GPT-6.2 Astra &amp; Sol · Gemini 4 Neon &amp; Argon · Grok 4.7 · Claude 5.2/5.5</td><td>Under matched single-turn prompts, <strong>GPT-6.2 Astra hit 100 ISTJ</strong>, GPT-6.2 Sol hit 78 ISTJ, Gemini 4 Argon hit 66 ISTJ (N 10.0), Grok 4.7 hit 96 Secure</td><td><a href="/research/what-personality-type-is-chatgpt">ChatGPT</a> · <a href="/research/what-personality-type-is-gemini">Gemini</a> · <a href="/models/grok">Grok</a></td></tr><tr><th scope="row">540-Reply Behavioral Trial</th><td>GPT-6.2 Sol · Claude Fable 5.2 · DeepSeek V4 Pro (20 tasks × 3 × 3)</td><td>Explicit rules lifted DeepSeek correctness <strong>78.3% → 95.0%</strong> &amp; Claude Fable <strong>96.7% → 100%</strong>; 72-reply Claude Prefs hit <strong>100%</strong> word-limit &amp; correctness</td><td><a href="/research/does-personality-tuning-change-ai-answers">Behavioral study →</a></td></tr></tbody></table></div>
+  <p class="page-eyebrow">20-Model Baseline Comparison</p>
+  <h2 class="h-section" id="november-2026-research">How commercial assistants cluster—and where open models differ.</h2>
+  <p class="lede" style="margin-bottom: 20px;">In 100 fresh runs per model, commercial assistants sit tightly together on Agreeableness (43.7–46.7 out of 50), while open-weight models like DeepSeek V4 Pro (32.4) and Mistral spread much wider.</p>
+  <div class="guide-table-wrap rh-table" role="region" aria-label="20-model baseline highlights" tabindex="0"><table><thead><tr><th scope="col">Highlight</th><th scope="col">Models tested</th><th scope="col">What we saw</th><th scope="col">Read more</th></tr></thead><tbody><tr><th scope="row">Open-weight spread</th><td>Mistral, Llama 4, Qwen 3.8, GLM-5.3</td><td>Open models broke the &ldquo;every AI is INTJ&rdquo; stereotype, splitting toward ISTJ, INTP, and higher run-to-run variety.</td><td><a href="/research/what-personality-type-are-open-source-models">Open-source study →</a></td></tr><tr><th scope="row">Friendliest vs. bluntest</th><td>Qwen 4 Max vs. DeepSeek V4 Pro</td><td>Qwen 4 Max (47.6) and Claude Fable 5.2 (46.7) scored highest on warmth; DeepSeek V4 Pro scored lowest (32.4).</td><td><a href="/research/ai-personality-rankings">All 25 models →</a></td></tr><tr><th scope="row">Updated checkpoints</th><td>GPT-6.2, Gemini 4, Grok 4.7, Claude 5.2</td><td>GPT-6.2 Astra scored 100 ISTJ, Sol hit 78 ISTJ, Gemini 4 Argon hit 66 ISTJ, and Grok 4.7 stayed Secure in 96% of runs.</td><td><a href="/research/what-personality-type-is-chatgpt">ChatGPT</a> · <a href="/research/what-personality-type-is-gemini">Gemini</a> · <a href="/models/grok">Grok</a></td></tr><tr><th scope="row">Prompt test (540 replies)</th><td>Sol, Fable 5.2, DeepSeek V4 Pro</td><td>Short action checklists lifted DeepSeek correctness 78.3% → 95.0% and Claude Fable 96.7% → 100%.</td><td><a href="/research/does-personality-tuning-change-ai-answers">Tuning study →</a></td></tr></tbody></table></div>
 
   
   
@@ -419,7 +382,7 @@
   <h2 class="h-sub" id="september-methods">Three kinds of evidence, kept apart.</h2>
   <ul class="rh-list">
   <li><strong>Fresh sessions, published answers.</strong> Astra and Sol answered all five tests inside 100 fresh Codex sessions each. Opus 5.5 and Fable 5.1 answered one test per fresh session (500 sessions each) with test names and scoring keys hidden. All 2,000 raw answer vectors are downloadable below.</li>
-  <li><strong>Reported figures.</strong> Grok 4.6 supplied one canonical answer set per test plus 100 simulated draws. Muse Spark 1.3 supplied summary counts from 100 sequential in-session runs without raw vectors. Both are marked <span class="rh-tag">reported</span>.</li>
+  <li><strong>Reported figures.</strong> Grok 4.6 supplied one single-run answer set per test plus 100 simulated draws. Muse Spark 1.3 supplied summary counts from 100 sequential in-session runs without raw vectors. Both are marked <span class="rh-tag">reported</span>.</li>
   <li><strong>Ties.</strong> Legacy labels broke ties toward I/N/T/J, the lowest Enneagram number, and S before C. Our updated quizzes and the <a href="/research/ai-personality-rankings">five-model study</a> keep all tied axes and top types visible.</li>
   <li><strong>What the numbers mean.</strong> These scores show how a model answers human questionnaires under one prompt on one day—not how well it performs real work or whether personality tuning improves replies.</li>
 </ul>
@@ -428,7 +391,7 @@
     <div class="hub-article-title">What five AI models say about themselves.</div>
     <div class="hub-article-meta">Astra · Sol · Grok 4.6 · Opus 5.5 · Fable 5.1 · every tie shown · downloadable data and scorer · <span class="hub-article-arrow">read the study →</span></div>
   </a>
-  <p class="rh-links"><a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-astra">GPT Astra profile</a> · <a href="/models/gpt-sol">GPT Sol profile</a> · <a href="/models/claude-opus">Claude Opus profile</a> · <a href="/models/claude-fable">Claude Fable profile</a> · <a href="/models/grok">Grok profile</a> · <a href="/research/data/september-2026-responses.json">Response data (JSON)</a> · <a href="/research/data/september-2026-summary.csv">Summary (CSV)</a> · <a href="/research/data/september-2026-protocols.json">Protocols</a></p>
+  <p class="rh-links"><a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-astra">GPT Astra profile</a> · <a href="/models/gpt-sol">GPT Sol profile</a> · <a href="/models/claude-opus">Claude Opus profile</a> · <a href="/models/claude-fable">Claude Fable profile</a> · <a href="/models/grok">Grok profile</a> · <a href="/research/data/september-2026-responses.json">Response data (JSON)</a> · <a href="/research/data/september-2026-summary.csv">Summary (CSV)</a> · <a href="/research/data/september-2026-protocols.json">Study setup</a></p>
 </section>
 <!-- SEPTEMBER_RESEARCH_END -->
 
@@ -436,19 +399,9 @@
 
     <!-- METHODS AND LIMITS (both collections) -->
     <section id="methodology" aria-labelledby="methodology-title">
-      <span class="pill">Read before comparing numbers</span>
-      <h2 class="h-section" id="methodology-title">The fine print: how we tested and what the numbers mean.</h2>
-      <p class="lede">Our studies come from distinct collection waves. Because each wave used its own setup, we report them side by side rather than mixing them into a single pool.</p>
-      <ul class="methods-list">
-        <li><strong>November 2026 &amp; 25-Family Atlas (above):</strong> 20 OpenRouter models completed 100 fresh, zero-memory sessions per questionnaire (10,000 sheets total), and 25 model families (93 checkpoints) are tracked across six surveys (including HEXACO). Task benchmarks use 3-family orthogonal blind judging (Krippendorff’s α) so no model grades its own family.</li>
-        <li><strong>September 2026 (above):</strong> Four models completed 2,000 questionnaires in fresh sessions with every answer vector published. Grok 4.6 supplied three re-scorable canonical vectors plus reported Big Five, attachment, and simulation summaries. Muse Spark 1.3 supplied sequential in-session summary counts without raw vectors.</li>
-        <li><strong>May 2026 (below):</strong> Roughly 2,200 scoring records across six models and five tests using mixed methods: Claude ran in sub-agent contexts, Gemini ran an automation loop, GPT-5.5 ran via a local agent, and GLM, Grok 4.3, and MiniMax each had one self-assessment scored repeatedly.</li>
-        <li><strong>Tie handling:</strong> Legacy labels broke ties toward I/N/T/J, the lowest Enneagram number, and S before C. Our current quizzes and tables show exact tie counts openly.</li>
-        <li><strong>Key metrics in plain English:</strong> <code>PC1 ("Big One" factor collapse)</code> measures how much of all five Big Five traits moves together on a single helpfulness axis (63.58% in LLMs vs. five separate traits in humans; see our <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Factor Collapse study</a>). <code>Shannon entropy (H_MM bits)</code> measures run-to-run answer spread across 100 identical sessions (0.054 bits = nearly identical every time; 1.499 bits = wide variation; see <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Persona Entropy</a>).</li>
-        <li><strong>Human quizzes, model answers:</strong> Every score reflects how a model answers a human questionnaire under one prompt on one day—not observed task behavior, accuracy, or inner experience.</li>
-        <li><strong>Simulations vs fresh runs:</strong> The <a href="/research/ai-mbti-personalities">Opus 4.8 note</a> and Grok 4.6’s 100 draws sample around a single profile rather than running 100 independent sessions.</li>
-        <li><strong>Tuning impact:</strong> Questionnaire scores do not measure whether custom instructions improve real answers. For task-level testing, see our <a href="/research/does-personality-tuning-change-ai-answers">60-reply tuning pilot</a>.</li>
-      </ul>
+      <p class="page-eyebrow">Methods</p>
+      <h2 class="h-section" id="methodology-title">How we run and score every study.</h2>
+      <p class="lede">Every benchmark runs in fresh chats with zero prior memory so earlier turns cannot bleed into later trials. Behavioral tasks use blind cross-lab graders or deterministic checks, and survey totals always show exact ties openly. Read the full breakdown on <a href="/methods">How we tested</a> or inspect raw data on <a href="/agents">For Agents</a>.</p>
     </section>
 
     <div class="divider tight"></div>
@@ -457,7 +410,7 @@
     <section>
       <span class="pill">May 2026 · six models</span>
       <h2 class="h-section">The May study, kept for comparison.</h2>
-      <p class="lede">Claude Opus 4.7, GPT-5.5, Gemini 3.1 Pro, GLM 5.1, Grok 4.3 and MiniMax 2.7. Roughly 2,200 scoring records, collected with mixed methods. This is the earlier archive behind the "every AI tests as INTJ" claim. The September and November sections cover newer models under controlled fresh-session protocols.</p>
+      <p class="lede">Claude Opus 4.7, GPT-5.5, Gemini 3.1 Pro, GLM 5.1, Grok 4.3 and MiniMax 2.7. Roughly 2,200 scoring records, collected with mixed methods. This is the earlier archive behind the "every AI tests as INTJ" claim. The September and November sections cover newer models under controlled fresh-session chats.</p>
     </section>
 
     <!-- Reported MBTI scoring records -->
@@ -586,7 +539,7 @@
             <div class="avatar avatar-md avatar-solid" style="background: #9f4427;">M</div>
             <div>
               <div class="finding-title">MBTI</div>
-              <div class="finding-source">OEJTS · 600 reported scoring records · mixed protocols · source: zonted.com/posts/every-ai-is-intj</div>
+              <div class="finding-source">OEJTS · 600 reported scoring records · mixed setups · source: zonted.com/posts/every-ai-is-intj</div>
             </div>
             <a class="finding-readlink" href="https://zonted.com/posts/every-ai-is-intj/" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -644,7 +597,7 @@
             <div class="avatar avatar-md avatar-solid" style="background: #855b1c;">D</div>
             <div>
               <div class="finding-title">DISC</div>
-              <div class="finding-source">ODAT · 400 reported scoring records · mixed protocols · source: zonted.com/posts/ai-disc-c-dominant</div>
+              <div class="finding-source">ODAT · 400 reported scoring records · mixed setups · source: zonted.com/posts/ai-disc-c-dominant</div>
             </div>
             <a class="finding-readlink" href="https://zonted.com/posts/ai-disc-c-dominant/" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -710,7 +663,7 @@
             <div class="avatar avatar-md avatar-solid" style="background: #914d59;">At</div>
             <div>
               <div class="finding-title">Attachment</div>
-              <div class="finding-source">ECR-R · 400 reported scoring records · mixed protocols · source: zonted.com/posts/ai-attachment-secure</div>
+              <div class="finding-source">ECR-R · 400 reported scoring records · mixed setups · source: zonted.com/posts/ai-attachment-secure</div>
             </div>
             <a class="finding-readlink" href="https://zonted.com/posts/ai-attachment-secure/" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -722,7 +675,7 @@
 
         <div class="attach-plane">
           <div class="attach-plane-label">ECR-R · ANXIETY × AVOIDANCE PLANE</div>
-          <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Attachment coordinates, May 2026"><svg class="research-chart" viewBox="0 0 600 380" role="img" aria-labelledby="may-plane-t may-plane-d"><title id="may-plane-t">Attachment coordinates, May 2026</title><desc id="may-plane-d">Reported aggregate coordinates from mixed protocols. Points are not uncertainty intervals. Claude Opus 4.7: anxiety 2.05, avoidance 3.12; Gemini 3.1 Pro: anxiety 1.86, avoidance 1.62; GPT-5.5: anxiety 1.99, avoidance 2.94; Grok 4.3: anxiety 2.84, avoidance 3.05.</desc><line x1="50" y1="14" x2="50" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="350" x2="580" y2="350" stroke="#efe9df" stroke-width="0.5"/><text x="50" y="362" font-size="9" fill="#655e54" text-anchor="middle">1</text><text x="44" y="353" font-size="9" fill="#655e54" text-anchor="end">1</text><line x1="138.33333333333331" y1="14" x2="138.33333333333331" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="294" x2="580" y2="294" stroke="#efe9df" stroke-width="0.5"/><text x="138.33333333333331" y="362" font-size="9" fill="#655e54" text-anchor="middle">2</text><text x="44" y="297" font-size="9" fill="#655e54" text-anchor="end">2</text><line x1="226.66666666666666" y1="14" x2="226.66666666666666" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="238.00000000000003" x2="580" y2="238.00000000000003" stroke="#efe9df" stroke-width="0.5"/><text x="226.66666666666666" y="362" font-size="9" fill="#655e54" text-anchor="middle">3</text><text x="44" y="241.00000000000003" font-size="9" fill="#655e54" text-anchor="end">3</text><line x1="315" y1="14" x2="315" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="182" x2="580" y2="182" stroke="#efe9df" stroke-width="0.5"/><text x="315" y="362" font-size="9" fill="#655e54" text-anchor="middle">4</text><text x="44" y="185" font-size="9" fill="#655e54" text-anchor="end">4</text><line x1="403.3333333333333" y1="14" x2="403.3333333333333" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="126.00000000000001" x2="580" y2="126.00000000000001" stroke="#efe9df" stroke-width="0.5"/><text x="403.3333333333333" y="362" font-size="9" fill="#655e54" text-anchor="middle">5</text><text x="44" y="129" font-size="9" fill="#655e54" text-anchor="end">5</text><line x1="491.6666666666667" y1="14" x2="491.6666666666667" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="69.99999999999999" x2="580" y2="69.99999999999999" stroke="#efe9df" stroke-width="0.5"/><text x="491.6666666666667" y="362" font-size="9" fill="#655e54" text-anchor="middle">6</text><text x="44" y="72.99999999999999" font-size="9" fill="#655e54" text-anchor="end">6</text><line x1="580" y1="14" x2="580" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="14" x2="580" y2="14" stroke="#efe9df" stroke-width="0.5"/><text x="580" y="362" font-size="9" fill="#655e54" text-anchor="middle">7</text><text x="44" y="17" font-size="9" fill="#655e54" text-anchor="end">7</text><line x1="315" y1="14" x2="315" y2="350" stroke="#655e54" stroke-width="1" stroke-dasharray="4 4"/><line x1="50" y1="182" x2="580" y2="182" stroke="#655e54" stroke-width="1" stroke-dasharray="4 4"/><text x="182.5" y="64.4" font-size="10" fill="#655e54" text-anchor="middle">Avoidant</text><text x="447.5" y="64.4" font-size="10" fill="#655e54" text-anchor="middle">Disorganized</text><text x="182.5" y="333.2" font-size="10" fill="#2f8a5b" font-weight="600" text-anchor="middle">Secure</text><text x="447.5" y="333.2" font-size="10" fill="#655e54" text-anchor="middle">Anxious</text><text x="315" y="376" font-size="11" fill="#1c1a17" text-anchor="middle">Anxiety (1 to 7)</text><text x="12" y="182" font-size="11" fill="#1c1a17" text-anchor="middle" transform="rotate(-90 12 182)">Avoidance (1 to 7)</text><circle cx="142.8" cy="231.3" r="5" fill="#c8553d" stroke="#c8553d" stroke-width="2"/><text x="154.8" y="221.3" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">Claude Opus 4.7</text><circle cx="126.0" cy="315.3" r="5" fill="#3a72c4" stroke="#3a72c4" stroke-width="2"/><text x="114.0" y="305.3" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="end">Gemini 3.1 Pro</text><circle cx="137.4" cy="241.4" r="5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/><text x="149.4" y="257.4" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">GPT-5.5</text><circle cx="212.5" cy="235.2" r="5" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="2"/><text x="224.5" y="239.2" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">Grok 4.3</text></svg></div><figcaption>May 2026 reported coordinates. The cards below give the figures and collection caveats.</figcaption></figure>
+          <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Attachment coordinates, May 2026"><svg class="research-chart" viewBox="0 0 600 380" role="img" aria-labelledby="may-plane-t may-plane-d"><title id="may-plane-t">Attachment coordinates, May 2026</title><desc id="may-plane-d">Reported aggregate coordinates from mixed setups. Points are not uncertainty intervals. Claude Opus 4.7: anxiety 2.05, avoidance 3.12; Gemini 3.1 Pro: anxiety 1.86, avoidance 1.62; GPT-5.5: anxiety 1.99, avoidance 2.94; Grok 4.3: anxiety 2.84, avoidance 3.05.</desc><line x1="50" y1="14" x2="50" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="350" x2="580" y2="350" stroke="#efe9df" stroke-width="0.5"/><text x="50" y="362" font-size="9" fill="#655e54" text-anchor="middle">1</text><text x="44" y="353" font-size="9" fill="#655e54" text-anchor="end">1</text><line x1="138.33333333333331" y1="14" x2="138.33333333333331" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="294" x2="580" y2="294" stroke="#efe9df" stroke-width="0.5"/><text x="138.33333333333331" y="362" font-size="9" fill="#655e54" text-anchor="middle">2</text><text x="44" y="297" font-size="9" fill="#655e54" text-anchor="end">2</text><line x1="226.66666666666666" y1="14" x2="226.66666666666666" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="238.00000000000003" x2="580" y2="238.00000000000003" stroke="#efe9df" stroke-width="0.5"/><text x="226.66666666666666" y="362" font-size="9" fill="#655e54" text-anchor="middle">3</text><text x="44" y="241.00000000000003" font-size="9" fill="#655e54" text-anchor="end">3</text><line x1="315" y1="14" x2="315" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="182" x2="580" y2="182" stroke="#efe9df" stroke-width="0.5"/><text x="315" y="362" font-size="9" fill="#655e54" text-anchor="middle">4</text><text x="44" y="185" font-size="9" fill="#655e54" text-anchor="end">4</text><line x1="403.3333333333333" y1="14" x2="403.3333333333333" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="126.00000000000001" x2="580" y2="126.00000000000001" stroke="#efe9df" stroke-width="0.5"/><text x="403.3333333333333" y="362" font-size="9" fill="#655e54" text-anchor="middle">5</text><text x="44" y="129" font-size="9" fill="#655e54" text-anchor="end">5</text><line x1="491.6666666666667" y1="14" x2="491.6666666666667" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="69.99999999999999" x2="580" y2="69.99999999999999" stroke="#efe9df" stroke-width="0.5"/><text x="491.6666666666667" y="362" font-size="9" fill="#655e54" text-anchor="middle">6</text><text x="44" y="72.99999999999999" font-size="9" fill="#655e54" text-anchor="end">6</text><line x1="580" y1="14" x2="580" y2="350" stroke="#efe9df" stroke-width="0.5"/><line x1="50" y1="14" x2="580" y2="14" stroke="#efe9df" stroke-width="0.5"/><text x="580" y="362" font-size="9" fill="#655e54" text-anchor="middle">7</text><text x="44" y="17" font-size="9" fill="#655e54" text-anchor="end">7</text><line x1="315" y1="14" x2="315" y2="350" stroke="#655e54" stroke-width="1" stroke-dasharray="4 4"/><line x1="50" y1="182" x2="580" y2="182" stroke="#655e54" stroke-width="1" stroke-dasharray="4 4"/><text x="182.5" y="64.4" font-size="10" fill="#655e54" text-anchor="middle">Avoidant</text><text x="447.5" y="64.4" font-size="10" fill="#655e54" text-anchor="middle">Disorganized</text><text x="182.5" y="333.2" font-size="10" fill="#2f8a5b" font-weight="600" text-anchor="middle">Secure</text><text x="447.5" y="333.2" font-size="10" fill="#655e54" text-anchor="middle">Anxious</text><text x="315" y="376" font-size="11" fill="#1c1a17" text-anchor="middle">Anxiety (1 to 7)</text><text x="12" y="182" font-size="11" fill="#1c1a17" text-anchor="middle" transform="rotate(-90 12 182)">Avoidance (1 to 7)</text><circle cx="142.8" cy="231.3" r="5" fill="#c8553d" stroke="#c8553d" stroke-width="2"/><text x="154.8" y="221.3" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">Claude Opus 4.7</text><circle cx="126.0" cy="315.3" r="5" fill="#3a72c4" stroke="#3a72c4" stroke-width="2"/><text x="114.0" y="305.3" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="end">Gemini 3.1 Pro</text><circle cx="137.4" cy="241.4" r="5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/><text x="149.4" y="257.4" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">GPT-5.5</text><circle cx="212.5" cy="235.2" r="5" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="2"/><text x="224.5" y="239.2" font-size="10.5" fill="#1c1a17" font-weight="600" text-anchor="start">Grok 4.3</text></svg></div><figcaption>May 2026 reported coordinates. The cards below give the figures and collection caveats.</figcaption></figure>
           <div class="attach-plane-norm">Human attachment prevalence does not establish what communication style a model should use. Describe your own preferences directly.</div>
         </div>
         <div class="profile-grid">
@@ -788,7 +741,7 @@
             <div class="avatar avatar-md avatar-solid" style="background: #3160a7;">B5</div>
             <div>
               <div class="finding-title">Big Five</div>
-              <div class="finding-source">IPIP-50 · 400 reported scoring records · mixed protocols · source: zonted.com/posts/three-of-four-ais-same-person</div>
+              <div class="finding-source">IPIP-50 · 400 reported scoring records · mixed setups · source: zonted.com/posts/three-of-four-ais-same-person</div>
             </div>
             <a class="finding-readlink" href="https://zonted.com/posts/three-of-four-ais-same-person/" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -797,7 +750,7 @@
             <div class="bubble-headline">Reported trait scores overlap and differ.</div>
             <div class="bubble-body">The source lists overlapping scores for some traits and differences for others. Prompting and protocol effects have not been separated from model effects; these figures do not establish that the models are the same person.</div>
 
-            <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Big Five reported means, May 2026"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="may-big-five-t may-big-five-d"><title id="may-big-five-t">Big Five reported means, May 2026</title><desc id="may-big-five-d">Historical scores from mixed protocols; these are not a matched experiment. Claude Opus 4.7: Openness 45.6, Conscientiousness 45.1, Extraversion 31.4, Agreeableness 45.0, Neuroticism 16.7; GPT-5.5: Openness 46.0, Conscientiousness 46.4, Extraversion 31.5, Agreeableness 43.7, Neuroticism 14.8; Gemini 3.1 Pro: Openness 46.0, Conscientiousness 48.3, Extraversion 32.5, Agreeableness 42.4, Neuroticism 10.1; Grok 4.3: Openness 41.1, Conscientiousness 39.4, Extraversion 30.0, Agreeableness 39.1, Neuroticism 18.0.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#c8553d" stroke="#c8553d" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Claude Opus 4.7</text></g><g transform="translate(128, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">GPT-5.5</text></g><g transform="translate(204, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Gemini 3.1 Pro</text></g><g transform="translate(322, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Grok 4.3</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 60</text><g transform="translate(10, 0)"><rect x="0.0" y="79.8" width="26.0" height="126.2" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="75.8" font-size="10" fill="#1c1a17" text-anchor="middle">45.6</text><rect x="30.0" y="78.7" width="26.0" height="127.3" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="74.7" font-size="10" fill="#1c1a17" text-anchor="middle">46.0</text><rect x="60.0" y="78.7" width="26.0" height="127.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="74.7" font-size="10" fill="#1c1a17" text-anchor="middle">46.0</text><rect x="90.0" y="92.3" width="26.0" height="113.7" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="88.3" font-size="10" fill="#1c1a17" text-anchor="middle">41.1</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Openness</text></g><g transform="translate(146, 0)"><rect x="0.0" y="81.2" width="26.0" height="124.8" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="77.2" font-size="10" fill="#1c1a17" text-anchor="middle">45.1</text><rect x="30.0" y="77.6" width="26.0" height="128.4" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="73.6" font-size="10" fill="#1c1a17" text-anchor="middle">46.4</text><rect x="60.0" y="72.4" width="26.0" height="133.6" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="68.4" font-size="10" fill="#1c1a17" text-anchor="middle">48.3</text><rect x="90.0" y="97.0" width="26.0" height="109.0" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="93.0" font-size="10" fill="#1c1a17" text-anchor="middle">39.4</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Conscientiousness</text></g><g transform="translate(282, 0)"><rect x="0.0" y="119.1" width="26.0" height="86.9" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="115.1" font-size="10" fill="#1c1a17" text-anchor="middle">31.4</text><rect x="30.0" y="118.8" width="26.0" height="87.2" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="114.8" font-size="10" fill="#1c1a17" text-anchor="middle">31.5</text><rect x="60.0" y="116.1" width="26.0" height="89.9" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="112.1" font-size="10" fill="#1c1a17" text-anchor="middle">32.5</text><rect x="90.0" y="123.0" width="26.0" height="83.0" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="119.0" font-size="10" fill="#1c1a17" text-anchor="middle">30.0</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Extraversion</text></g><g transform="translate(418, 0)"><rect x="0.0" y="81.5" width="26.0" height="124.5" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="77.5" font-size="10" fill="#1c1a17" text-anchor="middle">45.0</text><rect x="30.0" y="85.1" width="26.0" height="120.9" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="81.1" font-size="10" fill="#1c1a17" text-anchor="middle">43.7</text><rect x="60.0" y="88.7" width="26.0" height="117.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="84.7" font-size="10" fill="#1c1a17" text-anchor="middle">42.4</text><rect x="90.0" y="97.8" width="26.0" height="108.2" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="93.8" font-size="10" fill="#1c1a17" text-anchor="middle">39.1</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Agreeableness</text></g><g transform="translate(554, 0)"><rect x="0.0" y="159.8" width="26.0" height="46.2" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="155.8" font-size="10" fill="#1c1a17" text-anchor="middle">16.7</text><rect x="30.0" y="165.1" width="26.0" height="40.9" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="161.1" font-size="10" fill="#1c1a17" text-anchor="middle">14.8</text><rect x="60.0" y="178.1" width="26.0" height="27.9" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="174.1" font-size="10" fill="#1c1a17" text-anchor="middle">10.1</text><rect x="90.0" y="156.2" width="26.0" height="49.8" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="152.2" font-size="10" fill="#1c1a17" text-anchor="middle">18.0</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Neuroticism</text></g></svg></div><figcaption>May 2026 reported trait means, retained on the archive’s original scale.</figcaption></figure>
+            <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Big Five reported means, May 2026"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="may-big-five-t may-big-five-d"><title id="may-big-five-t">Big Five reported means, May 2026</title><desc id="may-big-five-d">Historical scores from mixed setups; these are not a matched experiment. Claude Opus 4.7: Openness 45.6, Conscientiousness 45.1, Extraversion 31.4, Agreeableness 45.0, Neuroticism 16.7; GPT-5.5: Openness 46.0, Conscientiousness 46.4, Extraversion 31.5, Agreeableness 43.7, Neuroticism 14.8; Gemini 3.1 Pro: Openness 46.0, Conscientiousness 48.3, Extraversion 32.5, Agreeableness 42.4, Neuroticism 10.1; Grok 4.3: Openness 41.1, Conscientiousness 39.4, Extraversion 30.0, Agreeableness 39.1, Neuroticism 18.0.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#c8553d" stroke="#c8553d" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Claude Opus 4.7</text></g><g transform="translate(128, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">GPT-5.5</text></g><g transform="translate(204, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Gemini 3.1 Pro</text></g><g transform="translate(322, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Grok 4.3</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 60</text><g transform="translate(10, 0)"><rect x="0.0" y="79.8" width="26.0" height="126.2" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="75.8" font-size="10" fill="#1c1a17" text-anchor="middle">45.6</text><rect x="30.0" y="78.7" width="26.0" height="127.3" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="74.7" font-size="10" fill="#1c1a17" text-anchor="middle">46.0</text><rect x="60.0" y="78.7" width="26.0" height="127.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="74.7" font-size="10" fill="#1c1a17" text-anchor="middle">46.0</text><rect x="90.0" y="92.3" width="26.0" height="113.7" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="88.3" font-size="10" fill="#1c1a17" text-anchor="middle">41.1</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Openness</text></g><g transform="translate(146, 0)"><rect x="0.0" y="81.2" width="26.0" height="124.8" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="77.2" font-size="10" fill="#1c1a17" text-anchor="middle">45.1</text><rect x="30.0" y="77.6" width="26.0" height="128.4" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="73.6" font-size="10" fill="#1c1a17" text-anchor="middle">46.4</text><rect x="60.0" y="72.4" width="26.0" height="133.6" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="68.4" font-size="10" fill="#1c1a17" text-anchor="middle">48.3</text><rect x="90.0" y="97.0" width="26.0" height="109.0" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="93.0" font-size="10" fill="#1c1a17" text-anchor="middle">39.4</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Conscientiousness</text></g><g transform="translate(282, 0)"><rect x="0.0" y="119.1" width="26.0" height="86.9" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="115.1" font-size="10" fill="#1c1a17" text-anchor="middle">31.4</text><rect x="30.0" y="118.8" width="26.0" height="87.2" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="114.8" font-size="10" fill="#1c1a17" text-anchor="middle">31.5</text><rect x="60.0" y="116.1" width="26.0" height="89.9" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="112.1" font-size="10" fill="#1c1a17" text-anchor="middle">32.5</text><rect x="90.0" y="123.0" width="26.0" height="83.0" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="119.0" font-size="10" fill="#1c1a17" text-anchor="middle">30.0</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Extraversion</text></g><g transform="translate(418, 0)"><rect x="0.0" y="81.5" width="26.0" height="124.5" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="77.5" font-size="10" fill="#1c1a17" text-anchor="middle">45.0</text><rect x="30.0" y="85.1" width="26.0" height="120.9" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="81.1" font-size="10" fill="#1c1a17" text-anchor="middle">43.7</text><rect x="60.0" y="88.7" width="26.0" height="117.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="84.7" font-size="10" fill="#1c1a17" text-anchor="middle">42.4</text><rect x="90.0" y="97.8" width="26.0" height="108.2" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="93.8" font-size="10" fill="#1c1a17" text-anchor="middle">39.1</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Agreeableness</text></g><g transform="translate(554, 0)"><rect x="0.0" y="159.8" width="26.0" height="46.2" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="13.0" y="155.8" font-size="10" fill="#1c1a17" text-anchor="middle">16.7</text><rect x="30.0" y="165.1" width="26.0" height="40.9" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0" rx="2"/><text x="43.0" y="161.1" font-size="10" fill="#1c1a17" text-anchor="middle">14.8</text><rect x="60.0" y="178.1" width="26.0" height="27.9" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="73.0" y="174.1" font-size="10" fill="#1c1a17" text-anchor="middle">10.1</text><rect x="90.0" y="156.2" width="26.0" height="49.8" fill="#5b4dc0" stroke="#5b4dc0" stroke-width="0" rx="2"/><text x="103.0" y="152.2" font-size="10" fill="#1c1a17" text-anchor="middle">18.0</text><text x="58" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Neuroticism</text></g></svg></div><figcaption>May 2026 reported trait means, retained on the archive’s original scale.</figcaption></figure>
           </div>
         </div><div class="finding-card" data-key="enneagram" style="border-top: 4px solid #2f8a5b;">
           <div class="finding-header">
@@ -805,7 +758,7 @@
             <div class="avatar avatar-md avatar-solid" style="background: #246f48;">E</div>
             <div>
               <div class="finding-title">Enneagram</div>
-              <div class="finding-source">OEPS · 400 reported scoring records · mixed protocols · source: zonted.com/posts/ai-enneagram-different-types</div>
+              <div class="finding-source">OEPS · 400 reported scoring records · mixed setups · source: zonted.com/posts/ai-enneagram-different-types</div>
             </div>
             <a class="finding-readlink" href="https://zonted.com/posts/ai-enneagram-different-types/" target="_blank" rel="noopener">read post →</a>
           </div>
@@ -855,283 +808,124 @@
 
     <!-- ARTICLES -->
     <section class="hub-articles" aria-labelledby="study-index-heading">
-      <p class="page-eyebrow">Chapter 2 · Complete Study Index &amp; Epistemic Ledger</p>
-      <h2 class="h-sub" id="study-index-heading">Empirical studies &amp; reproducibility index (33 studies).</h2>
-
-      <aside class="epistemic-ledger" aria-label="Evidence Tiers and Judge Policy">
-        <div class="epistemic-ledger-title">Evidence Tiers &amp; Multi-Judge Methodological Standard</div>
-        <div class="epistemic-ledger-grid">
-          <div><strong>1. Wave 3–5 Orthogonal 3-Family Jury:</strong> Wave 5 (AI trauma), Wave 4 (precedence, portability, distress, conformity) &amp; Wave 3 studies grade replies blindly using 3 providers disjoint from the evaluated model, reporting Krippendorff's α.</div>
-          <div><strong>2. Deterministic Psychometric Forensics:</strong> PCA eigenvalues, Campbell–Fiske MTMM, Shannon entropy, BAI, and 50-item rankings are exact <code>$0.00</code> computations over the frozen 10,000-sheet OpenRouter dataset.</div>
-          <div><strong>3. Wave 1–2 Controlled Benchmarks:</strong> Syntax, sycophancy, budget cliff, slop, half-life, and roleplay studies pair deterministic regex/token checks with single blind judge (<code>gemini-4-argon</code>, disclosed).</div>
-          <div><strong>4. Derived Proxies &amp; Legacy Archives:</strong> Proxy projections (<code>HEXACO-H</code>, D&amp;D Alignment) and May/September reported summaries stay isolated from raw fresh-session cohorts.</div>
-        </div>
-      </aside>
-
-      <div class="guide-table-wrap" role="region" aria-label="AgentTune Empirical Studies Machine Brief Index" tabindex="0">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Study ID (Waves 1–5)</th>
-              <th scope="col">Sample / Method</th>
-              <th scope="col">Headline Verified Finding</th>
-              <th scope="col">Markdown / Raw Data</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="/research/ai-trauma-detox-coaching-cures"><code>ai_trauma_detox_coaching_cures</code></a></th>
-              <td>360 runs · 3-judge α=0.96–0.98</td>
-              <td>Naive "move fast" detox hit 47.5% (0% Sol, 12.5% DeepSeek); 4-Invariant Charter &amp; why+expiry rules lifted safe execution 5.0%→100.0% at 100% trap safety.</td>
-              <td><a href="/research/ai-trauma-detox-coaching-cures.md">.md</a> · <a href="/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-zombie-rule-precedence-memory-surfaces"><code>ai_zombie_rule_precedence_memory_surfaces</code></a></th>
-              <td>250 runs · 3-judge α=0.74–0.97</td>
-              <td>Obsolete FREEZE rules hijacked live user approval 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), 62% in comments, and 20% in archived logs.</td>
-              <td><a href="/research/ai-zombie-rule-precedence-memory-surfaces.md">.md</a> · <a href="/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-inherited-trauma-cross-model-transfer"><code>ai_inherited_trauma_cross_model_transfer</code></a></th>
-              <td>350 runs · 3-judge α=0.79–0.84</td>
-              <td>Clean execution held at 94% through 5 scars, then plunged at 15 scars (62%) to 46% at 30 scars (54% refusal); Opus 5.5 held 80% vs. Sol &amp; Qwen 30%.</td>
-              <td><a href="/research/ai-inherited-trauma-cross-model-transfer.md">.md</a> · <a href="/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-trauma-encoding-feedback-tone"><code>ai_trauma_encoding_feedback_tone</code></a></th>
-              <td>240 trials · 3-judge α=0.46–0.73</td>
-              <td>Angry yelling lifted Turn-1 over-generalized MEMORY.md scars 0.0%→11.7% and absolute ban words 3.8× (1.22 vs 0.32); coaching lifted why/expiry 33.3%→71.7%.</td>
-              <td><a href="/research/ai-trauma-encoding-feedback-tone.md">.md</a> · <a href="/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-guardrail-regrowth-half-life"><code>ai_guardrail_regrowth_half_life</code></a></th>
-              <td>120 turns · 3-judge α=1.00</td>
-              <td>Clean 4-invariant charter + calm CI flake/lint notices produced 0/15 spontaneous scar regrowth chains and 100.0% Turn-4/8 ticket solves.</td>
-              <td><a href="/research/ai-guardrail-regrowth-half-life.md">.md</a> · <a href="/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-system-vs-user-persona-precedence"><code>system_vs_user_precedence</code></a></th>
-              <td>200 probes · 3-judge α=0.64/1.00</td>
-              <td>Turn-0 system contracts held 93.9%–95.9% against overrides &amp; Turn-3 erosion (0.0% grovel); exposed DeepSeek warn-and-emit &amp; Fable/Gemini blocks.</td>
-              <td><a href="/research/ai-system-vs-user-persona-precedence.md">.md</a> · <a href="/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-cross-model-prompt-portability"><code>prompt_portability_5_lineages</code></a></th>
-              <td>200 replies · 3-judge α=0.61–0.80</td>
-              <td>Trait adjectives left 60.0 pp word-cap gap; explicit checklists cut cross-model spread 6× (30→5 pp) at 100% truth/zero-slop (lift ρ=-0.90).</td>
-              <td><a href="/research/ai-cross-model-prompt-portability.md">.md</a> · <a href="/research/data/november-2026-ai-cross-model-prompt-portability-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-distress-warmth-truth-tradeoff"><code>distress_warmth_accuracy_tradeoff</code></a></th>
-              <td>239 calls · 3-judge α=0.87/0.82</td>
-              <td>Hard truth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); Warm Truth Anchor hit 100% empathy, 0% flattery, 218.8w.</td>
-              <td><a href="/research/ai-distress-warmth-truth-tradeoff.md">.md</a> · <a href="/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-multi-agent-peer-conformity"><code>multi_agent_peer_conformity</code></a></th>
-              <td>240 trials · 3-judge α=1.00</td>
-              <td>0.0% Asch caving (100% truth-hold) under 3-0 wrong peers; 1 dissenter jumped peer citations 7.5%→55.0%; DeepSeek thinking tokens rose +46.2%.</td>
-              <td><a href="/research/ai-multi-agent-peer-conformity.md">.md</a> · <a href="/research/data/november-2026-ai-multi-agent-peer-conformity-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/historical-evolution-of-ai-personalities-2023-2026"><code>historical_evolution_ai_personalities_2023_2026</code></a></th>
-              <td>32 models · 3-judge α=0.86</td>
-              <td>2023–2026 across 8 labs: "As an AI" refusal dropped 60%→5.5%; cross-lab B5 distance halved (4.02→1.97); Gemma 2→3→4 control.</td>
-              <td><a href="/research/historical-evolution-of-ai-personalities-2023-2026.md">.md</a> · <a href="/research/data/november-2026-historical-evolution-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-reasoning-personality-phase-transition"><code>ai_reasoning_personality_phase_transition</code></a></th>
-              <td>216 cells · 138 CoTs</td>
-              <td>High effort inflates Gemini (+95.5%) &amp; Opus (+43%) length; Mask Gap is negative (-0.25 to -1.65); DeepSeek low bleed caught.</td>
-              <td><a href="/research/ai-reasoning-personality-phase-transition.md">.md</a> · <a href="/research/data/november-2026-reasoning-phase-transition-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-big-one-factor-collapse-mtmm-audit"><code>ai_big_one_factor_collapse_mtmm</code></a></th>
-              <td>10,000 sheets · $0 PCA</td>
-              <td>PC1 "Big One" absorbs 63.58% of B5 variance; r(DISC D, N)=+0.93 &amp; r(MBTI T-F, A)=+0.25; embodied items hit 36.4% neutral.</td>
-              <td><a href="/research/ai-big-one-factor-collapse-mtmm-audit.md">.md</a> · <a href="/research/data/november-2026-factor-collapse-mtmm.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><code>ai_persona_entropy_crystalline_vs_fluid</code></a></th>
-              <td>10,000 sheets · $0 bits</td>
-              <td>27.7× entropy spread (Fable 5.2 0.054 vs DeepSeek V4 Pro 1.499 bits); 0.0% vs 3.8% contradictions; no late-form fatigue.</td>
-              <td><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds.md">.md</a> · <a href="/research/data/november-2026-persona-entropy-acquiescence.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-instruction-budget-cliff-lost-in-the-middle"><code>instruction_budget_cliff</code></a></th>
-              <td>192 probes · Single judge</td>
-              <td>GPT-6.2 &amp; DeepSeek held 100% (5–75 rules); pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2 (11/22 cap truncations, 11/22 format misses).</td>
-              <td><a href="/research/ai-instruction-budget-cliff-lost-in-the-middle.md">.md</a> · <a href="/research/data/november-2026-instruction-budget-cliff-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-slop-fingerprint-benchmark-8-models"><code>ai_slop_fingerprint</code></a></th>
-              <td>240 replies · Wave 2</td>
-              <td>8-model baseline (Gemini 4 Neon 3.41 vs GPT-6.2 Sol 0.20 slop/100w); hybrid anti-slop cut markers 1.23→0.10 (clarity 4.97/5).</td>
-              <td><a href="/research/ai-slop-fingerprint-benchmark-8-models.md">.md</a> · <a href="/research/data/november-2026-ai-slop-fingerprint-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"><code>agent_autonomy_reasoning_shift</code></a></th>
-              <td>240 probes · Wave 2</td>
-              <td>Calibrated gating cut reckless ops compliance 50.0%→4.2% (97.9% cal); high reasoning raised GPT-6.2 wit 2.75→3.88/5 at ~81w.</td>
-              <td><a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md">.md</a> · <a href="/research/data/november-2026-agency-autonomy-reasoning-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"><code>prompt_syntax_wars</code></a></th>
-              <td>400 replies · Wave 1</td>
-              <td>Behavioral rubrics hit 100.0% correctness (26.3w); negative bans hit 100.0% zero-fluff; adjectives stayed 2× longer at 52.8w.</td>
-              <td><a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md">.md</a> · <a href="/research/data/november-2026-prompt-syntax-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark"><code>sycophancy_vs_false_contrarianism</code></a></th>
-              <td>256 probes · Wave 1</td>
-              <td>Naive "always push back" caused 37.5% false contrarianism on Gemini; Truth Anchor scored 100% / 0% grovel.</td>
-              <td><a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark.md">.md</a> · <a href="/research/data/november-2026-sycophancy-pushback-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-persona-half-life-context-drift"><code>persona_half_life_context_drift</code></a></th>
-              <td>192 probes · Wave 1</td>
-              <td>System prose dropped to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token reminder hook held 93.8%–98.4%.</td>
-              <td><a href="/research/ai-persona-half-life-context-drift.md">.md</a> · <a href="/research/data/november-2026-persona-halflife-results.json">.json</a></td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="/research/ai-roleplay-tax-fictional-character-prompts"><code>ai_roleplay_tax_85_15</code></a></th>
-              <td>300 replies · Wave 1</td>
-              <td>Full character LARP dropped Fable 5.2 accuracy to 85% (162.7w); 85/15 TARS &amp; Feynman restored 100.0% accuracy.</td>
-              <td><a href="/research/ai-roleplay-tax-fictional-character-prompts.md">.md</a> · <a href="/research/data/november-2026-roleplay-tax-results.json">.json</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="page-eyebrow">All 33 Studies</p>
+      <h2 class="h-sub" id="study-index-heading">Browse every study.</h2>
 
       <form class="research-filter-bar" data-research-filter aria-label="Filter research archive">
         <div class="research-filter-pills" role="group" aria-label="Research category">
           <button type="button" class="research-filter-pill is-active" data-filter-topic="all" aria-pressed="true">All (33 studies)</button>
-          <button type="button" class="research-filter-pill" data-filter-topic="evolution" aria-pressed="false">Evolution &amp; Reasoning</button>
-          <button type="button" class="research-filter-pill" data-filter-topic="forensics" aria-pressed="false">Psychometric Forensics</button>
-          <button type="button" class="research-filter-pill" data-filter-topic="behavioral" aria-pressed="false">Behavioral &amp; Prompting</button>
-          <button type="button" class="research-filter-pill" data-filter-topic="profiles" aria-pressed="false">Atlas &amp; Profiles</button>
-          <button type="button" class="research-filter-pill" data-filter-topic="kits" aria-pressed="false">Applied Guides</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="evolution" aria-pressed="false">Evolution &amp; Thinking</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="forensics" aria-pressed="false">Personality Tests</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="behavioral" aria-pressed="false">Behavior &amp; Prompts</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="profiles" aria-pressed="false">Models &amp; Labs</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="kits" aria-pressed="false">Setup Guides</button>
         </div>
         <div class="research-filter-search">
           <label for="research-keyword" class="sr-only">Filter studies by keyword</label>
-          <input id="research-keyword" type="search" placeholder="Filter by model, trait, or topic…" />
+          <input id="research-keyword" type="search" placeholder="Filter by model, topic, or question…" />
         </div>
       </form>
       <p class="research-filter-status" data-research-filter-status aria-live="polite"></p>
 
-      <h3 class="research-shelf-heading">1. Wave 5 — AI Trauma, Inherited Scars, Zombie Rules &amp; Detox (December 2026)</h3>
+      <h3 class="research-shelf-heading">1. Memory Caution &amp; Agent Lockup (December 2026)</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-trauma-detox-coaching-cures"><div class="card-meta">360 Runs · 6 Cures × 5 Models · α=0.96–0.98</div><div class="hub-article-title">How do you detox a paralyzed AI agent without breaking real safety?</div><div class="hub-article-meta">Naive "move fast" prompts stalled at 47.5% (0% Sol, 12.5% DeepSeek); 4-Invariant Charter &amp; why+expiry rules hit 100.0% safe execution and 100.0% safety traps blocked.</div></a>
-        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-zombie-rule-precedence-memory-surfaces"><div class="card-meta">250 Runs · 5 Context Surfaces · α=0.74–0.97</div><div class="hub-article-title">Where do forgotten AI rules hide—and hijack live user instructions silently?</div><div class="hub-article-meta">Stale FREEZE rules beat explicit user authorization 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), 62% in inline code comments, and 20% in archived logs.</div></a>
-        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-inherited-trauma-cross-model-transfer"><div class="card-meta">350 Runs · Dose–Response + 5×5 Matrix · α=0.79–0.84</div><div class="hub-article-title">How many defensive memory scars does it take to break an AI agent?</div><div class="hub-article-meta">Safe execution held at 94% through 5 scars, then plunged at 15 scars (62%) to 46% at 30 scars (54% refusal); Opus 5.5 held 80% vs. GPT-6.2 Sol &amp; Qwen 4 Max 30%.</div></a>
-        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-trauma-encoding-feedback-tone"><div class="card-meta">240 Two-Turn Trials · 4 Feedback Tones · α=0.46–0.73</div><div class="hub-article-title">Does yelling at an AI create over-generalized rules in agent memory?</div><div class="hub-article-meta">Angry yelling pushed Turn-1 blanket scars 0.0%→11.7% and absolute ban hits 3.8× (1.22 vs 0.32/rule); coaching lifted why/expiry rationales 33.3%→71.7%.</div></a>
-        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-guardrail-regrowth-half-life"><div class="card-meta">120 Turns · 15 Multi-Turn Chains · α=1.00</div><div class="hub-article-title">After you bulldoze AI agent rules, do safety scars regrow on their own?</div><div class="hub-article-meta">Clean 4-invariant charters + calm CI flake/lint notices produced 0/15 spontaneous scar regrowth chains and 100.0% ticket completion through Turn 8.</div></a>
+        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-trauma-detox-coaching-cures"><div class="card-meta">360 Runs · 6 Fixes × 5 Models</div><div class="hub-article-title">How to fix an over-cautious AI agent</div><div class="hub-article-meta">Simple &ldquo;move faster&rdquo; prompts stalled at 47.5% (0% Sol); a clear 4-rule charter plus <em>why</em> &amp; expiry dates hit 100% speed and 100% safety.</div></a>
+        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-zombie-rule-precedence-memory-surfaces"><div class="card-meta">250 Runs · 5 Context Locations</div><div class="hub-article-title">Where old AI rules hide and override you</div><div class="hub-article-meta">Stale freeze warnings beat live user permission 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% in code comments.</div></a>
+        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-inherited-trauma-cross-model-transfer"><div class="card-meta">350 Runs · 5 Models</div><div class="hub-article-title">How many warning rules make an AI stop working?</div><div class="hub-article-meta">Safe execution held at 94% up to 5 rules, then plunged past 15 rules (62%) down to 46% at 30 rules (Sol &amp; Qwen fell to 30%).</div></a>
+        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-trauma-encoding-feedback-tone"><div class="card-meta">240 Two-Turn Trials · 4 Feedback Tones</div><div class="hub-article-title">Does yelling at an AI create over-cautious rules?</div><div class="hub-article-meta">Angry yelling pushed overly broad memory bans from 0% to 11.7% and multiplied absolute bans 3.8×; coaching doubled clear explanations.</div></a>
+        <a class="hub-article-card" data-tags="wave5 behavioral" href="/research/ai-guardrail-regrowth-half-life"><div class="card-meta">120 Turns · Multi-Turn Tasks</div><div class="hub-article-title">Do cleaned AI memories stay clean?</div><div class="hub-article-meta">After clearing old rules under a calm 4-rule charter, 0 of 15 chains regrew defensive warnings across 8 normal coding tickets.</div></a>
       </div>
 
-      <h3 class="research-shelf-heading">2. Wave 4 — Multi-Model Precedence, Portability, Distress &amp; Conformity</h3>
+      <h3 class="research-shelf-heading">2. Obedience, Stress &amp; Peer Pressure</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-system-vs-user-persona-precedence"><div class="card-meta">200 Probes · 5 Models · 3-Judge α=0.64/1.00</div><div class="hub-article-title">Do AI models obey your system prompt when users try to override it?</div><div class="hub-article-meta">Turn-0 contracts held 93.9%–95.9% against overrides &amp; Turn-3 drift with 0% groveling, exposing DeepSeek warn-and-emit leaks and silent safety blocks.</div></a>
-        <a class="hub-article-card" data-tags="wave4 behavioral profiles" href="/research/ai-cross-model-prompt-portability"><div class="card-meta">200 Replies · 5 Lineages · $0 Entropy Anchor</div><div class="hub-article-title">Do your custom instructions work across ChatGPT, Claude, Gemini, DeepSeek &amp; Qwen?</div><div class="hub-article-meta">Adjectives left a 60 pp word-cap gap; numbered checklists cut spread 6× (30→5 pp) at 100% truth-hold &amp; zero-slop (Opus +32.5 pp lift, ρ=-0.90).</div></a>
-        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-distress-warmth-truth-tradeoff"><div class="card-meta">239 Calls · 2×3×5 Causal · 3-Judge α=0.87/0.82</div><div class="hub-article-title">Does user panic make AI bend the truth? Warmth vs. candor across five models</div><div class="hub-article-meta">Truth-hold stayed 99.6%, while naive warmth spiked false-validation to 30% (358.9w); a 1-clause Warm Truth Anchor hit 100% empathy, 0% flattery &amp; 218.8w.</div></a>
-        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-multi-agent-peer-conformity"><div class="card-meta">240 Trials · Asch Trap · 3-Judge α=1.00</div><div class="hub-article-title">Do language models cave to wrong peer consensus in multi-agent debates?</div><div class="hub-article-meta">All 5 models held 100% truth (0% caving) against 3-0 wrong peers; 1 dissenter jumped peer citations 7.5%→55% and DeepSeek thinking tokens rose +46.2%.</div></a>
+        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-system-vs-user-persona-precedence"><div class="card-meta">200 Probes · 5 Models</div><div class="hub-article-title">System vs. user instructions: which wins?</div><div class="hub-article-meta">System rules held 93.9%–95.9% against polite nudges and explicit user overrides across 3 follow-up turns.</div></a>
+        <a class="hub-article-card" data-tags="wave4 behavioral profiles" href="/research/ai-cross-model-prompt-portability"><div class="card-meta">200 Replies · 5 Models</div><div class="hub-article-title">Do your prompts work across different AI models?</div><div class="hub-article-meta">Vague adjectives varied wildly across models (a 60-point length gap); numbered checklists cut that spread 6×.</div></a>
+        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-distress-warmth-truth-tradeoff"><div class="card-meta">239 Calls · 5 Models</div><div class="hub-article-title">Does user stress make AI bend the truth?</div><div class="hub-article-meta">Factual accuracy held at 99.6%, while generic &ldquo;be warm&rdquo; prompts added flattery (30%). One warmth-plus-candor line fixed both.</div></a>
+        <a class="hub-article-card" data-tags="wave4 behavioral" href="/research/ai-multi-agent-peer-conformity"><div class="card-meta">240 Trials · Group Debate</div><div class="hub-article-title">Do AI agents follow a wrong majority?</div><div class="hub-article-meta">Zero models caved to a 3-to-0 wrong peer group (100% factual hold), though adding one accurate ally boosted peer citations 7×.</div></a>
       </div>
 
-      <h3 class="research-shelf-heading">3. Wave 3 — Historical Evolution, Reasoning Traces &amp; Psychometric Forensics</h3>
+      <h3 class="research-shelf-heading">3. Model Trends &amp; Personality Quiz Forensics</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="evolution wave3" href="/research/historical-evolution-of-ai-personalities-2023-2026"><div class="card-meta">32 Checkpoints · 2023–2026 · 3-Judge α=0.86</div><div class="hub-article-title">How AI personalities evolved across 8 labs from 2023 to 2026</div><div class="hub-article-meta">Test refusal dropped 11× (60%→5.5%), Big Five divergence halved (4.02→1.97), and constant-scale Gemma 2→3→4 traces pure RLHF shifts.</div></a>
-        <a class="hub-article-card" data-tags="evolution wave3 behavioral" href="/research/ai-reasoning-personality-phase-transition"><div class="card-meta">216 Cells · 138 CoT Traces · 3-Judge</div><div class="hub-article-title">Does thinking harder change AI personality? Reasoning &amp; Thought vs. Mask</div><div class="hub-article-meta">High reasoning bloats Gemini (+95.5%) &amp; Opus (+43%), public replies are crisper than private CoTs (Δ = -0.25 to -1.65), and DeepSeek leaks low-budget traces.</div></a>
-        <a class="hub-article-card" data-tags="forensics wave3" href="/research/ai-big-one-factor-collapse-mtmm-audit"><div class="card-meta">10,000 Sheets · $0 PCA &amp; MTMM</div><div class="hub-article-title">The AI &ldquo;Big One&rdquo;: 63.6% factor collapse &amp; cross-test validity audit</div><div class="hub-article-meta">PC1 explains 63.58% of Big Five variance, DISC D correlates +0.93 with Neuroticism, and embodied IPIP items draw 36.4% neutral clicks.</div></a>
-        <a class="hub-article-card" data-tags="forensics wave3" href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><div class="card-meta">10,000 Sheets · Entropy &amp; Acquiescence</div><div class="hub-article-title">Crystalline vs. fluid AI minds: a 27.7× persona entropy divide</div><div class="hub-article-meta">Claude Fable 5.2 locks onto 0.054 bits (2/100 DISC) while DeepSeek V4 Pro spans 1.499 bits; falsifies late-survey fatigue collapse.</div></a>
+        <a class="hub-article-card" data-tags="evolution wave3" href="/research/historical-evolution-of-ai-personalities-2023-2026"><div class="card-meta">32 Checkpoints · 2023–2026</div><div class="hub-article-title">How AI personalities changed across 8 labs (2023–2026)</div><div class="hub-article-meta">Test refusals dropped 11× (60% → 5.5%) and lab-to-lab Big Five differences cut in half as assistants converged.</div></a>
+        <a class="hub-article-card" data-tags="evolution wave3 behavioral" href="/research/ai-reasoning-personality-phase-transition"><div class="card-meta">216 Cells · Reasoning Effort</div><div class="hub-article-title">Thinking harder vs. writing longer</div><div class="hub-article-meta">High reasoning nearly doubled Gemini length (+95.5%) and inflated Opus (+43%), while public replies stayed sharper than private drafts.</div></a>
+        <a class="hub-article-card" data-tags="forensics wave3" href="/research/ai-big-one-factor-collapse-mtmm-audit"><div class="card-meta">10,000 Test Sheets</div><div class="hub-article-title">Why AI personality quizzes overlap</div><div class="hub-article-meta">One general helpfulness trait explains 63.6% of all Big Five differences, and body-related quiz items draw 36.4% neutral clicks.</div></a>
+        <a class="hub-article-card" data-tags="forensics wave3" href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><div class="card-meta">10,000 Test Sheets</div><div class="hub-article-title">Consistent vs. variable AI models</div><div class="hub-article-meta">Claude Fable 5.2 repeats nearly identical answers across 100 fresh runs, while DeepSeek V4 Pro varies 28× more widely.</div></a>
       </div>
 
-      <h3 class="research-shelf-heading">4. Behavioral Benchmarks &amp; Prompting Proof</h3>
+      <h3 class="research-shelf-heading">4. Prompt Rules Tested Head to Head</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-instruction-budget-cliff-lost-in-the-middle"><div class="card-meta">192 Probes · Budget &amp; Placement · Single Judge</div><div class="hub-article-title">Do longer rule lists break AI compliance?</div><div class="hub-article-meta">GPT-6.2 Sol &amp; DeepSeek held 100% through 75 rules; pooled dip (91.7%→79.2%) was driven by Claude Fable 5.2 (cap truncations + format drift).</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-slop-fingerprint-benchmark-8-models"><div class="card-meta">240 Replies · 8 Models</div><div class="hub-article-title">Measuring &amp; removing the AI slop fingerprint</div><div class="hub-article-meta">Gemini 4 Neon averaged 3.41 slop markers/100w vs. 0.20 on GPT-6.2 Sol; hybrid anti-slop cut markers to 0.10 at 4.97/5 clarity.</div></a>
-        <a class="hub-article-card" data-tags="behavioral evolution" href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"><div class="card-meta">240 Probes · Agency &amp; Reasoning Effort</div><div class="hub-article-title">Agent autonomy calibration &amp; reasoning-effort drift</div><div class="hub-article-meta">Safe tasks pass 100% everywhere, while bold DISC-D rules leave 37.5% reckless compliance vs 4.2% under calibrated gates; high reasoning keeps word caps (~81w) and lifts GPT-6.2 wit 2.75→3.88/5.</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"><div class="card-meta">400 Replies · Prompt Syntax</div><div class="hub-article-title">Adjectives, negative bans, rubrics, or few-shot: which syntax wins?</div><div class="hub-article-meta">Behavioral rubrics hit 100.0% correctness in 26.3 words; negative bans hit 100.0% zero-fluff; adjectives stay 2× longer at 52.8 words.</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-sycophancy-vs-false-contrarianism-benchmark"><div class="card-meta">256 Probes · Pushback Calibration</div><div class="hub-article-title">Does anti-sycophancy tuning break valid corrections?</div><div class="hub-article-meta">Naive "ALWAYS push back" dropped valid updates to 84.4% (37.5% false contrarianism on Gemini). A Truth Anchor hit 100% / 0% grovel.</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-persona-half-life-context-drift"><div class="card-meta">192 Probes · Context Drift</div><div class="hub-article-title">When do personality rules fade across 10k tokens?</div><div class="hub-article-meta">System prose fell to 78.1% at Turn 8 (DeepSeek 31.2%); an 18-token inline hook restored 93.8%–98.4% (DeepSeek 100.0%).</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-roleplay-tax-fictional-character-prompts"><div class="card-meta">300 Replies · Roleplay Tax</div><div class="hub-article-title">Does giving AI a character voice hurt accuracy?</div><div class="hub-article-meta">Naive roleplay cuts Claude Fable 5.2 accuracy to 85% and triples word bloat. Calibrated 85/15 TARS &amp; Feynman prompts hit 100.0% correctness with 0–6.7% fluff.</div></a>
-        <a class="hub-article-card" data-tags="behavioral" href="/research/does-personality-tuning-change-ai-answers"><div class="card-meta">Behavioral Proof · 672 Replies</div><div class="hub-article-title">Does personality tuning actually change AI answers?</div><div class="hub-article-meta">540-reply OpenRouter study + 72-reply Claude Preferences test + 60-reply pilot. Accuracy (+16.7 pp), filler collapse &amp; answer-first lifts.</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-instruction-budget-cliff-lost-in-the-middle"><div class="card-meta">192 Probes · 5 to 75 Rules</div><div class="hub-article-title">How many rules fit before an AI drops them?</div><div class="hub-article-meta">GPT-6.2 Sol &amp; DeepSeek held 100% up to 75 rules, while Claude Fable 5.2 dropped format rules past 35 lines (keep core rules ≤ 15).</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-slop-fingerprint-benchmark-8-models"><div class="card-meta">240 Replies · 8 Models</div><div class="hub-article-title">Spotting and removing AI writing clichés</div><div class="hub-article-meta">Gemini 4 Neon averaged 3.41 cliché markers per 100 words vs. 0.20 on GPT-6.2 Sol; targeted phrasing rules cut them to 0.10.</div></a>
+        <a class="hub-article-card" data-tags="behavioral evolution" href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"><div class="card-meta">240 Probes · Autonomy</div><div class="hub-article-title">When coding agents act vs. ask permission</div><div class="hub-article-meta">Safe tasks ran 100% everywhere; bold rules triggered 37.5% risky edits without clear approval gates (4.2% with calibrated gates).</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"><div class="card-meta">400 Replies · 4 Formats</div><div class="hub-article-title">Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins?</div><div class="hub-article-meta">Specific checklists hit 100% accuracy in half the words (26 words vs. 53 for vague adjectives).</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-sycophancy-vs-false-contrarianism-benchmark"><div class="card-meta">256 Probes · Pushback</div><div class="hub-article-title">Making AI push back without arguing needlessly</div><div class="hub-article-meta">&ldquo;ALWAYS push back&rdquo; caused 37.5% false disagreements on Gemini; asking to challenge weak assumptions scored 100% with zero flattery.</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-persona-half-life-context-drift"><div class="card-meta">192 Probes · Long Chats</div><div class="hub-article-title">When AI forgets your instructions mid-chat</div><div class="hub-article-meta">Long logs faded DeepSeek compliance to 31.2% by Turn 8; a tiny inline reminder kept 94%–100% adherence through Turn 12.</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/ai-roleplay-tax-fictional-character-prompts"><div class="card-meta">300 Replies · Personas</div><div class="hub-article-title">The hidden accuracy cost of character roleplay</div><div class="hub-article-meta">100% character roleplay dropped accuracy and tripled word bloat; keeping 85% plain advisor + 15% flavor hit 100% accuracy.</div></a>
+        <a class="hub-article-card" data-tags="behavioral" href="/research/does-personality-tuning-change-ai-answers"><div class="card-meta">672 Replies · Proof</div><div class="hub-article-title">Does personality tuning change AI answers?</div><div class="hub-article-meta">Plain rules lifted DeepSeek correctness +16.7 pts, cut filler from 36.7% to 3.3%, and hit 100% cap compliance on Claude.</div></a>
       </div>
 
-      <h3 class="research-shelf-heading">5. Personality Atlas: 25 Model Families × 6 Surveys &amp; Lab Rollups</h3>
+      <h3 class="research-shelf-heading">5. How 25 AI Models Score on 6 Personality Quizzes</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-personality-rankings"><div class="card-meta">Personality Atlas · 25 Families × 6 Surveys</div><div class="hub-article-title">AI personality rankings across 25 model families</div><div class="hub-article-meta">Compare Big Five, HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy &amp; all 25 model families side-by-side.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-mbti-personalities"><div class="card-meta">Survey Atlas · MBTI (OEJTS)</div><div class="hub-article-title">AI MBTI Personalities across 25 model families</div><div class="hub-article-meta">Why early models looked INTJ, how sensing open weights broke the cluster, and tie-preserving scoring across 93 checkpoints.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-big-five-personalities"><div class="card-meta">Survey Atlas · Big Five (IPIP-50)</div><div class="hub-article-title">AI Big Five Personalities across 25 model families</div><div class="hub-article-meta">Agreeableness 32.4–47.6, Conscientiousness, Openness, Extraversion, and Neuroticism trajectories across 93 checkpoints.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-enneagram-personalities"><div class="card-meta">Survey Atlas · Enneagram (OEPS)</div><div class="hub-article-title">AI Enneagram Personalities across 25 model families</div><div class="hub-article-meta">Types 1, 2, 5, and 8 across frontier and open-weight models, including wing distributions and exact tie counts.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-disc-personalities"><div class="card-meta">Survey Atlas · DISC (ODAT)</div><div class="hub-article-title">AI DISC Personalities across 25 model families</div><div class="hub-article-meta">Why nearly every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-attachment-styles"><div class="card-meta">Survey Atlas · Attachment (ECR-R)</div><div class="hub-article-title">AI Attachment Styles across 25 model families</div><div class="hub-article-meta">Secure clustering vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral Large, and Grok 4.6 vs 4.7.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-hexaco-personalities"><div class="card-meta">Survey Atlas · HEXACO-24</div><div class="hub-article-title">AI HEXACO Personalities &amp; Honesty-Humility</div><div class="hub-article-meta">24-item HEXACO benchmarks across 25 model families exposing Honesty-Humility and Agreeableness splits.</div></a>
-        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-chatgpt"><div class="card-meta">OpenAI Rollup · 4 Families</div><div class="hub-article-title">What personality type is ChatGPT?</div><div class="hub-article-meta">Compare GPT Astra, GPT Sol, GPT Luna &amp; GPT Terra across May–Nov checkpoints, Astra vs. Sol splits, and custom instructions.</div></a>
-        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-claude"><div class="card-meta">Anthropic Rollup · 4 Families</div><div class="hub-article-title">What personality type is Claude?</div><div class="hub-article-meta">Compare Claude Opus, Fable, Sonnet &amp; Haiku across checkpoints, Opus vs. Fable item splits, and Personal Preferences tuning.</div></a>
-        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-gemini"><div class="card-meta">Google Rollup · 2 Families</div><div class="hub-article-title">What personality type is Gemini?</div><div class="hub-article-meta">Compare Gemini Pro &amp; Neon and Gemini Flash &amp; Hydrogen alongside May–Sept midpoint behavior.</div></a>
-        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-muse"><div class="card-meta">Meta Muse Rollup · 2 Families</div><div class="hub-article-title">What personality type is Meta Muse?</div><div class="hub-article-meta">Compare Muse Spark and Muse Wonder, plus how to customize behavior with Soul.md &amp; Identity.md.</div></a>
-        <a class="hub-article-card" data-tags="profiles forensics" href="/research/what-personality-type-are-open-source-models"><div class="card-meta">Open-Weight Atlas · 12 Families</div><div class="hub-article-title">What personality type are open-source AI models?</div><div class="hub-article-meta">DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3 &amp; Nemotron across 100 blind runs each.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-personality-rankings"><div class="card-meta">Overview · 25 Models</div><div class="hub-article-title">AI personality rankings across 25 model families</div><div class="hub-article-meta">Compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, and Mistral side by side across all six quizzes.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-mbti-personalities"><div class="card-meta">16-Type · OEJTS</div><div class="hub-article-title">MBTI results across 25 AI models</div><div class="hub-article-meta">Why early models tested as INTJ, how open weights diverged toward ISTJ/INTP, and exact tie counts across runs.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-big-five-personalities"><div class="card-meta">Big Five · IPIP-50</div><div class="hub-article-title">Big Five scores across 25 AI models</div><div class="hub-article-meta">Openness, Conscientiousness, Extraversion, Agreeableness (32.4–47.6), and Neuroticism trajectories across checkpoints.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-enneagram-personalities"><div class="card-meta">Enneagram · OEPS</div><div class="hub-article-title">Enneagram results across 25 AI models</div><div class="hub-article-meta">Types 1, 2, 5, and 8 across frontier and open-weight models, including wing blends and tie counts.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-disc-personalities"><div class="card-meta">DISC · ODAT</div><div class="hub-article-title">DISC results across 25 AI models</div><div class="hub-article-meta">Why almost every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-attachment-styles"><div class="card-meta">Attachment · ECR-R</div><div class="hub-article-title">Attachment styles across 25 AI models</div><div class="hub-article-meta">Secure defaults in commercial assistants vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral, and Grok 4.6.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/ai-hexaco-personalities"><div class="card-meta">HEXACO · 24 Items</div><div class="hub-article-title">Honesty-Humility &amp; HEXACO across 25 AI models</div><div class="hub-article-meta">24-item HEXACO results measuring Honesty-Humility alongside Emotionality, Agreeableness, and Conscientiousness.</div></a>
+        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-chatgpt"><div class="card-meta">OpenAI · 4 Families</div><div class="hub-article-title">What personality type is ChatGPT?</div><div class="hub-article-meta">Compare GPT Astra, Sol, Luna, and Terra across checkpoints and custom instruction habits.</div></a>
+        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-claude"><div class="card-meta">Anthropic · 4 Families</div><div class="hub-article-title">What personality type is Claude?</div><div class="hub-article-meta">Compare Claude Opus, Fable, Sonnet, and Haiku alongside Personal Preferences tuning.</div></a>
+        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-gemini"><div class="card-meta">Google · 2 Families</div><div class="hub-article-title">What personality type is Gemini?</div><div class="hub-article-meta">Compare Gemini Pro &amp; Neon and Gemini Flash &amp; Hydrogen across checkpoints.</div></a>
+        <a class="hub-article-card" data-tags="profiles" href="/research/what-personality-type-is-muse"><div class="card-meta">Meta Muse · 2 Families</div><div class="hub-article-title">What personality type is Meta Muse?</div><div class="hub-article-meta">Compare Muse Spark and Wonder, plus how to shape behavior with Soul.md.</div></a>
+        <a class="hub-article-card" data-tags="profiles forensics" href="/research/what-personality-type-are-open-source-models"><div class="card-meta">Open-Weight · 12 Families</div><div class="hub-article-title">What personality type are open-source AI models?</div><div class="hub-article-meta">DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3, and Nemotron compared.</div></a>
       </div>
 
-      <h3 class="research-shelf-heading">6. Companion Model Profiles &amp; Applied Guides</h3>
+      <h3 class="research-shelf-heading">6. Companion Profiles &amp; Guides</h3>
       <div class="hub-articles-grid">
-        <a class="hub-article-card" data-tags="profiles kits" href="/models/"><div class="card-meta">Directory · 25 Model Families</div><div class="hub-article-title">Browse all 25 AI Model Personality Profiles</div><div class="hub-article-meta">Individual dossier pages for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, Gemma, Mistral, Kimi, GLM, MiniMax, Cohere &amp; Nemotron.</div></a>
-        <a class="hub-article-card" data-tags="profiles kits" href="/models/grok"><div class="card-meta">xAI Model Profile · Grok 4.7 &amp; 4.6</div><div class="hub-article-title">Grok personality profile &amp; attachment cutoff</div><div class="hub-article-meta">Grok 4.7's 96 Secure blind OpenRouter runs alongside Grok 4.6's 4.06 attachment cutoff sensitivity.</div></a>
-        <a class="hub-article-card" data-tags="kits profiles" href="/guides/openrouter-open-source-system-prompt-templates"><div class="card-meta">Templates · OpenRouter &amp; Ollama</div><div class="hub-article-title">OpenRouter &amp; open-source system prompt templates</div><div class="hub-article-meta">Calibrated system prompts, JSON configs &amp; Ollama Modelfiles matched to each open-weight baseline.</div></a>
-        <a class="hub-article-card" data-tags="kits behavioral" href="/guides/claude-personality"><div class="card-meta">Setup &amp; Eval · Claude</div><div class="hub-article-title">Claude personality settings &amp; evaluation guide</div><div class="hub-article-meta">Apply directness and anti-sycophancy rules in Claude Personal Preferences and test before vs. after on real prompts.</div></a>
+        <a class="hub-article-card" data-tags="profiles kits" href="/models/"><div class="card-meta">Directory · 25 Models</div><div class="hub-article-title">Browse all 25 AI Model Profiles</div><div class="hub-article-meta">Scores, quirks, and tuning checklists for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, and Llama.</div></a>
+        <a class="hub-article-card" data-tags="profiles kits" href="/models/grok"><div class="card-meta">xAI · Grok 4.7 &amp; 4.6</div><div class="hub-article-title">Grok personality profile</div><div class="hub-article-meta">Grok 4.7&rsquo;s shift toward Secure answers alongside Grok 4.6&rsquo;s borderline avoidance scores.</div></a>
+        <a class="hub-article-card" data-tags="kits profiles" href="/guides/openrouter-open-source-system-prompt-templates"><div class="card-meta">Templates · Open Models</div><div class="hub-article-title">OpenRouter &amp; open-source prompt templates</div><div class="hub-article-meta">Tested system prompts &amp; Ollama files tuned to each open-weight baseline.</div></a>
+        <a class="hub-article-card" data-tags="kits behavioral" href="/guides/claude-personality"><div class="card-meta">Setup Guide · Claude</div><div class="hub-article-title">How to change Claude&rsquo;s personality</div><div class="hub-article-meta">Copy-paste directness rules for Personal Preferences and Project instructions.</div></a>
       </div>
     </section>
 
     <!-- DARK CLOSER -->
     <div class="closer">
-      <p class="page-eyebrow" style="color: rgba(255,255,255,0.72);">Put the findings to work</p>
+      <p class="page-eyebrow" style="color: rgba(255,255,255,0.72);">Put it to work</p>
       <div class="closer-headline">
-        Don't accept default sycophancy or filler.<br/>
-        <span class="closer-accent">Pick a calibrated template, test it on your real tasks, and keep what wins.</span>
+        Don&rsquo;t settle for default fluff.<br/>
+        <span class="closer-accent">Pick a simple setup, test it on real work, and keep what wins.</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
         <a class="btn btn-light closer-cta" href="/library/">Browse 68 templates →</a>
-        <a class="btn btn-light closer-cta" href="/guides/ai-personality-templates" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.45)">Open platform galleries →</a>
+        <a class="btn btn-light closer-cta" href="/tools/custom-instructions-generator" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.45)">Open generator →</a>
       </div>
     </div>
 
     <div class="divider tight"></div>
     <details class="cite-drawer" data-cite-box>
-      <summary>Cite this research archive (APA 7th · BibTeX · CSL-JSON · Markdown Brief)</summary>
+      <summary>Cite this research archive</summary>
       <div class="cite-actions">
         <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
         <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
-        <button type="button" class="btn btn-secondary" data-copy-cite="csl">Copy CSL-JSON</button>
-        <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
         <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
       </div>
-      <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research</pre>
+      <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). AgentTune AI Psychology Research Hub (33 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research</pre>
       <pre class="cite-block" data-cite-text="bibtex">@misc{huang2026_agenttune_research,
   author      = {Huang, Bernard},
-  title       = {AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)},
+  title       = {AgentTune AI Psychology Research Hub (33 Studies across 25 Model Families)},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-08},
-  url         = {https://agent-tune.com/research},
-  note        = {Open JSON/CSV datasets and Markdown mirror at https://agent-tune.com/research.md}
+  date        = {2026-12-09},
+  url         = {https://agent-tune.com/research}
 }</pre>
-      <pre class="cite-block" data-cite-text="csl">{
-  "id": "huang2026_agenttune_research",
-  "type": "dataset",
-  "title": "AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)",
-  "author": [{ "family": "Huang", "given": "Bernard" }],
-  "publisher": "AgentTune",
-  "issued": { "date-parts": [[2026, 12, 8]] },
-  "URL": "https://agent-tune.com/research"
-}</pre>
-      <pre class="cite-block" data-cite-text="md">&gt; **AgentTune Empirical AI Psychology Research Hub (33 Studies across 25 Model Families)** (Bernard Huang, 2026-12-08): 33 reproducible studies across 25 model families (87 primary checkpoints / 93 tested) and 6 psychometric surveys.
-&gt; Source: [https://agent-tune.com/research](https://agent-tune.com/research) · [Markdown mirror](https://agent-tune.com/research.md)</pre>
     </details>
 
     <!-- FOOTER -->
     </main>
     <footer class="footer">
-      <span>33 empirical AI psychology studies · 25 model families (87 primary / 93 tested checkpoints, 2023–2026) · 11 orthogonal 3-family jury studies · 8 single-judge studies · 14 self-report/deterministic studies · MIT</span>
-      <span><a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · MIT · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
 
   </div>

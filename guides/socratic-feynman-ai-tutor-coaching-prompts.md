@@ -4,9 +4,9 @@ Templates · Coaching & Learning Modes
 
 # Socratic, Feynman & differential-diagnosis AI coaching prompts.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 · [Markdown (.md)](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md) · [SKILL.md](https://agent-tune.com/SKILL.md)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
 
-**Quick answer:** Isolate your Socratic or Feynman tutor prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it never interferes with urgent work chats, and always include a keyword escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').
+**Quick answer:** Put your Socratic or Feynman prompt inside a dedicated ChatGPT Project, Claude Project, or Gemini Gem so it stays out of urgent work chats, and add an escape hatch ('if I start with BLUF or URGENT, skip questions and give the direct answer').
 
 ## Fourteen copy-paste Socratic & Feynman tutoring prompts.
 
@@ -111,33 +111,32 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 
 ## How to set up a dedicated Coaching Room (without slowing down normal chats).
 
-Never paste a Socratic tutor into global account settings—isolate it inside a 60-second workspace so everyday lookups stay fast:
+Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead ([see how we tested the Feynman prompt](https://agent-tune.com/methods)):
 
-- **Claude Projects / ChatGPT Projects:** Create a Project titled "Feynman Study Room" or "Interview Sparring," paste Template #1, #2, or #10 into Project Instructions, and upload your PDFs or lecture notes.
-- **Google Gemini Gems:** Save Template #3 (tested 100% accuracy Feynman 85/15) or Template #6 (Language Coach) as a pinned Gem.
-- **Meta Muse or Local Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) inside a dedicated study workspace.
+- **Claude / ChatGPT Projects:** Make a Project called "Study Room" and paste Template #1, #2, or #10.
+- **Gemini Gems:** Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.
+- **Meta Muse or Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) in a dedicated workspace.
 
 ## Calibrate your pushback & coaching style interactively.
 
-## Questions people ask.
+## Questions people ask
 
 ### Should Socratic mode apply to urgent coding fixes?
 
-No—put an explicit escape hatch in your Socratic rule ('If I start with BLUF or URGENT, skip questions and give the direct fix'). Otherwise Socratic coaching gets frustrating during outages.
+No—add an escape hatch ('If I start with BLUF or URGENT, skip questions and give the direct fix') so urgent work stays fast.
 
-### Where do these tutoring prompts fit best?
+### Where do these tutoring prompts work best?
 
-Claude Projects, ChatGPT Projects, and Gemini Gems are ideal because you can keep strict answer-first rules in global preferences while isolating Socratic/Feynman prompts inside a dedicated Study room.
+Claude Projects, ChatGPT Projects, and Gemini Gems let you keep Socratic coaching in a dedicated study room without slowing down normal chats.
 
-## Sources.
+## Sources
 
-- [The Roleplay Tax Study (Tested Feynman Whimsy vs Baseline)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
+- [The Hidden Accuracy Cost of Roleplay (Feynman vs. Baseline)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 - [AgentTune Pushback & Conflict Style Quiz](https://agent-tune.com/tests/pushback-conflict-style)
 
-## Keep going.
+## Keep going
 
 - [Character Prompts: Fictional Character AI Prompts: TARS, JARVIS & Sherlock (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
 - [Gemini Gems: 20 Gemini Gems & Saved Info Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 - [Claude Projects: How to change Claude's personality & Project templates](https://agent-tune.com/guides/claude-personality)
-- [NotebookLM: NotebookLM custom instructions & Audio Overview prompts](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)

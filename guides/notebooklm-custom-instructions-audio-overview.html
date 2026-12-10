@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NotebookLM custom instructions: steer Audio Overview hosts and source chat tone","description":"Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.","url":"https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview","datePublished":"2026-11-20","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"NotebookLM custom instructions: steer Audio Overview hosts and source chat tone"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop NotebookLM Audio Overview hosts from doing generic small talk?","acceptedAnswer":{"@type":"Answer","text":"Click Customize before generating the Audio Overview and add an explicit opening rule: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.' "}},{"@type":"Question","name":"Can I see the custom instructions I used for an older NotebookLM Audio Overview?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the Studio panel menu next to a generated Audio Overview artifact to view the custom focus prompt used to create it, so you can reuse or refine the same framing on future notebooks."}},{"@type":"Question","name":"Do Google Gemini Personal Intelligence settings automatically apply inside NotebookLM?","acceptedAnswer":{"@type":"Answer","text":"NotebookLM uses its own notebook-scoped source grounding and Audio Overview Customize prompts rather than pulling your general Gemini Personal Intelligence tone rules automatically."}},{"@type":"Question","name":"Can NotebookLM Audio Overview focus on just one PDF in a multi-source notebook?","acceptedAnswer":{"@type":"Answer","text":"Yes. Uncheck the sources you want to exclude in the Sources panel, or explicitly name the target document and section inside the Audio Overview Customize prompt."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop NotebookLM hosts from doing small talk?","acceptedAnswer":{"@type":"Answer","text":"Click Customize before generating and add: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'"}},{"@type":"Question","name":"Can I see the prompt I used for an older Audio Overview?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the Studio panel menu next to any generated Audio Overview to view and reuse the custom prompt that created it."}},{"@type":"Question","name":"Do Gemini Personal Intelligence settings apply in NotebookLM?","acceptedAnswer":{"@type":"Answer","text":"No—NotebookLM uses its own notebook sources and Audio Overview Customize prompts rather than pulling your general Gemini tone settings automatically."}},{"@type":"Question","name":"Can Audio Overview focus on just one PDF in a notebook?","acceptedAnswer":{"@type":"Answer","text":"Yes. Uncheck the other sources in the Sources panel, or name the exact document you want inside the Audio Overview Customize prompt."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide &amp; Builder · NotebookLM</p>
         <h1 class="h-hero h-research-hero">NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/notebooklm-custom-instructions-audio-overview.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> To customize a NotebookLM Audio Overview, open the Studio panel → Audio Overview → Customize and paste a 4-line directive naming the episode format, priority angle, audience level, and host banter limit. You can inspect and reuse the exact prompt tied to any saved audio file from the Studio panel menu later.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.</div>
       </section>
 
 
@@ -101,30 +101,30 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
-            <summary>How do I stop NotebookLM Audio Overview hosts from doing generic small talk?</summary>
-            <p>Click Customize before generating the Audio Overview and add an explicit opening rule: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.' </p>
+            <summary>How do I stop NotebookLM hosts from doing small talk?</summary>
+            <p>Click Customize before generating and add: 'Open in the first 30 seconds with the top three takeaways and concrete numbers. Skip podcast banter, intros, and filler.'</p>
           </details>
           <details>
-            <summary>Can I see the custom instructions I used for an older NotebookLM Audio Overview?</summary>
-            <p>Yes. Open the Studio panel menu next to a generated Audio Overview artifact to view the custom focus prompt used to create it, so you can reuse or refine the same framing on future notebooks.</p>
+            <summary>Can I see the prompt I used for an older Audio Overview?</summary>
+            <p>Yes. Open the Studio panel menu next to any generated Audio Overview to view and reuse the custom prompt that created it.</p>
           </details>
           <details>
-            <summary>Do Google Gemini Personal Intelligence settings automatically apply inside NotebookLM?</summary>
-            <p>NotebookLM uses its own notebook-scoped source grounding and Audio Overview Customize prompts rather than pulling your general Gemini Personal Intelligence tone rules automatically.</p>
+            <summary>Do Gemini Personal Intelligence settings apply in NotebookLM?</summary>
+            <p>No—NotebookLM uses its own notebook sources and Audio Overview Customize prompts rather than pulling your general Gemini tone settings automatically.</p>
           </details>
           <details>
-            <summary>Can NotebookLM Audio Overview focus on just one PDF in a multi-source notebook?</summary>
-            <p>Yes. Uncheck the sources you want to exclude in the Sources panel, or explicitly name the target document and section inside the Audio Overview Customize prompt.</p>
+            <summary>Can Audio Overview focus on just one PDF in a notebook?</summary>
+            <p>Yes. Uncheck the other sources in the Sources panel, or name the exact document you want inside the Audio Overview Customize prompt.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
           <li><time datetime="2026-11-20">November 20, 2026</time> First published with interactive NotebookLM Audio Overview prompt builder and 4 reusable studio templates.</li>
         </ul>
@@ -132,7 +132,7 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://support.google.com/notebooklm/" target="_blank" rel="noopener">Google NotebookLM Help Center</a></li>
           <li><a href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" target="_blank" rel="noopener">AgentTune Guide: Google Gemini Live Voices &amp; Personal Intelligence</a></li>
@@ -142,20 +142,19 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/guides/gemini-personality"><span class="guide-related-kicker">Gemini</span>How to change Google Gemini's personality (Settings, Gems &amp; Prompts)</a>
           <a href="/guides/gemini-live-voices-personal-intelligence"><span class="guide-related-kicker">Gemini Live</span>Google Gemini Live voices list &amp; Personal Intelligence sync fix</a>
           <a href="/guides/perplexity-spaces-custom-instructions"><span class="guide-related-kicker">Research AI</span>Perplexity Spaces custom instructions &amp; prompts</a>
-          <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Generator</span>Custom Instructions Generator → Copyable Prompt</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>
