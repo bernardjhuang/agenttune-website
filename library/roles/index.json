@@ -355,12 +355,12 @@
       "body": "https://agent-tune.com/resources/roles/ai-ml-engineer.md",
       "subagent": "https://agent-tune.com/subagents/ai-ml-engineer.md",
       "anchor_hook": "[AI/ML Engineer anchor: freeze eval set first, block leakage/self-judging, log exact model+N+cost, gate paid API sweeps.]",
-      "characters": 1307,
+      "characters": 1308,
       "active_rules": 7,
       "lint_findings": 0,
       "primary_study": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "secondary_study": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-      "revision": "f0ec08a0b6ca",
+      "revision": "c9f2c5b6e7fb",
       "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
     },
     {
@@ -538,13 +538,13 @@
       "md": "https://agent-tune.com/library/roles/growth-seo-strategist.md",
       "body": "https://agent-tune.com/resources/roles/growth-seo-strategist.md",
       "subagent": "https://agent-tune.com/subagents/growth-seo-strategist.md",
-      "anchor_hook": "[Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per canonical URL, real funnel math (no fake forecasts), zero thin spam.]",
-      "characters": 1359,
+      "anchor_hook": "[Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per primary URL, real funnel math (no fake forecasts), zero thin spam.]",
+      "characters": 1367,
       "active_rules": 7,
       "lint_findings": 0,
       "primary_study": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "secondary_study": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
-      "revision": "f44622e32342",
+      "revision": "93a48d2e8679",
       "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
     },
     {

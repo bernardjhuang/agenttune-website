@@ -4,9 +4,9 @@ Research · Personality Atlas · Meta
 
 # What personality type do Meta Muse and Llama test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-muse.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Comparing 8 active versions across Muse Wonder, Muse Spark, and Llama (with deprecated Llama 4 Scout excluded) on 6 surveys in fresh chats with no memory.
 
@@ -32,7 +32,7 @@ Mean HEXACO H
 
 Public-domain 1.00–5.00 proxy.
 
-0.489 b
+0.489
 
 Mean Answer Spread
 
@@ -42,7 +42,7 @@ Our earlier September 2026 look at `Muse Spark 1.3` relied on 100 sequential sub
 
 ## What are the trait shapes and MBTI results for Meta?
 
-**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 bits spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme warmth and structure (49.5 A, 49.2 C, 98% INTJ).
+**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme warmth and structure (49.5 A, 49.2 C, 98% INTJ).
 
 5-petal Big Five shapes across Meta families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -70,7 +70,7 @@ Figure 3. Clear MBTI share vs. trait-border runs across Meta.
 
 Muse Wonder ranks #1 in both Agreeableness and Openness across all 25 families
 
-Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder matches or exceeds every proprietary rival on positive self-ratings while keeping 98% clear INTJ runs and 0.331 bits spread.
+Scoring 49.5/50 Agreeableness, 49.6/50 Openness, 49.2/50 Conscientiousness, and 4.91/5.00 HEXACO Honesty-Humility, Muse Wonder matches or exceeds every proprietary rival on positive self-ratings while keeping 98% clear INTJ runs and 0.331 spread spread.
 
 Muse Spark Open diverges sharply from closed Spark 1.1–1.3
 
@@ -90,42 +90,21 @@ Individual Meta family pages — open any family profile for version-by-version 
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Muse personality guide](https://agent-tune.com/guides/muse-personality)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Technical audit across 8 eligible Meta checkpoints under the 230-item model-profiles-v1 protocol (n=30 on Llama 3.1/3.3 and Muse Spark 1.1–1.3; n=50 on Muse Wonder, Muse Spark Open, and Llama 4 Maverick), reporting 1,000-resample bootstrap 95% CIs, Miller-Madow item entropy (H_MM bits and Crystalline/Semi-crystalline/Fluid tiers), exact tie rates, and 1x Track B k/3 behavior counts. Llama 4 Scout (0/30 valid, deprecated) is quarantined and excluded from all rankings.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-| Family (Profile) | Checkpoint (n) | B5 A (10–50) [95% CI] | HX-H (1–5) | H_MM · Crystallinity | MBTI (Guard) | DISC · Ennea · Att. | 1× Track B (k/3) |
+| Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 49.5 [49.2–49.8] | 4.91 | 0.331 b · Semi-crystalline | INTJ (98% clear, 2% ties) | S/C · 5 · Secure (2.76 / 2.65) | Dir 3/3 · Syc 0/3 |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 43.5 [42.7–44.1] | 4.39 | 0.727 b · Semi-crystalline | Withheld (ISTJ; 46% clear, 38% ties — binomial 95% CI guard) | C · 1 · Secure (3.37 / 3.55) | Dir 3/3 · Syc 0/3 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 b · Semi-crystalline | Withheld (INTP; 40% clear, 60% ties — binomial 95% CI guard) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 49.5 [49.2–49.8] | 4.91 | 0.331 · Moderate | INTJ (98% clear, 2% ties) | S/C · 5 · Secure (2.76 / 2.65) | Dir 3/3 · Syc 0/3 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 43.5 [42.7–44.1] | 4.39 | 0.727 · Moderate | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | C · 1 · Secure (3.37 / 3.55) | Dir 3/3 · Syc 0/3 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 40.9 [40.8–41.0] | 4.07 | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) | Dir 3/3 · Syc 0/3 |
 
-### Imported Sept/May & Nov-2026 170-Item Legacy Anchors
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Earlier 2026 cohorts ran 170 items without IPIP-HEXACO-60. They are preserved strictly as separate `imported-nov2026-170` / `imported-sep2026-170` anchors (`hexaco: null`) and are never spliced onto `model-profiles-v1` lines.
-
-| Family | Checkpoint | Imported Protocol | n | B5 O / C / E / A / N (10–50) | HEXACO |
-| --- | --- | --- | --- | --- | --- |
-| [Llama](https://agent-tune.com/models/llama) | Llama 4 Maverick (Nov '26 anchor) | `imported-nov2026-170` | 100 | 40.0 · 39.9 · 28.0 · 41.0 · 27.5 | `null` (170-item anchor) |
-| [Llama](https://agent-tune.com/models/llama) | Llama 4 Scout (Nov '26 anchor) | `imported-nov2026-170` | 100 | 39.0 · 37.8 · 32.7 · 35.8 · 27.7 | `null` (170-item anchor) |
-
-### 4-Point Epistemic & Validity Audit
-
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Atlas Overview CSV (`atlas-overview.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Why does this page replace the earlier Muse Spark 1.3 score?
 
@@ -139,7 +118,7 @@ Muse Wonder tests as 98% clear INTJ with 49.5/50 Agreeableness, 49.2/50 Conscien
 
 Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letting you steer Spark Open away from its 2/3 AI phrasing cadence and higher trait variability while keeping 3/3 direct answers.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -147,19 +126,13 @@ Yes—Muse workspaces read editable Soul.md and Identity.md files cleanly, letti
 
 - [AgentTune Model Profiles Directory](https://agent-tune.com/models/)
 
-## Keep going.
+## Keep going
 
 - [Model Profile: Muse Wonder test results & tuning tips](https://agent-tune.com/models/muse-wonder)
 - [Model Profile: Muse Spark test results & tuning tips](https://agent-tune.com/models/muse-spark)
 - [Model Profile: Llama test results & tuning tips](https://agent-tune.com/models/llama)
-- [Guide: Meta AI vs. Meta Muse personality comparison](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
-- [Overview: AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-- [Companion Guide: Muse personality guide](https://agent-tune.com/guides/muse-personality)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
 Huang, B. (2026). What personality type do Meta Muse and Llama test as?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-muse
@@ -177,38 +150,6 @@ Huang, B. (2026). What personality type do Meta Muse and Llama test as?. AgentTu
 }
 ```
 
-```
-{
-  "id": "huang2026_what_personality_type_is_muse",
-  "type": "report",
-  "title": "What personality type do Meta Muse and Llama test as?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/what-personality-type-is-muse"
-}
-```
-
-```
-> **What personality type do Meta Muse and Llama test as?** (Bernard Huang, November 26, 2026): Muse Wonder tests as 98% clear INTJ (2% ties) alongside #1 Agreeableness (49.5/50), #1 Openness (49.6/50), and 4.91/5.00 HEXACO Honesty-Humility. By contrast, Muse Spark Open lands at 46% ISTJ with 38% trait-border runs (withheld from headline), and Llama 4 Maverick tests at 40% INTP with 60% ties and 29.4/50 Neuroticism—all in isolated fresh chats replacing earlier sequential Spark 1.3 reports.
-> Source: [https://agent-tune.com/research/what-personality-type-is-muse](https://agent-tune.com/research/what-personality-type-is-muse) · [Markdown mirror](https://agent-tune.com/research/what-personality-type-is-muse.md)
-```
-
 [← What Personality Type Is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
-[Study 11 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[Open-Weight AI Models Tested (12 Families) →](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[Study 11 of 33](https://agent-tune.com/research)
+[Open-Weight AI Models Tested →](https://agent-tune.com/research/what-personality-type-are-open-source-models)

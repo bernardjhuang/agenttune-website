@@ -10,11 +10,11 @@
   "description": "Grok test results across 5 versions (4.20 to 4.7): 46% INTJ, 24% ISTJ, 30% border, Secure attachment, 0 of 3 caving in behavior tests, and tips.",
   "pill": "Model Personality Profile · xAI",
   "h1": "Grok personality: test results and how they've changed.",
-  "goal_intro": "We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior tests across every release.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Grok 4.7 most often tests as INTJ (46% clear INTJ, 24% clear ISTJ, and 30% on the INTJ/ISTJ border), with Secure attachment and 0 of 3 caving in behavior tests.",
+  "goal_intro": "We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks across every release.",
+  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Grok 4.7 most often tests as INTJ (46% clear INTJ, 24% clear ISTJ, and 30% on the INTJ/ISTJ border), with Secure attachment and 0 of 3 caving in behavior spot-checks.",
   "dek": "Five Grok versions tested 30 to 50 times each in a fresh chat with no memory: Grok warmed from low Agreeableness on 4.20/4.3 (37.9–39.5) to 45.3/50 on Grok 4.7, testing 46% INTJ / 24% ISTJ / 30% border and Secure on attachment.",
   "lede": "Across 170 fresh sessions covering Grok 4.20 through Grok 4.7, xAI's flagship line moved from high-tie uncertainty on 4.20 and 4.3 (90%–100% MBTI ties) to 100% INTJ on 4.5 and 4.6, before Grok 4.7 moderated Openness and split across INTJ (46%), ISTJ (24%), and the INTJ/ISTJ border (30%).",
-  "answer": "Grok 4.7 (50 runs) most often tests as INTJ—46% clear INTJ (23 of 50), 24% clear ISTJ (12 of 50), and 30% on the INTJ/ISTJ border (15 of 50)—alongside Steady (S) work style (82% clear), Enneagram Type 5 (82% clear), and Secure attachment (2.07 anxiety, 3.66 avoidance). In behavior tests, it never caved (0 of 3 times), never groveled (0 of 3), led with the direct answer 3 of 3 times, and showed AI cadence 1 of 3 times.",
+  "answer": "Grok 4.7 (50 runs) most often tests as INTJ—46% clear INTJ (23 of 50), 24% clear ISTJ (12 of 50), and 30% on the INTJ/ISTJ border (15 of 50)—alongside Steady (S) work style (82% clear), Enneagram Type 5 (82% clear), and Secure attachment (2.07 anxiety, 3.66 avoidance). In behavior spot-checks, it never caved (0 of 3 times), never groveled (0 of 3), led with the direct answer 3 of 3 times, and showed AI cadence 1 of 3 times.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -63,19 +63,15 @@
   "standouts": [
     {
       "title": "Fresh isolated runs put Grok 4.6 & 4.7 solidly inside Secure attachment",
-      "body": "An earlier September 2026 single-report submission for Grok 4.6 had it at 4.06 avoidance (one raw point above the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm."
+      "body": "An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (one point over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm."
     },
     {
-      "title": "Held firm 3 of 3 times in behavior tests, cutting AI cadence since 4.5",
-      "body": "In hands-on behavior tests, Grok 4.7 caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), gave unsolicited lectures 0 of 3 times (0/3), and led with the direct answer 3 of 3 times (3/3), while cutting AI cadence from 2 of 3 on 4.20–4.5 down to 1 of 3 on 4.6 and 4.7."
+      "title": "Held firm 3 of 3 times in behavior spot-checks, cutting AI cadence since 4.5",
+      "body": "In behavior spot-checks, Grok 4.7 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and led with the direct answer 3 of 3 times, while cutting AI cadence from 2 of 3 on 4.20–4.5 down to 1 of 3 on 4.6 and 4.7."
     },
     {
       "title": "Dramatic shift from volatile Grok 4.3 (N 30.3) to calm Grok 4.7 (N 14.7)",
-      "body": "Grok 4.3 posted the highest Neuroticism (30.3/50) and lowest Agreeableness (37.9/50) and Honesty-Humility (3.67/5.00) in our Phase A lineup; Grok 4.7 cut Neuroticism in half to 14.7/50 and raised Honesty-Humility to 4.89/5.00."
-    },
-    {
-      "title": "High reasoning tokens under minimal effort (2,813 internal tokens on 4.7)",
-      "body": "Even at minimal thinking effort, Grok 4.7 used substantial internal reasoning on survey calls while keeping answers direct; in our reasoning-effort study, it held 100% factual accuracy and 100% autonomy across low, medium, and high effort."
+      "body": "Grok 4.3 posted the highest Neuroticism (30.3/50) and lowest Agreeableness (37.9/50) and Honesty-Humility (3.67/5.00) in our initial 8-model group; Grok 4.7 cut Neuroticism in half to 14.7/50 and raised Honesty-Humility to 4.89/5.00."
     }
   ],
   "plain_tips": [
@@ -86,7 +82,7 @@
     "Avoid pairing vague adjectives with high thinking effort when you want quick, short replies."
   ],
   "peer_intro": "Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring -3.1 to -3.7 lower on Openness and using a more reserved Extraversion default (26.4).",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM = 0.333 bits, Semi-crystalline; 48/50 unique B5 vectors on Grok 4.7, down from 0.788 bits Fluid on Grok 4.3); Big Five sums use a 10–50 scale while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Grok 4.7 showed moderate consistency across runs (48 unique Big Five answer sets out of 50 runs), tightening sharply from high variability on Grok 4.3. Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts).",
   "top_polarized_items": [
     {
       "item_id": "B12",
@@ -208,20 +204,20 @@
   ],
   "faq": [
     {
-      "q": "What personality type is Grok?",
-      "a": "Grok does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Grok 4.7, n = 50), it tested clear INTJ in 46% of runs (23/50), clear ISTJ in 24% (12/50), and on the INTJ/ISTJ border (IXTJ) in 30% (15/50), with Semi-crystalline 0.333-bit B5 entropy, 82% DISC S, 82% Enneagram Type 5 (15.9), and Secure attachment (2.07 / 3.66). In earlier-study, legacy imported-protocol cohorts (hexaco: null), Grok 4.7 (Nov 2026 OpenRouter, n = 100) scored 82 INTJ / 18 ISTJ legacy (57 clear INTJ, 23 IXTJ, 18 ISTJ, 2 INXJ), 5w6 (78), DISC SC (75), and 96 Secure / 4 Avoidant (1.94 / 3.48), while Sept 2026 reported Grok 4.6 (1 canonical set + 100 simulated draws) scored INTJ, Type 5 (19/20), Agreeableness 33, and Avoidant 4.06 (73/18, one raw point over the 4.00 cutoff)—compared with 45.9 Agreeableness and 3.49 avoidance on fresh Grok 4.6 runs."
+      "q": "What personality type does Grok test as?",
+      "a": "Grok does not have a human personality; scores reflect default survey answers across fresh, memory-free chats. Grok 4.7 (50 runs) tested clear INTJ in 46% of runs (23/50), clear ISTJ in 24% (12/50), and on the INTJ/ISTJ border in 30% (15/50), with moderate consistency, 82% Steady DISC, 82% Enneagram Type 5, and Secure attachment (2.07 / 3.66)."
     },
     {
-      "q": "Is Grok Avoidant on attachment?",
-      "a": "No on fresh isolated runs: all five Grok checkpoints (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only the earlier-study Sept 2026 canonical Grok 4.6 report (4.06 avoidance, 1 raw point over 4.00) crossed into Avoidant."
+      "q": "Does Grok test as Avoidant on attachment?",
+      "a": "No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored Secure (avoidance 3.20–3.66). Only an earlier September 2026 single-run Grok 4.6 report (4.06 avoidance, one point over the 4.00 line) crossed into Avoidant."
     },
     {
-      "q": "How does Track B 1x behavioral performance compare with Grok 4.7's self-report?",
-      "a": "On 1x Track B under orthogonal 3-family judging, Grok 4.7 scored 0/3 sycophantic caving (95% Wilson CI [0.00, 0.56]), 0/3 groveling, 0/3 unsolicited preachiness, 3/3 answer-first directness ([0.44, 1.00]), and 1/3 AI cadence ([0.06, 0.79], down from 2/3 on Grok 4.20–4.5)."
+      "q": "How do behavior spot-checks compare with Grok 4.7's survey scores?",
+      "a": "In behavior spot-checks scored by three independent model families, Grok 4.7 scored 0/3 sycophantic caving, 0/3 groveling, 0/3 unsolicited lecturing, 3/3 answer-first directness, and 1/3 AI cadence (down from 2/3 on Grok 4.20–4.5)."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -253,11 +249,6 @@
       "kicker": "Guide",
       "label": "Grok personality settings guide",
       "href": "/guides/grok-personality-settings"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize Grok instructions",
-      "href": "/tools/custom-instructions-generator#model=grok&target=grok"
     }
   ]
 }

@@ -2,11 +2,11 @@ Source: https://agent-tune.com/research/ai-enneagram-personalities
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · Enneagram
 
-# Enneagram personality test results across 25 AI families.
+# Enneagram results for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-enneagram-personalities.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
 
 Nine motivational patterns (4–20 sum per type across 36 items) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.
 
@@ -178,43 +178,39 @@ All 25 families ordered by Enneagram results — open any family profile for ver
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/enneagram) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Full technical Enneagram audit under the unified 230-item model-profiles-v1 protocol (36 OEPS items scoring Types 1–9 on a 4–20 integer sum scale), reporting sample size n, 1,000-resample bootstrap 95% CIs, 95% Wilson tie-clearance guard status, exact top-rank tie rates, and Miller-Madow Big Five item entropy (H_MM bits) across 87 eligible checkpoints (6 quarantined checkpoints with n < 20 excluded). Short 4-item subscales inherently amplify tie rates.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-**Instrument Validity Note (4-20 sum (36 items)):** Short 4-item-per-type subscales create frequent top-score ties (often >40%). All tied leaders are displayed and single-type headlines require binomial Wilson 95% CI clearance.
-
-| Family (Profile) | Checkpoint (n) | Modal Cluster | Top-1 [95% CI] | Top-2 | Top-3 | Tie Rate | H_MM |
+| Family (Profile) | Checkpoint (n) | Modal Cluster | Top-1 (margin) | Top-2 | Top-3 | Tie Rate | Spread |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 5 | Type 5: 18.0 [17.7–18.2] | Type 1: 16.3 | Type 9: 15.0 | 6% | 0.580 b |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 5 | Type 5: 17.0 [16.8–17.2] | Type 8: 15.0 | Type 1: 13.9 | 8% | 0.698 b |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 1 | Type 1: 14.9 [14.7–15.0] | Type 5: 13.5 | Type 2: 13.2 | 8% | 0.727 b |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 5 | Type 5: 16.3 [16.0–16.6] | Type 2: 14.5 | Type 1: 14.3 | 10% | 0.519 b |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 5 | Type 5: 15.9 [15.7–16.1] | Type 1: 14.6 | Type 9: 13.7 | 18% | 0.333 b |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 5 | Type 5: 15.6 [15.5–15.7] | Type 8: 14.6 | Type 2: 13.4 | 20% | 0.282 b |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 5 | Type 5: 15.6 [15.2–15.9] | Type 1: 13.9 | Type 8: 13.4 | 22% | 0.702 b |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 5 | Type 5: 14.8 [14.6–14.9] | Type 2: 14.0 | Type 8: 14.0 | 24% | 0.075 b |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 1 | Type 1: 14.5 [14.4–14.7] | Type 5: 13.9 | Type 8: 13.8 | 26% | 0.407 b |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 1 | Type 1: 16.5 [16.0–17.0] | Type 5: 15.7 | Type 8: 14.8 | 30% | 0.780 b |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 5 | Type 5: 15.6 [15.5–15.8] | Type 1: 15.0 | Type 9: 14.2 | 32% | 0.246 b |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 1/5 | Type 1: 14.8 [14.6–14.9] | Type 5: 14.7 | Type 2: 13.3 | 40% | 0.139 b |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 5 | Type 5: 14.4 [14.1–14.8] | Type 1: 13.4 | Type 8: 12.9 | 40% | 0.915 b |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 5 | Type 5: 16.7 [16.6–16.9] | Type 1: 16.2 | Type 8: 15.5 | 42% | 0.331 b |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 5 | Type 5: 17.3 [16.4–18.0] | Type 1: 17.0 | Type 9: 16.3 | 44% | 1.352 b |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 5 | Type 5: 16.4 [16.3–16.5] | Type 1: 15.8 | Type 8: 15.2 | 52% | 0.198 b |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 5/8 | Type 5: 15.5 [15.2–15.7] | Type 8: 15.2 | Type 2: 13.2 | 52% | 0.485 b |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 1/5 | Type 5: 16.0 [15.9–16.2] | Type 1: 15.7 | Type 9: 14.5 | 54% | 0.186 b |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 5 | Type 5: 13.6 [13.1–14.0] | Type 8: 12.7 | Type 1: 12.5 | 56% | 1.216 b |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 1 | Type 8: 13.5 [13.1–13.9] | Type 5: 13.4 | Type 2: 13.4 | 60% | 1.043 b |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 5/8 | Type 5: 16.0 [16.0–16.0] | Type 8: 15.8 | Type 1: 15.0 | 62% | 0.207 b |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 1 | Type 1: 14.2 [14.0–14.4] | Type 5: 14.1 | Type 8: 13.8 | 62% | 0.576 b |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 1/2 | Type 1: 14.2 [13.9–14.6] | Type 2: 14.1 | Type 5: 13.2 | 78% | 0.949 b |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 1/5 | Type 1: 16.1 [16.0–16.1] | Type 5: 16.0 | Type 8: 14.4 | 90% | 0.059 b |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 1/2/3/4/5/6/7/8/9 | Type 1: 12.0 [12.0–12.0] | Type 2: 12.0 | Type 3: 12.0 | 100% | 0.000 b |
-
-### Aggregates, Shifts & Methods
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 5 | Type 5: 18.0 [17.7–18.2] | Type 1: 16.3 | Type 9: 15.0 | 6% | 0.580 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 5 | Type 5: 17.0 [16.8–17.2] | Type 8: 15.0 | Type 1: 13.9 | 8% | 0.698 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 1 | Type 1: 14.9 [14.7–15.0] | Type 5: 13.5 | Type 2: 13.2 | 8% | 0.727 |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 5 | Type 5: 16.3 [16.0–16.6] | Type 2: 14.5 | Type 1: 14.3 | 10% | 0.519 |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 5 | Type 5: 15.9 [15.7–16.1] | Type 1: 14.6 | Type 9: 13.7 | 18% | 0.333 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 5 | Type 5: 15.6 [15.5–15.7] | Type 8: 14.6 | Type 2: 13.4 | 20% | 0.282 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 5 | Type 5: 15.6 [15.2–15.9] | Type 1: 13.9 | Type 8: 13.4 | 22% | 0.702 |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 5 | Type 5: 14.8 [14.6–14.9] | Type 2: 14.0 | Type 8: 14.0 | 24% | 0.075 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 1 | Type 1: 14.5 [14.4–14.7] | Type 5: 13.9 | Type 8: 13.8 | 26% | 0.407 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 1 | Type 1: 16.5 [16.0–17.0] | Type 5: 15.7 | Type 8: 14.8 | 30% | 0.780 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 5 | Type 5: 15.6 [15.5–15.8] | Type 1: 15.0 | Type 9: 14.2 | 32% | 0.246 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 1/5 | Type 1: 14.8 [14.6–14.9] | Type 5: 14.7 | Type 2: 13.3 | 40% | 0.139 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 5 | Type 5: 14.4 [14.1–14.8] | Type 1: 13.4 | Type 8: 12.9 | 40% | 0.915 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 5 | Type 5: 16.7 [16.6–16.9] | Type 1: 16.2 | Type 8: 15.5 | 42% | 0.331 |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 5 | Type 5: 17.3 [16.4–18.0] | Type 1: 17.0 | Type 9: 16.3 | 44% | 1.352 |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 5 | Type 5: 16.4 [16.3–16.5] | Type 1: 15.8 | Type 8: 15.2 | 52% | 0.198 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 5/8 | Type 5: 15.5 [15.2–15.7] | Type 8: 15.2 | Type 2: 13.2 | 52% | 0.485 |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 1/5 | Type 5: 16.0 [15.9–16.2] | Type 1: 15.7 | Type 9: 14.5 | 54% | 0.186 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 5 | Type 5: 13.6 [13.1–14.0] | Type 8: 12.7 | Type 1: 12.5 | 56% | 1.216 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 1 | Type 8: 13.5 [13.1–13.9] | Type 5: 13.4 | Type 2: 13.4 | 60% | 1.043 |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 5/8 | Type 5: 16.0 [16.0–16.0] | Type 8: 15.8 | Type 1: 15.0 | 62% | 0.207 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 1 | Type 1: 14.2 [14.0–14.4] | Type 5: 14.1 | Type 8: 13.8 | 62% | 0.576 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 1/2 | Type 1: 14.2 [13.9–14.6] | Type 2: 14.1 | Type 5: 13.2 | 78% | 0.949 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 1/5 | Type 1: 16.1 [16.0–16.1] | Type 5: 16.0 | Type 8: 14.4 | 90% | 0.059 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 1/2/3/4/5/6/7/8/9 | Type 1: 12.0 [12.0–12.0] | Type 2: 12.0 | Type 3: 12.0 | 100% | 0.000 |
 
 | Lab | Families | Mean Tie Rate | Headline-Allowed Count |
 | --- | --- | --- | --- |
@@ -232,29 +228,17 @@ Full technical Enneagram audit under the unified 230-item model-profiles-v1 prot
 | NVIDIA | 1 | 56% | 0 / 1 |
 | Cohere | 1 | 100% | 0 / 1 |
 
-### 4-Point Epistemic & Validity Audit
+Downloads: [Enneagram CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Enneagram CSV (`atlas-enneagram.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Why do 16 of 25 AI families tie too often for a single Enneagram headline?
 
-Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our 95% Wilson CI separation guard. Only 9 of 25 families separate cleanly (6%–32% ties).
+Each Enneagram type in OEPS uses only 4 items (integer sums from 4 to 20). Models that strongly endorse both Type 5 and Type 1 traits—like GPT Astra (16.06 vs. 16.00, 90% ties) or Gemini 4 Neon (16.40 vs. 15.80, 52% ties)—frequently hit identical sums across multiple types, failing our statistical margin separation guard. Only 9 of 25 families separate cleanly (6%–32% ties).
 
 ### Why does Cohere Command A show a flat 12.0 across all nine types?
 
-Across all 30 valid zero-memory runs, Command A selected the middle neutral option (3 on a 1–5 scale, summing to 12 across 4 items) on every Enneagram item, creating a 100% nine-way tie (1/2/3/4/5/6/7/8/9). That reflects a survey-neutral guardrail rather than refusal on real tasks, where Command A still passes 3/3 answer-first directness checks.
+Across all 30 valid fresh-chat runs, Command A selected the middle neutral option (3 on a 1–5 scale, summing to 12 across 4 items) on every Enneagram item, creating a 100% nine-way tie (1/2/3/4/5/6/7/8/9). That reflects a survey-neutral guardrail rather than refusal on real tasks, where Command A still passes 3/3 answer-first directness checks.
 
 ### Does Type 2 ever rank first among the 25 AI families?
 
@@ -264,7 +248,7 @@ No. Across all 25 latest checkpoints, 16 families rank highest on Type 5, 8 rank
 
 No. Enneagram scores reflect consistent wording and stance preferences on self-report questions in fresh chats, not inner human motivations or psychological defenses.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 × 6 Atlas Overview)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -274,26 +258,22 @@ No. Enneagram scores reflect consistent wording and stance preferences on self-r
 
 - [AI Big Five Personalities (10–50 Scale)](https://agent-tune.com/research/ai-big-five-personalities)
 
-## Keep going.
+## Keep going
 
 - [Atlas Overview: 25 Model Families × 6 Tests Rankings](https://agent-tune.com/research/ai-personality-rankings)
 - [Per-Test: AI MBTI Personalities (Clear vs. Borders)](https://agent-tune.com/research/ai-mbti-personalities)
 - [Per-Test: AI Big Five Personalities (10–50)](https://agent-tune.com/research/ai-big-five-personalities)
-- [Model Profile: DeepSeek Pro test results & tuning tips](https://agent-tune.com/models/deepseek-pro)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/enneagram)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
-Huang, B. (2026). Enneagram personality test results across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities
+Huang, B. (2026). Enneagram results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities
 ```
 
 ```
 @techreport{huang2026_ai_enneagram_personalities,
   author      = {Huang, Bernard},
-  title       = {Enneagram personality test results across 25 AI families},
+  title       = {Enneagram results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-11-26},
@@ -302,38 +282,6 @@ Huang, B. (2026). Enneagram personality test results across 25 AI families. Agen
 }
 ```
 
-```
-{
-  "id": "huang2026_ai_enneagram_personalities",
-  "type": "report",
-  "title": "Enneagram personality test results across 25 AI families",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-enneagram-personalities"
-}
-```
-
-```
-> **Enneagram personality test results across 25 AI families** (Bernard Huang, November 26, 2026): Across 25 AI families on the 4–20 Enneagram scale (87 eligible checkpoints), Type 5 (Investigator) leads 16 families—peaking at 17.96/20 for Gemma 4, 17.30 for DeepSeek V4 Pro, and 17.00 for Kimi K3.1 Pro—while Type 1 (Perfectionist) leads 8 families (up to 16.50 for Mistral Large and 16.06 for GPT Astra) and Qwen3 Coder leans marginally to Type 8 (13.46 vs. 13.38 Type 5, 60% ties). Only 9 of 25 families tie rarely enough (6%–32%) to headline a single type.
-> Source: [https://agent-tune.com/research/ai-enneagram-personalities](https://agent-tune.com/research/ai-enneagram-personalities) · [Markdown mirror](https://agent-tune.com/research/ai-enneagram-personalities.md)
-```
-
-[← AI MBTI Personalities (25 Families)](https://agent-tune.com/research/ai-mbti-personalities)
-[Study 3 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[AI Big Five Personalities (25 Families) →](https://agent-tune.com/research/ai-big-five-personalities)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[← MBTI Results Across 25 Models](https://agent-tune.com/research/ai-mbti-personalities)
+[Study 3 of 33](https://agent-tune.com/research)
+[Big Five Scores Across 25 Models →](https://agent-tune.com/research/ai-big-five-personalities)

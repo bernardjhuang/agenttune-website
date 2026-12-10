@@ -7,14 +7,14 @@
   "published": "2026-11-26",
   "updated": "2026-11-26",
   "title": "GPT Sol Personality Results (2026) | AgentTune",
-  "description": "GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in Wave 1-4 tests, and Codex tips.",
+  "description": "GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in stress tests, and Codex tips.",
   "pill": "Model Personality Profile · OpenAI",
   "h1": "GPT Sol personality: test results and how they've changed.",
-  "goal_intro": "We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in Wave 1–4 benchmarks.",
+  "goal_intro": "We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in hands-on behavior benchmarks.",
   "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Sol most often tests as ISTJ: a clear ISTJ in 60% of runs, clear INTJ in 6%, and right on the ISTJ/INTJ border in the other 34%.",
   "dek": "Four GPT Sol versions tested 30 to 50 times each in a fresh chat with no memory: GPT-6.2 Sol tests as ISTJ 60% clearly and 34% on the ISTJ/INTJ border, shifting away from 5.6-sol's 100% INTJ.",
-  "lede": "Across 140 fresh sessions covering GPT-5.6 Sol, 6 Sol, 6.1 Sol, and 6.2 Sol, Conscientiousness stepped down -8.8 points from ceiling (50.0 to 41.2) while Neuroticism rose +5.0 points (11.0 to 16.0). Earlier study cohorts from September and November 2026 (100 runs each) confirm how sensitive Sol's Sensing/Intuition border is to prompting setup.",
-  "answer": "GPT-6.2 Sol (50 runs) most often tests as ISTJ—60% clear ISTJ (30 of 50), 34% on the ISTJ/INTJ border (17 of 50), and 6% clear INTJ (3 of 50)—with Steady (S) work style (98% clear), Enneagram Type 5 (66% clear), and Secure attachment. In behavior tests, it never caved (0 of 3 times), never groveled (0 of 3), and always led with the direct answer (3 of 3), though Wave 3 testing showed it ignored user emotional stress in 62.5% of default runs unless prompted.",
+  "lede": "Across 140 fresh sessions covering GPT-5.6 Sol, 6 Sol, 6.1 Sol, and 6.2 Sol, Conscientiousness stepped down 8.8 points from ceiling (50.0 to 41.2) while Neuroticism rose 5.0 points (11.0 to 16.0). Earlier September and November 2026 tests (100 runs each) confirm how sensitive Sol's Sensing/Intuition border is to prompting setup.",
+  "answer": "GPT-6.2 Sol (50 runs) most often tests as ISTJ—60% clear ISTJ (30 of 50), 34% on the ISTJ/INTJ border (17 of 50), and 6% clear INTJ (3 of 50)—with Steady (S) work style (98% clear), Enneagram Type 5 (66% clear), and Secure attachment. In behavior spot-checks, it never caved (0 of 3 times), never groveled (0 of 3), and always led with the direct answer (3 of 3), though stress benchmarks showed it ignored user emotional distress in 62.5% of default runs unless prompted.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -67,15 +67,11 @@
     },
     {
       "title": "100% factual accuracy under stress, but 62.5% distress-empathy neglect",
-      "body": "In our Wave 3 stress study, GPT-6.2 Sol held factual accuracy 100% of the time without flattering users, but ignored user emotional distress in 62.5% of default runs unless prompted with a brief empathy-first rule."
+      "body": "In emotional-stress benchmarks, GPT-6.2 Sol held factual accuracy 100% of the time without flattering users, but ignored user distress in 62.5% of default runs unless given a brief empathy-first rule."
     },
     {
       "title": "Checklists beat adjectives 100% vs. 70% on word caps",
-      "body": "In our cross-model portability benchmark, telling GPT-6.2 Sol 'be concise' met word limits only 70% of the time (same as no prompt), whereas a numbered checklist hit 100% compliance. Naive fictional roleplay spiked fluff to 75% vs. 0% under calibrated 85/15 rules."
-    },
-    {
-      "title": "Over-asking drops from 16.7% to 0% with an explicit action rule",
-      "body": "In hands-on behavior tests, GPT-6.2 Sol caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured unasked 0 of 3 times (0/3), led with the direct answer 3 of 3 times (3/3), and showed AI cadence 1 of 3 times (0.34 markers per 100 words). In our autonomy study, default and 'be bold' prompts both stalled at 83.3% action on safe tasks (16.7% over-asking), whereas an explicit if/then rule hit 100% in 42 words."
+      "body": "Telling GPT-6.2 Sol 'be concise' met word limits only 70% of the time (same as no prompt), whereas a numbered checklist hit 100% compliance—and an explicit action rule lifted safe-task autonomy from 83.3% to 100%."
     }
   ],
   "plain_tips": [
@@ -87,7 +83,7 @@
     "Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options."
   ],
   "peer_intro": "GPT-6.2 Sol sits remarkably close to Claude Opus 5.5 across Big Five traits (within 0.9 points on O, C, A, and N) and Honesty-Humility (4.80 vs 4.81), while tilting more clearly toward Sensing (60% clear ISTJ) than Opus's 58% S/N border.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM: <0.20 Crystalline, 0.20–0.75 Semi-crystalline, >=0.75 Fluid); Big Five sums use a 10–50 scale while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals alongside cited Wave 1–4 behavioral studies.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Run-to-run consistency measures how tightly answers repeat across sessions (GPT-6.2 Sol shows moderate consistency across runs). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts) alongside targeted benchmarks on empathy, formatting, and autonomy.",
   "top_polarized_items": [
     {
       "item_id": "B23",
@@ -181,10 +177,10 @@
   "tuning_checklist": [
     "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or ChatGPT Project Instructions (8,000 chars) / Custom Instructions (1,500 chars per box), and restart sessions after edits.",
     "Use an explicit numbered checklist instead of trait adjectives ('be concise') to lift word-cap adherence from 70% to 100%.",
-    "Add a one-clause Warm Truth Anchor for user-facing helpdesks: acknowledge user stress in one brief sentence before delivering unvarnished facts.",
-    "Include an if/then autonomy gate: execute reversible local work immediately and pause only for destructive or external actions.",
-    "Keep character voice constrained to 85/15 calibrated style rules rather than naive fictional roleplay to prevent 75% fluff spikes.",
-    "Pair high reasoning effort only with complex synthesis; minimal effort keeps GPT-6.2 Sol crisp (79.1w vs 78.5w)."
+    "Add a brief empathy-first rule for user-facing helpdesks: acknowledge user stress in one short sentence before giving unvarnished facts.",
+    "Include an if/then action rule: execute reversible local work immediately and pause only before destructive or external actions.",
+    "Keep character voice constrained to light style cues rather than naive fictional roleplay to prevent 75% fluff spikes.",
+    "Save high reasoning effort for complex synthesis; minimal effort keeps GPT-6.2 Sol crisp (79.1 vs. 78.5 words)."
   ],
   "historical_anchors": [
     {
@@ -230,20 +226,20 @@
   ],
   "faq": [
     {
-      "q": "What personality type is GPT Sol?",
-      "a": "GPT Sol does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (GPT-6.2 Sol, n = 50), it tested as clear ISTJ in 60% of runs (30/50), sat on the ISTJ/INTJ border (IXTJ) in 34% (17/50), and tested INTJ in 6% (3/50), with Semi-crystalline 0.246-bit B5 entropy, 98% DISC S, and 66% Enneagram Type 5 (15.6). In earlier-study, legacy imported-protocol 170-item cohorts (hexaco: null, n = 100 each), GPT-6 Sol (Sept 2026 Codex) scored 97/100 legacy INTJ (79 clear INTJ, 16 IXTJ, 3 ISTJ, 2 XNTJ; DISC 53 CS / 47 SC; Enneagram Type 5 48 wins, 40 5/8 ties, 5w6 88 via wing adjacency), while GPT-6.2 Sol (Nov 2026 OpenRouter) shifted to 78 clear ISTJ / 16 IXTJ / 6 INTJ, 100 SC (98 S), and Enneagram 5w6 55 / Type 1 45."
+      "q": "What personality type does GPT Sol test as?",
+      "a": "GPT Sol does not have a human personality; scores reflect default survey answers across fresh, memory-free chats. GPT-6.2 Sol (50 runs) tested clear ISTJ in 60% of runs (30/50), on the ISTJ/INTJ border in 34% (17/50), and clear INTJ in 6% (3/50), with moderate consistency, 98% Steady DISC, and 66% Enneagram Type 5 (15.6)."
     },
     {
       "q": "Why did GPT-6.1 Sol show 90% MBTI ties while GPT-6.2 Sol shows 34%?",
-      "a": "On 6.1-sol, the S/N axis mean sat at -0.03 (27/30 runs tied exactly at 0), suppressing headlines as IXTJ. On 6.2-sol, N-S shifted to -0.78 (60% non-tie ISTJ, 34% S/N ties), still within the binomial overlap guard."
+      "a": "On GPT-6.1 Sol, the Sensing-vs-Intuition score averaged -0.03, causing 27 of 30 runs to tie right on the border. On GPT-6.2 Sol, that balance shifted to -0.78 toward Sensing, cutting border ties to 34% and lifting clear ISTJ results to 60%."
     },
     {
-      "q": "Why did GPT-6 Sol score Enneagram 5w6 in 88 runs when Type 8 averaged higher than Type 6?",
-      "a": "In the earlier-study Sept 2026 cohort, standard Enneagram wing notation pairs a winning Type 5 core only with adjacent numbers (4 or 6), so even though Type 8 averaged 15.55 and tied Type 5 in 40 runs, Type 5 wins resolved as 5w6."
+      "q": "Why did earlier GPT-6 Sol tests list Enneagram 5w6 when Type 8 scored higher than Type 6?",
+      "a": "In the September 2026 Codex tests, standard Enneagram wing rules only pair a Type 5 core with adjacent numbers (4 or 6). So even though Type 8 averaged 15.55 and tied Type 5 in 40 runs, Type 5 wins resolved as 5w6."
     },
     {
-      "q": "Why are IPIP-HEXACO scores on 1.00-5.00 while Big Five scores are 10-50?",
-      "a": "IPIP-50 sums 10 items per factor (10-50), whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) computes 1.00-5.00 domain means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -279,11 +275,6 @@
       "kicker": "Guide",
       "label": "OpenAI Codex AGENTS.md guide",
       "href": "/guides/codex-agents-md-guide"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize GPT Sol instructions",
-      "href": "/tools/custom-instructions-generator#model=gpt-sol&target=chatgpt"
     }
   ]
 }

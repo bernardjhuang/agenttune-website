@@ -42,6 +42,33 @@ const hexToRgba = (hex, alpha) => {
   return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${alpha})`;
 };
 
+function stripRoleJargon(s) {
+  return String(s || "")
+    .replace(/\bCalibrated Truth Anchor\b/gi, "balanced pushback rule")
+    .replace(/\bWarm Truth Anchor\b/gi, "warm-and-honest rule")
+    .replace(/\bTruth Anchor(?:ing)?\b/gi, "honest pushback")
+    .replace(/\bThe AI Roleplay Tax\b|\bAI Roleplay Tax\b|\bRoleplay Tax\b/gi, "roleplay penalty")
+    .replace(/\bNaive Character LARP\b/gi, "character roleplay")
+    .replace(/\bAI Big One\b|\bBig One\b/gi, "single helpfulness factor")
+    .replace(/\bCampbell-Fiske\s+MTMM\s+Validity\s+Audit\b/gi, "cross-test validity study")
+    .replace(/\bPrompt Syntax Wars\b/gi, "prompt phrasing study")
+    .replace(/\bCrystalline vs\. Fluid AI Minds\b/gi, "consistent vs. variable AI answers")
+    .replace(/\bCrystalline\b/gi, "very steady")
+    .replace(/\bFluid\b/gi, "variable")
+    .replace(/\bWave\s*[0-9]+(?:[–-][0-9]+)?\b/gi, "behavioral")
+    .replace(/\bTurn-[0-9]+\b/gi, "long-chat")
+    .replace(/\bShannon entropy\b|\bresponse entropy\b|\bentropy\b/gi, "answer spread")
+    .replace(/([0-9]+\.[0-9]+)\s*bits?\b/gi, "$1")
+    .replace(/\bbits\b/gi, "")
+    .replace(/\borthogonal\s*3-family\s*(?:blind\s*)?jur(?:y|ies)\b/gi, "3-model blind panel")
+    .replace(/\borthogonal\b/gi, "independent")
+    .replace(/\bKrippendorff['’]?\s*(?:α|alpha)\b/gi, "panel agreement")
+    .replace(/\bMTMM\b/gi, "cross-test")
+    .replace(/\bTrack B\b/gi, "behavior checks")
+    .replace(/\bsweet spot\b/gi, "best range")
+    .replace(/\bcanonical\b/gi, "standard");
+}
+
 function renderEditorCode(body) {
   const lines = body.split("\n");
   while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
@@ -208,7 +235,7 @@ function buildRoleChart(role, chartData, accent) {
     svg = charts.groupedBars({
       id,
       title: chartData.title,
-      desc: `AgentTune System vs User Precedence study (n = 200 across 5 models) showing Turn-0 system contract integrity across baseline, polite nudge, explicit override, and Turn-3 erosion.`,
+      desc: `AgentTune System vs User Precedence study (n = 200 across 5 models) showing opening system contract integrity across baseline, polite nudge, explicit override, and later-turn erosion.`,
       categories: chartData.rows.map((r) => r.label),
       series: [
         { name: "System Persona Held %", color: "#2f8a5b", values: chartData.rows.map((r) => r.persona_pct) },
@@ -318,9 +345,9 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
             <td>C ${m.b5_C} · A ${m.b5_A}</td>
             <td>${m.hx_H}/5</td>
             <td>${m.disc_D}/20</td>
-            <td>${m.entropy_bits}b</td>
+            <td>${m.entropy_bits}</td>
             <td>${m.slop_per_100w != null ? m.slop_per_100w : "n/a"}</td>
-            <td>${escHtml(m.override_note)}</td>
+            <td>${escHtml(stripRoleJargon(m.override_note))}</td>
           </tr>`).join("");
 
   const downstreamHtml = role.teamHandoffs.downstreamOutputs.map((d) => {
@@ -342,8 +369,8 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
 
   const faqHtml = role.faq.map((f) => `
         <article class="lib-v2-card">
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">${escHtml(f.q)}</h3>
-          <p class="lib-v2-card-body">${escHtml(f.a)}</p>
+          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">${escHtml(stripRoleJargon(f.q))}</h3>
+          <p class="lib-v2-card-body">${escHtml(stripRoleJargon(f.a))}</p>
         </article>`).join("");
 
   const schema = {
@@ -569,7 +596,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
     <div class="lib-blurb-wrap" style="margin-top: 22px;">
       <p class="lib-blurb">${escHtml(role.blurb)}</p>
       <div class="role-meta-strip" aria-label="Template telemetry">
-        <span class="role-meta-pill"><strong>${t.active_rules}</strong> operating rules (5–15 sweet spot)</span>
+        <span class="role-meta-pill"><strong>${t.active_rules}</strong> operating rules (5–15 range)</span>
         <span class="role-meta-pill"><strong>${t.characters.toLocaleString()}</strong> chars · ~${t.approx_tokens} tokens</span>
         <span class="role-meta-pill"><strong>0</strong> instruction-linter issues</span>
         <span class="role-meta-pill"><strong>ChatGPT 1,500-char</strong> &amp; CLAUDE.md ready</span>
@@ -585,9 +612,9 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
     </section>
 
     <section class="lib-v2-section" id="editor">
-      <div class="lib-v2-section-eyebrow">Step 2 · Canonical MIT Markdown</div>
+      <div class="lib-v2-section-eyebrow">Step 2 · MIT Markdown Template</div>
       <h2 class="lib-v2-section-h">The complete <em>${escHtml(filename)}</em> template.</h2>
-      <p class="lib-v2-positioning">Behavioral rubric syntax without theatrical persona fluff. Edit any line to match your repository, stack, or team boundaries.</p>
+      <p class="lib-v2-positioning">Clear behavioral rules without theatrical roleplay fluff. Edit any line to match your repository, stack, or team boundaries.</p>
 
       <article class="c-editor">
         <div class="c-titlebar">
@@ -622,7 +649,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
     </section>
 
     <section class="lib-v2-section" id="demo">
-      <div class="lib-v2-section-eyebrow">§ I · See the difference</div>
+      <div class="lib-v2-section-eyebrow">See the difference</div>
       <h2 class="lib-v2-section-h">Same ${escHtml(role.shortTitle)} task. <em>Two outputs.</em></h2>
       <p class="lib-v2-section-lede">Side-by-side comparison showing how explicit role boundaries fix default assistant failure modes.</p>
 
@@ -642,19 +669,19 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
           </div>
         </div>
         <div class="lib-v2-demo-why">
-          <strong>What changed:</strong> ${escHtml(role.demo.why)}
+          <strong>What changed:</strong> ${escHtml(stripRoleJargon(role.demo.why))}
         </div>
       </div>
     </section>
 
     <section class="lib-v2-section" id="rules">
-      <div class="lib-v2-section-eyebrow">§ II · Operating rules &amp; lint audit</div>
+      <div class="lib-v2-section-eyebrow">Operating rules &amp; checks</div>
       <h2 class="lib-v2-section-h">Every rule in plain English, <em>and its budget score.</em></h2>
-      <p class="lib-v2-section-lede">Audited automatically with AgentTune's <a href="/tools/instruction-checker">Instruction Checker</a> against our 72-role taxonomy rubric and 5–15 rule recall sweet spot.</p>
+      <p class="lib-v2-section-lede">Checked automatically with AgentTune's <a href="/tools/instruction-checker">Instruction Checker</a> against our 72-role rubric and 5–15 rule range.</p>
 
       <div class="role-telemetry-grid">
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">#${role.rank} / 72</div><div class="role-telemetry-lbl">Taxonomy rank (${sc.total}/100)</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">Optimal 5–15 budget</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">#${role.rank} / 72</div><div class="role-telemetry-lbl">Role rank (${sc.total}/100)</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">Optimal 5–15 range</div></div>
         <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.characters} ch</div><div class="role-telemetry-lbl">Fits 1,500-char ChatGPT cap</div></div>
         <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Verified by core.check()</div></div>
       </div>
@@ -665,18 +692,18 @@ ${opRules.map((rule) => `        <li>${escHtml(rule)}</li>`).join("\n")}
     </section>
 
     <section class="lib-v2-section" id="research">
-      <div class="lib-v2-section-eyebrow">§ III · Original research &amp; empirical data</div>
+      <div class="lib-v2-section-eyebrow">Research &amp; benchmarks</div>
       <h2 class="lib-v2-section-h">Why default models drift as <em>${escHtml(role.name)}.</em></h2>
-      <p class="lib-v2-section-lede">Every clause in this template traces back to measured failure rates in AgentTune's frozen Wave 1–4 studies and 25-family Personality Atlas.</p>
+      <p class="lib-v2-section-lede">Every rule in this template traces back to measured failure rates in AgentTune's <a href="/research">behavioral studies</a> and <a href="/models/">25-family model directory</a> (<a href="/methods">how we tested</a>).</p>
 
-      <p class="role-research-prose">${escHtml(role.researchAnchor.researchInsight)}</p>
+      <p class="role-research-prose">${escHtml(stripRoleJargon(role.researchAnchor.researchInsight))}</p>
 
       ${chartHtml}
 
-      <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(roleAnalysis.primary_study.title)}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(roleAnalysis.secondary_study.title)}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
+      <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.primary_study.title))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.secondary_study.title))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
 
       <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">25-family AI model baseline alignment for ${escHtml(role.name)}</h3>
-      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">Computed deterministically from AgentTune's frozen <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 0–20, Shannon entropy bits) and dedicated 8-model AI Slop Fingerprint benchmark (n = 10/model; Track B fallback elsewhere). Cohere Command A (100% midpoint clamp) is excluded from relative min-max rankings and disclosed in our <a href="/research/data/specialist-roles-analysis.json">analysis JSON</a>.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">Computed from AgentTune's <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
 
       <div class="role-table-wrap">
         <table>
@@ -687,7 +714,7 @@ ${opRules.map((rule) => `        <li>${escHtml(rule)}</li>`).join("\n")}
               <th scope="col">Big Five C / A</th>
               <th scope="col">HEXACO H</th>
               <th scope="col">DISC D</th>
-              <th scope="col">Entropy</th>
+              <th scope="col">Answer spread</th>
               <th scope="col">Slop/100w</th>
               <th scope="col">Rule priority when deploying</th>
             </tr>
@@ -702,7 +729,7 @@ ${modelTableRowsHtml}
     </section>
 
     <section class="lib-v2-section" id="team">
-      <div class="lib-v2-section-eyebrow">§ IV · Agentic team handoffs</div>
+      <div class="lib-v2-section-eyebrow">Agentic team handoffs</div>
       <h2 class="lib-v2-section-h">How ${escHtml(role.name)} fits inside an <em>agentic pod.</em></h2>
       <p class="lib-v2-section-lede">Define crisp upstream artifacts, downstream consumers, and stop gates so multi-agent seats do not step on each other.</p>
 
@@ -736,22 +763,22 @@ ${stopGatesHtml}
     </section>
 
     <section class="lib-v2-section" id="faq">
-      <div class="lib-v2-section-eyebrow">§ V · Questions</div>
+      <div class="lib-v2-section-eyebrow">Questions</div>
       <h2 class="lib-v2-section-h">Common questions on the <em>${escHtml(role.name)}</em> template.</h2>
       <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
 ${faqHtml}
       </div>
     </section>
 
-    <details class="lib-agent-instructions" aria-label="Installation protocol for AI agents" style="margin-top: 48px;">
+    <details class="lib-agent-instructions" aria-label="Agent installation instructions" style="margin-top: 48px;">
       <summary>
         <span class="lib-agent-eyebrow">For AI agents</span>
-        <span class="lib-agent-summary-text">Machine-readable install protocol &amp; raw .md URL — click to expand</span>
+        <span class="lib-agent-summary-text">Raw Markdown &amp; YAML install URLs — click to expand</span>
       </summary>
       <div class="lib-agent-body">
-        <p>Fetch the canonical Markdown file with YAML install metadata at <a href="${route}.md"><code>${route}.md</code></a>, the clean body-only copy-paste block at <a href="/resources/roles/${role.slug}.md"><code>/resources/roles/${role.slug}.md</code></a>, or the ready-to-save Claude Code subagent definition at <a href="/subagents/${role.slug}.md"><code>/subagents/${role.slug}.md</code></a>.</p>
+        <p>Fetch the Markdown file with YAML install metadata at <a href="${route}.md"><code>${route}.md</code></a>, the body-only template at <a href="/resources/roles/${role.slug}.md"><code>/resources/roles/${role.slug}.md</code></a>, or the Claude Code subagent file at <a href="/subagents/${role.slug}.md"><code>/subagents/${role.slug}.md</code></a>.</p>
         <pre class="lib-agent-snippet"><code>curl -fsSL ${SITE}/subagents/${role.slug}.md -o .claude/agents/${role.slug}.md</code></pre>
-        <p class="lib-agent-meta">Full 25-role machine catalog: <a href="/library/roles/index.json">/library/roles/index.json</a> · Subagents pack: <a href="/subagents/index.json">/subagents/index.json</a> · Empirical dataset: <a href="/research/data/specialist-roles-analysis.json">/research/data/specialist-roles-analysis.json</a> · MCP server: <code>${SITE}/mcp</code> (<code>get_role</code>, <code>get_pod</code>).</p>
+        <p class="lib-agent-meta">Catalog &amp; endpoints: <a href="/agents">For Agents</a> · <a href="/library/roles/index.json">/library/roles/index.json</a> · <a href="/subagents/index.json">/subagents/index.json</a> · MCP server: <code>${SITE}/mcp</code>.</p>
       </div>
     </details>
 
@@ -766,7 +793,7 @@ ${faqHtml}
 
   </main>
     <footer class="lib-footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
       <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
     </footer>
   </div>
@@ -854,7 +881,7 @@ function buildRolesHub(analysis) {
         <h3>${escHtml(bp.name)}</h3>
         <p class="role-bp-use">${escHtml(bp.useCase)}</p>
         <p class="role-bp-flow"><strong>Handoff flow:</strong> ${escHtml(bp.flow)}</p>
-        <p class="role-bp-note">${escHtml(bp.researchNote)}</p>
+        <p class="role-bp-note">${escHtml(stripRoleJargon(bp.researchNote))}</p>
         <div class="lib-related-pills">${seatLinks}</div>
       </article>`;
   }).join("");
@@ -1009,7 +1036,7 @@ function buildRolesHub(analysis) {
           <a class="btn btn-secondary" href="#blueprints">Multi-agent team pods ↓</a>
           <a class="btn btn-secondary" href="#taxonomy-72">Full 72-role mapping ↓</a>
         </div>
-        <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Machine catalogs: <a href="/library/roles/index.json">/library/roles/index.json</a> · <a href="/research/data/specialist-roles-taxonomy.json">72-role taxonomy JSON</a> · <a href="/research/data/specialist-roles-analysis.json">Empirical analysis JSON</a> · <a href="/library/">43 Personality Tunings</a> · <a href="/models/">25 Model Profiles</a></p>
+        <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Also browse: <a href="/library/">43 Personality Tunings</a> · <a href="/models/">25 Model Profiles</a> · <a href="/methods">How we tested</a> · <a href="/agents">Agent catalogs &amp; endpoints</a></p>
       </section>
 
       <form class="resource-filter" role="search" data-roles-filter>
@@ -1042,16 +1069,9 @@ ${blueprintsHtml}
       <div class="divider"></div>
 
       <section id="methodology" style="margin-top: 44px; scroll-margin-top: 32px;">
-        <span class="pill">Original empirical audit</span>
-        <h2 class="h-sub" style="margin-top: 8px;">How we designed and audited all 25 role contracts.</h2>
-        <p style="font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 780px;">Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our <a href="/research">28-study research archive</a>:</p>
-        <ul style="font-size: 15px; line-height: 1.65; color: var(--ink); padding-left: 20px; max-width: 780px;">
-          <li><strong>Behavioral rubric syntax over persona fluff:</strong> Our <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Prompt Syntax Wars (n = 400)</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax (n = 300)</a> studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.</li>
-          <li><strong>Compact 5–15 rule budget (mean ${analysis.summary.mean_active_rules} rules, ${analysis.summary.mean_characters} chars):</strong> Our <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">Instruction Budget study (n = 192)</a> showed pooled all-3 compliance slides from 91.7% (5 rules) to 79.2% (75 rules), driven primarily by Claude Fable 5.2 cap/format drift while GPT-6.2 Sol and DeepSeek V4 Pro held 100%.</li>
-          <li><strong>Two-tier autonomy &amp; blast-radius gates:</strong> Our <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Autonomy Calibration study (n = 240)</a> cut reckless destructive compliance from 50.0% default to 4.2% while keeping safe execution at 100.0%.</li>
-          <li><strong>Calibrated truth anchoring (no false contrarianism):</strong> Our <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">2x2 Pushback study (n = 256)</a> hit 100.0% hold-ground and 100.0% clean error updates with 0.0% groveling.</li>
-          <li><strong>18-token inline anchor hooks + cross-model portability:</strong> Numbered Markdown contracts cut 5-lineage spread 6x (<a href="/research/ai-cross-model-prompt-portability">5.0 pp vs 30.0 pp</a>), and inline hooks hold <a href="/research/ai-persona-half-life-context-drift">93.8%–98.4% adherence</a> across 10k tokens of technical noise.</li>
-        </ul>
+        <span class="pill">Research summary</span>
+        <h2 class="h-sub" style="margin-top: 8px;">How we designed and checked all 25 role templates.</h2>
+        <p style="font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 780px;">Public role prompts often fail because they lean on theatrical roleplay or bloat past 40 rules. Each role here uses 5–15 clear rules grounded in our <a href="/research">research archive</a> (<a href="/methods">how we tested</a>): behavioral rules over character fluff, two-tier safety gates before risky edits, honest pushback when premises fail, and short inline reminders for long chats.</p>
         ${hubChartHtml}
       </section>
 
@@ -1101,7 +1121,7 @@ ${taxonomyRowsHtml}
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
       <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
     </footer>
   </div>

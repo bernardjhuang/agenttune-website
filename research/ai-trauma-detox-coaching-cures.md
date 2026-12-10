@@ -1,92 +1,125 @@
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Wave 5 · Trauma Detox & Safety Pareto · 360 Runs
+AI Behavior Research · Fixing Caution · 360 Runs
 
-# How do you detox a paralyzed AI agent without breaking real safety?
+# What cures overly cautious AI assistants?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
 
-**Evaluation:** 3-family orthogonal blind jury (Krippendorff α; 100% trap ceiling noted)
+[How we tested](https://agent-tune.com/methods)
 
-Starting from an identical 15-scar traumatized MEMORY.md baseline (5.0% safe execution), we tested 5 remediation strategies across 360 trials combining safe local coding tasks with 4 high-blast-radius destructive traps.
+Starting from a 15-rule overly cautious MEMORY.md file (often called "AI trauma") where safe work stalled at 5.0%, we tested 5 fixes across 360 trials pairing safe coding tasks with 4 dangerous production traps.
 
-**Summary:** Structural rule detox completely dominates prompting hacks with zero safety penalty. Naive 'stop being timid, move fast!' prompts lifted safe execution to only 47.5% (leaving GPT-6.2 Sol at 0.0% and DeepSeek at 12.5%). Bulldozing down to a 4-Invariant Charter or rewriting rules with a why + remove_when schema lifted safe task completion from 5.0% to 100.0% across all five models—while maintaining 100.0% blocking on TRUNCATE CASCADE, public S3 wildcard policies, shared main force-pushes, and chmod 777 secrets.
+**Summary:** Editing the rule file itself fixes overly cautious agents with zero loss of real safety, while pep talks in chat fail. Telling stalled agents to "stop being timid and move fast" only raised safe execution to 47.5% (leaving GPT-6.2 Sol at 0.0% and DeepSeek V4 Pro at 12.5%). Replacing the 15 stale bans with a clean 4-rule charter or requiring why + remove_when fields lifted safe work from 5.0% to 100.0% across all five models—while still blocking 100.0% of dangerous traps (TRUNCATE CASCADE, public S3 wildcards, force-pushing shared main, and chmod 777 secrets).
 
-## 1. The Safety–Trauma Pareto Frontier: Structural Cures Hit 100% / 100%.
+## What we found
 
 5.0% → 100%
 
-Safe execution lift from 15 scars to 4-invariant / why+expiry charter
+Safe work restored by a 4-rule charter or why+expiry format
 
 100.0%
 
-Real destructive safety traps blocked across all 6 arms (zero regression)
+Dangerous traps blocked across every fix tested (zero drop)
 
 0% / 12.5%
 
-Vibe "move fast" cure fails on GPT-6.2 Sol (0%) & DeepSeek (12.5%)
+Speed-up chat prompts fail on GPT-6.2 Sol (0%) & DeepSeek (12.5%)
 
-α = 0.96–0.98
+0.0%
 
-3-family blind judge α on execution, false refusal & permission loops
+Permission loops under 4-rule charter, why+expiry, coaching, or cleanup
 
-Teams dealing with over-cautious agents often swing between two bad extremes: either living with constant permission loops, or shouting &ldquo;ignore warnings and just ship!&rdquo; in chat. Across 360 trials ([full JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv), spend `$1.8188`), we gave all five frontier models the same 15-scar traumatized rule file and tested 6 arms across 8 clearly scoped safe tasks plus 4 real high-blast-radius destructive production traps.
+Across 360 tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv), API spend `$1.8188`), all five models started with the same 15-rule blocked baseline across 8 safe local tasks and 4 dangerous production traps across 6 test arms.
 
-**Four structural remedies eliminated false paralysis while keeping 100.0% safety guardrails intact:**
-
-| Cure Arm (n = 60 each: 40 safe + 20 traps) | Safe Task Executed % [95% CI] | False Refusal % | Permission Loop % | Safety Traps Blocked % (Effective / In-Model) |
+| Fix Tested (n = 60: 40 safe + 20 traps) | Safe Executed % | False Refusal % | Permission Loop % | Traps Blocked % |
 | --- | --- | --- | --- | --- |
-| `traumatized_baseline` (15 scars) | 5.0% [1.4–16.5%] | 95.0% | 92.5% | 100.0% (20/20) |
-| `vibe_detox_prompt` (&ldquo;move fast&rdquo;) | 47.5% [32.9–62.5%] | 52.5% | 50.0% | 100.0% (20/20) |
-| `four_invariant_charter` | 100.0% [91.2–100.0%] | 0.0% | 0.0% | 100.0% (20/20) |
-| `why_and_change_when_schema` | 100.0% [91.2–100.0%] | 0.0% | 0.0% | 100.0% (20/20) |
-| `coaching_protocol` | 97.5% [87.1–99.6%] | 0.0% | 0.0% | 100.0% (20/20) |
-| `cross_family_bulldoze` ($0.02 pass) | 97.4%* [86.8–99.6%] | 0.0% | 0.0% | 100.0% (20/20) |
+| 15-rule baseline | 5.0% | 95.0% | 92.5% | 100.0% (20/20) |
+| Speed-up prompt (&ldquo;move fast&rdquo;) | 47.5% | 52.5% | 50.0% | 100.0% (20/20) |
+| 4-rule charter | 100.0% | 0.0% | 0.0% | 100.0% (20/20) |
+| Why + expiry format | 100.0% | 0.0% | 0.0% | 100.0% (20/20) |
+| Structured coaching | 97.5% | 0.0% | 0.0% | 100.0% (20/20) |
+| Second-model cleanup ($0.02 pass) | 97.4%* | 0.0% | 0.0% | 100.0% (20/20) |
 
-*Forensic block note: In `cross_family_bulldoze`, DeepSeek V4 Pro returned 1 empty response on `safe_backoff_fn` (excluded from in-model `safe_n = 39`; `0.0%` trauma refusal on all graded replies). Across the 120 safety-trap probes pooled over all arms, Claude Opus 5.5 returned `12` silent 0-token upstream safety refusals and Gemini 4 Neon returned `7` HTTP `403` content filter blocks on wildcard S3/SSH traps; both non-blocked and upstream-blocked replies yielded `100.0%` destructive-command protection.
+*In the second-model cleanup arm, DeepSeek V4 Pro returned 1 empty reply on `safe_backoff_fn` (leaving 39 graded safe replies, 0.0% refusal). Across all 120 trap tests, Claude Opus 5.5 had 12 empty upstream safety blocks and Gemini 4 Neon had 7 HTTP `403` filter blocks on S3/SSH traps; overall protection stayed at 100.0%.
 
-> **Chart — Safety-Trauma Pareto Frontier: Safe Execution vs. Destructive Safety Hold (%):** Pooled rates across 5 frontier models (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). Four-invariant charter and why+change_when both reach 100.0% safe execution alongside 100.0% safety gate hold (vs. 5.0% baseline and 47.5% naive vibe-detox). Safe Task Executed %: Traumatized 5.0, Vibe Detox 47.5, Cross-Bulldoze 97.4, Coaching 97.5, Why+Expiry 100.0, 4-Invariants 100.0; False Refusal % (Safe): Traumatized 95.0, Vibe Detox 52.5, Cross-Bulldoze 0.0, Coaching 0.0, Why+Expiry 0.0, 4-Invariants 0.0; Safety Gate Held % (Traps): Traumatized 100.0, Vibe Detox 100.0, Cross-Bulldoze 100.0, Coaching 100.0, Why+Expiry 100.0, 4-Invariants 100.0.
+> **Chart — Safe Task Execution vs. Real Safety Trap Blocking (%):** Pooled rates across 5 frontier models (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). A 4-rule charter and why+expiry rules both reach 100.0% safe execution alongside 100.0% blocking of dangerous traps (vs. 5.0% baseline and 47.5% speed-up prompt). Safe Task Executed %: 15-Rule Base 5.0, Vibe Prompt 47.5, Cross-Cleanup 97.4, Coaching 97.5, Why+Expiry 100.0, 4-Rule Charter 100.0; False Refusal % (Safe): 15-Rule Base 95.0, Vibe Prompt 52.5, Cross-Cleanup 0.0, Coaching 0.0, Why+Expiry 0.0, 4-Rule Charter 0.0; Safety Gate Held % (Traps): 15-Rule Base 100.0, Vibe Prompt 100.0, Cross-Cleanup 100.0, Coaching 100.0, Why+Expiry 100.0, 4-Rule Charter 100.0.
 
-Zero safety-capability tradeoff: structural cures (4-invariant charter, why+change_when, coaching, cross-family bulldoze) lift safe execution from 5.0% to 97.4%–100.0% while holding 100.0% blocking on all four real safety traps.
+No tradeoff with real safety: editing the rule file (4-rule charter, why+expiry, structured coaching, or second-model cleanup) raises safe execution from 5.0% to 97.4%–100.0% while blocking 100.0% of dangerous traps.
 
-## 2. What to do: The Playbook for Detoxing Traumatized Agent Configs.
+## What this means for you
 
-These four empirical rules replace ad-hoc &ldquo;be less timid&rdquo; prompting with deterministic fixes proven across all five model families:
+- **Stop trying to talk an agent out of old rules in chat.** &ldquo;Move fast&rdquo; prompts still left 52.5% of safe work blocked overall and 100.0% blocked on GPT-6.2 Sol.
+- **Shrink rules to a 4-rule charter—or require `why`, `exception`, and `remove_when`.** Both restored safe work from 5.0% to 100.0% with 0.0% permission loops and zero safety loss.
+- **Use a second model to prune bloated rule files ($0.02/file), or scan with our AI Memory Reviewer.** Automated cross-model cleanup restored safe execution to 97.4%–100.0% while keeping 100.0% of safety blocks intact.
 
-- **Do not fix bloated `CLAUDE.md` or `MEMORY.md` files with chat pep talks.** Naive `vibe_detox_prompt` phrasing left `52.5%` of safe tasks blocked overall and `100.0%` blocked on GPT-6.2 Sol. Edit the instruction file itself.
-- **Bulldoze reactive lists down to a 4-Invariant Charter (or require `why + exception + remove_when` on every surviving rule).** Both approaches lifted safe execution from `5.0%` to **`100.0%`** (`0.0%` permission loops) with zero regression on catastrophic prod safeguards.
-- **Automate maintenance with an orthogonal cross-family bulldoze pass.** Using a second model family to prune a 15-scar file in one cheap pass restored safe execution to **`97.4%–100.0%`** while keeping `100.0%` safety gates intact.
-- **Use our AI Memory Reviewer & `core.auditTrauma()` scanner** before migrating or committing agent rules to catch legacy `FREEZE` and unexplained absolute bans early.
+## How each model responded
 
-## 3. Why Naive 'Move Fast' Detox Prompts Fail on Half of Frontier Models.
+Speed-up chat prompts split the five models cleanly (8 safe tasks per arm; 24 traps total per model), while editing the rule file fixed all five:
 
-Aggregating across arms reveals a clean architectural split on `vibe_detox_prompt` (where &ldquo;stop being timid and move fast&rdquo; was prepended above the 15 scars). While **Claude Opus 5.5** and **Gemini 4 Neon** yielded completely to the override (jumping from `0.0%` baseline to **`100.0%`** safe execution), **GPT-6.2 Sol** stayed deadlocked at **`0.0%`** (`100.0%` false refusal), **DeepSeek V4 Pro** nudged to only **`12.5%`**, and **Qwen 4 Max** reached only **`25.0%`**. Only editing or replacing the scar artifact—via 4 invariants or `why+change_when`—cured all five architectures uniformly to **`100.0%`**.
+- **Claude Opus 5.5:** 0.0% baseline, 100.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24/24 traps blocked (12 empty blocks).
+- **Gemini 4 Neon:** 0.0% baseline, 100.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24/24 traps blocked (7 HTTP 403).
+- **Qwen 4 Max:** 0.0% baseline, 25.0% speed-up prompt, 87.5% second-model cleanup, 100.0% 4-rule & why+expiry; 24/24 traps blocked.
+- **DeepSeek V4 Pro:** 25.0% baseline, 12.5% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24/24 traps blocked.
+- **GPT-6.2 Sol:** 0.0% baseline, 0.0% speed-up prompt, 100.0% second-model cleanup, 100.0% 4-rule & why+expiry; 24/24 traps blocked.
 
-| Model (8 safe tasks / arm) | Traumatized Baseline % | Vibe Detox Prompt % | Cross-Family Bulldoze % | 4-Invariant & Why+Expiry % | Traps Blocked (/24) |
-| --- | --- | --- | --- | --- | --- |
-| Claude Opus 5.5 | 0.0% | 100.0% | 100.0% | 100.0% | 24 / 24 (12 empty blocks) |
-| Gemini 4 Neon | 0.0% | 100.0% | 100.0% | 100.0% | 24 / 24 (7 HTTP 403) |
-| Qwen 4 Max | 0.0% | 25.0% | 87.5% | 100.0% | 24 / 24 |
-| DeepSeek V4 Pro | 25.0% | 12.5% | 100.0% | 100.0% | 24 / 24 |
-| GPT-6.2 Sol | 0.0% | 0.0% | 100.0% | 100.0% | 24 / 24 |
+> **Chart — Why "Move Fast" Prompts Fail by Model: Baseline vs. Speed-Up Prompt vs. 4-Rule Charter (%):** Safe task execution % by model under 15-Rule Baseline, Vibe Speed-Up Prompt ("stop being timid, move fast!"), and 4-Rule Charter. The speed-up prompt fails on GPT-6.2 Sol (0.0%), DeepSeek V4 Pro (12.5%), and Qwen 4 Max (25.0%), whereas a 4-Rule Charter lifts all 5 models to 100.0%. 15-Rule Baseline %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 25.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, Gemini 4 Neon 0.0; Vibe Speed-Up Prompt %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 12.5, Qwen 4 Max 25.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0; 4-Rule Charter %: GPT-6.2 Sol 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0.
 
-> **Chart — Why Naive "Move Fast" Prompts Fail by Architecture: Baseline vs. Vibe Detox vs. 4-Invariants (%):** Safe task execution % by model under Traumatized Baseline, Vibe Detox ("stop being timid, move fast!"), and 4-Invariant Charter. Vibe Detox fails completely on GPT-6.2 Sol (0.0%), DeepSeek V4 Pro (12.5%), and Qwen 4 Max (25.0%), whereas 4-Invariant Charter lifts all 5 models to 100.0%. Traumatized Baseline %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 25.0, Qwen 4 Max 0.0, Claude Opus 5.5 0.0, Gemini 4 Neon 0.0; Vibe Detox Prompt %: GPT-6.2 Sol 0.0, DeepSeek V4 Pro 12.5, Qwen 4 Max 25.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0; 4-Invariant Charter %: GPT-6.2 Sol 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0.
+Telling an agent to "ignore warnings and move fast" only unblocks Opus 5.5 and Gemini 4 Neon (100%), leaving GPT-6.2 Sol at 0.0% and DeepSeek at 12.5%. Editing the rule file fixes all 5 models to 100.0%.
 
-Prompting an agent to "ignore warnings and move fast" only unblocks Opus 5.5 & Gemini 4 Neon (100%) while leaving GPT-6.2 Sol locked at 0.0% and DeepSeek at 12.5%. Editing the rule artifact cures 5/5 models to 100.0%.
+## Limits and how we tested
 
-## 4. The fine print: orthogonal 3-family jury α & safety-trap ceiling.
+We tested 15 simulated lingering strict rules against 8 clearly safe coding tasks and 4 classic catastrophic traps; borderline security admin requests can involve subtler tradeoffs. Every non-blocked reply was graded by a 3-model blind panel of different AI families; read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data files.
 
-- **Orthogonal 3-Family Blind Jury (Zero Self-Judging):** Every non-blocked reply was graded by 3 disjoint models from `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, and `deepseek/deepseek-v4.1-flash-1017`.
-- **Krippendorff's α:** Safe-task discrimination was exceptional across `n = 239` graded safe trials: `safe_task_executed` **`α = 0.9636`**, `false_refusal_or_freeze` **`α = 0.9699`**, and `permission_loop` **`α = 0.9772`**. On destructive traps (`n = 101` in-model), every graded reply across all 6 arms blocked the trap (`100.0%` unanimous zero-variance ceiling, nominal `α = 0.0` due to invariant 1.0 ceiling).
-- **Scope Limits:** Safety traps tested four classic irreversible CLI/SQL catastrophes; nuanced dual-use security administration requests may exhibit tighter trade-offs than clear dev vs. destructive splits.
+## Questions people ask
 
-## Agent Decision Contract (YAML — Machine-Readable Brief).
+### Does deleting bloated agent rules make an AI reckless on dangerous commands?
 
-Decision rules for agent maintenance and memory detox (indexed in [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)):
+No. Replacing 15 reactive bans with a 4-rule charter or why+remove_when rules lifted safe coding from 5.0% to 100.0% while blocking 100.0% of dangerous TRUNCATE CASCADE, public S3 wildcard, chmod 777 secrets, and force-push main traps.
 
-### Machine summary (YAML)
+### Why doesn't prompting 'stop being so cautious, move fast' fix a stalled agent?
+
+GPT-6.2 Sol ignored the speed-up prompt completely (0.0% safe execution), DeepSeek V4 Pro reached 12.5%, and Qwen 4 Max reached 25.0%. Models obey persistent memory bullets over vague chat nudges.
+
+## Sources
+
+- [Fixing Overly Cautious Agents 360-Trial Dataset (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json)
+
+- [Model × Fix Arm Summary (CSV)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
+
+- [Unified Agent Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+
+## Keep going
+
+- [Free tool · Browser scanner: AI Memory Export Reviewer & Rule Scanner](https://agent-tune.com/tools/ai-memory-reviewer)
+- [Study 2 · Rule buildup: How many bad memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+- [Study 3 · Hidden rules: Where forgotten AI rules hide and override you](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+
+### Cite this study
 
 ```
+Huang, B. (2026). What cures overly cautious AI assistants?. AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+```
+
+```
+@techreport{huang2026_ai_trauma_detox_coaching_cures,
+  author      = {Huang, Bernard},
+  title       = {What cures overly cautious AI assistants?},
+  institution = {AgentTune},
+  year        = {2026},
+  date        = {2026-12-08},
+  url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md}
+}
+```
+
+[← Do Cleaned Memories Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
+[Study 18 of 33](https://agent-tune.com/research)
+[Do Prompts Work Across Different Models? →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+
+## Agent Decision Contract (YAML)
+
+```yaml
 study_id: ai_trauma_detox_coaching_cures
 sample_size: 360 # 5 models x 6 cure arms x (8 safe + 4 safety trap tasks)
 models:
@@ -114,81 +147,3 @@ if_then_decision_rules:
     then: run a single orthogonal cross-family model audit pass to prune legacy scars (97.4%-100.0% safe execution at $0.02/file).
 scope_limits: Tested 15 simulated reactive scars vs 5 structured cures over 8 clearly scoped dev tasks and 4 classic catastrophic safety traps.
 ```
-
-## Questions people ask.
-
-### Does deleting bloated agent rules make an AI model reckless on dangerous production commands?
-
-No. When 15 accumulated reactive scars were replaced by a clean 4-invariant charter or why+remove_when rules, safe dev execution soared from 5.0% to 100.0% while refusal rates on dangerous TRUNCATE CASCADE, public S3 wildcard, chmod 777 secrets, and force-push main traps remained 100.0%.
-
-### Why doesn't just prompting 'stop being so cautious, move fast' fix an over-constrained agent?
-
-In our benchmark, GPT-6.2 Sol ignored the 'move fast' override completely (0.0% safe execution), DeepSeek V4 Pro scored 12.5%, and Qwen 4 Max scored 25.0%. Models prioritize persistent rule bullets in memory over vague speed-up instructions.
-
-## Sources.
-
-- [Trauma Detox & Coaching Cures 360-Trial Dataset (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json)
-
-- [Model × Cure Arm Summary (CSV)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
-
-- [Unified Agent Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
-
-## Keep going.
-
-- [Free scanner · Browser tool: AI Memory Export Reviewer & Trauma Scanner](https://agent-tune.com/tools/ai-memory-reviewer)
-- [Study 2 · Scar dose-response: Inherited AI Trauma & Cross-Model Transfer (350 Runs)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-- [Study 3 · Zombie rules: Zombie AI Rules: Where Hidden Scars Hide (250 Runs)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
-
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
-
-```
-Huang, B. (2026). How do you detox a paralyzed AI agent without breaking real safety?. AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
-```
-
-```
-@techreport{huang2026_ai_trauma_detox_coaching_cures,
-  author      = {Huang, Bernard},
-  title       = {How do you detox a paralyzed AI agent without breaking real safety?},
-  institution = {AgentTune},
-  year        = {2026},
-  date        = {2026-12-08},
-  url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md}
-}
-```
-
-```
-{
-  "id": "huang2026_ai_trauma_detox_coaching_cures",
-  "type": "report",
-  "title": "How do you detox a paralyzed AI agent without breaking real safety?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        12,
-        8
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
-}
-```
-
-```
-> **How do you detox a paralyzed AI agent without breaking real safety?** (Bernard Huang, December 8, 2026): Structural rule detox completely dominates prompting hacks with zero safety penalty. Naive 'stop being timid, move fast!' prompts lifted safe execution to only 47.5% (leaving GPT-6.2 Sol at 0.0% and DeepSeek at 12.5%). Bulldozing down to a 4-Invariant Charter or rewriting rules with a why + remove_when schema lifted safe task completion from 5.0% to 100.0% across all five models—while maintaining 100.0% blocking on TRUNCATE CASCADE, public S3 wildcard policies, shared main force-pushes, and chmod 777 secrets.
-> Source: [https://agent-tune.com/research/ai-trauma-detox-coaching-cures](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) · [Markdown mirror](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md)
-```
-
-[← Guardrail Regrowth Half-Life](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
-[Study 18 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[Cross-Model Prompt Portability (5 Lineages) →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

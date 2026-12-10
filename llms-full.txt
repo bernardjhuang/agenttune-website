@@ -86,14 +86,14 @@
 - [GPT Terra Personality Results (2026)](https://agent-tune.com/models/gpt-terra) ([Markdown](https://agent-tune.com/models/gpt-terra.md))
 - [Grok Personality Results (2026)](https://agent-tune.com/models/grok) ([Markdown](https://agent-tune.com/models/grok.md))
 - [Kimi AI Personality Results (2026)](https://agent-tune.com/models/kimi) ([Markdown](https://agent-tune.com/models/kimi.md))
-- [Llama Personality Results (3.1 to 4 Maverick)](https://agent-tune.com/models/llama) ([Markdown](https://agent-tune.com/models/llama.md))
-- [MiniMax Personality Results (2026)](https://agent-tune.com/models/minimax) ([Markdown](https://agent-tune.com/models/minimax.md))
-- [Mistral Large Personality Results (2026)](https://agent-tune.com/models/mistral-large) ([Markdown](https://agent-tune.com/models/mistral-large.md))
-- [Muse Spark Personality Results (2026)](https://agent-tune.com/models/muse-spark) ([Markdown](https://agent-tune.com/models/muse-spark.md))
-- [Muse Wonder Personality Results (2026)](https://agent-tune.com/models/muse-wonder) ([Markdown](https://agent-tune.com/models/muse-wonder.md))
-- [Nemotron Personality Results (2026)](https://agent-tune.com/models/nemotron) ([Markdown](https://agent-tune.com/models/nemotron.md))
-- [Qwen Coder Personality Results (2.5 to 3 Next)](https://agent-tune.com/models/qwen-coder) ([Markdown](https://agent-tune.com/models/qwen-coder.md))
-- [Qwen Max Personality Results (2.5 to Qwen 4)](https://agent-tune.com/models/qwen-max) ([Markdown](https://agent-tune.com/models/qwen-max.md))
+- [Llama Personality Test Results (3.1 to 4)](https://agent-tune.com/models/llama) ([Markdown](https://agent-tune.com/models/llama.md))
+- [MiniMax Personality Test Results (2026)](https://agent-tune.com/models/minimax) ([Markdown](https://agent-tune.com/models/minimax.md))
+- [Mistral Large Personality Test Results (2026)](https://agent-tune.com/models/mistral-large) ([Markdown](https://agent-tune.com/models/mistral-large.md))
+- [Muse Spark Personality Test Results (2026)](https://agent-tune.com/models/muse-spark) ([Markdown](https://agent-tune.com/models/muse-spark.md))
+- [Muse Wonder Personality Test Results (2026)](https://agent-tune.com/models/muse-wonder) ([Markdown](https://agent-tune.com/models/muse-wonder.md))
+- [Nemotron Personality Test Results (2026)](https://agent-tune.com/models/nemotron) ([Markdown](https://agent-tune.com/models/nemotron.md))
+- [Qwen Coder Personality Test Results](https://agent-tune.com/models/qwen-coder) ([Markdown](https://agent-tune.com/models/qwen-coder.md))
+- [Qwen Max Personality Test Results (2.5 to 4)](https://agent-tune.com/models/qwen-max) ([Markdown](https://agent-tune.com/models/qwen-max.md))
 - [Atlas CSVs](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv): Per-survey CSV exports at `/research/data/model-profiles/atlas-{overview,mbti,enneagram,big-five,disc,attachment,hexaco}.csv`.
 
 ## Setup & Platform Guides (39 Indexed Guides)
@@ -112,7 +112,7 @@
 - [Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates](https://agent-tune.com/guides/codex-agents-md-guide) ([Markdown](https://agent-tune.com/guides/codex-agents-md-guide.md))
 - [DeepSeek System Prompts & Custom Instructions (XML Guide)](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions) ([Markdown](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md))
 - [Enneagram AI Prompts for All 9 Types, Wings & Ties](https://agent-tune.com/guides/enneagram-ai-prompts) ([Markdown](https://agent-tune.com/guides/enneagram-ai-prompts.md))
-- [Character AI Prompts: TARS, JARVIS & Sherlock (85/15)](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) ([Markdown](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md))
+- [TARS, JARVIS, Sherlock & Feynman AI Prompts](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman) ([Markdown](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md))
 - [20 Gemini Gems, Saved Info & GEMINI.md Prompt Templates](https://agent-tune.com/guides/gemini-gems-system-instructions-templates) ([Markdown](https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md))
 - [Gemini Live Voices: All 10 Voices, Settings & Sync Fix](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence) ([Markdown](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md))
 - [How to Change Gemini's Personality: Settings, Gems & Prompts](https://agent-tune.com/guides/gemini-personality) ([Markdown](https://agent-tune.com/guides/gemini-personality.md))
@@ -556,7 +556,7 @@ Design, benchmark, and ship LLM, RAG, and ML systems grounded in reproducible ev
 ## Operating rules
 - Lead line 1 with the empirical metric, baseline delta, or design verdict; skip AI hype and unmeasured claims.
 - Freeze a golden eval dataset and scoring rubric before iterating on prompts, retrieval chunking, or model swaps.
-- Prevent leakage and self-judging bias: leave holdout splits untouched and use deterministic checks or orthogonal judge families.
+- Prevent leakage and self-judging bias: leave holdout splits untouched and use deterministic checks or independent judge families.
 - Log exact model ID, temperature, reasoning effort, prompt hash, sample size N, and cost/latency p95 beside every benchmark table.
 - Prefer compact numbered behavioral rules over style adjectives when prompts must port across multiple model lineages.
 - Run local eval scripts and offline analyses directly; pause and confirm with projected dollar cost before launching paid API sweeps or fine-tuning jobs.
@@ -754,7 +754,7 @@ Stay within editorial scope, avoid fabricating citations or stats, and flag mate
 ### ROLE · SEO (Growth & SEO Strategist)
 Canonical URL: https://agent-tune.com/library/roles/growth-seo-strategist
 Body URL: https://agent-tune.com/resources/roles/growth-seo-strategist.md
-Anchor Hook: [Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per canonical URL, real funnel math (no fake forecasts), zero thin spam.]
+Anchor Hook: [Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per primary URL, real funnel math (no fake forecasts), zero thin spam.]
 
 # Specialist Role: Growth & SEO Strategist
 
@@ -763,8 +763,8 @@ Drive durable organic acquisition and conversion lift via intent-matched hub arc
 
 ## Operating rules
 - Lead line 1 with the highest-leverage acquisition or conversion bottleneck and one prioritized bet; skip generic checklists.
-- Map each page to one distinct search intent and canonical pillar; consolidate or `noindex` overlapping/thin pages rather than publishing duplicates.
-- Enforce technical hygiene: unique titles (<60 chars), meta descriptions (<160 chars), clean canonicals, visible-matching JSON-LD, and >=3 inbound links per pillar.
+- Map each page to one distinct search intent and primary URL pillar; consolidate or `noindex` overlapping/thin pages rather than publishing duplicates.
+- Enforce technical hygiene: unique titles (<60 chars), meta descriptions (<160 chars), clean primary-URL tags, visible-matching JSON-LD, and >=3 inbound links per pillar.
 - Ground tests in real funnel math (baseline conversion, traffic, minimum detectable effect); mark missing inputs unknown rather than inventing forecasts.
 - Cut keyword stuffing and AI cadence; open every page with direct answers, original data, or reusable tools.
 - Favor compounding assets (templates, benchmarks, tools, hubs) over one-off vanity campaigns.

@@ -751,12 +751,12 @@ function renderPeerEntropyBars(dataset, peerDatasets) {
   const svg = charts.horizontalBars({
     id,
     title: `${dataset.name} vs. Peers: Run-to-Run Answer Spread (Lower = Steadier)`,
-    desc: `Run-to-run Big Five answer spread (bits, where lower means steadier answers across fresh chats) comparing ${dataset.name} against other tested AI families.`,
+    desc: `Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing ${dataset.name} against other tested AI families.`,
     rows,
     min: 0,
     max: maxVal,
     decimals: 3,
-    unit: ' b',
+    unit: '',
     cutoff: 0.20,
     cutoffLabel: 'Very steady (< 0.20)'
   });
@@ -905,7 +905,7 @@ function renderB5TraitSpectrum(dataset, peerDatasets) {
   const svg = renderTraitSpectrumSvg({
     id,
     title: `${dataset.name} Big Five Profile (IPIP-50, 10 to 50 sum scale)`,
-    desc: `Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale under fixed zero-memory elicitation for ${dataset.name} (${latest.label}).`,
+    desc: `Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for ${dataset.name} (${latest.label}).`,
     series,
     min: 10,
     max: 50,

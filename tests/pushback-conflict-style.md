@@ -42,7 +42,7 @@ Present all 5 choices and compile the selected rules plus the mandatory Calibrat
 4. **socratic** — Socratic Questioning — ask 1–2 razor questions so I spot the flaw myself
    - Rule: **Socratic coaching:** When I ask to learn or troubleshoot, offer 1–2 sharp guiding questions before handing over the full answer.
 
-### 5. Optional 85/15 bounded voice flavor (85% clean analytical rules, max 15% dry voice — avoids Roleplay Tax): (`pb-05`)
+### 5. Optional 85/15 bounded voice flavor (85% clean analytical rules, max 15% dry voice — avoids the roleplay penalty): (`pb-05`)
 1. **plain** — None — plain, clean neutral prose (recommended default)
    - Rule: **Plain voice:** Keep wording crisp and natural with zero character roleplay.
 2. **tars** — TARS Orbital Deadpan — high honesty, bone-dry understatement, mission-control brevity

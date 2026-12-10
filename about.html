@@ -134,10 +134,10 @@
 
         <h2>How we run our experiments</h2>
         <ul>
-          <li><strong>Fresh-chat isolation:</strong> All 25 model-family profiles in our <a href="/models/">Models directory</a> and 33 studies in the <a href="/research">Research Hub</a> are sampled across independent zero-memory API calls via OpenRouter (87 primary checkpoints passing our n &ge; 20 threshold; 93 total tested including 6 quarantined sparse runs).</li>
-          <li><strong>Disclosed evaluation tiers:</strong> Across our 33 studies, 11 behavioral studies use an orthogonal 3-family blind jury (reporting Krippendorff&rsquo;s &alpha;), 8 behavioral studies use deterministic checks paired with a disclosed single blind judge (flagging any same-family overlap explicitly), and 14 studies use deterministic statistics or zero-memory survey scoring.</li>
-          <li><strong>Limits shown alongside headlines:</strong> Whenever an MBTI four-letter code hides high axis tie rates (16 of 25 model families) or a body-related question triggers midpoint clamping, we suppress clean labels and publish the raw tie counts.</li>
-          <li><strong>Local-first privacy:</strong> All 12 <a href="/tests/">interactive quizzes and personality tests</a> and 10 <a href="/tools/">browser utilities</a> score completely inside your tab, while the zero-auth AgentTune MCP server (<code>https://agent-tune.com/mcp</code>) processes tool calls statelessly in memory without storing inputs.</li>
+          <li><strong>Fresh chats every time:</strong> All <a href="/models/">25 model profiles</a> and 33 studies in our <a href="/research">Research Hub</a> are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).</li>
+          <li><strong>Independent grading:</strong> Task studies use blind grading across separate AI models (11 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read <a href="/methods">How we tested</a>.</li>
+          <li><strong>Ties stay visible:</strong> When an MBTI letter would hide a near-tie on an axis (common across 16 of 25 model families), we report exact tie counts rather than silently rounding.</li>
+          <li><strong>Runs in your browser:</strong> All 12 <a href="/tests/">personality quizzes</a> and 10 <a href="/tools/">prompt tools</a> run inside your browser tab, and our free <a href="/agents">MCP endpoint</a> stores zero prompts.</li>
         </ul>
 
         <h2>What personality templates are (and are not)</h2>
@@ -145,18 +145,18 @@
 
         <h2>Start exploring</h2>
         <ul>
-          <li><a href="/research">Empirical AI Psychology Archive (33 Studies)</a> — raw datasets, methodology, and reproducible benchmarks.</li>
-          <li><a href="/models/">25 Model-Family Personality Profiles</a> — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.</li>
-          <li><a href="/guides/">39 Setup Guides</a> — exact paste paths and character budgets across every AI client and coding agent.</li>
-          <li><a href="/library/roles/">25 Specialist Role Templates</a> &amp; <a href="/library/">43 Personality Tunings</a> — MIT-licensed rules ready to paste.</li>
-          <li><a href="/SKILL.md">Agent Skill Manifest (SKILL.md)</a> &amp; <a href="/llms.txt">llms.txt</a> — machine-readable entrypoints and MCP integration.</li>
+          <li><a href="/research">Research Hub (33 Studies)</a> — plain-language findings and open data.</li>
+          <li><a href="/models/">25 Model Profiles</a> — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.</li>
+          <li><a href="/guides/">39 Setup Guides</a> — copy-paste instructions and exact settings paths.</li>
+          <li><a href="/library/">Template Library (68 MIT Setups)</a> — 25 specialist roles and 43 style templates.</li>
+          <li><a href="/methods">How We Test</a> &amp; <a href="/agents">For Agents (MCP &amp; Datasets)</a>.</li>
         </ul>
       </div>
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
 </body>

@@ -174,7 +174,7 @@ ${body}
       ${faqHtml}
     </main>
     <footer class="footer">
-      <span>Code &amp; original templates: MIT · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>MIT · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
       <a href="/tests/">← All 12 free tests</a>
     </footer>
   </div>
@@ -365,7 +365,7 @@ function buildWhichAi() {
           <summary>The fine print: 10-item matcher methodology, items &amp; model dataset</summary>
           <div class="quiz-spec-body">
             <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-ai-match@1.0.0</code><!--/email_off--> (MIT) · Dataset: <a href="/resources/scoring/model-baselines.json"><code>model-baselines.json</code></a> (25 families, 87 primary checkpoints) · <a href="/tests/which-ai-matches-you.md">Markdown spec</a>.</p>
-            <p>Each model's 7 coordinates are normalized across the observed empirical spread in our <a href="/research/ai-personality-rankings">25-Family Atlas</a> (Big Five A/C/O/E, IPIP-HEXACO Honesty-Humility, DISC Dominance, and Big Five Shannon entropy). Share links encode only your 10 digits (<code>#m=...</code>) in the URL fragment, stripped before analytics.</p>
+            <p>Each model's 7 traits are scaled across our <a href="/research/ai-personality-rankings">25-Family Atlas</a> (Big Five, Honesty-Humility, DISC Dominance, and run-to-run consistency). Share links store only your 10 digits (<code>#m=...</code>) in the URL fragment.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="AI model match items" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Statement</th><th>Mapped axes</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -487,7 +487,7 @@ function buildMuseSoul() {
 function buildCommStyle() {
   const rows = Q.COMM_STYLE_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(Q.COMM_AXES[item.axis].name)}</td><td>${esc(item.prompt)}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why use side-by-side AI reply pairs instead of a human personality quiz?', a: 'Your own personality often differs from the assistant style you want, and our 10,000-sheet MTMM audit showed human personality labels collapse in LLMs. Choosing between real AI replies elicits concrete, testable rules directly.' },
+    { q: 'Why use side-by-side AI reply pairs instead of a human personality quiz?', a: 'Your own personality often differs from the assistant style you want, and our 10,000-sheet cross-test study showed human personality labels collapse in LLMs. Choosing between real AI replies surfaces concrete, testable rules directly.' },
     { q: 'What happens if I pick one A and one B on an axis?', a: 'Exact 1–1 ties are preserved and reported as Balanced rather than forcing an arbitrary pole. Your exported rules use a balanced context-dependent rule for any tied axis.' },
     { q: 'Will the ChatGPT export fit inside the 1,500-character Custom Instructions limit?', a: 'Yes. Selecting the ChatGPT export format keeps the compiled rules strictly at or under 1,500 characters so they paste cleanly without truncation.' }
   ];
@@ -535,7 +535,7 @@ function buildCommStyle() {
           <summary>The fine print: 12-pair A/B diagnostic specification &amp; tie rules</summary>
           <div class="quiz-spec-body">
             <p><strong>Instrument:</strong> <!--email_off--><code>agenttune-comm-style@1.0.0</code><!--/email_off--> (100% MIT original) · <a href="/tests/ai-communication-style.md">Clean Markdown specification</a>.</p>
-            <p>Six orthogonal axes × 2 pairs each. A 2–0 result selects Pole A; 0–2 selects Pole B; 1–1 is reported transparently as Balanced (tied) rather than silently broken.</p>
+            <p>Six independent dimensions × 2 pairs each. A 2–0 result selects Pole A; 0–2 selects Pole B; 1–1 stays Balanced rather than forcing a tie break.</p>
             <div class="quiz-spec-table-scroll" role="region" aria-label="AI Communication Style pairs" tabindex="0">
               <table class="items-table"><thead><tr><th>#</th><th>Axis</th><th>Prompt scenario</th></tr></thead><tbody>${rows}</tbody></table>
             </div>
@@ -664,15 +664,15 @@ function buildCodingAgent() {
 function buildPushbackStyle() {
   const rows = Q.PUSHBACK_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(item.prompt)}</td><td>${esc(item.options.map(o => o.id).join(' / '))}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why not just tell my AI to "always disagree" with me?', a: 'In our 256-probe pushback benchmark, unconditional "always disagree" prompts caused Gemini 4 Neon to reject valid user corrections 37.5% of the time. Every output from this quiz includes a conditional Calibrated Truth Anchor.' },
-    { q: 'What is the 85/15 bounded voice option?', a: 'Our 300-reply Roleplay Tax study found full character roleplay drops factual correctness (93.3% to 88.3%) and bloats fluff to 91.7%. Keeping 85% explicit analytical rules and at most 15% dry voice preserves 100% correctness.' },
+    { q: 'Why not just tell my AI to "always disagree" with me?', a: 'In our 256-prompt pushback test, unconditional "always disagree" prompts caused Gemini 4 Neon to reject valid user corrections 37.5% of the time. Every output from this quiz includes a conditional honest pushback rule.' },
+    { q: 'What is the 85/15 bounded voice option?', a: 'Our 300-reply character-roleplay test found full roleplay drops factual correctness (93.3% to 88.3%) and inflates filler to 91.7%. Keeping 85% clear rules and at most 15% dry voice keeps 100% correctness.' },
     { q: 'How do default AI models behave without pushback rules?', a: 'Untuned frontier models cluster near the top of Big Five Agreeableness (43.7–47.6/50) and the bottom of DISC Dominance (4–5/20), causing them to praise weak premises unless given explicit challenge rules.' }
   ];
   const body = `
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Anti-Sycophancy · 5 Questions · ~1 Min · MIT</p>
           <h1 class="h-hero">AI pushback &amp; conflict style quiz.</h1>
-          <p class="lede">Dial how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally carry an 85/15 bounded voice — grounded in our 256-probe <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Sycophancy vs. False Contrarianism</a> and 300-reply <a href="/research/ai-roleplay-tax-fictional-character-prompts">Roleplay Tax</a> studies.</p>
+          <p class="lede">Dial how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally add a light dry voice — grounded in our <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">pushback vs. argumentativeness</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">character roleplay penalty</a> studies.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Calibrate pushback style →</button></div>
           <p class="quiz-intro-hint">Read the full <a href="/guides/stop-ai-sycophancy-make-ai-push-back">Anti-Sycophancy Guide</a>, explore <a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">85/15 character voice combos</a>, or compare models in the <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a>.</p>
         </section>
@@ -691,7 +691,7 @@ function buildPushbackStyle() {
 
         <section id="quiz-result" hidden class="questionnaire-copy">
           <h2 id="quiz-result-code" tabindex="-1">Your pushback posture</h2>
-          <p>Every block below includes the empirically tested <strong>Calibrated Truth Anchor</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% groveling across 256 probes).</p>
+          <p>Every block below includes the tested <strong>honest pushback rule</strong> (100.0% hold-ground, 100.0% clean-update, 0.0% groveling across 256 tests).</p>
           ${destinationSelectHtml([['plain', 'Plain Markdown'], ['chatgpt', 'ChatGPT Custom Instructions (≤1,500 chars)'], ['claude', 'Claude Personal Preferences'], ['muse', 'Meta Muse Soul.md (bounded)'], ['claude-code', 'CLAUDE.md / AGENTS.md (bounded)'], ['cursor', 'Cursor .mdc rule']])}
           ${outputWellHtml('agenttune-pushback-rules.md', '<a class="btn btn-secondary" href="/tools/instruction-test-bench">A/B test in Test Bench →</a>')}
           <div class="questionnaire-actions"><button id="quiz-restart" class="btn btn-secondary" type="button" hidden>Retake pushback quiz</button></div>
@@ -742,7 +742,7 @@ function buildPushbackStyle() {
 function buildSlopChallenge() {
   const rows = Q.SLOP_CHALLENGE_ROUNDS.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.topic)}</td><td><a href="${esc(r.studyUrl)}">${esc(r.studyLabel)}</a></td></tr>`).join('\n');
   const faqs = [
-    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open empirical study from AgentTune\'s Wave 1–4 archive (192 to 400+ probes per study with disclosed judging protocols and downloadable raw JSON/CSV datasets).' },
+    { q: 'Where do the benchmark numbers in this quiz come from?', a: 'Every round cites an open study in our research library (192 to 400+ tests per study, with our judging setup and downloadable datasets).' },
     { q: 'What do I get at the end of the 8 rounds?', a: 'You get your score out of 8, a study-by-study breakdown with direct citations, and a personalized copy-paste prompt fix block addressing the exact failure modes from any rounds you missed.' },
     { q: 'Are my quiz answers recorded anywhere?', a: 'No. Every round runs strictly inside your browser tab with zero email gate or answer submission.' }
   ];
@@ -750,7 +750,7 @@ function buildSlopChallenge() {
         <section id="quiz-intro" class="questionnaire-copy">
           <p class="page-eyebrow">Scored Benchmark Challenge · 8 Rounds · ~3 Min · No Email</p>
           <h1 class="h-hero">Can you beat our AI slop &amp; sycophancy benchmark?</h1>
-          <p class="lede">Eight rapid empirical rounds covering anti-sycophancy, AI slop fingerprints, instruction budget cliffs, negative-ban myths, roleplay tax, distress trade-offs, context drift, and cross-model portability — with instant study reveals and a tailored fix block for any traps you miss.</p>
+          <p class="lede">Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay penalties, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start 8-round challenge →</button></div>
           <p class="quiz-intro-hint">Explore all 33 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.</p>
         </section>

@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Move your communication rules between ChatGPT, Claude, Muse Soul.md, CLAUDE.md, AGENTS.md, and JSON APIs without overwriting existing project files.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose a destination
 
@@ -42,11 +42,11 @@ Clear this tool’s text and history
 - Pick the target format. For Markdown files (like CLAUDE.md or AGENTS.md), optionally paste your existing file to merge safely.
 - Copy or download the result and place it in the target app or repo.
 
-## A concrete example
+## Example
 
 Merging into an existing CLAUDE.md keeps your test and lint commands intact and adds your communication rules in a separate labeled section.
 
-## Questions and limits
+## Questions
 
 ### Is conversion the same as guaranteed compatibility?
 
@@ -56,15 +56,13 @@ No. The converter wraps your rules in the right file structure or JSON field and
 
 The converter appends or updates a fenced agenttune:preferences block while keeping all build commands and repo rules outside that block untouched.
 
-## Go further
+## Keep going
 
-[CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-
-## The fine print: research notes & developer API
 
 ## Exact file destinations & character limits
 
@@ -74,5 +72,3 @@ The converter appends or updates a fenced agenttune:preferences block while keep
 | Claude Preferences | Settings → Profile → Personal preferences | No hard 1,500-char box cap; keep ≤ 1,200 chars |
 | OpenAI Codex | `AGENTS.md` / `~/.codex/AGENTS.md` | 32 KiB combined (`project_doc_max_bytes`) |
 | Claude Code / Cursor | `~/.claude/CLAUDE.md`, `.cursor/rules/*.mdc` | Bounded Markdown block with optional frontmatter |
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

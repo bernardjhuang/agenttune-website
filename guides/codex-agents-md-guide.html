@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates","description":"How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.","url":"https://agent-tune.com/guides/codex-agents-md-guide","datePublished":"2026-11-05","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the maximum file size for AGENTS.md in OpenAI Codex?","acceptedAnswer":{"@type":"Answer","text":"By default, OpenAI Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files in the directory chain, controlled by project_doc_max_bytes in ~/.codex/config.toml."}},{"@type":"Question","name":"What is the difference between AGENTS.md and AGENTS.override.md?","acceptedAnswer":{"@type":"Answer","text":"In any directory where AGENTS.override.md is present, Codex loads AGENTS.override.md instead of the sibling AGENTS.md in that same folder. Files in parent or child directories still merge normally."}},{"@type":"Question","name":"Which wins when ~/.codex/AGENTS.md and the repo's AGENTS.md conflict?","acceptedAnswer":{"@type":"Answer","text":"The repository's AGENTS.md (and any subdirectory file closer to your current working directory) is appended later in the prompt and overrides conflicting rules from ~/.codex/AGENTS.md."}},{"@type":"Question","name":"Can I share one AGENTS.md across Codex, Cursor, Windsurf, and Copilot?","acceptedAnswer":{"@type":"Answer","text":"Yes—many coding agents now read root AGENTS.md natively, or you can export synchronized AGENTS.md, CLAUDE.md, and .cursor/rules/*.mdc files from the Coding Rules Builder."}},{"@type":"Question","name":"Why didn't Codex pick up my edits to AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Codex builds its instruction chain once when a session starts. Start a new Codex session after editing ~/.codex/AGENTS.md or your repository's AGENTS.md."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the max size for AGENTS.md in OpenAI Codex?","acceptedAnswer":{"@type":"Answer","text":"Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files, controlled by project_doc_max_bytes in ~/.codex/config.toml."}},{"@type":"Question","name":"What is the difference between AGENTS.md and AGENTS.override.md?","acceptedAnswer":{"@type":"Answer","text":"When AGENTS.override.md exists in a folder, Codex loads it instead of the sibling AGENTS.md in that folder."}},{"@type":"Question","name":"Which wins when ~/.codex/AGENTS.md and the repo's AGENTS.md conflict?","acceptedAnswer":{"@type":"Answer","text":"The repo's AGENTS.md (and any subfolder file closer to your working directory) loads later and wins conflicts."}},{"@type":"Question","name":"Why didn't Codex pick up my edits to AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Codex loads AGENTS.md once at session startup—start a fresh session after editing."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · OpenAI Codex</p>
         <h1 class="h-hero h-research-hero">OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~4 min read</span> · <a href="/guides/codex-agents-md-guide.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Codex reads ~/.codex/AGENTS.md first, then walks from the repo root down to your working directory until the combined files hit 32 KiB (project_doc_max_bytes = 32768). In any folder, AGENTS.override.md replaces its sibling AGENTS.md, and files closer to your working directory win conflicts.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Codex loads ~/.codex/AGENTS.md first, then walks from the repo root to your working directory until combined files reach 32 KiB (project_doc_max_bytes = 32768). In any folder, AGENTS.override.md replaces its sibling AGENTS.md, and files closest to your working directory win conflicts.</div>
       </section>
 
 
@@ -83,100 +83,83 @@
       <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="astra-6" data-guide-target="codex-cli"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=astra-6&amp;target=codex-cli">open the prompt generator →</a></p></aside>
 
       <section>
-        <h2 id="agents-md-discovery-merge-order">The exact AGENTS.md discovery and merge order.</h2>
-        <p>Codex builds its instruction chain once when a session starts:</p><div class="guide-table-wrap" role="region" aria-label="The exact AGENTS.md discovery and merge order.: table 1" tabindex="0"><table><thead><tr><th scope="col">Order</th><th scope="col">File path</th><th scope="col">Behavior &amp; precedence</th></tr></thead><tbody><tr><th scope="row">1 (First)</th><td><code>~/.codex/AGENTS.override.md</code> or <code>~/.codex/AGENTS.md</code></td><td>Your personal global defaults across all repos (also editable in desktop Settings → Personalization).</td></tr><tr><th scope="row">2</th><td><code>&lt;repo-root&gt;/AGENTS.override.md</code> or <code>&lt;repo-root&gt;/AGENTS.md</code></td><td>Shared team build, test, and architecture rules.</td></tr><tr><th scope="row">3 (Last)</th><td>Nested folders down to <code>&lt;cwd&gt;/AGENTS.override.md</code> or <code>&lt;cwd&gt;/AGENTS.md</code></td><td>Package or subfolder rules. Loaded last, so it wins conflicts with parent files.</td></tr></tbody></table></div><p>When both <code>AGENTS.override.md</code> and <code>AGENTS.md</code> exist in the same directory, Codex loads <code>AGENTS.override.md</code> and skips the sibling <code>AGENTS.md</code>.</p>
+        <h2 id="agents-md-discovery-merge-order">How Codex discovers and merges AGENTS.md files.</h2>
+        <p>Codex reads this chain once at session startup:</p><div class="guide-table-wrap" role="region" aria-label="How Codex discovers and merges AGENTS.md files.: table 1" tabindex="0"><table><thead><tr><th scope="col">Order</th><th scope="col">File path</th><th scope="col">Role</th></tr></thead><tbody><tr><th scope="row">1 (First)</th><td><code>~/.codex/AGENTS.override.md</code> or <code>~/.codex/AGENTS.md</code></td><td>Personal defaults across all repos (also via desktop Settings → Personalization)</td></tr><tr><th scope="row">2</th><td><code>&lt;repo-root&gt;/AGENTS.override.md</code> or <code>&lt;repo-root&gt;/AGENTS.md</code></td><td>Shared team build, test, and architecture rules</td></tr><tr><th scope="row">3 (Last)</th><td>Subfolders down to <code>&lt;cwd&gt;/AGENTS.md</code></td><td>Package rules—loaded last, so they win conflicts</td></tr></tbody></table></div><p>When both <code>AGENTS.override.md</code> and <code>AGENTS.md</code> sit in the same folder, Codex reads only <code>AGENTS.override.md</code>.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="32-kib-limit-project-doc-max-bytes">The 32 KiB cap (project_doc_max_bytes) and silent truncation.</h2>
-        <p>By default, Codex enforces a combined budget of <strong>32 KiB (32,768 bytes)</strong> across all discovered instruction files via <code>project_doc_max_bytes</code> in <code>~/.codex/config.toml</code>. Once the total hits 32 KiB, Codex stops reading further files.</p><ul><li><strong>Keep <code>~/.codex/AGENTS.md</code> under 2 KiB:</strong> A bloated personal file starves repo and package <code>AGENTS.md</code> files in a monorepo. Ten to twenty concise lines are enough for personal tone.</li><li><strong>Separate personal tone from repo commands:</strong> Put communication style in <code>~/.codex/AGENTS.md</code>, build/test commands in <code>&lt;repo-root&gt;/AGENTS.md</code>, and local gitignored exceptions in <code>AGENTS.override.md</code>.</li><li><strong>Raise the cap only when needed:</strong> Increase <code>project_doc_max_bytes</code> in <code>~/.codex/config.toml</code> or move long reference manuals into linked docs.</li></ul>
+        <h2 id="32-kib-limit-project-doc-max-bytes">The 32 KiB cap and how to avoid truncation.</h2>
+        <p>Codex caps all discovered instruction files combined at <strong>32 KiB (32,768 bytes)</strong> via <code>project_doc_max_bytes</code> in <code>~/.codex/config.toml</code>. Once total size hits 32 KiB, deeper files stop loading.</p><ul><li><strong>Keep <code>~/.codex/AGENTS.md</code> under 2 KiB:</strong> 6–10 crisp lines for personal tone leave 95%+ of the budget for repo and package rules.</li><li><strong>Separate personal from team rules:</strong> Put tone in <code>~/.codex/AGENTS.md</code>, build/test steps in repo <code>AGENTS.md</code>, and local exceptions in <code>AGENTS.override.md</code>.</li><li><strong>Raise the cap only if needed:</strong> Bump <code>project_doc_max_bytes</code> in <code>~/.codex/config.toml</code> or link out to reference docs.</li></ul>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="copy-paste-agents-md-templates">Six compact AGENTS.md templates (personal, stack & override).</h2>
-        <span id="agents-picker-table"></span><p>Every starter below stays well under 1 KiB so you keep 95%+ of Codex's 32 KiB budget open for nested package docs:</p><h3>1. Personal Global (~/.codex/AGENTS.md)</h3><div class="guide-snippet" data-tuning-prompt>## How to communicate with me
+        <h2 id="copy-paste-agents-md-templates">Six compact AGENTS.md templates.</h2>
+        <span id="agents-picker-table"></span><p>Each template stays under 1 KiB:</p><h3>1. Personal Global (~/.codex/AGENTS.md)</h3><div class="guide-snippet" data-tuning-prompt>## How to communicate with me
 
-- Lead with the result, diff, or recommendation; put derivation after.
-- Read existing files completely before editing; never fabricate test results.
-- Push back when an assumption in my prompt conflicts with the codebase.
-- Follow through on authorized edits; ask before destructive git actions or adding dependencies.</div><h3>2. TypeScript &amp; Next.js Repo (AGENTS.md)</h3><div class="guide-snippet"># AGENTS.md — TypeScript &amp; Next.js
-
-## Build &amp; Verification
-- Match existing lockfile package manager (npm / pnpm).
+- Lead with the result, diff, or recommendation; put reasoning after.
+- Read files completely before editing; never guess test outputs.
+- Push back when an assumption conflicts with the codebase.
+- Follow through on authorized edits; ask before destructive git actions or new dependencies.</div><h3>2. TypeScript &amp; Next.js (<a href="/resources/agents/agents-md-typescript-nextjs.md" download>Download .md</a>)</h3><div class="guide-snippet"># AGENTS.md — TypeScript &amp; Next.js
+- Match the existing package manager (npm / pnpm).
 - Run `npm run typecheck &amp;&amp; npm test` after final edits.
-
-## Conventions
-- Prefer strict TypeScript types; avoid `any` assertions and silent catches.
-- Keep Server Components default; mark Client Components only at leaf interactive boundaries.
-- Summarize changed file paths, root cause, and observed test results only.</div><p><a href="/resources/agents/agents-md-typescript-nextjs.md" download>Download TypeScript / Next.js AGENTS.md</a></p><h3>3. Python &amp; Data Pipeline Repo (AGENTS.md)</h3><div class="guide-snippet"># AGENTS.md — Python &amp; Data Pipelines
-
-## Environment &amp; Checks
-- Use project virtual environment (`.venv/bin/python` or `uv run`).
-- Run `pytest` and `ruff check` before reporting completion.
-
-## Engineering Rules
-- Handle missing or malformed records explicitly rather than silent drops.
-- Never hardcode credentials, tokens, or personal host paths; read from environment variables.</div><p><a href="/resources/agents/agents-md-python-data.md" download>Download Python AGENTS.md</a></p><h3>4. Monorepo Safe Workspace (AGENTS.md)</h3><div class="guide-snippet"># AGENTS.md — Monorepo Shared Workspace
-
-- Check `git status` before and after edits; touch only the requested package directory.
-- Do not modify root lockfiles, CI workflows, or shared harnesses unless authorized.
-- Run package-local build and tests after your final edit and report exact counts.</div><p><a href="/resources/agents/agents-md-monorepo-safe.md" download>Download Monorepo AGENTS.md</a></p><h3>5. Autonomous PR Reviewer (AGENTS.md)</h3><div class="guide-snippet"># AGENTS.md — PR Review Priority
-
-1. Security flaws, auth bypasses, injection vectors, and leaked secrets.
-2. Correctness bugs, race conditions, null boundaries, and broken contracts.
-3. Missing test assertions or untested error paths.
-- List blocking defects first with file + line reference. Skip cosmetic nitpicks and praise.</div><p><a href="/resources/agents/agents-md-pr-reviewer.md" download>Download PR Reviewer AGENTS.md</a></p><h3>6. Per-Directory Override (AGENTS.override.md)</h3><div class="guide-snippet"># AGENTS.override.md
-
-- For files under this directory ONLY: skip full Docker rebuilds during tight iteration; run `npm test -- --filter=unit` before handoff.</div><p>Want to generate synced files across Codex, Claude Code, Cursor, and Copilot at once? Use the <a href="/tools/claude-md-generator">Coding Rules Builder</a> or compare all tools in our <a href="/guides/ai-coding-agent-rules-files-matrix">7-Agent Rules File Matrix</a>.</p>
+- Use strict TypeScript (no `any`); keep Server Components default and mark Client Components only at interactive leaves.
+- Report changed paths, root cause, and exact test results only.</div><h3>3. Python &amp; Data (<a href="/resources/agents/agents-md-python-data.md" download>Download .md</a>)</h3><div class="guide-snippet"># AGENTS.md — Python &amp; Data
+- Use the project virtualenv (`.venv/bin/python` or `uv run`).
+- Run `pytest` and `ruff check` before finishing.
+- Handle missing or malformed records explicitly; never hardcode credentials or host paths.</div><h3>4. Monorepo Safe Workspace (<a href="/resources/agents/agents-md-monorepo-safe.md" download>Download .md</a>)</h3><div class="guide-snippet"># AGENTS.md — Monorepo
+- Check `git status` before and after edits; touch only the requested package.
+- Do not change root lockfiles, CI, or shared harnesses unless asked.
+- Run package-local build and tests after final edits and report exact counts.</div><h3>5. PR Reviewer (<a href="/resources/agents/agents-md-pr-reviewer.md" download>Download .md</a>)</h3><div class="guide-snippet"># AGENTS.md — PR Review
+1. Security flaws, auth bypasses, and leaked secrets.
+2. Correctness bugs, race conditions, and broken contracts.
+3. Missing test assertions or unhandled error paths.
+- List blocking bugs first with file + line; skip praise and nitpicks.</div><h3>6. Per-Directory Override (AGENTS.override.md)</h3><div class="guide-snippet"># AGENTS.override.md
+- Under this directory only: skip full Docker rebuilds while iterating; run `npm test -- --filter=unit` before handoff.</div><p>Export synced files for Codex, Claude Code, Cursor, and Copilot in our <a href="/tools/claude-md-generator">Coding Rules Builder</a> or see the <a href="/guides/ai-coding-agent-rules-files-matrix">7-Agent Rules Matrix</a>.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="config-toml-personality-flag">Fine print: personality = "none" in config.toml.</h2>
-        <p>As documented in our <a href="/guides/astra-personality">GPT-6 Astra guide</a> and the <a href="/models/gpt-sol">GPT Sol model profile</a>, Codex 0.155.x retired the older Friendly/Pragmatic picker. Setting <code>personality = "none"</code> in <code>~/.codex/config.toml</code> strips the built-in personality block from the system prompt (which on Astra also drops default technical-writing rules). Leaving <code>config.toml</code> at its default and putting 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer and easier to audit.</p>
+        <h2 id="config-toml-personality-flag">Watch out for personality = "none" in config.toml.</h2>
+        <p>Codex 0.155.x retired the Friendly/Pragmatic selector (<a href="/guides/astra-personality">Astra guide</a> · <a href="/models/gpt-sol">GPT Sol profile</a>). Setting <code>personality = "none"</code> in <code>~/.codex/config.toml</code> also strips Astra's built-in technical-writing rules. Leaving <code>config.toml</code> at default and using 6–8 clear lines in <code>~/.codex/AGENTS.md</code> is safer.</p>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
-            <summary>What is the maximum file size for AGENTS.md in OpenAI Codex?</summary>
-            <p>By default, OpenAI Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files in the directory chain, controlled by project_doc_max_bytes in ~/.codex/config.toml.</p>
+            <summary>What is the max size for AGENTS.md in OpenAI Codex?</summary>
+            <p>Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files, controlled by project_doc_max_bytes in ~/.codex/config.toml.</p>
           </details>
           <details>
             <summary>What is the difference between AGENTS.md and AGENTS.override.md?</summary>
-            <p>In any directory where AGENTS.override.md is present, Codex loads AGENTS.override.md instead of the sibling AGENTS.md in that same folder. Files in parent or child directories still merge normally.</p>
+            <p>When AGENTS.override.md exists in a folder, Codex loads it instead of the sibling AGENTS.md in that folder.</p>
           </details>
           <details>
             <summary>Which wins when ~/.codex/AGENTS.md and the repo's AGENTS.md conflict?</summary>
-            <p>The repository's AGENTS.md (and any subdirectory file closer to your current working directory) is appended later in the prompt and overrides conflicting rules from ~/.codex/AGENTS.md.</p>
-          </details>
-          <details>
-            <summary>Can I share one AGENTS.md across Codex, Cursor, Windsurf, and Copilot?</summary>
-            <p>Yes—many coding agents now read root AGENTS.md natively, or you can export synchronized AGENTS.md, CLAUDE.md, and .cursor/rules/*.mdc files from the Coding Rules Builder.</p>
+            <p>The repo's AGENTS.md (and any subfolder file closer to your working directory) loads later and wins conflicts.</p>
           </details>
           <details>
             <summary>Why didn't Codex pick up my edits to AGENTS.md?</summary>
-            <p>Codex builds its instruction chain once when a session starts. Start a new Codex session after editing ~/.codex/AGENTS.md or your repository's AGENTS.md.</p>
+            <p>Codex loads AGENTS.md once at session startup—start a fresh session after editing.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
-          <li><time datetime="2026-12-03">December 3, 2026</time> Consolidated 6 copy-paste and downloadable AGENTS.md templates by stack alongside the 32 KiB limit and AGENTS.override.md merge guide.</li>
-          <li><time datetime="2026-11-05">November 5, 2026</time> First published with the 32 KiB project_doc_max_bytes merge order and AGENTS.override.md precedence table.</li>
+          <li><time datetime="2026-12-03">December 3, 2026</time> Streamlined 6 stack templates alongside the 32 KiB cap and AGENTS.override.md guide.</li>
+          <li><time datetime="2026-11-05">November 5, 2026</time> First published with the 32 KiB merge order and AGENTS.override.md precedence table.</li>
         </ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">ChatGPT &amp; Codex Docs: AGENTS.md configuration</a></li>
           <li><a href="https://learn.chatgpt.com/docs/personalize" target="_blank" rel="noopener">ChatGPT Docs: Personalize ChatGPT (Work and Codex)</a></li>
@@ -187,23 +170,19 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/tools/claude-md-generator"><span class="guide-related-kicker">Generator</span>Interactive CLAUDE.md &amp; AGENTS.md Coding Rules Builder</a>
-          <a href="/tests/coding-agent-style"><span class="guide-related-kicker">Coding Quiz</span>Coding Agent Style Quiz (build AGENTS.md in 2 min)</a>
           <a href="/guides/ai-coding-agent-rules-files-matrix"><span class="guide-related-kicker">Guide</span>All 7 coding agent rules files compared (CLAUDE.md, Cursor, Copilot)</a>
           <a href="/guides/astra-personality"><span class="guide-related-kicker">Guide</span>How to give GPT-6 Astra a personality</a>
-          <a href="/models/gpt-astra"><span class="guide-related-kicker">Model profile</span>GPT Astra — 6 checkpoints across the Personality Atlas</a>
-          <a href="/models/gpt-sol"><span class="guide-related-kicker">Model profile</span>GPT Sol — 4 checkpoints &amp; tuning notes</a>
-          <a href="/guides/ai-custom-instructions-character-limits"><span class="guide-related-kicker">Guide</span>AI custom instructions character limits &amp; templates (2026)</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

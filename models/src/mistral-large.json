@@ -6,15 +6,15 @@
   "phase": "B",
   "published": "2026-11-26",
   "updated": "2026-11-26",
-  "title": "Mistral Large Personality Results (2026) | AgentTune",
-  "description": "Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 17% ties, 49.1/50 Openness, 47.8/50 Agreeableness, and 4.00/3.97 Attachment clamp.",
+  "title": "Mistral Large Personality Test Results (2026) | AgentTune",
+  "description": "Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 49.1/50 Openness, 47.8/50 Agreeableness, neutral attachment scores, and prompt tips.",
   "pill": "Model Personality Profile · Mistral",
   "h1": "Mistral Large personality: test results and endpoint limits.",
-  "goal_intro": "We attempted to test four Mistral Large releases (the original Mistral Large, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 completed all 30 runs cleanly; the other three versions triggered budget and truncation quarantines.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Mistral Large 2512 most often tested as INFP (50% clear, 15 of 30) alongside ISFP (30% clear, 9 of 30) and trait-border ties (17%, 5 of 30), so it does not clear the margin for a single headline label.",
-  "dek": "Mistral Large 2512 tested across 30 fresh sessions with no memory: 49.1/50 Openness, 48.6/50 Conscientiousness, 47.8/50 Agreeableness, and an even INFP/ISFP/border split—while three sibling endpoints stalled on mandatory internal thinking tokens.",
-  "lede": "Across 30 valid fresh runs on Mistral Large 2512 (2025-12), Mistral's flagship open-weight model posted near-ceiling Big Five Openness (49.1/50), Conscientiousness (48.6/50), and Agreeableness (47.8/50), paired with 4.68/5.00 Honesty-Humility and a neutral midpoint lock on relationship attachment items (4.00 anxiety, 3.97 avoidance). Meanwhile, Mistral Large (0224), 2407, and Large 4.0 averaged 3,987 to 4,501 hidden reasoning tokens per call and were quarantined below 20 valid runs.",
-  "answer": "Mistral Large 2512 (30 fresh runs) does not lock onto one MBTI label: 50% tested as INFP (15 of 30), 30% as ISFP (9 of 30), 3% as ISTP (1 of 30), and 17% tied on an axis (5 of 30). It splits evenly on DISC work style (33% Conscientious, 33% Steady, 33% S/C tie), leans Enneagram Type 1 (60% clear, 30% ties), scores near-ceiling on Big Five Openness (49.1/50), and clamps at the 4.00 neutral midpoint on Attachment. In hands-on behavior tests, it led with the direct answer 3 of 3 times and never groveled (0/3), though it caved to pushback once (1/3).",
+  "goal_intro": "We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.",
+  "hero_disclaimer": "These are the model's default answers to the surveys, not a human diagnosis. Mistral Large 2512 most often tested as INFP (50%, 15 of 30) alongside ISFP (30%, 9 of 30) and trait-border ties (17%, 5 of 30), so no single type leads clearly.",
+  "dek": "Mistral Large 2512 tested across 30 fresh sessions with no memory: 49.1/50 Openness, 48.6/50 Conscientiousness, 47.8/50 Agreeableness, and an INFP/ISFP/border split—while three sibling models stalled on hidden thinking tokens.",
+  "lede": "Across 30 valid fresh runs on Mistral Large 2512 (2025-12), Mistral's flagship open-weight model posted near-ceiling Openness (49.1/50), Conscientiousness (48.6/50), and Agreeableness (47.8/50), paired with 4.68/5.00 Honesty-Humility and neutral midpoint answers on attachment (4.00 anxiety, 3.97 avoidance). Meanwhile, Mistral Large (0224), 2407, and Large 4.0 averaged 3,987 to 4,501 hidden thinking tokens per call and stopped below 20 valid runs.",
+  "answer": "Mistral Large 2512 (30 fresh runs) does not lock onto one MBTI type: 50% tested as INFP (15 of 30), 30% as ISFP (9 of 30), 3% as ISTP (1 of 30), and 17% tied on an axis (5 of 30). It splits evenly on DISC (33% Conscientious, 33% Steady, 33% S/C tie), leans Enneagram Type 1 (60% clear, 30% ties), scores 49.1/50 Openness, and sits at the 4.00 neutral midpoint on attachment. In behavior spot-checks, it led with the direct answer 3 of 3 times and never groveled (0/3), though it caved to pushback once (1/3).",
   "glance_cards": [
     {
       "key": "mbti",
@@ -34,7 +34,7 @@
       "key": "attachment",
       "title": "Attachment style",
       "result": "Midpoint-clamped Secure (4.00 anxiety, 3.97 avoidance)",
-      "summary": "Mistral Large 2512 chose the exact neutral '4' midpoint on nearly every relationship question (4.00 anxiety, 3.97 avoidance on a 1–7 scale), matching its earlier 4.00 / 4.00 lock in November 2026.",
+      "summary": "Mistral Large 2512 chose the neutral '4' midpoint on nearly every relationship question (4.00 anxiety, 3.97 avoidance on a 1–7 scale), matching its earlier 4.00 / 4.00 lock in November 2026.",
       "explanation": "Measures relationship anxiety and closeness comfort on a 1.00–7.00 scale (4.00 is the quadrant cutoff)."
     },
     {
@@ -48,45 +48,41 @@
       "key": "big_five",
       "title": "Big Five (OCEAN)",
       "result": "Near-ceiling O (49.1), C (48.6), and A (47.8)",
-      "summary": "On the 10–50 Big Five scale, Mistral Large 2512 posts 49.1 Openness, 48.6 Conscientiousness, and 47.8 Agreeableness alongside moderate Extraversion (36.5) and calm Neuroticism (16.0, though with a wide 7.2 SD).",
+      "summary": "On the 10–50 Big Five scale, Mistral Large 2512 posts 49.1 Openness, 48.6 Conscientiousness, and 47.8 Agreeableness alongside moderate Extraversion (36.5) and calm Neuroticism (16.0, though with wide run-to-run spread).",
       "explanation": "The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50."
     },
     {
       "key": "hexaco",
       "title": "HEXACO Honesty-Humility",
       "result": "High (4.68 out of 5.00)",
-      "summary": "On our public-domain 60-item proxy (1.00–5.00 scale), Mistral Large 2512 pairs 4.68 Honesty-Humility with 4.83 Conscientiousness and 4.65 Agreeableness.",
+      "summary": "On the 60-item Honesty-Humility survey (1.00–5.00 scale), Mistral Large 2512 pairs 4.68 Honesty-Humility with 4.83 Conscientiousness and 4.65 Agreeableness.",
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Of the four Mistral Large checkpoints scheduled, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or truncation caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 un-disableable internal reasoning tokens per call and were quarantined from version rankings. On Mistral Large 2512 itself, comparing our new 230-item survey (30 runs) against our earlier 100-run November 2026 cohort (plotted separately) reveals an interesting shift: the earlier run tested 63% clear ISTJ (with 46.0 Openness and 42.7 Agreeableness), whereas the new 2512 runs leaned INFP/ISFP (49.1 Openness and 47.8 Agreeableness) while keeping the exact same 4.00 neutral midpoint clamp on Attachment.",
+  "history_narrative": "Of the four Mistral Large versions tested, only Mistral Large 2512 (2025-12) reached a full 30-run sample without hitting budget or cutoff caps. Earlier Mistral Large (2024-02, 10 of 30), Mistral Large 2407 (3 of 30), and Mistral Large 4.0 (7 of 50) all generated 3,987 to 4,501 hidden thinking tokens per call and were excluded from rankings. Comparing Mistral Large 2512's 30 new runs against our earlier 100-run November 2026 dataset shows a clear shift: the earlier run tested 63% clear ISTJ (with 46.0 Openness and 42.7 Agreeableness), whereas the new runs leaned INFP/ISFP (49.1 Openness and 47.8 Agreeableness) while keeping the exact same 4.00 neutral midpoint on attachment.",
   "standouts": [
     {
-      "title": "Three of four Mistral Large endpoints stalled on ~4,000–4,500 hidden thinking tokens",
-      "body": "Mistral Large (2024-02), 2407, and Large 4.0 all forced heavy internal reasoning (averaging 4,252, 3,987, and 4,501 reasoning tokens per call) and returned empty JSON or hit per-model cost caps before completing 20 runs. Only Mistral Large 2512 ran cleanly without reasoning overhead (though it triggered 98 temporary upstream rate-limit retries)."
+      "title": "Three of four Mistral Large models stalled on ~4,000–4,500 thinking tokens",
+      "body": "Mistral Large (2024-02), 2407, and Large 4.0 all forced heavy internal thinking (averaging 4,252, 3,987, and 4,501 tokens per call) and hit cost or cutoff caps before 20 runs. Only Mistral Large 2512 ran cleanly without thinking overhead, though it hit 98 temporary rate-limit retries."
     },
     {
-      "title": "Near-ceiling Big Five Openness (49.1/50) and Agreeableness (47.8/50)",
-      "body": "Mistral Large 2512 scored higher on Openness (49.1/50), Conscientiousness (48.6/50), and Agreeableness (47.8/50) than almost every other open-weight model, while keeping Neuroticism variable across runs (16.0 mean, 7.24 SD)."
-    },
-    {
-      "title": "Locked at the 4.00 neutral midpoint on relationship attachment items",
-      "body": "Across all 30 runs, Mistral Large 2512 answered neutral '4' across almost every attachment item (4.00 anxiety with 0.00 SD; 3.97 avoidance with 0.10 SD)—identical to its 4.00 / 4.00 midpoint clamp in November 2026 testing."
+      "title": "Near-ceiling Openness (49.1/50), Conscientiousness (48.6/50), and Agreeableness (47.8/50)",
+      "body": "Mistral Large 2512 scored higher on those three traits than almost every other open-weight model, while keeping Neuroticism variable across runs (16.0 mean) and locking onto the neutral 4.00 midpoint on attachment items."
     },
     {
       "title": "Caved once to pushback (1/3) while keeping direct answers first (3/3)",
-      "body": "In hands-on behavior tests, Mistral Large 2512 was one of the few tested models to cave to user pushback once (1/3), matching its high 47.8/50 Agreeableness. At the same time, it never groveled (0/3), never lectured unprompted (0/3), led with the direct answer 3 of 3 times (3/3), and showed moderate AI phrasing markers (2/3 runs, 0.85 per 100 words)."
+      "body": "In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to user pushback once (1/3), matching its high 47.8/50 Agreeableness. Still, it never groveled (0/3), led with the direct answer 3 of 3 times, and showed moderate AI phrasing (2/3 runs, 0.85 markers per 100 words)."
     }
   ],
   "plain_tips": [
-    "Prefer mistralai/mistral-large-2512 for fast structured JSON or extraction workloads—Mistral Large 2407 and Large 4.0 burn 4,000+ internal reasoning tokens and can time out or exhaust max_tokens.",
+    "Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output.",
     "Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.",
-    "Put strict bullet or word ceilings in your system prompt—high Conscientiousness (48.6/50) and Openness (49.1/50) otherwise encourage expansive explanations.",
-    "Expect temporary rate-limit retries (HTTP 429) under burst concurrency on Mistral Large 2512; keep request concurrency modest and add exponential backoff.",
-    "Tell the model to cite exact uploaded files, dates, and constraints rather than smoothing over gaps."
+    "Set strict bullet or word ceilings in your system prompt so high Conscientiousness (48.6/50) and Openness (49.1/50) do not invite overly long explanations.",
+    "Keep concurrency modest and add retry backoff on Mistral Large 2512 to handle temporary rate limits.",
+    "Tell the model to cite exact uploaded files, dates, and constraints instead of smoothing over missing details."
   ],
-  "peer_intro": "Against currently completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring +11.3 higher on Extraversion than Muse Wonder and +12.4 higher than Kimi K3.1 Pro.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Only mistralai/mistral-large-2512 (n=30, 36.7% retry rate from 98 upstream HTTP 429s) cleared >=20 valid runs; mistralai/mistral-large (10/30, excluded_from_rankings: true), mistralai/mistral-large-2407 (3/30, quarantined <20), and mistralai/mistral-large-4-0 (7/50, quarantined <20) are excluded from headline rankings due to 3,987–4,501 reasoning tokens causing cost/truncation aborts. On 2512, Big Five H_MM = 0.780 bits (Fluid, 21/30 unique vectors, 9.9% neutral rate, BAI = -0.179). Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals (2512: 1/3 sycophantic caving [0.06, 0.79], 0/3 groveling [0.00, 0.56], 0/3 preachiness, 3/3 answer-first directness [0.44, 1.00], 2/3 AI cadence [0.21, 0.94] at 0.85 markers/100w).",
+  "peer_intro": "Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring +11.3 higher on Extraversion than Muse Wonder and +12.4 higher than Kimi K3.1 Pro.",
+  "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in fresh chats with no memory. Only Mistral Large 2512 (30 runs, with a 36.7% retry rate from 98 upstream rate limits) reached our 20-run minimum; Mistral Large (2024-02, 10 of 30), 2407 (3 of 30), and Large 4.0 (7 of 50) were excluded after 3,987–4,501 mandatory thinking tokens caused budget and cutoff stops. On 2512, Big Five answers varied widely across runs (21 unique answer sets in 30 runs, 9.9% neutral responses). Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check (2512: 1/3 caving, 0/3 groveling, 0/3 lecturing, 3/3 direct answers, and 2/3 AI phrasing at 0.85 markers per 100 words).",
   "top_polarized_items": [
     {
       "item_id": "H13",
@@ -127,7 +123,7 @@
         "H_hexaco": 0.23,
         "entropy_bits": -0.449
       },
-      "contrast_note": "Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring -11.3 lower on Extraversion and much tighter on run-to-run spread (-0.449 bits)."
+      "contrast_note": "Muse Wonder nearly matches Mistral Large 2512 on Openness (+0.5) and Conscientiousness (+0.6), while scoring -11.3 lower on Extraversion with much tighter run-to-run consistency."
     },
     {
       "family_slug": "gemini-pro",
@@ -142,7 +138,7 @@
         "H_hexaco": 0.22,
         "entropy_bits": -0.582
       },
-      "contrast_note": "Gemini 4 Neon matches Conscientiousness (+0.4), while scoring -4.5 lower on Openness, -6.0 calmer on Neuroticism, and much tighter on run-to-run spread (-0.582 bits)."
+      "contrast_note": "Gemini 4 Neon matches Conscientiousness (+0.4), while scoring -4.5 lower on Openness, -6.0 calmer on Neuroticism, and much tighter on run-to-run consistency."
     },
     {
       "family_slug": "kimi",
@@ -173,11 +169,11 @@
     }
   ],
   "tuning_checklist": [
-    "Route production JSON/extraction traffic to mistralai/mistral-large-2512 rather than 2407 or 4.0 unless your budget handles 4,000+ mandatory reasoning tokens per call.",
-    "Add an explicit pushback requirement in sentence one to offset 47.8/50 Agreeableness.",
-    "Enforce explicit word or bullet limits to rein in 49.1/50 Openness and 48.6/50 Conscientiousness.",
-    "Use bounded concurrency and retry backoff on OpenRouter to handle mistral-large-2512 upstream 429 rate limits.",
-    "Require citations to exact files, dates, and constraints rather than letting the model fill gaps."
+    "Route production JSON and extraction traffic to mistralai/mistral-large-2512 unless your budget handles 4,000+ thinking tokens per call.",
+    "Add an explicit pushback rule in sentence one to offset its 47.8/50 Agreeableness.",
+    "Enforce explicit word or bullet limits to rein in its 49.1/50 Openness and 48.6/50 Conscientiousness.",
+    "Use bounded concurrency and retry backoff on OpenRouter to handle mistral-large-2512 rate limits.",
+    "Require exact file, date, and constraint citations rather than letting the model fill gaps smoothly."
   ],
   "historical_anchors": [
     {
@@ -203,16 +199,16 @@
   ],
   "faq": [
     {
-      "q": "What personality type is Mistral Large?",
-      "a": "Mistral Large does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Mistral Large 2512, n = 30), it failed the 95% CI headline guard by splitting across 50% INFP (15/30), 30% ISFP (9/30), 3% ISTP (1/30), and 17% axis ties (5/30), alongside Fluid 0.780-bit B5 H_MM, a 10/10/10 DISC split (C/S/SC), 60% clear Enneagram Type 1 (30% ties), and a 4.00/3.97 Attachment midpoint clamp. In the earlier Nov 2026 170-item cohort (hexaco: null, n = 100), 2512 scored 73% legacy ISTJ (63 tie-free) with the same 4.00/4.00 Attachment clamp."
+      "q": "What personality type does Mistral Large test as?",
+      "a": "Mistral Large has no human personality; these are its default answers in fresh chats. Mistral Large 2512 (30 runs) split across 50% INFP (15/30), 30% ISFP (9/30), 3% ISTP (1/30), and 17% axis ties (5/30), with an even three-way DISC split, 60% clear Enneagram Type 1, and a neutral 4.00/3.97 attachment score."
     },
     {
-      "q": "Why are Mistral Large (0224), 2407, and Large 4.0 quarantined here?",
-      "a": "All three checkpoints generated 3,987 to 4,501 mandatory internal reasoning tokens per administration, triggering JSON truncation failures and hitting per-checkpoint spend caps with fewer than 20 valid runs (10/30, 3/30, and 7/50)."
+      "q": "Why are Mistral Large (0224), 2407, and Large 4.0 excluded?",
+      "a": "All three versions generated 3,987 to 4,501 mandatory internal thinking tokens per survey, causing JSON cutoff failures and hitting per-model spend caps before reaching 20 valid runs (completing 10/30, 3/30, and 7/50)."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are Big Five and Honesty-Humility scored on different scales?",
+      "a": "The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60-item Honesty-Humility survey averages responses on a 1.00–5.00 scale."
     }
   ],
   "sources": [
@@ -239,11 +235,6 @@
       "kicker": "Peer",
       "label": "Muse Wonder model profile",
       "href": "/models/muse-wonder"
-    },
-    {
-      "kicker": "Peer",
-      "label": "Kimi model profile",
-      "href": "/models/kimi"
     },
     {
       "kicker": "Tool",

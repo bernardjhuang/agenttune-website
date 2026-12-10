@@ -8977,3 +8977,13 @@ select::picker-icon {
 @media (max-width: 720px) {
   .ab-choice-grid { grid-template-columns: 1fr; }
 }
+
+/* Readability & breathing-room polish */
+.guide-prose, .about-body { max-width: 66ch; }
+.guide-prose p, .guide-prose li { line-height: 1.68; }
+.guide-prose h2 { margin-top: 2.5rem; margin-bottom: 0.9rem; }
+.guide-prose h3 { margin-top: 1.8rem; margin-bottom: 0.6rem; }
+.guide-tldr { line-height: 1.66; }
+.hp2-finding-row { padding: 14px 0; }
+.hp2-sec { margin-top: 3rem; }
+

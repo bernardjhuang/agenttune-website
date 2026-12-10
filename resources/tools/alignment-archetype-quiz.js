@@ -135,7 +135,7 @@
     };
     var hexaco = (state.pushback === 'competing' || state.pushback === 'neutral') ? 'High Honesty-Humility · Low Flattery' : 'Balanced Honesty · Cooperative';
     var whimsyNote = Number(state.whimsy) > 20
-      ? 'Note: Keeping voice flavor <= 15-20% preserves format & correctness best based on our 300-reply Roleplay Tax study.'
+      ? 'Note: Keeping voice flavor <= 15-20% preserves format & correctness best based on our 300-reply character-roleplay study.'
       : 'Calibrated 85/15 Zone: Keeps 95-100% accuracy while giving replies unmistakable personality.';
 
     var arch = ARCHETYPES[alignment];
@@ -268,7 +268,7 @@
 
     var rangeBox = el('div', 'at-range-box');
     var rangeHead = el('div', 'at-range-header');
-    var rLbl = el('label', null, 'Character / Whimsy Intensity Dial (Roleplay Tax Budget)');
+    var rLbl = el('label', null, 'Character / Whimsy Intensity Dial (max 15% recommended)');
     rLbl.setAttribute('for', 'aq-whimsy-slider');
     var rVal = el('span', 'at-range-value', '15% Voice / 85% Execution');
     rangeHead.appendChild(rLbl);

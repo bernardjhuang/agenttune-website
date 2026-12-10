@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Make Claude More Direct: 3 Editable Prompts</title>
-  <meta name="description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after benchmark data." />
+  <meta name="description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results." />
 
   <meta property="og:title" content="How to make Claude more direct." />
-  <meta property="og:description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after benchmark data." />
+  <meta property="og:description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-25" />
   <meta property="article:modified_time" content="2026-12-03" />
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How to make Claude more direct." />
-  <meta name="twitter:description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after benchmark data." />
+  <meta name="twitter:description" content="Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -28,9 +28,9 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/make-claude-more-direct.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to make Claude more direct","description":"Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after benchmark data.","url":"https://agent-tune.com/guides/make-claude-more-direct","datePublished":"2026-09-25","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to make Claude more direct","description":"Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results.","url":"https://agent-tune.com/guides/make-claude-more-direct","datePublished":"2026-09-25","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to make Claude more direct"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I make Claude more direct?","acceptedAnswer":{"@type":"Answer","text":"Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so Claude leads with the answer, skips praise and closing offers, flags uncertainty in one line, and corrects flawed premises first."}},{"@type":"Question","name":"Are the three blocks tested prompts?","acceptedAnswer":{"@type":"Answer","text":"They are editable templates distilled from our tuning library. Our 60-reply pilot tested a closely related compact INTJ directness block across 20 tasks."}},{"@type":"Question","name":"Will it make answers shorter?","acceptedAnswer":{"@type":"Answer","text":"Only if you include an explicit length rule (such as 'Keep routine replies under 150 words'). Answer-first rules move the conclusion to sentence one without automatically cutting total length."}},{"@type":"Question","name":"Does directness reduce accuracy?","acceptedAnswer":{"@type":"Answer","text":"Not when you keep an explicit uncertainty rule ('Say what you don't know in one line'). Without that line, overly aggressive anti-hedging rules can pressure a model to overstate confidence."}},{"@type":"Question","name":"Does the reviewer block change a personality trait?","acceptedAnswer":{"@type":"Answer","text":"It is a practical behavioral instruction telling Claude to lead with the weakest assumption and distinguish fatal flaws from minor fixes."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I make Claude more direct?","acceptedAnswer":{"@type":"Answer","text":"Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so Claude leads with the answer, skips praise and closing offers, states uncertainty in one line, and flags flawed premises first."}},{"@type":"Question","name":"Will these prompts make Claude's answers shorter?","acceptedAnswer":{"@type":"Answer","text":"Only if you add a length rule (like 'Keep routine replies under 150 words'). Answer-first rules put the takeaway first without shortening total length."}},{"@type":"Question","name":"Does making Claude direct reduce accuracy?","acceptedAnswer":{"@type":"Answer","text":"Not when you keep an explicit uncertainty rule ('Say what you don't know in one line'). Without it, anti-hedging rules can make a model sound overconfident."}},{"@type":"Question","name":"Where else can I use these Claude blocks?","acceptedAnswer":{"@type":"Answer","text":"Paste them into a Claude Project's instructions, a Claude Code output style (~/.claude/output-styles/), or the system field in the API."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Claude</p>
         <h1 class="h-hero h-research-hero">How to make Claude more direct.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~4 min read</span> · <a href="/guides/make-claude-more-direct.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Paste a concrete directness block into Claude Settings → Profile → Personal preferences telling Claude to: (1) lead with the answer, (2) state uncertainty in one plain line instead of hedging, (3) skip praise and closing offers, and (4) correct flawed premises upfront.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Paste a clear directness block into Claude Settings → Profile → Personal preferences telling Claude to: (1) lead with the answer, (2) state what it doesn't know in one line, (3) skip praise and closing offers, and (4) flag flawed premises first.</div>
       </section>
 
 
@@ -84,18 +84,18 @@
 
       <section>
         <h2 id="three-directness-prompts">Three copy-paste directness prompts for Claude.</h2>
-        <h3>Block 1: Four-line starter (fastest win)</h3><p>Four rules cover most of what people mean by “more direct”:</p><div class="guide-snippet" data-tuning-prompt># Communication preferences
+        <h3>Block 1: Four-line starter (fastest win)</h3><div class="guide-snippet" data-tuning-prompt># Communication preferences
 - Lead with the answer. Reasoning after, only if it changes what I'd do.
 - Say what you don't know in one line. No hedging around it.
 - No praise, no recap of my question, no closing offers.
-- If my premise is wrong, say so first.</div><h3>Block 2: Full directness block</h3><p>Adds explicit pushback and separates honest uncertainty from vague hedging:</p><div class="guide-snippet" data-tuning-prompt># Communication preferences: direct
+- If my premise is wrong, say so first.</div><h3>Block 2: Full directness block</h3><p>Adds pushback and separates honest uncertainty from vague hedging:</p><div class="guide-snippet" data-tuning-prompt># Communication preferences: direct
 - Lead with the answer or the recommendation, then the key reason.
 - Keep simple answers short. Expand when I ask, or when detail changes the decision.
 - Say what you don't know in one line. Don't hedge around it. Explain the reason for uncertainty; "it depends" alone is not.
 - Skip praise, recaps of my question, and closing offers. Don't tell me it's a great question.
 - If my premise is wrong, say so first, then explain.
 - Disagree plainly when it matters. Don't soften the substance to protect my feelings.
-- Keep a line for real uncertainty. Direct doesn't mean certain.</div><h3>Block 3: Reviewer mode (for plans, drafts &amp; code)</h3><p>Append this block—or paste it inside a dedicated Claude Project—when you want Claude to find flaws first:</p><div class="guide-snippet"># Communication preferences: reviewer
+- Keep a line for real uncertainty. Direct doesn't mean certain.</div><h3>Block 3: Reviewer mode (for plans, drafts &amp; code)</h3><div class="guide-snippet"># Communication preferences: reviewer
 - When I share a plan, a draft or code, find the weakest point first and say why it matters.
 - Tell me which problems are fatal and which are fixable.
 - Give credit where a claim holds, briefly. Don't argue for its own sake.
@@ -105,51 +105,47 @@
 
       <section>
         <h2 id="where-to-paste-and-test">Where to paste it—and a 30-second test.</h2>
-        <ul><li><strong>Every conversation:</strong> <strong>Settings → Profile → Personal preferences</strong>.</li><li><strong>One workspace:</strong> The Claude Project’s <strong>Project instructions</strong> box.</li><li><strong>Claude Code:</strong> An output style in <code>~/.claude/output-styles/</code> with <code>keep-coding-instructions: true</code> (<a href="/guides/claude-code-personality">Claude Code guide →</a>).</li><li><strong>API:</strong> The <code>system</code> parameter.</li></ul><p>Open a fresh chat and test on a prompt with a hidden assumption:</p><div class="guide-snippet">Should I rewrite our Python scraper in Go? It's slow.</div><p>Check that Claude points out what usually bottlenecks a scraper (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.</p>
+        <ul><li><strong>Every chat:</strong> <strong>Settings → Profile → Personal preferences</strong>.</li><li><strong>One project:</strong> The Claude Project’s <strong>Project instructions</strong> box.</li><li><strong>Claude Code:</strong> An output style in <code>~/.claude/output-styles/</code> (<a href="/guides/claude-code-personality">Claude Code guide →</a>).</li><li><strong>API:</strong> The <code>system</code> parameter (<a href="/agents">API &amp; agent tools →</a>).</li></ul><p>Open a fresh chat and test a prompt with a hidden assumption:</p><div class="guide-snippet">Should I rewrite our Python scraper in Go? It's slow.</div><p>Check that Claude points out likely scraper bottlenecks (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="what-changed-in-our-tests">What changed in our before/after tests.</h2>
-        <p>In our <a href="/research/does-personality-tuning-change-ai-answers">60-reply pilot archive</a> (20 tasks × 3 setups), a compact directness block shifted answer order and hedging measurably without changing accuracy:</p><div class="guide-table-wrap" role="region" aria-label="What changed in our before/after tests.: table 1" tabindex="0"><table><thead><tr><th>Measure</th><th>Baseline</th><th>Direct</th></tr></thead><tbody><tr><td>Answer-first rating (1–5)</td><td>4.55</td><td>4.95</td></tr><tr><td>Maximum answer-first rating</td><td>14/20</td><td>19/20</td></tr><tr><td>Archived hedge count per reply</td><td>0.35</td><td>0.05</td></tr><tr><td>Judge-counted questions back</td><td>0.90</td><td>0.25</td></tr><tr><td>Recounted words per reply</td><td>380.0</td><td>381.9</td></tr><tr><td>Accuracy rating (1–5)</td><td>4.95</td><td>4.85</td></tr><tr><td>Usefulness rating (1–5)</td><td>4.80</td><td>4.80</td></tr></tbody></table></div><p>Notice average word count stayed flat (380 vs 382 words) because answer-first rules reorder the reply rather than capping length. When we also added a concrete length rule in a 72-reply API check on Claude Opus 5.5 and Fable 5.2, both models hit 100% across correctness, ≤100-word compliance, and answer-first openings:</p><figure class="research-figure" data-at-chart="direct-claude-guide-pilot-bars"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%)"><svg class="research-chart" viewBox="0 0 680 230" role="img" aria-labelledby="direct-claude-guide-pilot-bars-t direct-claude-guide-pilot-bars-d"><title id="direct-claude-guide-pilot-bars-t">Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%)</title><desc id="direct-claude-guide-pilot-bars-d">Shows Opus 5.5 and Fable 5.2 reaching 100% correctness, 100% &lt;=100-word compliance, and 100% answer-first when direct preferences are applied. Opus 5.5 Baseline: Correctness % 75, &lt;=100-Word Pass % 75, Answer-First % 100; Opus 5.5 Tuned: Correctness % 100, &lt;=100-Word Pass % 100, Answer-First % 100; Fable 5.2 Baseline: Correctness % 83, &lt;=100-Word Pass % 75, Answer-First % 92; Fable 5.2 Tuned: Correctness % 100, &lt;=100-Word Pass % 100, Answer-First % 100.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#7a7468" stroke="#7a7468" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Opus 5.5 Baseline</text></g><g transform="translate(140, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#c8553d" stroke="#c8553d" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Opus 5.5 Tuned</text></g><g transform="translate(258, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#d99632" stroke="#d99632" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Fable 5.2 Baseline</text></g><g transform="translate(400, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Fable 5.2 Tuned</text></g><line x1="0" x2="680" y1="196" y2="196" stroke="#cfc6b6"/><text x="678" y="208" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 112</text><g transform="translate(10, 0)"><rect x="0.0" y="91.5" width="48.7" height="104.5" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="80.4" width="48.7" height="115.6" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="76.4" font-size="10" fill="#1c1a17" text-anchor="middle">83</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">Correctness %</text></g><g transform="translate(236.66666666666666, 0)"><rect x="0.0" y="91.5" width="48.7" height="104.5" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="91.5" width="48.7" height="104.5" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">&lt;=100-Word Pass %</text></g><g transform="translate(463.3333333333333, 0)"><rect x="0.0" y="56.7" width="48.7" height="139.3" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="67.9" width="48.7" height="128.1" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="63.9" font-size="10" fill="#1c1a17" text-anchor="middle">92</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">Answer-First %</text></g></svg></div><figcaption>Applying the 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness, &lt;=100-word brevity, and answer-first openings.</figcaption></figure>
+        <p>In our <a href="/research/does-personality-tuning-change-ai-answers">60-reply pilot</a> (<a href="/methods">how we tested</a>), a short directness block lifted answer-first scores (4.55 → 4.95/5) and cut hedging (0.35 → 0.05 per reply) without hurting accuracy (4.95 vs. 4.85/5) or usefulness (4.80/5). Average length stayed flat (380 vs. 382 words) because answer-first rules reorder replies rather than shortening them.</p><p>When we added a length rule in a 72-reply API test on Claude Opus 5.5 and Fable 5.2, both hit 100% across correctness, ≤100-word compliance, and answer-first openings:</p><figure class="research-figure" data-at-chart="direct-claude-guide-pilot-bars"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%)"><svg class="research-chart" viewBox="0 0 680 230" role="img" aria-labelledby="direct-claude-guide-pilot-bars-t direct-claude-guide-pilot-bars-d"><title id="direct-claude-guide-pilot-bars-t">Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%)</title><desc id="direct-claude-guide-pilot-bars-d">Shows Opus 5.5 and Fable 5.2 reaching 100% correctness, 100% &lt;=100-word compliance, and 100% answer-first when direct preferences are applied. Opus 5.5 Baseline: Correctness % 75, &lt;=100-Word Pass % 75, Answer-First % 100; Opus 5.5 Tuned: Correctness % 100, &lt;=100-Word Pass % 100, Answer-First % 100; Fable 5.2 Baseline: Correctness % 83, &lt;=100-Word Pass % 75, Answer-First % 92; Fable 5.2 Tuned: Correctness % 100, &lt;=100-Word Pass % 100, Answer-First % 100.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#7a7468" stroke="#7a7468" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Opus 5.5 Baseline</text></g><g transform="translate(140, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#c8553d" stroke="#c8553d" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Opus 5.5 Tuned</text></g><g transform="translate(258, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#d99632" stroke="#d99632" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Fable 5.2 Baseline</text></g><g transform="translate(400, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Fable 5.2 Tuned</text></g><line x1="0" x2="680" y1="196" y2="196" stroke="#cfc6b6"/><text x="678" y="208" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 112</text><g transform="translate(10, 0)"><rect x="0.0" y="91.5" width="48.7" height="104.5" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="80.4" width="48.7" height="115.6" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="76.4" font-size="10" fill="#1c1a17" text-anchor="middle">83</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">Correctness %</text></g><g transform="translate(236.66666666666666, 0)"><rect x="0.0" y="91.5" width="48.7" height="104.5" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="91.5" width="48.7" height="104.5" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="87.5" font-size="10" fill="#1c1a17" text-anchor="middle">75</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">&lt;=100-Word Pass %</text></g><g transform="translate(463.3333333333333, 0)"><rect x="0.0" y="56.7" width="48.7" height="139.3" fill="#7a7468" stroke="#7a7468" stroke-width="0" rx="2"/><text x="24.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="52.7" y="56.7" width="48.7" height="139.3" fill="#c8553d" stroke="#c8553d" stroke-width="0" rx="2"/><text x="77.0" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><rect x="105.3" y="67.9" width="48.7" height="128.1" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="129.7" y="63.9" font-size="10" fill="#1c1a17" text-anchor="middle">92</text><rect x="158.0" y="56.7" width="48.7" height="139.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="182.3" y="52.7" font-size="10" fill="#1c1a17" text-anchor="middle">100</text><text x="103.33333333333333" y="218" font-size="11" fill="#1c1a17" text-anchor="middle">Answer-First %</text></g></svg></div><figcaption>Adding a 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness, &lt;=100-word brevity, and answer-first openings.</figcaption></figure>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="keep-accuracy-intact">Three rules so directness never hurts accuracy.</h2>
-        <ul><li><strong>Preserve honest uncertainty:</strong> Always keep <em>“Say what you don’t know in one line. Direct doesn’t mean certain.”</em> Banning caveats outright pressures models to overstate confidence.</li><li><strong>Set proportional length if you want shorter replies:</strong> Add <em>“1–3 sentences for lookups; full trade-offs for architecture decisions.”</em></li><li><strong>Ask for evidence-backed pushback:</strong> Require Claude to name the weakest assumption rather than acting contrarian for sport (<a href="/guides/stop-ai-sycophancy-make-ai-push-back">anti-sycophancy guide →</a>).</li></ul>
+        <ul><li><strong>Keep honest uncertainty:</strong> Keep <em>“Say what you don’t know in one line. Direct doesn’t mean certain.”</em> Banning all caveats makes models overconfident.</li><li><strong>Set proportional length:</strong> Add <em>“1–3 sentences for simple lookups; full trade-offs for design calls.”</em></li><li><strong>Ask for evidence-backed pushback:</strong> Have Claude name the weakest assumption rather than arguing for sport (<a href="/guides/stop-ai-sycophancy-make-ai-push-back">anti-sycophancy guide →</a>).</li></ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>How can I make Claude more direct?</summary>
-            <p>Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so Claude leads with the answer, skips praise and closing offers, flags uncertainty in one line, and corrects flawed premises first.</p>
+            <p>Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so Claude leads with the answer, skips praise and closing offers, states uncertainty in one line, and flags flawed premises first.</p>
           </details>
           <details>
-            <summary>Are the three blocks tested prompts?</summary>
-            <p>They are editable templates distilled from our tuning library. Our 60-reply pilot tested a closely related compact INTJ directness block across 20 tasks.</p>
+            <summary>Will these prompts make Claude's answers shorter?</summary>
+            <p>Only if you add a length rule (like 'Keep routine replies under 150 words'). Answer-first rules put the takeaway first without shortening total length.</p>
           </details>
           <details>
-            <summary>Will it make answers shorter?</summary>
-            <p>Only if you include an explicit length rule (such as 'Keep routine replies under 150 words'). Answer-first rules move the conclusion to sentence one without automatically cutting total length.</p>
+            <summary>Does making Claude direct reduce accuracy?</summary>
+            <p>Not when you keep an explicit uncertainty rule ('Say what you don't know in one line'). Without it, anti-hedging rules can make a model sound overconfident.</p>
           </details>
           <details>
-            <summary>Does directness reduce accuracy?</summary>
-            <p>Not when you keep an explicit uncertainty rule ('Say what you don't know in one line'). Without that line, overly aggressive anti-hedging rules can pressure a model to overstate confidence.</p>
-          </details>
-          <details>
-            <summary>Does the reviewer block change a personality trait?</summary>
-            <p>It is a practical behavioral instruction telling Claude to lead with the weakest assumption and distinguish fatal flaws from minor fixes.</p>
+            <summary>Where else can I use these Claude blocks?</summary>
+            <p>Paste them into a Claude Project's instructions, a Claude Code output style (~/.claude/output-styles/), or the system field in the API.</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
           <li><time datetime="2026-09-25">September 25, 2026</time> First published, with the 60-reply before-and-after test on Claude Opus 5.5.</li>
         </ul>
@@ -157,7 +153,7 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers" target="_blank" rel="noopener">Does a personality tuning change AI answers? (the test)</a></li>
           <li><a href="https://agent-tune.com/models/claude-opus" target="_blank" rel="noopener">Claude Opus: measured default &amp; checkpoints</a></li>
@@ -167,22 +163,19 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/guides/claude-personality"><span class="guide-related-kicker">Guide</span>Seven best Claude personality setups &amp; settings</a>
           <a href="/guides/claude-code-personality"><span class="guide-related-kicker">Guide</span>Change Claude Code's personality</a>
           <a href="/research/what-personality-type-is-claude"><span class="guide-related-kicker">Research</span>What personality type is Claude?</a>
-          <a href="/models/claude-opus"><span class="guide-related-kicker">Model profiles</span>Claude Opus — 5 checkpoints &amp; tuning</a>
-          <a href="/models/claude-fable"><span class="guide-related-kicker">Model profile</span>Claude Fable — 3 checkpoints &amp; tuning</a>
-          <a href="/models/claude-sonnet"><span class="guide-related-kicker">Model profile</span>Claude Sonnet — baseline &amp; tuning</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

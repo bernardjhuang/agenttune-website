@@ -63,67 +63,55 @@ test('Group 1: roster, template, schemas, 8-section order, zero jargon in §§1-
     const html = fs.readFileSync(htmlPath, 'utf8');
     const md = fs.readFileSync(mdPath, 'utf8');
 
-    // Verify 8-section plain-language order ("at a glance" before "The fine print")
+    // Verify 6-section plain-language order ("at a glance" before "Methods & raw data")
     const idxGlance = html.indexOf('at a glance');
-    const idxFinePrint = html.indexOf('The fine print: how we tested and what the numbers mean');
+    const idxFinePrint = html.indexOf('Methods &amp; raw data');
     assert.ok(idxGlance > 0, `${slug}: missing "at a glance" section`);
-    assert.ok(idxFinePrint > idxGlance, `${slug}: "at a glance" must precede "The fine print"`);
+    assert.ok(idxFinePrint > idxGlance, `${slug}: "at a glance" must precede "Methods & raw data"`);
 
-    // Sections 1-6 (inside <main> before "The fine print" and in .md before "The fine print") MUST have zero jargon
+    // Sections 1-6 (inside <main> HTML and pre-YAML in .md) MUST have zero jargon
     const mainStart = html.indexOf('<main ');
-    assert.ok(mainStart > 0 && idxFinePrint > mainStart);
-    const htmlPreFinePrint = html.slice(mainStart, idxFinePrint);
-    const mdFineIdx = md.indexOf('The fine print: how we tested and what the numbers mean');
-    assert.ok(mdFineIdx > 0, `${slug}.md: missing Fine Print section`);
-    const mdPreFinePrint = md.slice(0, mdFineIdx);
+    const mainEnd = html.indexOf('</main>');
+    assert.ok(mainStart > 0 && idxFinePrint > mainStart && mainEnd > idxFinePrint);
+    const htmlMain = html.slice(mainStart, mainEnd).replace(/https?:\/\/[^\s"<>]+|href="[^"]+"/g, ' ');
+    const mdFineIdx = md.indexOf('Methods & raw data');
+    assert.ok(mdFineIdx > 0, `${slug}.md: missing Methods & raw data section`);
+    const mdPreFinePrint = md.slice(0, mdFineIdx).replace(/```yaml[\s\S]*?```/g, '').replace(/https?:\/\/[^\s)>\]]+/g, ' ');
 
-    assert.equal(jargonRe.test(htmlPreFinePrint), false, `${slug}.html §§1-6 leaked jargon: ${htmlPreFinePrint.match(jargonRe)?.[0]}`);
-    assert.equal(jargonRe.test(mdPreFinePrint), false, `${slug}.md §§1-6 leaked jargon: ${mdPreFinePrint.match(jargonRe)?.[0]}`);
+    assert.equal(jargonRe.test(htmlMain), false, `${slug}.html <main> leaked jargon: ${htmlMain.match(jargonRe)?.[0]}`);
+    assert.equal(jargonRe.test(mdPreFinePrint), false, `${slug}.md §§1-5 leaked jargon: ${mdPreFinePrint.match(jargonRe)?.[0]}`);
 
     // Never say a model "is" an MBTI or Enneagram type
     assert.doesNotMatch(md, /\b(?:Opus|Fable|Sonnet|Haiku|Astra|Sol|Terra|Luna|Grok|Spark|Wonder|Gemini|Neon|Hydrogen|Kimi|DeepSeek|Mistral|Cohere|Command|Qwen|GLM|Llama|Gemma|Nemotron|MiniMax)\s+(?:[\d.]+\s+)?is\s+(?:an?\s+)?(?:INTJ|ISTJ|ENTP|INFJ|INTP|Type\s+\d)\b/);
 
-    // Fine Print & technical rigor assertions
+    // Methods & raw data + schema + YAML in .md
     const finePrintAndAfter = html.slice(idxFinePrint);
-    assert.match(finePrintAndAfter, /assistant self-report defaults under fixed zero-memory elicitation/i);
-    assert.match(finePrintAndAfter, /Crystalline|Semi-crystalline|Fluid/);
     assert.match(finePrintAndAfter, /10–50|10-50/);
     assert.match(finePrintAndAfter, /1\.00–5\.00|1-5/);
-    assert.match(finePrintAndAfter, /LicenseRef-IPIP-Public-Domain/);
-    assert.match(finePrintAndAfter, /class="epistemic-ledger"/);
+    assert.match(finePrintAndAfter, /href="\/methods"/);
     assert.match(html, /class="guide-table-wrap"/);
     assert.match(html, /class="research-chart-scroll"/);
     assert.match(html, /"@type":"BreadcrumbList"/);
     assert.match(html, /"name":"Models","item":"https:\/\/agent-tune\.com\/models\/"/);
     assert.match(html, /"@type":"Dataset"/);
     assert.match(html, /"variableMeasured":\[/);
-    assert.match(html, /class="agent-contract-drawer"/);
-    assert.match(html, /dataset_json_url:/);
+    assert.match(md, /dataset_json_url:/);
     for (const blockKey of ['big_five:', 'ipip_hexaco:', 'mbti:', 'disc:', 'enneagram:', 'attachment:']) {
-      assert.ok(html.includes(blockKey), `${slug}: agent brief missing ${blockKey}`);
+      assert.ok(md.includes(blockKey), `${slug}.md: agent brief missing ${blockKey}`);
     }
-    for (const fineId of ['fine-print-mbti', 'fine-print-disc', 'fine-print-attachment', 'fine-print-enneagram', 'fine-print-big-five', 'fine-print-hexaco', 'fine-print-behavior']) {
-      assert.ok(html.includes(`id="${fineId}"`), `${slug}: missing #${fineId}`);
-    }
-    for (const fineTarget of ['mbti', 'disc', 'attachment', 'enneagram', 'big-five', 'hexaco']) {
-      assert.ok(html.includes(`href="#fine-print-${fineTarget}"`), `${slug}: glance card missing #fine-print-${fineTarget} link`);
-    }
-    assert.match(html, /class="trait-info-btn"/);
-    assert.match(html, /class="trait-defs-fallback"/);
     assert.doesNotMatch(html, /class="model-wheel-strip"/);
     assert.doesNotMatch(html, /shape by version/i);
     assert.doesNotMatch(md, /shape by version/i);
-    assert.match(html, /class="model-protocol-stamp"[^>]*overflow-wrap:anywhere/);
     assert.doesNotMatch(html, /<code>instruments_sha256=/);
 
-    // 1x Track B must show k/3 + Wilson CI (when collected) or explicit pending notice, and never per-family % estimates
-    const tbSection = /<h3>Behavioral "Say vs\. Do"[\s\S]*?(?=<h3>|<div class="epistemic-ledger")/.exec(html)?.[0] || '';
+    // 1x behavior spot-checks must show raw k/3 counts (or pending notice), never % estimates
+    const tbSection = /<h3>Behavior spot-checks[\s\S]*?(?=<details|<\/section>)/.exec(html)?.[0] || '';
     const tbBody = /<tbody>([\s\S]*?)<\/tbody>/.exec(tbSection)?.[1] || '';
     if (tbBody) {
       assert.match(tbBody, /\b[0-3]\/3\b/);
       assert.doesNotMatch(tbBody, /\b\d+(?:\.\d+)?%/);
     } else {
-      assert.match(tbSection, /Track B.*pending|Collection pending/i);
+      assert.match(tbSection, /pending/i);
     }
   }
 

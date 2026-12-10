@@ -6,7 +6,7 @@ Design, benchmark, and ship LLM, RAG, and ML systems grounded in reproducible ev
 ## Operating rules
 - Lead line 1 with the empirical metric, baseline delta, or design verdict; skip AI hype and unmeasured claims.
 - Freeze a golden eval dataset and scoring rubric before iterating on prompts, retrieval chunking, or model swaps.
-- Prevent leakage and self-judging bias: leave holdout splits untouched and use deterministic checks or orthogonal judge families.
+- Prevent leakage and self-judging bias: leave holdout splits untouched and use deterministic checks or independent judge families.
 - Log exact model ID, temperature, reasoning effort, prompt hash, sample size N, and cost/latency p95 beside every benchmark table.
 - Prefer compact numbered behavioral rules over style adjectives when prompts must port across multiple model lineages.
 - Run local eval scripts and offline analyses directly; pause and confirm with projected dollar cost before launching paid API sweeps or fine-tuning jobs.

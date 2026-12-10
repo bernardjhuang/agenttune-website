@@ -56,6 +56,8 @@ for(const folder of ['guides','research','models']){
 const HUB_ENTRIES=[
   ['home-hub','index.html','index.md','https://agent-tune.com/','https://agent-tune.com/index.md','AgentTune Home'],
   ['about-page','about.html','about.md','https://agent-tune.com/about','https://agent-tune.com/about.md','About AgentTune & Bernard Huang'],
+  ['methods-page','methods.html','methods.md','https://agent-tune.com/methods','https://agent-tune.com/methods.md','Research Methods & Scoring Notes'],
+  ['agents-page','agents.html','agents.md','https://agent-tune.com/agents','https://agent-tune.com/agents.md','AgentTune for AI Agents & Pipelines'],
   ['author-page','about/bernard-huang.html','about/bernard-huang.md','https://agent-tune.com/about/bernard-huang','https://agent-tune.com/about/bernard-huang.md','Bernard Huang — Creator & Researcher'],
   ['models-hub','models/index.html','models/index.md','https://agent-tune.com/models/','https://agent-tune.com/models/index.md',`AI Model Personality Profiles (${COUNTS.model_families} Families)`],
   ['research-hub','research.html','research.md','https://agent-tune.com/research','https://agent-tune.com/research.md',`AI Psychology Research Hub (${COUNTS.studies} Studies)`],

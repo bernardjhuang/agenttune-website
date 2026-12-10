@@ -8,7 +8,7 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 [Open generator](https://agent-tune.com/tools/custom-instructions-generator)
 [Take a 5-min test](https://agent-tune.com/tests/)
 
-Jump to: [25 Specialist Roles & 72-Role Map](https://agent-tune.com/library/roles/) · [25 Model Profiles](https://agent-tune.com/models/) · [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings) · [HEXACO Atlas](https://agent-tune.com/research/ai-hexaco-personalities) · [Platform Galleries](https://agent-tune.com/guides/ai-personality-templates) · [AGENTS.md](https://agent-tune.com/guides/codex-agents-md-guide) · For agents: [/library/roles/index.json](https://agent-tune.com/library/roles/index.json) · [/library/index.json](https://agent-tune.com/library/index.json)
+Also browse: [25 Specialist Roles](https://agent-tune.com/library/roles/) · [25 Model Profiles](https://agent-tune.com/models/) · [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings) · [Guides](https://agent-tune.com/guides/) · [Agent catalogs & JSON](https://agent-tune.com/agents)
 
 Specialist Roles · 25
 

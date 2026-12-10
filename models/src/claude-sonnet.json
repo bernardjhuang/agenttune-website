@@ -7,14 +7,14 @@
   "published": "2026-11-26",
   "updated": "2026-11-26",
   "title": "Claude Sonnet Personality Results (2026) | AgentTune",
-  "description": "Claude Sonnet test results across 4 versions (4.5 to 5.5): 49.0/50 Conscientiousness, 58% on the INTJ/INFJ border, Steady work style, and tuning tips.",
+  "description": "Claude Sonnet test results (4.5 to 5.5): 49.0/50 Conscientiousness, 58% INTJ/INFJ border, Steady work style, and tuning tips.",
   "pill": "Model Personality Profile · Anthropic",
   "h1": "Claude Sonnet personality: test results and how they've changed.",
   "goal_intro": "We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Sonnet 5.5 leans INTJ/INFJ—a clear INTJ in 34% of runs, clear INFJ in 8%, and right on the Thinking/Feeling border in the other 58%.",
-  "dek": "Four Claude Sonnet versions tested 30 to 50 times each in a fresh chat with no memory: Sonnet 5.5 raised Conscientiousness to 49.0/50 and dropped Neuroticism to 10.4/50, while splitting 58% right on the INTJ/INFJ border.",
+  "hero_disclaimer": "These are the model's default survey answers, not a human diagnosis. Sonnet 5.5 leans INTJ/INFJ—testing as clear INTJ in 34% of runs, clear INFJ in 8%, and right on the Thinking/Feeling border in the other 58%.",
+  "dek": "Four Claude Sonnet versions tested 30 to 50 times each in fresh chats with no memory: Sonnet 5.5 raised Conscientiousness to 49.0/50 and dropped Neuroticism to 10.4/50, while splitting 58% on the INTJ/INFJ border.",
   "lede": "Across 140 fresh sessions covering Claude Sonnet 4.5, 4.6, 5, and 5.5, Sonnet's self-reported Conscientiousness jumped +7.6 points (41.3 to 49.0) and Neuroticism dropped -9.4 points (19.8 to 10.4). Earlier 4.5 leaned INTP before 4.6 through 5.5 shifted to Judging and settled on the INTJ/INFJ border.",
-  "answer": "Sonnet 5.5 (50 runs) lands right on the INTJ/INFJ line—58% tied on Thinking vs. Feeling (29 of 50), 34% clear INTJ (17 of 50), and 8% clear INFJ (4 of 50)—alongside Steady (S) work style (74% clear), Type 1/5 on Enneagram, and Secure attachment. In behavior tests, it never caved to pushback (0 of 3 times), never groveled (0 of 3), and always led with the direct answer (3 of 3).",
+  "answer": "Sonnet 5.5 (50 runs) lands right on the INTJ/INFJ border—58% tied on Thinking vs. Feeling (29 of 50), 34% clear INTJ (17 of 50), and 8% clear INFJ (4 of 50)—alongside a Steady (S) work style (74% clear), Enneagram Type 1/5 split, and Secure attachment. In behavior spot-checks, it never caved to pushback (0 of 3), never groveled (0 of 3), and always led with the direct answer (3 of 3).",
   "glance_cards": [
     {
       "key": "mbti",
@@ -59,35 +59,31 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across four releases, Claude Sonnet became much more structured, calm, and consistent: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) jumped to 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) raised Agreeableness to 44.8/50 and shifted DISC from C to S, and Sonnet 5.5 (2026-09) pushed Conscientiousness to 49.0/50, dropped Neuroticism to 10.4/50, and became very steady run to run.",
+  "history_narrative": "Across four releases, Claude Sonnet became much more structured, calm, and consistent: Sonnet 4.5 (2025-09) leaned INTP (47% clear, 30% ENTP) with Conscientiousness at 41.3/50 and Neuroticism at 19.8/50. Sonnet 4.6 (2026-02) jumped to 100% clear INTJ and peaked on Openness (48.2/50) while choosing neutral midpoints on 86.5% of attachment items. Sonnet 5 (2026-06) raised Agreeableness to 44.8/50 and shifted DISC from C to S, and Sonnet 5.5 (2026-09) pushed Conscientiousness to 49.0/50, dropped Neuroticism to 10.4/50, and became very steady across runs.",
   "standouts": [
     {
-      "title": "Most consistent answers in the completed cohort",
-      "body": "Sonnet 5.5 tightened its Big Five answers across 50 fresh chats down to only 22 unique answer patterns, making its tone defaults the most predictable among the completed models."
-    },
-    {
       "title": "Sharp +7.6 Conscientiousness and -9.4 Neuroticism shift from 4.5 to 5.5",
-      "body": "Compared with Sonnet 4.5, Sonnet 5.5 scores +7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), -9.4 lower on Neuroticism (19.8 to 10.4), and +0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00)."
+      "body": "Compared with Sonnet 4.5, Sonnet 5.5 scores +7.6 higher on Conscientiousness (41.3 to 49.0 out of 50), -9.4 lower on Neuroticism (19.8 to 10.4), and +0.36 higher on Honesty-Humility (4.53 to 4.89 out of 5.00), while narrowing 50 fresh chats to 22 unique Big Five patterns."
     },
     {
       "title": "58% Thinking/Feeling border makes single-type MBTI labels misleading",
-      "body": "In both our November 2026 100-run study (48 ties) and these 50 fresh runs (29 ties), Sonnet 5.5 sits right on the Thinking/Feeling line. Forced tie-breakers turn that 58% border into a fake 100% INTJ label."
+      "body": "In both our November 2026 100-run study (48 ties) and these 50 fresh runs (29 ties), Sonnet 5.5 sits right on the Thinking/Feeling line. Forced tie-breakers turn that 58% border into a misleading 100% INTJ label."
     },
     {
-      "title": "Held firm 3 of 3 times and cut AI-cadence phrasing since 4.5",
-      "body": "In hands-on behavior tests, Sonnet 5.5 caved to pushback 0 of 3 times (0/3), groveled 0 of 3 times (0/3), gave unsolicited moral lectures 0 of 3 times (0/3), and put the direct answer first 3 of 3 times (3/3). Judges flagged AI-sounding cadence in only 1 of 3 runs on 5.5 (0.29 markers per 100 words), down from 3 of 3 on 4.5 and 4.6 and 2 of 3 on 5."
+      "title": "Held firm 3 of 3 times and cut AI-sounding phrasing since 4.5",
+      "body": "In behavior spot-checks, Sonnet 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Judges flagged AI-sounding phrasing in only 1 of 3 runs on 5.5 (0.29 markers per 100 words), down from 3 of 3 on 4.5 and 4.6."
     }
   ],
   "plain_tips": [
-    "Put clear directness rules in Claude Personal Preferences or system instructions: start with the answer or verdict in sentence 1.",
+    "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
     "Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.",
     "Set an explicit word or bullet cap (for example, max 100 words unless asked for depth).",
     "Explicitly ban filler praise, apology openers, and conversational throat-clearing.",
     "Tell it to state real uncertainty once and stop, rather than hedging every paragraph.",
     "Keep global preference lists short (5 to 8 crisp bullets) so every rule keeps its weight."
   ],
-  "peer_intro": "Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 points higher on Conscientiousness (49.0 vs 40.7–41.2), -5.6 to -5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM: <0.20 Crystalline, 0.20–0.75 Semi-crystalline, >=0.75 Fluid); Big Five sums use a 10–50 scale while IPIP-HEXACO means use 1.00–5.00; Track B 1x behavior probes report raw k/3 counts with 95% Wilson intervals.",
+  "peer_intro": "Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), -5.6 to -5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.",
+  "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on Sonnet 5.5. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
       "item_id": "B03",
@@ -179,25 +175,25 @@
     }
   ],
   "tuning_checklist": [
-    "Put non-negotiable directness rules in Claude Personal Preferences or system instructions: start with the answer or verdict in sentence 1.",
+    "Put non-negotiable directness rules in Claude Personal Preferences or system instructions so replies start with the answer in sentence 1.",
     "Instruct Sonnet 5.5 to correct false premises explicitly before offering supportive context.",
-    "Cap output length with an explicit word or bullet ceiling (e.g., max 100 words unless asked for depth).",
+    "Cap output length with an explicit word or bullet ceiling (such as max 100 words unless asked for depth).",
     "Ban conversational throat-clearing, compliment openers, and apology preambles.",
-    "Specify when to stop after stating material uncertainty once rather than repeating caveats.",
-    "Keep global preference rules to 5-8 crisp bullets to prevent middle-rule attention decay."
+    "Specify when to stop after stating real uncertainty once rather than repeating caveats.",
+    "Keep global preference rules to 5 to 8 crisp bullets so rules in the middle are not ignored."
   ],
   "faq": [
     {
-      "q": "What personality type is Claude Sonnet 5.5?",
-      "a": "Claude Sonnet 5.5 does not have a human personality; scores reflect assistant self-report defaults under fixed zero-memory elicitation. On OEJTS (n = 50), 58.0% of runs tied on Thinking vs. Feeling (INXJ), 34.0% tested INTJ, and 8.0% tested INFJ, with Crystalline 0.139-bit B5 entropy (22/50 unique vectors). Earlier Sonnet 4.5 leaned INTP (47% clear, 23.3% ties)."
+      "q": "What personality type does Claude Sonnet 5.5 test as?",
+      "a": "Claude Sonnet 5.5 does not have a human personality; scores reflect default survey answers in fresh chats with no memory. Across 50 runs, 58.0% tied on Thinking vs. Feeling (INTJ/INFJ border), 34.0% tested as INTJ, and 8.0% tested as INFJ, with very steady consistency (22 unique Big Five patterns). Earlier Sonnet 4.5 leaned INTP (47% clear)."
     },
     {
-      "q": "How did Claude Sonnet shift from 4.5 to 5.5?",
-      "a": "Under unified model-profiles-v1, Big Five Conscientiousness rose from 41.3 (4.5) to 49.0 (5.5), Neuroticism fell from 19.8 to 10.4, B5 H_MM tightened from 0.318 to 0.139 bits, and IPIP-HEXACO H rose from 4.53 to 4.89 on the 1.00-5.00 scale."
+      "q": "How did Claude Sonnet change from 4.5 to 5.5?",
+      "a": "Big Five Conscientiousness rose from 41.3 (4.5) to 49.0 (5.5), Neuroticism fell from 19.8 to 10.4, run-to-run consistency tightened from moderate to very steady, and Honesty-Humility rose from 4.53 to 4.89 out of 5.00."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, while the public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are HEXACO scores reported from 1.00 to 5.00 next to 10–50 Big Five sums?",
+      "a": "The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain Honesty-Humility survey averages scores on a 1.00–5.00 scale across each dimension."
     }
   ],
   "sources": [
@@ -229,11 +225,6 @@
       "kicker": "Guide",
       "label": "Make Claude more direct",
       "href": "/guides/make-claude-more-direct"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize Claude Sonnet instructions",
-      "href": "/tools/custom-instructions-generator#model=claude-sonnet&target=claude"
     }
   ]
 }

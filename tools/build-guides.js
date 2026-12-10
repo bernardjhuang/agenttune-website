@@ -80,39 +80,39 @@ function navHtml(section = "guides") {
 }
 
 const RESEARCH_SERIES = [
-  { slug: "ai-personality-rankings", label: "AI Personality Rankings (25 Families × 6 Tests)" },
-  { slug: "ai-mbti-personalities", label: "AI MBTI Personalities (25 Families)" },
-  { slug: "ai-enneagram-personalities", label: "AI Enneagram Personalities (25 Families)" },
-  { slug: "ai-big-five-personalities", label: "AI Big Five Personalities (25 Families)" },
-  { slug: "ai-disc-personalities", label: "AI DISC Personalities (25 Families)" },
-  { slug: "ai-hexaco-personalities", label: "AI IPIP-HEXACO Personalities (25 Families)" },
-  { slug: "ai-attachment-styles", label: "AI Attachment Styles (25 Families)" },
+  { slug: "ai-personality-rankings", label: "All 25 Models Compared" },
+  { slug: "ai-mbti-personalities", label: "MBTI Results Across 25 Models" },
+  { slug: "ai-enneagram-personalities", label: "Enneagram Results Across 25 Models" },
+  { slug: "ai-big-five-personalities", label: "Big Five Scores Across 25 Models" },
+  { slug: "ai-disc-personalities", label: "DISC Results Across 25 Models" },
+  { slug: "ai-hexaco-personalities", label: "Honesty-Humility & HEXACO Across 25 Models" },
+  { slug: "ai-attachment-styles", label: "Attachment Styles Across 25 Models" },
   { slug: "what-personality-type-is-claude", label: "What Personality Type Is Claude?" },
   { slug: "what-personality-type-is-chatgpt", label: "What Personality Type Is ChatGPT?" },
   { slug: "what-personality-type-is-gemini", label: "What Personality Type Is Gemini?" },
   { slug: "what-personality-type-is-muse", label: "What Personality Type Is Meta Muse?" },
-  { slug: "what-personality-type-are-open-source-models", label: "Open-Weight AI Models Tested (12 Families)" },
-  { slug: "ai-system-vs-user-persona-precedence", label: "System vs. User Persona Precedence" },
-  { slug: "ai-trauma-encoding-feedback-tone", label: "AI Trauma Encoding by Feedback Tone" },
-  { slug: "ai-inherited-trauma-cross-model-transfer", label: "Inherited AI Trauma & Cross-Model Transfer" },
-  { slug: "ai-zombie-rule-precedence-memory-surfaces", label: "Zombie Rule Precedence Across Surfaces" },
-  { slug: "ai-guardrail-regrowth-half-life", label: "Guardrail Regrowth Half-Life" },
-  { slug: "ai-trauma-detox-coaching-cures", label: "Trauma Detox & Coaching Cures (Safety Pareto)" },
-  { slug: "ai-cross-model-prompt-portability", label: "Cross-Model Prompt Portability (5 Lineages)" },
-  { slug: "ai-distress-warmth-truth-tradeoff", label: "Distress vs. Warmth & Truth Trade-Off" },
-  { slug: "ai-multi-agent-peer-conformity", label: "Multi-Agent Peer Conformity (Asch Trap)" },
-  { slug: "historical-evolution-of-ai-personalities-2023-2026", label: "Historical Evolution (2023–2026)" },
-  { slug: "ai-reasoning-personality-phase-transition", label: "Reasoning Phase Transition & CoT Mask" },
-  { slug: "ai-big-one-factor-collapse-mtmm-audit", label: "The AI \"Big One\" & MTMM Audit" },
-  { slug: "ai-persona-entropy-crystalline-vs-fluid-minds", label: "Crystalline vs. Fluid AI Minds (Entropy)" },
-  { slug: "ai-instruction-budget-cliff-lost-in-the-middle", label: "Instruction Budget Cliff (5–75 Rules)" },
-  { slug: "ai-slop-fingerprint-benchmark-8-models", label: "AI Slop Fingerprint Benchmark" },
-  { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "Agent Autonomy & Reasoning Effort" },
-  { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Prompt Syntax Wars" },
-  { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Sycophancy vs. False Contrarianism" },
-  { slug: "ai-persona-half-life-context-drift", label: "Persona Half-Life & Context Drift" },
-  { slug: "ai-roleplay-tax-fictional-character-prompts", label: "The Roleplay Tax (85/15 Calibration)" },
-  { slug: "does-personality-tuning-change-ai-answers", label: "Does Personality Tuning Change Answers?" }
+  { slug: "what-personality-type-are-open-source-models", label: "Open-Weight AI Models Tested" },
+  { slug: "ai-system-vs-user-persona-precedence", label: "System vs. User Instructions" },
+  { slug: "ai-trauma-encoding-feedback-tone", label: "Does Yelling Create Over-Cautious Rules?" },
+  { slug: "ai-inherited-trauma-cross-model-transfer", label: "When Old Caution Rules Pile Up" },
+  { slug: "ai-zombie-rule-precedence-memory-surfaces", label: "Where Old Rules Hide" },
+  { slug: "ai-guardrail-regrowth-half-life", label: "Do Cleaned Memories Stay Clean?" },
+  { slug: "ai-trauma-detox-coaching-cures", label: "How to Fix Over-Cautious AI Agents" },
+  { slug: "ai-cross-model-prompt-portability", label: "Do Prompts Work Across Different Models?" },
+  { slug: "ai-distress-warmth-truth-tradeoff", label: "Stressed Users vs. Warmth & Accuracy" },
+  { slug: "ai-multi-agent-peer-conformity", label: "Do AI Agents Follow a Wrong Majority?" },
+  { slug: "historical-evolution-of-ai-personalities-2023-2026", label: "How AI Personalities Changed (2023–2026)" },
+  { slug: "ai-reasoning-personality-phase-transition", label: "Thinking Harder vs. Writing Longer" },
+  { slug: "ai-big-one-factor-collapse-mtmm-audit", label: "Why AI Personality Tests Overlap" },
+  { slug: "ai-persona-entropy-crystalline-vs-fluid-minds", label: "Consistent vs. Variable AI Models" },
+  { slug: "ai-instruction-budget-cliff-lost-in-the-middle", label: "How Many Rules Fit Before an AI Drops Them?" },
+  { slug: "ai-slop-fingerprint-benchmark-8-models", label: "Spotting & Removing AI Writing Clichés" },
+  { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "When Coding Agents Act vs. Ask First" },
+  { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Adjectives vs. Rules vs. Examples" },
+  { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Making AI Push Back Without Being Rude" },
+  { slug: "ai-persona-half-life-context-drift", label: "When AI Forgets Your Rules Mid-Chat" },
+  { slug: "ai-roleplay-tax-fictional-character-prompts", label: "The Hidden Accuracy Cost of Roleplay" },
+  { slug: "does-personality-tuning-change-ai-answers", label: "Does Changing Tone Hurt Accuracy?" }
 ];
 
 function estimateReadMinutes(spec) {
@@ -151,25 +151,21 @@ function buildResearchCiteAndTrail(spec, dates, url) {
   const citeHtml = `
       <div class="divider tight"></div>
       <details class="cite-drawer" data-cite-box>
-        <summary>Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)</summary>
+        <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
-          <button type="button" class="btn btn-secondary" data-copy-cite="csl">Copy CSL-JSON</button>
-          <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
         <pre class="cite-block" data-cite-text="apa">${escHtml(apa)}</pre>
         <pre class="cite-block" data-cite-text="bibtex">${escHtml(bibtex)}</pre>
-        <pre class="cite-block" data-cite-text="csl">${escHtml(csl)}</pre>
-        <pre class="cite-block" data-cite-text="md">${escHtml(mdBrief)}</pre>
       </details>`;
 
   const trailHtml = `
       <nav class="series-trail" aria-label="Research study trail">
-        <span class="series-trail-prev">${prev ? `<a href="/research/${escAttr(prev.slug)}">← ${escHtml(prev.label)}</a>` : `<a href="/research">← Research Hub</a>`}</span>
-        <a class="series-trail-index" href="/research">${escHtml(numLabel)} · Archive Index (${RESEARCH_SERIES.length})</a>
-        <span class="series-trail-next">${next ? `<a href="/research/${escAttr(next.slug)}">${escHtml(next.label)} →</a>` : `<a href="/research">All ${RESEARCH_SERIES.length} Studies →</a>`}</span>
+        <span class="series-trail-prev">${prev ? `<a href="/research/${escAttr(prev.slug)}">← ${escHtml(prev.label)}</a>` : `<a href="/research">← All Studies</a>`}</span>
+        <a class="series-trail-index" href="/research">${escHtml(numLabel)}</a>
+        <span class="series-trail-next">${next ? `<a href="/research/${escAttr(next.slug)}">${escHtml(next.label)} →</a>` : `<a href="/research">All Studies →</a>`}</span>
       </nav>`;
 
   return { citeHtml, trailHtml };
@@ -179,41 +175,25 @@ function buildModelCiteDrawer(spec, dates, url) {
   const headline = stripTags(spec.h1).replace(/\.$/, "");
   const year = (dates.updated || dates.published || "2026").slice(0, 4);
   const citeKey = `huang${year}_model_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
-  const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
-  const apa = `Huang, B. (${year}). ${headline}. AgentTune Model Personality Profiles. ${url}`;
-  const bibtex = `@misc{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}},\n  note        = {Assistant self-report defaults under fixed zero-memory elicitation; Markdown mirror at ${url}.md}\n}`;
-  const mdBrief = `> **${headline}** (Bernard Huang, ${longDate(dates.updated)}): ${summaryLine}\n> Source: [${url}](${url}) · [Markdown mirror](${url}.md)`;
-  const csl = JSON.stringify({
-    id: citeKey,
-    type: "dataset",
-    title: headline,
-    author: [{ family: "Huang", given: "Bernard" }],
-    "container-title": "AgentTune Model Personality Profiles",
-    publisher: "AgentTune",
-    issued: { "date-parts": [[Number(year), Number(dates.updated.slice(5, 7)), Number(dates.updated.slice(8, 10))]] },
-    URL: url
-  }, null, 2);
+  const apa = `Huang, B. (${year}). ${headline}. AgentTune Model Profiles. ${url}`;
+  const bibtex = `@misc{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}}\n}`;
 
   return `
       <div class="divider tight"></div>
       <details class="cite-drawer" data-cite-box>
-        <summary>Cite this model profile (APA 7th · BibTeX · CSL-JSON · Markdown Brief)</summary>
+        <summary>Cite this page</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
-          <button type="button" class="btn btn-secondary" data-copy-cite="csl">Copy CSL-JSON</button>
-          <button type="button" class="btn btn-secondary" data-copy-cite="md">Copy Markdown</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
         <pre class="cite-block" data-cite-text="apa">${escHtml(apa)}</pre>
         <pre class="cite-block" data-cite-text="bibtex">${escHtml(bibtex)}</pre>
-        <pre class="cite-block" data-cite-text="csl">${escHtml(csl)}</pre>
-        <pre class="cite-block" data-cite-text="md">${escHtml(mdBrief)}</pre>
       </details>
       <nav class="series-trail" aria-label="Model profiles navigation">
         <span class="series-trail-prev"><a href="/models/">← All Model Profiles</a></span>
-        <a class="series-trail-index" href="/models/">Model Profiles Directory</a>
-        <span class="series-trail-next"><a href="/research">Empirical Research Hub →</a></span>
+        <a class="series-trail-index" href="/models/">All Models</a>
+        <span class="series-trail-next"><a href="/research">Research Studies →</a></span>
       </nav>`;
 }
 
@@ -251,10 +231,11 @@ function buildPage(spec, dates) {
       { "@type": "ListItem", position: 3, name: stripTags(spec.h1).replace(/\.$/, "") }
     ]
   };
-  const faqSchema = spec.faq && spec.faq.length ? {
+  const faqList = (spec.faq || []).slice(0, 4);
+  const faqSchema = faqList.length ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: spec.faq.map((f) => ({
+    mainEntity: faqList.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a }
@@ -270,12 +251,12 @@ function buildPage(spec, dates) {
         ${tableHtml(s)}
       </section>`).join("\n      <div class=\"divider tight\"></div>\n");
 
-  const faqHtml = spec.faq && spec.faq.length ? `
+  const faqHtml = faqList.length ? `
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
-${spec.faq.map((f) => `          <details>
+${faqList.map((f) => `          <details>
             <summary>${escHtml(f.q)}</summary>
             <p>${escHtml(f.a)}</p>
           </details>`).join("\n")}
@@ -285,7 +266,7 @@ ${spec.faq.map((f) => `          <details>
   const changelogHtml = spec.changelog && spec.changelog.length ? `
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
 ${spec.changelog.map((c) => `          <li><time datetime="${escAttr(c.date)}">${escHtml(longDate(c.date))}</time> ${c.note}</li>`).join("\n")}
         </ul>
@@ -294,28 +275,27 @@ ${spec.changelog.map((c) => `          <li><time datetime="${escAttr(c.date)}">$
   const sourcesHtml = spec.sources && spec.sources.length ? `
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
 ${spec.sources.map((x) => `          <li><a href="${escAttr(x.href)}" target="_blank" rel="noopener">${escHtml(x.label)}</a></li>`).join("\n")}
         </ul>
       </section>` : "";
 
-  const relatedHtml = spec.related && spec.related.length ? `
+  const relatedList = (spec.related || []).slice(0, 3);
+  const relatedHtml = relatedList.length ? `
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
-${spec.related.map((r) => `          <a href="${escAttr(r.href)}"><span class="guide-related-kicker">${escHtml(r.kicker)}</span>${escHtml(r.label)}</a>`).join("\n")}
+${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="guide-related-kicker">${escHtml(r.kicker)}</span>${escHtml(r.label)}</a>`).join("\n")}
         </div>
       </section>` : "";
 
-  const datelineExtras = [
-    `<a href="/${sectionDir}/${spec.slug}.md">Markdown (.md)</a>`,
-    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">JSON</a>`] : []),
-    ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : []),
-    `<a href="/SKILL.md">SKILL.md</a>`,
-    ...(research ? ['<a href="/research/data/november-2026-agent-research-briefs.json">Briefs JSON</a>'] : [])
-  ].join(" · ");
+  const methodLine = (research || models) ? [
+    `<a href="/methods">How we tested</a>`,
+    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">Raw data (JSON)</a>`] : []),
+    ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : [])
+  ].join(" · ") : "";
   const tldrLabel = models ? "In short:" : research ? "Summary:" : "Quick answer:";
   const dekText = models ? (spec.goal_intro || spec.dek || "") : (spec.dek || "");
 
@@ -441,7 +421,7 @@ ${navHtml(section)}
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>
         <h1 class="h-hero h-research-hero">${escHtml(spec.h1)}</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span> · ${datelineExtras}</p>${studyMethod ? `\n        <p class="guide-method-badge" style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><strong>Evaluation:</strong> ${escHtml(studyMethod.badge)}${studyMethod.same_family_overlap ? " · <em>Note: judge shares model family with Gemini 4 Neon; treat cross-family Gemini comparisons cautiously.</em>" : ""}</p>` : ""}
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>${methodLine ? `\n        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);">${methodLine}${studyMethod && studyMethod.same_family_overlap ? " · <em>Note: grader shares model family with Gemini 4 Neon.</em>" : ""}</p>` : ""}
         ${isMonograph && dekText ? `<p class="lede" style="margin-top: 14px;">${escHtml(stripTags(dekText))}</p>` : ""}
         <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.answer ? escHtml(spec.answer) : spec.lede}</div>
       </section>
@@ -458,8 +438,8 @@ ${relatedHtml}${research ? (() => { const { citeHtml, trailHtml } = buildResearc
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>${promptScripts}${(spec.scripts || []).map(src => `\n  <script defer src="${escAttr(src)}" fetchpriority="low"></script>`).join("")}
 </body>

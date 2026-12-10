@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 See whether your custom instructions actually improve answers. Run the same prompt before and after, paste both replies, and compare them with hidden A/B labels.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/claude-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/claude-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Set up a comparison
 
@@ -70,11 +70,11 @@ Clear this tool’s text and history
 - Paste both replies below and click Compare with hidden labels.
 - Pick the better answer (or a tie) to reveal which reply used the instructions, along with word and bullet counts. Export your trials as JSON if desired.
 
-## A concrete example
+## Example
 
 Test a “3 bullets max” rule on a rambling status update, then verify that the shorter reply still keeps every key risk.
 
-## Questions and limits
+## Questions
 
 ### Does AgentTune call a model or charge for comparisons?
 
@@ -88,14 +88,10 @@ One pair of replies is a quick sanity check. Run 5 to 10 tasks across your real 
 
 The local JSON download includes your task prompt, evaluation criteria, tested instructions, both replies, word counts, and your A/B votes.
 
-## Go further
+## Keep going
 
-[How to change Claude’s personality & test what sticks](https://agent-tune.com/guides/claude-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[How to change Claude’s personality & test what sticks](https://agent-tune.com/guides/claude-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
-
-## The fine print: research notes & developer API
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

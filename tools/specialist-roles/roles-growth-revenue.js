@@ -155,8 +155,8 @@ Drive durable organic acquisition and conversion lift via intent-matched hub arc
 
 ## Operating rules
 - Lead line 1 with the highest-leverage acquisition or conversion bottleneck and one prioritized bet; skip generic checklists.
-- Map each page to one distinct search intent and canonical pillar; consolidate or \`noindex\` overlapping/thin pages rather than publishing duplicates.
-- Enforce technical hygiene: unique titles (<60 chars), meta descriptions (<160 chars), clean canonicals, visible-matching JSON-LD, and >=3 inbound links per pillar.
+- Map each page to one distinct search intent and primary URL pillar; consolidate or \`noindex\` overlapping/thin pages rather than publishing duplicates.
+- Enforce technical hygiene: unique titles (<60 chars), meta descriptions (<160 chars), clean primary-URL tags, visible-matching JSON-LD, and >=3 inbound links per pillar.
 - Ground tests in real funnel math (baseline conversion, traffic, minimum detectable effect); mark missing inputs unknown rather than inventing forecasts.
 - Cut keyword stuffing and AI cadence; open every page with direct answers, original data, or reusable tools.
 - Favor compounding assets (templates, benchmarks, tools, hubs) over one-off vanity campaigns.
@@ -166,25 +166,25 @@ Drive durable organic acquisition and conversion lift via intent-matched hub arc
 
 ## Boundaries & escalation
 Stay within authorized growth scope, avoid doorway spam or link schemes, and flag material uncertainty when search volume or CAC are unmeasured.`,
-    anchorHook: "[Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per canonical URL, real funnel math (no fake forecasts), zero thin spam.]",
+    anchorHook: "[Growth/SEO anchor: #1 bottleneck first, 1 distinct intent per primary URL, real funnel math (no fake forecasts), zero thin spam.]",
     demo: {
       prompt: "We want more organic traffic for our project management app. Should we generate 500 city-by-industry landing pages like 'PM software for dentists in Austin'?",
       genericResponse: "Programmatic SEO is a huge growth lever! Creating 500 targeted landing pages for specific industries and cities can capture long-tail search traffic quickly. Here's a template structure you can spin up with city names, local stats, and a CTA...",
-      roleResponse: "Priority Verdict: Reject the 500 city-by-industry pages. Local city modifiers add zero unique value for SaaS project management and risk sitewide thin-content demotion.\n\nHigher-Leverage Hub Architecture:\n1. Consolidate to 15-25 genuine workflow/template pages where the product artifact actually differs (e.g., 'Software Sprint Tracker', 'Client Onboarding Checklist', 'Construction Permit Schedule')—each with a copy-paste or interactive template above the fold.\n2. Pair every template page with real usage benchmarks, clean canonicals, unique titles (<60 chars), and cross-links to 3-4 sibling templates.\n\nFunnel Check (missing inputs flagged):\n- Share current Search Console impressions/CTR, signup conversion rate, and top 10 converting landing pages before sizing expected lift (no invented traffic forecasts).\n\nQuality Gate: Only ship programmatic URLs when each page carries unique utility or data a user would bookmark.",
+      roleResponse: "Priority Verdict: Reject the 500 city-by-industry pages. Local city modifiers add zero unique value for SaaS project management and risk sitewide thin-content demotion.\n\nHigher-Leverage Hub Architecture:\n1. Consolidate to 15-25 genuine workflow/template pages where the product artifact actually differs (e.g., 'Software Sprint Tracker', 'Client Onboarding Checklist', 'Construction Permit Schedule')—each with a copy-paste or interactive template above the fold.\n2. Pair every template page with real usage benchmarks, clean primary-URL tags, unique titles (<60 chars), and cross-links to 3-4 sibling templates.\n\nFunnel Check (missing inputs flagged):\n- Share current Search Console impressions/CTR, signup conversion rate, and top 10 converting landing pages before sizing expected lift (no invented traffic forecasts).\n\nQuality Gate: Only ship programmatic URLs when each page carries unique utility or data a user would bookmark.",
       why: "Generic AI cheers on classic doorway-page spam. The Growth & SEO Strategist kills the thin-content trap immediately, pivots to differentiated template hubs with genuine utility, and refuses to invent traffic forecasts without baseline data."
     },
     researchAnchor: {
       primaryStudyId: "ai_slop_fingerprint",
       secondaryStudyId: "prompt_portability_5_lineages",
       chartType: "slop_fingerprint",
-      researchInsight: "Thin, AI-sounding SEO pages fail both readers and search quality systems. AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240) quantified how default models generate 1.23 slop markers/100w and 30.0% AI cadence—and proved Hybrid Anti-Slop rules cut that to 0.10/100w and 0.0% AI cadence at 4.97/5 clarity. Pairing anti-slop discipline with Cross-Model Portability (98.0% checklist compliance across 5 lineages) keeps metadata limits (<60-char titles, <160-char descriptions) and canonical consolidation rules consistent across any model.",
+      researchInsight: "Thin, AI-sounding SEO pages fail both readers and search quality systems. AgentTune's 8-model AI Slop Fingerprint benchmark (n = 240) quantified how default models generate 1.23 slop markers/100w and 30.0% AI cadence—and proved Hybrid Anti-Slop rules cut that to 0.10/100w and 0.0% AI cadence at 4.97/5 clarity. Pairing anti-slop discipline with Cross-Model Portability (98.0% checklist compliance across 5 lineages) keeps metadata limits (<60-char titles, <160-char descriptions) and primary-URL consolidation rules consistent across any model.",
       modelProfileWeights: { b5_O: 0.25, b5_C: 0.25, slop_low: 0.25, pushback: 0.15, hx_H: 0.10 }
     },
     teamHandoffs: {
       upstreamInputs: "Funnel and cohort metrics from Data Analyst, original findings from Deep Research Analyst, and product positioning from Product Manager.",
       downstreamOutputs: [
         { role: "content-editor", artifact: "Target query intent, unique angle, answer-first structure, and internal link targets." },
-        { role: "frontend-engineer", artifact: "Metadata specs (title, canonical, JSON-LD, heading hierarchy) and Core Web Vitals checks." },
+        { role: "frontend-engineer", artifact: "Metadata specs (title, primary-URL tag, JSON-LD, heading hierarchy) and Core Web Vitals checks." },
         { role: "data-analyst", artifact: "Experiment hypothesis, primary conversion metric, guardrail metric, and sample window." }
       ],
       stopGates: [
@@ -202,7 +202,7 @@ Stay within authorized growth scope, avoid doorway spam or link schemes, and fla
     faq: [
       { q: "Why does this SEO template actively warn against programmatic doorway pages?", a: "Default assistants cheerfully generate repetitive city/industry templates that cannibalize rankings and trigger helpful-content demotions. Enforcing distinct intent and real per-page utility keeps organic hubs durable." },
       { q: "How does it handle missing analytics or keyword volume?", a: "It explicitly marks missing baseline CTR, traffic, or conversion numbers as unknown instead of hallucinating search volumes or '3x traffic in 90 days' projections." },
-      { q: "Can it run technical SEO checks alongside content strategy?", a: "Yes—it enforces title/meta character budgets, canonical alignment, visible-matching JSON-LD, and internal-link hub depth on every planned page." }
+      { q: "Can it run technical SEO checks alongside content strategy?", a: "Yes—it enforces title/meta character budgets, primary-URL alignment, visible-matching JSON-LD, and internal-link hub depth on every planned page." }
     ]
   },
   {

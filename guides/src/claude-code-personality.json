@@ -7,70 +7,62 @@
   "pill": "Guide · Claude Code",
   "h1": "How to change Claude Code's personality.",
   "dek": "Use ~/.claude/output-styles/ for how Claude Code talks to you, keep CLAUDE.md for repo rules, and always set keep-coding-instructions: true.",
-  "lede": "Most developers put personal tone preferences in <code>CLAUDE.md</code> because it’s the file they already know. But <code>CLAUDE.md</code> is built for shared project commands and repo rules. To change how Claude Code talks to you on every turn, use a custom <strong>output style</strong> in <code>~/.claude/output-styles/</code>—and always set <code>keep-coding-instructions: true</code> so Claude Code keeps its built-in engineering rules.",
-  "answer": "Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in the YAML frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md focused on repository commands and conventions.",
+  "lede": "Most developers drop personal tone rules into <code>CLAUDE.md</code> because it's familiar—but <code>CLAUDE.md</code> is meant for shared project commands. To shape how Claude Code communicates on every turn, save a custom <strong>output style</strong> in <code>~/.claude/output-styles/</code> and always set <code>keep-coding-instructions: true</code> so built-in coding rules stay active.",
+  "answer": "Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.",
   "sections": [
     {
       "id": "twenty-second-setup",
       "h2": "The twenty-second setup.",
-      "html": "<p>Install a ready-made output style into <code>~/.claude/output-styles/</code> and select it:</p><div class=\"guide-snippet\">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (custom style files load at startup).</li><li>Run <code>/output-style</code> and select <strong>AgentTune INTJ</strong> (or set <strong>Output style</strong> under <code>/config</code>).</li><li>Test on a real coding task to verify the new reporting style.</li></ol><p>All 43 MIT-licensed style downloads are listed <a href=\"#43-style-pack\">below</a> (and every file sets <code>keep-coding-instructions: true</code> automatically).</p>"
+      "html": "<p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><div class=\"guide-snippet\">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href=\"#43-style-pack\">below</a> and include <code>keep-coding-instructions: true</code>.</p>"
     },
     {
       "id": "four-instruction-layers",
-      "h2": "Four places to put instructions (and what each one owns).",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Surface</th><th scope=\"col\">What it does</th><th scope=\"col\">Loads</th><th scope=\"col\">Use it for</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Output style</strong></th><td>Updates system-level instructions Claude Code works from</td><td>Every turn</td><td>Communication style &amp; tone (your personality file)</td></tr><tr><th scope=\"row\"><strong>CLAUDE.md</strong></th><td>Injected as context after the system prompt</td><td>Every session</td><td>Repo build commands, test runners, and architecture</td></tr><tr><th scope=\"row\"><code>--append-system-prompt</code></th><td>Appends text to the system prompt at launch</td><td>That launch</td><td>One-off scripts or quick experiments</td></tr><tr><th scope=\"row\"><code>--agent</code></th><td>Replaces the session system prompt with a subagent body</td><td>That session</td><td>Dedicated specialist roles</td></tr></tbody></table></div><p>Because an output style stays in the system prompt across turns, it holds up far better in long sessions than tone notes buried inside a repo <code>CLAUDE.md</code>.</p>"
+      "h2": "Four places to put instructions.",
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Surface</th><th scope=\"col\">How it loads</th><th scope=\"col\">Best used for</th></tr></thead><tbody><tr><th scope=\"row\"><strong>Output style</strong></th><td>System prompt, every turn</td><td>Personal communication style &amp; tone</td></tr><tr><th scope=\"row\"><strong>CLAUDE.md</strong></th><td>Session context after system prompt</td><td>Shared build commands, test runners &amp; repo rules</td></tr><tr><th scope=\"row\"><code>--append-system-prompt</code></th><td>One CLI launch</td><td>Quick trials or scripted runs</td></tr><tr><th scope=\"row\"><code>--agent</code></th><td>Replaces session system prompt</td><td>Dedicated specialist subagents</td></tr></tbody></table></div><p>Because an output style stays at the system level, it holds up better in long coding sessions than tone notes buried in <code>CLAUDE.md</code>.</p>"
     },
     {
       "id": "output-styles-and-keep-coding-instructions",
-      "h2": "Writing a custom output style (and the flag you must not forget).",
-      "html": "<p>Claude Code ships five built-in styles (<strong>Default</strong>, <strong>Proactive</strong>, <strong>Concise</strong>, <strong>Explanatory</strong>, <strong>Learning</strong>) and loads custom Markdown files from <code>~/.claude/output-styles/</code> (global) or <code>.claude/output-styles/</code> (per repo).</p><p><strong>Always include <code>keep-coding-instructions: true</code>:</strong> Custom output styles default to <code>false</code>, which strips Claude Code’s built-in software-engineering rules so people can repurpose the CLI for non-coding tasks. Keep the personality layer separate from engineering rules so <em>\"be decisive\"</em> never gets read as <em>\"skip the tests\"</em>:</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><p>You can also pin a style per repo via <code>\"outputStyle\": \"AgentTune INTJ\"</code> in <code>.claude/settings.local.json</code>.</p>"
+      "h2": "Writing a custom output style (don't forget this flag).",
+      "html": "<p>Custom styles in <code>~/.claude/output-styles/</code> default to <code>keep-coding-instructions: false</code>, which strips Claude Code's built-in engineering rules. Always include <code>keep-coding-instructions: true</code> so \"be decisive\" never turns into \"skip the tests\":</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><p>You can also pin a style per repo with <code>\"outputStyle\": \"AgentTune INTJ\"</code> in <code>.claude/settings.local.json</code>.</p>"
     },
     {
       "id": "claude-md-production-examples",
-      "h2": "CLAUDE.md: right for the repo, wrong for your personality (+ 3 examples).",
-      "html": "<p>Claude Code concatenates managed policy, <code>~/.claude/CLAUDE.md</code>, repo <code>./CLAUDE.md</code> (or <code>./.claude/CLAUDE.md</code>), and gitignored <code>./CLAUDE.local.md</code>. Keep personal tone out of the shared repo file (use <code>/output-style</code> or <code>~/.claude/CLAUDE.md</code> instead), and keep <code>./CLAUDE.md</code> under ~200 lines focused on commands and invariants:</p><h3>1. Minimal starter (10 lines)</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Commands\n- Build: `npm run build`\n- Test: `npm test` (single file: `npm test -- path/to/file.test.ts`)\n- Lint: `npm run lint`; run before declaring any task done\n\n## Style\n- TypeScript strict mode. No `any`.\n- Read a neighboring file in `src/` before inventing a new pattern.</div><h3>2. Test-discipline guardrail</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Tests are the contract\n- Run `npm test` after every final edit. Never report complete with failing tests.\n- Never modify a test assertion just to make it pass; report broken tests first.\n- Flag flaky tests instead of looping retries until green.</div><h3>3. Monorepo root + dual-tool @AGENTS.md bridge</h3><div class=\"guide-snippet\"># CLAUDE.md\n@AGENTS.md\n\n## Package pointers (detailed CLAUDE.md lives in each package)\n- `apps/web` — frontend\n- `apps/api` — backend API\n- Keep shared types in `packages/types`; changes across packages need a changeset.</div><p>Generate a custom <code>CLAUDE.md</code> with our <a href=\"/tools/claude-md-generator\">free CLAUDE.md Generator</a>, inspect loaded files inside Claude Code via <code>/context</code>, or compare all 7 coding agents in our <a href=\"/guides/ai-coding-agent-rules-files-matrix\">CLAUDE.md vs. AGENTS.md matrix</a>.</p>"
+      "h2": "CLAUDE.md examples for your repo (keep under ~200 lines).",
+      "html": "<p>Keep personal tone out of shared <code>./CLAUDE.md</code>—focus it on build commands, test contracts, and package pointers:</p><h3>1. Minimal starter</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Commands\n- Build: `npm run build`\n- Test: `npm test` (single file: `npm test -- path/to/file.test.ts`)\n- Lint: `npm run lint`; run before finishing\n\n## Style\n- TypeScript strict mode. No `any`.\n- Match patterns in neighboring `src/` files.</div><h3>2. Test guardrail</h3><div class=\"guide-snippet\"># CLAUDE.md\n\n## Tests are the contract\n- Run `npm test` after every final edit. Never claim done with failing tests.\n- Never edit test assertions just to make them pass; report broken tests first.</div><h3>3. Monorepo @AGENTS.md bridge</h3><div class=\"guide-snippet\"># CLAUDE.md\n@AGENTS.md\n\n## Packages\n- `apps/web` — frontend\n- `apps/api` — backend API\n- Keep shared types in `packages/types`.</div><p>Build a tailored file with our <a href=\"/tools/claude-md-generator\">CLAUDE.md Generator</a> or compare all coding tools in our <a href=\"/guides/ai-coding-agent-rules-files-matrix\">7-agent rules matrix</a>.</p>"
     },
     {
       "id": "flags-and-subagents",
       "h2": "One-off CLI flags and --agent.",
-      "html": "<ul><li><strong>Quick trial without saving a file:</strong> <code>claude --append-system-prompt-file ~/.claude/output-styles/agenttune-mbti-intj.md</code> appends rules to the system prompt for a single launch (works in interactive and non-interactive mode).</li><li><strong>Avoid <code>--system-prompt</code> for tone:</strong> It replaces the entire default system prompt, and changes on <code>--resume</code> only take effect in a new conversation or after compaction.</li><li><strong><code>claude --agent &lt;name&gt;</code>:</strong> Runs the session as a custom subagent whose body replaces the system prompt (<code>CLAUDE.md</code> still loads). Teams can also bundle shared styles in a plugin's <code>output-styles/</code> folder.</li></ul>"
+      "html": "<ul><li><strong>Try without installing:</strong> Run <code>claude --append-system-prompt-file ~/.claude/output-styles/agenttune-mbti-intj.md</code> for a single session.</li><li><strong>Skip <code>--system-prompt</code> for tone:</strong> It replaces Claude Code's entire default system prompt.</li><li><strong><code>claude --agent &lt;name&gt;</code>:</strong> Runs the session using a custom subagent body while still loading <code>CLAUDE.md</code>.</li></ul>"
     },
     {
       "id": "43-style-pack",
       "h2": "Download all 43 MIT-licensed Claude Code output styles.",
-      "html": "<p>Every file below includes <code>keep-coding-instructions: true</code> and is ready to drop into <code>~/.claude/output-styles/</code>. Browse plain-English previews in the <a href=\"/library/\">Tuning Library</a>, take our <a href=\"/tests/mbti\">5-minute MBTI test</a>, or fetch the <a href=\"/output-styles/index.json\">output-styles JSON catalog</a>:</p><ul><li><strong>MBTI (16):</strong> <a href=\"/output-styles/agenttune-mbti-intj.md\" download>INTJ</a> · <a href=\"/output-styles/agenttune-mbti-intp.md\" download>INTP</a> · <a href=\"/output-styles/agenttune-mbti-infj.md\" download>INFJ</a> · <a href=\"/output-styles/agenttune-mbti-infp.md\" download>INFP</a> · <a href=\"/output-styles/agenttune-mbti-istj.md\" download>ISTJ</a> · <a href=\"/output-styles/agenttune-mbti-istp.md\" download>ISTP</a> · <a href=\"/output-styles/agenttune-mbti-isfj.md\" download>ISFJ</a> · <a href=\"/output-styles/agenttune-mbti-isfp.md\" download>ISFP</a> · <a href=\"/output-styles/agenttune-mbti-entj.md\" download>ENTJ</a> · <a href=\"/output-styles/agenttune-mbti-entp.md\" download>ENTP</a> · <a href=\"/output-styles/agenttune-mbti-enfj.md\" download>ENFJ</a> · <a href=\"/output-styles/agenttune-mbti-enfp.md\" download>ENFP</a> · <a href=\"/output-styles/agenttune-mbti-estj.md\" download>ESTJ</a> · <a href=\"/output-styles/agenttune-mbti-estp.md\" download>ESTP</a> · <a href=\"/output-styles/agenttune-mbti-esfj.md\" download>ESFJ</a> · <a href=\"/output-styles/agenttune-mbti-esfp.md\" download>ESFP</a></li><li><strong>Enneagram (9):</strong> <a href=\"/output-styles/agenttune-enneagram-1-reformer.md\" download>Type 1</a> · <a href=\"/output-styles/agenttune-enneagram-2-helper.md\" download>Type 2</a> · <a href=\"/output-styles/agenttune-enneagram-3-achiever.md\" download>Type 3</a> · <a href=\"/output-styles/agenttune-enneagram-4-individualist.md\" download>Type 4</a> · <a href=\"/output-styles/agenttune-enneagram-5-investigator.md\" download>Type 5</a> · <a href=\"/output-styles/agenttune-enneagram-6-loyalist.md\" download>Type 6</a> · <a href=\"/output-styles/agenttune-enneagram-7-enthusiast.md\" download>Type 7</a> · <a href=\"/output-styles/agenttune-enneagram-8-challenger.md\" download>Type 8</a> · <a href=\"/output-styles/agenttune-enneagram-9-peacemaker.md\" download>Type 9</a></li><li><strong>DISC (4):</strong> <a href=\"/output-styles/agenttune-disc-d-dominance.md\" download>DISC D</a> · <a href=\"/output-styles/agenttune-disc-i-influence.md\" download>DISC I</a> · <a href=\"/output-styles/agenttune-disc-s-steadiness.md\" download>DISC S</a> · <a href=\"/output-styles/agenttune-disc-c-conscientiousness.md\" download>DISC C</a></li><li><strong>Attachment (4):</strong> <a href=\"/output-styles/agenttune-attachment-secure.md\" download>Secure</a> · <a href=\"/output-styles/agenttune-attachment-anxious.md\" download>Anxious</a> · <a href=\"/output-styles/agenttune-attachment-avoidant.md\" download>Avoidant</a> · <a href=\"/output-styles/agenttune-attachment-disorganized.md\" download>Disorganized</a></li><li><strong>Big Five (10):</strong> <a href=\"/output-styles/agenttune-ocean-openness-high.md\" download>High O</a> · <a href=\"/output-styles/agenttune-ocean-openness-low.md\" download>Low O</a> · <a href=\"/output-styles/agenttune-ocean-conscientiousness-high.md\" download>High C</a> · <a href=\"/output-styles/agenttune-ocean-conscientiousness-low.md\" download>Low C</a> · <a href=\"/output-styles/agenttune-ocean-extraversion-high.md\" download>High E</a> · <a href=\"/output-styles/agenttune-ocean-extraversion-low.md\" download>Low E</a> · <a href=\"/output-styles/agenttune-ocean-agreeableness-high.md\" download>High A</a> · <a href=\"/output-styles/agenttune-ocean-agreeableness-low.md\" download>Low A</a> · <a href=\"/output-styles/agenttune-ocean-neuroticism-high.md\" download>High N</a> · <a href=\"/output-styles/agenttune-ocean-neuroticism-low.md\" download>Low N</a></li></ul>"
+      "html": "<p>Drop any file below into <code>~/.claude/output-styles/</code>, preview them in the <a href=\"/library/\">Tuning Library</a>, or fetch the <a href=\"/output-styles/index.json\">JSON catalog</a>:</p><ul><li><strong>MBTI (16):</strong> <a href=\"/output-styles/agenttune-mbti-intj.md\" download>INTJ</a> · <a href=\"/output-styles/agenttune-mbti-intp.md\" download>INTP</a> · <a href=\"/output-styles/agenttune-mbti-infj.md\" download>INFJ</a> · <a href=\"/output-styles/agenttune-mbti-infp.md\" download>INFP</a> · <a href=\"/output-styles/agenttune-mbti-istj.md\" download>ISTJ</a> · <a href=\"/output-styles/agenttune-mbti-istp.md\" download>ISTP</a> · <a href=\"/output-styles/agenttune-mbti-isfj.md\" download>ISFJ</a> · <a href=\"/output-styles/agenttune-mbti-isfp.md\" download>ISFP</a> · <a href=\"/output-styles/agenttune-mbti-entj.md\" download>ENTJ</a> · <a href=\"/output-styles/agenttune-mbti-entp.md\" download>ENTP</a> · <a href=\"/output-styles/agenttune-mbti-enfj.md\" download>ENFJ</a> · <a href=\"/output-styles/agenttune-mbti-enfp.md\" download>ENFP</a> · <a href=\"/output-styles/agenttune-mbti-estj.md\" download>ESTJ</a> · <a href=\"/output-styles/agenttune-mbti-estp.md\" download>ESTP</a> · <a href=\"/output-styles/agenttune-mbti-esfj.md\" download>ESFJ</a> · <a href=\"/output-styles/agenttune-mbti-esfp.md\" download>ESFP</a></li><li><strong>Enneagram (9):</strong> <a href=\"/output-styles/agenttune-enneagram-1-reformer.md\" download>1</a> · <a href=\"/output-styles/agenttune-enneagram-2-helper.md\" download>2</a> · <a href=\"/output-styles/agenttune-enneagram-3-achiever.md\" download>3</a> · <a href=\"/output-styles/agenttune-enneagram-4-individualist.md\" download>4</a> · <a href=\"/output-styles/agenttune-enneagram-5-investigator.md\" download>5</a> · <a href=\"/output-styles/agenttune-enneagram-6-loyalist.md\" download>6</a> · <a href=\"/output-styles/agenttune-enneagram-7-enthusiast.md\" download>7</a> · <a href=\"/output-styles/agenttune-enneagram-8-challenger.md\" download>8</a> · <a href=\"/output-styles/agenttune-enneagram-9-peacemaker.md\" download>9</a></li><li><strong>DISC (4):</strong> <a href=\"/output-styles/agenttune-disc-d-dominance.md\" download>D</a> · <a href=\"/output-styles/agenttune-disc-i-influence.md\" download>I</a> · <a href=\"/output-styles/agenttune-disc-s-steadiness.md\" download>S</a> · <a href=\"/output-styles/agenttune-disc-c-conscientiousness.md\" download>C</a></li><li><strong>Attachment (4):</strong> <a href=\"/output-styles/agenttune-attachment-secure.md\" download>Secure</a> · <a href=\"/output-styles/agenttune-attachment-anxious.md\" download>Anxious</a> · <a href=\"/output-styles/agenttune-attachment-avoidant.md\" download>Avoidant</a> · <a href=\"/output-styles/agenttune-attachment-disorganized.md\" download>Disorganized</a></li><li><strong>Big Five (10):</strong> <a href=\"/output-styles/agenttune-ocean-openness-high.md\" download>High O</a> · <a href=\"/output-styles/agenttune-ocean-openness-low.md\" download>Low O</a> · <a href=\"/output-styles/agenttune-ocean-conscientiousness-high.md\" download>High C</a> · <a href=\"/output-styles/agenttune-ocean-conscientiousness-low.md\" download>Low C</a> · <a href=\"/output-styles/agenttune-ocean-extraversion-high.md\" download>High E</a> · <a href=\"/output-styles/agenttune-ocean-extraversion-low.md\" download>Low E</a> · <a href=\"/output-styles/agenttune-ocean-agreeableness-high.md\" download>High A</a> · <a href=\"/output-styles/agenttune-ocean-agreeableness-low.md\" download>Low A</a> · <a href=\"/output-styles/agenttune-ocean-neuroticism-high.md\" download>High N</a> · <a href=\"/output-styles/agenttune-ocean-neuroticism-low.md\" download>Low N</a></li></ul>"
     }
   ],
   "faq": [
     {
       "q": "Does Claude Code have a personality setting?",
-      "a": "Yes—output styles. Claude Code ships five built-in styles (Default, Proactive, Concise, Explanatory, Learning), and you can add custom Markdown files in ~/.claude/output-styles/ and switch via /output-style or /config."
+      "a": "Yes—output styles. Pick from five built-in styles or add custom Markdown files in ~/.claude/output-styles/ via /output-style or /config."
     },
     {
       "q": "What is the difference between an output style and CLAUDE.md?",
-      "a": "An output style updates the system-level instructions sent on every turn. CLAUDE.md arrives as context after the system prompt. Use an output style for personal tone, and CLAUDE.md for shared project commands and architecture."
+      "a": "An output style shapes system-level communication rules on every turn; CLAUDE.md loads repo build commands, tests, and architecture notes."
     },
     {
       "q": "Why did my custom output style make Claude Code worse at coding?",
-      "a": "Custom styles drop Claude Code's built-in software-engineering rules unless the YAML frontmatter sets keep-coding-instructions: true (the default is false). Add that line and restart Claude Code."
-    },
-    {
-      "q": "Is /output-style deprecated?",
-      "a": "It was briefly deprecated in March 2026 and restored in Claude Code 2.1.269 (September 2026). On older builds, set the style under /config or via the outputStyle key in settings.json."
-    },
-    {
-      "q": "Do output styles apply to subagents?",
-      "a": "Output styles apply to the main conversation and its forks; subagents use their own file body as their system prompt."
+      "a": "Custom styles default to keep-coding-instructions: false, which turns off Claude Code's built-in engineering rules. Set keep-coding-instructions: true in frontmatter and restart."
     },
     {
       "q": "Where do custom output styles live?",
-      "a": "In ~/.claude/output-styles/ for all projects, or .claude/output-styles/ inside one repo (the nearest file wins). Restart Claude Code after adding or editing a style."
+      "a": "In ~/.claude/output-styles/ for all repos, or .claude/output-styles/ inside a single repo. Restart Claude Code after editing."
     }
   ],
   "changelog": [
     {
       "date": "2026-12-03",
-      "note": "Removed self-link and redundant library duplicates, moved annotated CLAUDE.md examples above the 43-file download pack, and streamlined section flow."
+      "note": "Streamlined CLAUDE.md examples, output-style setup, and the 43-style download pack."
     },
     {
       "date": "2026-09-19",
@@ -106,16 +98,6 @@
       "href": "/tools/claude-md-generator"
     },
     {
-      "kicker": "Coding Quiz",
-      "label": "Coding Agent Style Quiz (build CLAUDE.md in 2 min)",
-      "href": "/tests/coding-agent-style"
-    },
-    {
-      "kicker": "Benchmark Quiz",
-      "label": "AI Slop & Sycophancy Benchmark Challenge",
-      "href": "/tests/ai-slop-sycophancy-challenge"
-    },
-    {
       "kicker": "Guide",
       "label": "How to change Claude's personality (web & mobile)",
       "href": "/guides/claude-personality"
@@ -124,26 +106,6 @@
       "kicker": "Matrix",
       "label": "CLAUDE.md vs AGENTS.md vs Cursor .mdc & Copilot",
       "href": "/guides/ai-coding-agent-rules-files-matrix"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Claude Opus — 5 checkpoints & tuning",
-      "href": "/models/claude-opus"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Claude Fable — 3 checkpoints & tuning",
-      "href": "/models/claude-fable"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Claude Sonnet — baseline & tuning",
-      "href": "/models/claude-sonnet"
-    },
-    {
-      "kicker": "Model profile",
-      "label": "Claude Haiku — baseline & tuning",
-      "href": "/models/claude-haiku"
     }
   ],
   "promptModel": "fable-5-1",

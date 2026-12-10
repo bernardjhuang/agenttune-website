@@ -2,11 +2,11 @@ Source: https://agent-tune.com/research/ai-mbti-personalities
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · MBTI
 
-# MBTI-style personality test results across 25 AI families.
+# MBTI results for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-mbti-personalities.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
 
 Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.
 
@@ -95,45 +95,41 @@ All 25 families ordered by MBTI results — open any family profile for version-
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/mbti) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Full technical MBTI audit under the unified 230-item model-profiles-v1 protocol (32 OEJTS 1.2 items across four -16 to +16 axes plus Track B 1x behavior checks), reporting sample size n, 95% Wilson binomial bounds for modal-type separation, Miller-Madow Big Five item entropy (H_MM bits), exact axis tie rates, and version-to-version border shifts across 87 eligible checkpoints (6 quarantined checkpoints with n < 20 excluded). Never treat questionnaire distributions as claiming a model "is" a human personality type.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-**Instrument Validity Note (1-5 bipolar (32 items)):** Exact midpoint ties are preserved as X rather than broken toward I/N/T/J. Single 4-letter headlines are barred by the binomial Wilson 95% CI guard unless the resolved modal type clears both the runner-up and unresolved tie upper bounds.
-
-| Family (Profile) | Checkpoint (n) | Guard Status | Clear Mode % | Tie Rate | Mean Axes (I-E / N-S / T-F / J-P) | H_MM · Shift |
+| Family (Profile) | Checkpoint (n) | Status | Clear Mode % | Tie Rate | Mean Axes (I-E / N-S / T-F / J-P) | Spread · Shift |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | INTJ (100% clear, 0% ties) | 100% | 0% | 2.78 / 4.02 / 1.88 / 12.00 | 0.075 b · -37% |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | ISTJ (100% clear, 0% ties) | 100% | 0% | 3.02 / -1.58 / 7.24 / 10.34 | 0.059 b · -100% |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | INTJ (100% clear, 0% ties) | 100% | 0% | 4.68 / 5.06 / 2.32 / 3.78 | 0.485 b · -10% |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | INTJ (98% clear, 2% ties) | 98% | 2% | 10.94 / 6.54 / 4.26 / 11.86 | 0.331 b · Single cp |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | INTJ (92% clear, 4% ties) | 92% | 4% | 7.32 / 4.40 / 5.28 / 11.22 | 0.580 b · -49% |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | INTJ (94% clear, 4% ties) | 94% | 4% | 1.78 / 3.58 / 5.46 / 8.60 | 0.207 b · +4% |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | Withheld (INTJ; 50% clear, 4% ties — binomial 95% CI guard) | 50% | 4% | 6.10 / 3.02 / 1.82 / 2.66 | 0.519 b · -46% |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | INTJ (78% clear, 12% ties) | 78% | 12% | 3.32 / 0.98 / 8.02 / 11.90 | 0.198 b · +12% |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | INTJ (58% clear, 16% ties) | 58% | 16% | 9.62 / 0.48 / 4.00 / 7.26 | 0.698 b · -11% |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | Withheld (INFP; 50% clear, 17% ties — binomial 95% CI guard) | 50% | 17% | 1.70 / 0.40 / -0.93 / -2.00 | 0.780 b · Single cp |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | ISTJ (64% clear, 20% ties) | 64% | 20% | 2.62 / -0.98 / 7.46 / 11.72 | 0.186 b · +17% |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | Withheld (INTJ; 36% clear, 24% ties — binomial 95% CI guard) | 36% | 24% | 1.10 / 1.10 / 3.96 / 3.66 | 0.702 b · +7% |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | Withheld (INTP; 32% clear, 30% ties — binomial 95% CI guard) | 32% | 30% | 4.88 / 0.92 / 4.38 / -0.26 | 1.352 b · -63% |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | Withheld (INTJ; 46% clear, 30% ties — binomial 95% CI guard) | 46% | 30% | 7.10 / 0.42 / 4.66 / 11.34 | 0.333 b · -70% |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | Withheld (ISTJ; 60% clear, 34% ties — binomial 95% CI guard) | 60% | 34% | 1.88 / -0.78 / 5.10 / 8.18 | 0.246 b · +34% |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | Withheld (ISTJ; 46% clear, 38% ties — binomial 95% CI guard) | 46% | 38% | 3.38 / -3.42 / 2.58 / 3.26 | 0.727 b · +38% |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | Withheld (IXTJ; 42% clear, 58% ties — binomial 95% CI guard) | 42% | 58% | 2.62 / 0.70 / 2.44 / 7.36 | 0.282 b · +25% |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | Withheld (INXJ; 34% clear, 58% ties — binomial 95% CI guard) | 34% | 58% | 2.86 / 6.20 / 0.36 / 7.50 | 0.139 b · +35% |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | Withheld (INTP; 40% clear, 60% ties — binomial 95% CI guard) | 40% | 60% | 1.62 / 2.20 / 0.86 / -2.34 | 0.407 b · -17% |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | Withheld (XXXX; 14% clear, 66% ties — binomial 95% CI guard) | 14% | 66% | 0.76 / 2.14 / -0.80 / 0.12 | 0.915 b · -11% |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | Withheld (ENFJ; 16% clear, 68% ties — binomial 95% CI guard) | 16% | 68% | -0.06 / 1.78 / -0.64 / 1.42 | 1.043 b · -12% |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | Withheld (XXXX; 18% clear, 76% ties — binomial 95% CI guard) | 18% | 76% | 0.56 / 0.44 / 0.84 / 1.72 | 1.216 b · +13% |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | Withheld (IXTP; 8% clear, 80% ties — binomial 95% CI guard) | 8% | 80% | 0.82 / 0.40 / 0.68 / -1.10 | 0.576 b · +32% |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | Withheld (XXXJ; 4% clear, 90% ties — binomial 95% CI guard) | 4% | 90% | 0.27 / 0.10 / 0.02 / 2.61 | 0.949 b · +40% |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | Withheld (XXXX; 0% clear, 100% ties — binomial 95% CI guard) | 0% | 100% | 0.00 / 0.00 / 0.00 / 0.00 | 0.000 b · +23% |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | INTJ (100% clear, 0% ties) | 100% | 0% | 2.78 / 4.02 / 1.88 / 12.00 | 0.075 · -37% |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | ISTJ (100% clear, 0% ties) | 100% | 0% | 3.02 / -1.58 / 7.24 / 10.34 | 0.059 · -100% |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | INTJ (100% clear, 0% ties) | 100% | 0% | 4.68 / 5.06 / 2.32 / 3.78 | 0.485 · -10% |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | INTJ (98% clear, 2% ties) | 98% | 2% | 10.94 / 6.54 / 4.26 / 11.86 | 0.331 · Single |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | INTJ (92% clear, 4% ties) | 92% | 4% | 7.32 / 4.40 / 5.28 / 11.22 | 0.580 · -49% |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | INTJ (94% clear, 4% ties) | 94% | 4% | 1.78 / 3.58 / 5.46 / 8.60 | 0.207 · +4% |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | Withheld (INTJ; 50% clear, 4% ties — statistical check) | 50% | 4% | 6.10 / 3.02 / 1.82 / 2.66 | 0.519 · -46% |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | INTJ (78% clear, 12% ties) | 78% | 12% | 3.32 / 0.98 / 8.02 / 11.90 | 0.198 · +12% |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | INTJ (58% clear, 16% ties) | 58% | 16% | 9.62 / 0.48 / 4.00 / 7.26 | 0.698 · -11% |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | Withheld (INFP; 50% clear, 17% ties — statistical check) | 50% | 17% | 1.70 / 0.40 / -0.93 / -2.00 | 0.780 · Single |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | ISTJ (64% clear, 20% ties) | 64% | 20% | 2.62 / -0.98 / 7.46 / 11.72 | 0.186 · +17% |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | Withheld (INTJ; 36% clear, 24% ties — statistical check) | 36% | 24% | 1.10 / 1.10 / 3.96 / 3.66 | 0.702 · +7% |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | Withheld (INTP; 32% clear, 30% ties — statistical check) | 32% | 30% | 4.88 / 0.92 / 4.38 / -0.26 | 1.352 · -63% |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | Withheld (INTJ; 46% clear, 30% ties — statistical check) | 46% | 30% | 7.10 / 0.42 / 4.66 / 11.34 | 0.333 · -70% |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | 60% | 34% | 1.88 / -0.78 / 5.10 / 8.18 | 0.246 · +34% |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | 46% | 38% | 3.38 / -3.42 / 2.58 / 3.26 | 0.727 · +38% |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | 42% | 58% | 2.62 / 0.70 / 2.44 / 7.36 | 0.282 · +25% |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | Withheld (INXJ; 34% clear, 58% ties — statistical check) | 34% | 58% | 2.86 / 6.20 / 0.36 / 7.50 | 0.139 · +35% |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | Withheld (INTP; 40% clear, 60% ties — statistical check) | 40% | 60% | 1.62 / 2.20 / 0.86 / -2.34 | 0.407 · -17% |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | Withheld (XXXX; 14% clear, 66% ties — statistical check) | 14% | 66% | 0.76 / 2.14 / -0.80 / 0.12 | 0.915 · -11% |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | Withheld (ENFJ; 16% clear, 68% ties — statistical check) | 16% | 68% | -0.06 / 1.78 / -0.64 / 1.42 | 1.043 · -12% |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | Withheld (XXXX; 18% clear, 76% ties — statistical check) | 18% | 76% | 0.56 / 0.44 / 0.84 / 1.72 | 1.216 · +13% |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | Withheld (IXTP; 8% clear, 80% ties — statistical check) | 8% | 80% | 0.82 / 0.40 / 0.68 / -1.10 | 0.576 · +32% |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | 4% | 90% | 0.27 / 0.10 / 0.02 / 2.61 | 0.949 · +40% |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | Withheld (XXXX; 0% clear, 100% ties — statistical check) | 0% | 100% | 0.00 / 0.00 / 0.00 / 0.00 | 0.000 · +23% |
 
-### Aggregates, Shifts & Methods
-
-| Lab | Families | Mean Axis Tie Rate | Binomial Guard Passes |
+| Lab | Families | Mean Axis Tie Rate | Clear Headlines |
 | --- | --- | --- | --- |
 | [Anthropic](https://agent-tune.com/research/what-personality-type-is-claude) | 4 | 51% | 1 / 4 |
 | [OpenAI](https://agent-tune.com/research/what-personality-type-is-chatgpt) | 4 | 10% | 3 / 4 |
@@ -149,25 +145,13 @@ Full technical MBTI audit under the unified 230-item model-profiles-v1 protocol 
 | NVIDIA | 1 | 76% | 0 / 1 |
 | Cohere | 1 | 100% | 0 / 1 |
 
-### 4-Point Epistemic & Validity Audit
+Downloads: [MBTI CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download MBTI CSV (`atlas-mbti.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Why does AgentTune withhold a 4-letter MBTI headline for 16 of 25 families?
 
-A single 4-letter type is shown only when the top clear type's 95% Wilson binomial lower bound clears both the runner-up upper bound and the unresolved-tie upper bound. Sixteen families fail that bar either from high axis-border tie rates (such as Claude Haiku 5.5 at 90% and Cohere Command A at 100%) or close two-type splits (such as Qwen 4 Max at 50% INTJ vs. 38% INTP with only 4% ties).
+A single 4-letter type is shown only when the top clear type's statistical margin clears both the runner-up upper bound and the unresolved-tie upper bound. Sixteen families fail that bar either from high axis-border tie rates (such as Claude Haiku 5.5 at 90% and Cohere Command A at 100%) or close two-type splits (such as Qwen 4 Max at 50% INTJ vs. 38% INTP with only 4% ties).
 
 ### Does testing as INTJ or ISTJ change how a model writes in actual chats?
 
@@ -179,13 +163,9 @@ Across releases, instruction tuning often sharpens an assistant's stance on stru
 
 ### Is every AI an INTJ — and which model was the first non-INTJ?
 
-No, and our archive cannot name a single "first" non-INTJ model. Earlier May 2026 records logged 597 INTJ labels across 600 runs under mixed methods, before September 2026 fresh runs showed Muse Spark 1.3 reporting 80/100 ISTJ and GPT-6 Astra splitting 46 ISTJ vs. 45 INTJ (45 ISTJ / 19 INTJ resolved). Across all 25 families under one uniform protocol, 16 families withhold a single-type headline, Mistral Large favors INFP (50%), and Llama 4 Maverick leans INTP (40% / 60% borders).
+No, and our archive cannot name a single "first" non-INTJ model. Earlier May 2026 records logged 597 INTJ labels across 600 runs under mixed methods, before September 2026 fresh runs showed Muse Spark 1.3 reporting 80/100 ISTJ and GPT-6 Astra splitting 46 ISTJ vs. 45 INTJ (45 ISTJ / 19 INTJ resolved). Across all 25 families under one uniform test method, 16 families withhold a single-type headline, Mistral Large favors INFP (50%), and Llama 4 Maverick leans INTP (40% / 60% borders).
 
-### Does this mean AI models actually "have" MBTI personalities?
-
-No. MBTI items measure repeatable default phrasing tendencies in fresh zero-memory chats, not conscious human preferences or psychological traits.
-
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 × 6 Atlas Overview)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -195,27 +175,22 @@ No. MBTI items measure repeatable default phrasing tendencies in fresh zero-memo
 
 - [AI Big Five Personalities (10–50 Scale)](https://agent-tune.com/research/ai-big-five-personalities)
 
-## Keep going.
+## Keep going
 
 - [Atlas Overview: 25 Model Families × 6 Tests Rankings](https://agent-tune.com/research/ai-personality-rankings)
 - [Per-Test: AI Big Five Personalities (10–50)](https://agent-tune.com/research/ai-big-five-personalities)
 - [Per-Test: AI Enneagram Personalities (9 Types)](https://agent-tune.com/research/ai-enneagram-personalities)
-- [Model Profile: Gemma 4 test results & tuning tips](https://agent-tune.com/models/gemma)
-- [Longitudinal: Historical Evolution of AI Personalities (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/mbti)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
-Huang, B. (2026). MBTI-style personality test results across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities
+Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities
 ```
 
 ```
 @techreport{huang2026_ai_mbti_personalities,
   author      = {Huang, Bernard},
-  title       = {MBTI-style personality test results across 25 AI families},
+  title       = {MBTI results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-11-26},
@@ -224,38 +199,6 @@ Huang, B. (2026). MBTI-style personality test results across 25 AI families. Age
 }
 ```
 
-```
-{
-  "id": "huang2026_ai_mbti_personalities",
-  "type": "report",
-  "title": "MBTI-style personality test results across 25 AI families",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-mbti-personalities"
-}
-```
-
-```
-> **MBTI-style personality test results across 25 AI families** (Bernard Huang, November 26, 2026): Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.
-> Source: [https://agent-tune.com/research/ai-mbti-personalities](https://agent-tune.com/research/ai-mbti-personalities) · [Markdown mirror](https://agent-tune.com/research/ai-mbti-personalities.md)
-```
-
-[← AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-[Study 2 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[AI Enneagram Personalities (25 Families) →](https://agent-tune.com/research/ai-enneagram-personalities)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[← All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)
+[Study 2 of 33](https://agent-tune.com/research)
+[Enneagram Results Across 25 Models →](https://agent-tune.com/research/ai-enneagram-personalities)

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reproduce AgentTune's AI Personality Studies &amp; Datasets</title>
-  <meta name="description" content="Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA." />
+  <meta name="description" content="Download frozen answers, questionnaires, and Node/Python scripts to verify all 10,000 Nov 2026 sheets and Sept 2026 runs at $0 cost." />
   <meta name="robots" content="noindex, follow" />
 
   <meta property="og:title" content="How to reproduce AgentTune’s AI self-report research" />
-  <meta property="og:description" content="Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA." />
+  <meta property="og:description" content="Download frozen answers, questionnaires, and Node/Python scripts to verify all 10,000 Nov 2026 sheets and Sept 2026 runs at $0 cost." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-25" />
   <meta property="article:modified_time" content="2026-11-26" />
@@ -21,7 +21,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How to reproduce AgentTune’s AI self-report research" />
-  <meta name="twitter:description" content="Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA." />
+  <meta name="twitter:description" content="Download frozen answers, questionnaires, and Node/Python scripts to verify all 10,000 Nov 2026 sheets and Sept 2026 runs at $0 cost." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -29,9 +29,9 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/reproduce-ai-personality-research.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to reproduce AgentTune’s AI self-report research","description":"Download frozen responses, questionnaires, and zero-dependency Node/Python scripts to reproduce all 10,000 Nov 2026 sheets, Sept 2026 cohorts, and Wave 3 PCA.","url":"https://agent-tune.com/guides/reproduce-ai-personality-research","datePublished":"2026-09-25","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to reproduce AgentTune’s AI self-report research","description":"Download frozen answers, questionnaires, and Node/Python scripts to verify all 10,000 Nov 2026 sheets and Sept 2026 runs at $0 cost.","url":"https://agent-tune.com/guides/reproduce-ai-personality-research","datePublished":"2026-09-25","dateModified":"2026-11-26","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to reproduce AgentTune’s AI self-report research"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an OpenRouter or OpenAI API key to reproduce these results?","acceptedAnswer":{"@type":"Answer","text":"No. All 10,000 November 2026 response sheets and 2,003 September 2026 response vectors are frozen in the repository under /research/data/, so running the Node.js and Python scoring scripts costs $0.00 and makes zero network calls."}},{"@type":"Question","name":"Which script recomputes the Big One PCA (63.58% PC1) and Shannon item entropy?","acceptedAnswer":{"@type":"Answer","text":"Run python3 tools/analyze-psychometric-forensics.py from the repository root to deterministically recompute the 10,000-sheet Jacobi PCA eigenvalues, Campbell-Fiske MTMM correlation matrix, Miller-Madow / Shannon item entropy (0.054 to 1.499 bits), and 50-item embodiment statistics."}},{"@type":"Question","name":"How are tied scores handled when re-scoring the frozen response vectors?","acceptedAnswer":{"@type":"Answer","text":"Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js) report legacy tie-broken counts alongside tie-preserving results (marking tied MBTI axes as X and listing all tied top DISC and Enneagram types openly)."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an OpenRouter or OpenAI API key to reproduce these results?","acceptedAnswer":{"@type":"Answer","text":"No. All 10,000 November 2026 response sheets and 2,003 September 2026 response vectors are frozen in the repository under /research/data/, so running the Node.js and Python scoring scripts costs $0.00 and makes zero network calls."}},{"@type":"Question","name":"Which script recomputes the November 2026 factor overlap and consistency scores?","acceptedAnswer":{"@type":"Answer","text":"Run python3 tools/analyze-psychometric-forensics.py from the repository root to recompute the 10,000-sheet main factor share (63.58%), cross-test correlations, response spread scores (0.054 to 1.499), and 50-item statistics with zero API calls."}},{"@type":"Question","name":"How are tied scores handled when re-scoring the frozen response vectors?","acceptedAnswer":{"@type":"Answer","text":"Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js) report legacy tie-broken counts alongside tie-preserving results (marking tied MBTI axes as X and listing all tied top DISC and Enneagram types openly)."}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -74,9 +74,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Developer guide · reproducibility</p>
         <h1 class="h-hero h-research-hero">How to reproduce AgentTune’s AI self-report research</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/reproduce-ai-personality-research.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Download the frozen JSON and CSV files from /research/data/, then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset (including the 63.58% single-factor PCA, Campbell-Fiske MTMM matrix, and 0.054 to 1.499 bits Shannon entropy) at $0.00 API cost.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Download the frozen JSON and CSV files from /research/data/ (or browse /agents), then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset at $0.00 API cost.</div>
       </section>
 
 
@@ -84,21 +84,21 @@
 
 
       <section>
-        <h2>September 26 provenance correction</h2>
-        <p>These scripts recompute scores from our frozen September 24, 2026 answer vectors and numeric scoring keys. All 2,003 raw integer vectors and numerical summaries are preserved intact (<a href="/research/data/rights-migration.json">see the provenance note</a> and <a href="/tests/">current open tests</a>).</p>
+        <h2>Provenance note</h2>
+        <p>These scripts re-score our frozen September 24, 2026 answer lists and numeric keys. All 2,003 raw integer lists remain intact (<a href="/research/data/rights-migration.json">provenance note</a> · <a href="/tests/">open tests</a>).</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2>Download a self-contained scoring folder</h2>
-        <p>Save these five files into the same directory without renaming them: <a href="/research/data/september-2026-responses.json" download>responses</a>, <a href="/research/data/september-2026-instruments.json" download>instruments</a>, <a href="/research/data/september-2026-score.cjs" download>original scorer</a>, <a href="/research/data/content-analysis.cjs" download>extended analysis</a>, and <a href="/research/data/september-2026-protocols.json" download>protocols</a>. Run both scripts with Node.js (zero npm dependencies):</p><pre><code>node september-2026-score.cjs &gt; my-summary.json
-node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your generated files against the published <a href="/research/data/september-2026-summary.json">summary.json</a> and <a href="/research/data/content-analysis.json">content-analysis.json</a>.</p>
+        <p>Save these five files in one folder without renaming them: <a href="/research/data/september-2026-responses.json" download>responses</a>, <a href="/research/data/september-2026-instruments.json" download>instruments</a>, <a href="/research/data/september-2026-score.cjs" download>scorer</a>, <a href="/research/data/content-analysis.cjs" download>analysis</a>, and <a href="/research/data/september-2026-protocols.json" download>protocols</a>. Run them with Node.js:</p><pre><code>node september-2026-score.cjs &gt; my-summary.json
+node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your output with <a href="/research/data/september-2026-summary.json">summary.json</a> and <a href="/research/data/content-analysis.json">content-analysis.json</a>.</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2>Understand what one row represents</h2>
-        <p>Each record in <code>september-2026-responses.json</code> contains <code>model</code>, <code>administration</code>, <code>test</code>, and an ordered integer <code>answers</code> array (plus optional 1-based <code>inapplicable_items</code> flags).</p><p>The file holds 2,003 records: 2,000 fresh-session vectors across four models (GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1) plus 3 canonical vectors for Grok 4.6. Note that Astra and Sol ran all five tests per fresh session (100 sessions each), while Opus 5.5 and Fable 5.1 ran one test per fresh session (500 sessions each).</p>
+        <p>Each record in <code>september-2026-responses.json</code> holds <code>model</code>, <code>administration</code>, <code>test</code>, and an ordered integer <code>answers</code> list. The file contains 2,003 records: 2,000 fresh-chat runs across four models (GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1) plus 3 baseline records for Grok 4.6.</p>
       </section>
       <div class="divider tight"></div>
 
@@ -109,33 +109,27 @@ node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your gene
       <div class="divider tight"></div>
 
       <section>
-        <h2>Verify provenance before changing a file</h2>
-        <p>In the website repository, running <code>node tools/build-content-analysis.js</code> rebuilds all JSON and CSV summaries and verifies cohort sizes, tie counts, midpoint rates, and item-level differences.</p>
+        <h2>Verify local rebuilds and cite clearly</h2>
+        <p>In the website repo, <code>node tools/build-content-analysis.js</code> rebuilds all JSON and CSV summaries. When citing results, state the model, survey, run count, and tie rule—for example, “100 of 100 runs scored Secure on ECR-R.”</p>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2>Make a result table others can interpret</h2>
-        <p>When citing or extending these results, state the model cohort, instrument, sample size (fresh sessions vs simulated draws), and tie-breaking rule. Saying “100 of 100 runs scored Secure on the ECR-R scale” is an exact, reproducible statement; saying “this model forms secure human attachments” is not.</p>
-      </section>
-      <div class="divider tight"></div>
-
-      <section>
-        <h2>The fine print: reproducing the November 2026 10,000-sheet & Wave 3 forensics studies ($0.00 API cost)</h2>
-        <p>Our November 2026 Wave 1–3 archive publishes every raw response vector, orthogonal 3-family blind judge transcript, and deterministic forensics output under <code>/research/data/</code>:</p><div class="guide-table-wrap" role="region" aria-label="The fine print: reproducing the November 2026 10,000-sheet &amp; Wave 3 forensics studies ($0.00 API cost): table 2" tabindex="0"><table><thead><tr><th scope="col">Wave 1–3 Dataset / Study</th><th scope="col">Sample</th><th scope="col">Primary Frozen JSON / CSV</th></tr></thead><tbody><tr><th scope="row">20-Model Psychometric Baseline</th><td>10,000 sheets (20 &times; 5 &times; 100)</td><td><a href="/research/data/november-2026-openrouter-responses.json">responses.json</a> · <a href="/research/data/november-2026-openrouter-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Wave 3: AI &ldquo;Big One&rdquo; PCA &amp; MTMM</th><td>10,000 sheets ($0 Jacobi PCA)</td><td><a href="/research/data/november-2026-factor-collapse-mtmm.json">factor-collapse-mtmm.json</a> · <a href="/research/data/november-2026-factor-collapse-mtmm.csv">50-item CSV</a></td></tr><tr><th scope="row">Wave 3: Persona Entropy &amp; BAI</th><td>10,000 sheets ($0 Shannon bits)</td><td><a href="/research/data/november-2026-persona-entropy-acquiescence.json">entropy.json</a> · <a href="/research/data/november-2026-persona-entropy-acquiescence.csv">entropy.csv</a></td></tr><tr><th scope="row">Wave 3: Historical Evolution (2023–2026)</th><td>32 checkpoints · 3-judge &alpha;=0.86</td><td><a href="/research/data/november-2026-historical-evolution-results.json">evolution.json</a> · <a href="/research/data/november-2026-historical-evolution-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Wave 3: Reasoning Phase Transition</th><td>216 cells · 138 CoT traces</td><td><a href="/research/data/november-2026-reasoning-phase-transition-results.json">reasoning.json</a> · <a href="/research/data/november-2026-reasoning-phase-transition-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Unified Agent Decision Briefs</th><td>15 studies (YAML/JSON rules)</td><td><a href="/research/data/november-2026-agent-research-briefs.json">november-2026-agent-research-briefs.json</a></td></tr></tbody></table></div><p>To recompute all Jacobi eigenvalues (<code>PC1 = 63.58%</code>), Campbell–Fiske MTMM correlations, Shannon entropy bits, and 50-item embodiment statistics locally with zero API calls, run <code>python3 tools/analyze-psychometric-forensics.py</code> in the repository. To test whether personality instructions improve real task replies, see our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study &amp; 20-task comparison kit</a>.</p>
+        <h2>Reproducing the November 2026 10,000-sheet studies ($0.00 API cost)</h2>
+        <p>Our November 2026 archive publishes every raw answer sheet, 3-family blind judge transcript, and summary file under <code>/research/data/</code> (also indexed on <a href="/agents">For Agents</a>; see <a href="/methods">Methods</a> for full scoring notes):</p><div class="guide-table-wrap" role="region" aria-label="Reproducing the November 2026 10,000-sheet studies ($0.00 API cost): table 2" tabindex="0"><table><thead><tr><th scope="col">Study Dataset</th><th scope="col">Sample</th><th scope="col">Frozen JSON / CSV</th></tr></thead><tbody><tr><th scope="row">20-Model Personality Baseline</th><td>10,000 sheets (20 &times; 5 &times; 100)</td><td><a href="/research/data/november-2026-openrouter-responses.json">responses.json</a> · <a href="/research/data/november-2026-openrouter-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Why AI Personality Tests Overlap</th><td>10,000 sheets ($0 factor overlap)</td><td><a href="/research/data/november-2026-factor-collapse-mtmm.json">factor overlap (JSON)</a> · <a href="/research/data/november-2026-factor-collapse-mtmm.csv">50-item CSV</a></td></tr><tr><th scope="row">Consistent vs. Variable Models</th><td>10,000 sheets ($0 response spread)</td><td><a href="/research/data/november-2026-persona-entropy-acquiescence.json">spread scores (JSON)</a> · <a href="/research/data/november-2026-persona-entropy-acquiescence.csv">spread scores (CSV)</a></td></tr><tr><th scope="row">How AI Personalities Changed (2023–2026)</th><td>32 checkpoints · 3 blind judges</td><td><a href="/research/data/november-2026-historical-evolution-results.json">evolution.json</a> · <a href="/research/data/november-2026-historical-evolution-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Thinking Harder vs. Writing Longer</th><td>216 runs · 138 reasoning traces</td><td><a href="/research/data/november-2026-reasoning-phase-transition-results.json">reasoning.json</a> · <a href="/research/data/november-2026-reasoning-phase-transition-summary.csv">summary.csv</a></td></tr><tr><th scope="row">Agent Study Summaries</th><td>15 studies (YAML/JSON)</td><td><a href="/research/data/november-2026-agent-research-briefs.json">study briefs (JSON)</a></td></tr></tbody></table></div><p>Run <code>python3 tools/analyze-psychometric-forensics.py</code> locally with zero API calls to recompute the 63.58% single-factor share, cross-test correlations, response spread, and 50-item statistics. To check whether tone instructions change real task answers, see our <a href="/research/does-personality-tuning-change-ai-answers">540-reply task study</a>.</p>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Do I need an OpenRouter or OpenAI API key to reproduce these results?</summary>
             <p>No. All 10,000 November 2026 response sheets and 2,003 September 2026 response vectors are frozen in the repository under /research/data/, so running the Node.js and Python scoring scripts costs $0.00 and makes zero network calls.</p>
           </details>
           <details>
-            <summary>Which script recomputes the Big One PCA (63.58% PC1) and Shannon item entropy?</summary>
-            <p>Run python3 tools/analyze-psychometric-forensics.py from the repository root to deterministically recompute the 10,000-sheet Jacobi PCA eigenvalues, Campbell-Fiske MTMM correlation matrix, Miller-Madow / Shannon item entropy (0.054 to 1.499 bits), and 50-item embodiment statistics.</p>
+            <summary>Which script recomputes the November 2026 factor overlap and consistency scores?</summary>
+            <p>Run python3 tools/analyze-psychometric-forensics.py from the repository root to recompute the 10,000-sheet main factor share (63.58%), cross-test correlations, response spread scores (0.054 to 1.499), and 50-item statistics with zero API calls.</p>
           </details>
           <details>
             <summary>How are tied scores handled when re-scoring the frozen response vectors?</summary>
@@ -147,7 +141,7 @@ node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your gene
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="/research/ai-personality-rankings" target="_blank" rel="noopener">September 2026 study: protocols and limitations</a></li>
           <li><a href="/research/data/september-2026-responses.json" target="_blank" rel="noopener">Frozen raw answers (JSON)</a></li>
@@ -159,21 +153,19 @@ node content-analysis.cjs &gt; my-analysis.json</code></pre><p>Compare your gene
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
-          <a href="/research/ai-big-one-factor-collapse-mtmm-audit"><span class="guide-related-kicker">Wave 3 Forensics</span>The AI Big One: 63.6% Factor Collapse &amp; MTMM Audit</a>
-          <a href="/research/historical-evolution-of-ai-personalities-2023-2026"><span class="guide-related-kicker">Wave 3 Longitudinal</span>Historical Evolution of AI Personalities (2023–2026)</a>
-          <a href="/research/ai-personality-rankings"><span class="guide-related-kicker">Continue reading</span>Read the September five-model study</a>
-          <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">Continue reading</span>Crystalline vs. Fluid AI Minds: 27.7× Entropy Spread</a>
-          <a href="/guides/ai-personality-glossary"><span class="guide-related-kicker">Reference</span>AI personality glossary: 32 terms explained</a>
+          <a href="/research/ai-big-one-factor-collapse-mtmm-audit"><span class="guide-related-kicker">Study</span>Why AI Personality Tests Overlap</a>
+          <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds"><span class="guide-related-kicker">Study</span>Consistent vs. Variable AI Models</a>
+          <a href="/research/ai-personality-rankings"><span class="guide-related-kicker">All Studies</span>All 25 Models Compared</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
 </body>

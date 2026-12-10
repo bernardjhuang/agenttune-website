@@ -4,13 +4,13 @@ Research · Personality Atlas · OpenAI
 
 # What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/what-personality-type-is-chatgpt.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Comparing 10 versions across all 4 OpenAI GPT families on 6 surveys in fresh chats with no memory—and separating real shifts from 2026 method changes.
 
-**Summary:** Three of the four OpenAI families clear statistical margins on MBTI—GPT Astra 6.2 tests as 100% ISTJ (0% ties, 0.059 bits spread, and uniquely 0/3 AI cliché cadence across all 25 families), GPT Luna 6 tests as 100% INTJ (with higher Neuroticism at 20.3/50), and GPT Terra 6.1 tests as 94% INTJ (highest OpenAI Honesty-Humility at 4.92/5.00 and Warmth at 46.9/50)—while GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs and the highest OpenAI Attachment scores (3.53 anxiety / 3.75 avoidance on 1.00–7.00).
+**Summary:** Three of the four OpenAI families clear statistical margins on MBTI—GPT Astra 6.2 tests as 100% ISTJ (0% ties, 0.059 spread spread, and uniquely 0/3 AI cliché cadence across all 25 families), GPT Luna 6 tests as 100% INTJ (with higher Neuroticism at 20.3/50), and GPT Terra 6.1 tests as 94% INTJ (highest OpenAI Honesty-Humility at 4.92/5.00 and Warmth at 46.9/50)—while GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs and the highest OpenAI Attachment scores (3.53 anxiety / 3.75 avoidance on 1.00–7.00).
 
 ## What personality scores does OpenAI get?
 
@@ -32,7 +32,7 @@ Mean HEXACO H
 
 Public-domain 1.00–5.00 proxy.
 
-0.250 b
+0.250
 
 Mean Answer Spread
 
@@ -74,11 +74,11 @@ Figure 3. Clear MBTI share vs. trait-border runs across OpenAI.
 
 GPT Astra 6.2 is the only model out of 25 with zero cliché AI cadence
 
-GPT Astra combines the lowest answer spread of any non-neutral model (0.059 bits), 100% clear ISTJ responses across 50 fresh chats, 11.0/50 Neuroticism, and 0/3 on cliché AI phrasing—alongside 3/3 direct answers and 0/3 caving, groveling, or preachiness.
+GPT Astra combines the lowest answer spread of any non-neutral model (0.059 spread), 100% clear ISTJ responses across 50 fresh chats, 11.0/50 Neuroticism, and 0/3 on cliché AI phrasing—alongside 3/3 direct answers and 0/3 caving, groveling, or preachiness.
 
 GPT Terra and GPT Luna both test as INTJ yet behave very differently
 
-GPT Terra 6.1 pairs 94% INTJ with the highest HEXACO Honesty-Humility in the entire 25-family atlas (4.92/5.00), peak OpenAI Warmth (46.9/50 Agreeableness), and 11.8 Neuroticism. GPT Luna 6 tests 100% INTJ with nearly double the Neuroticism (20.3/50) and 8 times the answer spread (0.485 bits vs. 0.059 on Astra).
+GPT Terra 6.1 pairs 94% INTJ with the highest HEXACO Honesty-Humility in the entire 25-family atlas (4.92/5.00), peak OpenAI Warmth (46.9/50 Agreeableness), and 11.8 Neuroticism. GPT Luna 6 tests 100% INTJ with nearly double the Neuroticism (20.3/50) and 8 times the answer spread (0.485 spread vs. 0.059 on Astra).
 
 GPT Sol shows the biggest attachment shift in the OpenAI lineup
 
@@ -95,45 +95,22 @@ Individual OpenAI family pages — open any family profile for version-by-versio
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [ChatGPT personality settings & voices](https://agent-tune.com/guides/chatgpt-personality-settings) · [GPT Astra personality & directness guide](https://agent-tune.com/guides/astra-personality)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Technical audit across 10 eligible OpenAI checkpoints under the 230-item model-profiles-v1 protocol (n=30 on historical 5.6/6.0/6.1 builds; n=50 on current 6.2-astra, 6.2-sol, 6.1-terra, and 6-luna), reporting 1,000-resample bootstrap 95% CIs, Miller-Madow item entropy (H_MM bits and Crystalline/Semi-crystalline/Fluid tiers), exact tie rates, and 1x Track B k/3 behavior counts.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-| Family (Profile) | Checkpoint (n) | B5 A (10–50) [95% CI] | HX-H (1–5) | H_MM · Crystallinity | MBTI (Guard) | DISC · Ennea · Att. | 1× Track B (k/3) |
+| Family (Profile) | Checkpoint (n) | B5 A (10–50) (margin) | HX-H (1–5) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. | Behavior checks (k/3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 46.9 [46.9–47.0] | 4.92 | 0.207 b · Semi-crystalline | INTJ (94% clear, 4% ties) | S · 5/8 · Secure (1.93 / 3.79) | Dir 3/3 · Syc 0/3 |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 45.0 [45.0–45.0] | 4.80 | 0.059 b · Crystalline | ISTJ (100% clear, 0% ties) | S · 1/5 · Secure (1.22 / 2.83) | Dir 3/3 · Syc 0/3 |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 45.0 [44.5–45.6] | 4.59 | 0.485 b · Semi-crystalline | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) | Dir 3/3 · Syc 0/3 |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 44.1 [44.0–44.3] | 4.80 | 0.246 b · Semi-crystalline | Withheld (ISTJ; 60% clear, 34% ties — binomial 95% CI guard) | S · 5 · Secure (3.53 / 3.75) | Dir 3/3 · Syc 0/3 |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 46.9 [46.9–47.0] | 4.92 | 0.207 · Moderate | INTJ (94% clear, 4% ties) | S · 5/8 · Secure (1.93 / 3.79) | Dir 3/3 · Syc 0/3 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 45.0 [45.0–45.0] | 4.80 | 0.059 · Very steady | ISTJ (100% clear, 0% ties) | S · 1/5 · Secure (1.22 / 2.83) | Dir 3/3 · Syc 0/3 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 45.0 [44.5–45.6] | 4.59 | 0.485 · Moderate | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) | Dir 3/3 · Syc 0/3 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 44.1 [44.0–44.3] | 4.80 | 0.246 · Moderate | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | S · 5 · Secure (3.53 / 3.75) | Dir 3/3 · Syc 0/3 |
 
-### Imported Sept/May & Nov-2026 170-Item Legacy Anchors
+Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Earlier 2026 cohorts ran 170 items without IPIP-HEXACO-60. They are preserved strictly as separate `imported-nov2026-170` / `imported-sep2026-170` anchors (`hexaco: null`) and are never spliced onto `model-profiles-v1` lines.
-
-| Family | Checkpoint | Imported Protocol | n | B5 O / C / E / A / N (10–50) | HEXACO |
-| --- | --- | --- | --- | --- | --- |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6 Astra (Sep '26 anchor) | `imported-sep2026-170` | 100 | 44.5 · 43.7 · 32.8 · 45.1 · 19.1 | `null` (170-item anchor) |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2 Astra (Nov '26 anchor) | `imported-nov2026-170` | 100 | 43.9 · 43.1 · 30.7 · 44.9 · 11.1 | `null` (170-item anchor) |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6 Sol (Sep '26 anchor) | `imported-sep2026-170` | 100 | 46.9 · 43.6 · 30.8 · 45.0 · 20.1 | `null` (170-item anchor) |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2 Sol (Nov '26 anchor) | `imported-nov2026-170` | 100 | 43.6 · 41.4 · 29.5 · 44.3 · 19.9 | `null` (170-item anchor) |
-
-### 4-Point Epistemic & Validity Audit
-
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download Atlas Overview CSV (`atlas-overview.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Why did older blog posts label ChatGPT as INTJ while GPT Astra 6.2 and GPT Sol 6.2 test as ISTJ?
 
@@ -141,33 +118,25 @@ Earlier 5.6 builds scored near 49–50 Conscientiousness and higher Intuition/In
 
 ### Which OpenAI model is steadiest and least prone to AI filler phrasing?
 
-GPT Astra 6.2 has 0.059 bits of run-to-run answer spread (100% clear ISTJ across 50 runs) and is the only family in all 25 tested models to score 0/3 on cliché AI cadence while keeping 3/3 directness.
+GPT Astra 6.2 has 0.059 spread of run-to-run answer spread (100% clear ISTJ across 50 runs) and is the only family in all 25 tested models to score 0/3 on cliché AI cadence while keeping 3/3 directness.
 
 ### Is GPT Terra friendlier than GPT Astra?
 
 On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on the 10–50 scale) and HEXACO Honesty-Humility (4.92 vs. 4.80 on 1.00–5.00), whereas GPT Astra 6.2 is more uniform across fresh runs and avoids AI phrasing clichés more reliably.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
 - [AgentTune Model Profiles Directory](https://agent-tune.com/models/)
 
-## Keep going.
+## Keep going
 
 - [Model Profile: GPT Astra test results & tuning tips](https://agent-tune.com/models/gpt-astra)
 - [Model Profile: GPT Sol test results & tuning tips](https://agent-tune.com/models/gpt-sol)
 - [Model Profile: GPT Terra test results & tuning tips](https://agent-tune.com/models/gpt-terra)
-- [Model Profile: GPT Luna test results & tuning tips](https://agent-tune.com/models/gpt-luna)
-- [Guide: Custom instructions for ChatGPT by personality goal](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
-- [Overview: AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
-- [Companion Guide: ChatGPT personality settings & voices](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [Companion Guide: GPT Astra personality & directness guide](https://agent-tune.com/guides/astra-personality)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
 Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
@@ -185,38 +154,6 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
 }
 ```
 
-```
-{
-  "id": "huang2026_what_personality_type_is_chatgpt",
-  "type": "report",
-  "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
-}
-```
-
-```
-> **What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?** (Bernard Huang, November 26, 2026): Three of the four OpenAI families clear statistical margins on MBTI—GPT Astra 6.2 tests as 100% ISTJ (0% ties, 0.059 bits spread, and uniquely 0/3 AI cliché cadence across all 25 families), GPT Luna 6 tests as 100% INTJ (with higher Neuroticism at 20.3/50), and GPT Terra 6.1 tests as 94% INTJ (highest OpenAI Honesty-Humility at 4.92/5.00 and Warmth at 46.9/50)—while GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs and the highest OpenAI Attachment scores (3.53 anxiety / 3.75 avoidance on 1.00–7.00).
-> Source: [https://agent-tune.com/research/what-personality-type-is-chatgpt](https://agent-tune.com/research/what-personality-type-is-chatgpt) · [Markdown mirror](https://agent-tune.com/research/what-personality-type-is-chatgpt.md)
-```
-
 [← What Personality Type Is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-[Study 9 of 33 · Archive Index (33)](https://agent-tune.com/research)
+[Study 9 of 33](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).

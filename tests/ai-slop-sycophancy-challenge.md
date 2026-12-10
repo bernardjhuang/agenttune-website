@@ -42,7 +42,7 @@ Across 400 replies comparing 4 prompt styles, did negative bans ("Never say Grea
 - **Source:** https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 - **Fix rule:** Prefer observable behavioral rubrics and explicit negative bans over vague personality adjectives.
 
-### 5. The AI Roleplay Tax (85/15 Rule) (`sc-05`)
+### 5. The Character Roleplay Penalty (85/15 Rule) (`sc-05`)
 What happened when models were prompted with naive 100% fictional character roleplay vs. a calibrated 85/15 voice prompt?
 - **A:** 100% roleplay boosted correctness because characters stay focused in persona.
 - **B:** 100% roleplay had no accuracy cost — it only added extra word count.

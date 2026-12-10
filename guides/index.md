@@ -68,7 +68,5 @@ Exact settings paths, copy-paste custom instructions, voice pickers, and coding-
 [Free Tool · CLAUDE.md & Coding Rules Generator. · Three questions → a working starter file for Claude Code, Codex & Cursor](https://agent-tune.com/tools/claude-md-generator)
 [Free Tool · Meta Muse Soul.md Merge Editor. · Preview non-destructive merges and keep a backup of your starter truths](https://agent-tune.com/tools/muse-soul-md-editor)
 [Personality Atlas · All 25 AI model personality profiles. · 93 checkpoints across 6 surveys & side-by-side baseline rankings](https://agent-tune.com/models/)
-[Research Hub · 28 empirical AI personality studies. · Open datasets, behavioral benchmarks, Roleplay Tax & sycophancy studies](https://agent-tune.com/research)
+[Research Hub · 33 AI personality & behavior studies. · Open datasets, pushback tests, character accuracy & memory rules](https://agent-tune.com/research)
 [Role Contracts · 25 specialist roles for agentic teams. · MIT-licensed role specs matched to empirical model personality profiles](https://agent-tune.com/library/roles/)
-
-Agent Markdown mirrors: append `.md` to any `/guides/*` URL · [/llms.txt](https://agent-tune.com/llms.txt) · [/llms-full.txt](https://agent-tune.com/llms-full.txt) · [/SKILL.md](https://agent-tune.com/SKILL.md)

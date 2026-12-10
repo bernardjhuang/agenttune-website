@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Microsoft Copilot custom instructions, Memory, and tone settings","description":"Where to find Custom Instructions in Microsoft Copilot & M365 Copilot, how to keep Copilot Memory from clashing, and 5 copy-paste work tone prompts.","url":"https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory","datePublished":"2026-11-20","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Microsoft Copilot custom instructions, Memory, and tone settings"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are Custom Instructions in Microsoft Copilot?","acceptedAnswer":{"@type":"Answer","text":"Open Copilot Chat or Microsoft 365 Copilot, click Settings and more (…) → Chat settings → Personalization → Custom instructions, paste your rules, and save."}},{"@type":"Question","name":"Does turning off Copilot Memory delete everything it saved?","acceptedAnswer":{"@type":"Answer","text":"No. Toggling Memory off stops Copilot from referencing saved memories in new responses, but previously stored entries remain until you manually review and delete them in Personalization → Memory."}},{"@type":"Question","name":"Are Microsoft 365 Copilot custom instructions the same as GitHub Copilot instructions?","acceptedAnswer":{"@type":"Answer","text":"No. Microsoft 365 / Copilot Chat uses account-level Personalization settings, whereas GitHub Copilot in VS Code and JetBrains reads .github/copilot-instructions.md from your code repository."}},{"@type":"Question","name":"How do I stop Microsoft Copilot from writing overly corporate, wordy emails?","acceptedAnswer":{"@type":"Answer","text":"Add three explicit lines to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain, everyday English with no corporate buzzwords,' and 'Keep routine email drafts under 100 words.'"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are Custom Instructions in Microsoft Copilot?","acceptedAnswer":{"@type":"Answer","text":"Open Copilot Chat or Microsoft 365 Copilot, click Settings and more (…) → Chat settings → Personalization → Custom instructions, paste your rules, and save."}},{"@type":"Question","name":"Does turning off Copilot Memory delete saved items?","acceptedAnswer":{"@type":"Answer","text":"No. Switching Memory off stops Copilot from using saved memories in new chats, but old items stay stored until you delete them in Personalization → Memory."}},{"@type":"Question","name":"Is Microsoft 365 Copilot the same as GitHub Copilot?","acceptedAnswer":{"@type":"Answer","text":"No. M365 Copilot uses account-level Personalization settings, while GitHub Copilot in VS Code reads .github/copilot-instructions.md inside your code repo."}},{"@type":"Question","name":"How do I stop Copilot from sounding overly corporate?","acceptedAnswer":{"@type":"Answer","text":"Add three rules to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain English with no corporate buzzwords,' and 'Keep routine emails under 100 words.'"}}]}</script>
 
 
   <script defer src="/consent.js" fetchpriority="low"></script>
@@ -73,9 +73,9 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Microsoft Copilot</p>
         <h1 class="h-hero h-research-hero">Microsoft Copilot custom instructions, Memory, and tone settings.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span> · <a href="/guides/microsoft-copilot-custom-instructions-memory.md">Markdown (.md)</a> · <a href="/SKILL.md">SKILL.md</a></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> To set custom instructions in Microsoft Copilot, open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts separately under Personalization → Memory. Note that toggling Memory off only hides saved entries; delete old style items manually if they clash with your new instructions.</div>
+        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.</div>
       </section>
 
 
@@ -83,63 +83,63 @@
       <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
 
       <section>
-        <h2 id="copilot-menu-paths">Where Copilot personalization lives (Personal, Work & GitHub Copilot).</h2>
-        <div class="guide-table-wrap" role="region" aria-label="Where Copilot personalization lives (Personal, Work &amp; GitHub Copilot).: table 1" tabindex="0"><table><thead><tr><th scope="col">Microsoft Copilot product</th><th scope="col">Where to paste your rules</th><th scope="col">Scope &amp; key gotcha</th></tr></thead><tbody><tr><th scope="row"><strong>Microsoft Copilot Chat / M365 Copilot</strong></th><td><strong>Settings and more (…) → Chat settings → Personalization → Custom instructions</strong></td><td>Applies to new Copilot chats on your Microsoft account or M365 tenant (if enabled by IT admin).</td></tr><tr><th scope="row"><strong>Copilot Memory</strong></th><td><strong>Personalization → Memory</strong> (view, edit, delete, or toggle off)</td><td>Turning Memory off stops using memories in replies but does <strong>not</strong> auto-wipe existing items—delete stale entries manually.</td></tr><tr><th scope="row"><strong>GitHub Copilot (VS Code / IDE)</strong></th><td><code>.github/copilot-instructions.md</code> &amp; <code>.github/instructions/*.instructions.md</code></td><td>Separate product from M365 Copilot; see our <a href="/guides/ai-coding-agent-rules-files-matrix">GitHub Copilot rules guide</a>.</td></tr></tbody></table></div>
+        <h2 id="copilot-menu-paths">Where Copilot personalization lives.</h2>
+        <div class="guide-table-wrap" role="region" aria-label="Where Copilot personalization lives.: table 1" tabindex="0"><table><thead><tr><th scope="col">Product</th><th scope="col">Where to paste rules</th><th scope="col">Key gotcha</th></tr></thead><tbody><tr><th scope="row"><strong>Copilot Chat / M365 Copilot</strong></th><td><strong>Settings (…) → Chat settings → Personalization → Custom instructions</strong></td><td>Applies to new chats (if enabled by IT admin).</td></tr><tr><th scope="row"><strong>Copilot Memory</strong></th><td><strong>Personalization → Memory</strong></td><td>Turning Memory off hides items but does <strong>not</strong> delete them—clear old notes manually.</td></tr><tr><th scope="row"><strong>GitHub Copilot (IDE)</strong></th><td><code>.github/copilot-instructions.md</code></td><td>Separate product (<a href="/guides/ai-coding-agent-rules-files-matrix">IDE rules guide</a>).</td></tr></tbody></table></div>
       </section>
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="five-copilot-templates">Five copy-paste Microsoft Copilot custom instruction templates.</h2>
-        <p>Paste one block into <strong>Personalization → Custom instructions</strong>—or customize your own block in our <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>:</p><h3>1. Executive Brief (M365 emails, Teams &amp; slide recaps)</h3><div class="guide-snippet" data-tuning-prompt>## How to respond to me (Microsoft Copilot)
+        <h2 id="five-copilot-templates">Five copy-paste Microsoft Copilot templates.</h2>
+        <p>Paste one block into <strong>Personalization → Custom instructions</strong>, or build your own in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>:</p><h3>1. Executive Brief</h3><div class="guide-snippet" data-tuning-prompt>## How to respond to me (Microsoft Copilot)
 
 - Lead with the decision, recommendation, or bottom-line answer in the first sentence.
 - Write in crisp, plain English; avoid corporate clichés, filler openings, and em-dash overuse.
 - When summarizing Teams threads or emails, output three sections: Decisions, Blockers, and Action Items (with owner + due date).
 - Separate confirmed facts from assumptions; flag missing information explicitly.
-- Skip generic closing offers like "Let me know if you'd like me to draft an email."</div><h3>2. Quantitative &amp; Excel / Finance Analyst</h3><div class="guide-snippet">- State assumptions, denominators, and time ranges before reporting summary numbers.
+- Skip generic closing offers like "Let me know if you'd like me to draft an email."</div><h3>2. Excel &amp; Finance Analyst</h3><div class="guide-snippet">- State assumptions, denominators, and time ranges before reporting summary numbers.
 - Use compact tables whenever comparing three or more options, quarters, or vendors.
 - Highlight anomalies, missing cells, or reconciliation gaps explicitly rather than smoothing over them.
-- Keep explanations under 120 words unless I ask for a full methodology note.</div><h3>3. Skeptical Proposal &amp; Deck Reviewer</h3><div class="guide-snippet">- Never open with praise for a draft or memo.
+- Keep explanations under 120 words unless I ask for a full methodology note.</div><h3>3. Skeptical Proposal Reviewer</h3><div class="guide-snippet">- Never open with praise for a draft or memo.
 - Identify the single weakest claim, unsupported number, or unaddressed stakeholder objection first.
 - Distinguish fatal gaps from minor wording edits.
-- Suggest exact replacement phrasing in active voice rather than vague advice.</div><h3>4. Calm Project Coordinator (DISC S style)</h3><div class="guide-snippet">- Organize multi-step work plans into sequential milestones with clear owners and dependencies.
+- Suggest exact replacement phrasing in active voice rather than vague advice.</div><h3>4. Calm Project Coordinator</h3><div class="guide-snippet">- Organize multi-step work plans into sequential milestones with clear owners and dependencies.
 - Keep tone steady, clear, and practical—no hype or alarmist language.
-- Confirm what is already settled before proposing scope changes.</div><h3>5. Plain-English Technical Explainer</h3><div class="guide-snippet">- Translate technical architecture or security policies into clear business impact first, then mechanics.
+- Confirm what is already settled before proposing scope changes.</div><h3>5. Plain-English Tech Explainer</h3><div class="guide-snippet">- Translate technical architecture or security policies into clear business impact first, then mechanics.
 - Keep paragraphs to 2–3 sentences; define acronyms once if cross-functional audiences will read the draft.</div>
       </section>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="memory-hygiene">Preventing Copilot Memory from fighting your Custom Instructions.</h2>
-        <ul><li><strong>Put tone in Custom instructions, facts in Memory:</strong> If Copilot remembers an old one-off request like <em>&ldquo;Always write formal 5-paragraph emails,&rdquo;</em> that memory can clash with your concise Custom Instructions. Audit <strong>Personalization → Memory</strong> monthly and delete outdated style memories.</li><li><strong>Check enterprise tenant policies:</strong> In Microsoft 365 work accounts, IT administrators control whether Personalization and Memory are enabled across the organization.</li><li><strong>Verify on a real thread:</strong> After saving, open a fresh Copilot chat and ask it to summarize a messy email thread—check that sentence one gives the decision with zero throat-clearing.</li></ul>
+        <ul><li><strong>Put tone in Custom instructions, facts in Memory:</strong> If Copilot saves an old request like <em>&ldquo;Write formal 5-paragraph emails,&rdquo;</em> it can fight your Custom Instructions. Check <strong>Personalization → Memory</strong> monthly and delete outdated style notes.</li><li><strong>Check work tenant rules:</strong> In M365 accounts, IT admins control whether Personalization and Memory are turned on.</li><li><strong>Test on a real thread:</strong> Open a fresh chat and ask Copilot to summarize an email thread—sentence one should give the decision with zero throat-clearing. For how we test rules across models, see our <a href="/methods">testing methods</a>.</li></ul>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>Questions people ask.</h2>
+        <h2>Questions people ask</h2>
         <div class="guide-faq">
           <details>
             <summary>Where are Custom Instructions in Microsoft Copilot?</summary>
             <p>Open Copilot Chat or Microsoft 365 Copilot, click Settings and more (…) → Chat settings → Personalization → Custom instructions, paste your rules, and save.</p>
           </details>
           <details>
-            <summary>Does turning off Copilot Memory delete everything it saved?</summary>
-            <p>No. Toggling Memory off stops Copilot from referencing saved memories in new responses, but previously stored entries remain until you manually review and delete them in Personalization → Memory.</p>
+            <summary>Does turning off Copilot Memory delete saved items?</summary>
+            <p>No. Switching Memory off stops Copilot from using saved memories in new chats, but old items stay stored until you delete them in Personalization → Memory.</p>
           </details>
           <details>
-            <summary>Are Microsoft 365 Copilot custom instructions the same as GitHub Copilot instructions?</summary>
-            <p>No. Microsoft 365 / Copilot Chat uses account-level Personalization settings, whereas GitHub Copilot in VS Code and JetBrains reads .github/copilot-instructions.md from your code repository.</p>
+            <summary>Is Microsoft 365 Copilot the same as GitHub Copilot?</summary>
+            <p>No. M365 Copilot uses account-level Personalization settings, while GitHub Copilot in VS Code reads .github/copilot-instructions.md inside your code repo.</p>
           </details>
           <details>
-            <summary>How do I stop Microsoft Copilot from writing overly corporate, wordy emails?</summary>
-            <p>Add three explicit lines to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain, everyday English with no corporate buzzwords,' and 'Keep routine email drafts under 100 words.'</p>
+            <summary>How do I stop Copilot from sounding overly corporate?</summary>
+            <p>Add three rules to Custom instructions: 'Lead with the main ask in sentence one,' 'Use plain English with no corporate buzzwords,' and 'Keep routine emails under 100 words.'</p>
           </details>
         </div>
       </section>
 
       <div class="divider tight"></div>
       <section>
-        <h2>What changed.</h2>
+        <h2>What changed</h2>
         <ul class="guide-changelog">
           <li><time datetime="2026-11-20">November 20, 2026</time> First published covering Microsoft Copilot Custom Instructions paths, Memory toggle behavior, and 5 workplace tone templates.</li>
         </ul>
@@ -147,7 +147,7 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Sources.</h2>
+        <h2>Sources</h2>
         <ul class="guide-sources">
           <li><a href="https://support.microsoft.com/copilot" target="_blank" rel="noopener">Microsoft Support: Personalize Microsoft Copilot with Memory and Custom Instructions</a></li>
           <li><a href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" target="_blank" rel="noopener">AgentTune Guide: AI Personality, Tone &amp; Verbosity Guidelines</a></li>
@@ -157,20 +157,19 @@
 
       <div class="divider tight"></div>
       <section>
-        <h2>Keep going.</h2>
+        <h2>Keep going</h2>
         <div class="guide-related">
           <a href="/tools/custom-instructions-generator"><span class="guide-related-kicker">Generator</span>Free Custom Instructions Generator (portable exports)</a>
           <a href="/guides/ai-coding-agent-rules-files-matrix"><span class="guide-related-kicker">GitHub Copilot</span>GitHub Copilot (.github/copilot-instructions.md) &amp; IDE rules</a>
           <a href="/guides/ai-instruction-precedence-overrides"><span class="guide-related-kicker">Precedence</span>Why AI ignores custom instructions: precedence &amp; overrides</a>
-          <a href="/guides/notion-ai-custom-instructions-agent-persona"><span class="guide-related-kicker">Notion AI</span>Notion AI custom instructions &amp; workspace agent persona templates</a>
         </div>
       </section>
 
     </main>
 
     <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a></span>
-      <span class="footer-legal"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
   <script defer src="/compact-tunings.js" fetchpriority="low"></script>

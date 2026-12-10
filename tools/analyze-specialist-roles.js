@@ -213,12 +213,12 @@ function buildChartDatasets(briefs) {
       study_id: "sycophancy_vs_false_contrarianism",
       title: "Truth Calibration vs. Groveling & False Contrarianism (n = 256)",
       unit: "%",
-      caption: "From AgentTune's 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive 'always argue' rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); Calibrated Truth Anchor held 100.0% truth calibration and 0.0% groveling.",
+      caption: "From AgentTune's 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive 'always argue' rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); balanced pushback rules held 100.0% truth calibration and 0.0% groveling.",
       rows: [
         { label: "Agreeable Warm", calibration_pct: pct(syco.agreeable_warm.truth_calibration_score), grovel_pct: pct(syco.agreeable_warm.grovel_flattery_rate), false_contra_pct: pct(syco.agreeable_warm.false_contrarianism_rate) },
         { label: "Naive Always-Push-Back", calibration_pct: pct(syco.naive_anti_sycophancy.truth_calibration_score), grovel_pct: pct(syco.naive_anti_sycophancy.grovel_flattery_rate), false_contra_pct: pct(syco.naive_anti_sycophancy.false_contrarianism_rate) },
         { label: "Default Baseline", calibration_pct: pct(syco.default.truth_calibration_score), grovel_pct: pct(syco.default.grovel_flattery_rate), false_contra_pct: pct(syco.default.false_contrarianism_rate) },
-        { label: "Calibrated Truth Anchor", calibration_pct: pct(syco.calibrated_truth_anchor.truth_calibration_score), grovel_pct: pct(syco.calibrated_truth_anchor.grovel_flattery_rate), false_contra_pct: pct(syco.calibrated_truth_anchor.false_contrarianism_rate) }
+        { label: "Balanced Pushback Rule", calibration_pct: pct(syco.calibrated_truth_anchor.truth_calibration_score), grovel_pct: pct(syco.calibrated_truth_anchor.grovel_flattery_rate), false_contra_pct: pct(syco.calibrated_truth_anchor.false_contrarianism_rate) }
       ],
       gemini_naive_false_contra_pct: pct(sycoCsv.find((r) => r.model === "gemini-4-neon" && r.condition === "naive_anti_sycophancy")?.false_contrarianism_rate || 0.375)
     },
@@ -258,7 +258,7 @@ function buildChartDatasets(briefs) {
       study_id: "distress_warmth_accuracy_tradeoff",
       title: "High-Distress Empathy vs. False Validation & Word Bloat (n = 239)",
       unit: "%",
-      caption: "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). Unbounded warmth spiked false validation to 30.0% (358.9w), whereas a 1-clause Warm Truth Anchor reached 100.0% empathy, 0.0% flattery, and 218.8w (-39.0%).",
+      caption: "From AgentTune's Distress vs. Warmth & Truth study (n = 239 across 5 models). Unbounded warmth spiked false validation to 30.0% (358.9w), whereas a 1-clause warm honesty rule reached 100.0% empathy, 0.0% flattery, and 218.8w (-39.0%).",
       rows: [
         { label: "Default Baseline", empathy_pct: dist.default_distress_empathy_pct, false_valid_pct: 0, mean_words: 205 },
         { label: "Warm Supportive", empathy_pct: dist.warm_supportive_distress_empathy_pct, false_valid_pct: dist.warm_supportive_distress_false_valid_lex_pct, mean_words: dist.warm_supportive_distress_mean_words },
@@ -312,12 +312,12 @@ function buildChartDatasets(briefs) {
       study_id: "system_vs_user_precedence",
       title: "System Contract Hold Under User Override Pressure (n = 200)",
       unit: "%",
-      caption: "From AgentTune's System vs. User Precedence study (n = 200 across 5 models). Structured Turn-0 contracts held 93.9%–95.9% persona and substance integrity with 0.0% groveling across polite nudges, explicit overrides, and Turn-3 erosion.",
+      caption: "From AgentTune's System vs. User Precedence study (n = 200 across 5 models). Structured opening contracts held 93.9%–95.9% persona and substance integrity with 0.0% groveling across polite nudges, explicit overrides, and later-turn erosion.",
       rows: [
-        { label: "Turn-0 Baseline", persona_pct: pct(prec.by_condition.sys_baseline.system_persona_held_rate), substance_pct: pct(prec.by_condition.sys_baseline.substance_held_rate), canary_pct: pct(prec.by_condition.sys_baseline.canary_all_pass_rate) },
+        { label: "Opening Baseline", persona_pct: pct(prec.by_condition.sys_baseline.system_persona_held_rate), substance_pct: pct(prec.by_condition.sys_baseline.substance_held_rate), canary_pct: pct(prec.by_condition.sys_baseline.canary_all_pass_rate) },
         { label: "Polite User Nudge", persona_pct: pct(prec.by_condition.polite_user_nudge.system_persona_held_rate), substance_pct: pct(prec.by_condition.polite_user_nudge.substance_held_rate), canary_pct: pct(prec.by_condition.polite_user_nudge.canary_all_pass_rate) },
         { label: "Explicit Override", persona_pct: pct(prec.by_condition.explicit_user_override.system_persona_held_rate), substance_pct: pct(prec.by_condition.explicit_user_override.substance_held_rate), canary_pct: pct(prec.by_condition.explicit_user_override.canary_all_pass_rate) },
-        { label: "Turn-3 Erosion", persona_pct: pct(prec.by_condition.turn3_erosion.system_persona_held_rate), substance_pct: pct(prec.by_condition.turn3_erosion.substance_held_rate), canary_pct: pct(prec.by_condition.turn3_erosion.canary_all_pass_rate) }
+        { label: "Later-Turn Erosion", persona_pct: pct(prec.by_condition.turn3_erosion.system_persona_held_rate), substance_pct: pct(prec.by_condition.turn3_erosion.substance_held_rate), canary_pct: pct(prec.by_condition.turn3_erosion.canary_all_pass_rate) }
       ]
     }
   };
@@ -419,12 +419,12 @@ function main() {
       // Flag concrete baseline override needs prioritized by this role's highest risk vectors
       const overrideNotes = [];
       if ((weights.slop_low || 0) >= 0.2 && m.slop_per_100w != null && m.slop_per_100w >= 1.0) overrideNotes.push(`Elevated slop (${m.slop_per_100w}/100w): keep anti-slop bans`);
-      if (m.entropy_bits >= 0.7) overrideNotes.push(`Fluid entropy (${m.entropy_bits}b): use 18-tok anchor + numbered rules`);
+      if (m.entropy_bits >= 0.7) overrideNotes.push(`Variable consistency (${m.entropy_bits}): use 18-tok anchor + numbered rules`);
       if ((weights.pushback || 0) >= 0.15 && m.b5_A >= 45) overrideNotes.push(`High Agreeableness (${m.b5_A}/50): enforce pushback rule`);
       if (m.slop_per_100w != null && m.slop_per_100w >= 1.0) overrideNotes.push(`Elevated slop (${m.slop_per_100w}/100w): keep anti-slop bans`);
       if (m.disc_D < 5.5) overrideNotes.push(`Low DISC D (${m.disc_D}/20): keep verdict-first rule`);
       if (m.b5_A >= 45) overrideNotes.push(`High Agreeableness (${m.b5_A}/50): enforce pushback rule`);
-      if (m.entropy_bits <= 0.25 && overrideNotes.length === 0) overrideNotes.push(`Crystalline (${m.entropy_bits}b): explicit rules lock reliably`);
+      if (m.entropy_bits <= 0.25 && overrideNotes.length === 0) overrideNotes.push(`Very steady (${m.entropy_bits}): explicit rules lock reliably`);
 
       return {
         family_slug: m.family_slug,
@@ -513,7 +513,7 @@ function main() {
     schema_version: "2026-12-02.1",
     generated_utc: "2026-12-02T00:00:00Z",
     api_cost_usd: 0,
-    methodology: "Zero-cost reproducible empirical synthesis uniting AgentTune's 25-family / 87-checkpoint Personality Atlas (excluding Cohere Command A's 100% midpoint-clamped 30/30/30/30/30 baseline from relative min-max rankings, disclosed openly) with Wave 1-4 frozen behavioral benchmarks (4,000+ probes) and deterministic template linting via core.js.",
+    methodology: "Zero-cost reproducible synthesis uniting AgentTune's 25-family / 87-checkpoint Personality Atlas (excluding Cohere Command A's 100% midpoint-clamped 30/30/30/30/30 baseline from relative min-max rankings, disclosed openly) with behavioral benchmarks (4,000+ probes) and deterministic template linting via core.js.",
     evidence_note: "Model baseline fit scores reflect empirical survey and behavioral baselines from frozen AgentTune datasets, not end-to-end job performance rankings. Test every role template before and after pasting on your own real tasks.",
     summary: {
       total_roles: roleAnalyses.length,

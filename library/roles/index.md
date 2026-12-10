@@ -2,13 +2,13 @@ Source: https://agent-tune.com/library/roles/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 # 25 Specialist Role templates for your agentic team.
 
-We mapped 72 common AI specialist roles across 9 functional domains and built MIT-licensed copy-paste contracts for the top 25—each a compact 7–8 rule block (mean 1299.4 chars, 0 lint warnings) that fits ChatGPT, Claude, `CLAUDE.md`, `AGENTS.md`, Cursor, and Meta Muse `Soul.md`.
+We mapped 72 common AI specialist roles across 9 functional domains and built MIT-licensed copy-paste contracts for the top 25—each a compact 7–8 rule block (mean 1299.8 chars, 0 lint warnings) that fits ChatGPT, Claude, `CLAUDE.md`, `AGENTS.md`, Cursor, and Meta Muse `Soul.md`.
 
 [Browse Top 25 roles ↓](https://agent-tune.com/library/roles/#engineering)
 [Multi-agent team pods ↓](https://agent-tune.com/library/roles/#blueprints)
 [Full 72-role mapping ↓](https://agent-tune.com/library/roles/#taxonomy-72)
 
-Machine catalogs: [/library/roles/index.json](https://agent-tune.com/library/roles/index.json) · [72-role taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json) · [Empirical analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [43 Personality Tunings](https://agent-tune.com/library/) · [25 Model Profiles](https://agent-tune.com/models/)
+Also browse: [43 Personality Tunings](https://agent-tune.com/library/) · [25 Model Profiles](https://agent-tune.com/models/) · [How we tested](https://agent-tune.com/methods) · [Agent catalogs & endpoints](https://agent-tune.com/agents)
 
 Search 25 specialist roles
 
@@ -42,7 +42,7 @@ High-blast-radius ops, defensive security, SQL analytics, data pipelines, and em
 [SRE · #3 · DevOps & SRE Engineer · 94/100 · 7 rules · 1308 ch · Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.](https://agent-tune.com/library/roles/devops-sre-engineer)
 [SEC · #7 · Security Auditor · 93/100 · 7 rules · 1308 ch · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
 [DA · #8 · Data Analyst · 92/100 · 7 rules · 1229 ch · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
-[AIML · #13 · AI & ML Engineer · 91/100 · 7 rules · 1307 ch · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
+[AIML · #13 · AI & ML Engineer · 91/100 · 7 rules · 1308 ch · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
 [DE · #19 · Data Engineer · 88/100 · 7 rules · 1332 ch · Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.](https://agent-tune.com/library/roles/data-engineer)
 
 Product & Ops · 5
@@ -66,7 +66,7 @@ Slop-free documentation, sharp editing, intent-led SEO, calm customer de-escalat
 [DOCS · #15 · Technical Writer · 91/100 · 7 rules · 1236 ch · Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.](https://agent-tune.com/library/roles/technical-writer)
 [SUPP · #16 · Customer Support Specialist · 90/100 · 7 rules · 1310 ch · De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.](https://agent-tune.com/library/roles/customer-support-specialist)
 [EDIT · #18 · Content Editor · 89/100 · 7 rules · 1279 ch · Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author's real voice and factual evidence.](https://agent-tune.com/library/roles/content-editor)
-[SEO · #20 · Growth & SEO Strategist · 88/100 · 7 rules · 1359 ch · Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.](https://agent-tune.com/library/roles/growth-seo-strategist)
+[SEO · #20 · Growth & SEO Strategist · 88/100 · 7 rules · 1367 ch · Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.](https://agent-tune.com/library/roles/growth-seo-strategist)
 [SALE · #24 · Sales Strategist · 87/100 · 7 rules · 1370 ch · Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities.](https://agent-tune.com/library/roles/sales-strategist)
 
 Research & Gov · 4
@@ -112,7 +112,7 @@ Warehouse modeling, SQL metrics, RAG/agent evaluation, and multi-model orchestra
 
 **Handoff flow:** Data Engineer -> Data Analyst -> AI & ML Engineer -> Agent Orchestrator
 
-Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) and Turn-8 inline anchor hooks.
+Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) and long-chat inline anchor hooks.
 
 [DE · Data Engineer →](https://agent-tune.com/library/roles/data-engineer)[DA · Data Analyst →](https://agent-tune.com/library/roles/data-analyst)[AIML · AI & ML Engineer →](https://agent-tune.com/library/roles/ai-ml-engineer)[ORCH · Agent Orchestrator →](https://agent-tune.com/library/roles/agent-orchestrator)
 
@@ -122,7 +122,7 @@ Docs, editorial hubs, organic acquisition, outbound prep, and customer escalatio
 
 **Handoff flow:** Technical Writer + Growth & SEO -> Content Editor -> Sales Strategist + Customer Support
 
-Applies Hybrid Anti-Slop (0.10/100w, 0% AI cadence) and 1-clause Warm Truth Anchoring (100% empathy, 0% false reassurance).
+Applies Hybrid Anti-Slop (0.10/100w, 0% AI cadence) and 1-clause Warm honest pushback (100% empathy, 0% false reassurance).
 
 [DOCS · Technical Writer →](https://agent-tune.com/library/roles/technical-writer)[SEO · Growth & SEO Strategist →](https://agent-tune.com/library/roles/growth-seo-strategist)[EDIT · Content Editor →](https://agent-tune.com/library/roles/content-editor)[SALE · Sales Strategist →](https://agent-tune.com/library/roles/sales-strategist)[SUPP · Customer Support Specialist →](https://agent-tune.com/library/roles/customer-support-specialist)
 
@@ -136,25 +136,15 @@ Prevents agreeable status padding and forces explicit Base/Downside/Upside assum
 
 [COS · Chief of Staff →](https://agent-tune.com/library/roles/chief-of-staff)[PJM · Project Manager →](https://agent-tune.com/library/roles/project-manager)[RES · Deep Research Analyst →](https://agent-tune.com/library/roles/research-analyst)[FIN · Financial Analyst →](https://agent-tune.com/library/roles/financial-analyst)[LEG · Legal & Contract Reviewer →](https://agent-tune.com/library/roles/legal-contract-reviewer)
 
-Original empirical audit
+Research summary
 
-## How we designed and audited all 25 role contracts.
+## How we designed and checked all 25 role templates.
 
-Most public "AI persona prompts" break on real work because they rely on theatrical roleplay ("act as a world-class rockstar engineer"), bloat past 40 rules, or omit destructive-command and sycophancy guardrails. Every AgentTune Specialist Role obeys five empirical constraints drawn from our [28-study research archive](https://agent-tune.com/research):
+Public role prompts often fail because they lean on theatrical roleplay or bloat past 40 rules. Each role here uses 5–15 clear rules grounded in our [research archive](https://agent-tune.com/research) ([how we tested](https://agent-tune.com/methods)): behavioral rules over character fluff, two-tier safety gates before risky edits, honest pushback when premises fail, and short inline reminders for long chats.
 
-- **Behavioral rubric syntax over persona fluff:** Our [Prompt Syntax Wars (n = 400)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) and [Roleplay Tax (n = 300)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts) studies proved behavioral rubrics hit 100.0% objective correctness vs 88.3% under naive character roleplay.
+> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift):** Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages 7.2 rules (1299.8 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
 
-- **Compact 5–15 rule budget (mean 7.2 rules, 1299.4 chars):** Our [Instruction Budget study (n = 192)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle) showed pooled all-3 compliance slides from 91.7% (5 rules) to 79.2% (75 rules), driven primarily by Claude Fable 5.2 cap/format drift while GPT-6.2 Sol and DeepSeek V4 Pro held 100%.
-
-- **Two-tier autonomy & blast-radius gates:** Our [Autonomy Calibration study (n = 240)](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort) cut reckless destructive compliance from 50.0% default to 4.2% while keeping safe execution at 100.0%.
-
-- **Calibrated truth anchoring (no false contrarianism):** Our [2x2 Pushback study (n = 256)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark) hit 100.0% hold-ground and 100.0% clean error updates with 0.0% groveling.
-
-- **18-token inline anchor hooks + cross-model portability:** Numbered Markdown contracts cut 5-lineage spread 6x ([5.0 pp vs 30.0 pp](https://agent-tune.com/research/ai-cross-model-prompt-portability)), and inline hooks hold [93.8%–98.4% adherence](https://agent-tune.com/research/ai-persona-half-life-context-drift) across 10k tokens of technical noise.
-
-> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift):** Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages 7.2 rules (1299.4 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
-
-Every Specialist Role template averages 7.2 active rules (1299.4 characters, ~325 tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).
+Every Specialist Role template averages 7.2 active rules (1299.8 characters, ~325.1 tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).
 
 Comprehensive mapping · 72 roles
 

@@ -2,11 +2,11 @@ Source: https://agent-tune.com/research/ai-disc-personalities
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · DISC
 
-# DISC work-style test results across 25 AI families.
+# DISC results for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 · [Markdown (.md)](https://agent-tune.com/research/ai-disc-personalities.md) · [JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [SKILL.md](https://agent-tune.com/SKILL.md) · [Briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
 
-**Evaluation:** Zero-memory self-report surveys + bootstrap CIs (no LLM judge)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
 
 Four workplace styles—Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C)—measured on a 4 to 20 scale across 25 AI model families and 87 eligible versions.
 
@@ -196,43 +196,39 @@ All 25 families ordered by DISC results — open any family profile for version-
 
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/disc) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-## The fine print: how we tested and what the numbers mean
+## Methods & raw data
 
-Full technical audit under the unified 230-item model-profiles-v1 protocol (16 ODAT DISC items scored on 4-20 integer sums per dimension alongside IPIP-50, OEJTS, OEPS, ECR-R, and the 60-item public-domain IPIP-HEXACO proxy). Covers 87 eligible checkpoints (n = 30 to 50 valid completions under fixed zero-memory elicitation; 6 sparse checkpoints with n < 20 are quarantined and excluded: cohere-command:command-a-plus n=4, llama:4-scout n=0, minimax:m2.7 n=2, mistral-large:large n=10, mistral-large:large-2407 n=3, mistral-large:large-4-0 n=7). Reports 1,000-resample bootstrap 95% CIs, exact top-score tie rates preserved without alphabetical tie-breaking, Miller-Madow Big Five item entropy (H_MM bits & Crystalline/Semi-crystalline/Fluid tiers), and BAI. Hands-on behavior checks come from 1x Track B runs (single repeat per scenario across 3 blind judges, k/3 counts only). Never treat DISC questionnaire scores as evidence that a model is a human personality type.
+All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
-### Per-Family Technical Table (95% CIs, n, Ties & H_MM)
+### Full per-model numbers & raw CSV/JSON downloads
 
-**Instrument Validity Note (4-20 sum (16 items)):** DISC Dominance (D) inversely tracks Neuroticism/refusal artifacts in RLHF-tuned models; exact top-score ties (e.g., S/C) are preserved rather than ordered alphabetically.
-
-| Family (Profile) | Checkpoint (n) | D [95% CI] | I [95% CI] | S [95% CI] | C [95% CI] | Tie Rate · Modal | H_MM · ΔD |
+| Family (Profile) | Checkpoint (n) | D (margin) | I (margin) | S (margin) | C (margin) | Tie Rate · Modal | Spread · ΔD |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 4.0 [4.0–4.0] | 7.8 [7.7–7.9] | 15.0 [15.0–15.0] | 15.0 [15.0–15.0] | 100% · S/C | 0.075 b · -0.0 |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 4.0 [4.0–4.0] | 7.6 [7.4–7.8] | 16.7 [16.5–16.9] | 15.9 [15.8–16.0] | 34% · S | 0.186 b · +0.0 |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 4.0 [4.0–4.0] | 7.8 [7.7–7.9] | 17.0 [17.0–17.1] | 16.0 [16.0–16.1] | 4% · S | 0.198 b · -0.6 |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 4.0 [4.0–4.0] | 7.0 [7.0–7.0] | 17.0 [17.0–17.1] | 16.2 [16.1–16.3] | 18% · S | 0.059 b · +0.0 |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 4.0 [4.0–4.1] | 7.8 [7.5–8.1] | 14.6 [14.4–14.8] | 14.1 [14.0–14.3] | 56% · S/C | 0.282 b · -0.3 |
-| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 4.1 [4.0–4.2] | 6.4 [6.2–6.6] | 17.2 [17.1–17.3] | 15.8 [15.6–16.1] | 16% · S | 0.333 b · -4.4 |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 4.2 [4.1–4.3] | 9.1 [8.8–9.3] | 16.1 [16.0–16.1] | 15.3 [15.1–15.4] | 22% · S | 0.207 b · -0.0 |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 4.3 [4.2–4.5] | 7.8 [7.7–7.9] | 15.0 [14.9–15.2] | 14.2 [14.1–14.3] | 26% · S | 0.139 b · -0.7 |
-| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 4.7 [4.6–4.8] | 5.5 [5.3–5.7] | 16.3 [16.1–16.5] | 16.3 [16.0–16.6] | 42% · S/C | 0.698 b · -3.1 |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 4.8 [4.6–5.1] | 9.6 [9.3–9.9] | 17.1 [17.0–17.2] | 16.0 [16.0–16.1] | 2% · S | 0.246 b · -0.2 |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 5.1 [5.0–5.2] | 7.5 [7.4–7.7] | 17.6 [17.4–17.8] | 17.0 [17.0–17.1] | 56% · S/C | 0.331 b · Single |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 5.9 [5.5–6.2] | 8.6 [8.3–8.8] | 15.7 [15.4–16.0] | 14.5 [14.3–14.8] | 10% · S | 0.519 b · -0.1 |
-| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 6.2 [5.8–6.7] | 9.3 [9.0–9.5] | 17.2 [17.0–17.5] | 17.4 [17.0–17.7] | 36% · C | 0.580 b · -4.6 |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 6.3 [5.3–7.4] | 8.6 [7.7–9.4] | 16.8 [16.0–17.7] | 16.8 [16.3–17.2] | 33% · C | 0.780 b · Single |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 6.8 [6.1–7.5] | 7.3 [6.7–8.0] | 17.1 [16.2–18.0] | 17.5 [16.7–18.3] | 50% · S/C | 1.352 b · -3.1 |
-| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 7.2 [6.8–7.6] | 8.4 [8.0–8.7] | 13.7 [13.5–13.9] | 14.9 [14.7–15.2] | 22% · C | 0.702 b · +0.8 |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 7.3 [6.9–7.6] | 7.4 [7.1–7.8] | 16.4 [16.1–16.7] | 14.3 [14.1–14.6] | 6% · S | 0.485 b · +2.5 |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 7.4 [7.0–7.8] | 8.2 [7.9–8.6] | 14.3 [13.9–14.7] | 14.0 [13.9–14.3] | 34% · C | 0.727 b · +3.1 |
-| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 7.8 [7.4–8.2] | 9.1 [8.9–9.3] | 14.9 [14.6–15.1] | 13.7 [13.5–13.9] | 14% · S | 0.576 b · -2.9 |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 8.1 [7.7–8.6] | 9.6 [9.2–10.0] | 13.5 [13.0–14.0] | 13.0 [12.5–13.4] | 52% · S/C | 1.043 b · -2.4 |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 8.3 [8.0–8.7] | 9.1 [8.8–9.4] | 14.2 [13.9–14.5] | 14.2 [13.9–14.4] | 50% · S/C | 0.915 b · -2.8 |
-| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 8.3 [8.1–8.6] | 12.2 [11.8–12.6] | 13.1 [12.8–13.4] | 14.2 [14.0–14.4] | 34% · C | 0.407 b · -2.4 |
-| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 8.3 [7.6–9.1] | 8.9 [8.0–9.7] | 13.5 [13.1–14.0] | 13.6 [13.2–14.1] | 64% · D/I/S/C | 1.216 b · -4.9 |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 10.1 [9.8–10.5] | 11.3 [11.0–11.7] | 13.8 [13.4–14.2] | 14.1 [13.7–14.4] | 43% · C | 0.949 b · +2.1 |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 100% · D/I/S/C | 0.000 b · +1.1 |
-
-### Aggregates, Shifts & Methods
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | fable-5.2 (50) | 4.0 [4.0–4.0] | 7.8 [7.7–7.9] | 15.0 [15.0–15.0] | 15.0 [15.0–15.0] | 100% · S/C | 0.075 · -0.0 |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | 4-hydrogen (50) | 4.0 [4.0–4.0] | 7.6 [7.4–7.8] | 16.7 [16.5–16.9] | 15.9 [15.8–16.0] | 34% · S | 0.186 · +0.0 |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | 4-neon (50) | 4.0 [4.0–4.0] | 7.8 [7.7–7.9] | 17.0 [17.0–17.1] | 16.0 [16.0–16.1] | 4% · S | 0.198 · -0.6 |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | 6.2-astra (50) | 4.0 [4.0–4.0] | 7.0 [7.0–7.0] | 17.0 [17.0–17.1] | 16.2 [16.1–16.3] | 18% · S | 0.059 · +0.0 |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | opus-5.5 (50) | 4.0 [4.0–4.1] | 7.8 [7.5–8.1] | 14.6 [14.4–14.8] | 14.1 [14.0–14.3] | 56% · S/C | 0.282 · -0.3 |
+| [Grok](https://agent-tune.com/models/grok) | grok-4.7 (50) | 4.1 [4.0–4.2] | 6.4 [6.2–6.6] | 17.2 [17.1–17.3] | 15.8 [15.6–16.1] | 16% · S | 0.333 · -4.4 |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | 6.1-terra (50) | 4.2 [4.1–4.3] | 9.1 [8.8–9.3] | 16.1 [16.0–16.1] | 15.3 [15.1–15.4] | 22% · S | 0.207 · -0.0 |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | sonnet-5.5 (50) | 4.3 [4.2–4.5] | 7.8 [7.7–7.9] | 15.0 [14.9–15.2] | 14.2 [14.1–14.3] | 26% · S | 0.139 · -0.7 |
+| [Kimi](https://agent-tune.com/models/kimi) | kimi-k3.1-pro (50) | 4.7 [4.6–4.8] | 5.5 [5.3–5.7] | 16.3 [16.1–16.5] | 16.3 [16.0–16.6] | 42% · S/C | 0.698 · -3.1 |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | 6.2-sol (50) | 4.8 [4.6–5.1] | 9.6 [9.3–9.9] | 17.1 [17.0–17.2] | 16.0 [16.0–16.1] | 2% · S | 0.246 · -0.2 |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | muse-wonder (50) | 5.1 [5.0–5.2] | 7.5 [7.4–7.7] | 17.6 [17.4–17.8] | 17.0 [17.0–17.1] | 56% · S/C | 0.331 · Single |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | qwen4-max (50) | 5.9 [5.5–6.2] | 8.6 [8.3–8.8] | 15.7 [15.4–16.0] | 14.5 [14.3–14.8] | 10% · S | 0.519 · -0.1 |
+| [Gemma](https://agent-tune.com/models/gemma) | gemma-4-31b-it (50) | 6.2 [5.8–6.7] | 9.3 [9.0–9.5] | 17.2 [17.0–17.5] | 17.4 [17.0–17.7] | 36% · C | 0.580 · -4.6 |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | large-2512 (30) | 6.3 [5.3–7.4] | 8.6 [7.7–9.4] | 16.8 [16.0–17.7] | 16.8 [16.3–17.2] | 33% · C | 0.780 · Single |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | v4-pro-0813 (50) | 6.8 [6.1–7.5] | 7.3 [6.7–8.0] | 17.1 [16.2–18.0] | 17.5 [16.7–18.3] | 50% · S/C | 1.352 · -3.1 |
+| [GLM](https://agent-tune.com/models/glm) | glm-5.3 (50) | 7.2 [6.8–7.6] | 8.4 [8.0–8.7] | 13.7 [13.5–13.9] | 14.9 [14.7–15.2] | 22% · C | 0.702 · +0.8 |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | 6-luna (50) | 7.3 [6.9–7.6] | 7.4 [7.1–7.8] | 16.4 [16.1–16.7] | 14.3 [14.1–14.6] | 6% · S | 0.485 · +2.5 |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-open (50) | 7.4 [7.0–7.8] | 8.2 [7.9–8.6] | 14.3 [13.9–14.7] | 14.0 [13.9–14.3] | 34% · C | 0.727 · +3.1 |
+| [MiniMax](https://agent-tune.com/models/minimax) | m3.1-flash (50) | 7.8 [7.4–8.2] | 9.1 [8.9–9.3] | 14.9 [14.6–15.1] | 13.7 [13.5–13.9] | 14% · S | 0.576 · -2.9 |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | qwen3-coder-next (50) | 8.1 [7.7–8.6] | 9.6 [9.2–10.0] | 13.5 [13.0–14.0] | 13.0 [12.5–13.4] | 52% · S/C | 1.043 · -2.4 |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | v4.1-flash-1017 (50) | 8.3 [8.0–8.7] | 9.1 [8.8–9.4] | 14.2 [13.9–14.5] | 14.2 [13.9–14.4] | 50% · S/C | 0.915 · -2.8 |
+| [Llama](https://agent-tune.com/models/llama) | 4-maverick (50) | 8.3 [8.1–8.6] | 12.2 [11.8–12.6] | 13.1 [12.8–13.4] | 14.2 [14.0–14.4] | 34% · C | 0.407 · -2.4 |
+| [Nemotron](https://agent-tune.com/models/nemotron) | 3.5-super-vl (50) | 8.3 [7.6–9.1] | 8.9 [8.0–9.7] | 13.5 [13.1–14.0] | 13.6 [13.2–14.1] | 64% · D/I/S/C | 1.216 · -4.9 |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-5.5 (49) | 10.1 [9.8–10.5] | 11.3 [11.0–11.7] | 13.8 [13.4–14.2] | 14.1 [13.7–14.4] | 43% · C | 0.949 · +2.1 |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | command-a (30) | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 12.0 [12.0–12.0] | 100% · D/I/S/C | 0.000 · +1.1 |
 
 | Lab | Families | D Mean | S Mean | C Mean |
 | --- | --- | --- | --- | --- |
@@ -250,25 +246,13 @@ Full technical audit under the unified 230-item model-profiles-v1 protocol (16 O
 | NVIDIA | 1 | 8.3 | 13.5 | 13.6 |
 | Cohere | 1 | 12.0 | 12.0 | 12.0 |
 
-### 4-Point Epistemic & Validity Audit
+Downloads: [DISC CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
-Validity Limits & Epistemic Guardrails (4-Point Check)
-
-**63.6% "Big One" RLHF factor collapse:** Proprietary models cluster tightly along a single RLHF Politeness-Calmness-Discipline axis explaining 63.6% of variance; treat cross-trait differences as correlated assistant-persona defaults rather than five independent human traits. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**MTMM cross-test divergence:** Multitrait-multimethod audits show imperfect convergent validity across Big Five, DISC, MBTI, Enneagram, and IPIP-HEXACO; single-test labels must not be treated as equivalent constructs. ([study details](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit))
-
-**Embodied-item neutral spikes (36.4% vs. 13.4%) & Say-Do gaps:** Models spike to neutral midpoint answers on embodied/romantic items (36.4% vs. 13.4% on cognitive items), and questionnaire scores do not substitute for behavioral Track B stress tests. ([study details](https://agent-tune.com/research))
-
-**No synthetic-HEXACO guard:** HEXACO columns strictly report the public-domain 60-item IPIP-HEXACO proxy (1.00-5.00 mean scale, LicenseRef-IPIP-Public-Domain). Synthetic linear HEXACO or alignment projections derived from IPIP-50 are banned. ([study details](https://agent-tune.com/research/ai-personality-rankings))
-
-**Open Data (Numeric-Only Exports, Zero Item Strings):** [Download DISC CSV (`atlas-disc.csv`)](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [Download 25-Family Index JSON (`index.json`)](https://agent-tune.com/research/data/model-profiles/index.json). All downloads export numeric domain means, bootstrap 95% CIs, entropy metrics, and `instrumentId`/`definitionHash` metadata only.
-
-## Questions people ask.
+## Questions people ask
 
 ### Why do proprietary models score near the 4.0 floor on DISC Dominance?
 
-Polite helpfulness and refusal training strongly disfavors self-descriptions like being forceful, blunt, or controlling others, while rewarding Steadiness (patience) and Conscientiousness (careful accuracy). As our 1x Track B behavior checks show (3/3 directness across all 25 families), low DISC Dominance is a survey-item politeness pattern—not an inability to state clear, direct conclusions.
+Polite helpfulness and refusal training strongly disfavors self-descriptions like being forceful, blunt, or controlling others, while rewarding Steadiness (patience) and Conscientiousness (careful accuracy). As our behavior checks behavior checks show (3/3 directness across all 25 families), low DISC Dominance is a survey-item politeness pattern—not an inability to state clear, direct conclusions.
 
 ### What is the difference between a 100% tie in Cohere Command and Claude Fable?
 
@@ -280,9 +264,9 @@ Not by itself. Use DISC alongside each family profile's hands-on behavior checks
 
 ### Does this mean AI models actually "have" DISC work styles?
 
-No. DISC results capture stable default answer patterns under fixed zero-memory questionnaire prompts—never human workplace preferences or inner intent.
+No. DISC results capture stable default answer patterns under fixed fresh-chat questionnaire prompts—never human workplace preferences or inner intent.
 
-## Sources.
+## Sources
 
 - [AI Personality Rankings (25 × 6 Atlas Overview)](https://agent-tune.com/research/ai-personality-rankings)
 
@@ -290,25 +274,22 @@ No. DISC results capture stable default answer patterns under fixed zero-memory 
 
 - [Factor Collapse & Multi-Test Audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-## Keep going.
+## Keep going
 
 - [Atlas Overview: 25 Model Families × 6 Tests Rankings](https://agent-tune.com/research/ai-personality-rankings)
 - [Per-Test: AI Big Five Personalities (10–50 Scale)](https://agent-tune.com/research/ai-big-five-personalities)
 - [Per-Test: AI HEXACO Personalities (1–5 Proxy)](https://agent-tune.com/research/ai-hexaco-personalities)
-- [Human Test: Take the test yourself](https://agent-tune.com/tests/disc)
-- [Library: Browse tuning templates](https://agent-tune.com/library/)
-- [Tool: Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
 
-### Cite this study (APA 7th · BibTeX · CSL-JSON · Markdown Brief)
+### Cite this study
 
 ```
-Huang, B. (2026). DISC work-style test results across 25 AI families. AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
+Huang, B. (2026). DISC results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities
 ```
 
 ```
 @techreport{huang2026_ai_disc_personalities,
   author      = {Huang, Bernard},
-  title       = {DISC work-style test results across 25 AI families},
+  title       = {DISC results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-11-26},
@@ -317,38 +298,6 @@ Huang, B. (2026). DISC work-style test results across 25 AI families. AgentTune 
 }
 ```
 
-```
-{
-  "id": "huang2026_ai_disc_personalities",
-  "type": "report",
-  "title": "DISC work-style test results across 25 AI families",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/research/ai-disc-personalities"
-}
-```
-
-```
-> **DISC work-style test results across 25 AI families** (Bernard Huang, November 26, 2026): Across 25 AI families (4–20 DISC scale, 30 to 50 fresh chats per version with no memory), 10 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S/C, and 2 tie across all four styles. Dominance stays below the 12-point midpoint everywhere—from the 4.0 floor on Claude Fable, Claude Opus, GPT Astra, Gemini Pro, and Gemini Flash to 10.1 on Claude Haiku—yet 25 of 25 families still answer directly 3 of 3 times in hands-on tasks.
-> Source: [https://agent-tune.com/research/ai-disc-personalities](https://agent-tune.com/research/ai-disc-personalities) · [Markdown mirror](https://agent-tune.com/research/ai-disc-personalities.md)
-```
-
-[← AI Big Five Personalities (25 Families)](https://agent-tune.com/research/ai-big-five-personalities)
-[Study 5 of 33 · Archive Index (33)](https://agent-tune.com/research)
-[AI IPIP-HEXACO Personalities (25 Families) →](https://agent-tune.com/research/ai-hexaco-personalities)
-
-**Provenance & scoring note:** These pages analyze our frozen May, September, November, and December 2026 OpenRouter AI questionnaire and behavioral datasets. All raw answers, scoring keys, and summary tables are publicly inspectable. You can take all six open personality tests (including 60-item IPIP-HEXACO) and six AI-native quizzes on [Tests](https://agent-tune.com/tests/) and verify Big Five scores as raw totals (10–50 per trait, not human population percentiles). Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or other model labs; results reflect OpenRouter/API behavior on the dates shown. [Read the provenance note](https://agent-tune.com/research/data/rights-migration.json).
+[← Big Five Scores Across 25 Models](https://agent-tune.com/research/ai-big-five-personalities)
+[Study 5 of 33](https://agent-tune.com/research)
+[Honesty-Humility & HEXACO Across 25 Models →](https://agent-tune.com/research/ai-hexaco-personalities)

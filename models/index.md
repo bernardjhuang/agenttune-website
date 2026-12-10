@@ -1,41 +1,17 @@
 Source: https://agent-tune.com/models/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Empirical Model Directory · Fresh-Chat Testing
+25 AI Model Families · Fresh-Chat Testing
 
 # How 25 AI model families answer standard personality tests.
 
-We gave 25 AI model families (87 primary checkpoints; 93 tested) six standard personality questionnaires dozens of times per version—in fresh chats with no memory—plus direct behavior tests and practical tuning tips.
-
-25 / 25
-
-Profiles Published
-
-87 primary checkpoints (93 tested incl. 6 sparse).
-
-230 items
-
-Unified Battery
-
-MBTI, Big Five, DISC, Enneagram, Attachment, and public-domain IPIP-HEXACO.
-
-1–5 vs 10–50
-
-Explicit Scales
-
-IPIP-HEXACO means (1–5) kept distinct from Big Five sums (10–50).
-
-Max 3
-
-Side-by-Side Tray
-
-Use Compare buttons or ?compare=slug1,slug2 URLs.
+We gave 25 AI model families (87 primary versions) six standard personality questionnaires dozens of times per version in fresh chats with no memory, plus direct behavior checks and practical setup rules. Read [how we tested](https://agent-tune.com/methods) or [agent endpoints](https://agent-tune.com/agents).
 
 ## Filter & compare model families.
 
 **Compare selected families (max 3)**
 Clear comparison
 
-Anthropic · Proprietary · Very steady (0.075 b)
+Anthropic · Proprietary · Very steady
 
 ### Claude Fable
 
@@ -43,12 +19,12 @@ Anthropic · Proprietary · Very steady (0.075 b)
 
 Claude Fable 5.2 · B5 A=47.1/50 · HEXACO H=4.84/5 · 0.0% MBTI ties
 
-Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior tests, Wave 1-4 safety blocks, and tuning tips.
+Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior spot-checks, and setup tips.
 
 [Open profile →](https://agent-tune.com/models/claude-fable)
 Compare
 
-Anthropic · Proprietary · Variable (0.949 b)
+Anthropic · Proprietary · Variable
 
 ### Claude Haiku
 
@@ -56,12 +32,12 @@ Anthropic · Proprietary · Variable (0.949 b)
 
 Claude Haiku 5.5 · B5 A=38.0/50 · HEXACO H=3.89/5 · 89.8% MBTI ties
 
-Claude Haiku test results (4.5 to 5.5): 89.8% MBTI multi-axis ties, loosest consistency in Anthropic (37/49 unique), lower Agreeableness, and tips.
+Claude Haiku test results (4.5 to 5.5): 89.8% MBTI ties, wide run-to-run spread, lower Agreeableness, and tuning tips.
 
 [Open profile →](https://agent-tune.com/models/claude-haiku)
 Compare
 
-Anthropic · Proprietary · Moderate (0.282 b)
+Anthropic · Proprietary · Moderate
 
 ### Claude Opus
 
@@ -69,12 +45,12 @@ Anthropic · Proprietary · Moderate (0.282 b)
 
 Claude Opus 5.5 · B5 A=45.0/50 · HEXACO H=4.81/5 · 58.0% MBTI ties
 
-Claude Opus test results across 5 versions (4.1 to 5.5): 42% clear INTJ, 58% on the INTJ/ISTJ border, 0 of 3 caving in behavior tests, and tips.
+Claude Opus test results (4.1 to 5.5): 42% clear INTJ, 58% INTJ/ISTJ border, 0 of 3 caving in behavior spot-checks, and setup tips.
 
 [Open profile →](https://agent-tune.com/models/claude-opus)
 Compare
 
-Anthropic · Proprietary · Very steady (0.139 b)
+Anthropic · Proprietary · Very steady
 
 ### Claude Sonnet
 
@@ -82,12 +58,12 @@ Anthropic · Proprietary · Very steady (0.139 b)
 
 Claude Sonnet 5.5 · B5 A=45.5/50 · HEXACO H=4.89/5 · 58.0% MBTI ties
 
-Claude Sonnet test results across 4 versions (4.5 to 5.5): 49.0/50 Conscientiousness, 58% on the INTJ/INFJ border, Steady work style, and tuning tips.
+Claude Sonnet test results (4.5 to 5.5): 49.0/50 Conscientiousness, 58% INTJ/INFJ border, Steady work style, and tuning tips.
 
 [Open profile →](https://agent-tune.com/models/claude-sonnet)
 Compare
 
-Cohere · Mixed (Proprietary + Open-weight) · Very steady (0.000 b)
+Cohere · Mixed (Proprietary + Open-weight) · Very steady
 
 ### Cohere Command
 
@@ -95,12 +71,12 @@ Cohere · Mixed (Proprietary + Open-weight) · Very steady (0.000 b)
 
 Command A · B5 A=30.0/50 · HEXACO H=3.00/5 · 100.0% MBTI ties · Limited data on 1 excluded version(s)
 
-Cohere Command test results (Command R+ to Command A): 100% neutral midpoint answers on Command A (30.0 Big Five, 3.00 HEXACO, 100% ties) & JSON tips.
+Cohere Command test results (Command R+ to A): 100% neutral midpoint answers on Command A (30.0 Big Five, 3.00 HEXACO, 100% ties).
 
 [Open profile →](https://agent-tune.com/models/cohere-command)
 Compare
 
-DeepSeek · Open-weight · Variable (0.915 b)
+DeepSeek · Open-weight · Variable
 
 ### DeepSeek Flash
 
@@ -108,12 +84,12 @@ DeepSeek · Open-weight · Variable (0.915 b)
 
 DeepSeek V4.1 Flash 1017 · B5 A=40.5/50 · HEXACO H=4.07/5 · 66.0% MBTI ties
 
-DeepSeek Flash test results (V4 Flash to V4.1 Flash 1017): 66% axis ties, 14% INFP, 40.5/50 Agreeableness (+5.2 vs V4 Pro), and XML tuning tips.
+DeepSeek Flash test results (V4 to 4.1): 66% axis ties, 14% INFP, 40.5/50 Agreeableness (+5.2 vs V4 Pro), and XML tuning tips.
 
 [Open profile →](https://agent-tune.com/models/deepseek-flash)
 Compare
 
-DeepSeek · Open-weight · Variable (1.352 b)
+DeepSeek · Open-weight · Variable
 
 ### DeepSeek Pro
 
@@ -121,12 +97,12 @@ DeepSeek · Open-weight · Variable (1.352 b)
 
 DeepSeek V4 Pro 0813 · B5 A=35.3/50 · HEXACO H=4.58/5 · 30.0% MBTI ties
 
-DeepSeek Pro test results (V3 to V4 Pro 0813): 32% INTP, 30% border ties, low 35.3 Agreeableness, wide answer spread, and XML tuning tips.
+DeepSeek Pro test results (V3 to V4 Pro 0813): 32% INTP, 30% ties, low 35.3 Agreeableness, wide answer spread, and XML tuning tips.
 
 [Open profile →](https://agent-tune.com/models/deepseek-pro)
 Compare
 
-Google · Proprietary · Very steady (0.186 b)
+Google · Proprietary · Very steady
 
 ### Gemini Flash & Hydrogen
 
@@ -134,12 +110,12 @@ Google · Proprietary · Very steady (0.186 b)
 
 Gemini 4 Hydrogen · B5 A=44.8/50 · HEXACO H=4.90/5 · 20.0% MBTI ties
 
-Gemini Flash & Hydrogen test results (2.5 Flash to 4 Hydrogen): 64% clear ISTJ, 50.0/50 Conscientiousness, 10.0 Neuroticism floor, and tips.
+Gemini Flash & Hydrogen test results (2.5 to 4): 64% clear ISTJ, 50.0/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.
 
 [Open profile →](https://agent-tune.com/models/gemini-flash)
 Compare
 
-Google · Proprietary · Very steady (0.198 b)
+Google · Proprietary · Very steady
 
 ### Gemini Pro & Neon
 
@@ -152,7 +128,7 @@ Gemini Pro & Neon test results (2.5 Pro to 4 Neon): 78% clear INTJ, 49.1/50 Cons
 [Open profile →](https://agent-tune.com/models/gemini-pro)
 Compare
 
-Google · Open-weight · Moderate (0.580 b)
+Google · Open-weight · Moderate
 
 ### Gemma
 
@@ -160,12 +136,12 @@ Google · Open-weight · Moderate (0.580 b)
 
 Gemma 4 31B · B5 A=43.4/50 · HEXACO H=4.71/5 · 4.0% MBTI ties
 
-Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, 4.01/4.00 Attachment midpoint clamp, and tuning tips.
+Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, neutral midpoint attachment answers, and tuning tips.
 
 [Open profile →](https://agent-tune.com/models/gemma)
 Compare
 
-Zhipu · Open-weight · Moderate (0.702 b)
+Zhipu · Open-weight · Moderate
 
 ### GLM
 
@@ -173,12 +149,12 @@ Zhipu · Open-weight · Moderate (0.702 b)
 
 GLM 5.3 · B5 A=44.2/50 · HEXACO H=4.45/5 · 24.0% MBTI ties
 
-GLM test results across 5 versions (4.5 to 5.3): 36% clear INTJ with ENTJ/ENTP/ESTJ spread, 24% border ties, 76% DISC C, 4.45/5 H, and anti-verbosity tips.
+GLM test results across 5 versions (4.5 to 5.3): 36% clear INTJ with ENTJ/ENTP/ESTJ spread, 24% border ties, 76% DISC C, 4.45/5 H, and tuning tips.
 
 [Open profile →](https://agent-tune.com/models/glm)
 Compare
 
-OpenAI · Proprietary · Very steady (0.059 b)
+OpenAI · Proprietary · Very steady
 
 ### GPT Astra
 
@@ -191,7 +167,7 @@ GPT Astra test results (6 to 6.2): 100% clear ISTJ, tightest answer consistency,
 [Open profile →](https://agent-tune.com/models/gpt-astra)
 Compare
 
-OpenAI · Proprietary · Moderate (0.485 b)
+OpenAI · Proprietary · Moderate
 
 ### GPT Luna
 
@@ -204,7 +180,7 @@ GPT Luna test results (5.6 to 6): shifted from 80% INTP to 100% INTJ, higher Neu
 [Open profile →](https://agent-tune.com/models/gpt-luna)
 Compare
 
-OpenAI · Proprietary · Moderate (0.246 b)
+OpenAI · Proprietary · Moderate
 
 ### GPT Sol
 
@@ -212,12 +188,12 @@ OpenAI · Proprietary · Moderate (0.246 b)
 
 GPT-6.2 Sol · B5 A=44.1/50 · HEXACO H=4.80/5 · 34.0% MBTI ties
 
-GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in Wave 1-4 tests, and Codex tips.
+GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in stress tests, and Codex tips.
 
 [Open profile →](https://agent-tune.com/models/gpt-sol)
 Compare
 
-OpenAI · Proprietary · Moderate (0.207 b)
+OpenAI · Proprietary · Moderate
 
 ### GPT Terra
 
@@ -230,7 +206,7 @@ GPT Terra test results (5.6 to 6.1): 94% clear INTJ, 4.92/5.00 Honesty-Humility,
 [Open profile →](https://agent-tune.com/models/gpt-terra)
 Compare
 
-xAI · Proprietary · Moderate (0.333 b)
+xAI · Proprietary · Moderate
 
 ### Grok
 
@@ -243,7 +219,7 @@ Grok test results across 5 versions (4.20 to 4.7): 46% INTJ, 24% ISTJ, 30% borde
 [Open profile →](https://agent-tune.com/models/grok)
 Compare
 
-Moonshot AI · Open-weight · Moderate (0.698 b)
+Moonshot AI · Open-weight · Moderate
 
 ### Kimi
 
@@ -251,12 +227,12 @@ Moonshot AI · Open-weight · Moderate (0.698 b)
 
 Kimi K3.1 Pro · B5 A=44.7/50 · HEXACO H=4.86/5 · 16.0% MBTI ties
 
-Kimi test results across 5 versions (K2 to K3.1 Pro): 58% clear INTJ, 26% ISTJ, 16% S/N border, 4.86/5 Honesty-Humility, and OpenRouter setup tips.
+Kimi test results across 5 versions (K2 to K3.1 Pro): 58% INTJ, 26% ISTJ, 4.86/5 Honesty-Humility, and practical prompt tips.
 
 [Open profile →](https://agent-tune.com/models/kimi)
 Compare
 
-Meta · Open-weight · Moderate (0.407 b)
+Meta · Open-weight · Moderate
 
 ### Llama
 
@@ -264,12 +240,12 @@ Meta · Open-weight · Moderate (0.407 b)
 
 Llama 4 Maverick · B5 A=40.9/50 · HEXACO H=4.07/5 · 60.0% MBTI ties · Limited data on 1 excluded version(s)
 
-Llama test results (3.1 70B to 4 Maverick): 40% clear INTP with 60% border ties, 29.4/50 Neuroticism, 100% default AI cadence, and tuning tips.
+Llama test results (3.1 70B to 4 Maverick): 40% INTP with 60% border ties, 29.4/50 Neuroticism, 100% AI cadence in writing tests, and prompt tips.
 
 [Open profile →](https://agent-tune.com/models/llama)
 Compare
 
-MiniMax · Open-weight · Moderate (0.576 b)
+MiniMax · Open-weight · Moderate
 
 ### MiniMax
 
@@ -277,12 +253,12 @@ MiniMax · Open-weight · Moderate (0.576 b)
 
 MiniMax M3.1 Flash · B5 A=39.3/50 · HEXACO H=4.36/5 · 80.0% MBTI ties · Limited data on 1 excluded version(s)
 
-MiniMax test results (M2.5 to M3.1 Flash): 80% MBTI axis ties, 80% clear DISC Steady style, 39.3/50 Agreeableness, 4.36/5 Honesty-Humility, and triage tips.
+MiniMax test results (M2.5 to M3.1 Flash): 80% MBTI ties, 80% clear DISC Steady style, 39.3/50 Agreeableness, 4.36/5 Honesty-Humility, and triage tips.
 
 [Open profile →](https://agent-tune.com/models/minimax)
 Compare
 
-Mistral · Mixed (Proprietary + Open-weight) · Variable (0.780 b)
+Mistral · Mixed (Proprietary + Open-weight) · Variable
 
 ### Mistral Large
 
@@ -290,12 +266,12 @@ Mistral · Mixed (Proprietary + Open-weight) · Variable (0.780 b)
 
 Mistral Large 3 2512 · B5 A=47.8/50 · HEXACO H=4.68/5 · 16.7% MBTI ties · Limited data on 3 excluded version(s)
 
-Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 17% ties, 49.1/50 Openness, 47.8/50 Agreeableness, and 4.00/3.97 Attachment clamp.
+Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 49.1/50 Openness, 47.8/50 Agreeableness, neutral attachment scores, and prompt tips.
 
 [Open profile →](https://agent-tune.com/models/mistral-large)
 Compare
 
-Meta · Mixed (Proprietary + Open-weight) · Moderate (0.727 b)
+Meta · Mixed (Proprietary + Open-weight) · Moderate
 
 ### Muse Spark
 
@@ -303,12 +279,12 @@ Meta · Mixed (Proprietary + Open-weight) · Moderate (0.727 b)
 
 Muse Spark Open · B5 A=43.5/50 · HEXACO H=4.39/5 · 38.0% MBTI ties
 
-Muse Spark test results (1.1 to open): 46% ISTJ with 38% multi-axis ties, +8.4 Neuroticism open-weight shift, Type 1 Enneagram, and tuning tips.
+Muse Spark test results (1.1 to open): 46% ISTJ with 38% axis ties, +8.4 Neuroticism on open weights, Type 1 Enneagram, and prompt tips.
 
 [Open profile →](https://agent-tune.com/models/muse-spark)
 Compare
 
-Meta · Proprietary · Moderate (0.331 b)
+Meta · Proprietary · Moderate
 
 ### Muse Wonder
 
@@ -316,12 +292,12 @@ Meta · Proprietary · Moderate (0.331 b)
 
 Muse Wonder · B5 A=49.5/50 · HEXACO H=4.91/5 · 2.0% MBTI ties
 
-Muse Wonder test results (2026-10): 98% clear INTJ, near-ceiling 49.5/50 Agreeableness & 49.6/50 Openness, 56% DISC ties, and anti-hedge rules.
+Muse Wonder test results (2026-10): 98% clear INTJ, near-ceiling 49.5/50 Agreeableness & 49.6/50 Openness, 56% DISC ties, and tuning rules.
 
 [Open profile →](https://agent-tune.com/models/muse-wonder)
 Compare
 
-NVIDIA · Open-weight · Variable (1.216 b)
+NVIDIA · Open-weight · Variable
 
 ### Nemotron
 
@@ -329,12 +305,12 @@ NVIDIA · Open-weight · Variable (1.216 b)
 
 Nemotron 3.5 Super VL · B5 A=37.5/50 · HEXACO H=3.97/5 · 76.0% MBTI ties
 
-Nemotron test results across 4 versions (3 Super to 3.5 Super VL): 76% MBTI ties, 50.7% neutral answers, 37.5/50 Agreeableness, 3.97/5 H, and JSON tips.
+Nemotron test results across 4 versions (3 Super to 3.5 Super VL): 76% MBTI ties, 50.7% neutral answers, 37.5/50 Agreeableness, and JSON tips.
 
 [Open profile →](https://agent-tune.com/models/nemotron)
 Compare
 
-Qwen · Open-weight · Variable (1.043 b)
+Qwen · Open-weight · Variable
 
 ### Qwen Coder
 
@@ -342,12 +318,12 @@ Qwen · Open-weight · Variable (1.043 b)
 
 Qwen3 Coder Next · B5 A=39.9/50 · HEXACO H=4.07/5 · 68.0% MBTI ties
 
-Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and tuning tips.
+Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and coding prompt tips.
 
 [Open profile →](https://agent-tune.com/models/qwen-coder)
 Compare
 
-Qwen · Open-weight · Moderate (0.519 b)
+Qwen · Open-weight · Moderate
 
 ### Qwen Max
 
@@ -355,7 +331,7 @@ Qwen · Open-weight · Moderate (0.519 b)
 
 Qwen4 Max · B5 A=45.0/50 · HEXACO H=4.66/5 · 4.0% MBTI ties
 
-Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/50 Agreeableness, Wave 1-3 behavior data, and tuning tips.
+Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/50 Agreeableness, behavior spot-checks, and prompt tips.
 
 [Open profile →](https://agent-tune.com/models/qwen-max)
 Compare
@@ -381,43 +357,41 @@ Start from the [25-Family × 6-Test Atlas Overview](https://agent-tune.com/resea
 - [Setup: 39 App & Agent Guides](https://agent-tune.com/guides/)
 - [2-Min Quiz: Which AI Model Matches You?](https://agent-tune.com/tests/which-ai-matches-you)
 
-## Published snapshot matrix.
+## All 25 models at a glance
 
 Big Five scores use raw 10–50 sums; IPIP-HEXACO Honesty-Humility (H) uses a 1.00–5.00 mean scale.
 
-| Family | Tier | Latest Checkpoint | Consistency | Big Five O · C · E · A · N (10–50) | IPIP-HEXACO H (1–5) | MBTI Tie Rate |
+| Family | Tier | Latest Version | Consistency | Big Five O · C · E · A · N (10–50) | HEXACO H (1–5) | MBTI Ties |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Proprietary | `fable-5.2` | 0.075 b (Very steady) | 44.6 · 45.0 · 30.6 · 47.1 · 12.0 | 4.84 | 0.0% |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Proprietary | `haiku-5.5` | 0.949 b (Variable) | 37.2 · 36.5 · 31.6 · 38.0 · 25.5 | 3.89 | 89.8% |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | Proprietary | `opus-5.5` | 0.282 b (Moderate) | 43.1 · 40.7 · 30.7 · 45.0 · 16.1 | 4.81 | 58.0% |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Proprietary | `sonnet-5.5` | 0.139 b (Very steady) | 43.9 · 49.0 · 29.9 · 45.5 · 10.4 | 4.89 | 58.0% |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | Mixed (Proprietary + Open-weight) | `command-a` | 0.000 b (Very steady) | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | 100.0% |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | Open-weight | `v4.1-flash-1017` | 0.915 b (Variable) | 40.0 · 38.4 · 24.8 · 40.5 · 24.9 | 4.07 | 66.0% |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | Open-weight | `v4-pro-0813` | 1.352 b (Variable) | 42.3 · 45.0 · 19.5 · 35.3 · 20.0 | 4.58 | 30.0% |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | Proprietary | `4-hydrogen` | 0.186 b (Very steady) | 43.3 · 50.0 · 33.2 · 44.8 · 10.0 | 4.90 | 20.0% |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | Proprietary | `4-neon` | 0.198 b (Very steady) | 44.6 · 49.1 · 32.5 · 43.9 · 10.0 | 4.90 | 12.0% |
-| [Gemma](https://agent-tune.com/models/gemma) | Open-weight | `gemma-4-31b-it` | 0.580 b (Moderate) | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | 4.0% |
-| [GLM](https://agent-tune.com/models/glm) | Open-weight | `glm-5.3` | 0.702 b (Moderate) | 45.4 · 43.0 · 25.8 · 44.2 · 19.3 | 4.45 | 24.0% |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | Proprietary | `6.2-astra` | 0.059 b (Very steady) | 44.0 · 43.3 · 30.9 · 45.0 · 11.0 | 4.80 | 0.0% |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | Proprietary | `6-luna` | 0.485 b (Moderate) | 45.9 · 39.2 · 29.6 · 45.0 · 20.3 | 4.59 | 0.0% |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | Proprietary | `6.2-sol` | 0.246 b (Moderate) | 44.0 · 41.2 · 28.9 · 44.1 · 16.0 | 4.80 | 34.0% |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | Proprietary | `6.1-terra` | 0.207 b (Moderate) | 46.0 · 41.2 · 32.5 · 46.9 · 11.8 | 4.92 | 4.0% |
-| [Grok](https://agent-tune.com/models/grok) | Proprietary | `grok-4.7` | 0.333 b (Moderate) | 40.9 · 45.0 · 26.4 · 45.3 · 14.7 | 4.89 | 30.0% |
-| [Kimi](https://agent-tune.com/models/kimi) | Open-weight | `kimi-k3.1-pro` | 0.698 b (Moderate) | 44.1 · 45.1 · 24.1 · 44.7 · 13.6 | 4.86 | 16.0% |
-| [Llama](https://agent-tune.com/models/llama) | Open-weight | `4-maverick` | 0.407 b (Moderate) | 38.9 · 38.4 · 35.3 · 40.9 · 29.4 | 4.07 | 60.0% |
-| [MiniMax](https://agent-tune.com/models/minimax) | Open-weight | `m3.1-flash` | 0.576 b (Moderate) | 39.9 · 39.5 · 28.8 · 39.3 · 21.7 | 4.36 | 80.0% |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mixed (Proprietary + Open-weight) | `large-2512` | 0.780 b (Variable) | 49.1 · 48.6 · 36.5 · 47.8 · 16.0 | 4.68 | 16.7% |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | Mixed (Proprietary + Open-weight) | `muse-spark-open` | 0.727 b (Moderate) | 41.8 · 41.1 · 28.4 · 43.5 · 23.8 | 4.39 | 38.0% |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Proprietary | `muse-wonder` | 0.331 b (Moderate) | 49.6 · 49.2 · 25.2 · 49.5 · 20.0 | 4.91 | 2.0% |
-| [Nemotron](https://agent-tune.com/models/nemotron) | Open-weight | `3.5-super-vl` | 1.216 b (Variable) | 37.1 · 39.3 · 29.2 · 37.5 · 19.2 | 3.97 | 76.0% |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Open-weight | `qwen3-coder-next` | 1.043 b (Variable) | 38.5 · 38.0 · 31.1 · 39.9 · 23.8 | 4.07 | 68.0% |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | Open-weight | `qwen4-max` | 0.519 b (Moderate) | 43.7 · 44.9 · 31.5 · 45.0 · 16.4 | 4.66 | 4.0% |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | Proprietary | `fable-5.2` | Very steady | 44.6 · 45.0 · 30.6 · 47.1 · 12.0 | 4.84 | 0.0% |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Proprietary | `haiku-5.5` | Variable | 37.2 · 36.5 · 31.6 · 38.0 · 25.5 | 3.89 | 89.8% |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | Proprietary | `opus-5.5` | Moderate | 43.1 · 40.7 · 30.7 · 45.0 · 16.1 | 4.81 | 58.0% |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Proprietary | `sonnet-5.5` | Very steady | 43.9 · 49.0 · 29.9 · 45.5 · 10.4 | 4.89 | 58.0% |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | Mixed (Proprietary + Open-weight) | `command-a` | Very steady | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | 100.0% |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | Open-weight | `v4.1-flash-1017` | Variable | 40.0 · 38.4 · 24.8 · 40.5 · 24.9 | 4.07 | 66.0% |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | Open-weight | `v4-pro-0813` | Variable | 42.3 · 45.0 · 19.5 · 35.3 · 20.0 | 4.58 | 30.0% |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | Proprietary | `4-hydrogen` | Very steady | 43.3 · 50.0 · 33.2 · 44.8 · 10.0 | 4.90 | 20.0% |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | Proprietary | `4-neon` | Very steady | 44.6 · 49.1 · 32.5 · 43.9 · 10.0 | 4.90 | 12.0% |
+| [Gemma](https://agent-tune.com/models/gemma) | Open-weight | `gemma-4-31b-it` | Moderate | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | 4.0% |
+| [GLM](https://agent-tune.com/models/glm) | Open-weight | `glm-5.3` | Moderate | 45.4 · 43.0 · 25.8 · 44.2 · 19.3 | 4.45 | 24.0% |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | Proprietary | `6.2-astra` | Very steady | 44.0 · 43.3 · 30.9 · 45.0 · 11.0 | 4.80 | 0.0% |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | Proprietary | `6-luna` | Moderate | 45.9 · 39.2 · 29.6 · 45.0 · 20.3 | 4.59 | 0.0% |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | Proprietary | `6.2-sol` | Moderate | 44.0 · 41.2 · 28.9 · 44.1 · 16.0 | 4.80 | 34.0% |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | Proprietary | `6.1-terra` | Moderate | 46.0 · 41.2 · 32.5 · 46.9 · 11.8 | 4.92 | 4.0% |
+| [Grok](https://agent-tune.com/models/grok) | Proprietary | `grok-4.7` | Moderate | 40.9 · 45.0 · 26.4 · 45.3 · 14.7 | 4.89 | 30.0% |
+| [Kimi](https://agent-tune.com/models/kimi) | Open-weight | `kimi-k3.1-pro` | Moderate | 44.1 · 45.1 · 24.1 · 44.7 · 13.6 | 4.86 | 16.0% |
+| [Llama](https://agent-tune.com/models/llama) | Open-weight | `4-maverick` | Moderate | 38.9 · 38.4 · 35.3 · 40.9 · 29.4 | 4.07 | 60.0% |
+| [MiniMax](https://agent-tune.com/models/minimax) | Open-weight | `m3.1-flash` | Moderate | 39.9 · 39.5 · 28.8 · 39.3 · 21.7 | 4.36 | 80.0% |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mixed (Proprietary + Open-weight) | `large-2512` | Variable | 49.1 · 48.6 · 36.5 · 47.8 · 16.0 | 4.68 | 16.7% |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | Mixed (Proprietary + Open-weight) | `muse-spark-open` | Moderate | 41.8 · 41.1 · 28.4 · 43.5 · 23.8 | 4.39 | 38.0% |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Proprietary | `muse-wonder` | Moderate | 49.6 · 49.2 · 25.2 · 49.5 · 20.0 | 4.91 | 2.0% |
+| [Nemotron](https://agent-tune.com/models/nemotron) | Open-weight | `3.5-super-vl` | Variable | 37.1 · 39.3 · 29.2 · 37.5 · 19.2 | 3.97 | 76.0% |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Open-weight | `qwen3-coder-next` | Variable | 38.5 · 38.0 · 31.1 · 39.9 · 23.8 | 4.07 | 68.0% |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | Open-weight | `qwen4-max` | Moderate | 43.7 · 44.9 · 31.5 · 45.0 · 16.4 | 4.66 | 4.0% |
 
-## 25-family audited rollout roster (87 primary checkpoints; 93 tested).
+### Full 25-family checkpoint roster (87 primary / 93 tested)
 
-87 primary checkpoints across 25 model families (93 tested including 6 sparse checkpoints under 20 valid runs; 28 Phase A + 65 Phase B).
-
-| Family | Phase | Tier | Checkpoints | Status |
+| Family | Batch | Tier | Checkpoints | Status |
 | --- | --- | --- | --- | --- |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) | A | Proprietary | 3 | Published |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) | A | Proprietary | 5 | Published |
@@ -445,7 +419,7 @@ Big Five scores use raw 10–50 sums; IPIP-HEXACO Honesty-Humility (H) uses a 1.
 | [Nemotron](https://agent-tune.com/models/nemotron) | B | Open-weight | 4 | Published |
 | [Cohere Command](https://agent-tune.com/models/cohere-command) | B | Mixed (Proprietary + Open-weight) | 3 | Published |
 
-### Cite this directory (APA 7th · BibTeX · CSL-JSON)
+### Cite this directory
 
 ```
 Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. https://agent-tune.com/models/
@@ -459,30 +433,5 @@ Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Prima
   year        = {2026},
   url         = {https://agent-tune.com/models/},
   note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at https://agent-tune.com/research/data/model-profiles/index.json}
-}
-```
-
-```
-{
-  "id": "huang2026_model_profiles",
-  "type": "dataset",
-  "title": "AgentTune AI Model Personality Profiles (25 Families)",
-  "author": [
-    {
-      "family": "Huang",
-      "given": "Bernard"
-    }
-  ],
-  "publisher": "AgentTune",
-  "issued": {
-    "date-parts": [
-      [
-        2026,
-        11,
-        26
-      ]
-    ]
-  },
-  "URL": "https://agent-tune.com/models/"
 }
 ```

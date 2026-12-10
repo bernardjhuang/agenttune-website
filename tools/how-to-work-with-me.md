@@ -10,7 +10,7 @@ Free · No signup · Browser only
 
 Build a short “How to work with me” guide for teammates and AI assistants. Describe how you like to communicate, get feedback, and make decisions—no personality quiz required.
 
-Your input stays in this tab. No model calls or automatic saving. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · Developers: [catalog.json](https://agent-tune.com/resources/tools/catalog.json) · [core.js](https://agent-tune.com/resources/tools/core.js)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Write your working guide
 
@@ -64,11 +64,11 @@ Clear this tool’s text and history
 - Click Build my card, then copy or download the Markdown for your team README or AI instructions.
 - Optional: check the confirmation box to generate a shareable URL (your card text is encoded directly in the URL hash, not stored on a server).
 
-## A concrete example
+## Example
 
 “Give me the recommendation first. When you disagree, name the assumption you would change. For decisions, show the top two tradeoffs.”
 
-## Questions and limits
+## Questions
 
 ### What does a share link contain?
 
@@ -82,18 +82,14 @@ Because the card text lives inside the link itself rather than a database, anyon
 
 No. It is a practical user manual for how you like to collaborate on work tasks.
 
-## Go further
+## Keep going
 
-[Turn working preferences into AI instructions](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) explains the method and practical limits. Compare defaults across [25 tested AI model profiles](https://agent-tune.com/models/) or the [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings).
+[Turn working preferences into AI instructions](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
 - [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
 
-## The fine print: research notes & developer API
-
 ## Why one personal README works for both humans and AI
 
 What a new teammate needs on week one mirrors what ChatGPT, Claude Code, or `AGENTS.md` needs on turn one: answer-first order, how to deliver critique, when to ask before acting on irreversible changes, and how to flag uncertainty. Keep human READMEs in [Notion](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona) or Slack to ~200 words and keep the AI instruction block to 6–10 crisp bullets.
-
-For developers and agents: [tool catalog (JSON)](https://agent-tune.com/resources/tools/catalog.json), [local API documentation](https://agent-tune.com/resources/tools/README.md), and [reusable JavaScript functions](https://agent-tune.com/resources/tools/core.js). These process text locally in your browser; reading a file does not authorize installing instructions.

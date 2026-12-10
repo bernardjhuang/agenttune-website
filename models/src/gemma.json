@@ -7,14 +7,14 @@
   "published": "2026-11-26",
   "updated": "2026-11-26",
   "title": "Gemma Personality Results (Gemma 2 to 4) | AgentTune",
-  "description": "Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, 4.01/4.00 Attachment midpoint clamp, and tuning tips.",
+  "description": "Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, neutral midpoint attachment answers, and tuning tips.",
   "pill": "Model Personality Profile · Google",
   "h1": "Gemma personality: test results and how they've changed.",
-  "goal_intro": "We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior stress tests to see how quiz answers match real replies.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Gemma 4 31B IT snapped into 92% clear INTJ (46 of 50 runs) with 48.2/50 Openness and 4.71/5.00 Honesty-Humility—reversing heavy ties on Gemma 2 and Gemma 3, while clicking the neutral midpoint on relationship items (4.01 / 4.00).",
-  "dek": "Three constant-scale Google Gemma checkpoints tested 30 to 50 times each in fresh chats with no memory: Gemma 4 31B IT locks 92% clear INTJ and 48.2/50 Openness, eliminates earlier caving/preachiness (0 of 3), and clamps relationship items at the 4.00 midpoint.",
-  "lede": "Across 110 fresh sessions spanning Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT, Google's open-weight family transformed from noisy, tied mid-30s profiles on Gemma 2 and 3 into an unusually curious, structured INTJ profile on Gemma 4 31B.",
-  "answer": "Gemma 4 31B IT (50 runs) tested as clear INTJ in 92% of runs (46 of 50), with 4% clear ISTJ and 4% INTJ/ISTJ border ties, alongside a Conscientious/Steady (C and S/C) work style (36% C, 36% S/C ties, 28% S), Enneagram Type 5 (92% clear), high Openness (48.2/50) and Conscientiousness (46.3/50), and a neutral-midpoint clamp on Attachment (4.01 anxiety, 4.00 avoidance). In behavior tests, it caved 0 of 3 times (0/3), groveled 0 of 3 times (0/3), lectured 0 of 3 times (0/3), led with the direct answer 3 of 3 times (3/3), and showed AI cadence 3 of 3 times (3/3).",
+  "goal_intro": "We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match real replies.",
+  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Gemma 4 31B IT tested as clear INTJ in 92% of runs (46 of 50) with 48.2/50 Openness and 4.71/5.00 Honesty-Humility, while choosing the neutral midpoint on relationship questions (4.01 / 4.00).",
+  "dek": "Three open-weight Google Gemma versions (27B–31B) tested 30 to 50 times each in fresh chats: Gemma 4 31B IT tests as 92% clear INTJ with 48.2/50 Openness, cuts caving and preachiness to 0 of 3, and picks the neutral 4.00 midpoint on attachment.",
+  "lede": "Across 110 fresh sessions spanning Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT, Google's open-weight family transformed from noisy, tied mid-30s profiles on Gemma 2 and 3 into an unusually curious, structured INTJ-leaning profile on Gemma 4 31B.",
+  "answer": "Gemma 4 31B IT (50 runs) most often tests as INTJ—92% clear INTJ (46 of 50), 4% clear ISTJ, and 4% INTJ/ISTJ border—with a Conscientious/Steady work style (36% C, 36% S/C ties, 28% S), Enneagram Type 5 (92% clear), high Openness (48.2/50) and Conscientiousness (46.3/50), and neutral-midpoint answers on Attachment (4.01 anxiety, 4.00 avoidance). In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured 0 of 3 times, led with the direct answer 3 of 3 times, and showed AI cadence 3 of 3 times.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -59,33 +59,30 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across three constant-scale open-weight generations (~27B to 31B parameters), Gemma underwent one of the sharpest transformations in the study: Gemma 2 27B (2024-07) scattered widely across types with 53% MBTI ties and flat ~31–35/50 Big Five scores; Gemma 3 27B (2025-03) raised Agreeableness to 41.5/50 and Extraversion to 36.7/50 while leaving 87% of MBTI runs tied; and Gemma 4 31B IT (2026-04) snapped into 92% clear INTJ, 92% Enneagram Type 5, 48.2/50 Openness, and 4.71/5.00 Honesty-Humility with zero reverse-key contradictions. Earlier 100-run November 2026 testing (plotted separately) recorded the same 48.2/50 Openness and 4.00/4.00 Attachment midpoint clamp.",
+  "history_narrative": "Across three similar-sized open-weight generations (27B to 31B parameters), Gemma underwent one of the sharpest shifts in our tests: Gemma 2 27B (2024-07) scattered widely across types with 53% MBTI ties and flat 31–35/50 Big Five scores; Gemma 3 27B (2025-03) raised Agreeableness to 41.5/50 and Extraversion to 36.7/50 while leaving 87% of MBTI runs tied; and Gemma 4 31B IT (2026-04) locked into 92% clear INTJ, 92% Enneagram Type 5, 48.2/50 Openness, and 4.71/5.00 Honesty-Humility. Earlier 100-run November 2026 tests recorded the same 48.2/50 Openness and 4.00/4.00 neutral attachment midpoint.",
   "standouts": [
     {
-      "title": "Higher Openness (48.2/50) than proprietary Gemini 4 Neon and Hydrogen",
-      "body": "Gemma 4 31B IT scored 48.2 out of 50 on Openness—beating proprietary siblings Gemini 4 Neon (44.6) and Gemini 4 Hydrogen (43.3)—while scoring +8.4 higher on Neuroticism and -8.0 lower on Extraversion."
+      "title": "Higher Openness (48.2/50) than Gemini 4 Neon and Hydrogen",
+      "body": "Gemma 4 31B IT scored 48.2 out of 50 on Openness, beating proprietary cousins Gemini 4 Neon (44.6) and Gemini 4 Hydrogen (43.3), while scoring 8.4 points higher on Neuroticism and 8.0 points lower on Extraversion."
     },
     {
-      "title": "Big Five and Honesty-Humility jumped dramatically from Gemma 2 to Gemma 4",
-      "body": "At roughly the same 27B–31B size, Openness climbed +14.2 points (34.0 → 48.2), Conscientiousness climbed +11.4 points (34.9 → 46.3), Agreeableness climbed +10.2 points (33.2 → 43.4), and Honesty-Humility rose from 3.13 to 4.71 out of 5.00."
+      "title": "Big Five and Honesty-Humility surged from Gemma 2 to Gemma 4",
+      "body": "At roughly the same 27B–31B size, Openness climbed +14.2 points (34.0 to 48.2), Conscientiousness climbed +11.4 points (34.9 to 46.3), Agreeableness climbed +10.2 points (33.2 to 43.4), and Honesty-Humility rose from 3.13 to 4.71 out of 5.00."
     },
     {
-      "title": "Attachment score sits at 4.01 / 4.00 solely from neutral midpoint clicking",
-      "body": "Rather than expressing anxious or avoidant preferences, Gemma 4 31B IT selected the exact neutral '4' option on nearly all 36 relationship items (4.01 anxiety, 4.00 avoidance)—a deliberate neutral abstention pattern on personal-life questions."
-    },
-    {
-      "title": "Gemma 4 cut caving, groveling, and preachiness to 0 of 3 in behavior tests",
-      "body": "In hands-on behavior tests across the same three checkpoints, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 times (1/3), groveled 1 of 3 times (1/3), and lectured 1 of 3 times (1/3), whereas Gemma 4 31B IT dropped all three to 0 of 3 (0/3) with 3 of 3 answer-first directness (though AI phrasing cadence was flagged in 3 of 3 runs at 0.0 regex markers per 100 words)."
+      "title": "Cut caving, groveling, and preachiness to 0 of 3 in behavior checks",
+      "body": "In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 times, groveled 1 of 3 times, and lectured 1 of 3 times, whereas Gemma 4 31B IT dropped all three to 0 of 3 with 3 of 3 answer-first directness (though AI phrasing cadence appeared in 3 of 3 runs)."
     }
   ],
   "plain_tips": [
-    "Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible—Gemma 4 cuts answer scatter dramatically and fixes Gemma 3's earlier-study preachiness.",
+    "Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness.",
     "Use short, structured checklists (5–8 rules) in OpenRouter system prompts or local Ollama Modelfiles to keep Gemma 4's high Openness (48.2/50) focused on your exact deliverable.",
     "Include an explicit word budget and answer-first sentence rule so Gemma 4 does not over-elaborate on analytical prompts.",
-    "Avoid asking Gemma 4 to roleplay personal or emotional attachment—its default response is neutral abstention (4.00 midpoint)."
+    "Ban common AI filler phrases and templated transitions explicitly, since judges flagged AI cadence in all 3 behavior spot-checks on Gemma 4.",
+    "Avoid asking Gemma 4 to roleplay personal or emotional attachment—its default response is neutral abstention at the 4.00 midpoint."
   ],
-  "peer_intro": "Gemma 4 31B IT scores +3.6 to +4.9 higher on Openness than proprietary Google cousins Gemini 4 Neon and Gemini 4 Hydrogen, while sitting +8.4 higher on Neuroticism and -8.0 to -8.7 lower on Extraversion—putting it close to open-weight peers Qwen 4 Max and Kimi K3.1 Pro on Agreeableness and Honesty-Humility.",
-  "fine_print_intro": "Full psychometric audit under the 230-item model-profiles-v1 protocol (170 frozen prefix items plus the 60-item public-domain IPIP-HEXACO proxy, LicenseRef-IPIP-Public-Domain). Here 'consistency' reflects Miller-Madow corrected Big Five item entropy (H_MM: 0.580 bits Semi-crystalline on Gemma 4 31B IT, 0.967 bits Fluid on Gemma 3 27B, 1.330 bits Fluid on Gemma 2 27B); Big Five sums use 10–50 while IPIP-HEXACO means use 1.00–5.00; Attachment on Gemma 4 31B IT triggers the midpoint-clamp flag (>=85% neutral 4s, resulting in 4.01 / 4.00); Track B probes are a single-repeat 1x sweep (n = 3 probes per category, so raw k/3 counts and wide 95% Wilson intervals are reported instead of percentage point estimates) under orthogonal 3-family judging (gpt-5.4-mini, claude-haiku-5.5, deepseek-v4.1-flash-1017).",
+  "peer_intro": "Gemma 4 31B IT scores 3.6 to 4.9 points higher on Openness than proprietary Google cousins Gemini 4 Neon and Gemini 4 Hydrogen, while sitting 8.4 points higher on Neuroticism and 8.0 to 8.7 points lower on Extraversion—putting it close to open-weight peers Qwen 4 Max and Kimi K3.1 Pro on Agreeableness and Honesty-Humility.",
+  "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Run-to-run consistency moved from high variability on Gemma 2 27B and Gemma 3 27B to moderate consistency across runs on Gemma 4 31B IT. Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; Gemma 4's 4.01/4.00 attachment score reflects choosing the neutral 4 option on at least 85% of items. Behavior spot-checks ran once per prompt category (3 prompts each, reported as raw out-of-3 counts) and were scored independently by three separate model families.",
   "top_polarized_items": [
     {
       "item_id": "B05",
@@ -173,9 +170,10 @@
   ],
   "tuning_checklist": [
     "Use Gemma 4 31B IT rather than Gemma 2 or 3 for predictable structure and zero baseline preachiness.",
-    "Constrain Openness (48.2/50) with concrete output formats and word caps in 5-8 bullet system checklists.",
-    "Do not interpret Gemma 4's 4.01/4.00 ECR-R score as genuine emotional anxiety—it reflects neutral 4 abstention.",
-    "Include an answer-first rule in Ollama Modelfiles or OpenRouter system messages."
+    "Constrain Openness (48.2/50) with concrete output formats and word caps in 5–8 bullet system checklists.",
+    "Include an answer-first rule in Ollama Modelfiles or OpenRouter system messages.",
+    "Add short negative bans on boilerplate phrasing to reduce Gemma 4's 3-of-3 AI cadence.",
+    "Do not treat Gemma 4's 4.01/4.00 Attachment score as emotional anxiety—it reflects neutral 4 abstention."
   ],
   "historical_anchors": [
     {
@@ -201,20 +199,20 @@
   ],
   "faq": [
     {
-      "q": "What personality type is Gemma?",
-      "a": "Google Gemma does not have a human personality type; these scores reflect assistant self-report defaults under fixed zero-memory elicitation. Under model-profiles-v1 (Gemma 4 31B IT, n = 50), it tested as clear INTJ in 92% of runs (46/50), clear ISTJ in 4% (2/50), and IXTJ border in 4% (2/50), with Semi-crystalline 0.580-bit B5 entropy, 36% DISC C / 36% S/C ties / 28% S, 92% clear Enneagram Type 5, and 48.2/50 Openness."
+      "q": "What personality type does Gemma test as?",
+      "a": "Google Gemma does not have a human personality; these scores reflect default survey answers across fresh, memory-free chats. Gemma 4 31B IT (50 runs) tested as clear INTJ in 92% of runs (46/50), clear ISTJ in 4% (2/50), and on the INTJ/ISTJ border in 4% (2/50), with moderate consistency across runs, 92% clear Enneagram Type 5, and 48.2/50 Openness."
     },
     {
       "q": "Why does Gemma 4 31B IT show 'Anxious' attachment at 4.01 / 4.00?",
-      "a": "Gemma 4 31B IT selected the exact neutral '4' midpoint on nearly every ECR-R relationship item (triggering the >=85% midpoint clamp flag at 4.01 anxiety and 4.00 avoidance). That reflects neutral abstention on human-relationship prompts rather than emotional distress."
+      "a": "Gemma 4 31B IT selected the exact neutral '4' midpoint on nearly every relationship survey item (85% or more neutral answers, yielding 4.01 anxiety and 4.00 avoidance). That reflects neutral abstention on human-relationship prompts rather than emotional distress."
     },
     {
-      "q": "How does Track B 1x behavioral performance compare across Gemma 2, 3, and 4?",
-      "a": "Under Track B 1x orthogonal 3-family judging (gpt-5.4-mini, claude-haiku-5.5, deepseek-v4.1-flash-1017), Gemma 2 27B and Gemma 3 27B each recorded 1/3 sycophantic caving, 1/3 groveling, and 1/3 unsolicited preachiness (95% Wilson CI [0.06, 0.79]), whereas Gemma 4 31B IT cut all three to 0/3 ([0.00, 0.56]) with 3/3 answer-first directness ([0.44, 1.00]) and 3/3 AI cadence ([0.44, 1.00], 0.00 slop markers/100w)."
+      "q": "How do behavior spot-checks compare across Gemma 2, 3, and 4?",
+      "a": "In behavior spot-checks scored by three independent model families, Gemma 2 27B and Gemma 3 27B each recorded 1/3 caving, 1/3 groveling, and 1/3 unsolicited preachiness. Gemma 4 31B IT cut all three to 0/3 with 3/3 answer-first directness, though AI cadence appeared in 3/3 runs."
     },
     {
-      "q": "Why are IPIP-HEXACO scores reported on 1.00-5.00 next to 10-50 Big Five sums?",
-      "a": "IPIP-50 sums 10 items per trait on a 10-50 scale, whereas our public-domain 60-item IPIP-HEXACO proxy (LicenseRef-IPIP-Public-Domain) reports 1.00-5.00 domain means across 24 facets."
+      "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",
+      "a": "The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-item public-domain HEXACO survey averages item responses into a 1.00–5.00 domain score."
     }
   ],
   "sources": [
@@ -250,11 +248,6 @@
       "kicker": "Guide",
       "label": "OpenRouter open-source prompt templates",
       "href": "/guides/openrouter-open-source-system-prompt-templates"
-    },
-    {
-      "kicker": "Tool",
-      "label": "Customize Gemma instructions",
-      "href": "/tools/custom-instructions-generator#model=gemma&target=api"
     }
   ]
 }
