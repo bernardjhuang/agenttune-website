@@ -98,7 +98,7 @@ test('Muse has 20 templates, four separate test questions and a distinct recover
 });
 
 test('guide copies exclude controls, measure test questions separately and pass the exact rules to the editor', async () => {
-  const {ctx, document, run} = fixture();
+  const {ctx, document, run, tick} = fixture();
   const events = [], copied = [], sent = [];
   const blocks = ['rules','question'].map(kind => {
     const block = document.createElement('div');
@@ -124,6 +124,11 @@ test('guide copies exclude controls, measure test questions separately and pass 
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(copied,['## Rules\n- Give a reason.', 'Which option?']);
   assert.deepEqual(events,['guide_copy','test_question_copy']);
+  assert.equal(rules[0].textContent, 'Copied ✓');
+  assert.ok(rules[0].getAttribute('aria-label').startsWith(rules[0].textContent));
+  tick(2500);
+  assert.equal(rules[0].textContent, 'Copy rules');
+  assert.ok(rules[0].getAttribute('aria-label').startsWith(rules[0].textContent));
   rules[1].click();
   assert.deepEqual(sent,[['at:muse-guide:v1',{text:copied[0]}],'/tools/muse-soul-md-editor#from-guide']);
 });

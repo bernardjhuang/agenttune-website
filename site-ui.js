@@ -463,7 +463,7 @@
   input.addEventListener('input',render);
   input.addEventListener('keydown',e=>{
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;navigated=true;active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;mark();}
-   else if(e.key==='Enter'){e.preventDefault();const a=list.querySelector('[aria-selected="true"] a');if(a)location.href=a.href;}
+   else if(e.key==='Enter'){e.preventDefault();const a=list.querySelector('a[aria-selected="true"]');if(a)location.href=a.href;}
   });
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus();});
@@ -478,10 +478,37 @@
   items=(words.length?pool.map(e=>[score(e,words),e]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):pool.filter(e=>e[0]==='Hub'||e[0]==='Tool'||e[0]==='Quiz').slice(0,12)).slice(0,30);
   active=selected ? Math.max(0, items.findIndex(entry=>entry[2]===selected)) : 0;list.textContent='';input.removeAttribute('aria-activedescendant');
   if(!items.length){const li=document.createElement('li');li.className='cmdk-empty';li.setAttribute('role','presentation');li.textContent='No match for “'+input.value.trim()+'”. Try a role, model, framework, or topic (e.g. backend, INTJ, Opus, Soul.md, sycophancy).';list.appendChild(li);input.removeAttribute('aria-activedescendant');return;}
-  items.forEach((e,i)=>{const li=document.createElement('li');li.className='cmdk-item';li.id='cmdk-opt-'+i;li.setAttribute('role','option');const a=document.createElement('a');a.href=e[2];a.tabIndex=-1;const k=document.createElement('span');k.className='cmdk-item-kind';k.textContent=e[0];const t=document.createElement('span');t.textContent=e[1];a.append(k,t);li.appendChild(a);li.addEventListener('mousemove',()=>{if(active!==i){navigated=true;active=i;mark();}});list.appendChild(li);});
+  items.forEach(([kind,title,url],i)=>{
+   const li=document.createElement('li');
+   li.className='cmdk-item';
+   li.setAttribute('role','presentation');
+   const option=document.createElement('a');
+   option.id='cmdk-opt-'+i;
+   option.setAttribute('role','option');
+   option.href=url;
+   option.tabIndex=-1;
+   const k=document.createElement('span');
+   k.className='cmdk-item-kind';
+   k.textContent=kind;
+   const t=document.createElement('span');
+   t.textContent=title;
+   option.append(k,t);
+   li.appendChild(option);
+   li.addEventListener('mousemove',()=>{if(active!==i){navigated=true;active=i;mark();}});
+   list.appendChild(li);
+  });
   mark();
  }
- function mark(){Array.from(list.children).forEach((li,i)=>{if(li.getAttribute('role')!=='option')return;const on=i===active;li.setAttribute('aria-selected',String(on));if(on){input.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'});}});}
+ function mark(){
+  list.querySelectorAll('[role="option"]').forEach((option,i)=>{
+   const on=i===active;
+   option.setAttribute('aria-selected',String(on));
+   if(on){
+    input.setAttribute('aria-activedescendant',option.id);
+    option.scrollIntoView({block:'nearest'});
+   }
+  });
+ }
  function openPalette(){
   if(typeof HTMLDialogElement!=='function')return;
   if(!dlg)build();

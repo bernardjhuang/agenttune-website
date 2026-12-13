@@ -26,6 +26,10 @@ function minifyCss(css) {
   return stripped.replace(/__CSS_STR_(\d+)__/g,(_,i)=>strings[+i]);
 }
 function versionAssets(html,hashes) {
+  // Social crawlers fetch these long-lived URLs independently of the HTML.
+  // Bind the URL to the published PNG while preserving unversioned links.
+  html = html.replace(/(<meta\s+(?:property="og:image(?::secure_url)?"|name="twitter:image")\s+content="https:\/\/agent-tune\.com\/)(og\/[^"?#]+\.png)(?:\?v=[^"#]*)?"/gi,
+    (match, prefix, file) => hashes[file] ? `${prefix}${file}?v=${hashes[file]}"` : match);
   return html.replace(/\b(href|src)="([^"?#]+)(?:\?v=[^"#]*)?"/g,(m,attr,url)=>{const file=url.replace(/^\//,'');return hashes[file]?`${attr}="${url}?v=${hashes[file]}"`:m;});
 }
 function build(out=path.join(ROOT,'dist')) {
@@ -46,7 +50,8 @@ function build(out=path.join(ROOT,'dist')) {
   }
   walk(ROOT);
   for(const rel of CSS_FILES){const p=path.join(out,rel);if(fs.existsSync(p))fs.writeFileSync(p,minifyCss(fs.readFileSync(p,'utf8')));}
-  const hashes=Object.fromEntries(ASSETS.filter(a=>fs.existsSync(path.join(out,a))).map(a=>[a,crypto.createHash('sha1').update(fs.readFileSync(path.join(out,a))).digest('hex').slice(0,10)]));
+  const previews = [...approved].filter(file => file.startsWith('og/') && file.endsWith('.png'));
+  const hashes=Object.fromEntries([...ASSETS, ...previews].filter(a=>fs.existsSync(path.join(out,a))).map(a=>[a,crypto.createHash('sha1').update(fs.readFileSync(path.join(out,a))).digest('hex').slice(0,10)]));
   let v=0;
   (function stamp(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())stamp(p);else if(entry.name.endsWith('.html')){const html=fs.readFileSync(p,'utf8');const relative=path.relative(out,p).split(path.sep).join('/');const route='/'+relative.replace(/index\.html$/,'').replace(/\.html$/,'');const enhanced=enhance(applyNavigation(html,route),relative);const next=versionAssets(enhanced,hashes);if(relative==='index.html'||relative==='research.html'||relative==='about.html'||relative==='methods.html'||relative==='agents.html'||relative==='about/bernard-huang.html'||relative==='library/roles/index.html'||/^(guides|research|models|tests|library)\/index\.html$/.test(relative)||/^(guides|research|tools)\/.+\.html$/.test(relative)){const canonical='https://agent-tune.com'+(relative==='index.html'?'/':relative.endsWith('/index.html')?'/'+relative.replace(/index\.html$/,''):'/'+relative.replace(/\.html$/,''));fs.writeFileSync(p.replace(/\.html$/,'.md'),markdown(enhanced,canonical));}if(next!==html){fs.writeFileSync(p,next);v++;}}}})(out);
   require('./publication-check.cjs')(out);
