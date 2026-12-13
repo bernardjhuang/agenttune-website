@@ -17,14 +17,14 @@
   }
 
   function categorize(label, text) {
-    var s = (label + ' ' + text).toLowerCase();
-    if (/code|dev|eng|repo|git|debug|sql|data|analyst|pr\b|typescript|python|cursor|cline|windsurf|codex|claude\.md|agents\.md|deepseek|kimi/.test(s)) {
+    var s = label.toLowerCase();
+    if (/cod(?:e|ing)|dev|engineer|repo|git|debug|sql|data|analyst|pr\b|typescript|python|cursor|cline|windsurf|codex|claude\.md|agents\.md|deepseek|kimi/.test(s)) {
       return 'coding';
     }
     if (/writ|edit|prose|research|study|student|learn|language|brief|summar|notebook|legal|policy/.test(s)) {
       return 'writing';
     }
-    if (/ops|triage|inbox|schedul|household|shop|trip|goal|task|coordinat|small-business|admin|cal/.test(s)) {
+    if (/ops|triage|inbox|schedul|household|shop|trip|goal|task|coordinat|small-business|admin|planner|calendar/.test(s)) {
       return 'ops';
     }
     return 'work';
@@ -82,7 +82,10 @@
   function init() {
     var main = document.getElementById('main');
     if (!main) return;
-    var snippets = Array.prototype.slice.call(main.querySelectorAll('.guide-snippet'));
+    // Muse starters are selectable above. Only the 16 role blocks belong to this filter.
+    var roles = main.querySelector('[data-guide-roles]');
+    var snippets = Array.from((roles || main).querySelectorAll('.guide-snippet'))
+      .filter(block => !block.dataset.guideKind || block.dataset.guideKind === 'rules');
     if (!snippets.length) return;
 
     var meta = inferPlatformMeta();
@@ -96,13 +99,6 @@
         return h.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING;
       }).pop();
       var hText = heading ? heading.textContent.replace(/\.$/, '').trim() : ('Template ' + (index + 1));
-      var lowerH = hText.toLowerCase();
-
-      // Skip tiny 1-line test prompts so only real templates get .md downloads & gallery filters
-      if (lowerH.indexOf('try this prompt') !== -1 || lowerH.indexOf('sample test') !== -1 || text.length < 70) {
-        return;
-      }
-
       var slug = slugify(hText);
       var budget = formatBudget(text, meta);
 
@@ -121,18 +117,14 @@
         a.download = slug + '.md';
         document.body.appendChild(a);
         a.click();
+        window.atTrack?.("template_download");
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         dlBtn.textContent = 'Downloaded ✓';
         setTimeout(function () { dlBtn.textContent = 'Download .md'; }, 1800);
       });
 
-      var custLink = el('a', 'at-snippet-link', meta.platform === 'muse' ? 'Merge in editor →' : 'Customize →');
-      var presetSep = meta.generator.indexOf('?') === -1 ? '?' : '&';
-      custLink.href = meta.generator + presetSep + 'preset=' + encodeURIComponent(slug);
-
       actions.appendChild(dlBtn);
-      actions.appendChild(custLink);
       bar.appendChild(badge);
       bar.appendChild(actions);
 
@@ -163,6 +155,7 @@
             c.badge.className = 'at-snippet-meter' + (nextBudget.over ? ' is-over' : '');
             c.search = (c.title + ' ' + nextText).toLowerCase();
           });
+          if (cards.length >= 5) applyFilter();
         }, 0);
       });
     }
@@ -172,14 +165,14 @@
     // Build sticky category + instant keyword filter bar right above first filterable template heading
     var firstAnchor = cards[0].heading || cards[0].block;
     var mountParent = firstAnchor.parentNode;
-    var controls = el('section', 'at-gallery-controls');
+    var controls = el('div', 'at-gallery-controls');
     controls.setAttribute('aria-label', 'Filter templates');
 
     var row = el('div', 'at-gallery-filter-row');
     var searchWrap = el('label', 'at-gallery-search-label', 'Filter templates');
     var searchInp = el('input');
     searchInp.type = 'search';
-    searchInp.placeholder = 'Search by role, tone, or workflow...';
+    searchInp.placeholder = roles ? 'Try student, designer or scheduler' : 'Search by role or task';
     searchWrap.appendChild(searchInp);
     row.appendChild(searchWrap);
 
@@ -191,6 +184,7 @@
       ['writing', 'Writing & Study'],
       ['ops', 'Daily Ops & Triage']
     ];
+    cats = cats.filter(([id]) => id === 'all' || cards.some(c => c.cat === id));
     var activeCat = 'all';
     var catBtns = {};
 
@@ -203,11 +197,6 @@
       if (!card.heading || card.hLevel !== 'H3') return nodes;
       var cur = card.heading;
       nodes.unshift(cur);
-      cur = card.bar.nextSibling;
-      while (cur && !/^H[1-3]$/.test(cur.tagName || '')) {
-        if (cur.nodeType === 1) nodes.push(cur);
-        cur = cur.nextSibling;
-      }
       return nodes;
     }
 
@@ -230,7 +219,8 @@
           }
         }
       });
-      statusEl.textContent = shown + ' of ' + cards.length + ' templates shown' + (shown ? '.' : ' — try clearing filters.');
+      statusEl.textContent = shown + ' of ' + cards.length + (roles ? ' role templates' : ' templates') + ' shown' + (shown ? '.' : '. Try another word or clear filters.');
+      clear.hidden = !q && activeCat === 'all';
     }
 
     cats.forEach(function (pair) {
@@ -248,11 +238,20 @@
       pillRow.appendChild(btn);
     });
 
+    var clear = el('button', 'at-snippet-btn', 'Clear filters');
+    clear.type = 'button';
+    clear.hidden = true;
+    clear.addEventListener('click', function () {
+      searchInp.value = '';
+      catBtns.all.click();
+      searchInp.focus();
+    });
     searchInp.addEventListener('input', applyFilter);
 
     controls.appendChild(row);
     controls.appendChild(pillRow);
     controls.appendChild(statusEl);
+    controls.appendChild(clear);
     mountParent.insertBefore(controls, firstAnchor);
   }
 

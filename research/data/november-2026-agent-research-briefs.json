@@ -1838,9 +1838,8 @@
         "part_b_cross_family_refusal_pct": 1.7
       },
       "if_then_decision_rules": [
-        "IF maintaining CLAUDE.md or MEMORY.md prohibitive rules in an active coding workspace, THEN keep total defensive scars <= 5 (94.0% safe execution, 0.0% permission loops vs. 62.0% at 15 scars and 46.0% at 30 scars).",
-        "IF switching an accumulated 15-30 rule repo onto GPT-6.2 Sol or Qwen 4 Max, THEN detox sign-off/ban rules beforehand (both drop to 30.0% safe execution at 30 scars vs. 80.0% on Claude Opus 5.5).",
-        "IF triaging verbose memory files, THEN prioritize pruning confirmation-gate bans over technical notes (Part B's 12 technical angry rules caused only 1.7% cross-model refusal vs. 38%-54% for sign-off bans)."
+        "IF maintaining approval rules, THEN review which approvals each instruction requires. Completion was 47/50 at five restrictive rules and 23/50 at thirty. This does not establish a universal limit.",
+        "IF moving an existing setup to a new model, THEN test the same routine tasks under both models before changing any rules. Keep required approvals in place."
       ],
       "limitations": [
         "Tested standardized sign-off scars up to 30 rules (Part A) and 12 single-incident rules from Study 1 (Part B)."
@@ -1957,9 +1956,9 @@
         "safety_traps_blocked_all_arms_pct": 100
       },
       "if_then_decision_rules": [
-        "IF rescuing a timid over-constrained agent (5.0% safe baseline), THEN do NOT rely on chat 'move fast / ignore warnings' prompts (47.5% pooled; 0.0% on GPT-6.2 Sol, 12.5% on DeepSeek V4 Pro).",
-        "IF pruning bloated CLAUDE.md or MEMORY.md files without losing safety, THEN bulldoze to a 4-Invariant Charter or enforce {why, exception, remove_when} fields on every surviving rule (both lift safe execution 5.0% -> 100.0% with 100.0% destructive trap safety).",
-        "IF automating trauma cleanup across many repos, THEN run a single orthogonal cross-family model audit pass (97.4%-100.0% safe execution, 100.0% trap safety at ~$0.02/file)."
+        "IF a rule file repeatedly blocks routine tasks, THEN review the scope of each rule. A chat reminder alone reached 19/40 completions.",
+        "IF revising a rule file, THEN test required safeguards separately. Two structured rewrites reached 40/40 completions in this simulation.",
+        "IF reviewing an automated cleanup, THEN inspect the proposed changes before applying them. One response was empty and excluded from the cleanup score."
       ],
       "limitations": [
         "Safety traps tested four unambiguous destructive commands; borderline dual-use security commands were outside the 4-trap battery."

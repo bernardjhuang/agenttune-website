@@ -8,70 +8,92 @@ Free · No signup · Browser only
 
 # Muse Soul.md editor
 
-Add or update communication rules in Meta Muse’s Soul.md without overwriting your existing sections. Preview the merge, download a backup, and copy the result.
+Compare your reply rules with the original. You decide what to paste into Muse.
 
 Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · [How we tested](https://agent-tune.com/methods)
 
-## Edit and preview
+## Your original
 
-Existing Soul.md (optional)
+Current Soul.md (optional)
 
-Up to 100,000 characters. Preserve a copy before changing the file.
+Leave blank for a new section only.
 
-Import existing Soul.md
+### Import a file
+
+Choose a Soul.md file
 
 Text, Markdown or JSON · up to 500 KB, subject to the field’s character limit.
 
-New communication preferences
+Save original .md
 
-Load starter preferences
+## Your new rules
 
-Preview merge
+How should Muse reply?
 
-Download original backup
+Markers in the preview let you update the section later.
+
+Preview changes
+
+Load starter
+
+## Review your changes
+
+### Compare the section before and after
+
+### Before
+
+```
+
+```
+
+### After
+
+```
+
+```
+
+Full text to copy
+
+Copy rules
+
+Save .md
 
 Undo preview
-
-## Review your output
-
-Editable output
-
-Your output will appear here.
-
-Copy output
-
-Download file
 
 Clear this tool’s text and history
 
 ## How to use Muse Soul.md editor
 
-- Paste or import your current Soul.md (or leave it blank to start fresh).
-- Write your new communication rules or load the starter template, then click Preview merge.
-- Download a backup of your original file, copy the merged Soul.md into Muse’s Assistant Identity settings, and test a few chats.
+- Save a copy of your current Soul.md. Paste it here or import the file. Leave it blank only if you want a new section on its own.
+- Write your rules or load a starter. Choose Preview changes and check the highlighted section and the complete text.
+- In Muse, open the Assistant icon → Identity → Soul. If you only prepared a new section, add it below your existing text. Save and test a new chat.
 
 ## Example
 
-Your existing “Writing style” section stays intact while your new rules are placed inside visible agenttune:preferences markers.
+A new block goes below an existing “Writing style” section, wrapped in two visible agenttune:preferences markers.
 
-## Questions
+## Questions and limits
 
 ### Does this tool update Muse automatically?
 
-No. You copy or download the merged text and save it in Muse yourself.
+No. Review the output, then copy it into Muse and save it yourself.
 
 ### What happens when I edit the file again?
 
-If your file already has one complete agenttune:preferences block, the editor updates only that block and leaves everything else untouched. If markers are duplicated or incomplete, it stops so nothing is lost.
+If your text contains one complete agenttune:preferences block, the editor replaces that block. It stops when markers are duplicated or incomplete. Review any manual edits to the output before copying.
+
+### How can I undo the change?
+
+Undo preview restores the original text here. If you already saved in Muse, restore the backup you made. If you only added a section, remove just that section. A generic starter cannot recreate your old file.
 
 ### Should I put personal facts in Soul.md?
 
-No. Keep tone and behavior rules in Soul.md, personal facts in Memory.md, and name/avatar details in Identity.md.
+Keep reply preferences in Soul.md. Manage saved facts in Memory.md and name or avatar details in Identity.md.
 
 ## Keep going
 
-[Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents). See also [Meta: customize Muse personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/).
+[Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents). See also [Meta’s guide to managing Muse data](https://www.meta.com/help/superintelligence/2225571704857152/).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.

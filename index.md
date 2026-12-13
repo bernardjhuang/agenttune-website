@@ -1,109 +1,103 @@
 Source: https://agent-tune.com/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Free AI Custom Instructions, Tests & Research
+Free custom instructions
 
-# Make AI talk the way you work.
+# Choose how AI answers.
 
-Default AI assistants are polite, wordy, and hesitant to disagree. Pick a tested custom-instruction block for ChatGPT, Claude, Meta Muse, Gemini, or your coding agent—or see how 25 AI models act before you write a single rule.
+Get to the point, tighten a draft or question a plan. Pick a style and copy the rules into your AI assistant.
 
-[Build custom instructions →](https://agent-tune.com/tools/custom-instructions-generator)
-[Browse ready-made setups](https://agent-tune.com/library/)
-[Compare 25 models →](https://agent-tune.com/models/) · [Read the research →](https://agent-tune.com/research) · [Take a free quiz →](https://agent-tune.com/tests/)
+[Build my instructions →](https://agent-tune.com/tools/custom-instructions-generator)
+[Set up Muse](https://agent-tune.com/guides/muse-personality)
 
-Everyday chats
+Works in ChatGPT, Claude, Muse and other chats.
 
-## Use a ready-made setup
+## One question · Three styles
 
-Copy tested rules for ChatGPT, Claude, Meta Muse `Soul.md`, or coding agents with clear step-by-step setup guides.
+Should I send a quick update today or wait for Friday’s review?
 
-[Open 39 setup guides →](https://agent-tune.com/guides/)
+Concise · Example reply
 
-Coding & teams
+Send a short update today. That gives the team time to flag gaps before Friday’s review.
 
-## Specialist roles & CLAUDE.md
+Edit the concise rules
 
-Download 25 focused system prompts (Code Reviewer, Backend, PM, Research) plus 5 team pods—or use our free MCP server.
+```markdown
+- Start with the answer.
+- Give one reason it matters.
+- Flag anything that could change the answer.
+```
 
-[Browse 25 specialist roles →](https://agent-tune.com/library/roles/)
+Editor · Example reply
 
-Model behavior
+“I’ll send a brief update today so we can resolve any open questions before Friday’s review.”
 
-## See how each AI defaults
+Edit the editor rules
 
-Compare Claude, GPT, Gemini, Grok, DeepSeek, Qwen, and Llama across 6 personality surveys and 33 experiments.
+```markdown
+- Lead with the revised text.
+- Keep my voice and factual claims.
+- Flag any change that could alter my meaning.
+```
 
-[Explore 25 model profiles →](https://agent-tune.com/models/)
+Critic · Example reply
 
-## Short, specific rules beat vague adjectives.
+Does Friday’s review require a final draft? Check the agenda first. If it’s a discussion, a short update today is enough.
 
-Telling an AI to &ldquo;be smart and concise&rdquo; rarely sticks. Writing 5 to 12 clear habits (&ldquo;lead with the answer,&rdquo; &ldquo;push back when I miss something&rdquo;) cuts filler and raises accuracy. Switch presets below to see the difference:
+Edit the critic rules
 
-Direct Advisor
+```markdown
+- Identify the assumption that matters most.
+- Explain what could change the decision.
+- Propose one quick way to check.
+```
 
-Pushback Reviewer
+These are written examples. Your assistant’s wording will vary.
 
-Structured Coach
+## What would you like to change?
 
-Editable instruction rules
+[All setup guides →](https://agent-tune.com/guides/)
 
-Lead with your recommendation.
-Explain the main reason and practical trade-offs.
-Use a short list only when comparing discrete options.
-State material uncertainty and failure risks.
-Challenge a weak premise with evidence.
-Follow my current prompt when it differs.
+[**How Meta Muse replies** Edit Soul.md and check that your changes stick.](https://agent-tune.com/guides/muse-personality)
+[**How Claude sounds** Choose a speaking voice on your phone or computer.](https://agent-tune.com/guides/claude-voice-mode-voices)
+[**How ChatGPT handles everyday chats** Save a preference you want to use again.](https://agent-tune.com/guides/chatgpt-personality-settings)
+[**How Gemini helps with a specific task** Decide which instructions to reuse across conversations.](https://agent-tune.com/guides/gemini-personality)
+[**How an assistant edits your work** Try a writing template that keeps your voice.](https://agent-tune.com/guides/muse-soul-md-templates)
+[**How a coding assistant reviews your work** Set the scope of a review and ask for evidence.](https://agent-tune.com/library/roles/code-reviewer)
 
-Good range (6 rules) — short enough that models follow every line.
+From the research · 540 replies
 
-6 rules · 233 chars ·
-Copy block
+## Do written rules improve accuracy?
 
-[Customize →](https://agent-tune.com/tools/custom-instructions-generator)
+It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT started at 100% and missed one answer with the added rules.
 
-“I’m feeling stuck on a project. What should I do?” — default vs. tuned reply
+[Read the study and see the data →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-Default assistant reply (filler crossed out)
+*Answers graded correct*
 
-That’s completely normal! Everyone hits a wall sometimes. Here are a few approaches you might try:
-1. Break the project into smaller steps
-2. Take a short break
-3. Talk it through with someone
-Which of these resonates most? Happy to explore any of them!
+| Model | Default | Plain rules |
+| --- | --- | --- |
+| DeepSeek V4 Pro | 78.3% | 95.0% |
+| Claude Fable 5.2 | 96.7% | 100% |
+| GPT-6.2 Sol | 100% | 98.3% |
 
-With a 6-rule setup
+One AI grader scored 60 replies per model in each condition. The full study also tested rules with a personality label. Other tasks and graders may give different results.
 
-List the project’s next three deliverables and mark which one has an unresolved dependency or decision. Being stuck is usually an unmapped decision rather than missing effort. Name the deliverable you are avoiding; we will isolate the blocker and pick one next move.
+## Explore by task
 
-## Four things our tests showed.
+### Find a starting point
 
-We tested 25 AI model families across 33 controlled studies with open datasets. The biggest surprises in plain English:
+[Match your style to 24 AI models](https://agent-tune.com/tests/which-ai-matches-you)
+[Create a Muse profile](https://agent-tune.com/tests/muse-soul-quiz)
+[Browse all 12 quizzes](https://agent-tune.com/tests/)
 
-- **Old safety rules pile up and lock agents down:** Over-cautious warnings in memory files cut safe task completion from 94% to 46%—but adding a clear why and expiry date fixes it ([read study →](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)).
+### Set up a team
 
-- **Adjectives sound nice; checklists actually work:** Plain behavioral rules lifted accuracy by 16.7 points on DeepSeek and cut fluff across tested models ([read study →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)).
+[Choose a specialist role](https://agent-tune.com/library/roles/)
+[Build a CLAUDE.md file](https://agent-tune.com/tools/claude-md-generator)
+[Compare coding agent settings](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 
-- **Most assistants share one default personality:** Proprietary models bunch tightly on friendliness, while open-weight models vary far more run to run ([compare all 25 models →](https://agent-tune.com/research/ai-personality-rankings)).
+### Understand the evidence
 
-- **Pushback needs a gentle hand:** Saying &ldquo;always push back&rdquo; makes models argue with true facts; asking them to challenge weak evidence avoids fake pushback ([read study →](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)).
-
-[Explore all 33 studies →](https://agent-tune.com/research) · [How we tested →](https://agent-tune.com/methods)
-
-## Twelve free quizzes, scored in your browser.
-
-Take a 2-minute quiz to get ready-to-paste instructions, or run the same six personality questionnaires we used across 25 AI models. No email or signup. [Browse all 12 tests →](https://agent-tune.com/tests/)
-
-[AI Match · 2 min ### Which AI Matches You? 10 items · compares 24 models · Find your match →](https://agent-tune.com/tests/which-ai-matches-you)
-[Coding · 2 min ### Coding Agent Style 10 items · CLAUDE.md · Build rules →](https://agent-tune.com/tests/coding-agent-style)
-[Candor · 1 min ### Pushback & Conflict 5 items · anti-sycophancy · Set pushback →](https://agent-tune.com/tests/pushback-conflict-style)
-[HEXACO · 7 min ### IPIP-HEXACO (60) Honesty-Humility + 5 · Take test →](https://agent-tune.com/tests/hexaco)
-[16-Type · 5 min ### 16-Type (MBTI) 32 pairs · live compare · Take test →](https://agent-tune.com/tests/mbti)
-[OCEAN · 7 min ### Big Five 50 items · live compare · Take test →](https://agent-tune.com/tests/big-five)
-
-## Popular setup guides
-
-[ChatGPT settings & voices →](https://agent-tune.com/guides/chatgpt-personality-settings)
-[Claude preferences & 7 setups →](https://agent-tune.com/guides/claude-personality)
-[Meta Muse Soul.md guide →](https://agent-tune.com/guides/muse-personality)
-[Gemini instructions & Gems →](https://agent-tune.com/guides/gemini-personality)
-[Grok instructions & modes →](https://agent-tune.com/guides/grok-personality-settings)
-[CLAUDE.md, AGENTS.md & Cursor →](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+[How strict rules affected task completion](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+[How we tested five ways to recover](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+[Explore all 33 studies](https://agent-tune.com/research)

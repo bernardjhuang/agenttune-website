@@ -1,7 +1,7 @@
 {
   "slug": "ai-instruction-precedence-overrides",
   "published": "2026-11-05",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
   "description": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
   "pill": "Reference · Precedence & Scope",
@@ -13,17 +13,17 @@
     {
       "id": "precedence-hierarchy-table",
       "h2": "Which layer wins on each platform.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Broadest (loses conflicts)</th><th scope=\"col\">Workspace layer</th><th scope=\"col\">Closest (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT</th><td>Saved Memory &amp; global Custom Instructions</td><td><strong>Project Instructions</strong> (overrides global inside that Project)</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code></td><td>Subfolder <code>AGENTS.md</code> closest to cwd, then prompt</td></tr><tr><th scope=\"row\">Claude</th><td>Personal preferences</td><td>Project Instructions &amp; active Skills</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">Claude Code</th><td><code>~/.claude/CLAUDE.md</code> &amp; <code>/output-style</code></td><td>Repo <code>CLAUDE.md</code></td><td>Subfolder <code>CLAUDE.md</code> &amp; current command</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; <code>Memory.md</code></td><td>Rules in <code>Soul.md</code></td><td>Current chat turn</td></tr></tbody></table></div>"
+      "html": "<span id=\"precedence-hierarchy-across-major-ai-platforms\"></span><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform</th><th scope=\"col\">Broadest (loses conflicts)</th><th scope=\"col\">Workspace layer</th><th scope=\"col\">Closest (wins conflicts)</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT</th><td>Saved Memory &amp; global Custom Instructions</td><td><strong>Project Instructions</strong> (overrides global inside that Project)</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code></td><td>Subfolder <code>AGENTS.md</code> closest to cwd, then prompt</td></tr><tr><th scope=\"row\">Claude</th><td>Personal preferences</td><td>Project Instructions &amp; active Skills</td><td>Current chat prompt</td></tr><tr><th scope=\"row\">Claude Code</th><td><code>~/.claude/CLAUDE.md</code> &amp; <code>/output-style</code></td><td>Repo <code>CLAUDE.md</code></td><td>Subfolder <code>CLAUDE.md</code> &amp; current command</td></tr><tr><th scope=\"row\">Meta Muse</th><td><code>Identity.md</code> &amp; <code>Memory.md</code></td><td>Rules in <code>Soul.md</code></td><td>Current chat turn</td></tr></tbody></table></div>"
     },
     {
       "id": "five-cause-conflict-audit",
       "h2": "Five reasons rules get ignored (and how to fix them).",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Cause</th><th scope=\"col\">What you see</th><th scope=\"col\">Quick fix</th></tr></thead><tbody><tr><th scope=\"row\">1. Conflicting rules</th><td>Model flips between short and long replies</td><td>Check for clashes in the <a href=\"/tools/instruction-checker\">Instruction Checker</a></td></tr><tr><th scope=\"row\">2. Preset clash</th><td>ChatGPT ignores \"dry, no intros\"</td><td>Set <em>Base style and tone</em> back to <strong>Default</strong></td></tr><tr><th scope=\"row\">3. Workspace override</th><td>Works in normal chats, fails in a Project or repo</td><td>Check Project rules, Skills, or nested <code>AGENTS.override.md</code></td></tr><tr><th scope=\"row\">4. Stale memory</th><td>Old tone notes or stacks keep coming back</td><td>Clean out ChatGPT Memory, Claude Memory, or <code>Memory.md</code></td></tr><tr><th scope=\"row\">5. Silent truncation</th><td>Top rules stick; bottom rules vanish</td><td>Stay under caps (ChatGPT 1,500 chars; Codex 32 KiB; <a href=\"/guides/ai-custom-instructions-character-limits\">limits →</a>)</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Cause</th><th scope=\"col\">What you see</th><th scope=\"col\">Quick fix</th></tr></thead><tbody><tr><th scope=\"row\">1. Conflicting rules</th><td>Model flips between short and long replies</td><td>Check for clashes in the <a href=\"/tools/instruction-checker\">Instruction Checker</a></td></tr><tr><th scope=\"row\">2. Preset clash</th><td>ChatGPT ignores \"dry, no intros\"</td><td>Set <em>Base style and tone</em> back to <strong>Default</strong></td></tr><tr><th scope=\"row\">3. Workspace override</th><td>Works in normal chats, fails in a Project or repo</td><td>Check Project rules, Skills, or nested <code>AGENTS.override.md</code></td></tr><tr><th scope=\"row\">4. Stale memory</th><td>Old tone notes or stacks keep coming back</td><td>Clean out ChatGPT Memory, Claude Memory, or <code>Memory.md</code></td></tr><tr><th scope=\"row\">5. Silent truncation</th><td>Top rules stick; bottom rules vanish</td><td>Stay under caps (ChatGPT varies by plan, Codex 32 KiB; <a href=\"/guides/ai-custom-instructions-character-limits\">limits →</a>)</td></tr></tbody></table></div>"
     },
     {
       "id": "platform-override-details",
       "h2": "How overrides work in ChatGPT, Codex & Claude.",
-      "html": "<ul><li><strong>ChatGPT Projects override global rules:</strong> Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep <em>Base style</em> on <strong>Default</strong> so sliders don't fight Box 2.</li><li><strong>OpenAI Codex loads home → repo → subfolder:</strong> Files loaded later win conflicts, and <code>AGENTS.override.md</code> replaces its sibling <code>AGENTS.md</code> (<a href=\"/guides/codex-agents-md-guide\">Codex guide →</a>).</li><li><strong>Claude merges Personal Preferences with Projects &amp; Skills:</strong> Add one clear priority line at the top so global brevity never blocks a detailed Project report:</li></ul><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\nUse these rules as my default for tone and structure. My current task and project instructions take priority.\n\n- Lead with the direct answer or recommendation.\n- Use plain prose by default; switch to tables or lists when helpful.\n- Skip filler intros and generic closing offers.\n- Flag flawed assumptions or missing constraints before starting.</div>"
+      "html": "<span id=\"1-chatgpt-project-instructions-override-global-custom-instructions\"></span><ul><li><strong>ChatGPT Projects override global rules:</strong> Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep <em>Base style</em> on <strong>Default</strong> so sliders don't fight your instructions.</li><li><strong>OpenAI Codex loads home → repo → subfolder:</strong> Files loaded later win conflicts, and <code>AGENTS.override.md</code> replaces its sibling <code>AGENTS.md</code> (<a href=\"/guides/codex-agents-md-guide\">Codex guide →</a>).</li><li><strong>Claude merges Personal Preferences with Projects &amp; Skills:</strong> Add one clear priority line at the top so global brevity never blocks a detailed Project report:</li></ul><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\nUse these rules as my default for tone and structure. My current task and project instructions take priority.\n\n- Lead with the direct answer or recommendation.\n- Use plain prose by default; switch to tables or lists when helpful.\n- Skip filler intros and generic closing offers.\n- Flag flawed assumptions or missing constraints before starting.</div>"
     },
     {
       "id": "migrating-memory-and-instructions",
@@ -46,7 +46,7 @@
     },
     {
       "q": "Why is ChatGPT ignoring my rule to be concise?",
-      "a": "Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with Box 2, and whether Saved Memory holds stale tone notes."
+      "a": "Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with your instructions, and whether Saved Memory holds stale tone notes."
     }
   ],
   "changelog": [
@@ -60,6 +60,10 @@
     }
   ],
   "sources": [
+    {
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+    },
     {
       "label": "OpenAI Help Center: Projects in ChatGPT",
       "href": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"

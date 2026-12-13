@@ -1,7 +1,7 @@
 {
   "slug": "ai-personality-templates",
   "published": "2026-11-23",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "AI Personality & System Prompt Templates (All Major Apps)",
   "h1": "AI personality and system prompt templates.",
   "dek": "Tested copy-paste starters, character voices, and downloadable .md configs for Meta Muse, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
@@ -26,7 +26,7 @@
     {
       "id": "interactive-builders",
       "h2": "Interactive builders and checks.",
-      "html": "<ul><li><a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a> — sized exports for ChatGPT (≤1,500 chars), Claude, Muse, Gemini, and Grok.</li><li><a href=\"/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner\">6-Slider AI Personality Tuner</a> — dial Directness, Length, Pushback, and Format live.</li><li><a href=\"/tools/claude-md-generator\">CLAUDE.md &amp; Coding Rules Generator</a> — stack-specific configs for all major coding agents.</li><li><a href=\"/tools/instruction-checker\">Instruction Conflict Checker</a> &amp; <a href=\"/tools/instruction-test-bench\">A/B Test Bench</a> — spot clashing rules and compare replies in fresh chats.</li></ul>"
+      "html": "<ul><li><a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a> — sized exports for ChatGPT (limits vary by plan), Claude, Muse, Gemini, and Grok.</li><li><a href=\"/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner\">6-Slider AI Personality Tuner</a> — dial Directness, Length, Pushback, and Format live.</li><li><a href=\"/tools/claude-md-generator\">CLAUDE.md &amp; Coding Rules Generator</a> — stack-specific configs for all major coding agents.</li><li><a href=\"/tools/instruction-checker\">Instruction Conflict Checker</a> &amp; <a href=\"/tools/instruction-test-bench\">A/B Test Bench</a> — spot clashing rules and compare replies in fresh chats.</li></ul>"
     },
     {
       "id": "how-to-use-templates-with-agents",
@@ -37,7 +37,7 @@
   "faq": [
     {
       "q": "Which AI personality templates make the biggest difference first?",
-      "a": "Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions Box 2. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat."
+      "a": "Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat."
     },
     {
       "q": "Should I overwrite my entire Soul.md or CLAUDE.md when adding a template?",

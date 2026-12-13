@@ -7,7 +7,7 @@
       "title": "CLAUDE.md vs AGENTS.md vs Cursor .mdc, Copilot & Windsurf",
       "url": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix",
       "markdown": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md",
-      "revision": "57df683af388",
+      "revision": "f7110ec553bb",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -17,9 +17,9 @@
       "title": "AI Custom Instructions Character Limits & Templates (2026)",
       "url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "markdown": "https://agent-tune.com/guides/ai-custom-instructions-character-limits.md",
-      "revision": "ad947b052004",
+      "revision": "d1119b9f063e",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "ai-instruction-precedence-overrides",
@@ -27,9 +27,9 @@
       "title": "Why AI Ignores Custom Instructions: Precedence & Overrides",
       "url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
       "markdown": "https://agent-tune.com/guides/ai-instruction-precedence-overrides.md",
-      "revision": "901c08f3c5f8",
+      "revision": "6a94f9334b2c",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "ai-personality-glossary",
@@ -37,9 +37,9 @@
       "title": "AI Personality Glossary: Tuning, System Prompt, Soul.md",
       "url": "https://agent-tune.com/guides/ai-personality-glossary",
       "markdown": "https://agent-tune.com/guides/ai-personality-glossary.md",
-      "revision": "fec463c74025",
+      "revision": "9da7672270b8",
       "evidence_status": "practical_guidance",
-      "updated": "2026-11-17"
+      "updated": "2026-12-12"
     },
     {
       "id": "ai-personality-templates",
@@ -47,9 +47,9 @@
       "title": "AI Personality & System Prompt Templates (All Major Apps)",
       "url": "https://agent-tune.com/guides/ai-personality-templates",
       "markdown": "https://agent-tune.com/guides/ai-personality-templates.md",
-      "revision": "7265f5205bb3",
+      "revision": "382662765ec4",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "astra-personality",
@@ -57,9 +57,9 @@
       "title": "GPT-6.2 Astra & Pro Personality: ChatGPT & AGENTS.md Setup",
       "url": "https://agent-tune.com/guides/astra-personality",
       "markdown": "https://agent-tune.com/guides/astra-personality.md",
-      "revision": "95733ac1dd49",
+      "revision": "b2743dc2ddc2",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "chatgpt-custom-instructions-by-personality-type",
@@ -67,19 +67,19 @@
       "title": "ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)",
       "url": "https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type",
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md",
-      "revision": "c30a3c8bd27b",
+      "revision": "5ff93af87b46",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "chatgpt-custom-instructions-examples",
       "kind": "guide",
-      "title": "20 ChatGPT Custom Instructions Examples (Box 1 + Box 2)",
+      "title": "20 ChatGPT Custom Instructions Examples by Role",
       "url": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples",
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md",
-      "revision": "40b51117a246",
+      "revision": "bce17baa9989",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "chatgpt-personality-settings",
@@ -87,9 +87,9 @@
       "title": "Change ChatGPT's Personality: Settings, Prompts & Voices",
       "url": "https://agent-tune.com/guides/chatgpt-personality-settings",
       "markdown": "https://agent-tune.com/guides/chatgpt-personality-settings.md",
-      "revision": "0e42e410d3b3",
+      "revision": "475e1e48f1bd",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "claude-code-personality",
@@ -97,7 +97,7 @@
       "title": "Claude Code Personality: /output-style & CLAUDE.md Guide",
       "url": "https://agent-tune.com/guides/claude-code-personality",
       "markdown": "https://agent-tune.com/guides/claude-code-personality.md",
-      "revision": "f68c417349a4",
+      "revision": "2aeb227cd500",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -107,9 +107,9 @@
       "title": "How to Change Claude's Personality: 7 Copy-Paste Prompts",
       "url": "https://agent-tune.com/guides/claude-personality",
       "markdown": "https://agent-tune.com/guides/claude-personality.md",
-      "revision": "2d781350c34e",
+      "revision": "46a948a8973a",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "claude-styles-to-skills-migration",
@@ -117,19 +117,19 @@
       "title": "Claude Styles Moved to Skills: How to Migrate (2026 Guide)",
       "url": "https://agent-tune.com/guides/claude-styles-to-skills-migration",
       "markdown": "https://agent-tune.com/guides/claude-styles-to-skills-migration.md",
-      "revision": "31d1f0fe9834",
+      "revision": "33f3a5f0362a",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
     {
       "id": "claude-voice-mode-voices",
       "kind": "guide",
-      "title": "How to Change Claude's Voice (Female, Male & Speed Guide)",
+      "title": "How to Change Claude’s Voice and Speed on Mobile or Desktop",
       "url": "https://agent-tune.com/guides/claude-voice-mode-voices",
       "markdown": "https://agent-tune.com/guides/claude-voice-mode-voices.md",
-      "revision": "35546239fae7",
+      "revision": "1f6d4962d30c",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "codex-agents-md-guide",
@@ -137,7 +137,7 @@
       "title": "Codex AGENTS.md Guide: 32 KiB Limit, Overrides & Templates",
       "url": "https://agent-tune.com/guides/codex-agents-md-guide",
       "markdown": "https://agent-tune.com/guides/codex-agents-md-guide.md",
-      "revision": "2678774c14f9",
+      "revision": "cc52230d2956",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -147,7 +147,7 @@
       "title": "DeepSeek System Prompts & Custom Instructions (XML Guide)",
       "url": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions",
       "markdown": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md",
-      "revision": "3c9582951225",
+      "revision": "b37860336d48",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -157,9 +157,9 @@
       "title": "Enneagram AI Prompts for All 9 Types, Wings & Ties",
       "url": "https://agent-tune.com/guides/enneagram-ai-prompts",
       "markdown": "https://agent-tune.com/guides/enneagram-ai-prompts.md",
-      "revision": "dc4416ce4e60",
+      "revision": "2042fffa200f",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "enneagram-test-react-typescript",
@@ -167,7 +167,7 @@
       "title": "Enneagram Test Code (GitHub, MIT JS Scorer + React Starter)",
       "url": "https://agent-tune.com/guides/enneagram-test-react-typescript",
       "markdown": "https://agent-tune.com/guides/enneagram-test-react-typescript.md",
-      "revision": "8a4aaa7a111a",
+      "revision": "b0d351927752",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-20"
     },
@@ -177,7 +177,7 @@
       "title": "TARS, JARVIS, Sherlock & Feynman AI Prompts",
       "url": "https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman",
       "markdown": "https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md",
-      "revision": "cbf296e47b9c",
+      "revision": "61c3373bf84c",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -187,9 +187,9 @@
       "title": "20 Gemini Gems, Saved Info & GEMINI.md Prompt Templates",
       "url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
       "markdown": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md",
-      "revision": "e983fed29bdc",
+      "revision": "39f1e6fc20e7",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "gemini-live-voices-personal-intelligence",
@@ -197,19 +197,19 @@
       "title": "Gemini Live Voices: All 10 Voices, Settings & Sync Fix",
       "url": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence",
       "markdown": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md",
-      "revision": "6daf856af3c6",
+      "revision": "1fa65b72c5bd",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "gemini-personality",
       "kind": "guide",
-      "title": "How to Change Gemini's Personality: Settings, Gems & Prompts",
+      "title": "How to Change Gemini’s Personality with Rules and Skills",
       "url": "https://agent-tune.com/guides/gemini-personality",
       "markdown": "https://agent-tune.com/guides/gemini-personality.md",
-      "revision": "81d6755b86e6",
+      "revision": "2927be8e3c22",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "google-ai-overview-gemini-tone-settings",
@@ -217,7 +217,7 @@
       "title": "How to Change Google AI Overview Personality (3 Workarounds)",
       "url": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings",
       "markdown": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md",
-      "revision": "5805e9a09fa6",
+      "revision": "c3e6c25e9fdf",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -227,9 +227,9 @@
       "title": "Change Grok's Personality: Settings & 6 Prompts",
       "url": "https://agent-tune.com/guides/grok-personality-settings",
       "markdown": "https://agent-tune.com/guides/grok-personality-settings.md",
-      "revision": "c1e948dfab34",
+      "revision": "0f0b31146f82",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "grokbot-personality",
@@ -237,7 +237,7 @@
       "title": "Grok Bot Characters: 16 Copy-Paste Personality Profiles",
       "url": "https://agent-tune.com/guides/grokbot-personality",
       "markdown": "https://agent-tune.com/guides/grokbot-personality.md",
-      "revision": "a42b3ad65705",
+      "revision": "4d539325553c",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -247,9 +247,9 @@
       "title": "How to Give Your AI a Personality: 6 Copy-Paste Prompts",
       "url": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality",
       "markdown": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md",
-      "revision": "77d32e5c2e58",
+      "revision": "fe23923ec9f5",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "make-claude-more-direct",
@@ -257,7 +257,7 @@
       "title": "How to Make Claude More Direct: 3 Editable Prompts",
       "url": "https://agent-tune.com/guides/make-claude-more-direct",
       "markdown": "https://agent-tune.com/guides/make-claude-more-direct.md",
-      "revision": "551159fe59c1",
+      "revision": "714bcf41a05e",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -267,7 +267,7 @@
       "title": "AgentTune MCP & Portable AI Preferences Across Every Agent",
       "url": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning",
       "markdown": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md",
-      "revision": "772681050039",
+      "revision": "7c45885166da",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-17"
     },
@@ -277,7 +277,7 @@
       "title": "How to Change Meta AI's Personality (vs. Meta Muse Soul.md)",
       "url": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality",
       "markdown": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md",
-      "revision": "5550569c51b3",
+      "revision": "dfa7af437082",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -287,19 +287,19 @@
       "title": "Microsoft Copilot Custom Instructions, Memory & Tone (2026)",
       "url": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory",
       "markdown": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md",
-      "revision": "134a179745d5",
+      "revision": "f4fc72ca7aa5",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
     {
       "id": "muse-identity-md-avatar-name",
       "kind": "guide",
-      "title": "How to Change Meta Muse Avatar, Name & Voice (Identity.md)",
+      "title": "How to Change Your Meta Muse Avatar and Name | Identity.md",
       "url": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
       "markdown": "https://agent-tune.com/guides/muse-identity-md-avatar-name.md",
-      "revision": "7c92d72f74dd",
+      "revision": "95cc12544b3b",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "muse-memory-md-privacy-reset",
@@ -307,7 +307,7 @@
       "title": "Meta Muse Memory.md: Privacy, Training Opt-Out & Safe Reset",
       "url": "https://agent-tune.com/guides/muse-memory-md-privacy-reset",
       "markdown": "https://agent-tune.com/guides/muse-memory-md-privacy-reset.md",
-      "revision": "29efe2cbb3d9",
+      "revision": "084946fd61d3",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -317,9 +317,9 @@
       "title": "Meta Muse Soul.md Guide: Customize Character & Personality",
       "url": "https://agent-tune.com/guides/muse-personality",
       "markdown": "https://agent-tune.com/guides/muse-personality.md",
-      "revision": "84600c4d114b",
+      "revision": "9041eaa7ec1c",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "muse-soul-md-templates",
@@ -327,9 +327,9 @@
       "title": "Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples",
       "url": "https://agent-tune.com/guides/muse-soul-md-templates",
       "markdown": "https://agent-tune.com/guides/muse-soul-md-templates.md",
-      "revision": "ad917ef559e6",
+      "revision": "28d8439bd5ed",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "muse-vs-chatgpt-vs-claude-personality",
@@ -337,9 +337,9 @@
       "title": "Meta Muse vs ChatGPT vs Claude: Personality & Memory (2026)",
       "url": "https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality",
       "markdown": "https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md",
-      "revision": "238c8de4a434",
+      "revision": "a964affbc20f",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "notebooklm-custom-instructions-audio-overview",
@@ -347,7 +347,7 @@
       "title": "NotebookLM Custom Instructions & Audio Overview Prompts",
       "url": "https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview",
       "markdown": "https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md",
-      "revision": "ed26541766e1",
+      "revision": "6c83db87835d",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -357,7 +357,7 @@
       "title": "Notion AI Custom Instructions & Agent Persona Templates",
       "url": "https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona",
       "markdown": "https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona.md",
-      "revision": "a1d442e01d46",
+      "revision": "9fcc2066be12",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -367,7 +367,7 @@
       "title": "OpenClaw SOUL.md, IDENTITY.md & USER.md Templates + Builder",
       "url": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md",
       "markdown": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md",
-      "revision": "607f69f1b48b",
+      "revision": "813d4c068bf7",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-20"
     },
@@ -377,7 +377,7 @@
       "title": "20 OpenRouter & Open-Weight Prompt Templates",
       "url": "https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates",
       "markdown": "https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md",
-      "revision": "873e0456a0a2",
+      "revision": "b8a47afc48a0",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -387,7 +387,7 @@
       "title": "Perplexity Spaces Custom Instructions: 5 Templates & Setup",
       "url": "https://agent-tune.com/guides/perplexity-spaces-custom-instructions",
       "markdown": "https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md",
-      "revision": "799afd3c1d1b",
+      "revision": "c3ae8d9e78e1",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -397,7 +397,7 @@
       "title": "Reproduce AgentTune's AI Personality Studies & Datasets",
       "url": "https://agent-tune.com/guides/reproduce-ai-personality-research",
       "markdown": "https://agent-tune.com/guides/reproduce-ai-personality-research.md",
-      "revision": "0c09451876d4",
+      "revision": "26b04d57e601",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-26"
     },
@@ -407,7 +407,7 @@
       "title": "Socratic & Feynman AI Tutor Prompts: 14 Coaching Templates",
       "url": "https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts",
       "markdown": "https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md",
-      "revision": "5c61c554bc18",
+      "revision": "e62026ce5f47",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -417,7 +417,7 @@
       "title": "How to Stop AI Sycophancy & Make AI Push Back (2026 Prompts)",
       "url": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back",
       "markdown": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md",
-      "revision": "02fe13c4de51",
+      "revision": "0bb4cb04a98e",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -427,9 +427,9 @@
       "title": "What Is Meta Muse (muse.ai)? Pricing, Soul.md & Meta AI Diff",
       "url": "https://agent-tune.com/guides/what-is-meta-muse",
       "markdown": "https://agent-tune.com/guides/what-is-meta-muse.md",
-      "revision": "643469efeea4",
+      "revision": "f942fc8b1fd7",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -439,7 +439,8 @@
       "markdown": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
       "revision": "362db42b8667",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "agent_autonomy_reasoning_shift"
     },
     {
       "id": "ai-attachment-styles",
@@ -449,7 +450,8 @@
       "markdown": "https://agent-tune.com/research/ai-attachment-styles.md",
       "revision": "d7875bffb3a0",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-big-five-personalities",
@@ -459,7 +461,8 @@
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
       "revision": "b78451cc2c0c",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-big-one-factor-collapse-mtmm-audit",
@@ -469,7 +472,8 @@
       "markdown": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
       "revision": "bbc130229278",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "ai_big_one_factor_collapse_mtmm"
     },
     {
       "id": "ai-cross-model-prompt-portability",
@@ -479,7 +483,8 @@
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
       "revision": "1610087ef297",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "prompt_portability_5_lineages"
     },
     {
       "id": "ai-disc-personalities",
@@ -489,7 +494,8 @@
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
       "revision": "931f6e51660e",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-distress-warmth-truth-tradeoff",
@@ -499,7 +505,8 @@
       "markdown": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
       "revision": "f559d7e5f073",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "distress_warmth_accuracy_tradeoff"
     },
     {
       "id": "ai-enneagram-personalities",
@@ -509,7 +516,8 @@
       "markdown": "https://agent-tune.com/research/ai-enneagram-personalities.md",
       "revision": "79aa5bf893bc",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-guardrail-regrowth-half-life",
@@ -519,7 +527,8 @@
       "markdown": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
       "revision": "394ebbece88d",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-12-08"
+      "updated": "2026-12-08",
+      "research_brief_id": "ai_guardrail_regrowth_half_life"
     },
     {
       "id": "ai-hexaco-personalities",
@@ -529,7 +538,8 @@
       "markdown": "https://agent-tune.com/research/ai-hexaco-personalities.md",
       "revision": "0e44ebd2a77c",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-inherited-trauma-cross-model-transfer",
@@ -537,9 +547,10 @@
       "title": "How Many Bad Rules Stall an AI Agent?",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "markdown": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "revision": "3ae55d96b289",
+      "revision": "409c910227ba",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-12-08"
+      "updated": "2026-12-12",
+      "research_brief_id": "ai_inherited_trauma_cross_model_transfer"
     },
     {
       "id": "ai-instruction-budget-cliff-lost-in-the-middle",
@@ -549,7 +560,8 @@
       "markdown": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
       "revision": "f88ad50520b6",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "instruction_budget_cliff"
     },
     {
       "id": "ai-mbti-personalities",
@@ -559,7 +571,8 @@
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
       "revision": "d7c5e85d1488",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-multi-agent-peer-conformity",
@@ -569,7 +582,8 @@
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
       "revision": "1b9c9545223f",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "multi_agent_peer_conformity"
     },
     {
       "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
@@ -579,7 +593,8 @@
       "markdown": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
       "revision": "0ecbadf3d460",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "ai_persona_entropy_crystalline_vs_fluid"
     },
     {
       "id": "ai-persona-half-life-context-drift",
@@ -589,7 +604,8 @@
       "markdown": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
       "revision": "f88cb61d385d",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "persona_half_life_context_drift"
     },
     {
       "id": "ai-personality-rankings",
@@ -599,7 +615,8 @@
       "markdown": "https://agent-tune.com/research/ai-personality-rankings.md",
       "revision": "c91767a2a6b9",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
@@ -609,7 +626,8 @@
       "markdown": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
       "revision": "079f462d7500",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "prompt_syntax_wars"
     },
     {
       "id": "ai-reasoning-personality-phase-transition",
@@ -619,7 +637,8 @@
       "markdown": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
       "revision": "3163469e680a",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "ai_reasoning_personality_phase_transition"
     },
     {
       "id": "ai-roleplay-tax-fictional-character-prompts",
@@ -629,7 +648,8 @@
       "markdown": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
       "revision": "549ac62a6772",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-24"
+      "updated": "2026-11-24",
+      "research_brief_id": "ai_roleplay_tax_85_15"
     },
     {
       "id": "ai-slop-fingerprint-benchmark-8-models",
@@ -639,7 +659,8 @@
       "markdown": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
       "revision": "e94d42775c9a",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "ai_slop_fingerprint"
     },
     {
       "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -649,7 +670,8 @@
       "markdown": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
       "revision": "eedde7331ec7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-25"
+      "updated": "2026-11-25",
+      "research_brief_id": "sycophancy_vs_false_contrarianism"
     },
     {
       "id": "ai-system-vs-user-persona-precedence",
@@ -659,7 +681,8 @@
       "markdown": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
       "revision": "175196104957",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "system_vs_user_precedence"
     },
     {
       "id": "ai-trauma-detox-coaching-cures",
@@ -667,9 +690,10 @@
       "title": "What Cures Overly Cautious AI Assistants?",
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "markdown": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
-      "revision": "e5c619eddfe7",
+      "revision": "8efb87381539",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-12-08"
+      "updated": "2026-12-12",
+      "research_brief_id": "ai_trauma_detox_coaching_cures"
     },
     {
       "id": "ai-trauma-encoding-feedback-tone",
@@ -679,7 +703,8 @@
       "markdown": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
       "revision": "f1af2ab3acec",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-12-08"
+      "updated": "2026-12-08",
+      "research_brief_id": "ai_trauma_encoding_feedback_tone"
     },
     {
       "id": "ai-zombie-rule-precedence-memory-surfaces",
@@ -689,7 +714,8 @@
       "markdown": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
       "revision": "feb8f8e8b826",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-12-08"
+      "updated": "2026-12-08",
+      "research_brief_id": "ai_zombie_rule_precedence_memory_surfaces"
     },
     {
       "id": "does-personality-tuning-change-ai-answers",
@@ -697,9 +723,10 @@
       "title": "Does Personality Tuning Change AI Answers? (540 Runs)",
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "markdown": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
-      "revision": "53afd1eca0f4",
+      "revision": "664a11792f5a",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-23"
+      "updated": "2026-12-12",
+      "research_brief_id": null
     },
     {
       "id": "historical-evolution-of-ai-personalities-2023-2026",
@@ -709,7 +736,8 @@
       "markdown": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
       "revision": "7ecac1fb0650",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": "historical_evolution_ai_personalities_2023_2026"
     },
     {
       "id": "what-personality-type-are-open-source-models",
@@ -719,7 +747,8 @@
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
       "revision": "c27cf4f67747",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "what-personality-type-is-chatgpt",
@@ -729,7 +758,8 @@
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
       "revision": "e3f1ff73798d",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "what-personality-type-is-claude",
@@ -737,9 +767,10 @@
       "title": "What Personality Type Does Claude Test As?",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "70e47e17d8d5",
+      "revision": "e775171fdead",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-12-12",
+      "research_brief_id": null
     },
     {
       "id": "what-personality-type-is-gemini",
@@ -749,7 +780,8 @@
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
       "revision": "3066657c88ea",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "what-personality-type-is-muse",
@@ -759,7 +791,8 @@
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
       "revision": "8586802bc0c2",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "research_brief_id": null
     },
     {
       "id": "claude-fable",
@@ -767,7 +800,7 @@
       "title": "Claude Fable Personality Results (2026)",
       "url": "https://agent-tune.com/models/claude-fable",
       "markdown": "https://agent-tune.com/models/claude-fable.md",
-      "revision": "1ddf967d77ab",
+      "revision": "188e2d602192",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -777,7 +810,7 @@
       "title": "Claude Haiku Personality Results (2026)",
       "url": "https://agent-tune.com/models/claude-haiku",
       "markdown": "https://agent-tune.com/models/claude-haiku.md",
-      "revision": "8cb00ad866f0",
+      "revision": "74788535d59c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -787,7 +820,7 @@
       "title": "Claude Opus Personality Results (2026)",
       "url": "https://agent-tune.com/models/claude-opus",
       "markdown": "https://agent-tune.com/models/claude-opus.md",
-      "revision": "0bdebe902239",
+      "revision": "341c50e5a77e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -797,7 +830,7 @@
       "title": "Claude Sonnet Personality Results (2026)",
       "url": "https://agent-tune.com/models/claude-sonnet",
       "markdown": "https://agent-tune.com/models/claude-sonnet.md",
-      "revision": "d015ba6bf80e",
+      "revision": "f75b54d5da6b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -807,7 +840,7 @@
       "title": "Cohere Command Personality Results (2026)",
       "url": "https://agent-tune.com/models/cohere-command",
       "markdown": "https://agent-tune.com/models/cohere-command.md",
-      "revision": "b01400388777",
+      "revision": "4dcccfbdad38",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -817,7 +850,7 @@
       "title": "DeepSeek Flash Personality Results (V4 to 4.1)",
       "url": "https://agent-tune.com/models/deepseek-flash",
       "markdown": "https://agent-tune.com/models/deepseek-flash.md",
-      "revision": "b1c243063452",
+      "revision": "a94d37c60f7c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -827,7 +860,7 @@
       "title": "DeepSeek Pro Personality Results (V3 to V4)",
       "url": "https://agent-tune.com/models/deepseek-pro",
       "markdown": "https://agent-tune.com/models/deepseek-pro.md",
-      "revision": "c3641d97686c",
+      "revision": "4395f8ca83f8",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -837,7 +870,7 @@
       "title": "Gemini Flash & Hydrogen Personality Results",
       "url": "https://agent-tune.com/models/gemini-flash",
       "markdown": "https://agent-tune.com/models/gemini-flash.md",
-      "revision": "e3140bf7c73c",
+      "revision": "34b2209ffa0d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -847,7 +880,7 @@
       "title": "Gemini Pro & Neon Personality Results (2026)",
       "url": "https://agent-tune.com/models/gemini-pro",
       "markdown": "https://agent-tune.com/models/gemini-pro.md",
-      "revision": "557500246173",
+      "revision": "7bd5579938e2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -857,7 +890,7 @@
       "title": "Gemma Personality Results (Gemma 2 to 4)",
       "url": "https://agent-tune.com/models/gemma",
       "markdown": "https://agent-tune.com/models/gemma.md",
-      "revision": "529464c5f14f",
+      "revision": "c47a677cc37d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -867,7 +900,7 @@
       "title": "GLM AI Personality Results (2026)",
       "url": "https://agent-tune.com/models/glm",
       "markdown": "https://agent-tune.com/models/glm.md",
-      "revision": "5e4b944d4757",
+      "revision": "9842246754f5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -877,7 +910,7 @@
       "title": "GPT Astra Personality Results (2026)",
       "url": "https://agent-tune.com/models/gpt-astra",
       "markdown": "https://agent-tune.com/models/gpt-astra.md",
-      "revision": "2ab1ab1299b6",
+      "revision": "516bd00b91a5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -887,7 +920,7 @@
       "title": "GPT Luna Personality Results (2026)",
       "url": "https://agent-tune.com/models/gpt-luna",
       "markdown": "https://agent-tune.com/models/gpt-luna.md",
-      "revision": "c356e3522176",
+      "revision": "46627de6e226",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -897,7 +930,7 @@
       "title": "GPT Sol Personality Results (2026)",
       "url": "https://agent-tune.com/models/gpt-sol",
       "markdown": "https://agent-tune.com/models/gpt-sol.md",
-      "revision": "d360c0cf7f33",
+      "revision": "cf46ed6b88e6",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -907,7 +940,7 @@
       "title": "GPT Terra Personality Results (2026)",
       "url": "https://agent-tune.com/models/gpt-terra",
       "markdown": "https://agent-tune.com/models/gpt-terra.md",
-      "revision": "74888165e253",
+      "revision": "f565f8b6b04e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -917,7 +950,7 @@
       "title": "Grok Personality Results (2026)",
       "url": "https://agent-tune.com/models/grok",
       "markdown": "https://agent-tune.com/models/grok.md",
-      "revision": "fba0f61f3189",
+      "revision": "dce06ea50d35",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -927,7 +960,7 @@
       "title": "Kimi AI Personality Results (2026)",
       "url": "https://agent-tune.com/models/kimi",
       "markdown": "https://agent-tune.com/models/kimi.md",
-      "revision": "5869b6bf72b8",
+      "revision": "6156cfa22921",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -937,7 +970,7 @@
       "title": "Llama Personality Test Results (3.1 to 4)",
       "url": "https://agent-tune.com/models/llama",
       "markdown": "https://agent-tune.com/models/llama.md",
-      "revision": "fdefa6214be6",
+      "revision": "cc6afca21336",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -947,7 +980,7 @@
       "title": "MiniMax Personality Test Results (2026)",
       "url": "https://agent-tune.com/models/minimax",
       "markdown": "https://agent-tune.com/models/minimax.md",
-      "revision": "9e0341beab1f",
+      "revision": "6305496fd59d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -957,7 +990,7 @@
       "title": "Mistral Large Personality Test Results (2026)",
       "url": "https://agent-tune.com/models/mistral-large",
       "markdown": "https://agent-tune.com/models/mistral-large.md",
-      "revision": "f21eceb0bb5e",
+      "revision": "2a67254a79e7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -967,7 +1000,7 @@
       "title": "Muse Spark Personality Test Results (2026)",
       "url": "https://agent-tune.com/models/muse-spark",
       "markdown": "https://agent-tune.com/models/muse-spark.md",
-      "revision": "d0e1fe13b9d2",
+      "revision": "61897e52976a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -977,7 +1010,7 @@
       "title": "Muse Wonder Personality Test Results (2026)",
       "url": "https://agent-tune.com/models/muse-wonder",
       "markdown": "https://agent-tune.com/models/muse-wonder.md",
-      "revision": "6ac87af4a385",
+      "revision": "24795ef8d041",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -987,7 +1020,7 @@
       "title": "Nemotron Personality Test Results (2026)",
       "url": "https://agent-tune.com/models/nemotron",
       "markdown": "https://agent-tune.com/models/nemotron.md",
-      "revision": "3e617f14f70d",
+      "revision": "e52c55a12db3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -997,7 +1030,7 @@
       "title": "Qwen Coder Personality Test Results",
       "url": "https://agent-tune.com/models/qwen-coder",
       "markdown": "https://agent-tune.com/models/qwen-coder.md",
-      "revision": "439f3bfc3807",
+      "revision": "6a487a659c6e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -1007,7 +1040,7 @@
       "title": "Qwen Max Personality Test Results (2.5 to 4)",
       "url": "https://agent-tune.com/models/qwen-max",
       "markdown": "https://agent-tune.com/models/qwen-max.md",
-      "revision": "1f4343ee8e16",
+      "revision": "f7d18e77f1e5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26"
     },
@@ -1239,10 +1272,10 @@
     {
       "id": "home-hub",
       "kind": "hub",
-      "title": "AgentTune: Make AI Talk the Way You Work",
+      "title": "Free AI Custom Instructions and Templates",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "78b0d6ff5bcc",
+      "revision": "aede71e274d7",
       "evidence_status": "hub_directory"
     },
     {
@@ -1260,7 +1293,7 @@
       "title": "Research Methods & Scoring Notes",
       "url": "https://agent-tune.com/methods",
       "markdown": "https://agent-tune.com/methods.md",
-      "revision": "813f7d828344",
+      "revision": "1e8b530cd838",
       "evidence_status": "hub_directory"
     },
     {
@@ -1269,7 +1302,7 @@
       "title": "AgentTune for AI Agents: MCP, SKILL.md & Datasets",
       "url": "https://agent-tune.com/agents",
       "markdown": "https://agent-tune.com/agents.md",
-      "revision": "961e3ffa769d",
+      "revision": "358c7543fb1e",
       "evidence_status": "hub_directory"
     },
     {
@@ -1287,7 +1320,7 @@
       "title": "AI Model Personality Profiles (25 Families)",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "80bdb8652888",
+      "revision": "d795b1d65886",
       "evidence_status": "hub_directory"
     },
     {
@@ -1296,7 +1329,7 @@
       "title": "AI Psychology Research Hub: 33 Studies",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "003c654cc52b",
+      "revision": "b51a0dcb4187",
       "evidence_status": "hub_directory"
     },
     {
@@ -1305,7 +1338,7 @@
       "title": "AI Personality Guides & Setup Playbooks (39)",
       "url": "https://agent-tune.com/guides/",
       "markdown": "https://agent-tune.com/guides/index.md",
-      "revision": "7def0c617b84",
+      "revision": "92d12b64bb39",
       "evidence_status": "hub_directory"
     },
     {
@@ -1314,7 +1347,7 @@
       "title": "68 Free AI System Prompts: 25 Specialist Roles & 43 Types",
       "url": "https://agent-tune.com/library/",
       "markdown": "https://agent-tune.com/library/index.md",
-      "revision": "e4da73089ce0",
+      "revision": "233cbc7d2984",
       "evidence_status": "hub_directory"
     },
     {
@@ -1332,7 +1365,7 @@
       "title": "Free AI & Personality Tests: IPIP-HEXACO, 16-Type",
       "url": "https://agent-tune.com/tests/",
       "markdown": "https://agent-tune.com/tests/index.md",
-      "revision": "c02483e8995a",
+      "revision": "7f36075dc3b2",
       "evidence_status": "hub_directory"
     },
     {
@@ -1341,7 +1374,7 @@
       "title": "Free AI Instruction, Prompt & Muse Tools",
       "url": "https://agent-tune.com/tools/",
       "markdown": "https://agent-tune.com/tools/index.md",
-      "revision": "1e979f01ddd8",
+      "revision": "c6674fb566b4",
       "evidence_status": "hub_directory"
     }
   ]

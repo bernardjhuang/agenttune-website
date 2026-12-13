@@ -4,7 +4,7 @@ Guide · Claude
 
 # How to change Claude’s personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** Click your initials → Settings → Profile → Personal preferences and paste a short list of communication rules. Use Project instructions for a single workspace, Skills for reusable task formats, and /output-style in Claude Code.
 
@@ -20,7 +20,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Reusable format | Skills ([migration guide](https://agent-tune.com/guides/claude-styles-to-skills-migration)) | Loaded when relevant or named |
 | Claude Code CLI | `~/.claude/output-styles/*.md` ([setup →](https://agent-tune.com/guides/claude-code-personality)) | System-level coding style via `/output-style` |
 
-Want to switch Claude's spoken voice? See [How to Change Claude's Voice (all 5 voices & speed) →](https://agent-tune.com/guides/claude-voice-mode-voices)
+Want to switch Claude's spoken voice? See [How to Change Claude's Voice (voice and mobile speed) →](https://agent-tune.com/guides/claude-voice-mode-voices)
 
 ## 7 copy-paste Claude Personal Preferences setups.
 
@@ -119,7 +119,7 @@ Flag correctness bugs, race conditions, and unsupported claims first with exact 
 ## Voice Mode, Skills & Claude Code.
 
 ·
-- **Voice Mode:** Pick from Claude's 5 voices (Buttery, Airy, Mellow, Glassy, Rounded) in **Settings → Voice** or **Capabilities → Voice settings** ([Voice guide →](https://agent-tune.com/guides/claude-voice-mode-voices)).
+- **Voice Mode:** Open **Settings → Capabilities → Voice settings** on the web or use the gear during a mobile voice chat ([Voice guide →](https://agent-tune.com/guides/claude-voice-mode-voices)).
 - **Skills (formerly Styles):** Anthropic replaced the old Styles menu with Personal Preferences and reusable [Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) ([migration guide →](https://agent-tune.com/guides/claude-styles-to-skills-migration)).
 - **Claude Code CLI:** Use `/output-style` with `keep-coding-instructions: true` ([Claude Code guide →](https://agent-tune.com/guides/claude-code-personality)).
 
@@ -143,25 +143,25 @@ Fable 5.2 (Nov)
 
 Zero MBTI axis ties; 100% S/C tie in DISC.
 
-44.5–47.1
+44.5–46.7
 
 Agreeableness /50
 
-High conversational warmth unless directness is requested.
+Mean scores across the three models.
 
-10.4–15.4
+10.4–15.0
 
-Low Neuroticism
+Neuroticism /50
 
-Unflappable tone even under messy prompts.
+Mean scores on the same questionnaires.
 
-100% Fit
+42 and 48
 
-Preferences Study
+Tied answers
 
-72-reply check hit 100% correctness & <=100-word cap when tuned.
+Opus tied on S/N in 42 runs. Sonnet tied on T/F in 48.
 
-Across **100 fresh sessions per model** in Nov 2026 ([how we test](https://agent-tune.com/methods)), Claude models score high on **Agreeableness (44.5–46.7/50)** and **Conscientiousness (42.0–47.2/50)** with calm **Neuroticism (10.4–15.0/50)**—which is why directness and pushback rules make such a clear difference:
+We recorded 100 fresh OpenRouter runs per model in November 2026. These numbers describe how each model answered a questionnaire. To check whether a preference helps, try it on a task you actually do.
 
 | Measure | Fable 5.2 | Opus 5.5 | Sonnet 5.5 |
 | --- | --- | --- | --- |
@@ -176,9 +176,11 @@ Claude models sit high on Conscientiousness (42–47.2) and Agreeableness (44.5�
 
 > **Chart — Claude MBTI Labels vs. Tied Axes (100 Fresh Runs per Model):** Compares resolved INTJ runs vs tie-broken INTJ counts across Claude Fable 5.2, Opus 5.5, Sonnet 5.5 (Nov 2026), and Opus 5.5 (Sept 2026). Fable 5.2 (Nov): Resolved INTJ 100; Opus 5.5 (Nov): Resolved INTJ 58, Tie-rule INTJ (IXTJ / INXJ) 42; Sonnet 5.5 (Nov): Resolved INTJ 52, Tie-rule INTJ (IXTJ / INXJ) 48; Opus 5.5 (Sep): Resolved INTJ 84, Tie-rule INTJ (IXTJ / INXJ) 10, INFJ / ENTJ 6.
 
-Opus 5.5 and Sonnet 5.5 sit near the Sensing/Intuition midpoint nearly half the time.
+Opus tied on Sensing versus Intuition in 42 runs. Sonnet tied on Thinking versus Feeling in 48.
 
-**Explore the data:** Read the [Claude personality study](https://agent-tune.com/research/what-personality-type-is-claude) or download the [raw JSON](https://agent-tune.com/research/data/september-2026-responses.json) and [summary CSV](https://agent-tune.com/research/data/september-2026-summary.csv).
+For the November results above, see the [OpenRouter summary](https://agent-tune.com/research/data/november-2026-openrouter-summary.json), [raw replies](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) and [methods](https://agent-tune.com/methods). The comparison row uses the [September study](https://agent-tune.com/research/data/september-2026-summary.csv).
+
+The [Claude model profiles](https://agent-tune.com/research/what-personality-type-is-claude) use a separate sample of 50 November chats for each of these three versions. Compare scores within each sample.
 
 ## Questions people ask
 
@@ -222,6 +224,6 @@ Anthropic replaced per-chat Styles with Personal preferences (account-wide tone)
 
 ## Keep going
 
-- [Voice Mode: How to change Claude's voice (all 5 voices & speed)](https://agent-tune.com/guides/claude-voice-mode-voices)
+- [Voice Mode: How to change Claude's voice (voice and mobile speed)](https://agent-tune.com/guides/claude-voice-mode-voices)
 - [Claude Code: Set a coding-session output style](https://agent-tune.com/guides/claude-code-personality)
 - [Directness: How to make Claude more direct: 3 editable prompts](https://agent-tune.com/guides/make-claude-more-direct)

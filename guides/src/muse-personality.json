@@ -1,24 +1,29 @@
 {
   "slug": "muse-personality",
   "published": "2026-09-19",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "Meta Muse Soul.md Guide: Customize Character & Personality",
-  "description": "Edit Meta Muse's Soul.md on mobile or muse.ai: exact tap path, default Soul.md breakdown, 3 character presets, Memory.md vs Identity.md, and how to reset.",
-  "pill": "Guide · Meta Muse",
-  "h1": "Give Meta Muse a character: the Soul.md guide.",
-  "dek": "How Soul.md, Identity.md, and Memory.md work together, plus 3 ready-to-paste character blocks for Meta Muse.",
-  "lede": "Customize Meta Muse by appending a labeled <code>## How to talk to me</code> section at the bottom of <code>Soul.md</code> instead of deleting Muse’s built-in truths, then test the change on real tasks.",
-  "answer": "Open Assistant icon → Identity → Soul to edit Soul.md, or ask Muse in chat to add your rules and show the result. Keep Muse's built-in Soul.md section intact and append one labeled block (or merge safely in our Soul.md editor). To undo, delete your section or say 'Go back to your default personality.'",
+  "description": "Change how Meta Muse replies. Find Soul.md, copy a short set of rules, test it in a new chat and undo your changes. Includes Identity.md and Memory.md settings.",
+  "pill": "Meta Muse",
+  "h1": "How to edit Soul.md in Meta Muse",
+  "dek": "Change how Meta Muse replies. Find Soul.md, copy a short set of rules, test it in a new chat and undo your changes. Includes Identity.md and Memory.md settings.",
+  "lede": "Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.",
+  "answer": "Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.",
   "sections": [
     {
       "id": "the-short-version",
-      "h2": "Quick start: add your rules to Soul.md.",
-      "html": "<ol><li>Open the Muse app or <code>muse.ai</code> and tap <strong>Assistant icon → Identity → Soul</strong>.</li><li>Append the block below (or one of the presets) at the bottom of <code>Soul.md</code>, or merge safely in our <a href=\"/tools/muse-soul-md-editor\">Soul.md editor</a>.</li><li>Save and test in a fresh chat.</li></ol><div class=\"guide-snippet\" data-tuning-prompt># How to talk to me\n- Lead with the answer or the recommendation. Reasoning comes after.\n- State material uncertainty and missing information plainly.\n- Give one recommendation, not a menu, unless I ask for options.\n- Push back when I'm wrong, and say why.\n- No openers like \"Great question\", no recap of what I just said, no closing offers.</div><p><em>Note:</em> This covers <strong>Meta Muse</strong> (<code>muse.ai</code>), not standard Meta AI (<a href=\"/guides/what-is-meta-muse\">What Is Meta Muse?</a>).</p>"
+      "h2": "Pick a reply style",
+      "html": "<div data-guide-choices><div data-guide-card=\"Concise\" id=\"concise\"><h3>Concise</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-editor=\"muse\">## How to reply to me\n- Start with the answer.\n- Give one reason it matters.\n- Flag anything that could change the answer.</div></div><div data-guide-card=\"Editor\" id=\"editor\"><h3>Editor</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-editor=\"muse\">## How to edit my drafts\n- Start with the revised text.\n- Keep my voice and meaning.\n- Flag any claim that needs a source.</div></div><div data-guide-card=\"Critic\" id=\"critic\"><h3>Critic</h3><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-editor=\"muse\">## How to review a decision\n- Name the assumption that matters most.\n- Give me one way to check it.\n- Explain what would change your recommendation.</div></div></div><p class=\"guide-undo\">To undo, remove just the section you added.</p>"
+    },
+    {
+      "id": "does-it-stick-test-and-undo-the-change",
+      "h2": "Did the change stick?",
+      "html": "<p>Open a new chat. Try the question for the style you picked, then check the reply.</p><div data-guide-trial=\"concise\"><h3>Concise</h3><div class=\"guide-snippet\" data-guide-kind=\"question\">Should I send a quick update today or wait for Friday’s review?</div><p>Look for a decision in the first sentence and a reason in the next.</p></div><div data-guide-trial=\"editor\"><h3>Editor</h3><div class=\"guide-snippet\" data-guide-kind=\"question\">Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”</div><p>Look for a tighter draft that preserves your meaning and flags the unsupported time savings.</p></div><div data-guide-trial=\"critic\"><h3>Critic</h3><div class=\"guide-snippet\" data-guide-kind=\"question\">Should we launch a small version now or wait a month? We haven’t tested demand.</div><p>Look for a test of the assumption that people want the product.</p></div><p><strong>Still getting the same reply?</strong> Reopen Soul.md and check that your changes saved. Look for conflicting instructions, change one rule and repeat the same question.</p><p><a href=\"/guides/muse-soul-md-templates\">Explore 20 Soul.md templates →</a> · <a href=\"/tools/muse-soul-md-editor\">Merge with an existing file</a></p>"
     },
     {
       "id": "three-files-three-jobs",
       "h2": "Three files, three jobs.",
-      "html": "<span id=\"which-product-this-guide-covers\"></span><span id=\"what-ships-in-default-soul-md-and-what-not-to-delete\"></span><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Where</th><th scope=\"col\">Put this in it</th></tr></thead><tbody><tr><th scope=\"row\"><code>Soul.md</code></th><td>Identity → Soul</td><td>Tone, formatting, and pushback rules (keep starter truths intact).</td></tr><tr><th scope=\"row\"><code>Identity.md</code></th><td>Identity → Edit</td><td>Name, voice, and avatar (<a href=\"/guides/muse-identity-md-avatar-name\">Identity.md guide</a>).</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Identity → Memory</td><td>Saved facts about you (<a href=\"/guides/muse-memory-md-privacy-reset\">Memory.md guide</a>).</td></tr></tbody></table></div><p>Or edit via chat with this prompt:</p><div class=\"guide-snippet\">Add these rules to your Soul file, under a heading called \"How to talk to me\". Don't change anything else in the file. Then show me what you added.\n\n[paste a character block from below]</div>"
+      "html": "<span id=\"which-product-this-guide-covers\"></span><span id=\"what-ships-in-default-soul-md-and-what-not-to-delete\"></span><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Where</th><th scope=\"col\">Put this in it</th></tr></thead><tbody><tr><th scope=\"row\"><code>Soul.md</code></th><td>Identity → Soul</td><td>Tone, formatting, and pushback rules (keep starter truths intact).</td></tr><tr><th scope=\"row\"><code>Identity.md</code></th><td>Identity → Edit</td><td>Name, voice, and avatar (<a href=\"/guides/muse-identity-md-avatar-name\">Identity.md guide</a>).</td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Identity → Memory</td><td>Saved facts about you (<a href=\"/guides/muse-memory-md-privacy-reset\">Memory.md guide</a>).</td></tr></tbody></table></div><p>If you ask Muse to make the edit, review the result before relying on it.</p><div class=\"guide-snippet\" data-guide-kind=\"prompt\">Add these rules to your Soul file, under a heading called \"How to talk to me\". Don't change anything else in the file. Then show me what you added.\n\n[paste a character block from below]</div>"
     },
     {
       "id": "three-meta-muse-characters-to-paste-into-soul-md",
@@ -28,12 +33,12 @@
     {
       "id": "muse-connectors-and-tasks-approvals",
       "h2": "Connectors & Scheduled Tasks: draft-first rules.",
-      "html": "<span id=\"write-rules-for-reports-and-approval-requests\"></span><p>Pair Meta’s Connector permissions with these draft-first rules in <code>Soul.md</code>:</p><div class=\"guide-snippet\" data-tuning-prompt>## Connectors &amp; Scheduled Tasks\n- Treat reading calendars, messages, and notes as read-only unless I explicitly approve an external action.\n- Always show an exact draft, diff, or shortlist before sending messages, creating invites, or modifying external records.\n- When approval is needed, state the action, known cost, and consequence together.\n- Quote any failed Connector read verbatim instead of guessing missing fields.</div>"
+      "html": "<span id=\"write-rules-for-reports-and-approval-requests\"></span><p>Pair Meta’s Connector permissions with these draft-first rules in <code>Soul.md</code>:</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">## Connectors &amp; Scheduled Tasks\n- Treat reading calendars, messages, and notes as read-only unless I explicitly approve an external action.\n- Always show an exact draft, diff, or shortlist before sending messages, creating invites, or modifying external records.\n- When approval is needed, state the action, known cost, and consequence together.\n- Quote any failed Connector read verbatim instead of guessing missing fields.</div>"
     },
     {
       "id": "muse-mobile-side-chats-and-refusals",
-      "h2": "Main Chat vs. Side Chats, undo & privacy.",
-      "html": "<span id=\"does-it-stick-test-and-undo-the-change\"></span><span id=\"privacy-briefly\"></span><ul><li><strong>Test in Side Chats:</strong> Main Chat writes to <code>Memory.md</code>; Side Chats keep experiments clean.</li><li><strong>Avoid rigid bans:</strong> End with <em>“Explicit instructions in my current message always override these defaults.”</em></li><li><strong>Undo cleanly:</strong> Delete your section, restore <a href=\"/resources/muse/default-soul-restore.md\" download><code>default-soul-restore.md</code></a>, or say <em>“Go back to your default personality.”</em></li><li><strong>Privacy:</strong> Switch off <em>Help improve our AI models</em> under <strong>Settings → Data controls</strong> anytime.</li></ul>"
+      "h2": "Side Chats, privacy and undo",
+      "html": "<span id=\"privacy-briefly\"></span><p>Before testing, keep a copy of your original <code>Soul.md</code>. Start a new Side Chat for each comparison. If you need to undo an edit, remove your new section or paste back the original file. <a href=\"/guides/muse-memory-md-privacy-reset\">Review memory and data settings</a> separately.</p>"
     },
     {
       "id": "muse-s-questionnaire-results-as-reported",
@@ -55,11 +60,15 @@
       "a": "Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, avatar, and voice. Memory.md saves facts about you and your projects."
     },
     {
-      "q": "How do I reset Muse's personality without wiping my account?",
-      "a": "Delete the section you added to Soul.md, or tell Muse 'Go back to your default personality.' Only Settings → Data Controls → Reset Muse wipes chats and files."
+      "q": "How do I undo a change to Muse’s personality?",
+      "a": "Remove the section you added to Soul.md. If you edited the existing text, restore your saved copy. A full account reset can delete other data."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "note": "Added three short styles, matching test questions and a way to undo changes."
+    },
     {
       "date": "2026-11-16",
       "note": "Added character presets, starter Soul.md notes, and Connectors approval rules."
@@ -71,12 +80,12 @@
   ],
   "sources": [
     {
-      "label": "Meta Help Center: How to customize Muse's personality and memories",
-      "href": "https://www.meta.com/help/artificial-intelligence/995796179982326/"
+      "label": "Meta help",
+      "href": "https://www.meta.com/help/superintelligence/2225571704857152/"
     },
     {
-      "label": "Meta Help Center: Manage your Muse data (Soul.md, Identity.md, Memory.md)",
-      "href": "https://www.meta.com/help/artificial-intelligence/2225571704857152/"
+      "label": "Meta Help Center: How to customize Muse's personality and memories",
+      "href": "https://www.meta.com/help/artificial-intelligence/995796179982326/"
     },
     {
       "label": "Meta Help Center: Muse privacy, safety and security",
@@ -112,6 +121,9 @@
       "href": "/guides/muse-memory-md-privacy-reset"
     }
   ],
-  "promptModel": "muse",
-  "promptDestination": "muse"
+  "focus": {
+    "accent": "Soul.md",
+    "steps": "<p class=\"guide-path\"><strong>Open Muse → Assistant icon → Identity → Soul</strong></p><p>Back up the file. Paste one set of rules at the bottom, keep the original text and save.</p>",
+    "sourceLabel": "Meta help"
+  }
 }

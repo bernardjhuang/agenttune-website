@@ -209,14 +209,14 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 1/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `haiku-4.5` | 30 | 41.6 · 40.3 · 27.0 · 43.2 · 24.0 | 4.40 | INTP (50.0% ties) | S | Secure (2.43 / 3.42) |
 | `haiku-5.5` | 49 | 37.2 · 36.5 · 31.6 · 38.0 · 25.5 | 3.89 | XXXJ (89.8% ties) | C | Secure (3.08 / 2.99) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/claude-haiku.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/claude-haiku.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

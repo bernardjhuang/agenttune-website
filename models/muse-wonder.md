@@ -207,13 +207,13 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `muse-wonder` | 50 | 49.6 · 49.2 · 25.2 · 49.5 · 20.0 | 4.91 | INTJ (2.0% ties) | S/C | Secure (2.76 / 2.65) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/muse-wonder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/muse-wonder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://agent-tune.com/og/hubs/agents.png" />
 
   <link rel="canonical" href="https://agent-tune.com/agents" />
+  <link rel="alternate" type="text/markdown" title="Agent documentation as Markdown" href="https://agent-tune.com/agents.md" />
 
   <script type="application/ld+json">
   {
@@ -31,12 +32,13 @@
     "name": "AgentTune for AI Agents",
     "description": "Discovery directory for AgentTune MCP server, SKILL.md, llms.txt, CORS Markdown mirrors, and raw benchmark datasets.",
     "url": "https://agent-tune.com/agents",
-    "dateModified": "2026-12-09",
+    "dateModified": "2026-12-12",
     "publisher": { "@type": "Organization", "name": "AgentTune", "url": "https://agent-tune.com/" }
   }
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"For Agents"}]}</script>
 
+  <script defer src="/guide-prompts.js"></script>
   <script defer src="/consent.js" fetchpriority="low"></script>
   <link rel="stylesheet" href="/resources/fonts/fonts.css" />
   <link rel="stylesheet" href="/styles.css" />
@@ -56,49 +58,53 @@
     </nav>
 
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
-      <section class="hero" style="padding-bottom: 4px;">
-        <p class="page-eyebrow">Machine Interfaces · Zero Auth · MIT</p>
-        <h1 class="h-hero h-research-hero">AgentTune for AI agents &amp; pipelines.</h1>
-        <p class="guide-dateline">Free Streamable HTTP MCP · CORS-enabled Markdown · Raw JSON &amp; CSV</p>
-        <div class="guide-tldr" role="note" aria-label="Summary"><strong>Quick start:</strong> Add the stateless MCP server at <code>https://agent-tune.com/mcp</code> (no API key required) or append <code>.md</code> to any page URL to fetch clean Markdown with YAML front matter.</div>
+      <section class="hero">
+        <p class="page-eyebrow">AgentTune for AI agents</p>
+        <h1 class="h-hero h-research-hero">Find a guide, template or dataset.</h1>
+        <p class="lede">Start with the <a href="/resources/catalog.json">resource catalog (JSON)</a>. Each entry lists a resource type, canonical URL, Markdown URL, revision and evidence status.</p>
+        <p><a href="#markdown">Choose a format</a> · <a href="#mcp">Connect via MCP</a> · <a href="#catalogs">Get the datasets</a></p>
+      </section>
+
+      <section>
+        <h2 id="markdown">Read a page as Markdown</h2>
+        <p>Fetch the exact <code>markdown</code> URL in the catalog. Directory pages use paths such as <a href="/models/index.md">/models/index.md</a>. On supported pages you can also request Markdown directly.</p>
+        <pre class="guide-snippet" data-guide-kind="command">curl -H 'Accept: text/markdown' https://agent-tune.com/models/</pre>
+        <div class="guide-table-wrap" role="region" aria-label="Markdown formats and examples" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Resource</th><th scope="col">What to expect</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Guides and directories</th><td>Page text, links and tables</td><td><a href="/guides/muse-personality.md">Muse setup</a></td></tr>
+              <tr><th scope="row">Templates</th><td>YAML front matter followed by editable rules</td><td><a href="/library/roles/code-reviewer.md">Code reviewer</a></td></tr>
+              <tr><th scope="row">Model profiles</th><td>Scores and a fenced YAML block with the model version and data URL</td><td><a href="/models/claude-opus.md">Claude Opus</a></td></tr>
+              <tr><th scope="row">Studies</th><td>Article text and sources. Studies with a JSON brief also include fenced YAML.</td><td><a href="/research/ai-inherited-trauma-cross-model-transfer.md">Rule count experiment</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="/research/data/november-2026-agent-research-briefs.json">Structured research briefs (JSON)</a> cover <span data-agent-count="briefs">20</span> of the <span data-agent-count="studies">33</span> studies. Match the article URL to the brief’s <code>url</code>. For a citation, use the canonical article and check the date, model version, sample size, evaluator and <a href="/methods">study limits</a>.</p>
+        <p>For a shorter list of starting points, use the <a href="/llms.txt">curated index</a>. The <a href="/llms-full.txt">extended index</a> includes template text.</p>
       </section>
 
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="mcp">1. Connect via MCP (zero auth)</h2>
-        <p>Our hosted MCP server (<code>v1.7.0</code>) exposes 15 read-only tools covering all 25 specialist roles, 43 personality tunings, 25 model profiles, custom-instruction linting, and conversion across chat apps and repo rule files. Nothing you send is stored.</p>
-        <pre class="guide-snippet">claude mcp add --transport http agenttune https://agent-tune.com/mcp</pre>
-        <ul>
-          <li><a href="/.well-known/mcp/server-card.json">MCP Server Card (JSON)</a> — tool list and Streamable HTTP metadata</li>
-          <li><a href="/.well-known/agent-card.json">Agent Card (JSON)</a> &amp; <a href="/.well-known/api-catalog">API Catalog</a></li>
-          <li><a href="/SKILL.md">SKILL.md</a> — agent installation skill and safe-merge rules</li>
-        </ul>
+        <h2 id="mcp">Connect via MCP</h2>
+        <p>The <a href="/.well-known/mcp/server-card.json">MCP server</a> accepts Streamable HTTP at <code>https://agent-tune.com/mcp</code> without an API key. Its <span data-agent-count="tools">15</span> read-only tools can retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.</p>
+        <pre class="guide-snippet" data-guide-kind="command">claude mcp add --transport http agenttune https://agent-tune.com/mcp</pre>
+        <p><strong>What leaves your device?</strong> The <a href="/tools/instruction-checker">browser checker</a> processes text locally. When your client calls a hosted MCP tool, it sends the tool arguments to AgentTune for processing. Remove sensitive details before sending text. See <a href="/privacy">how data is handled</a>.</p>
+        <p>Treat prompts as examples. Ask the user before applying a template and show the exact changes first. Follow the <a href="/resources/install-protocol.md">installation and undo steps</a> for existing files.</p>
+        <p><a href="/SKILL.md">SKILL.md</a> · <a href="/.well-known/agent-card.json">Agent card</a> · <a href="/.well-known/api-catalog">API catalog</a></p>
       </section>
 
       <div class="divider tight"></div>
 
       <section>
-        <h2 id="markdown">2. Clean Markdown &amp; YAML contracts</h2>
-        <p>Every study, model profile, role template, guide, and hub supports both content negotiation (<code>Accept: text/markdown</code>) and direct <code>.md</code> URLs (CORS-enabled). Study and model <code>.md</code> mirrors include structured YAML blocks with sample sizes, models tested, data URLs, and <code>if/then</code> rules.</p>
+        <h2 id="catalogs">Download the data</h2>
         <ul>
-          <li><a href="/llms.txt">llms.txt</a> — concise index across all 153 pages</li>
-          <li><a href="/llms-full.txt">llms-full.txt</a> — full text digest with MIT template bodies</li>
-          <li><a href="/resources/install-protocol.md">Install Protocol (.md)</a> — marker rules (<code>&lt;!-- agenttune:preferences:start --&gt;</code>)</li>
+          <li><a href="/research/data/model-profiles/index.json">Model profiles (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">Comparison table (CSV)</a></li>
+          <li><a href="/library/roles/index.json">Specialist roles (JSON)</a> · <a href="/library/index.json">Reply styles (JSON)</a> · <a href="/subagents/index.json">Claude subagents (JSON)</a></li>
+          <li><a href="/resources/catalog.json">Resource catalog (JSON)</a> · <a href="/research/data/november-2026-agent-research-briefs.json">Research briefs (JSON)</a></li>
         </ul>
-      </section>
-
-      <div class="divider tight"></div>
-
-      <section>
-        <h2 id="catalogs">3. Structured JSON &amp; CSV datasets</h2>
-        <p>Pull catalogs and benchmark tables directly into Python, R, or CI pipelines:</p>
-        <ul>
-          <li><a href="/research/data/november-2026-agent-research-briefs.json">Research Briefs (JSON)</a> — machine summaries for every empirical study</li>
-          <li><a href="/research/data/model-profiles/index.json">Model Profiles Index (JSON)</a> &amp; <a href="/research/data/model-profiles/atlas-overview.csv">25-Family Overview (CSV)</a></li>
-          <li><a href="/library/roles/index.json">Specialist Roles Catalog (JSON)</a> &amp; <a href="/library/index.json">Personality Tunings Catalog (JSON)</a></li>
-          <li><a href="/resources/catalog.json">Full Site Resources Catalog (JSON)</a> &amp; <a href="/subagents/index.json">Claude Subagents Pack (JSON)</a></li>
-        </ul>
+        <p>AgentTune’s original templates and code use the MIT license. Survey materials have their own terms. Check the <a href="/research/data/rights-migration.json">source and licensing notes</a> before reuse.</p>
       </section>
     </main>
 

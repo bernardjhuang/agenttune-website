@@ -1,15 +1,7 @@
 #!/usr/bin/env node
-/* Sitewide deterministic 1200x630 Open Graph PNG generator (Archival Press theme).
- *
- * Generates bespoke OG cards via rsvg-convert for:
- *   - 25 Model Profiles   -> og/models/<slug>.png (with empirical Big Five bars & entropy)
- *   - 28 Research Studies -> og/research/<slug>.png
- *   - 43 Setup Guides     -> og/guides/<slug>.png
- *   - 12 Quizzes & Tests  -> og/tests/<slug>.png
- *   - 10 Free Tools       -> og/tools/<slug>.png
- *   - 7 Core Hubs/Pages   -> og/hubs/<name>.png
- *
- * Run: node tools/generate-og-site.js
+/* Deterministic 1200×630 Open Graph cards.
+ * Run node tools/generate-og-site.js for all pages, or pass --featured
+ * to refresh the homepage, hubs and selected editorial previews only.
  */
 "use strict";
 
@@ -20,6 +12,7 @@ const { plain } = require("./enhance-pages");
 
 const ROOT = path.resolve(__dirname, "..");
 const CONCURRENCY = 8;
+const { counts } = require("./site-facts.json");
 
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Helvetica, Arial, sans-serif";
@@ -164,7 +157,7 @@ function modelSvg(fam) {
     <line x1="20" y1="1" x2="20" y2="8" stroke="#faf7f2" stroke-width="4.2" stroke-linecap="square"/>
     <circle cx="20" cy="-13" r="3.8" fill="#faf7f2"/>
     <text x="54" y="-1" font-family="${SANS}" font-size="27" font-weight="700" fill="#1c1a17">AgentTune</text>
-    <text x="${W - pad * 2}" y="-2" text-anchor="end" font-family="${MONO}" font-size="19" fill="#655e54">25-FAMILY PERSONALITY ATLAS</text>
+    <text x="${W - pad * 2}" y="-2" text-anchor="end" font-family="${MONO}" font-size="19" fill="#655e54">${counts.model_families}-FAMILY PERSONALITY ATLAS</text>
   </g>
 
   <g transform="translate(${pad}, 176)">
@@ -213,6 +206,7 @@ async function runPool(jobs) {
 }
 
 function ogRelForHtml(relFile) {
+  if (relFile === "index.html") return "og/og-card.png";
   if (relFile === "about.html") return "og/hubs/about.png";
   if (relFile === "about/bernard-huang.html") return "og/hubs/about-bernard-huang.png";
   if (relFile === "methods.html") return "og/hubs/methods.png";
@@ -228,12 +222,100 @@ function ogRelForHtml(relFile) {
   return null;
 }
 
-async function main() {
-  const jobs = [];
+// Kicker and deck are written for small link previews. The headline comes from
+// the page unless it needs a shorter version to fit at social-card size.
+const featured = {
+  "index.html": ["Free custom instructions", "Compare three reply styles."],
+  "about.html": ["About AgentTune", `${counts.studies} studies, ${counts.model_families} model families and ${counts.total_templates} free templates.`, "Why we study how AI answers"],
+  "about/bernard-huang.html": ["About the author", "Meet the creator of AgentTune and explore his research on AI behavior."],
+  "methods.html": ["Research methods", "See how we score replies, count ties and describe what each test can tell you."],
+  "agents.html": ["For AI agents", `Markdown, CSV and JSON downloads, plus ${counts.mcp_tools} read-only MCP tools.`],
+  "research.html": [`Research  /  ${counts.studies} studies`, "Compare experiments on prompts, memory and model behavior. Check the data behind each finding."],
+  "models/index.html": [`Model profiles  /  ${counts.primary_checkpoints} ranked versions`, "Compare survey answers across fresh chats and see how each model handled specific tasks."],
+  "guides/index.html": [`${counts.indexed_guides} setup guides`, "Set up ChatGPT, Claude, Meta Muse, Gemini and coding assistants."],
+  "library/index.html": [`Library  /  ${counts.total_templates} templates`, `Choose from ${counts.personality_tunings} reply styles and ${counts.specialist_roles} specialist roles. Edit the rules before you copy them.`],
+  "tests/index.html": [`${counts.tests} free quizzes`, "Match your style to an AI model or take a personality survey. Results are scored in your browser."],
+  "tools/index.html": [`${counts.tools} free tools`, "Write, check and convert instructions in your browser. No signup required."],
+  "guides/muse-personality.html": ["Meta Muse  /  Setup guide", "Find Soul.md, add a short set of rules and test how Muse replies in a new chat."],
+  "guides/muse-soul-md-templates.html": ["Meta Muse  /  Templates", "Pick a starter or a specialist role. Copy the rules, download the file or edit it in your browser."],
+  "guides/muse-identity-md-avatar-name.html": ["Meta Muse  /  Identity.md", "Change your assistant’s identity while keeping its reply style and saved facts separate."],
+  "guides/claude-voice-mode-voices.html": ["Claude  /  Voice Mode", "Find the voice settings on your phone or computer and adjust speaking speed on mobile."],
+  "guides/gemini-personality.html": ["Google Gemini  /  Setup guide", "Save an everyday preference or create a Gem for a specific task."],
+  "guides/chatgpt-custom-instructions-by-personality-type.html": ["ChatGPT  /  Reply styles", "Pick a style, edit the wording and try it in a new chat.", "ChatGPT instructions for all 16 MBTI types"],
+  "guides/chatgpt-custom-instructions-examples.html": ["ChatGPT  /  Examples", "Choose a setup for your role, try a project template or download the rules."],
+  "tools/custom-instructions-generator.html": ["Custom instructions generator", "Choose a reply style, edit the rules and copy them into ChatGPT, Claude, Muse or Gemini."],
+  "tools/instruction-converter.html": ["Free browser tool", "Adapt your existing instructions to another assistant and review the result before copying."],
+  "tools/muse-soul-md-editor.html": ["Meta Muse  /  Browser tool", "Preview changes side by side and save a backup before updating your assistant."],
+  "tests/which-ai-matches-you.html": ["10 questions  /  2 minutes", "Compare your preferences with 24 ranked AI families and get rules for your current assistant."],
+  "research/what-personality-type-is-claude.html": ["Research  /  Claude", "Compare Fable, Opus, Sonnet and Haiku. See how often each version tied on a survey dimension."],
+  "research/does-personality-tuning-change-ai-answers.html": ["Research  /  540 replies", "One set of instructions, three models. Accuracy rose on DeepSeek and Claude, and dipped on GPT."],
+  "research/ai-inherited-trauma-cross-model-transfer.html": ["Research  /  350 trials", "With five restrictive rules, models completed 47 of 50 routine tasks. With 30, they completed 23."],
+  "research/ai-trauma-detox-coaching-cures.html": ["Research  /  360 trials", "Five approaches to a restrictive rule file, tested on routine tasks and simulated high-risk requests."]
+};
+
+function featuredSvg(relFile) {
+  const [label, deck, shortTitle] = featured[relFile];
+  const title = shortTitle || extractPageMeta(relFile).title;
+  const isHome = relFile === "index.html";
+  const green = relFile.startsWith("research") || relFile.startsWith("models") || relFile === "methods.html";
+  const accent = green ? "#265e52" : "#a33716";
+  const signal = "M2 19v4M7.5 17v8M13 13.5v15M18.5 16v10M24 8v26M29.5 13v16M35 3v36M40.5 9v24M46 17v8M51.5 12.5v17M57 5.5v31M62.5 1v40M68 10v22M73.5 16v10M79 13v16M84.5 17.5v7M90 19v4";
+
+  // Find a balanced line break without shortening the headline.
+  const width = line => [...line].reduce((n, c) => n + (/[ iltfj’.,]/.test(c) ? .3 : /[mwMW]/.test(c) ? .85 : /[A-Z]/.test(c) ? .71 : .54), 0);
+  function balancedLines(text, limit) {
+    if (width(text) < limit) return [text];
+    const words = text.replace(/Meta Muse/g, "Meta\u00a0Muse").split(/ +/);
+    const options = words.slice(1).map((_, i) =>
+      [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]
+    );
+    const longest = pair => Math.max(...pair.map(width));
+    return options.sort((a, b) => longest(a) - longest(b))[0] || [text];
+  }
+  const lines = balancedLines(title, 12.3);
+  const size = Math.min(92, Math.floor(1000 / Math.max(...lines.map(width))));
+  const deckLines = balancedLines(deck, 29);
+  const body = isHome ? `
+    <text x="76" y="320" font-size="92" font-family="${SERIF}" letter-spacing="-4">Choose how</text>
+    <text x="76" y="421" font-size="92" font-family="${SERIF}" letter-spacing="-4">AI <tspan fill="${accent}" font-style="italic">answers.</tspan></text>
+    <text x="80" y="504" font-size="30">${escXml(deck)}</text>
+    <rect x="662" y="182" width="458" height="366" rx="20" fill="#265e52"/>
+    <text x="700" y="243" fill="#d1e9e1" font-size="21" font-weight="700" letter-spacing="3">ONE QUESTION</text>
+    <text x="700" y="309" fill="#fffefb" font-size="35" font-family="${SERIF}">Send an update today</text>
+    <text x="700" y="356" fill="#fffefb" font-size="35" font-family="${SERIF}">or wait until Friday?</text>
+    <path d="M700 410H1082" stroke="#8db3a8"/>
+    <text x="700" y="487" fill="#fffefb" font-size="28">Concise  ·  Editor  ·  Critic</text>` :
+    lines.map((line,i) => `<text x="76" y="${(lines.length === 1 ? 353 : 304) + i * (size+6)}" font-family="${SERIF}" font-size="${size}" letter-spacing="-2">${escXml(line)}</text>`).join("") +
+    deckLines.map((line,i) => `<text x="80" y="${(lines.length === 1 ? 447 : 482) + i * 44}" font-size="33" fill="#484a43">${escXml(line)}</text>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="${SANS}" fill="#21231f">
+    <rect width="1200" height="630" fill="#f8f5ef"/>
+    <g transform="translate(78 53) scale(1.35)">
+      <path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="#21231f" stroke-width="3.4"/>
+      <circle cx="13" cy="10" r="4" fill="#a33716"/>
+    </g>
+    <text x="126" y="92" font-family="${SERIF}" font-size="46" letter-spacing="-2">AgentTune</text>
+    <text x="1120" y="86" font-size="26" text-anchor="end" fill="#605e56">agent-tune.com</text>
+    <path d="M80 132H1120" stroke="#d6d2c7" stroke-width="2"/>
+    <path d="${signal}" transform="translate(80,173)" stroke="${accent}" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <text x="198" y="203" font-size="23" font-weight="700" letter-spacing="2" fill="${accent}">${escXml(label.toUpperCase())}</text>
+    ${body}
+  </svg>`;
+}
+
+async function main({ featuredOnly = false } = {}) {
+  const jobs = Object.keys(featured).map(file => ({
+    outPath: path.join(ROOT, ogRelForHtml(file)),
+    svg: featuredSvg(file)
+  }));
+  if (featuredOnly) {
+    await runPool(jobs);
+    console.log(`Updated ${jobs.length} featured cards.`);
+    return;
+  }
   const atlas = JSON.parse(fs.readFileSync(path.join(ROOT, "research/data/model-profiles/index.json"), "utf8"));
   const famMap = new Map((atlas.families || []).map((f) => [f.family_slug, f]));
 
-  // 1. 25 Model profiles
+  // Model profiles
   for (const [slug, fam] of famMap.entries()) {
     jobs.push({
       outPath: path.join(ROOT, "og", "models", `${slug}.png`),
@@ -252,6 +334,7 @@ async function main() {
   for (const [dir, accent, defaultPill, rightTag] of folders) {
     const files = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(".html") && f !== "index.html").sort();
     for (const f of files) {
+      if (featured[`${dir}/${f}`]) continue;
       const slug = f.replace(/\.html$/, "");
       const meta = extractPageMeta(`${dir}/${f}`);
       const pill = (meta.eyebrow && meta.eyebrow.length <= 54) ? meta.eyebrow : defaultPill;
@@ -270,43 +353,13 @@ async function main() {
     }
   }
 
-  // 3. Core Hubs & About
-  const hubs = [
-    ["about.html", "og/hubs/about.png", ACCENTS.hub, "About AgentTune & Methodology", "/about", "28 Studies · 25 Models · 68 MIT Templates"],
-    ["about/bernard-huang.html", "og/hubs/about-bernard-huang.png", ACCENTS.hub, "Bernard Huang — Creator & Researcher", "/about/bernard-huang", "Independent AI behavioral research, open MIT prompt libraries, and reproducible datasets at AgentTune."],
-    ["methods.html", "og/hubs/methods.png", ACCENTS.research, "Research Methods & Scoring Notes", "/methods", "Fresh Chats · Blind Judging · Open Raw Datasets"],
-    ["agents.html", "og/hubs/agents.png", ACCENTS.tool, "AgentTune for AI Agents", "/agents", "Stateless MCP · SKILL.md · Markdown & JSON"],
-    ["research.html", "og/hubs/research.png", ACCENTS.research, "Empirical AI Psychology Archive · 28 Studies", "/research", "10,000+ Psychometric Sheets · Raw Data"],
-    ["models/index.html", "og/hubs/models.png", ACCENTS.model, "25-Family AI Personality Atlas · 93 Checkpoints", "/models/", "Big Five · HEXACO · MBTI · Entropy"],
-    ["guides/index.html", "og/hubs/guides.png", ACCENTS.guide, "39 Step-by-Step AI Tuning & Setup Guides", "/guides/", "ChatGPT · Claude · Muse · Coding Agents"],
-    ["library/index.html", "og/hubs/library.png", ACCENTS.hub, "68 MIT Specialist Role & Personality Templates", "/library/", "25 Specialist Roles + 43 Personality Tunings"],
-    ["tests/index.html", "og/hubs/tests.png", ACCENTS.test, "12 Free Local AI & Personality Quizzes", "/tests/", "6 AI-Native Diagnostics + 6 Open Surveys"],
-    ["tools/index.html", "og/hubs/tools.png", ACCENTS.tool, "10 Free Local AI Instruction & Linting Tools", "/tools/", "Zero Signup · Browser & MCP Compatible"]
-  ];
-
-  for (const [relFile, outRel, accent, pill, route, sub] of hubs) {
-    const meta = extractPageMeta(relFile);
-    jobs.push({
-      outPath: path.join(ROOT, outRel),
-      svg: editorialSvg({
-        accent,
-        pill,
-        title: meta.title,
-        subtitle: sub,
-        blurb: meta.desc,
-        route,
-        rightTag: "Open Data · MIT Templates · Zero Auth MCP"
-      })
-    });
-  }
-
   await runPool(jobs);
   console.log(`Generated ${jobs.length} bespoke 1200x630 Open Graph PNGs across og/{models,research,guides,tests,tools,hubs}/.`);
 }
 
 module.exports = { main, ogRelForHtml };
 if (require.main === module) {
-  main().catch((err) => {
+  main({featuredOnly: process.argv.includes("--featured")}).catch((err) => {
     console.error(err);
     process.exit(1);
   });

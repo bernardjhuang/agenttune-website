@@ -147,7 +147,7 @@ if_then_decision_rules:
   - if: interpreting a model's Big Five profile or projecting composite alignment scores
     then: treat O, C, A, and inverted-N as 63.6% collinear along PC1 (Assistant Alignment Factor) and avoid double-counting them as independent evidence.
   - if: using MBTI Thinking/Feeling or DISC Influence/Dominance labels as behavioral proxies
-    then: do NOT map them 1:1 to human Agreeableness or Extraversion (MTMM fails: r(MBTI T-F, B5 A)=+0.25, r(DISC I, B5 E)=+0.16); benchmark the target behavior directly.
+    then: "do NOT map them 1:1 to human Agreeableness or Extraversion (MTMM fails: r(MBTI T-F, B5 A)=+0.25, r(DISC I, B5 E)=+0.16); benchmark the target behavior directly."
   - if: administering IPIP-50 to LLMs without adaptation
     then: flag the 9 physical/social embodiment items (e.g. 'center of attention' 66.2% neutral, 'keep in background' 47.9% neutral) separately from cognitive/interpersonal items.
 scope_limits: Deterministic Pearson/PCA/item audit of N=20 models (2,000 Big Five sheets; 10,000 total sheets); cross-model PCA uses N=20 model means (verified against N=2,000 pooled sheet PCA where PC1 = 57.64%).

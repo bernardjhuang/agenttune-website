@@ -27,6 +27,19 @@ function runScorePy(args, inputObj) {
   if (inputObj !== undefined) {
     opts.input = JSON.stringify(inputObj);
   }
+  // Large synchronous stdin writes can stall on macOS with Node 26.
+  // Use the scorer's equivalent file input for multi-run fixtures.
+  if (opts.input && Buffer.byteLength(opts.input) > 65536) {
+    const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'agenttune-score-'));
+    const file = path.join(dir, 'runs.json');
+    try {
+      fs.writeFileSync(file, opts.input);
+      delete opts.input;
+      return JSON.parse(execFileSync('python3', [SCORE_PY, ...args, '--input', file], opts));
+    } finally {
+      fs.rmSync(dir, {recursive:true, force:true});
+    }
+  }
   const stdout = execFileSync('python3', [SCORE_PY, ...args], opts);
   return JSON.parse(stdout);
 }

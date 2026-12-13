@@ -52,7 +52,7 @@ Clear this tool’s text and history
 
 Keep “I prefer concise Python examples with type hints,” uncheck stale one-off project notes, and redact an accidentally saved email address.
 
-## Questions
+## Questions and limits
 
 ### Is my memory export uploaded?
 
@@ -70,7 +70,7 @@ No. It extracts text values into a flat checklist so you can curate a clean Mark
 
 [Muse personality and memory files](https://agent-tune.com/guides/muse-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
 

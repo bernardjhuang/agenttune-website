@@ -2,26 +2,6 @@
   'use strict';
 
   var PLATFORMS = {
-    claude: {
-      title: 'Interactive Claude Voice & Spoken-Tone Picker',
-      sub: 'Filter Anthropic’s 5 Voice Mode presets by register or accent, then copy a Voice-Mode-friendly Personal Preferences block.',
-      where: 'Mobile: Voice Mode waveform → bottom-left Settings · Web/Desktop: Settings → Capabilities → Voice settings',
-      voices: [
-        { name: 'Buttery', register: 'female', accent: 'us', tone: 'warm', desc: 'Warm, smooth, conversational cadence—great for thinking out loud and coaching.' },
-        { name: 'Airy', register: 'female', accent: 'us', tone: 'crisp', desc: 'Light, brisk, neutral-crisp delivery—ideal for fast Q&A on the move.' },
-        { name: 'Mellow', register: 'male', accent: 'us', tone: 'calm', desc: 'Calm, measured, lower-pitch voice—steady for planning and step-by-step work.' },
-        { name: 'Glassy', register: 'neutral', accent: 'us', tone: 'crisp', desc: 'Clear, poised, slightly brighter articulation for technical summaries.' },
-        { name: 'Rounded', register: 'male', accent: 'uk', tone: 'warm', desc: 'Full, grounded British-accented cadence for natural dialogue and editorial feedback.' }
-      ],
-      promptFor: function (v, pace) {
-        return '## Claude Voice Mode & Tone Rules (paired with ' + v.name + ')\n' +
-          '- Answer in 2–4 natural spoken sentences first; wait for me to ask before expanding.\n' +
-          '- Avoid markdown tables, nested bullet lists, and raw URLs unless I ask for written reference output.\n' +
-          '- Pacing: ' + pace + '\n' +
-          '- Skip praise ("Great question!") and closing filler; flag flawed assumptions directly.\n' +
-          '- State uncertainty plainly in one short phrase instead of guessing.';
-      }
-    },
     chatgpt: {
       title: 'Interactive ChatGPT 9-Voice Matcher & Spoken Tone Builder',
       sub: 'Filter all 9 ChatGPT Voice Mode voices (Arbor, Breeze, Cove, Ember, Juniper, Maple, Sol, Spruce, Vale) by register, accent, and energy, then copy matching Custom Instructions.',
@@ -111,7 +91,8 @@
     var root = document.getElementById('at-voice-picker');
     if (!root) return;
     var key = root.getAttribute('data-platform') || 'chatgpt';
-    var cfg = PLATFORMS[key] || PLATFORMS.chatgpt;
+    var cfg = PLATFORMS[key];
+    if (!cfg) return;
 
     var state = { register: 'all', accent: 'all', pace: 'brisk', selected: cfg.voices[0].name };
 
@@ -238,6 +219,7 @@
     function renderOutput() {
       var v = cfg.voices.find(function (x) { return x.name === state.selected; }) || cfg.voices[0];
       var text = cfg.promptFor(v, PACES[state.pace] || PACES.brisk);
+      status.textContent = '';
       outArea.value = text;
       countEl.textContent = text.length + ' chars · Voice: ' + v.name;
     }
@@ -249,6 +231,7 @@
         var accOk = state.accent === 'all' || v.accent === state.accent;
         return regOk && accOk;
       });
+      outWrap.hidden = !filtered.length;
       if (!filtered.length) {
         grid.appendChild(el('p', 'at-voice-desc', 'No voices match that exact combination—click "All voices" to reset.'));
         return;
@@ -266,9 +249,12 @@
         card.appendChild(el('p', 'at-voice-desc', v.desc));
         var pick = el('button', 'at-btn secondary', v.name === state.selected ? 'Selected' : 'Pair with prompt');
         pick.type = 'button';
+        pick.setAttribute('aria-label', pick.textContent + ' · ' + v.name);
+        pick.setAttribute('aria-pressed', String(state.selected === v.name));
         pick.addEventListener('click', function () {
           state.selected = v.name;
           render();
+          grid.querySelector('[aria-pressed=true]')?.focus();
           status.textContent = 'Updated voice prompt for ' + v.name + '.';
         });
         card.appendChild(pick);

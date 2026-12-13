@@ -21,14 +21,14 @@
       "id": "soul",
       "name": "Muse Soul.md editor",
       "url": "https://agent-tune.com/tools/muse-soul-md-editor",
-      "description": "Edit Meta Muse Soul.md safely in your browser with section diff preview, one-click original backup and undo. Keep personal facts separate in Memory.md.",
+      "description": "Add reply rules to Muse Soul.md in your browser. Compare changes, download your original text and review the exact file before copying it into Muse.",
       "guide": "https://agent-tune.com/guides/muse-soul-md-templates"
     },
     {
       "id": "converter",
       "name": "Instruction converter & merger",
       "url": "https://agent-tune.com/tools/instruction-converter",
-      "description": "Convert custom instructions cleanly between ChatGPT, Claude, Meta Muse Soul.md, CLAUDE.md, AGENTS.md and JSON APIs without overwriting repo rules.",
+      "description": "Reuse your instructions in ChatGPT, Claude, Muse or a JSON API. Try an editable CLAUDE.md example and review the result before copying.",
       "guide": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix"
     },
     {

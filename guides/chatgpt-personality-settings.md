@@ -4,20 +4,24 @@ Guide · OpenAI ChatGPT
 
 # How to change ChatGPT's personality: presets, Custom Instructions, and Voice Mode.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Open Settings → Personalization in ChatGPT to pick a Base style preset, tune Warmth/Enthusiasm/Emoji toggles, and paste concrete rules into Custom Instructions (1,500 chars per box). To change how ChatGPT sounds aloud, open Settings → Voice and choose from 9 voices.
+**Quick answer:** Use Settings → Personalization → Custom instructions → ChatGPT on the web, or Settings → Customize ChatGPT in the app. Save one instruction, then try a new chat.
 
 ## Where to change ChatGPT's personality.
+
+**Switching devices?** On web and desktop use Settings → Personalization → Custom instructions → ChatGPT. On iOS and Android use Settings → Customize ChatGPT. Check that you’re signed into the same account and customization is enabled. Save the text and reopen the settings to check it.
+
+Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
 | Setting | Where to find it | Best used for |
 | --- | --- | --- |
 | Base style presets | Personalization → Base style and tone | Broad voice flavor (Default, Candid, Efficient, Friendly, etc.) |
 | Characteristics | Personalization → Characteristics | Nudging Warmth, Enthusiasm, Headers & Lists, and Emoji |
-| Custom instructions | Personalization → Custom instructions (1,500 chars/box) | Clear habits: answer-first order, pushback, and no trailing questions |
+| Custom instructions | Personalization → Custom instructions | Clear habits: answer-first order, pushback, and no trailing questions |
 | Projects & Custom GPTs | Project sidebar / Explore GPTs (up to 8,000 chars) | Domain workflows and specialist roles ([limits guide →](https://agent-tune.com/guides/ai-custom-instructions-character-limits)) |
 
-Paste this starter into Box 2 (**How would you like ChatGPT to respond?**):
+Paste this starter into the **Custom Instructions** field:
 
 ```markdown
 ## Response rules
@@ -56,7 +60,7 @@ Leave **Base style** on Default so presets don't clash with your written rules:
 - Confirm before changing unrelated modules.
 ```
 
-Build a custom version in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom) or browse [20 full Box 1 + Box 2 examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples).
+Build a custom version in our [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom) or browse [20 full custom instruction examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples).
 
 ## ChatGPT Voice Mode: all 9 voices & spoken-tone prompt.
 
@@ -74,7 +78,7 @@ Open **Settings → Voice** (or say "Switch your voice to Cove" mid-call) to pic
 | Ember | Male · US · confident, upbeat | Pitch practice & ideation |
 | Breeze | Male · US · animated, earnest | Expressive storytelling |
 
-If Voice Mode reads out long bullet lists while you walk or drive, add these three lines to Box 2:
+If Voice Mode reads out long bullet lists while you walk or drive, add these three lines to Custom Instructions:
 
 ```markdown
 ## Voice & Spoken Cadence
@@ -91,13 +95,13 @@ If you need ChatGPT to match your exact writing voice (emails, memos), drop 5–
 
 ## Why presets alone rarely stop sycophancy.
 
-Presets like Candid or Efficient adjust surface tone, but by default GPT-6 models still score very high on Agreeableness (~45/50; [how we test](https://agent-tune.com/methods)). In our [tuning study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), explicit Box 2 rules pushed answer-first openings up sharply and cut hedging and trailing questions without hurting accuracy. Use presets for light flavor, and concrete rules for honest pushback ([anti-sycophancy prompts →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
+Presets like Candid or Efficient adjust surface tone, but by default GPT-6 models still score very high on Agreeableness (~45/50; [how we test](https://agent-tune.com/methods)). In our [tuning study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), explicit Custom Instructions rules pushed answer-first openings up sharply and cut hedging and trailing questions without hurting accuracy. Use presets for light flavor, and concrete rules for honest pushback ([anti-sycophancy prompts →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
 
 ## Questions people ask
 
-### Where did Custom Instructions move in ChatGPT?
+### How long can my ChatGPT Custom Instructions be?
 
-They live under Settings → Personalization alongside Base style presets and Characteristic toggles, with the same two 1,500-character boxes.
+Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
 ### Can I combine a preset like Robot or Cynic with Custom Instructions?
 
@@ -109,7 +113,7 @@ Juniper, Maple, Sol, and Vale are female-leaning (Vale is British). Arbor, Breez
 
 ### Why does ChatGPT still end answers with follow-up questions?
 
-Presets rarely override closing-question habits on their own. Add a clear Box 2 rule: 'End immediately after answering; skip follow-up prompts and menu offers.'
+Presets rarely override closing-question habits on their own. Add a clear Custom Instructions rule: 'End immediately after answering; skip follow-up prompts and menu offers.'
 
 ## What changed
 
@@ -118,6 +122,8 @@ Presets rarely override closing-question habits on their own. Add a clear Box 2 
 - November 16, 2026 First published covering ChatGPT Personalization presets, sliders, and Custom Instructions under 1,500 chars.
 
 ## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 - [AgentTune: ChatGPT Custom Instructions Examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 
@@ -128,5 +134,5 @@ Presets rarely override closing-question habits on their own. Add a clear Box 2 
 ## Keep going
 
 - [Model Matcher: Which AI Model Matches Your Style? (25 families)](https://agent-tune.com/tests/which-ai-matches-you)
-- [Guide: ChatGPT Custom Instructions examples (Box 1 vs Box 2)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+- [Guide: ChatGPT Custom Instructions examples (context and rules)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 - [Comparison: Meta Muse vs ChatGPT vs Claude personality](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)

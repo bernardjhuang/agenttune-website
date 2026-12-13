@@ -245,7 +245,14 @@ function buildPage(spec, dates) {
   let tableIndex = 0;
   const tableHtml = section => section.html.replace(/<div class="guide-table-wrap">/g, () =>
     `<div class="guide-table-wrap" role="region" aria-label="${escAttr(section.h2.replace(/<[^>]*>/g, ''))}: table ${++tableIndex}" tabindex="0">`);
-  const sectionsHtml = spec.sections.map((s) => `
+  // Focused setup pages put the first useful action before the table of contents.
+  // The printable article includes every option. The browser adds the switches.
+  const focus = section === "guides" ? spec.focus : undefined;
+  const firstStep = focus && spec.sections[0];
+  const heading = focus && focus.accent
+    ? escHtml(spec.h1).replace(escHtml(focus.accent), '<em class="guide-title-accent">$&</em>')
+    : escHtml(spec.h1);
+  const sectionsHtml = spec.sections.slice(focus ? 1 : 0).map((s) => `
       <section>
         <h2${s.id ? ` id="${escAttr(s.id)}"` : ""}>${s.h2}</h2>
         ${tableHtml(s)}
@@ -349,8 +356,10 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
     };
   }
 
-  const needsPromptScripts = Boolean(spec.promptModel) || sectionsHtml.includes("guide-snippet");
-  const promptScripts = needsPromptScripts
+  const needsPromptScripts = Boolean(spec.promptModel) || sectionsHtml.includes("guide-snippet") || firstStep?.html?.includes("guide-snippet");
+  const promptScripts = !spec.promptModel && needsPromptScripts && focus
+    ? `\n  <script defer src="/guide-prompts.js"></script>`
+    : needsPromptScripts
     ? `\n  <script defer src="/compact-tunings.js" fetchpriority="low"></script>\n  <script defer src="/platforms.js" fetchpriority="low"></script>\n  <script defer src="/integrations.js" fetchpriority="low"></script>\n  <script defer src="/guide-prompts.js" fetchpriority="low"></script>`
     : "";
 
@@ -397,7 +406,7 @@ ${datasetSchema ? `<script type="application/ld+json">${jsonInline(datasetSchema
   <script defer src="/consent.js" fetchpriority="low"></script>
 
 ${FONT_BLOCK}
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css" />${section === "guides" ? '\n  <link rel="stylesheet" href="/tools/guide-polish.css" />' : ''}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -416,7 +425,21 @@ ${navHtml(section)}
       <span class="crumb-current" aria-current="page">${escHtml(stripTags(spec.h1).replace(/\.$/, ""))}</span>
     </nav>
 
-    <main class="article-wrap guide-prose" id="main" tabindex="-1">
+    <main class="article-wrap guide-prose${focus ? " guide-focused" : ""}" id="main" tabindex="-1">
+${focus ? `
+      <section class="guide-opening" data-guide-opening="${escAttr(spec.slug)}">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / ${escHtml(spec.pill)}</p>
+          <h1 class="h-hero h-research-hero">${heading}</h1>
+          <p class="guide-summary">${escHtml(spec.answer)}</p>
+          ${focus.steps || ""}
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <a href="${escAttr(spec.sources[0].href)}">${escHtml(focus.sourceLabel)} ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="${escAttr(firstStep.id)}">${firstStep.h2}${firstStep.html.includes("data-guide-choices") ? '<svg class="at-signal" viewBox="0 0 104 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 19v4M7.5 17v8M13 13.5v15M18.5 16v10M24 8v26M29.5 13v16M35 3v36M40.5 9v24M46 17v8M51.5 12.5v17M57 5.5v31M62.5 1v40M68 10v22M73.5 16v10M79 13v16M84.5 17.5v7M90 19v4"/></svg>' : ""}</h2>
+          ${tableHtml(firstStep)}
+        </div>
+      </section><!--action-end-->` : `
 
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>
@@ -424,11 +447,11 @@ ${navHtml(section)}
         <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>${methodLine ? `\n        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);">${methodLine}${studyMethod && studyMethod.same_family_overlap ? " · <em>Note: grader shares model family with Gemini 4 Neon.</em>" : ""}</p>` : ""}
         ${isMonograph && dekText ? `<p class="lede" style="margin-top: 14px;">${escHtml(stripTags(dekText))}</p>` : ""}
         <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.answer ? escHtml(spec.answer) : spec.lede}</div>
-      </section>
+      </section>`}
 
 
-      <div class="divider tight"></div>
-${spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>Choose your model to update the communication prompts below. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : ""}
+${focus ? "" : '      <div class="divider tight"></div>'}
+${spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : ""}
 ${sectionsHtml}
 ${faqHtml}
 ${changelogHtml}

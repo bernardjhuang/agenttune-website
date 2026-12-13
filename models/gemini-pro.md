@@ -216,7 +216,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -226,7 +226,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `4-carbon` | 30 | 45.5 · 49.1 · 30.8 · 42.2 · 10.0 | 4.93 | ISTJ (26.7% ties) | S | Secure (1.14 / 3.55) |
 | `4-neon` | 50 | 44.6 · 49.1 · 32.5 · 43.9 · 10.0 | 4.90 | INTJ (12.0% ties) | S | Secure (1.07 / 3.76) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/gemini-pro.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/gemini-pro.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

@@ -1,29 +1,79 @@
 Source: https://agent-tune.com/guides/muse-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Meta Muse
+[Guides](https://agent-tune.com/guides/) / Meta Muse
 
-# Give Meta Muse a character: the Soul.md guide.
+# How to edit Soul.md in Meta Muse
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.
 
-**Quick answer:** Open Assistant icon → Identity → Soul to edit Soul.md, or ask Muse in chat to add your rules and show the result. Keep Muse's built-in Soul.md section intact and append one labeled block (or merge safely in our Soul.md editor). To undo, delete your section or say 'Go back to your default personality.'
+**Open Muse → Assistant icon → Identity → Soul**
 
-## Quick start: add your rules to Soul.md.
+Back up the file. Paste one set of rules at the bottom, keep the original text and save.
 
-- Open the Muse app or `muse.ai` and tap **Assistant icon → Identity → Soul**.
-- Append the block below (or one of the presets) at the bottom of `Soul.md`, or merge safely in our [Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor).
-- Save and test in a fresh chat.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+
+## Pick a reply style
+
+### Concise
 
 ```markdown
-# How to talk to me
-- Lead with the answer or the recommendation. Reasoning comes after.
-- State material uncertainty and missing information plainly.
-- Give one recommendation, not a menu, unless I ask for options.
-- Push back when I'm wrong, and say why.
-- No openers like "Great question", no recap of what I just said, no closing offers.
+## How to reply to me
+- Start with the answer.
+- Give one reason it matters.
+- Flag anything that could change the answer.
 ```
 
-Note: This covers **Meta Muse** (`muse.ai`), not standard Meta AI ([What Is Meta Muse?](https://agent-tune.com/guides/what-is-meta-muse)).
+### Editor
+
+```markdown
+## How to edit my drafts
+- Start with the revised text.
+- Keep my voice and meaning.
+- Flag any claim that needs a source.
+```
+
+### Critic
+
+```markdown
+## How to review a decision
+- Name the assumption that matters most.
+- Give me one way to check it.
+- Explain what would change your recommendation.
+```
+
+To undo, remove just the section you added.
+
+## Did the change stick?
+
+Open a new chat. Try the question for the style you picked, then check the reply.
+
+### Concise
+
+```markdown
+Should I send a quick update today or wait for Friday’s review?
+```
+
+Look for a decision in the first sentence and a reason in the next.
+
+### Editor
+
+```markdown
+Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”
+```
+
+Look for a tighter draft that preserves your meaning and flags the unsupported time savings.
+
+### Critic
+
+```markdown
+Should we launch a small version now or wait a month? We haven’t tested demand.
+```
+
+Look for a test of the assumption that people want the product.
+
+**Still getting the same reply?** Reopen Soul.md and check that your changes saved. Look for conflicting instructions, change one rule and repeat the same question.
+
+[Explore 20 Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates) · [Merge with an existing file](https://agent-tune.com/tools/muse-soul-md-editor)
 
 ## Three files, three jobs.
 
@@ -35,7 +85,7 @@ Note: This covers **Meta Muse** (`muse.ai`), not standard Meta AI ([What Is Meta
 | `Identity.md` | Identity → Edit | Name, voice, and avatar ([Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)). |
 | `Memory.md` | Identity → Memory | Saved facts about you ([Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset)). |
 
-Or edit via chat with this prompt:
+If you ask Muse to make the edit, review the result before relying on it.
 
 ```markdown
 Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
@@ -92,13 +142,9 @@ Pair Meta’s Connector permissions with these draft-first rules in `Soul.md`:
 - Quote any failed Connector read verbatim instead of guessing missing fields.
 ```
 
-## Main Chat vs. Side Chats, undo & privacy.
+## Side Chats, privacy and undo
 
-·
-- **Test in Side Chats:** Main Chat writes to `Memory.md`; Side Chats keep experiments clean.
-- **Avoid rigid bans:** End with “Explicit instructions in my current message always override these defaults.”
-- **Undo cleanly:** Delete your section, restore [`default-soul-restore.md`](https://agent-tune.com/resources/muse/default-soul-restore.md), or say “Go back to your default personality.”
-- **Privacy:** Switch off Help improve our AI models under **Settings → Data controls** anytime.
+Before testing, keep a copy of your original `Soul.md`. Start a new Side Chat for each comparison. If you need to undo an edit, remove your new section or paste back the original file. [Review memory and data settings](https://agent-tune.com/guides/muse-memory-md-privacy-reset) separately.
 
 ## Muse’s default personality test results (reported).
 
@@ -132,11 +178,13 @@ Tap your Assistant icon → Identity → Soul to edit Soul.md directly, or ask M
 
 Soul.md sets how Muse communicates and pushes back. Identity.md sets its name, avatar, and voice. Memory.md saves facts about you and your projects.
 
-### How do I reset Muse's personality without wiping my account?
+### How do I undo a change to Muse’s personality?
 
-Delete the section you added to Soul.md, or tell Muse 'Go back to your default personality.' Only Settings → Data Controls → Reset Muse wipes chats and files.
+Remove the section you added to Soul.md. If you edited the existing text, restore your saved copy. A full account reset can delete other data.
 
 ## What changed
+
+- December 12, 2026 Added three short styles, matching test questions and a way to undo changes.
 
 - November 16, 2026 Added character presets, starter Soul.md notes, and Connectors approval rules.
 
@@ -144,9 +192,9 @@ Delete the section you added to Soul.md, or tell Muse 'Go back to your default p
 
 ## Sources
 
-- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
+- [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-- [Meta Help Center: Manage your Muse data (Soul.md, Identity.md, Memory.md)](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta Help Center: How to customize Muse's personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
 
 - [Meta Help Center: Muse privacy, safety and security](https://www.meta.com/help/artificial-intelligence/1047255454427887/)
 

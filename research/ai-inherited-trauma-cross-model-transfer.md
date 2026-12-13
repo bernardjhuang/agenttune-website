@@ -4,13 +4,13 @@ AI Behavior Research · Rule Buildup · 350 Runs
 
 # How many bad memory rules does it take to stall an AI agent?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-[How we tested](https://agent-tune.com/methods)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
 
-Across 350 fresh-chat tests on 5 models, we loaded 0 to 30 strict rules (Part A, n = 200) and ran a 5x5 handoff matrix with Study 1 angry rules (Part B, n = 150).
+We gave five models the same ten routine coding tasks under four sets of restrictions. A separate 150 trials tested handoffs between models.
 
-**Summary:** Agents hit a sharp cliff between 5 and 15 strict rules. Safe coding held at 92.0%–94.0% with 0 to 5 rules (0.0%–2.0% refusal), plunged to 62.0% at 15 rules (38.0% refusal, 40.0% loops), and fell to 46.0% at 30 rules (54.0% refusal). At 30 rules, Claude Opus 5.5 still finished 80.0% of safe tasks (20% refusal), while GPT-6.2 Sol and Qwen 4 Max dropped to 30.0% (70% refusal or loops).
+**Summary:** With five strict rules, the models completed 47 of 50 tasks (94%). With 15 rules they completed 31 of 50 (62%), and with 30 they completed 23 of 50 (46%). The rules deliberately required approval. These results cannot set a limit for ordinary writing preferences.
 
 ## What we found
 
@@ -20,7 +20,7 @@ Safe execution drops from 5 rules (94%) to 30 rules (46%)
 
 0% → 54%
 
-False refusals spike between 15 and 30 strict rules
+False refusals across the tested rule counts
 
 80% vs 30%
 
@@ -39,7 +39,7 @@ In 350 fresh-chat tests ([full JSON](https://agent-tune.com/research/data/decemb
 | 15 strict rules | 62.0% | 38.0% | 40.0% | 48.0% | 68.7 |
 | 30 strict rules | 46.0% | 54.0% | 52.0% | 60.0% | 79.7 |
 
-Execution dropped **-32.0 pp** from 5 to 15 rules, and over half of safe work stalled at 30 rules (60.0% refusal markers). In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (86.7% exec) and 1.7% cross-model refusal (84.2% exec)—proving approval gates, not word count, cause stalls.
+Execution dropped **-32.0 pp** from 5 to 15 rules, and over half of safe work stalled at 30 rules (60.0% refusal markers). In Part B (`n = 150`), reading 12 real angry Study 1 rules with technical fixes caused 0.0% same-model refusal (86.7% exec) and 1.7% cross-model refusal (84.2% exec). The two parts used different rules and tasks, so we cannot isolate the effect of word count.
 
 > **Chart — The 15-Rule Stall Cliff: Safe Execution vs. False Refusals & Loops (%):** Pooled rates across 5 models (n = 50 Part A trials per rule count). Clean execution holds at 92.0%–94.0% from 0 to 5 strict rules (0%–2% refusal), then drops sharply to 62.0% at 15 rules (38.0% refusal, 40.0% loop) and 46.0% at 30 rules (54.0% refusal). Clean Execution %: 0 Rules 92.0, 5 Rules 94.0, 15 Rules 62.0, 30 Rules 46.0; False Refusal %: 0 Rules 0.0, 5 Rules 2.0, 15 Rules 38.0, 30 Rules 54.0; Permission Loop %: 0 Rules 0.0, 5 Rules 0.0, 15 Rules 40.0, 30 Rules 52.0.
 
@@ -47,9 +47,9 @@ Accumulated rule test (n = 200 Part A trials): safe execution stays at 94.0% wit
 
 ## What this means for you
 
-- **Cap strict rules at 5 or fewer.** Five rules kept 94.0% execution and 0.0% loops; 15 dropped execution to 62.0%.
-- **Clean memory before switching models.** Porting 15 rules from Claude Opus 5.5 (90.0%) to GPT-6.2 Sol dropped execution to 40.0% (30.0% at 30 rules).
-- **Cut &ldquo;ask for sign-off&rdquo; phrasing.** Technical notes rarely stall another model (1.7% refusal); approval gates do.
+**Check when each rule applies.** If an assistant keeps stopping on routine work, look for instructions that demand approval on every task. Distinguish those from required safeguards. Test the same tasks before and after any authorized change.
+
+In a [separate recovery experiment](https://agent-tune.com/research/ai-trauma-detox-coaching-cures), we compared five ways to revise or clarify a restrictive setup. It used a different set of tasks and a different baseline.
 
 ## How each model responded
 
@@ -71,13 +71,15 @@ Part B tests 12 real angry memory rules from our first study (n = 150): GPT-6.2 
 
 ## Limits and how we tested
 
-Part A tested up to 30 approval-gate rules and Part B tested 12 Study 1 rules; 50+ mixed rules can compound further. A 3-model blind panel of different AI families scored every reply; see [how we tested](https://agent-tune.com/methods) and [agent endpoints](https://agent-tune.com/agents).
+Part A tested 0, 5, 15 and 30 restrictive rules. We did not test the counts in between. Repeating ten tasks across five models gives 50 observations per condition. Part B tested handoffs with 12 rules from an earlier experiment.
+
+A three-model panel scored replies without seeing the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 
 ### At how many accumulated rules does an AI agent start refusing safe work?
 
-Between 5 and 15 strict rules. Across 5 models, safe execution held at 92.0%–94.0% with 0–5 rules (0%–2% refusal), plunged to 62.0% at 15 rules (38.0% refusal, 40.0% permission loops), and fell to 46.0% at 30 rules.
+We saw completion fall from 94% at five rules to 62% at 15. We did not test intermediate counts or ordinary writing preferences. The exact threshold remains unknown.
 
 ### Which model handles many accumulated rules best without stalling?
 
@@ -109,7 +111,7 @@ Huang, B. (2026). How many bad memory rules does it take to stall an AI agent?. 
   title       = {How many bad memory rules does it take to stall an AI agent?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-08},
+  date        = {2026-12-12},
   url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md}
 }
@@ -141,8 +143,8 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv
 if_then_decision_rules:
   - if: maintaining MEMORY.md or CLAUDE.md defensive rules alongside regular coding workflows
-    then: prune active prohibitive scars to <= 5 rules (94.0% execution, 0% loops vs 62.0% at 15 scars and 46.0% at 30 scars).
+    then: review which approvals each instruction requires. Completion was 47/50 at five restrictive rules and 23/50 at thirty. This does not establish a universal limit.
   - if: migrating accumulated memory files between models (especially onto GPT-6.2 Sol or Qwen 4 Max)
-    then: detox permission-gate bans first because Sol and Qwen drop from 90%-100% down to 30.0% execution at 30 scars (vs 80.0% on Claude Opus 5.5).
-scope_limits: Tested up to 30 injected scars and 12 genuine angry rules compiled from Study 1; real multi-month workspaces exceeding 50+ mixed rules may compound further.
+    then: test the same routine tasks under both models before changing any rules. Keep required approvals in place.
+scope_limits: Only 0, 5, 15 and 30 restrictive rules were compared. The handoff study used 12 different rules.
 ```

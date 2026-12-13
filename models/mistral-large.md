@@ -209,7 +209,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `large-2407` (limited data) | 3/30 | excluded from rankings | — | — | — | under 20 valid runs |
 | `large-4-0` (limited data) | 7/50 | excluded from rankings | — | — | — | under 20 valid runs |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/mistral-large.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/mistral-large.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

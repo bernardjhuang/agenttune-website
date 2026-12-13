@@ -4,7 +4,7 @@ Guide · reference
 
 # An AI personality glossary.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** A tuning file is a short Markdown list of communication rules you paste into an AI's settings so it matches how you work. Every product names that box differently: Custom Instructions in ChatGPT, Personal Preferences in Claude, an output style in Claude Code, Soul.md in Meta Muse, a Bot Description in Grok, and AGENTS.md in Codex.
 
@@ -34,7 +34,7 @@ High-priority developer instructions sent to an AI model via API before your con
 
 ### Custom instructions (ChatGPT)
 
-Account-wide preferences under Settings → Personalization → Custom Instructions (1,500 chars per box). See [ChatGPT custom instructions by type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type).
+Account-wide preferences under Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). See [ChatGPT custom instructions by type](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type).
 
 ### Personal Preferences (Claude)
 
@@ -116,11 +116,11 @@ Earlier messages in an open thread anchor the old tone. A fresh chat shows wheth
 
 ## Sources
 
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+
 - [AgentTune tests and their scoring rules](https://agent-tune.com/tests/)
 
 - [AgentTune research hub](https://agent-tune.com/research)
-
-- [OpenAI: ChatGPT Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Keep going
 

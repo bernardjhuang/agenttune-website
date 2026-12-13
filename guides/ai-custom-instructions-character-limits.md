@@ -4,15 +4,15 @@ Reference · Limits & Templates
 
 # AI custom instructions character limits & templates (2026).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** ChatGPT caps each Custom Instructions box at 1,500 characters, Custom GPTs and Projects cap at 8,000 characters, Perplexity Spaces cap at 4,000 characters, and OpenAI Codex caps combined AGENTS.md files at 32 KiB (32,768 bytes). Even with bigger boxes, keeping global rules to 500–1,200 characters gives cleaner compliance.
+**Quick answer:** For ChatGPT Custom Instructions, the limit depends on your plan. Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000. Codex measures AGENTS.md in bytes, with a default combined limit of 32 KiB.
 
 ## 2026 custom instructions limit & path reference.
 
 | Platform & surface | Where to find it | Hard cap | Recommended size |
 | --- | --- | --- | --- |
-| ChatGPT Custom Instructions | Settings → Personalization → Custom Instructions | 1,500 chars per box | 500–1,200 chars ([generator](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom)) |
+| ChatGPT Custom Instructions | Settings → Personalization → Custom Instructions | 1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education | 500–1,200 chars ([generator](https://agent-tune.com/tools/custom-instructions-generator#target=chatgpt-custom)) |
 | Custom GPTs & Projects | GPT Configure / Project → Instructions | 8,000 chars + files | 1,800–4,000 chars (put docs in files) |
 | OpenAI Codex | `~/.codex/AGENTS.md` + repo `AGENTS.md` | 32 KiB combined | Under 2 KiB for personal global file |
 | Claude Personal Preferences | Settings → Profile → Personal preferences | Multi-paragraph field | 500–1,200 chars (6–10 bullets) |
@@ -25,7 +25,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## Universal 580-character template (fits every account box).
 
-This block fits easily inside ChatGPT’s 1,500-character limit, Claude Personal Preferences, Meta Muse `Soul.md`, and under 2% of Codex’s 32 KiB budget:
+This block fits easily inside ChatGPT’s Free and Go limit, Claude Personal Preferences, Meta Muse `Soul.md`, and under 2% of Codex’s 32 KiB budget:
 
 ```markdown
 ## Communication preferences
@@ -79,7 +79,7 @@ You are a focused [Domain] assistant helping users achieve [Outcome]. Prioritize
 
 ### What is the character limit for ChatGPT Custom Instructions in 2026?
 
-OpenAI caps each Custom Instructions box at 1,500 characters under Settings → Personalization → Custom Instructions.
+Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
 ### What is the character limit for Custom GPTs and ChatGPT Projects?
 
@@ -101,7 +101,7 @@ Six to ten clear bullet points (500–1,200 characters) are plenty for tone, ans
 
 ## Sources
 
-- [OpenAI Help Center: Custom Instructions for ChatGPT](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 - [ChatGPT & Codex Docs: AGENTS.md configuration](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 

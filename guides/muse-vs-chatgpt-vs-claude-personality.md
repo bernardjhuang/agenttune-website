@@ -4,17 +4,17 @@ Guide · Comparison
 
 # Meta Muse vs. ChatGPT vs. Claude: personality, settings & memory.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Meta Muse uses Soul.md (Assistant icon → Identity → Soul), Identity.md (name/avatar), and Memory.md (facts). ChatGPT uses Settings → Personalization → Custom Instructions (1,500 chars) and Projects (8,000 chars). Claude uses Settings → Profile → Personal preferences, Project Instructions, and Skills.
+**Quick answer:** Meta Muse uses Soul.md (Assistant icon → Identity → Soul), Identity.md (name/avatar), and Memory.md (facts). ChatGPT uses Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education) and Projects (8,000 chars). Claude uses Settings → Profile → Personal preferences, Project Instructions, and Skills.
 
 ## Where personality rules live in Meta Muse, ChatGPT, and Claude.
 
 | Control | Meta Muse | ChatGPT | Claude |
 | --- | --- | --- | --- |
-| Where rules live | `Soul.md` (Assistant icon → Identity → Soul) | Custom Instructions (1,500 chars); `~/.codex/AGENTS.md` in Codex | Personal preferences in Settings → Profile; Project Instructions |
+| Where rules live | `Soul.md` (Assistant icon → Identity → Soul) | Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education); `~/.codex/AGENTS.md` in Codex | Personal preferences in Settings → Profile; Project Instructions |
 | Scope | Main Chat, Side Chats & Tasks | Account-wide; Projects override global rules | Account-wide; Projects & Skills add task rules |
-| Voice & look | `Identity.md` for name, avatar & voice | Style presets, sliders & Voice Mode | Skills (replacing Styles) & 5 voices |
+| Voice & look | `Identity.md` for name, avatar & voice | Style presets, sliders & Voice Mode | Skills and Voice Mode |
 | Undo | Delete your section in `Soul.md` | Edit or toggle off Custom Instructions | Edit or clear Personal preferences |
 
 ## Memory & privacy controls compared.
@@ -41,7 +41,7 @@ Paste this compact block across Meta Muse, ChatGPT, and Claude for a consistent 
 ```
 
 - **Meta Muse:** Append under its own heading at the bottom of `Soul.md` (or merge safely with the [Soul.md Editor](https://agent-tune.com/tools/muse-soul-md-editor)).
-- **ChatGPT:** Paste into Box 2 of **Settings → Personalization → Custom Instructions**.
+- **ChatGPT:** Paste into **Settings → Personalization → Custom Instructions**.
 - **Claude:** Paste into **Settings → Profile → Personal preferences**.
 
 ## Default personality compared: ChatGPT vs. Claude vs. Meta Muse.
@@ -76,7 +76,7 @@ Yes—inspect and edit saved facts in Meta Muse's Memory.md, ChatGPT's Settings 
 
 ### Can I move the same rules between Meta Muse, ChatGPT, and Claude?
 
-Yes. Keep rules under 1,500 characters so they fit ChatGPT too, then paste them into Muse Soul.md, ChatGPT Box 2, and Claude Personal preferences.
+Yes. Keep rules under 1,500 characters so they fit ChatGPT too, then paste them into Muse Soul.md, ChatGPT Custom Instructions, and Claude Personal preferences.
 
 ## What changed
 
@@ -85,6 +85,8 @@ Yes. Keep rules under 1,500 characters so they fit ChatGPT too, then paste them 
 - September 25, 2026 First published comparing Meta Muse, ChatGPT, and Claude personality and memory settings.
 
 ## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 - [OpenAI: Personalize ChatGPT](https://learn.chatgpt.com/docs/personalize)
 

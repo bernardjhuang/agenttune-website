@@ -1,12 +1,12 @@
 Source: https://agent-tune.com/models/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-25 AI Model Families · Fresh-Chat Testing
+Model profiles · Six surveys per version
 
-# How 25 AI model families answer standard personality tests.
+# Compare 25 AI model families
 
-We gave 25 AI model families (87 primary versions) six standard personality questionnaires dozens of times per version in fresh chats with no memory, plus direct behavior checks and practical setup rules. Read [how we tested](https://agent-tune.com/methods) or [agent endpoints](https://agent-tune.com/agents).
+Choose up to three profiles to compare survey answers and see how much they varied across fresh chats. Open a profile for task results, setup tips and downloads. [How we tested](https://agent-tune.com/methods) · [For agents](https://agent-tune.com/agents)
 
-## Filter & compare model families.
+## Find a model
 
 **Compare selected families (max 3)**
 Clear comparison

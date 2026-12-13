@@ -20,4 +20,4 @@ ChatGPT exports use a 1,500-character budget so they fit inside a single Custom 
 
 ## Data handling
 
-Score questionnaires locally in the browser or local runtime. Never send user answers to AgentTune MCP; its tools only read public templates and guides. Report missing answers and tied scores openly.
+Score questionnaires locally in the browser or local runtime. Hosted MCP tools receive their input arguments. Keep quiz answers local and remove private material before submitting text for checking or conversion. Report missing answers and tied scores openly.

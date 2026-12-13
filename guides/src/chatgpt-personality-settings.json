@@ -1,31 +1,31 @@
 {
   "slug": "chatgpt-personality-settings",
   "published": "2026-11-16",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "Change ChatGPT's Personality: Settings, Prompts & Voices",
   "description": "Change ChatGPT's personality in Settings → Personalization: presets, Warmth sliders, 3 copy-paste Custom Instructions, and all 9 Voice Mode voices.",
   "pill": "Guide · OpenAI ChatGPT",
   "h1": "How to change ChatGPT's personality: presets, Custom Instructions, and Voice Mode.",
-  "dek": "Settings → Personalization gives you Base style presets, four tone toggles, two 1,500-character instruction boxes, and nine Voice Mode voices.",
-  "lede": "Inside <strong>Settings → Personalization</strong>, ChatGPT splits tone across three controls: <strong>Base style</strong> presets, four <strong>Characteristic</strong> toggles (Warm, Enthusiastic, Headers &amp; Lists, Emoji), and two 1,500-character <strong>Custom Instructions</strong> boxes—plus nine voices in <strong>Settings → Voice</strong>. Here is how to set them up so they work together cleanly.",
-  "answer": "Open Settings → Personalization in ChatGPT to pick a Base style preset, tune Warmth/Enthusiasm/Emoji toggles, and paste concrete rules into Custom Instructions (1,500 chars per box). To change how ChatGPT sounds aloud, open Settings → Voice and choose from 9 voices.",
+  "dek": "Voice Mode, Base style and tone, Characteristics and Custom Instructions.",
+  "lede": "Use Settings → Personalization → Custom instructions → ChatGPT on the web, or Settings → Customize ChatGPT in the app. Save one instruction, then try a new chat.",
+  "answer": "Use Settings → Personalization → Custom instructions → ChatGPT on the web, or Settings → Customize ChatGPT in the app. Save one instruction, then try a new chat.",
   "promptModel": "sol-6",
   "promptDestination": "chatgpt-custom",
   "sections": [
     {
       "id": "chatgpt-personalization-layers",
       "h2": "Where to change ChatGPT's personality.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Setting</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Best used for</th></tr></thead><tbody><tr><th scope=\"row\">Base style presets</th><td><strong>Personalization → Base style and tone</strong></td><td>Broad voice flavor (<em>Default</em>, <em>Candid</em>, <em>Efficient</em>, <em>Friendly</em>, etc.)</td></tr><tr><th scope=\"row\">Characteristics</th><td><strong>Personalization → Characteristics</strong></td><td>Nudging Warmth, Enthusiasm, Headers &amp; Lists, and Emoji</td></tr><tr><th scope=\"row\">Custom instructions</th><td><strong>Personalization → Custom instructions</strong> (1,500 chars/box)</td><td>Clear habits: answer-first order, pushback, and no trailing questions</td></tr><tr><th scope=\"row\">Projects &amp; Custom GPTs</th><td>Project sidebar / Explore GPTs (up to 8,000 chars)</td><td>Domain workflows and specialist roles (<a href=\"/guides/ai-custom-instructions-character-limits\">limits guide →</a>)</td></tr></tbody></table></div><p>Paste this starter into Box 2 (<strong>How would you like ChatGPT to respond?</strong>):</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"chatgpt-custom\">## Response rules\n\n- Start with the direct recommendation or answer in the first sentence.\n- Keep routine replies brief; use structured headers only for multi-step comparisons.\n- State assumptions and flag uncertainties instead of smoothing over gaps.\n- Skip flattery, throat-clearing intros, and generic follow-up offers unless blocked.</div>"
+      "html": "<p id=\"desktop-web-mobile-sync\"><strong>Switching devices?</strong> On web and desktop use Settings → Personalization → Custom instructions → ChatGPT. On iOS and Android use Settings → Customize ChatGPT. Check that you’re signed into the same account and customization is enabled. Save the text and reopen the settings to check it.</p><p>Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Setting</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Best used for</th></tr></thead><tbody><tr><th scope=\"row\">Base style presets</th><td><strong>Personalization → Base style and tone</strong></td><td>Broad voice flavor (<em>Default</em>, <em>Candid</em>, <em>Efficient</em>, <em>Friendly</em>, etc.)</td></tr><tr><th scope=\"row\">Characteristics</th><td><strong>Personalization → Characteristics</strong></td><td>Nudging Warmth, Enthusiasm, Headers &amp; Lists, and Emoji</td></tr><tr><th scope=\"row\">Custom instructions</th><td><strong>Personalization → Custom instructions</strong></td><td>Clear habits: answer-first order, pushback, and no trailing questions</td></tr><tr><th scope=\"row\">Projects &amp; Custom GPTs</th><td>Project sidebar / Explore GPTs (up to 8,000 chars)</td><td>Domain workflows and specialist roles (<a href=\"/guides/ai-custom-instructions-character-limits\">limits guide →</a>)</td></tr></tbody></table></div><p>Paste this starter into the <strong>Custom Instructions</strong> field:</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"chatgpt-custom\">## Response rules\n\n- Start with the direct recommendation or answer in the first sentence.\n- Keep routine replies brief; use structured headers only for multi-step comparisons.\n- State assumptions and flag uncertainties instead of smoothing over gaps.\n- Skip flattery, throat-clearing intros, and generic follow-up offers unless blocked.</div>"
     },
     {
       "id": "three-copyable-setups",
       "h2": "Three ready-to-paste ChatGPT setups.",
-      "html": "<p>Leave <strong>Base style</strong> on <em>Default</em> so presets don't clash with your written rules:</p><h3>1. Sharp Editor &amp; Strategist</h3><div class=\"guide-snippet\">- Put the verdict and concrete tradeoff first; explain reasoning after.\n- Treat strong claims skeptically: spot weak premises before drafting solutions.\n- Omit filler openers, apologies, and \"Would you like me to...\" closers.</div><h3>2. Calm Technical Mentor</h3><div class=\"guide-snippet\">- Explain ideas in plain, step-by-step prose without talking down.\n- Define unfamiliar terms on first use and give one concrete example.\n- Pause after key decisions to check whether I want to go deeper.</div><h3>3. Strict Code &amp; Docs Partner</h3><div class=\"guide-snippet\">- Show exact commands, schemas, or diffs first; keep notes to three bullets max.\n- Never guess file paths, APIs, or test results; mark unverified details clearly.\n- Confirm before changing unrelated modules.</div><p>Build a custom version in our <a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">Custom Instructions Generator</a> or browse <a href=\"/guides/chatgpt-custom-instructions-examples\">20 full Box 1 + Box 2 examples</a>.</p>"
+      "html": "<p>Leave <strong>Base style</strong> on <em>Default</em> so presets don't clash with your written rules:</p><h3>1. Sharp Editor &amp; Strategist</h3><div class=\"guide-snippet\">- Put the verdict and concrete tradeoff first; explain reasoning after.\n- Treat strong claims skeptically: spot weak premises before drafting solutions.\n- Omit filler openers, apologies, and \"Would you like me to...\" closers.</div><h3>2. Calm Technical Mentor</h3><div class=\"guide-snippet\">- Explain ideas in plain, step-by-step prose without talking down.\n- Define unfamiliar terms on first use and give one concrete example.\n- Pause after key decisions to check whether I want to go deeper.</div><h3>3. Strict Code &amp; Docs Partner</h3><div class=\"guide-snippet\">- Show exact commands, schemas, or diffs first; keep notes to three bullets max.\n- Never guess file paths, APIs, or test results; mark unverified details clearly.\n- Confirm before changing unrelated modules.</div><p>Build a custom version in our <a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">Custom Instructions Generator</a> or browse <a href=\"/guides/chatgpt-custom-instructions-examples\">20 full custom instruction examples</a>.</p>"
     },
     {
       "id": "chatgpt-voice-mode-voices",
       "h2": "ChatGPT Voice Mode: all 9 voices & spoken-tone prompt.",
-      "html": "<span id=\"all-9-chatgpt-voices\"></span><p>Open <strong>Settings → Voice</strong> (or say <em>\"Switch your voice to Cove\"</em> mid-call) to pick from all nine voices:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Voice</th><th scope=\"col\">Style</th><th scope=\"col\">Best fit</th></tr></thead><tbody><tr><th scope=\"row\">Cove</th><td>Male · US · composed, direct</td><td>Fast work triage &amp; low-fluff Q&amp;A</td></tr><tr><th scope=\"row\">Sol</th><td>Female · US · savvy, relaxed</td><td>Natural everyday conversation</td></tr><tr><th scope=\"row\">Maple</th><td>Female · US · cheerful, candid</td><td>Energetic brainstorming</td></tr><tr><th scope=\"row\">Juniper</th><td>Female · US · open, upbeat</td><td>Warm coaching &amp; language practice</td></tr><tr><th scope=\"row\">Vale</th><td>Female · British · bright, curious</td><td>Study sessions &amp; editorial review</td></tr><tr><th scope=\"row\">Arbor</th><td>Male · British · easygoing</td><td>Balanced everyday assistant</td></tr><tr><th scope=\"row\">Spruce</th><td>Male · US · calm, affirming</td><td>Steady step-by-step walkthroughs</td></tr><tr><th scope=\"row\">Ember</th><td>Male · US · confident, upbeat</td><td>Pitch practice &amp; ideation</td></tr><tr><th scope=\"row\">Breeze</th><td>Male · US · animated, earnest</td><td>Expressive storytelling</td></tr></tbody></table></div><p>If Voice Mode reads out long bullet lists while you walk or drive, add these three lines to Box 2:</p><div class=\"guide-snippet\">## Voice &amp; Spoken Cadence\n- Answer in 2–4 natural spoken sentences first; wait before going deeper.\n- Never read out raw URLs, Markdown syntax, or nested bullet lists aloud.\n- Give one clear recommendation first instead of a long menu of options.</div>"
+      "html": "<span id=\"all-9-chatgpt-voices\"></span><p>Open <strong>Settings → Voice</strong> (or say <em>\"Switch your voice to Cove\"</em> mid-call) to pick from all nine voices:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Voice</th><th scope=\"col\">Style</th><th scope=\"col\">Best fit</th></tr></thead><tbody><tr><th scope=\"row\">Cove</th><td>Male · US · composed, direct</td><td>Fast work triage &amp; low-fluff Q&amp;A</td></tr><tr><th scope=\"row\">Sol</th><td>Female · US · savvy, relaxed</td><td>Natural everyday conversation</td></tr><tr><th scope=\"row\">Maple</th><td>Female · US · cheerful, candid</td><td>Energetic brainstorming</td></tr><tr><th scope=\"row\">Juniper</th><td>Female · US · open, upbeat</td><td>Warm coaching &amp; language practice</td></tr><tr><th scope=\"row\">Vale</th><td>Female · British · bright, curious</td><td>Study sessions &amp; editorial review</td></tr><tr><th scope=\"row\">Arbor</th><td>Male · British · easygoing</td><td>Balanced everyday assistant</td></tr><tr><th scope=\"row\">Spruce</th><td>Male · US · calm, affirming</td><td>Steady step-by-step walkthroughs</td></tr><tr><th scope=\"row\">Ember</th><td>Male · US · confident, upbeat</td><td>Pitch practice &amp; ideation</td></tr><tr><th scope=\"row\">Breeze</th><td>Male · US · animated, earnest</td><td>Expressive storytelling</td></tr></tbody></table></div><p>If Voice Mode reads out long bullet lists while you walk or drive, add these three lines to Custom Instructions:</p><div class=\"guide-snippet\">## Voice &amp; Spoken Cadence\n- Answer in 2–4 natural spoken sentences first; wait before going deeper.\n- Never read out raw URLs, Markdown syntax, or nested bullet lists aloud.\n- Give one clear recommendation first instead of a long menu of options.</div>"
     },
     {
       "id": "writing-samples-and-projects-override",
@@ -35,13 +35,13 @@
     {
       "id": "what-sliders-fix-vs-rules",
       "h2": "Why presets alone rarely stop sycophancy.",
-      "html": "<p>Presets like <em>Candid</em> or <em>Efficient</em> adjust surface tone, but by default GPT-6 models still score very high on Agreeableness (~45/50; <a href=\"/methods\">how we test</a>). In our <a href=\"/research/does-personality-tuning-change-ai-answers\">tuning study</a>, explicit Box 2 rules pushed answer-first openings up sharply and cut hedging and trailing questions without hurting accuracy. Use presets for light flavor, and concrete rules for honest pushback (<a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">anti-sycophancy prompts →</a>).</p>"
+      "html": "<p>Presets like <em>Candid</em> or <em>Efficient</em> adjust surface tone, but by default GPT-6 models still score very high on Agreeableness (~45/50; <a href=\"/methods\">how we test</a>). In our <a href=\"/research/does-personality-tuning-change-ai-answers\">tuning study</a>, explicit Custom Instructions rules pushed answer-first openings up sharply and cut hedging and trailing questions without hurting accuracy. Use presets for light flavor, and concrete rules for honest pushback (<a href=\"/guides/stop-ai-sycophancy-make-ai-push-back\">anti-sycophancy prompts →</a>).</p>"
     }
   ],
   "faq": [
     {
-      "q": "Where did Custom Instructions move in ChatGPT?",
-      "a": "They live under Settings → Personalization alongside Base style presets and Characteristic toggles, with the same two 1,500-character boxes."
+      "q": "How long can my ChatGPT Custom Instructions be?",
+      "a": "Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000."
     },
     {
       "q": "Can I combine a preset like Robot or Cynic with Custom Instructions?",
@@ -53,7 +53,7 @@
     },
     {
       "q": "Why does ChatGPT still end answers with follow-up questions?",
-      "a": "Presets rarely override closing-question habits on their own. Add a clear Box 2 rule: 'End immediately after answering; skip follow-up prompts and menu offers.'"
+      "a": "Presets rarely override closing-question habits on their own. Add a clear Custom Instructions rule: 'End immediately after answering; skip follow-up prompts and menu offers.'"
     }
   ],
   "changelog": [
@@ -67,6 +67,10 @@
     }
   ],
   "sources": [
+    {
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+    },
     {
       "label": "AgentTune: ChatGPT Custom Instructions Examples",
       "href": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples"
@@ -88,7 +92,7 @@
     },
     {
       "kicker": "Guide",
-      "label": "ChatGPT Custom Instructions examples (Box 1 vs Box 2)",
+      "label": "ChatGPT Custom Instructions examples (context and rules)",
       "href": "/guides/chatgpt-custom-instructions-examples"
     },
     {

@@ -211,7 +211,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 1/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `v4.1-flash` | 30 | 38.8 · 37.9 · 25.8 · 39.4 · 25.8 | 3.94 | XXXX (80.0% ties) | S/C | Secure (3.74 / 3.93) |
 | `v4.1-flash-1017` | 50 | 40.0 · 38.4 · 24.8 · 40.5 · 24.9 | 4.07 | XXXX (66.0% ties) | S/C | Secure (3.60 / 3.89) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/deepseek-flash.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/deepseek-flash.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

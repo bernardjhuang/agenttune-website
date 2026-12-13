@@ -9,7 +9,7 @@
   "h1": "Enneagram AI prompts for all nine types.",
   "dek": "Nine copy-paste prompts tuned to how you work—risks first for Type 6, outcomes first for Type 3, plain honesty for Type 8.",
   "lede": "MBTI shapes how an answer is structured; the Enneagram shapes <strong>tone and motivation</strong>—what reassurance helps and how critique lands. Paste your type's block into ChatGPT, Claude, Meta Muse <code>Soul.md</code>, or <code>CLAUDE.md</code>, and trim any line you don't need.",
-  "answer": "Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside ChatGPT's 1,500-character limit.",
+  "answer": "Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside the Free and Go limit of 1,500 characters.",
   "sections": [
     {
       "id": "jump-to-your-enneagram-type",
@@ -33,8 +33,8 @@
       "a": "Across our 25-model atlas, default AI assistants cluster around Type 1 (Reformer), Type 2 (Helper), and Type 5 (Investigator). See our AI Enneagram study for full scores."
     },
     {
-      "q": "Will these prompts fit in ChatGPT's 1,500-character limit?",
-      "a": "Yes. Each block is 300–500 characters, leaving plenty of room in Box 2 for your job context."
+      "q": "Will these prompts fit in the Free and Go limit of 1,500 characters?",
+      "a": "Yes. Each block is 300–500 characters, leaving plenty of room for your job context."
     },
     {
       "q": "Can I combine my Enneagram type with my MBTI type?",
@@ -63,6 +63,12 @@
     }
   ],
   "published": "2026-07-23",
-  "updated": "2026-12-03",
-  "promptModel": "any"
+  "updated": "2026-12-12",
+  "promptModel": "any",
+  "sources": [
+    {
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+    }
+  ]
 }

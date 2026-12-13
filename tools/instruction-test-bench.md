@@ -74,7 +74,7 @@ Clear this tool’s text and history
 
 Test a “3 bullets max” rule on a rambling status update, then verify that the shorter reply still keeps every key risk.
 
-## Questions
+## Questions and limits
 
 ### Does AgentTune call a model or charge for comparisons?
 
@@ -92,6 +92,6 @@ The local JSON download includes your task prompt, evaluation criteria, tested i
 
 [How to change Claude’s personality & test what sticks](https://agent-tune.com/guides/claude-personality) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.

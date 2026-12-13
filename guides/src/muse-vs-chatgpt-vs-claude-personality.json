@@ -1,19 +1,19 @@
 {
   "slug": "muse-vs-chatgpt-vs-claude-personality",
   "published": "2026-09-25",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "Meta Muse vs ChatGPT vs Claude: Personality & Memory (2026)",
   "description": "Compare default personality, Custom Instructions, Soul.md, and Memory controls across Meta Muse, ChatGPT, and Claude—with benchmark data and a portable prompt.",
   "pill": "Guide · Comparison",
   "h1": "Meta Muse vs. ChatGPT vs. Claude: personality, settings & memory.",
   "dek": "How default tone, instruction boxes, and memory controls compare across Meta Muse, ChatGPT, and Claude—plus one portable prompt.",
   "lede": "You can use the same communication rules across Meta Muse, ChatGPT, and Claude—only the settings path and memory model change. Here is where personality and memory live in each app, how their defaults compare, and one portable prompt that fits all three.",
-  "answer": "Meta Muse uses Soul.md (Assistant icon → Identity → Soul), Identity.md (name/avatar), and Memory.md (facts). ChatGPT uses Settings → Personalization → Custom Instructions (1,500 chars) and Projects (8,000 chars). Claude uses Settings → Profile → Personal preferences, Project Instructions, and Skills.",
+  "answer": "Meta Muse uses Soul.md (Assistant icon → Identity → Soul), Identity.md (name/avatar), and Memory.md (facts). ChatGPT uses Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education) and Projects (8,000 chars). Claude uses Settings → Profile → Personal preferences, Project Instructions, and Skills.",
   "sections": [
     {
       "id": "where-the-rules-go",
       "h2": "Where personality rules live in Meta Muse, ChatGPT, and Claude.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Control</th><th scope=\"col\">Meta Muse</th><th scope=\"col\">ChatGPT</th><th scope=\"col\">Claude</th></tr></thead><tbody><tr><th scope=\"row\">Where rules live</th><td><code>Soul.md</code> (Assistant icon → Identity → Soul)</td><td>Custom Instructions (1,500 chars); <code>~/.codex/AGENTS.md</code> in Codex</td><td>Personal preferences in Settings → Profile; Project Instructions</td></tr><tr><th scope=\"row\">Scope</th><td>Main Chat, Side Chats &amp; Tasks</td><td>Account-wide; Projects override global rules</td><td>Account-wide; Projects &amp; Skills add task rules</td></tr><tr><th scope=\"row\">Voice &amp; look</th><td><code>Identity.md</code> for name, avatar &amp; voice</td><td>Style presets, sliders &amp; Voice Mode</td><td>Skills (replacing Styles) &amp; 5 voices</td></tr><tr><th scope=\"row\">Undo</th><td>Delete your section in <code>Soul.md</code></td><td>Edit or toggle off Custom Instructions</td><td>Edit or clear Personal preferences</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Control</th><th scope=\"col\">Meta Muse</th><th scope=\"col\">ChatGPT</th><th scope=\"col\">Claude</th></tr></thead><tbody><tr><th scope=\"row\">Where rules live</th><td><code>Soul.md</code> (Assistant icon → Identity → Soul)</td><td>Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education); <code>~/.codex/AGENTS.md</code> in Codex</td><td>Personal preferences in Settings → Profile; Project Instructions</td></tr><tr><th scope=\"row\">Scope</th><td>Main Chat, Side Chats &amp; Tasks</td><td>Account-wide; Projects override global rules</td><td>Account-wide; Projects &amp; Skills add task rules</td></tr><tr><th scope=\"row\">Voice &amp; look</th><td><code>Identity.md</code> for name, avatar &amp; voice</td><td>Style presets, sliders &amp; Voice Mode</td><td>Skills and Voice Mode</td></tr><tr><th scope=\"row\">Undo</th><td>Delete your section in <code>Soul.md</code></td><td>Edit or toggle off Custom Instructions</td><td>Edit or clear Personal preferences</td></tr></tbody></table></div>"
     },
     {
       "id": "what-each-one-remembers",
@@ -23,7 +23,7 @@
     {
       "id": "one-rule-block-three-destinations",
       "h2": "One portable rule block for all three assistants.",
-      "html": "<p>Paste this compact block across Meta Muse, ChatGPT, and Claude for a consistent answer-first baseline:</p><div class=\"guide-snippet\" data-tuning-prompt>## How to talk to me\n- Lead with the answer or recommendation, then explain.\n- Name missing information and uncertainty explicitly.\n- Give one recommendation unless I ask for options.\n- Challenge an incorrect premise and explain why.\n- Skip generic openers and closing offers.</div><ul><li><strong>Meta Muse:</strong> Append under its own heading at the bottom of <code>Soul.md</code> (or merge safely with the <a href=\"/tools/muse-soul-md-editor\">Soul.md Editor</a>).</li><li><strong>ChatGPT:</strong> Paste into Box 2 of <strong>Settings → Personalization → Custom Instructions</strong>.</li><li><strong>Claude:</strong> Paste into <strong>Settings → Profile → Personal preferences</strong>.</li></ul>"
+      "html": "<p>Paste this compact block across Meta Muse, ChatGPT, and Claude for a consistent answer-first baseline:</p><div class=\"guide-snippet\" data-tuning-prompt>## How to talk to me\n- Lead with the answer or recommendation, then explain.\n- Name missing information and uncertainty explicitly.\n- Give one recommendation unless I ask for options.\n- Challenge an incorrect premise and explain why.\n- Skip generic openers and closing offers.</div><ul><li><strong>Meta Muse:</strong> Append under its own heading at the bottom of <code>Soul.md</code> (or merge safely with the <a href=\"/tools/muse-soul-md-editor\">Soul.md Editor</a>).</li><li><strong>ChatGPT:</strong> Paste into <strong>Settings → Personalization → Custom Instructions</strong>.</li><li><strong>Claude:</strong> Paste into <strong>Settings → Profile → Personal preferences</strong>.</li></ul>"
     },
     {
       "id": "default-personality-benchmarks",
@@ -51,7 +51,7 @@
     },
     {
       "q": "Can I move the same rules between Meta Muse, ChatGPT, and Claude?",
-      "a": "Yes. Keep rules under 1,500 characters so they fit ChatGPT too, then paste them into Muse Soul.md, ChatGPT Box 2, and Claude Personal preferences."
+      "a": "Yes. Keep rules under 1,500 characters so they fit ChatGPT too, then paste them into Muse Soul.md, ChatGPT Custom Instructions, and Claude Personal preferences."
     }
   ],
   "changelog": [
@@ -65,6 +65,10 @@
     }
   ],
   "sources": [
+    {
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+    },
     {
       "label": "OpenAI: Personalize ChatGPT",
       "href": "https://learn.chatgpt.com/docs/personalize"

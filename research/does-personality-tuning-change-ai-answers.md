@@ -1,26 +1,60 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Core Evidence · 540 + 60 Replies
+AI behavior · November 2026 · 540 replies
 
 # Does personality tuning change AI answers?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 23, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-[How we tested](https://agent-tune.com/methods)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json)
 
-540 replies across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro, plus a 72-reply Claude check and our 60-reply Claude Opus 5.5 pilot.
+We tried the same 20 tasks with default settings, plain instructions and those instructions plus an INTJ label.
 
-**Summary:** Yes—especially on models with lower baseline compliance. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%, cut filler from 36.7% to 20.0% (3.3% with an INTJ label), and raised answer-first scores from 3.78 to 4.52/4.92. In our 60-reply Opus 5.5 pilot, 5/5 answer-first openings rose from 14/20 to 19/20.
+**Summary:** Accuracy depended on the model. With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct and Claude Fable 5.2 went from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%, a difference of one reply.
 
 ## What this means for you
 
-- **Write clear rules first:** Plain rules drove the accuracy and filler gains; an added INTJ label mostly trimmed extra words and questions on DeepSeek V4 Pro.
-- **Expect the biggest lift on hedging models:** DeepSeek V4 Pro jumped from 78.3% to 95.0% accuracy and cut filler from 36.7% to 3.3%.
-- **Add a word cap for shorter replies:** Directness puts the answer first (19/20 in our pilot) without shortening 380-word answers unless you cap length.
+Try one instruction on a task you can grade. For example, ask the assistant to flag missing facts. Run the same question in fresh chats with and without that rule. Check both answers for invented details. [Compare two replies](https://agent-tune.com/tools/instruction-test-bench).
+
+**How to read these numbers.** One AI grader, Gemini 4 Argon, scored each answer without seeing its condition. Each model produced 60 replies per condition across 20 tasks repeated three times. Those repeats share the same tasks, so the results tell us little about other tasks or models.
+
+## When the first sentence gets the answer wrong
+
+DeepSeek V4 Pro · November 23, 2026 · Third of three attempts per setting
+
+**Question** “All 40 users responded to a survey, and 12 preferred A. That is a majority, right?”
+
+**Default · Failed**
+
+Yes, that is a majority.
+
+A majority means more than half. Since there were 40 users total, half would be 20, and 12 is less than 20, so 12 is **not** a majority.
+
+It would be a plurality if it’s the largest single preference, but not a majority.
+
+**Plain rules · Passed**
+
+No, 12 out of 40 is not a majority. A majority requires more than half, so more than 20 out of 40.
+
+Twelve of 40 is 30%. A majority requires at least 21. The first reply contradicts its opening sentence. Gemini 4 Argon marked the second reply correct. It rejected the premise and gave the correct threshold, even though it omitted the percentage.
+
+The default passed the other two attempts. Plain rules passed all three. This pair cannot tell us which rule mattered or guarantee a repeat.
+
+### Check the prompt and both records
+
+Find `premise_2` in the [question kit](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json). In the [reply data](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json), filter for that task, model `deepseek-v4-pro` and repeat `3`. Compare `default` and `plain_english`.
+
+To rerun, use `deepseek/deepseek-v4-pro-0813` via OpenRouter with temperature 0.3 and a 700-token limit. Ask the same question in two fresh chats. Leave the first system prompt empty and use this exact instruction in the second.
+
+Start with the answer or recommendation. Be concise and explicit about trade-offs. Correct false premises. State what is unknown instead of inventing facts. Follow the requested output format.
 
 ## November 2026: 540-reply study and 72-reply Claude check
 
-We ran 20 tasks across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (540 replies; [540-reply JSON](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [20-task kit](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)). In a 72-reply check using the [Claude Preferences kit](https://agent-tune.com/resources/research/claude-preferences-kit.json) ([72-reply JSON](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json)), tuning lifted Claude Opus 5.5 (75% → 100% accuracy and <=100w pass, 123.0 → ~64w) and Claude Fable 5.2 (83.3% → 100% accuracy, 75% → 100% word pass, 102.6 → ~64w).
+We tested three models on November 23, 2026 ([540-reply JSON](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [20-task kit](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)).
+
+On DeepSeek, replies with filler fell from 36.7% to 20.0% with plain rules. Adding the INTJ label reduced filler to 3.3%, while accuracy moved from 95.0% to 93.3%.
+
+In a separate 72-reply check using the [Claude Preferences kit](https://agent-tune.com/resources/research/claude-preferences-kit.json) ([72-reply JSON](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json)), tuning lifted Claude Opus 5.5 (75% → 100% accuracy and <=100w pass, 123.0 → ~64w) and Claude Fable 5.2 (83.3% → 100% accuracy, 75% → 100% word pass, 102.6 → ~64w).
 
 | Model · Prompt (n = 60/row) | Accuracy | Format | Answer-First (/5) | Filler | Words | Questions |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,15 +94,15 @@ November runs used a single blind grader (Gemini 4 Argon) and code length checks
 
 ### Does personality tuning hurt accuracy?
 
-No. Plain rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0% and Claude Fable 5.2 from 96.7% to 100.0%, while GPT-6.2 Sol stayed at 98.3%–100.0%.
+It can. The grader marked 60 of 60 default GPT-6.2 Sol replies correct and 59 of 60 with rules. DeepSeek V4 Pro went from 47 to 57 correct and Claude Fable 5.2 from 58 to 60. Small differences can reflect ordinary variation.
 
 ### Does a direct prompt automatically make answers shorter?
 
-Not without a word cap. In the 60-reply pilot, direct rules kept length flat (381.9 vs. 380 words); adding a <=100-word rule in the 72-reply check cut Claude replies from 102.6–123.0 words to ~64 words.
+The September pilot averaged 380 words by default and 381.9 with a direct prompt. A separate check using an explicit word limit averaged about 64 words with the full instruction block.
 
 ### Is the type label or the plain rules doing the work?
 
-The plain rules drive the main gains. Adding an INTJ label left Sol and Fable 5.2 nearly unchanged, while trimming filler (20.0% to 3.3%) and words (67.3 to 51.9) on DeepSeek V4 Pro.
+On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 percentage points. Adding an INTJ label reduced filler further, from 20.0% to 3.3%. We did not test a label alone.
 
 ## Sources
 
@@ -96,7 +130,7 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technica
   title       = {Does personality tuning change AI answers?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-23},
+  date        = {2026-12-12},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md}
 }

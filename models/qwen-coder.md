@@ -213,7 +213,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `qwen3-coder-flash` | 30 | 32.6 · 34.2 · 34.2 · 34.7 · 29.6 | 3.41 | XXXJ (100.0% ties) | S/C | Avoidant (3.22 / 4.20) |
 | `qwen3-coder-next` | 50 | 38.5 · 38.0 · 31.1 · 39.9 · 23.8 | 4.07 | ENFJ (68.0% ties) | S/C | Secure (2.90 / 3.35) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/qwen-coder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/qwen-coder.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

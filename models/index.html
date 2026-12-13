@@ -49,7 +49,35 @@
 <body class="research-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
-<nav class="nav" aria-label="Primary"><a class="brand" href="/"><svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg><span>AgentTune</span><span class="brand-issue" aria-hidden="true">Make AI work your way</span></a><div class="nav-links"><a href="/library/">Library</a><a href="/tests/">Tests</a><a href="/research">Research</a><a href="/models/" aria-current="page">Models</a><a href="/guides/">Guides</a><details class="nav-tools"><summary>Tools</summary><div class="nav-tool-list"><a href="/tools/custom-instructions-generator">Instructions generator</a><a href="/tools/claude-md-generator">CLAUDE.md generator</a><a href="/tools/instruction-checker">Instruction checker</a><a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a><a href="/tools/instruction-test-bench">Instruction test bench</a><a href="/tools/">All 10 free tools →</a></div></details><button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search templates, roles, models, studies, and guides"><span>Search</span><kbd aria-hidden="true">/</kbd></button><a href="https://github.com/bernardjhuang/agenttune" class="github" target="_blank" rel="noopener">GitHub ↗</a></div></nav>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="/">
+    <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
+  </a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div class="nav-links" id="site-links">
+    <a href="/guides/">Guides</a>
+    <a href="/library/">Templates</a>
+    <details class="nav-tools"><summary>Tools</summary>
+      <div class="nav-tool-list">
+        <a href="/tools/custom-instructions-generator">Instructions generator</a>
+        <a href="/tools/claude-md-generator">CLAUDE.md generator</a>
+        <a href="/tools/instruction-checker">Instruction checker</a>
+<a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a>
+<a href="/tools/instruction-test-bench">Instruction test bench</a>
+        <a href="/tools/">All free tools →</a>
+      </div>
+    </details>
+    <a href="/tests/">Quizzes</a>
+    <a href="/research">Research</a>
+    <a href="/models/" aria-current="page">Models</a>
+    <a class="nav-mobile-link" href="/agents">For agents</a>
+    <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
+  </div>
+  <button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search guides, templates, models and studies" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a class="nav-build" href="/tools/custom-instructions-generator">Build instructions <span aria-hidden="true">→</span></a>
+</nav>
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="crumb-sep" aria-hidden="true">›</span>
@@ -57,13 +85,13 @@
     </nav>
     <main id="main" tabindex="-1">
       <section class="hero">
-        <p class="page-eyebrow">25 AI Model Families · Fresh-Chat Testing</p>
-        <h1 class="h-hero h-research-hero">How 25 AI model families answer standard personality tests.</h1>
-        <p class="lede" style="margin-top: 12px;">We gave 25 AI model families (87 primary versions) six standard personality questionnaires dozens of times per version in fresh chats with no memory, plus direct behavior checks and practical setup rules. Read <a href="/methods">how we tested</a> or <a href="/agents">agent endpoints</a>.</p>
+        <p class="page-eyebrow">Model profiles · Six surveys per version</p>
+        <h1 class="h-hero h-research-hero">Compare 25 AI model families</h1>
+        <p class="lede" style="margin-top: 12px;">Choose up to three profiles to compare survey answers and see how much they varied across fresh chats. Open a profile for task results, setup tips and downloads. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
       </section>
 
       <section aria-labelledby="models-browse-heading">
-        <h2 class="h-section" id="models-browse-heading">Filter &amp; compare model families.</h2>
+        <h2 class="h-section" id="models-browse-heading">Find a model</h2>
         <form class="research-filter-bar" data-models-filter aria-label="Filter model families">
           <div class="research-filter-pills" role="group" aria-label="Filter by tier or consistency">
             <button type="button" class="research-filter-pill is-active" data-model-filter="all" aria-pressed="true">All (25)</button>
@@ -75,7 +103,7 @@
           </div>
           <div class="research-filter-search">
             <label for="models-keyword" class="sr-only">Filter model families by keyword</label>
-            <input id="models-keyword" type="search" placeholder="Filter by family, provider, or trait…" />
+            <input id="models-keyword" type="search" placeholder="Try Claude, OpenAI or Gemini…" />
           </div>
         </form>
         <p class="research-filter-status" data-models-filter-status aria-live="polite"></p>

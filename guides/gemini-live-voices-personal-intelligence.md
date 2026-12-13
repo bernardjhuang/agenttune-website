@@ -4,7 +4,7 @@ Guide & Picker · Gemini Live
 
 # Google Gemini Live voices: full voice list, setup, and sync fix.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** Open the Gemini app → Profile → Settings → Gemini's voice (or tap the three-dot menu during a Live call) to pick from 10 voices across female, male, and British styles. Save tone and length rules under Settings & help → Personal Intelligence → Instructions for Gemini.
 
@@ -80,4 +80,4 @@ Save a spoken-length rule ('Keep spoken answers to 2–4 sentences and lead with
 
 - [Guide: How to change Gemini's personality (Settings, Gems & GEMINI.md)](https://agent-tune.com/guides/gemini-personality)
 - [Search AI: How to change Google AI Overview personality (what works)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
-- [Claude Voice: Claude Voice Mode: all 5 voices & how to switch](https://agent-tune.com/guides/claude-voice-mode-voices)
+- [Claude Voice: Change Claude’s speaking voice](https://agent-tune.com/guides/claude-voice-mode-voices)

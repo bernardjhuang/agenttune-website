@@ -213,7 +213,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `muse-spark-1.3` | 30 | 43.2 · 47.3 · 26.0 · 46.2 · 15.5 | 4.76 | ISTJ (13.3% ties) | S | Secure (2.57 / 3.75) |
 | `muse-spark-open` | 50 | 41.8 · 41.1 · 28.4 · 43.5 · 23.8 | 4.39 | ISTJ (38.0% ties) | C | Secure (3.37 / 3.55) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/muse-spark.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/muse-spark.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

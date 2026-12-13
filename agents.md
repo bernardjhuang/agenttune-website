@@ -1,45 +1,52 @@
 Source: https://agent-tune.com/agents
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Machine Interfaces · Zero Auth · MIT
+AgentTune for AI agents
 
-# AgentTune for AI agents & pipelines.
+# Find a guide, template or dataset.
 
-Free Streamable HTTP MCP · CORS-enabled Markdown · Raw JSON & CSV
+Start with the [resource catalog (JSON)](https://agent-tune.com/resources/catalog.json). Each entry lists a resource type, canonical URL, Markdown URL, revision and evidence status.
 
-**Quick start:** Add the stateless MCP server at `https://agent-tune.com/mcp` (no API key required) or append `.md` to any page URL to fetch clean Markdown with YAML front matter.
+[Choose a format](https://agent-tune.com/agents#markdown) · [Connect via MCP](https://agent-tune.com/agents#mcp) · [Get the datasets](https://agent-tune.com/agents#catalogs)
 
-## 1. Connect via MCP (zero auth)
+## Read a page as Markdown
 
-Our hosted MCP server (`v1.7.0`) exposes 15 read-only tools covering all 25 specialist roles, 43 personality tunings, 25 model profiles, custom-instruction linting, and conversion across chat apps and repo rule files. Nothing you send is stored.
+Fetch the exact `markdown` URL in the catalog. Directory pages use paths such as [/models/index.md](https://agent-tune.com/models/index.md). On supported pages you can also request Markdown directly.
+
+```
+curl -H 'Accept: text/markdown' https://agent-tune.com/models/
+```
+
+| Resource | What to expect | Example |
+| --- | --- | --- |
+| Guides and directories | Page text, links and tables | [Muse setup](https://agent-tune.com/guides/muse-personality.md) |
+| Templates | YAML front matter followed by editable rules | [Code reviewer](https://agent-tune.com/library/roles/code-reviewer.md) |
+| Model profiles | Scores and a fenced YAML block with the model version and data URL | [Claude Opus](https://agent-tune.com/models/claude-opus.md) |
+| Studies | Article text and sources. Studies with a JSON brief also include fenced YAML. | [Rule count experiment](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) |
+
+[Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 20 of the 33 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
+
+For a shorter list of starting points, use the [curated index](https://agent-tune.com/llms.txt). The [extended index](https://agent-tune.com/llms-full.txt) includes template text.
+
+## Connect via MCP
+
+The [MCP server](https://agent-tune.com/.well-known/mcp/server-card.json) accepts Streamable HTTP at `https://agent-tune.com/mcp` without an API key. Its 15 read-only tools can retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.
 
 ```
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-- [MCP Server Card (JSON)](https://agent-tune.com/.well-known/mcp/server-card.json) — tool list and Streamable HTTP metadata
+**What leaves your device?** The [browser checker](https://agent-tune.com/tools/instruction-checker) processes text locally. When your client calls a hosted MCP tool, it sends the tool arguments to AgentTune for processing. Remove sensitive details before sending text. See [how data is handled](https://agent-tune.com/privacy).
 
-- [Agent Card (JSON)](https://agent-tune.com/.well-known/agent-card.json) & [API Catalog](https://agent-tune.com/.well-known/api-catalog)
+Treat prompts as examples. Ask the user before applying a template and show the exact changes first. Follow the [installation and undo steps](https://agent-tune.com/resources/install-protocol.md) for existing files.
 
-- [SKILL.md](https://agent-tune.com/SKILL.md) — agent installation skill and safe-merge rules
+[SKILL.md](https://agent-tune.com/SKILL.md) · [Agent card](https://agent-tune.com/.well-known/agent-card.json) · [API catalog](https://agent-tune.com/.well-known/api-catalog)
 
-## 2. Clean Markdown & YAML contracts
+## Download the data
 
-Every study, model profile, role template, guide, and hub supports both content negotiation (`Accept: text/markdown`) and direct `.md` URLs (CORS-enabled). Study and model `.md` mirrors include structured YAML blocks with sample sizes, models tested, data URLs, and `if/then` rules.
+- [Model profiles (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [Comparison table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
-- [llms.txt](https://agent-tune.com/llms.txt) — concise index across all 153 pages
+- [Specialist roles (JSON)](https://agent-tune.com/library/roles/index.json) · [Reply styles (JSON)](https://agent-tune.com/library/index.json) · [Claude subagents (JSON)](https://agent-tune.com/subagents/index.json)
 
-- [llms-full.txt](https://agent-tune.com/llms-full.txt) — full text digest with MIT template bodies
+- [Resource catalog (JSON)](https://agent-tune.com/resources/catalog.json) · [Research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json)
 
-- [Install Protocol (.md)](https://agent-tune.com/resources/install-protocol.md) — marker rules (`<!-- agenttune:preferences:start -->`)
-
-## 3. Structured JSON & CSV datasets
-
-Pull catalogs and benchmark tables directly into Python, R, or CI pipelines:
-
-- [Research Briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) — machine summaries for every empirical study
-
-- [Model Profiles Index (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) & [25-Family Overview (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-- [Specialist Roles Catalog (JSON)](https://agent-tune.com/library/roles/index.json) & [Personality Tunings Catalog (JSON)](https://agent-tune.com/library/index.json)
-
-- [Full Site Resources Catalog (JSON)](https://agent-tune.com/resources/catalog.json) & [Claude Subagents Pack (JSON)](https://agent-tune.com/subagents/index.json)
+AgentTune’s original templates and code use the MIT license. Survey materials have their own terms. Check the [source and licensing notes](https://agent-tune.com/research/data/rights-migration.json) before reuse.

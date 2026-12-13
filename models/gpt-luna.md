@@ -207,14 +207,14 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 1/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `5.6-luna` | 30 | 49.2 · 46.9 · 18.7 · 49.4 · 18.8 | 4.94 | INTP (10.0% ties) | S | Secure (2.49 / 2.96) |
 | `6-luna` | 50 | 45.9 · 39.2 · 29.6 · 45.0 · 20.3 | 4.59 | INTJ (0.0% ties) | S | Secure (3.01 / 3.07) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/gpt-luna.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/gpt-luna.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

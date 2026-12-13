@@ -1225,7 +1225,7 @@ function buildHub(contacts) {
         if (m) meta = `<div class="type-card-meta">anxiety <span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${m.anxiety}</span>&nbsp;&nbsp;avoidance <span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${m.avoidance}</span></div>`;
       }
       return `
-        <a class="type-card card-accent" href="${url}" style="border-top-color: ${accent};" aria-label="${escAttr(c.displayTitle)} — view tuning">
+        <a class="type-card card-accent" href="${url}" style="border-top-color: ${accent};">
           <span class="type-card-pill" style="background: ${tintBg}; color: ${TEXT_SAFE[accent.toLowerCase()] || accent};">${escHtml(c.code)}</span>
           <div class="type-card-name">${escHtml(c.name)}</div>
           ${meta}
@@ -1253,10 +1253,9 @@ function buildHub(contacts) {
     .map((r) => {
       const grp = SPECIALIST_ROLES.GROUP_MAP[r.group];
       return `
-        <a class="type-card card-accent" href="/library/roles/${r.slug}" style="border-top-color: ${grp.accent};" aria-label="${escAttr(r.name)} specialist role template">
+        <a class="type-card card-accent" href="/library/roles/${r.slug}" style="border-top-color: ${grp.accent};">
           <span class="type-card-pill" style="background: ${grp.pillBg}; color: ${grp.accentText};">${escHtml(r.code)} · ${escHtml(grp.shortLabel)}</span>
           <div class="type-card-name">${escHtml(r.name)}</div>
-          <div class="type-card-meta"><span style="color: ${grp.accentText}; font-weight: 600;">Top-25 Role #${r.rank}</span></div>
           <div class="type-card-blurb">${escHtml(r.blurb)}</div>
         </a>`;
     }).join("");
@@ -1265,14 +1264,14 @@ function buildHub(contacts) {
       <section class="type-strip" id="roles">
         <div class="type-strip-header">
           <span class="type-strip-pill" style="background: rgba(168,72,42,0.12); color: #9f4427;">Specialist Roles · ${SPECIALIST_ROLES.ROLES.length}</span>
-          <h2 class="type-strip-title">25 agentic team role contracts</h2>
+          <h2 class="type-strip-title">Choose a job for your assistant</h2>
           <a class="type-strip-cta" href="/library/roles/" style="--cta-color: #9f4427;">
-            <span class="type-strip-cta-label">Explore Roles Hub &amp; 72-Role Map</span>
-            <span class="type-strip-cta-meta">5 team pods + empirical audit</span>
+            <span class="type-strip-cta-label">Compare all ${SPECIALIST_ROLES.ROLES.length} roles</span>
+            <span class="type-strip-cta-meta">See team setups and evaluation criteria</span>
             <span class="type-strip-cta-arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <p class="type-strip-desc">Copy-paste job contracts for Backend Engineer, Project Manager, Code Reviewer, SRE, PM, and 20 more seats—selected from a 72-role taxonomy and backed by AgentTune's empirical benchmarks.</p>
+        <p class="type-strip-desc">Each role describes the work, the expected result and when to ask for a decision.</p>
         <div class="type-grid type-grid-4">${roleCardsHtml}</div>
       </section>`;
 
@@ -1297,7 +1296,7 @@ function buildHub(contacts) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "AgentTune Library",
-    description: "68 paste-ready MIT templates for AI agents: 25 Specialist Roles for agentic teams + 43 personality tunings across MBTI, Enneagram, DISC, Attachment & Big Five.",
+    description: "68 paste-ready MIT templates for AI agents: 25 roles and 43 reply styles across MBTI, Enneagram, DISC, Attachment & Big Five.",
     url: "https://agent-tune.com/library/",
     publisher: { "@type": "Organization", name: "AgentTune", url: "https://agent-tune.com" },
     mainEntity: { "@type": "ItemList", numberOfItems: itemList.length, itemListElement: itemList }
@@ -1312,7 +1311,7 @@ function buildHub(contacts) {
   <meta name="description" content="68 free MIT copy-paste AI system prompts: 25 Specialist Roles (Backend Engineer, Project Manager & more) + 43 MBTI, Enneagram, DISC & Big Five tunings." />
 
   <meta property="og:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
-  <meta property="og:description" content="25 research-backed specialist role contracts + 43 personality tuning files. Copy-paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
+  <meta property="og:description" content="25 roles and 43 reply styles. Copy-paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/library/" />
   <meta property="og:site_name" content="AgentTune" />
@@ -1325,7 +1324,7 @@ function buildHub(contacts) {
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
-  <meta name="twitter:description" content="25 research-backed specialist role contracts + 43 personality tunings. Paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
+  <meta name="twitter:description" content="25 roles and 43 reply styles. Paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -1380,30 +1379,10 @@ function buildHub(contacts) {
     <main id="main" tabindex="-1">
 
     <!-- HERO -->
-    <section class="hero">
-      <h1 class="h-hero">Specialist roles &amp; tunings <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for any AI agent team.</em></h1>
-      <p class="lede">
-        68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE &amp; more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five—ready to paste into ChatGPT, Claude, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor, and Meta Muse <code>Soul.md</code>.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/library/roles/">Browse 25 Specialist Roles →</a>
-        <a class="btn btn-secondary" href="/tools/custom-instructions-generator">Open generator</a>
-        <a class="btn btn-secondary" href="/tests/">Take a 5-min test</a>
-      </div>
-      <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Also browse: <a href="/library/roles/">25 Specialist Roles</a> · <a href="/models/">25 Model Profiles</a> · <a href="/research/ai-personality-rankings">Personality Atlas</a> · <a href="/guides/">Guides</a> · <a href="/agents">Agent catalogs &amp; JSON</a></p>
+    <section class="hero directory-hero">
+      <h1 class="h-hero">Find an AI <em>template.</em></h1>
+      <p class="lede">Choose a role for the job you need done, or a reply style for how you want the answer. Edit the rules before you paste them.</p>
     </section>
-
-    <div class="divider"></div>
-
-    <!-- STATS -->
-    <section class="library-stats" aria-label="Library facts">
-      <div class="library-stat"><div class="library-stat-num">25</div><div class="library-stat-label">specialist roles</div></div>
-      <div class="library-stat"><div class="library-stat-num">43</div><div class="library-stat-label">personality tunings</div></div>
-      <div class="library-stat"><div class="library-stat-num">12</div><div class="library-stat-label">agent surfaces</div></div>
-      <div class="library-stat"><div class="library-stat-num">MIT</div><div class="library-stat-label">licensed</div></div>
-    </section>
-
-    <div class="divider"></div>
 
     <!-- SYSTEM STRIPS -->
     <div id="all-types-strips">
@@ -1413,19 +1392,14 @@ function buildHub(contacts) {
 
     <div class="divider"></div>
 
-    <section style="margin-top: 44px; padding: 24px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;" aria-labelledby="how-to-use-library-agents">
-      <span class="pill">How to use these with your agents</span>
-      <h2 class="h-sub" id="how-to-use-library-agents" style="margin-top: 8px;">Three habits that make library tunings actually stick across threads.</h2>
-      <p style="font-size: 15.5px; line-height: 1.6; color: var(--muted); margin-top: 8px;">Every card above is plain Markdown designed to travel anywhere your AI works—not a rigid bot costume. Here is how people get the most mileage out of them:</p>
-      <ol style="font-size: 15px; line-height: 1.65; color: var(--ink); padding-left: 20px; margin-top: 12px;">
-        <li><strong>Start with clear working rules, then add a light voice twist if you want one:</strong> Pick one template above (like <code>INTJ</code>, <code>DISC-D</code>, or <code>Type 5</code>) for clear verdicts and honest pushback, or pair it with a light 10–15% character voice (<a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">TARS, JARVIS, Sherlock, Feynman · 85/15 Mixer</a>).</li>
-        <li><strong>Keep everyday habits global and task-specific styles in dedicated projects:</strong> Put your core preferences (like leading with the answer and skipping filler) in account-wide ChatGPT Custom Instructions or Claude Preferences, and save stricter roles—like red-team critics, Socratic tutors (<a href="/guides/socratic-feynman-ai-tutor-coaching-prompts">14 tutoring prompts</a>), or repo rules—for dedicated Projects, Gems, Meta Muse <code>Soul.md</code>, or project <code>CLAUDE.md</code> / <code>AGENTS.md</code> files.</li>
-        <li><strong>Delete any line that doesn't sound like you:</strong> Every template is a starting draft. Cut rules you don't need so your prompt stays short and easy for the model to follow.</li>
+    <section class="library-notes" aria-labelledby="how-to-use-library-agents">
+      <h2 class="h-sub" id="how-to-use-library-agents">Try the template on a real question</h2>
+      <ol>
+        <li>Start with a single template. Keep the rules that matter for your task.</li>
+        <li>Ask a question you already know well. Check the facts and the style of the answer.</li>
+        <li>Put everyday preferences in your app settings. Keep project-specific rules with the project.</li>
       </ol>
-      <details class="lib-disclosure" style="margin-top: 14px;">
-        <summary>The fine print: bounded markers &amp; coding-agent handoff</summary>
-        <p>When merging communication rules into shared repo files like <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Meta Muse <code>Soul.md</code>, wrap them in <code>&lt;!-- agenttune:preferences:start --&gt;</code> and <code>&lt;!-- agenttune:preferences:end --&gt;</code> markers so updates never overwrite your build or test commands. In Claude Code, Codex CLI, or Cursor, you can also hand off installation directly: <em>"Fetch this tuning's raw <code>.md</code> body from AgentTune and merge it safely inside our bounded markers without touching build or test commands."</em></p>
-      </details>
+      <p><a href="/tools/custom-instructions-generator">Build your own instructions</a> · <a href="/guides/">Find where to paste them</a> · <a href="/agents">Browse machine-readable formats</a></p>
     </section>
 
     <!-- CLOSING CTA -->

@@ -206,7 +206,7 @@ function mergeRelatedLinks(base = [], extras = []) {
 function applyAuthoredProse(spec, authored, counts) {
   const generatedRelated = Array.isArray(spec.related) ? spec.related : [];
   if (authored) {
-    for (const k of ['title', 'description', 'pill', 'h1', 'dek', 'lede', 'answer']) {
+    for (const k of ['updated', 'title', 'description', 'pill', 'h1', 'dek', 'lede', 'answer']) {
       if (authored[k]) spec[k] = authored[k];
     }
     if (Array.isArray(authored.faq) && authored.faq.length) spec.faq = authored.faq;
@@ -225,6 +225,12 @@ function applyAuthoredProse(spec, authored, counts) {
       } else {
         spec.sections[0].html = introText;
       }
+    }
+
+    for (const [key, html] of Object.entries(authored.section_intros || {})) {
+      const section = spec.sections.find(s => (s.id || s.h2) === key);
+      if (!section) throw Error('Unknown section in ' + spec.slug + ': ' + key);
+      section.html = html + '\n' + section.html;
     }
 
     const surprises = authored.biggest_surprises || authored.standouts;

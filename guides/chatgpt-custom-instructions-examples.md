@@ -2,13 +2,13 @@ Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Guide · ChatGPT
 
-# 20 ChatGPT custom instructions examples (Box 1 + Box 2).
+# 20 ChatGPT custom instructions examples
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Open Settings → Personalization → Custom Instructions (mobile: Settings → Customize ChatGPT). Put 1–2 lines about your role in Box 1, and paste one of the role blocks below into Box 2 ('How would you like ChatGPT to respond?').
+**Quick answer:** On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, open Settings → Customize ChatGPT. Describe your work in one sentence and add a block of reply rules.
 
-## Quick pick: Top Box 1 + Box 2 pairs & .md downloads.
+## Four downloads with context and reply rules
 
 | Template Pair | Best for | Jump / Download |
 | --- | --- | --- |
@@ -20,7 +20,9 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## How to paste and test in 60 seconds.
 
-- Open **Settings → Personalization → Custom Instructions**. Put your role, stack, or audience in **Box 1**, and paste one block below into **Box 2**.
+Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
+
+- Combine your role and one set of reply rules in the Custom Instructions field. The downloads label these two parts Box 1 and Box 2.
 - If you combine blocks, run the draft through the [Instruction Checker](https://agent-tune.com/tools/instruction-checker) so rules don't contradict each other.
 - Open a **fresh chat** and test with a real question plus one flawed premise. See [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings) for preset and Voice Mode tips.
 
@@ -156,7 +158,7 @@ Lead with the answer or recommendation, then the key reason. Keep routine answer
 
 ## ChatGPT Project Instructions templates (per workspace).
 
-Keep global tone in Box 2, and put workspace rubrics inside **ChatGPT Projects** (up to 8,000 chars; Project rules override global Custom Instructions inside that Project):
+Keep global tone in Custom Instructions, and put workspace rubrics inside **ChatGPT Projects** (up to 8,000 chars; Project rules override global Custom Instructions inside that Project):
 
 ### 1. Spec & PRD Critic
 
@@ -185,13 +187,13 @@ Edit against uploaded style docs or summarize uploaded PDFs.
 
 ## Questions people ask
 
-### What should I write in ChatGPT Box 1 vs. Box 2?
+### What do the two parts of a downloaded example mean?
 
-Put 1–2 lines about your role, stack, or audience in Box 1, and paste 5–7 clear rules for order, length, and honest pushback in Box 2.
+Box 1 describes your role. Box 2 describes how you want replies written. You can paste both together in the same field.
 
 ### What is the character limit for ChatGPT Custom Instructions?
 
-Each Custom Instructions box is capped at 1,500 characters, while ChatGPT Projects and Custom GPTs allow up to 8,000 characters.
+Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
 ### Do custom instructions apply to existing chats?
 
@@ -205,7 +207,7 @@ Edits take effect on new chats right away—open a fresh thread to test without 
 
 ## Sources
 
-- [OpenAI Help Center: Custom Instructions for ChatGPT](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 - [ChatGPT Custom Instructions by Personality Type (16 MBTI)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
 

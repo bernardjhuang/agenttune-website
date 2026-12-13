@@ -209,7 +209,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 3/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -217,7 +217,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `command-a` | 30 | 30.0 · 30.0 · 30.0 · 30.0 · 30.0 | 3.00 | XXXX (100.0% ties) | D/I/S/C | Secure (4.00 / 4.00) |
 | `command-a-plus` (limited data) | 4/50 | excluded from rankings | — | — | — | under 20 valid runs |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/cohere-command.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/cohere-command.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

@@ -4,7 +4,7 @@ Directory · Templates
 
 # AI personality and system prompt templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or character & coaching templates.
 
@@ -42,7 +42,7 @@ If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, 
 
 ## Interactive builders and checks.
 
-- [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) — sized exports for ChatGPT (≤1,500 chars), Claude, Muse, Gemini, and Grok.
+- [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) — sized exports for ChatGPT (limits vary by plan), Claude, Muse, Gemini, and Grok.
 - [6-Slider AI Personality Tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner) — dial Directness, Length, Pushback, and Format live.
 - [CLAUDE.md & Coding Rules Generator](https://agent-tune.com/tools/claude-md-generator) — stack-specific configs for all major coding agents.
 - [Instruction Conflict Checker](https://agent-tune.com/tools/instruction-checker) & [A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench) — spot clashing rules and compare replies in fresh chats.
@@ -57,7 +57,7 @@ If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, 
 
 ### Which AI personality templates make the biggest difference first?
 
-Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions Box 2. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat.
+Start with Meta Muse Soul.md, Claude Personal Preferences, or ChatGPT Custom Instructions. Rules for answer-first order, honest pushback, and admitting unknowns improve almost every chat.
 
 ### Should I overwrite my entire Soul.md or CLAUDE.md when adding a template?
 

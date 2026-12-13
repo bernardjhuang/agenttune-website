@@ -169,38 +169,38 @@
         } else if (!len) {
           state = 'empty'; pct = 0;
           countLabel = '0 / 1,500 chars';
-          hintLabel = 'ChatGPT single-box limit';
+          hintLabel = 'Compact export budget';
         } else if (len > 1500) {
           state = 'over'; pct = 100;
           countLabel = len.toLocaleString() + ' / 1,500 chars (' + (len - 1500).toLocaleString() + ' over)';
-          hintLabel = 'Exceeds ChatGPT 1,500-char box limit';
+          hintLabel = 'Over the compact export budget';
         } else if (len >= 1250 || modSkipped) {
           state = 'warn'; pct = Math.min(100, Math.round((len / 1500) * 100));
           countLabel = len.toLocaleString() + ' / 1,500 chars';
-          hintLabel = modSkipped ? 'Modifier skipped to stay under 1,500-char cap' : (1500 - len).toLocaleString() + ' chars remaining';
+          hintLabel = modSkipped ? 'Modifier skipped to fit the compact export' : (1500 - len).toLocaleString() + ' chars remaining';
         } else {
           state = 'ok'; pct = Math.max(4, Math.round((len / 1500) * 100));
           countLabel = len.toLocaleString() + ' / 1,500 chars';
-          hintLabel = 'Fits ChatGPT Custom Instructions';
+          hintLabel = 'Fits the compact export';
         }
       } else {
         const rules = (val.match(/^\s*(?:[-*]|\d+\.)\s+/gm) || []).length;
         if (!val.trim()) {
           state = 'empty'; pct = 0;
           countLabel = '0 chars · 0 rules';
-          hintLabel = 'Optimal: 5–15 behavioral rules';
+          hintLabel = 'Start with one habit you want to change';
         } else if (rules > 30 || len > 4500) {
           state = 'over'; pct = 100;
           countLabel = len.toLocaleString() + ' chars · ' + rules + ' rule' + (rules === 1 ? '' : 's');
-          hintLabel = 'Past 30-rule cliff — split into project rules';
+          hintLabel = 'Long draft. Move task-specific rules into a project.';
         } else if (rules > 18 || len > 2400) {
           state = 'warn'; pct = Math.min(95, Math.max(65, Math.round((rules / 32) * 100)));
           countLabel = len.toLocaleString() + ' chars · ' + rules + ' rule' + (rules === 1 ? '' : 's');
-          hintLabel = 'Dense prompt — keep key rules at top or bottom';
+          hintLabel = 'Check for rules that repeat or conflict';
         } else {
           state = 'ok'; pct = Math.min(62, Math.max(8, Math.round(((rules || 1) / 25) * 100)));
           countLabel = len.toLocaleString() + ' chars · ' + rules + ' rule' + (rules === 1 ? '' : 's');
-          hintLabel = 'Optimal rule budget';
+          hintLabel = 'Try these rules on a real question';
         }
       }
       budgetWrap.setAttribute('data-state', state);
