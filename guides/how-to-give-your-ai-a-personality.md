@@ -4,13 +4,13 @@ Guide · Getting started
 
 # How to give your AI a personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** Write five to eight clear rules—covering openings, length, formatting, pushback, and tone—and paste them into your AI's settings box (ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse Soul.md, Gemini Saved Info/Gems, Perplexity Spaces, or Grok Customize).
 
 ## Six copy-paste AI personality prompts.
 
-Specific rules beat vague adjectives on every model we tested. Pick a block, paste it into your app settings, and trim anything you don't need:
+Start with an instruction you can check in the next reply. Pick a block, paste it into your app settings, and trim anything you don't need:
 
 ### 1. Direct Executive
 
@@ -74,7 +74,7 @@ Want a custom mix? Use the [6-slider tuner](https://agent-tune.com/guides/how-to
 
 | App / Agent | Where to paste | Full guide |
 | --- | --- | --- |
-| ChatGPT | Settings → Personalization → Custom Instructions (≤1,500 chars) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
+| ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
 | Claude | Profile → Settings → Profile → Personal preferences | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
 | Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
 | Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or Gems | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
@@ -102,6 +102,8 @@ Quizzes are optional, though our [free tests](https://agent-tune.com/tests/) giv
 
 ## What actually changes in our tests.
 
+The results below describe a particular set of tasks and models. They cannot predict how every assistant will respond to your rules.
+
 Across our [540-reply study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) ([how we tested](https://agent-tune.com/methods)), plain-English rules lifted DeepSeek V4 Pro correctness by **+16.7 to +20.0 points** and cut filler from 36.7% to **3.3%**—whereas pure character roleplay dropped Claude Fable 5.2 accuracy to 85%. Test your own edits in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
 > **Chart — Effect of Plain-English Behavioral Tuning (540-Reply Study, %):** Shows correctness pass rate rising on DeepSeek V4 Pro (+16.7 pp) and Claude Fable 5.2 (96.7% -> 100%), while DeepSeek fluff drops from 36.7% to 3.3%. Default (baseline): Correctness: DeepSeek 78.3, Correctness: Fable 5.2 96.7, Fluff: DeepSeek (lower=better) 36.7; Plain-English rules: Correctness: DeepSeek 95.0, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 20.0; Plain-English + INTJ: Correctness: DeepSeek 93.3, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 3.3.
@@ -112,7 +114,7 @@ Clear plain-English rules drive the biggest accuracy and brevity gains; adding a
 
 ### Can I really give ChatGPT a personality?
 
-Yes, via Settings → Personalization → Custom Instructions (up to 1,500 characters) or Project Instructions. Concrete rules hold up much better than vague adjectives.
+Yes, via Settings → Personalization → Custom Instructions (limits vary by plan) or Project Instructions. Concrete rules hold up much better than vague adjectives.
 
 ### What's the difference between a persona prompt and a tuning file?
 
@@ -125,6 +127,10 @@ Specific behavioral rules do; standalone adjectives mostly don't. In our 540-rep
 ### Doesn't my AI already have a default personality?
 
 Yes—most assistants default to a polite, structured style (44–47/50 Agreeableness). Custom instructions tell the model where your preferences differ.
+
+## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Keep going
 

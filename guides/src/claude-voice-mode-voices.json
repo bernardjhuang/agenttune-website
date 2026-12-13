@@ -1,49 +1,50 @@
 {
   "slug": "claude-voice-mode-voices",
   "published": "2026-11-11",
-  "updated": "2026-12-03",
-  "title": "How to Change Claude's Voice (Female, Male & Speed Guide)",
-  "description": "Change Claude's voice on iPhone, Android, web, and desktop: compare all 5 voices (female, male & British), adjust speed, and fix robotic Voice Mode replies.",
-  "scripts": [
-    "/resources/tools/ai-voice-picker.js"
-  ],
-  "pill": "Guide · Claude Voice Mode",
-  "h1": "How to change Claude’s voice on mobile, web, and desktop.",
-  "dek": "Exact iOS, Android, web, and desktop menu paths, all 5 voices compared, and a quick prompt so Voice Mode sounds natural.",
-  "lede": "Claude gives you <strong>five spoken voices</strong> (female-leaning, male-leaning, and British) plus three playback speeds on iPhone, Android, web, and desktop. Below are the exact paths, a quick guide to every voice, and a 3-line rule that stops Claude from reading long bullet lists aloud.",
-  "answer": "On iPhone or Android, open Voice Mode (waveform icon) and tap the bottom-left settings button—or go to Initials → Settings → Voice—to pick from 5 voices and adjust speed. On web or desktop, open Settings → Capabilities → Voice settings.",
+  "updated": "2026-12-12",
+  "title": "How to Change Claude’s Voice and Speed on Mobile or Desktop",
+  "description": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
+  "pill": "Claude · Voice Mode",
+  "h1": "How to change Claude’s voice",
+  "dek": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
+  "lede": "Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.",
+  "answer": "Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.",
   "sections": [
     {
       "id": "how-to-change-claude-s-voice-mobile-web-desktop",
-      "h2": "Where to change Claude’s voice.",
-      "html": "<span id=\"claude-voice-settings-paths\"></span><ol><li><strong>iPhone &amp; Android:</strong> Tap the <strong>Voice Mode waveform icon</strong>, then tap the bottom-left <strong>Settings</strong> icon (or initials → <strong>Settings → Voice</strong>) to preview voices and pick <strong>Slow, Normal, or Fast</strong> speed.</li><li><strong>Web &amp; Desktop:</strong> Click your initials → <strong>Settings → Capabilities → Voice settings</strong> (or <strong>Settings → General</strong> on older versions).</li></ol><h3>All 5 Claude voices compared</h3><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Voice</th><th scope=\"col\">Sound &amp; register</th><th scope=\"col\">Best fit</th></tr></thead><tbody><tr><th scope=\"row\">Buttery</th><td>Warm, conversational (female-leaning)</td><td>Brainstorming &amp; coaching</td></tr><tr><th scope=\"row\">Airy</th><td>Brisk, crisp, neutral (female-leaning)</td><td>Quick Q&amp;A on the move</td></tr><tr><th scope=\"row\">Mellow</th><td>Calm, lower pitch (male-leaning)</td><td>Steady planning talks</td></tr><tr><th scope=\"row\">Glassy</th><td>Clear, bright articulation</td><td>Spoken summaries &amp; walkthroughs</td></tr><tr><th scope=\"row\">Rounded</th><td>Full, grounded British cadence</td><td>Editorial review &amp; natural dialogue</td></tr></tbody></table></div><div class=\"at-widget\" id=\"at-voice-picker\" data-platform=\"claude\" role=\"region\" aria-label=\"Interactive Claude Voice &amp; Spoken Tone Picker\"><p class=\"tools-help\">Loading interactive Claude voice &amp; tone matcher…</p></div><noscript><p>Enable JavaScript to use the interactive voice matcher, or copy the spoken-tone rules below.</p></noscript>"
+      "h2": "Choose your device",
+      "html": "<span id=\"claude-voice-settings-paths\"></span><span id=\"at-voice-picker\"></span><h3>iPhone or Android</h3><p>Tap the sound wave beside the message field. In Voice Mode, tap the gear at the top right or, in some iPhone chats, the bottom left. Choose a voice and speaking speed.</p><h3>Web or desktop</h3><p>Open <strong>Settings → Capabilities → Voice settings</strong>. Select a voice to hear it. If the option is missing, check <strong>Settings → General</strong>.</p>"
     },
     {
       "id": "spoken-voice-vs-written-tone",
-      "h2": "Make Voice Mode sound natural with 3 rules.",
-      "html": "<p>Voice presets only change pitch and accent—Voice Mode still speaks Claude's written text aloud, so Markdown tables and nested bullets sound clunky. Add this block to <strong>Settings → Profile → Personal preferences</strong>:</p><div class=\"guide-snippet\" data-tuning-prompt># Voice-Mode friendly brevity\n- Answer in 2–4 natural spoken sentences first, then ask if I want detail.\n- Skip Markdown tables, nested bullet lists, and raw URLs unless I ask.\n- Lead with the main takeaway without warm-up filler.</div><p>In our <a href=\"/research/does-personality-tuning-change-ai-answers\">tuning study</a> (<a href=\"/methods\">how we test</a>), concrete brevity rules boosted answer-first replies and cut trailing questions sharply without hurting accuracy. See <a href=\"/guides/claude-personality\">How to Change Claude’s Personality</a> or build your own in the <a href=\"/tools/custom-instructions-generator#target=claude-personal\">Generator →</a></p>"
+      "h2": "Still hearing long answers?",
+      "html": "<p>The voice picker controls how Claude sounds. For shorter answers, ask for a spoken summary or save a rule in your <a href=\"/guides/claude-personality\">personal preferences</a>.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">When we talk, start with a two-sentence answer.\nGive the main point first and one reason.\nWait for me to ask for details.</div><p>Try it in a new voice chat. If it sounds too brief, change the length or ask for a full walkthrough.</p>"
     },
     {
       "id": "compare-ai-voice-modes",
-      "h2": "Claude vs. ChatGPT and Gemini Live voices.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Assistant</th><th scope=\"col\">Voices</th><th scope=\"col\">Guide</th></tr></thead><tbody><tr><th scope=\"row\">Claude Voice Mode</th><td>5 English voices (Buttery, Airy, Mellow, Glassy, Rounded) + 3 speeds</td><td><a href=\"/guides/claude-personality\">Written Personal Preferences →</a></td></tr><tr><th scope=\"row\">ChatGPT Voice Mode</th><td>9 voices (Sol, Cove, Maple, Vale, Arbor, Breeze, Ember, Juniper, Spruce)</td><td><a href=\"/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices\">ChatGPT Voice Mode →</a></td></tr><tr><th scope=\"row\">Google Gemini Live</th><td>8+ voices under Settings → Gemini’s voice</td><td><a href=\"/guides/gemini-live-voices-personal-intelligence\">Gemini Live voices →</a></td></tr></tbody></table></div>"
+      "h2": "Using another assistant?",
+      "html": "<p>Each app has its own voice controls. See <a href=\"/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices\">ChatGPT voice settings</a> or <a href=\"/guides/gemini-live-voices-personal-intelligence\">Gemini Live voices</a>.</p>"
     }
   ],
   "faq": [
     {
-      "q": "How do I pick a female, male, or British voice in Claude?",
-      "a": "Open Voice settings on mobile or web/desktop. Pick Buttery or Airy for female-leaning voices, Mellow for a calm male-leaning voice, Glassy for bright articulation, or Rounded for a British accent."
+      "q": "Can I choose a male, female or British voice?",
+      "a": "Preview the voices available in your account and choose the sound you prefer. The options can change, and the names alone may not tell you the accent or pitch."
     },
     {
-      "q": "How do I change Claude's voice on iPhone or Android?",
-      "a": "Tap the Voice Mode waveform icon and open the bottom-left settings button, or tap Initials → Settings → Voice to switch voices and playback speed."
+      "q": "Where is the speed setting on my phone?",
+      "a": "Start Voice Mode and open its gear menu. You can choose your speaking speed there."
     },
     {
-      "q": "Do Claude Personal Preferences affect Voice Mode?",
-      "a": "Yes. Personal Preferences sync across web, desktop, and mobile, so a 2–4 sentence spoken-brevity rule stops Voice Mode from reading long lists aloud."
+      "q": "Do I have to change my Claude model?",
+      "a": "No. You can switch the speaking voice without choosing a different model."
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "note": "Separated mobile and desktop steps and replaced the fixed voice list with preview instructions."
+    },
     {
       "date": "2026-12-03",
       "note": "Streamlined voice table, moved spoken-brevity prompt up, and tightened prose."
@@ -55,8 +56,8 @@
   ],
   "sources": [
     {
-      "label": "Anthropic Help Center: Understanding Claude's personalization features",
-      "href": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+      "label": "Claude help",
+      "href": "https://support.claude.com/en/articles/11101966-use-voice-mode"
     },
     {
       "label": "AgentTune Guide: How to change Claude's personality",
@@ -84,6 +85,9 @@
       "href": "/guides/gemini-live-voices-personal-intelligence"
     }
   ],
-  "promptModel": "opus-5-5",
-  "promptDestination": "claude-personal"
+  "focus": {
+    "accent": "Claude’s voice",
+    "steps": "<p><a href=\"#spoken-voice-vs-written-tone\">Try shorter spoken replies ↓</a></p>",
+    "sourceLabel": "Claude help"
+  }
 }

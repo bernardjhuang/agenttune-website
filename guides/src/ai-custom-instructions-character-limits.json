@@ -1,24 +1,24 @@
 {
   "slug": "ai-custom-instructions-character-limits",
   "published": "2026-11-05",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "AI Custom Instructions Character Limits & Templates (2026)",
   "description": "Compare character and byte limits across ChatGPT, Custom GPTs, Claude, Codex AGENTS.md, Perplexity, Gemini, and Meta Muse—with copy-paste templates.",
   "pill": "Reference · Limits & Templates",
   "h1": "AI custom instructions character limits & templates (2026).",
   "dek": "Exact field caps and practical target lengths across ChatGPT, Custom GPTs, Claude, Codex, Perplexity, Meta Muse, Gemini, Cursor, and Grok.",
-  "lede": "When custom instructions stop sticking, silent truncation or prompt bloat is usually why. ChatGPT caps each Custom Instructions box at <strong>1,500 characters</strong>, Custom GPTs and Projects allow <strong>8,000 characters</strong>, Perplexity Spaces cap at <strong>4,000 characters</strong>, and Codex shares <strong>32 KiB</strong> across all <code>AGENTS.md</code> files. Use this reference and starter templates to stay crisp.",
-  "answer": "ChatGPT caps each Custom Instructions box at 1,500 characters, Custom GPTs and Projects cap at 8,000 characters, Perplexity Spaces cap at 4,000 characters, and OpenAI Codex caps combined AGENTS.md files at 32 KiB (32,768 bytes). Even with bigger boxes, keeping global rules to 500–1,200 characters gives cleaner compliance.",
+  "lede": "For ChatGPT Custom Instructions, the limit depends on your plan. Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000. Codex measures AGENTS.md in bytes, with a default combined limit of 32 KiB.",
+  "answer": "For ChatGPT Custom Instructions, the limit depends on your plan. Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000. Codex measures AGENTS.md in bytes, with a default combined limit of 32 KiB.",
   "sections": [
     {
       "id": "platform-character-limits-table",
       "h2": "2026 custom instructions limit & path reference.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform &amp; surface</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Hard cap</th><th scope=\"col\">Recommended size</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Custom Instructions</th><td><strong>Settings → Personalization → Custom Instructions</strong></td><td><strong>1,500 chars</strong> per box</td><td>500–1,200 chars (<a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">generator</a>)</td></tr><tr><th scope=\"row\">Custom GPTs &amp; Projects</th><td>GPT Configure / Project → <strong>Instructions</strong></td><td><strong>8,000 chars</strong> + files</td><td>1,800–4,000 chars (put docs in files)</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td><code>~/.codex/AGENTS.md</code> + repo <code>AGENTS.md</code></td><td><strong>32 KiB</strong> combined</td><td>Under 2 KiB for personal global file</td></tr><tr><th scope=\"row\">Claude Personal Preferences</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Multi-paragraph field</td><td>500–1,200 chars (6–10 bullets)</td></tr><tr><th scope=\"row\">Claude Projects &amp; Code</th><td>Project Instructions · <code>CLAUDE.md</code> · <code>output-styles/</code></td><td>Shared session context</td><td>600–2,000 chars</td></tr><tr><th scope=\"row\">Perplexity Spaces</th><td>Space → Settings → <strong>Custom Instructions</strong></td><td><strong>4,000 chars</strong></td><td>600–1,800 chars</td></tr><tr><th scope=\"row\">Meta Muse</th><td>Identity → <code>Soul.md</code></td><td>Editable Markdown file</td><td>500–1,500 chars</td></tr><tr><th scope=\"row\">Google Gemini</th><td><strong>Saved info</strong>, <strong>Gems</strong>, or <code>GEMINI.md</code></td><td>Short items / long Gems</td><td>1–2 lines in Saved info; 600–1,500 in Gems</td></tr><tr><th scope=\"row\">xAI Grok &amp; Grok Bot</th><td>Settings → Customize Grok · Bot <strong>Description</strong></td><td>Compact settings box</td><td>500–1,200 chars</td></tr><tr><th scope=\"row\">Cursor &amp; Copilot</th><td><code>.cursor/rules/*.mdc</code> · <code>.github/copilot-instructions.md</code></td><td>Local repo Markdown</td><td>600–1,800 chars per rule file</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Platform &amp; surface</th><th scope=\"col\">Where to find it</th><th scope=\"col\">Hard cap</th><th scope=\"col\">Recommended size</th></tr></thead><tbody><tr><th scope=\"row\">ChatGPT Custom Instructions</th><td><strong>Settings → Personalization → Custom Instructions</strong></td><td>1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education</td><td>500–1,200 chars (<a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">generator</a>)</td></tr><tr><th scope=\"row\">Custom GPTs &amp; Projects</th><td>GPT Configure / Project → <strong>Instructions</strong></td><td><strong>8,000 chars</strong> + files</td><td>1,800–4,000 chars (put docs in files)</td></tr><tr><th scope=\"row\">OpenAI Codex</th><td><code>~/.codex/AGENTS.md</code> + repo <code>AGENTS.md</code></td><td><strong>32 KiB</strong> combined</td><td>Under 2 KiB for personal global file</td></tr><tr><th scope=\"row\">Claude Personal Preferences</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Multi-paragraph field</td><td>500–1,200 chars (6–10 bullets)</td></tr><tr><th scope=\"row\">Claude Projects &amp; Code</th><td>Project Instructions · <code>CLAUDE.md</code> · <code>output-styles/</code></td><td>Shared session context</td><td>600–2,000 chars</td></tr><tr><th scope=\"row\">Perplexity Spaces</th><td>Space → Settings → <strong>Custom Instructions</strong></td><td><strong>4,000 chars</strong></td><td>600–1,800 chars</td></tr><tr><th scope=\"row\">Meta Muse</th><td>Identity → <code>Soul.md</code></td><td>Editable Markdown file</td><td>500–1,500 chars</td></tr><tr><th scope=\"row\">Google Gemini</th><td><strong>Saved info</strong>, <strong>Gems</strong>, or <code>GEMINI.md</code></td><td>Short items / long Gems</td><td>1–2 lines in Saved info; 600–1,500 in Gems</td></tr><tr><th scope=\"row\">xAI Grok &amp; Grok Bot</th><td>Settings → Customize Grok · Bot <strong>Description</strong></td><td>Compact settings box</td><td>500–1,200 chars</td></tr><tr><th scope=\"row\">Cursor &amp; Copilot</th><td><code>.cursor/rules/*.mdc</code> · <code>.github/copilot-instructions.md</code></td><td>Local repo Markdown</td><td>600–1,800 chars per rule file</td></tr></tbody></table></div>"
     },
     {
       "id": "universal-580-char-template",
       "h2": "Universal 580-character template (fits every account box).",
-      "html": "<p>This block fits easily inside ChatGPT’s 1,500-character limit, Claude Personal Preferences, Meta Muse <code>Soul.md</code>, and under 2% of Codex’s 32 KiB budget:</p><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Match length to complexity; keep routine replies under 150 words.\n- Use plain prose by default. Add lists or tables only when comparing 3+ items.\n- Skip throat-clearing openers, flattery, and \"let me know if you need anything else\" closers.\n- Push back directly when an assumption in my prompt is mistaken, and state why.\n- Separate verified facts from inferences and flag uncertainty in one line.</div><p>Tailor this for your workflow in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a> or check drafts for bloat in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
+      "html": "<p>This block fits easily inside ChatGPT’s Free and Go limit, Claude Personal Preferences, Meta Muse <code>Soul.md</code>, and under 2% of Codex’s 32 KiB budget:</p><div class=\"guide-snippet\" data-tuning-prompt>## Communication preferences\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Match length to complexity; keep routine replies under 150 words.\n- Use plain prose by default. Add lists or tables only when comparing 3+ items.\n- Skip throat-clearing openers, flattery, and \"let me know if you need anything else\" closers.\n- Push back directly when an assumption in my prompt is mistaken, and state why.\n- Separate verified facts from inferences and flag uncertainty in one line.</div><p>Tailor this for your workflow in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a> or check drafts for bloat in the <a href=\"/tools/instruction-checker\">Instruction Checker</a>.</p>"
     },
     {
       "id": "custom-gpt-8000-char-template",
@@ -34,7 +34,7 @@
   "faq": [
     {
       "q": "What is the character limit for ChatGPT Custom Instructions in 2026?",
-      "a": "OpenAI caps each Custom Instructions box at 1,500 characters under Settings → Personalization → Custom Instructions."
+      "a": "Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000."
     },
     {
       "q": "What is the character limit for Custom GPTs and ChatGPT Projects?",
@@ -61,8 +61,8 @@
   ],
   "sources": [
     {
-      "label": "OpenAI Help Center: Custom Instructions for ChatGPT",
-      "href": "https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt"
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
     },
     {
       "label": "ChatGPT & Codex Docs: AGENTS.md configuration",

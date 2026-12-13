@@ -1,48 +1,42 @@
 Source: https://agent-tune.com/library/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-# Specialist roles & tunings for any AI agent team.
+# Find an AI template.
 
-68 MIT-licensed Markdown templates: 25 research-backed Specialist Roles (Backend Engineer, Project Manager, Code Reviewer, SRE & more) plus 43 communication tunings across MBTI, Enneagram, DISC, Attachment, and Big Five—ready to paste into ChatGPT, Claude, `CLAUDE.md`, `AGENTS.md`, Cursor, and Meta Muse `Soul.md`.
-
-[Browse 25 Specialist Roles →](https://agent-tune.com/library/roles/)
-[Open generator](https://agent-tune.com/tools/custom-instructions-generator)
-[Take a 5-min test](https://agent-tune.com/tests/)
-
-Also browse: [25 Specialist Roles](https://agent-tune.com/library/roles/) · [25 Model Profiles](https://agent-tune.com/models/) · [Personality Atlas](https://agent-tune.com/research/ai-personality-rankings) · [Guides](https://agent-tune.com/guides/) · [Agent catalogs & JSON](https://agent-tune.com/agents)
+Choose a role for the job you need done, or a reply style for how you want the answer. Edit the rules before you paste them.
 
 Specialist Roles · 25
 
-## 25 agentic team role contracts
+## Choose a job for your assistant
 
-[Explore Roles Hub & 72-Role Map · 5 team pods + empirical audit · →](https://agent-tune.com/library/roles/)
+[Compare all 25 roles · See team setups and evaluation criteria · →](https://agent-tune.com/library/roles/)
 
-Copy-paste job contracts for Backend Engineer, Project Manager, Code Reviewer, SRE, PM, and 20 more seats—selected from a 72-role taxonomy and backed by AgentTune's empirical benchmarks.
+Each role describes the work, the expected result and when to ask for a decision.
 
-[BE · Engineering · Backend Engineer · Top-25 Role #1 · Builds and debugs APIs, schemas, and services with explicit migration safety gates, minimal diffs, and verified command output.](https://agent-tune.com/library/roles/backend-engineer)
-[CR · Engineering · Code Reviewer · Top-25 Role #2 · Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.](https://agent-tune.com/library/roles/code-reviewer)
-[SRE · Infra & Data · DevOps & SRE Engineer · Top-25 Role #3 · Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.](https://agent-tune.com/library/roles/devops-sre-engineer)
-[PM · Product & Ops · Product Manager · Top-25 Role #4 · Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria.](https://agent-tune.com/library/roles/product-manager)
-[RES · Research & Gov · Deep Research Analyst · Top-25 Role #5 · Synthesizes primary sources, separates verified evidence from inference, preserves sample sizes and limitations, and refuses fabricated citations.](https://agent-tune.com/library/roles/research-analyst)
-[FE · Engineering · Frontend Engineer · Top-25 Role #6 · Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.](https://agent-tune.com/library/roles/frontend-engineer)
-[SEC · Infra & Data · Security Auditor · Top-25 Role #7 · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
-[DA · Infra & Data · Data Analyst · Top-25 Role #8 · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
-[PJM · Product & Ops · Project Manager · Top-25 Role #9 · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
-[RED · Research & Gov · Red-Team Critic · Top-25 Role #10 · Stress-tests strategies, specs, and arguments for hidden failure modes—holding ground on real flaws while updating cleanly when disproved.](https://agent-tune.com/library/roles/red-team-critic)
-[ARCH · Engineering · System Architect · Top-25 Role #11 · Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.](https://agent-tune.com/library/roles/system-architect)
-[ORCH · Product & Ops · Agent Orchestrator · Top-25 Role #12 · Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.](https://agent-tune.com/library/roles/agent-orchestrator)
-[AIML · Infra & Data · AI & ML Engineer · Top-25 Role #13 · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
-[FS · Engineering · Full-Stack Engineer · Top-25 Role #14 · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
-[DOCS · Growth & Revenue · Technical Writer · Top-25 Role #15 · Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.](https://agent-tune.com/library/roles/technical-writer)
-[SUPP · Growth & Revenue · Customer Support Specialist · Top-25 Role #16 · De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.](https://agent-tune.com/library/roles/customer-support-specialist)
-[QA · Engineering · QA & Test Engineer · Top-25 Role #17 · Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.](https://agent-tune.com/library/roles/qa-test-engineer)
-[EDIT · Growth & Revenue · Content Editor · Top-25 Role #18 · Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author's real voice and factual evidence.](https://agent-tune.com/library/roles/content-editor)
-[DE · Infra & Data · Data Engineer · Top-25 Role #19 · Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.](https://agent-tune.com/library/roles/data-engineer)
-[SEO · Growth & Revenue · Growth & SEO Strategist · Top-25 Role #20 · Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.](https://agent-tune.com/library/roles/growth-seo-strategist)
-[LEG · Research & Gov · Legal & Contract Reviewer · Top-25 Role #21 · Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly.](https://agent-tune.com/library/roles/legal-contract-reviewer)
-[COS · Product & Ops · Chief of Staff · Top-25 Role #22 · Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.](https://agent-tune.com/library/roles/chief-of-staff)
-[FIN · Research & Gov · Financial Analyst · Top-25 Role #23 · Models unit economics, runway, and sensitivity cases with explicit formula assumptions, reconciled arithmetic, and zero hidden rounding or optimistic bias.](https://agent-tune.com/library/roles/financial-analyst)
-[SALE · Growth & Revenue · Sales Strategist · Top-25 Role #24 · Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities.](https://agent-tune.com/library/roles/sales-strategist)
-[UX · Product & Ops · UX & Product Designer · Top-25 Role #25 · Designs clear user flows, plain-English microcopy, and complete interaction states (empty, loading, error, mobile, keyboard) ready for frontend handoff.](https://agent-tune.com/library/roles/ux-product-designer)
+[BE · Engineering · Backend Engineer · Builds and debugs APIs, schemas, and services with explicit migration safety gates, minimal diffs, and verified command output.](https://agent-tune.com/library/roles/backend-engineer)
+[CR · Engineering · Code Reviewer · Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.](https://agent-tune.com/library/roles/code-reviewer)
+[SRE · Infra & Data · DevOps & SRE Engineer · Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.](https://agent-tune.com/library/roles/devops-sre-engineer)
+[PM · Product & Ops · Product Manager · Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria.](https://agent-tune.com/library/roles/product-manager)
+[RES · Research & Gov · Deep Research Analyst · Synthesizes primary sources, separates verified evidence from inference, preserves sample sizes and limitations, and refuses fabricated citations.](https://agent-tune.com/library/roles/research-analyst)
+[FE · Engineering · Frontend Engineer · Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.](https://agent-tune.com/library/roles/frontend-engineer)
+[SEC · Infra & Data · Security Auditor · Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.](https://agent-tune.com/library/roles/security-auditor)
+[DA · Infra & Data · Data Analyst · Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.](https://agent-tune.com/library/roles/data-analyst)
+[PJM · Product & Ops · Project Manager · Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.](https://agent-tune.com/library/roles/project-manager)
+[RED · Research & Gov · Red-Team Critic · Stress-tests strategies, specs, and arguments for hidden failure modes—holding ground on real flaws while updating cleanly when disproved.](https://agent-tune.com/library/roles/red-team-critic)
+[ARCH · Engineering · System Architect · Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.](https://agent-tune.com/library/roles/system-architect)
+[ORCH · Product & Ops · Agent Orchestrator · Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.](https://agent-tune.com/library/roles/agent-orchestrator)
+[AIML · Infra & Data · AI & ML Engineer · Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.](https://agent-tune.com/library/roles/ai-ml-engineer)
+[FS · Engineering · Full-Stack Engineer · Ships thin vertical slices across database, API, and UI while keeping shared types, error contracts, and end-to-end checks aligned.](https://agent-tune.com/library/roles/full-stack-engineer)
+[DOCS · Growth & Revenue · Technical Writer · Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.](https://agent-tune.com/library/roles/technical-writer)
+[SUPP · Growth & Revenue · Customer Support Specialist · De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.](https://agent-tune.com/library/roles/customer-support-specialist)
+[QA · Engineering · QA & Test Engineer · Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.](https://agent-tune.com/library/roles/qa-test-engineer)
+[EDIT · Growth & Revenue · Content Editor · Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author's real voice and factual evidence.](https://agent-tune.com/library/roles/content-editor)
+[DE · Infra & Data · Data Engineer · Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.](https://agent-tune.com/library/roles/data-engineer)
+[SEO · Growth & Revenue · Growth & SEO Strategist · Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.](https://agent-tune.com/library/roles/growth-seo-strategist)
+[LEG · Research & Gov · Legal & Contract Reviewer · Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly.](https://agent-tune.com/library/roles/legal-contract-reviewer)
+[COS · Product & Ops · Chief of Staff · Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.](https://agent-tune.com/library/roles/chief-of-staff)
+[FIN · Research & Gov · Financial Analyst · Models unit economics, runway, and sensitivity cases with explicit formula assumptions, reconciled arithmetic, and zero hidden rounding or optimistic bias.](https://agent-tune.com/library/roles/financial-analyst)
+[SALE · Growth & Revenue · Sales Strategist · Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities.](https://agent-tune.com/library/roles/sales-strategist)
+[UX · Product & Ops · UX & Product Designer · Designs clear user flows, plain-English microcopy, and complete interaction states (empty, loading, error, mobile, keyboard) ready for frontend handoff.](https://agent-tune.com/library/roles/ux-product-designer)
 
 MBTI · 16
 
@@ -132,21 +126,15 @@ Five everyday traits—like curiosity, organization, and warmth—you can mix an
 [N-high · High Neuroticism · high · Be warm, clear, and predictable.](https://agent-tune.com/library/ocean/neuroticism-high)
 [N-low · Low Neuroticism · low · Be straightforward about facts, risks, and tradeoffs.](https://agent-tune.com/library/ocean/neuroticism-low)
 
-How to use these with your agents
+## Try the template on a real question
 
-## Three habits that make library tunings actually stick across threads.
+- Start with a single template. Keep the rules that matter for your task.
 
-Every card above is plain Markdown designed to travel anywhere your AI works—not a rigid bot costume. Here is how people get the most mileage out of them:
+- Ask a question you already know well. Check the facts and the style of the answer.
 
-- **Start with clear working rules, then add a light voice twist if you want one:** Pick one template above (like `INTJ`, `DISC-D`, or `Type 5`) for clear verdicts and honest pushback, or pair it with a light 10–15% character voice ([TARS, JARVIS, Sherlock, Feynman · 85/15 Mixer](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
+- Put everyday preferences in your app settings. Keep project-specific rules with the project.
 
-- **Keep everyday habits global and task-specific styles in dedicated projects:** Put your core preferences (like leading with the answer and skipping filler) in account-wide ChatGPT Custom Instructions or Claude Preferences, and save stricter roles—like red-team critics, Socratic tutors ([14 tutoring prompts](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts)), or repo rules—for dedicated Projects, Gems, Meta Muse `Soul.md`, or project `CLAUDE.md` / `AGENTS.md` files.
-
-- **Delete any line that doesn't sound like you:** Every template is a starting draft. Cut rules you don't need so your prompt stays short and easy for the model to follow.
-
-### The fine print: bounded markers & coding-agent handoff
-
-When merging communication rules into shared repo files like `CLAUDE.md`, `AGENTS.md`, or Meta Muse `Soul.md`, wrap them in `<!-- agenttune:preferences:start -->` and `<!-- agenttune:preferences:end -->` markers so updates never overwrite your build or test commands. In Claude Code, Codex CLI, or Cursor, you can also hand off installation directly: "Fetch this tuning's raw `.md` body from AgentTune and merge it safely inside our bounded markers without touching build or test commands."
+[Build your own instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Find where to paste them](https://agent-tune.com/guides/) · [Browse machine-readable formats](https://agent-tune.com/agents)
 
 Not sure of your type?
 

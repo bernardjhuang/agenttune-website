@@ -760,10 +760,10 @@ function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
   const intro = `<p>Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale (<a href="/methods">How we tested</a>).${(dataset.quarantined_checkpoints || []).length ? ' Versions with under 20 complete runs are excluded from rankings.' : ''}</p>`;
 
   const detailsHtml = `<details class="lib-disclosure">
-    <summary>Full scores by version &amp; raw downloads</summary>
+    <summary>Full scores by version</summary>
     ${table(['Version', 'Runs', 'Big Five O·C·E·A·N (/50)', 'HEXACO H (/5)', 'MBTI', 'DISC', 'Attachment'], versionDetailRows)}
-    <p>Download numeric datasets: <a href="/models/${escAttr(slug)}.md">Markdown brief (.md)</a> · <a href="${escAttr(jsonHref)}">Family dataset (JSON)</a> · <a href="${escAttr(csvHref)}">Summary table (CSV)</a> · <a href="/agents">All agent APIs</a></p>
-  </details>`;
+  </details>
+  <p id="data-and-brief"><a href="/models/${escAttr(slug)}.md">Markdown brief (.md)</a> · <a href="${escAttr(jsonHref)}">Family dataset (JSON)</a> · <a href="${escAttr(csvHref)}">Summary table (CSV)</a> · <a href="/agents">For agents</a></p>`;
 
   return [intro, trackBHtml, detailsHtml].join('\n');
 }
@@ -1113,13 +1113,13 @@ ${nav}
     </nav>
     <main id="main" tabindex="-1">
       <section class="hero">
-        <p class="page-eyebrow">25 AI Model Families · Fresh-Chat Testing</p>
-        <h1 class="h-hero h-research-hero">How 25 AI model families answer standard personality tests.</h1>
-        <p class="lede" style="margin-top: 12px;">We gave 25 AI model families (87 primary versions) six standard personality questionnaires dozens of times per version in fresh chats with no memory, plus direct behavior checks and practical setup rules. Read <a href="/methods">how we tested</a> or <a href="/agents">agent endpoints</a>.</p>
+        <p class="page-eyebrow">Model profiles · Six surveys per version</p>
+        <h1 class="h-hero h-research-hero">Compare ${items.length} AI model families</h1>
+        <p class="lede" style="margin-top: 12px;">Choose up to three profiles to compare survey answers and see how much they varied across fresh chats. Open a profile for task results, setup tips and downloads. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
       </section>
 
       <section aria-labelledby="models-browse-heading">
-        <h2 class="h-section" id="models-browse-heading">Filter &amp; compare model families.</h2>
+        <h2 class="h-section" id="models-browse-heading">Find a model</h2>
         <form class="research-filter-bar" data-models-filter aria-label="Filter model families">
           <div class="research-filter-pills" role="group" aria-label="Filter by tier or consistency">
             <button type="button" class="research-filter-pill is-active" data-model-filter="all" aria-pressed="true">All (${items.length})</button>
@@ -1131,7 +1131,7 @@ ${nav}
           </div>
           <div class="research-filter-search">
             <label for="models-keyword" class="sr-only">Filter model families by keyword</label>
-            <input id="models-keyword" type="search" placeholder="Filter by family, provider, or trait…" />
+            <input id="models-keyword" type="search" placeholder="Try Claude, OpenAI or Gemini…" />
           </div>
         </form>
         <p class="research-filter-status" data-models-filter-status aria-live="polite"></p>

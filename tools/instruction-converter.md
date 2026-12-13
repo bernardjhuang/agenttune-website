@@ -24,6 +24,8 @@ Markdown only. Up to 100,000 characters. Existing content outside the AgentTune 
 
 Convert and preview
 
+Try an example
+
 ## Review your output
 
 Editable output
@@ -44,13 +46,13 @@ Clear this tool’s text and history
 
 ## Example
 
-Merging into an existing CLAUDE.md keeps your test and lint commands intact and adds your communication rules in a separate labeled section.
+Try the example. The original file keeps its test command, and two rules about reporting results appear in a marked section below it.
 
-## Questions
+## Questions and limits
 
 ### Is conversion the same as guaranteed compatibility?
 
-No. The converter wraps your rules in the right file structure or JSON field and checks character limits, but each AI product applies instructions differently.
+No. Choose plain text, a Markdown merge or an API instructions field. Check length limits and any file-specific settings in the target app.
 
 ### How does merging work?
 
@@ -60,7 +62,7 @@ The converter appends or updates a fenced agenttune:preferences block while keep
 
 [CLAUDE.md vs AGENTS.md vs .cursorrules & Windsurf matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
 
@@ -68,7 +70,7 @@ The converter appends or updates a fenced agenttune:preferences block while keep
 
 | Destination | Path or settings field | Limit |
 | --- | --- | --- |
-| ChatGPT Custom Instructions | Settings → Personalization → Custom Instructions | 1,500 chars per box |
-| Claude Preferences | Settings → Profile → Personal preferences | No hard 1,500-char box cap; keep ≤ 1,200 chars |
+| ChatGPT Custom Instructions | Settings → Personalization → Custom Instructions | [1,500 for Free and Go, 5,000 on eligible plans](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) |
+| Claude Preferences | Settings → Profile → Personal preferences | Keep everyday preferences brief. Move project details to the project. |
 | OpenAI Codex | `AGENTS.md` / `~/.codex/AGENTS.md` | 32 KiB combined (`project_doc_max_bytes`) |
 | Claude Code / Cursor | `~/.claude/CLAUDE.md`, `.cursor/rules/*.mdc` | Bounded Markdown block with optional frontmatter |

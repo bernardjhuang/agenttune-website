@@ -1,15 +1,20 @@
 {
   "slug": "chatgpt-custom-instructions-by-personality-type",
   "published": "2026-09-25",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)",
-  "description": "Copy-paste ChatGPT Custom Instructions for all 16 MBTI types (INTJ to ESFP), each sized under the 1,500-character limit and ready to edit.",
+  "description": "Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.",
   "pill": "Guide · ChatGPT",
   "h1": "ChatGPT custom instructions for every MBTI personality type.",
-  "dek": "Sixteen paste-ready blocks well under 1,500 characters—pick your type, paste into Box 2, and cut anything that doesn't fit.",
-  "lede": "Find your MBTI block below, trim any line that doesn't sound like you, and paste it into <strong>Settings → Personalization → Custom Instructions</strong> (Box 2: <em>How would you like ChatGPT to respond?</em>). Not sure of your type? Take our <a href=\"/tests/mbti\">free 5-minute MBTI test</a> or use the <a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">Custom Instructions Generator</a>.",
-  "answer": "Open ChatGPT Settings → Personalization → Custom Instructions and paste your MBTI block into Box 2 ('How would you like ChatGPT to respond?'). Every block below (INTJ to ESFP) fits comfortably under 1,500 characters.",
+  "dek": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
+  "lede": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
+  "answer": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
   "sections": [
+    {
+      "id": "jump-to-your-mbti-type",
+      "h2": "Jump to your MBTI type",
+      "html": "<p class=\"guide-type-links\"><a href=\"#intj\">INTJ</a> <a href=\"#intp\">INTP</a> <a href=\"#entj\">ENTJ</a> <a href=\"#entp\">ENTP</a> <a href=\"#infj\">INFJ</a> <a href=\"#infp\">INFP</a> <a href=\"#enfj\">ENFJ</a> <a href=\"#enfp\">ENFP</a> <a href=\"#istj\">ISTJ</a> <a href=\"#isfj\">ISFJ</a> <a href=\"#estj\">ESTJ</a> <a href=\"#esfj\">ESFJ</a> <a href=\"#istp\">ISTP</a> <a href=\"#isfp\">ISFP</a> <a href=\"#estp\">ESTP</a> <a href=\"#esfp\">ESFP</a></p>"
+    },
     {
       "id": "analysts-nt",
       "h2": "Analysts: INTJ, INTP, ENTJ, ENTP.",
@@ -39,15 +44,15 @@
   "faq": [
     {
       "q": "Do these blocks fit ChatGPT's character limit?",
-      "a": "Yes—every block is well under ChatGPT's 1,500-character limit per box, leaving plenty of room for your own edits."
+      "a": "Yes. Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000."
     },
     {
       "q": "Which field do I paste the block into?",
-      "a": "Paste it into Box 2 ('How would you like ChatGPT to respond?'). Keep Box 1 ('What would you like ChatGPT to know about you?') to 1–2 lines about your role."
+      "a": "In the Custom Instructions field, write a sentence about your role and add the response rules you want."
     },
     {
       "q": "Will this change conversations I already have?",
-      "a": "No. Custom Instructions apply to new chats after you save—open a fresh chat to test the difference."
+      "a": "Your saved settings affect replies going forward. They do not rewrite messages already in your history."
     }
   ],
   "related": [
@@ -76,7 +81,13 @@
     },
     {
       "date": "2026-09-25",
-      "note": "First published with 16 MBTI Custom Instructions blocks under ChatGPT's 1,500-character limit."
+      "note": "First published with 16 MBTI Custom Instructions blocks under the Free and Go limit of 1,500 characters."
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
     }
   ]
 }

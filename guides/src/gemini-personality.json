@@ -1,22 +1,24 @@
 {
   "slug": "gemini-personality",
   "published": "2026-11-05",
-  "updated": "2026-12-03",
-  "title": "How to Change Gemini's Personality: Settings, Gems & Prompts",
-  "description": "Step-by-step guide to changing Google Gemini's personality on mobile and web: Personal Intelligence, Custom Gems, copy-paste prompts, and GEMINI.md.",
-  "scripts": [
-    "/resources/tools/template-gallery.js"
-  ],
-  "pill": "Guide · Google Gemini",
-  "h1": "How to change Google Gemini’s personality.",
-  "dek": "Set up Instructions for Gemini (Saved Info), Custom Gems, Gemini Live voices, or GEMINI.md—with copy-paste prompts and starter downloads.",
-  "lede": "<strong>Yes—you can change Google Gemini’s personality</strong> on web, iOS, and Android. Google gives you three places to set rules: account-wide <strong>Instructions for Gemini</strong> under Personal Intelligence (formerly <em>Saved info</em>), task-specific <strong>Custom Gems</strong>, and <code>GEMINI.md</code> for Gemini CLI. (Automatic Google Search AI Overviews ignore these—use a Search Brief Gem instead.)",
-  "answer": "Open Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) on gemini.google.com or the Gemini app for account-wide rules, or Explore Gems → New Gem for a dedicated persona. To change spoken voices, open Settings → Gemini's voice.",
+  "updated": "2026-12-12",
+  "title": "How to Change Gemini’s Personality with Rules and Skills",
+  "description": "Set everyday reply preferences in Instructions for Gemini, create a reusable skill or Gem, and keep coding rules in GEMINI.md.",
+  "pill": "Google Gemini",
+  "h1": "How to change Gemini’s personality",
+  "dek": "Set everyday reply preferences in Instructions for Gemini, create a reusable skill or Gem, and keep coding rules in GEMINI.md.",
+  "lede": "For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.",
+  "answer": "For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.",
   "sections": [
     {
       "id": "gemini-tap-paths-and-starter-prompt",
-      "h2": "Where to change Gemini's personality (web, mobile & CLI).",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Surface</th><th scope=\"col\">Menu path or file</th><th scope=\"col\">What it controls</th></tr></thead><tbody><tr><th scope=\"row\">Account-wide tone</th><td><strong>Settings &amp; help → Personal Intelligence → Instructions for Gemini</strong> (older: <em>Saved info</em>)</td><td>Global rules across normal chats on personal Google Accounts (18+)</td></tr><tr><th scope=\"row\">Custom persona (Gems)</th><td><strong>Explore Gems → New Gem → Instructions</strong></td><td>Dedicated role or voice active only inside that Gem</td></tr><tr><th scope=\"row\">Spoken voice (Live)</th><td><strong>Profile → Settings → Gemini’s voice</strong></td><td>App-wide voice &amp; Listen playback (<a href=\"/guides/gemini-live-voices-personal-intelligence\">voice list &amp; sync fix →</a>)</td></tr><tr><th scope=\"row\">Gemini CLI &amp; Code Assist</th><td><code>~/.gemini/GEMINI.md</code> (personal) · repo <code>GEMINI.md</code> (team)</td><td>Terminal and IDE coding preferences</td></tr><tr><th scope=\"row\">API / AI Studio</th><td><code>system_instruction</code> request field</td><td>Per-request system prompt</td></tr></tbody></table></div><p>Paste this starter into <strong>Instructions for Gemini</strong>, a custom Gem, or <code>~/.gemini/GEMINI.md</code> (or customize it in our <a href=\"/tools/custom-instructions-generator#target=gemini-gems\">Custom Instructions Generator</a>):</p><div class=\"guide-snippet\" data-tuning-prompt>## How to communicate with me\n\n- Lead with the direct answer or recommendation in the first sentence.\n- Use plain prose by default. Add bullet lists or tables only when comparing three or more items.\n- Keep routine replies under 150 words unless I ask for a deep dive or complete draft.\n- Skip conversational openers, praise for the prompt, and generic closing offers.\n- Point out flawed assumptions or missing constraints before executing a plan.</div>"
+      "h2": "Try an everyday preference",
+      "html": "<p>For direct answers, save a short instruction.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Start with the answer, then give one example.</div><p>Try it in a new chat. To change one kind of task, such as editing, use a skill or a Gem instead.</p>"
+    },
+    {
+      "id": "skills-and-gems",
+      "h2": "Create an editor or tutor",
+      "html": "<p>Google is <a href=\"https://support.google.com/gemini/answer/18560919\">moving Gems to skills</a> for personal accounts starting in November 2026, with work and school accounts to follow in 2027. Check which controls your account shows on the web.</p><ul><li><strong>Skills:</strong> Choose Customize → Skills → Create → Create manually. If Customize is missing, look under More. Add a name, description and instructions. Skills are rolling out to adults with personal accounts.</li><li><strong>Gems:</strong> If your account still has Gems, open Settings → Gems → New Gem. Name it, enter instructions and save.</li></ul><p>For example, try this editing instruction.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">Keep my tone. Return a revised draft and flag any new factual claims.</div>"
     },
     {
       "id": "gemini-quick-pick-starters",
@@ -25,8 +27,8 @@
     },
     {
       "id": "saved-info-vs-gems-vs-gemini-md",
-      "h2": "Which layer to use: Saved Info vs. Gems vs. GEMINI.md.",
-      "html": "<ul><li><strong>Instructions for Gemini (everyday baseline):</strong> Save universal preferences like answer-first order, plain prose, and honest pushback. Keep <strong>Memory</strong> on only if you want Gemini to learn facts across chats automatically.</li><li><strong>Custom Gems (specialist roles):</strong> Use a Gem for a distinct voice or task (PR reviewer, tutor, editor) so it doesn't leak into everyday lookups.</li><li><strong>Google Search AI Overviews:</strong> Search Overviews ignore Gemini Saved Info—see our <a href=\"/guides/google-ai-overview-gemini-tone-settings\">AI Overview tone guide</a> for workarounds.</li><li><strong><code>GEMINI.md</code> (terminal &amp; IDE):</strong> Put personal style in <code>~/.gemini/GEMINI.md</code> and project commands in the repo root <code>GEMINI.md</code> (<a href=\"/guides/ai-coding-agent-rules-files-matrix\">compare all 7 coding agent files →</a>).</li></ul>"
+      "h2": "Everyday chats, Gemini Live and coding",
+      "html": "<p>Use Instructions for Gemini for everyday habits and a skill or Gem for repeatable tasks. Keep separate coding preferences in <code>GEMINI.md</code>. To change the speaking voice, see <a href=\"/guides/gemini-live-voices-personal-intelligence\">Gemini Live settings</a>.</p>"
     },
     {
       "id": "gemini-default-personality-data",
@@ -36,16 +38,16 @@
   ],
   "faq": [
     {
-      "q": "Where are custom instructions in Google Gemini?",
-      "a": "Open Settings & help → Personal Intelligence → Instructions for Gemini (labeled Saved info on older builds) for global rules, or Explore Gems → New Gem for a dedicated persona."
+      "q": "Where are Gemini’s custom instructions?",
+      "a": "On the web, go to Settings → Personal Intelligence → Instructions for Gemini. Choose Add and submit your preference."
     },
     {
       "q": "What is GEMINI.md in Gemini CLI?",
       "a": "GEMINI.md is the Markdown rules file read by Gemini CLI and Code Assist. Put personal tone preferences in ~/.gemini/GEMINI.md and shared team rules in the repo root GEMINI.md."
     },
     {
-      "q": "Should I put my personality tuning in Instructions for Gemini or a Gem?",
-      "a": "Put universal preferences (answer-first order, plain prose, honest pushback) in Instructions for Gemini. Use a Custom Gem for specialist roles or character voices that should only run inside that Gem."
+      "q": "Where did my Gems go?",
+      "a": "Google is moving personal accounts to skills. Look for Customize in the Gemini web sidebar, then open Skills."
     },
     {
       "q": "What personality type does Gemini test as by default?",
@@ -53,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "note": "Updated the settings path and added the transition from Gems to skills."
+    },
     {
       "date": "2026-12-03",
       "note": "Simplified mobile/web menu paths, merged duplicate surface lists, and placed the starter prompt before the template table."
@@ -64,16 +70,20 @@
   ],
   "sources": [
     {
-      "label": "Google Gemini Help: Use Gems in Gemini Apps",
-      "href": "https://support.google.com/gemini/answer/15235603"
-    },
-    {
-      "label": "Google Gemini Help: Ask Gemini to remember things about you (Saved info)",
-      "href": "https://support.google.com/gemini/answer/15637730"
+      "label": "Gemini help",
+      "href": "https://support.google.com/gemini/answer/16598625?hl=en"
     },
     {
       "label": "AgentTune Research: What personality type is Gemini?",
       "href": "https://agent-tune.com/research/what-personality-type-is-gemini"
+    },
+    {
+      "label": "Google help on the transition from Gems to skills",
+      "href": "https://support.google.com/gemini/answer/18560919"
+    },
+    {
+      "label": "Google help on creating Gems",
+      "href": "https://support.google.com/gemini/answer/15146780?hl=en"
     }
   ],
   "related": [
@@ -93,6 +103,9 @@
       "href": "/guides/google-ai-overview-gemini-tone-settings"
     }
   ],
-  "promptModel": "any",
-  "promptDestination": "gemini-gems"
+  "focus": {
+    "accent": "Gemini’s personality",
+    "steps": "<p>On Android, open the menu and tap your profile picture, then <strong>Personal Intelligence → Instructions for Gemini</strong>.</p>",
+    "sourceLabel": "Gemini help"
+  }
 }

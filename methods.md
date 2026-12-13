@@ -4,15 +4,19 @@ Methodology & Uncertainty
 
 # How we test AI models and instructions.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 9, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
-**In short:** Every study runs in fresh chats with zero prior memory so earlier answers cannot bleed into the next trial. All raw data, survey keys, and judge scores live in open files linked from each page and [For Agents](https://agent-tune.com/agents).
+Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.
 
 ## Fresh chats, repeated trials, and quotas
 
-Every personality survey across our [25 model profiles](https://agent-tune.com/models/) ran through OpenRouter in isolated, single-turn calls (typically 100 fresh runs per survey per checkpoint). Eighty-seven checkpoints met our minimum sample threshold (`n ≥ 20` per scale); six sparse checkpoints with fewer complete runs are marked with a limited-data notice and excluded from headline rankings.
+For the [25 model profiles](https://agent-tune.com/models/), we ran six questionnaires in fresh chats through OpenRouter. A model version needed at least 20 complete runs per scale. We included 87 versions in the main comparisons. Six others have limited data and stay out of the rankings.
 
-Behavioral studies use fixed prompts, fixed grading rubrics, and temperature settings recorded in each study's JSON file. When comparing prompt styles, all conditions run against the same tasks on the same day so API updates cannot skew one arm against another.
+Run counts vary. For instance, [September’s Claude comparison](https://agent-tune.com/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026) used 100 runs per model. The November profiles use a different protocol. Keep those samples separate.
+
+In the [540-reply experiment](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.
+
+Reported results, simulations and fresh responses have different limitations. See the [archived collection notes](https://agent-tune.com/research#september-methods) for missing prompts and other gaps.
 
 ## Three ways we grade answers
 
@@ -24,17 +28,17 @@ Behavioral studies use fixed prompts, fixed grading rubrics, and temperature set
 
 ## What the personality scores actually mean
 
-Personality survey scores measure **what an AI says about itself under a blank prompt**—not human clinical traits or guaranteed coding performance. Five rules govern how we report every number:
+Use the same scale and collection method when comparing runs. Treat small differences cautiously.
 
-- **Big Five (IPIP-50):** Raw totals run from `10` to `50` per trait (midpoint `30`), not human population percentiles. One general helpfulness factor accounts for roughly `64%` of variance across models, so treat narrow trait differences cautiously.
+- **Big Five (IPIP-50).** Each trait ranges from 10 to 50, with a midpoint of 30. In one [analysis of 20 models](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit), one statistical component accounted for roughly 64% of differences across models. The analysis cannot identify the cause.
 
-- **Honesty-Humility & HEXACO:** Measured directly with the 24-item IPIP-HEXACO public-domain items on a `1.00` to `5.00` mean scale—never estimated from safety or refusal proxies.
+- **Honesty-Humility.** We average the relevant IPIP-HEXACO responses on a 1–5 scale. The score does not establish whether a particular answer is truthful.
 
-- **MBTI (OEJTS) & tie preservation:** Traditional quizzes break ties silently by flipping a coin toward letters like `INTJ`. We keep ties open and report exact tied counts alongside headline types.
+- **Four-letter types.** We mark a tied dimension with X. For example, IXTJ means intuition and sensing tied. Some older scoring rules chose a letter on ties, so we publish the original counts alongside the recalculation.
 
 - **Uncertainty & consistency bounds:** Because deterministic models repeat the same answer more often than high-variance open-weight models, headline tables show dispersion (95% confidence ranges and response variety) in the underlying CSVs and [model profiles](https://agent-tune.com/models/).
 
-- **Real-task checks:** Small `k/3` probe sets verify concrete behaviors (correctness, pushing back on errors, following length caps) directly, rather than inferring them from survey answers.
+- **Task checks.** A score of 3/3 means the model passed the three prompts we tried. Run a larger test on representative work before treating it as a reliable rate.
 
 ## Open data, licensing, and corrections
 

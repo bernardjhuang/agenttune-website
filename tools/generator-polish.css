@@ -1,0 +1,91 @@
+/* Custom instructions generator. Keep the hand-written draft separate from formatted exports. */
+.ci-wrap { width:100%; max-width:1160px; margin-inline:auto; padding:42px 20px 72px; }
+.ci-wrap [hidden] { display:none !important; }
+.ci-intro h1 { font:400 clamp(2.6rem,5.6vw,4.75rem)/1.06 var(--font-serif); color:var(--ink); letter-spacing:-.047em; margin:14px 0 12px; }
+.ci-intro em { color:var(--accent-text); font-weight:400; }
+.ci-intro p { font:400 1.12rem/1.48 var(--font-sans); margin:0; color:var(--muted); }
+.ci-intro .ci-eyebrow { font:500 .75rem/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.07em; color:var(--accent-text); }
+.ci-quick { display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:start; gap:6%; margin:30px 0; color:var(--ink); font:400 1rem/1.48 var(--font-sans); }
+.ci-quick :is(select,button,textarea) { font:inherit; color:inherit; min-width:0; }
+.ci-quick :is(button,select), .ci-text-link { cursor:pointer; }
+.ci-quick button, .ci-text-link { min-height:44px; font-weight:600; }
+.ci-quick button:disabled { color:var(--muted); opacity:.72; cursor:default; }
+.ci-quick :is(button,select,textarea):focus-visible, .ci-wrap summary:focus-visible, .ci-text-link:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.ci-quick-choices { min-width:0; }
+.ci-quick-choices label, .ci-quick legend { display:block; margin:0 0 9px; padding:0; font-weight:600; }
+.ci-quick textarea, .ci-quick select { width:100%; padding:11px 14px; background:#fffefa; border:1px solid #afa99e; border-radius:6px; display:block; }
+.ci-quick select { min-height:48px; margin-bottom:22px; }
+.ci-quick fieldset { border:0; padding:0; margin:0; min-width:0; }
+.ci-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.ci-choices button { border:1px solid var(--border); background:transparent; border-radius:6px; padding:11px; text-align:left; overflow-wrap:anywhere; }
+.ci-choices button:hover { border-color:var(--ink); }
+.ci-choices button[aria-pressed=true] { border-color:var(--accent); color:var(--accent-text); background:color-mix(in srgb,var(--accent) 7%,var(--bg)); box-shadow:inset 3px 0 var(--accent); }
+.ci-text-link, .ci-wrap .ci-text-link { text-decoration:underline; text-decoration-color:#aaa293; text-underline-offset:4px; padding:2px 0; border:none; border-radius:0; background:none; color:inherit; font:500 .935rem/1.35 var(--font-sans); }
+.ci-text-link:hover:not(:disabled) { color:var(--accent-text); text-decoration-color:currentColor; }
+.ci-quick-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.ci-quick-tools button[aria-pressed=true] { color:var(--accent-text); font-weight:600; }
+.ci-quick-jump { display:none; }
+.ci-sheet { background:#fffefa; border:1px solid var(--border); box-shadow:0 15px 24px -17px #392b1c2e; border-radius:12px; min-width:0; }
+.ci-sheet-inner { padding:24px; }
+.ci-sheet h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; font:400 1.8rem/1.15 var(--font-serif); letter-spacing:-.036em; margin:0; }
+.ci-sheet h2 svg { color:var(--accent); flex-shrink:0; }
+.ci-sheet textarea#quick-draft { box-sizing:border-box; padding:12px 14px; margin:14px 0 0; min-height:178px; max-height:50vh; line-height:1.48; resize:vertical; overflow:auto; scroll-margin-top:140px; }
+.ci-draft-meta, .ci-quick-actions, .ci-after-tools, .ci-advanced-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; justify-content:space-between; }
+.ci-draft-meta, .ci-quick .ci-note { margin:0; font-size:.91rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.ci-quick .ci-note:empty { margin:0; }
+.ci-quick .ci-note:not(:empty) { margin-top:10px; }
+.ci-quick-actions { justify-content:flex-start; margin-top:6px; }
+.ci-quick .ci-copy { background:var(--accent); color:#fff; border:0; padding:10px 17px; min-height:48px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.ci-quick .ci-copy:hover:not(:disabled) { background:var(--accent-text); }
+.ci-quick .ci-copy:disabled { color:white; }
+.ci-quick #quick-advice { color:var(--accent-text); }
+.ci-install { border-top:1px solid var(--border-soft); border-radius:0 0 12px 12px; background:color-mix(in srgb,var(--well) 60%,#fffefa); margin:0; padding:15px 24px; font-size:.93rem; color:var(--muted); }
+.ci-install a, .ci-after-tools a, .ci-advanced-links a, .ci-output-link { color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; }
+.ci-more { border-block:1px solid var(--border); margin-top:28px; }
+.ci-more > summary { min-height:48px; padding:18px 0; font:600 1rem/1.5 var(--font-sans); cursor:pointer; }
+.ci-more > summary span { font-size:.935rem; font-weight:400; color:var(--muted); margin-left:12px; }
+.ci-more[open] { padding-bottom:30px; }
+.ci-more .ci-note, .ci-more .ci-toggle-help, .ci-more .ci-applied { font-size:.91rem; }
+.ci-more .ci-folio, .ci-more .ci-arch-cat, .ci-more .ci-arch-count { color:var(--muted); }
+.ci-after-tools, .ci-advanced-links, .ci-output-link { font:500 .935rem/1.45 var(--font-sans); margin:10px 0; }
+.ci-advanced-links a, .ci-output-link { display:inline-flex; min-height:44px; align-items:center; }
+.ci-more #advanced-start, .ci-more #advanced-output { scroll-margin-top:104px; }
+.ci-more .ci-preview { margin-top:26px; }
+.ci-more .ci-controls { padding:20px; }
+.ci-more .ci-mode { margin-top:8px; }
+.ci-more .prompt-picker :is(textarea,select) { font-size:1rem; }
+.ci-more .prompt-picker textarea.prompt-edit { max-height:55vh; overflow:auto; }
+/* The old generic meter uses unsubstantiated "optimal" thresholds. Retain counts and the actual export length. */
+.ci-more .prompt-budget-hint, .ci-more .prompt-budget-track { display:none; }
+@media(max-width:880px) {
+  .ci-wrap { max-width:680px; padding-top:28px; }
+  .ci-quick { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:20px; }
+  .ci-quick .ci-quick-jump { display:inline-flex; align-items:center; }
+  .ci-quick select { margin-bottom:15px; }
+  .ci-more > summary span { display:block; margin:4px 0 0 18px; }
+}
+@media(max-width:560px) {
+  .ci-wrap { padding:22px 0 48px; }
+  .ci-intro h1 { font-size:clamp(2.1rem,10vw,2.9rem); margin:11px 0 10px; }
+  .ci-intro p { font-size:1rem; }
+  .ci-intro .ci-eyebrow { font-size:.69rem; }
+  .ci-quick { margin:14px 0; gap:2px; }
+  .ci-quick legend, .ci-quick-choices label { margin-bottom:6px; }
+  .ci-choices { gap:6px; }
+  .ci-choices button { font-size:.94rem; padding:7px 8px; }
+  .ci-quick .ci-note, .ci-draft-meta, .ci-wrap .ci-text-link { font-size:.875rem; }
+  .ci-sheet-inner { padding:16px; }
+  .ci-sheet h2 { font-size:1.5rem; }
+  .ci-sheet textarea#quick-draft { min-height:146px; height:148px; margin-top:8px; }
+  .ci-quick-actions { gap:6px 12px; margin-top:0; }
+  .ci-quick .ci-copy { padding:10px 13px; font-size:.94rem; }
+  .ci-install { padding:14px 16px; font-size:.875rem; }
+  .ci-more .ci-controls { padding:15px 12px; }
+}
+/* The shared resize helper sets inline sizing for unbounded fields. Keep long drafts scrollable here. */
+.ci-sheet textarea#quick-draft, .ci-more .prompt-picker textarea.prompt-edit { overflow-y:auto !important; resize:vertical !important; }
+#quick-feedback { padding-top:10px; margin:15px 0 0; border:0; border-top:1px solid var(--border-soft); min-width:0; }
+#quick-feedback legend { font-size:.95rem; margin:0; padding:0 10px 0 0; }
+#quick-feedback button { border:1px solid var(--border); background:transparent; border-radius:6px; padding:6px 11px; margin:4px 3px 0 0; font-size:.9rem; }
+#quick-feedback button:is(:hover,[aria-pressed=true]) { background:var(--green); color:white; }
+.ci-more .prompt-actions .btn { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }

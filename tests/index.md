@@ -2,15 +2,15 @@ Source: https://agent-tune.com/tests/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 12 Free Interactive Tests · Scored Locally · No Email
 
-# Free AI & personality tests, scored locally.
+# What do you want from your AI?
 
-Start with a 1–3 minute AI-native quiz to match your style against [25 tested AI model families](https://agent-tune.com/models/) or generate a `Soul.md` / `CLAUDE.md`, or take one of six open personality tests with live AI comparison. Everything scores locally with no email or signup. Want to skip tests? [Pick preferences directly](https://agent-tune.com/tools/custom-instructions-generator) or open the [system guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality).
+Pick a short quiz for a practical setup, or take a longer survey to compare your answers with AI models. Scoring stays in your browser. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator).
 
-Part 1 · Fast AI & Setup Quizzes (1–3 Min · Free)
+Quick quizzes · 1 to 3 minutes
 
-## Match an AI model, draft rules, or test your prompt instincts.
+## Find your style or build a set of rules.
 
-[Model Matcher · 2 min · 10 items · Which AI Model Matches You? · Ranked against 25 AI model families · Match your communication vector against Claude, GPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4 & Mistral, plus copy-paste delta rules. · Find my AI model match →](https://agent-tune.com/tests/which-ai-matches-you)
+[Model Matcher · 2 min · 10 items · Which AI Model Matches You? · 24 matches from 25 tested model families · See the three closest matches and get rules you can use with your current assistant. · Find my AI model match →](https://agent-tune.com/tests/which-ai-matches-you)
 
 [A/B Reply Pairs · 3 min · 12 pairs · AI Communication Style · 6 axes · zero human typology labels · Pick between 12 side-by-side real AI replies to map answer order, pushback, autonomy, density, tone & framing with tie preservation. · Take A/B style quiz →](https://agent-tune.com/tests/ai-communication-style)
 

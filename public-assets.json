@@ -974,6 +974,8 @@
     "tools/enneagram-scoring-playground.html",
     "tools/how-to-work-with-me.html",
     "tools/index.html",
+    "tools/guide-polish.css",
+    "tools/generator-polish.css",
     "tools/instruction-checker.html",
     "tools/instruction-converter.html",
     "tools/instruction-test-bench.html",

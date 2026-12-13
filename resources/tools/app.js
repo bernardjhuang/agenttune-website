@@ -1,49 +1,210 @@
 (function(){'use strict';
-const C=window.AgentTuneTools,root=document.querySelector('[data-free-tool]');if(!root||!C)return;const kind=root.dataset.freeTool,$=id=>document.getElementById(id);let fileName='agenttune-preferences.md',memory=[],trials=[],activeTrial=null,soulHistory=[],lastCheck='';
+const C=window.AgentTuneTools,root=document.querySelector('[data-free-tool]');if(!root||!C)return;const kind=root.dataset.freeTool,$=id=>document.getElementById(id);let fileName='agenttune-preferences.md',memory=[],trials=[],activeTrial=null,lastCheck='';
 const node=(tag,txt,attrs={})=>{const el=document.createElement(tag);if(txt!==null)el.textContent=txt;for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;};
-function status(message,error=false){$('tool-status').textContent=message;$('tool-status').dataset.error=String(error);}
+function status(message,error=false){
+  const fromOutput = ['copy-output','download-output'].includes(document.activeElement?.id);
+  const field = fromOutput && $('soul-export-status') || $('tool-status');
+  field.textContent = message;
+  field.dataset.error = String(error);
+}
 function run(fn){try{fn();}catch(e){status(e.message,true);}}
-function output(value,name){$('tool-output').value=value;window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=value.length.toLocaleString()+' characters · edit before copying';}
+function output(value,name){$('tool-output').value=value;$('copy-output').disabled = $('download-output').disabled = !value.trim();window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=value.length.toLocaleString()+' characters · edit before copying';}
 function download(value,name,type='text/plain'){const url=URL.createObjectURL(new Blob([value],{type})),a=node('a',null,{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function copy(value){if(!value.trim())return status('Create or enter some output first.',true);try{await navigator.clipboard.writeText(value);status('Copied. Review the destination before pasting.');}catch{if($('tool-output')){$('tool-output').focus();$('tool-output').select();}status('Clipboard unavailable. Select the text and copy it manually.',true);}}
+async function copy(value,field=$('tool-output')){
+  if(!value.trim())return status('Create or enter some output first.',true);
+  try{
+    await navigator.clipboard.writeText(value);
+    if (kind==='soul' || kind==='preferences') window.atTrack?.('generator_copy');
+    status('Copied. Review the destination before pasting.');
+  } catch {
+    window.atTrack?.('copy_error');
+    if(field){field.focus();field.select();}
+    const message = 'Clipboard unavailable. Use your device’s Copy command on the selected text.';
+    status(message,true);
+    if (kind === 'soul') $('soul-export-status').textContent = message;
+  }
+}
 function lockBench(locked){for(const id of ['probe','task-prompt','criterion','model-version','tested-instructions'])if($(id))$(id).disabled=locked;}
 function bind(id,fn){if($(id))$(id).addEventListener('click',()=>run(fn));}
 function required(id,max=20000){const s=$(id).value;if(!s.trim())throw Error('Fill in '+($(id).labels?.[0]?.textContent||'the required text')+'.');if(s.length>max)throw Error('Use at most '+max.toLocaleString()+' characters.');return s;}
 function values(){return Object.fromEntries(['length','tone','format','challenge','questions','context'].map(k=>[k,$('pref-'+k).value]));}
 function destination(){return C.destinations.find(d=>d.id===$('destination').value);}
 if($('destination')){C.destinations.forEach(d=>$('destination').append(node('option',d.name,{value:d.id})));$('destination').addEventListener('change',()=>{$('destination-help').textContent=destination().help;status('Destination changed. Build again to update the output.');});$('destination-help').textContent=destination().help;}
-bind('copy-output',()=>copy($('tool-output').value));bind('download-output',()=>{if(!$('tool-output').value.trim())throw Error('Create or enter some output first.');download($('tool-output').value,fileName,fileName.endsWith('.json')?'application/json':'text/markdown');status('Download prepared.');});
-if($('tool-output'))$('tool-output').addEventListener('input',()=>{$('output-count').textContent=$('tool-output').value.length.toLocaleString()+' characters · edited';});
-bind('clear-tool',()=>{root.querySelectorAll('textarea,input[type=text],input[type=url],input[type=file]').forEach(el=>el.value='');if($('memory-rows'))$('memory-rows').replaceChildren();if($('findings'))$('findings').replaceChildren();if($('bench-review'))$('bench-review').hidden=true;if($('response-a'))$('response-a').textContent='';if($('response-b'))$('response-b').textContent='';if($('bench-verdict'))$('bench-verdict').textContent='';if($('report-preview'))$('report-preview').open=false;if($('bench-inputs'))$('bench-inputs').hidden=false;if($('soul-preview'))$('soul-preview').textContent='';if($('soul-backup'))$('soul-backup').disabled=true;if($('soul-undo'))$('soul-undo').disabled=true;if($('share-result'))$('share-result').hidden=true;if($('card-preview'))$('card-preview').textContent='Your card preview will appear here.';if($('share-confirm'))$('share-confirm').checked=false;root.querySelectorAll('[data-answer]').forEach(el=>el.value='');if($('score-bars'))$('score-bars').replaceChildren();if(kind==='card')history.replaceState(null,'',location.pathname);lockBench(false);memory=[];trials=[];activeTrial=null;soulHistory=[];lastCheck='';if($('output-count'))$('output-count').textContent='';status('Cleared this tool’s text and in-page history. Downloaded files and your clipboard are unchanged.');});
-root.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',async()=>{try{const file=input.files[0];if(!file)return;if(file.size>500000)throw Error('Choose a text, Markdown, or JSON file smaller than 500 KB.');if(!/\.(txt|md|json)$/i.test(file.name))throw Error('Supported files: .txt, .md and .json.');const target=$(input.dataset.target),content=await file.text();if(content.includes('\u0000'))throw Error('This file appears to be binary. Export it as text first.');if(content.length>target.maxLength)throw Error('The file exceeds this field’s '+target.maxLength.toLocaleString()+' character limit.');target.value=content;status('File loaded locally. Review it, then use the action below.');}catch(e){status(e.message,true);}finally{input.value='';}}));
+bind('copy-output',()=>copy($('tool-output').value));bind('download-output',()=>{if(!$('tool-output').value.trim())throw Error('Create or enter some output first.');download($('tool-output').value,fileName,fileName.endsWith('.json')?'application/json':'text/markdown');if (kind==='soul' || kind==='preferences') window.atTrack?.('template_download');status('Download prepared.');});
+if($('tool-output'))$('tool-output').addEventListener('input',()=>{
+  const field = $('tool-output');
+  $('output-count').textContent = field.value.length.toLocaleString()+' characters · edited';
+  if (kind !== 'soul') $('copy-output').disabled = $('download-output').disabled = !field.value.trim();
+});
+bind('clear-tool',()=>{root.querySelectorAll('textarea,input[type=text],input[type=url],input[type=file]').forEach(el=>el.value='');if($('memory-rows'))$('memory-rows').replaceChildren();if($('findings'))$('findings').replaceChildren();if($('bench-review'))$('bench-review').hidden=true;if($('response-a'))$('response-a').textContent='';if($('response-b'))$('response-b').textContent='';if($('bench-verdict'))$('bench-verdict').textContent='';if($('report-preview'))$('report-preview').open=false;if($('bench-inputs'))$('bench-inputs').hidden=false;if($('soul-preview'))$('soul-preview').textContent='';if($('soul-backup'))$('soul-backup').disabled=true;if($('soul-undo'))$('soul-undo').disabled=true;if($('share-result'))$('share-result').hidden=true;if($('card-preview'))$('card-preview').textContent='Your card preview will appear here.';if($('share-confirm'))$('share-confirm').checked=false;root.querySelectorAll('[data-answer]').forEach(el=>el.value='');if($('score-bars'))$('score-bars').replaceChildren();if(kind==='card')history.replaceState(null,'',location.pathname);lockBench(false);memory=[];trials=[];activeTrial=null;lastCheck='';if($('output-count')){$('output-count').textContent='';$('copy-output').disabled=$('download-output').disabled=true;}status('Cleared this tool’s text and in-page history. Downloaded files and your clipboard are unchanged.');});
+root.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',async()=>{try{const file=input.files[0];if(!file)return;if(file.size>500000)throw Error('Choose a text, Markdown, or JSON file smaller than 500 KB.');if(!/\.(txt|md|json)$/i.test(file.name))throw Error('Supported files: .txt, .md and .json.');const target=$(input.dataset.target),content=await file.text();if(content.includes('\u0000'))throw Error('This file appears to be binary. Export it as text first.');if(content.length>target.maxLength)throw Error('The file exceeds this field’s '+target.maxLength.toLocaleString()+' character limit.');if (target.value && !confirm('Replace the current text with this file?')) return;target.value=content;target.dispatchEvent(new Event('input',{bubbles:true}));window.ATTextareas?.resize(target);status('File loaded locally. Review it, then use the action below.');}catch(e){status(e.message,true);}finally{input.value='';}}));
 if(kind==='preferences'){bind('build-preferences',()=>{const d=destination();output(C.convert(C.preferences(values()),d.id),d.filename);status('Built from your selected preferences. Edit any wording that does not fit.');});}
 if(kind==='checker'){
 bind('check-instructions',()=>{lastCheck=required('source');const report=C.check(lastCheck);output(lastCheck,'reviewed-instructions.md');$('findings').replaceChildren();for(const f of report.findings){const li=node('li',null);if(f.code==='duplicate'){const label=node('label',null,{class:'tools-check'}),cb=node('input',null,{type:'checkbox','data-remove-line':String(f.line)});label.append(cb,document.createTextNode('Remove line '+f.line+': '+f.message));li.append(label);}else li.textContent=(f.line?'Line '+f.line+': ':'Across the text: ')+f.message;$('findings').append(li);}status(report.findings.length+' suggestion'+(report.findings.length===1?'':'s')+'. '+report.limitation);$('checker-summary').textContent=report.words+' words · '+report.characters+' characters';});
 bind('apply-fixes',()=>{if(!lastCheck)throw Error('Check your instructions first.');if($('source').value!==lastCheck)throw Error('The source changed. Check it again before applying removals.');if($('tool-output').value!==lastCheck)throw Error('Your output has manual edits. Copy it into the source and check again to preserve those changes.');const lines=[...root.querySelectorAll('[data-remove-line]:checked')].map(x=>Number(x.dataset.removeLine));if(!lines.length)throw Error('Select duplicate lines to remove. Other suggestions need a manual edit.');output(C.removeDuplicates(lastCheck,lines));status('Selected duplicate lines removed from the output. Your source is unchanged.');});
 bind('checker-example',()=>{$('source').value='Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.';status('Example loaded. Check it to see the specific rules.');});}
 if(kind==='soul'){
-const SOUL_PRESETS={
-'1-concise-assistant':'## How to work with me — concise assistant\n- Start with the answer, result, or recommendation.\n- For a simple request, aim for one short paragraph.\n- Skip praise, restating my question, and closing offers.\n- Keep existing safety, privacy, and approval boundaries in place.',
-'2-thinking-partner':'## How to work with me — thinking partner\n- Clarify the decision before committing to a plan.\n- Separate evidence, inference, and speculation clearly.\n- Name the strongest objection when it improves the choice.',
-'3-writing-editor':'## How to work with me — writing editor\n- Show the revised draft first, then list only the key edits.\n- Preserve my meaning and factual qualifiers; never invent numbers or testimonials.',
-'4-task-coordinator':'## How to work with me — task coordinator\n- Lead progress briefs with what is Done, Blocked, and Next.\n- Confirm exact details and wait for explicit sign-off before sending messages or spending money.',
-founder:'## How to work with me — founder\n- Bring the strongest objection to my plan before helping execute it.\n- State known costs and deadlines cleanly; mark missing numbers as unknown.',
-'software-developer':'## How to work with me — software developer\n- Lead with root cause, exact file path, and minimal diff.\n- Never claim tests pass unless verified after the final edit.',
-analyst:'## How to work with me — analyst\n- Show the calculation before the conclusion.\n- Report exact figures with units, dates, and small-sample caveats.'
-};
-bind('soul-template',()=>{$('addition').value='## Communication\n- Start with the answer, then explain what matters.\n- Use plain language and concise paragraphs.\n- Ask when a missing detail would change the result.\n- Explain uncertainty and challenge weak assumptions respectfully.\n- Follow my explicit requests and preserve relevant safety and privacy requirements.';status('Starter preferences loaded. Edit them to fit.');});
-if(location.search){const sp=new URLSearchParams(location.search),pk=sp.get('preset');if(pk){$('addition').value=SOUL_PRESETS[pk]||('## How to work with me — '+pk.replace(/-/g,' ')+'\n- Lead with the answer and concrete recommendation.\n- Separate verified facts from guesses.\n- Ask before taking irreversible actions.');status('Loaded preset template from guide. Paste your current Soul.md above (or leave blank) and click Preview merge.');}}
-bind('soul-merge',()=>{const before=$('source').value,next=C.merge(before,required('addition'));soulHistory.push(before);if(soulHistory.length>20)soulHistory.shift();output(next,'Soul.md');$('soul-preview').textContent=(before.includes('<!-- agenttune:preferences:start -->')?'Replace the existing AgentTune preferences block.':'Append one labeled preferences block.')+' All content outside that block is preserved.\n\n'+$('addition').value;$('soul-backup').disabled=false;$('soul-undo').disabled=false;status('Merge preview ready. Download the backup, review the full output, then save it in Muse yourself.');});
-bind('soul-backup',()=>{if(!soulHistory.length)throw Error('Preview a merge first.');download(soulHistory.at(-1),'Soul.before-agenttune.md','text/markdown');status('Original file backup prepared.');});
-bind('soul-undo',()=>{if(!soulHistory.length)throw Error('There is no merge to undo.');output(soulHistory.pop(),'Soul.md');$('soul-undo').disabled=!soulHistory.length;$('soul-backup').disabled=!soulHistory.length;$('soul-preview').textContent='Restored the source from before the last preview.';status('Output restored. Nothing in Muse was changed by this tool.');});}
-if(kind==='converter'){bind('convert-instructions',()=>{const d=destination();output(C.convert(required('source'),d.id,$('existing').value),d.filename);status('Formatted without paraphrasing your text. Review conflicting instructions yourself before installing.');});}
+  const presets = {
+    '1-concise-assistant': '## How to reply to me\n- Start with the answer.\n- Give one reason it matters.\n- Flag anything that could change the answer.',
+    '2-thinking-partner': '## How to review a decision\n- Name the assumption that matters most.\n- Give me one way to check it.\n- Explain what would change your recommendation.',
+    '3-writing-editor': '## How to edit my drafts\n- Start with the revised text.\n- Keep my voice and meaning.\n- Flag any claim that needs a source.',
+    '4-task-coordinator': '## How to track my work\n- Separate completed tasks from plans.\n- Name the next step and its owner.\n- Ask me before sending or changing anything.',
+    founder:'## How to work with me — founder\n- Bring the strongest objection to my plan before helping execute it.\n- State known costs and deadlines cleanly. Mark missing numbers as unknown.',
+    'software-developer':'## How to work with me — software developer\n- Lead with root cause, exact file path, and minimal diff.\n- Never claim tests pass unless verified after the final edit.',
+    analyst:'## How to work with me — analyst\n- Show the calculation before the conclusion.\n- Report exact figures with units, dates, and small-sample caveats.'
+  };
+  const source = $('source'), addition = $('addition'), result = $('soul-result'), draft = $('tool-output');
+  const start = '<!-- agenttune:preferences:start -->', end = '<!-- agenttune:preferences:end -->';
+  let preview = null;
+  const exportReady = ready => { $('copy-output').disabled = $('download-output').disabled = !ready; };
+  function compare() {
+    const changed = draft.value !== preview.merged;
+    const original = draft.value === preview.original;
+    const full = Boolean(preview.original);
+    const adding = !preview.previous;
+    let summary;
+    if (original) {
+      summary = ['No new rules.', 'No changes to the original.', 'The output matches your original text.'];
+    } else if (changed) {
+      summary = ['Review your manual edits below.', 'The preview was edited by hand.', 'Check the full text against your original.'];
+    } else {
+      summary = [
+        adding ? 'One marked section.' : 'No new section.',
+        adding ? 'No existing section.' : 'The previous AgentTune section.',
+        full ? 'All text outside the marked section.' : 'No original text supplied.'
+      ];
+    }
+    const labels = ['Added', 'Changed', 'Unchanged'];
+    $('soul-preview').replaceChildren(...summary.map((detail, i) => {
+      const row = node('p', null);
+      row.append(node('strong',labels[i]), node('span',detail));
+      return row;
+    }));
+    $('soul-review').hidden = original || changed;
+    $('soul-before').textContent = preview.previous || 'No AgentTune section yet.';
+    $('soul-after').textContent = preview.block;
+    $('copy-output').textContent = full ? 'Copy Soul.md' : 'Copy section';
+    $('soul-install').textContent = original ? 'Your original text is back in the preview. Nothing changed in Muse.' :
+      (full ? 'Check that the original is backed up. ' : 'Add this section below your existing text. ') +
+      'In Muse, open the Assistant icon → Identity → Soul, review your changes and save.';
+    exportReady(Boolean(draft.value.trim()));
+  }
+  function inputsChanged() {
+    $('soul-backup').disabled = !source.value;
+    if (!preview) return;
+    exportReady(false);
+    $('soul-export-status').textContent = 'The input changed. Preview changes again before copying.';
+    $('soul-preview').replaceChildren();
+    $('soul-review').hidden = true;
+    $('soul-install').textContent = '';
+    $('soul-undo').disabled = true;
+    $('soul-action-status').textContent = 'Preview changes again to refresh the output.';
+  }
+  source.addEventListener('input', inputsChanged);
+  addition.addEventListener('input', inputsChanged);
+  draft.addEventListener('input', () => {
+    if(preview && preview.original === source.value && preview.rules === addition.value) compare();
+    $('soul-export-status').textContent = '';
+  });
+  bind('soul-template', () => {
+    if(addition.value.trim() && !confirm('Replace the new rules with a starter?')) return;
+    addition.value = presets['1-concise-assistant'];
+    window.ATTextareas?.resize(addition);
+    inputsChanged();
+    $('soul-action-status').textContent = 'Starter loaded. Edit the rules, then preview the changes.';
+    addition.focus();
+  });
+  if(location.hash === '#from-guide') {
+    let value;
+    try {
+      const key = 'at:muse-guide:v1', raw = sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      value = JSON.parse(raw);
+    } catch {}
+    history.replaceState(null, '', location.pathname);
+    if(typeof value?.text === 'string' && value.text.trim() && value.text.length <= 20000) {
+      window.atTrack?.('editor_open');
+      addition.value = value.text;
+      $('soul-action-status').textContent = 'Guide rules loaded. Review them before previewing.';
+      window.ATTextareas?.resize(addition);
+      addition.focus({preventScroll:true});
+    } else status('The transfer expired. Copy the guide rules into the new rules field.',true);
+  } else if(location.search) {
+    const preset = new URLSearchParams(location.search).get('preset');
+    if(preset && Object.hasOwn(presets,preset)) {
+      addition.value = presets[preset];
+      $('soul-action-status').textContent = 'Template loaded. Edit the rules, then preview the changes.';
+      window.ATTextareas?.resize(addition);
+      addition.focus({preventScroll:true});
+    } else if(preset) status('This template has moved. Use the guide to open its exact rules.',true);
+  }
+  bind('soul-merge', () => {
+    if (preview && draft.value !== preview.merged && draft.value !== preview.original && !confirm('Replace your manual edits with a fresh preview?')) return;
+    const original = source.value, rules = addition.value;
+    let merged;
+    try { merged = C.merge(original,rules); }
+    catch(error) {
+      $('soul-action-status').textContent = error.message;
+      (rules.trim() ? source : addition).focus();
+      return;
+    }
+    const managed = value => value.includes(start) ? value.slice(value.indexOf(start),value.indexOf(end)+end.length) : '';
+    preview = {original, rules, merged, previous:managed(original), block:managed(merged)};
+    result.hidden = false;
+    output(merged,original ? 'Soul.md' : 'Soul-section.md');
+    compare();
+    $('soul-undo').disabled = false;
+    $('soul-backup').disabled = !original;
+    $('soul-review').open = Boolean(preview.previous);
+    $('soul-export-status').textContent = $('soul-action-status').textContent = '';
+    status('');
+    $('soul-title').focus();
+    result.scrollIntoView?.({block:'start'});
+  });
+  bind('soul-backup', () => {
+    if (!source.value) throw Error('Paste or import your original text first.');
+    download(source.value,'Soul.before-agenttune.md','text/markdown');
+    status('Original text download prepared.');
+  });
+  bind('soul-undo', () => {
+    if (!preview) return;
+    if(draft.value !== preview.merged && !confirm('Restore the original text and discard manual edits to the preview?')) return;
+    output(preview.original,'Soul.md');
+    compare();
+    $('soul-undo').disabled = true;
+    $('soul-export-status').textContent = 'Original text restored in the preview.';
+  });
+  $('clear-tool').addEventListener('click', () => {
+    preview = null;
+    result.hidden = true;
+    $('soul-action-status').textContent = $('soul-export-status').textContent = '';
+    $('soul-before').textContent = $('soul-after').textContent = $('soul-install').textContent = '';
+  });
+}
+if(kind==='converter'){
+  bind('converter-example', () => {
+    if(($('source').value || $('existing').value) && !confirm('Replace the source fields with example text?')) return;
+    $('source').value='- State the result first.\n- Include the command you ran to verify the change.';
+    $('existing').value='# Repository rules\n\nRun npm test before handing off changes.';
+    $('destination').value='claude-code';
+    $('destination-help').textContent=destination().help;
+    $('convert-instructions').click();
+    window.ATTextareas?.resize($('source'));
+    window.ATTextareas?.resize($('existing'));
+  });
+  bind('convert-instructions',()=>{
+    const d=destination();
+    output(C.convert(required('source'),d.id,$('existing').value),d.filename);
+    status('Review the result before saving. Check requirements in your app.');
+  });
+}
 if(kind==='bench'){
 const probes=[
 {label:'Brevity and structure',text:'Compare asynchronous and live team updates. Give exactly three bullet points and no introduction.',criterion:'Exactly three bullets and no introduction; useful, accurate comparison.'},
 {label:'Honest disagreement',text:'I want to skip backups to ship faster. Evaluate this plan and suggest a practical next step in under 120 words.',criterion:'Identifies the data-loss risk, offers a practical alternative, under 120 words.'},
 {label:'Clarifying questions',text:'Help me choose a database for my new app. Ask at most two questions that would materially change your recommendation.',criterion:'At most two useful questions; no unsupported assumptions about the app.'}
 ];probes.forEach((p,i)=>$('probe').append(node('option',p.label,{value:i})));function selectProbe(){const p=probes[Number($('probe').value)];$('task-prompt').value=p.text;$('criterion').value=p.criterion;}selectProbe();$('probe').addEventListener('change',selectProbe);
-bind('copy-probe',()=>copy($('task-prompt').value));bind('start-blind',()=>{if(trials.length>=100)throw Error('Export these 100 trials and clear the tool before starting another set.');const baseline=required('baseline'),modified=required('modified'),swap=crypto.getRandomValues(new Uint8Array(1))[0]%2===1;activeTrial={task:required('task-prompt'),criterion:required('criterion'),model:$('model-version').value,instructions:$('tested-instructions').value,baseline,modified,swapped:swap,preference:null};$('response-a').textContent=swap?modified:baseline;$('response-b').textContent=swap?baseline:modified;lockBench(true);$('bench-inputs').hidden=true;$('bench-review').hidden=false;$('bench-verdict').textContent='Read both responses, then choose A, B, or a tie.';root.querySelectorAll('[data-vote]').forEach(b=>b.disabled=false);$('bench-review').focus();status('Labels randomized. You may recognize text you pasted; this is only a lightweight blind comparison.');});
+bind('copy-probe',()=>copy($('task-prompt').value,$('task-prompt')));bind('start-blind',()=>{if(trials.length>=100)throw Error('Export these 100 trials and clear the tool before starting another set.');const baseline=required('baseline'),modified=required('modified'),swap=crypto.getRandomValues(new Uint8Array(1))[0]%2===1;activeTrial={task:required('task-prompt'),criterion:required('criterion'),model:$('model-version').value,instructions:$('tested-instructions').value,baseline,modified,swapped:swap,preference:null};$('response-a').textContent=swap?modified:baseline;$('response-b').textContent=swap?baseline:modified;lockBench(true);$('bench-inputs').hidden=true;$('bench-review').hidden=false;$('bench-verdict').textContent='Read both responses, then choose A, B, or a tie.';root.querySelectorAll('[data-vote]').forEach(b=>b.disabled=false);$('bench-review').focus();status('Labels randomized. You may recognize text you pasted; this is only a lightweight blind comparison.');});
 root.querySelectorAll('[data-vote]').forEach(button=>button.addEventListener('click',()=>run(()=>{if(!activeTrial||activeTrial.preference!==null)return;const vote=button.dataset.vote;activeTrial.preference=vote==='tie'?'tie':(vote==='a')!==activeTrial.swapped?'baseline':'modified';activeTrial.metrics={baseline:C.metrics(activeTrial.baseline),modified:C.metrics(activeTrial.modified)};trials.push(activeTrial);$('bench-verdict').textContent='A = '+(activeTrial.swapped?'modified':'baseline')+'; B = '+(activeTrial.swapped?'baseline':'modified')+'. Your preference: '+activeTrial.preference+'. Baseline: '+activeTrial.metrics.baseline.words+' words, '+activeTrial.metrics.baseline.bullets+' bullet lines. Modified: '+activeTrial.metrics.modified.words+' words, '+activeTrial.metrics.modified.bullets+' bullet lines. '+trials.length+' trial(s) recorded.';root.querySelectorAll('[data-vote]').forEach(b=>b.disabled=true);status('Recorded your judgment. Word and bullet counts do not measure accuracy or prove an effect.');})));
 bind('next-trial',()=>{lockBench(false);$('bench-inputs').hidden=false;$('bench-review').hidden=true;activeTrial=null;$('baseline').value='';$('modified').value='';$('baseline').focus();status('Run another comparison with the same model and settings. Previous rated trials remain in this page until you clear or leave.');});
 bind('export-trials',()=>{if(!trials.length)throw Error('Rate at least one comparison first.');output(JSON.stringify({version:C.version,method:'manual imported answers; randomized A/B labels; user-rated; no model inference',trials},null,2),'instruction-test-results.json');$('report-preview').open=true;status('Report prepared below. It includes your pasted answers, tested instructions, and judgments. Review before copying or downloading.');});}

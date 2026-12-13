@@ -4,16 +4,16 @@ Guide · GPT-6 Astra
 
 # How to give GPT-6 Astra a personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 chars). In the API, pass rules in the instructions parameter.
+**Quick answer:** In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). In the API, pass rules in the instructions parameter.
 
 ## Where to put your rules (and a block to copy).
 
 | Where you use Astra | Where the rules go | Limit |
 | --- | --- | --- |
 | ChatGPT Work, Codex CLI & desktop | `~/.codex/AGENTS.md` (or desktop Settings → Personalization) | 32 KiB combined across AGENTS.md files |
-| Regular chat (GPT-6 Pro) | Settings → Personalization → Custom Instructions | 1,500 chars per box |
+| Regular chat (GPT-6 Pro) | Settings → Personalization → Custom Instructions | 1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education |
 | Responses API | The `instructions` parameter | Sent per request |
 
 Paste this starter block into `~/.codex/AGENTS.md` or Custom Instructions, or tailor one in our [generator](https://agent-tune.com/tools/custom-instructions-generator#target=codex-cli):
@@ -41,7 +41,7 @@ Codex reads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested 
 
 ## Regular chat (GPT-6 Pro), Projects, Skills & the API.
 
-- **ChatGPT Custom Instructions:** Open **Settings → Personalization → Custom Instructions** (1,500 chars per box). Keep Base style on **Default** so presets don't fight your rules ([ChatGPT settings guide →](https://agent-tune.com/guides/chatgpt-personality-settings)).
+- **ChatGPT Custom Instructions:** Open **Settings → Personalization → Custom Instructions** (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). Keep Base style on **Default** so presets don't fight your rules ([ChatGPT settings guide →](https://agent-tune.com/guides/chatgpt-personality-settings)).
 - **ChatGPT Projects:** Project Instructions (up to 8,000 chars) override global Custom Instructions inside that Project.
 - **Skills & Memory:** Save Skills for task workflows and Saved Memories for facts, not global tone.
 - **Responses API:** Send your rules in `instructions` on every request; they don't carry over via `previous_response_id`.
@@ -102,9 +102,9 @@ Codex reads AGENTS.md once when a session starts. Open a fresh session after sav
 
 ## Sources
 
-- [OpenAI Help Center: GPT-5.6 and GPT-6 Pro in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-56-and-gpt-6-pro-in-chatgpt)
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
-- [OpenAI Help Center: Custom Instructions for ChatGPT](https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt)
+- [OpenAI Help Center: GPT-5.6 and GPT-6 Pro in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-56-and-gpt-6-pro-in-chatgpt)
 
 - [ChatGPT docs: Personalize ChatGPT (Work and Codex)](https://learn.chatgpt.com/docs/personalize)
 

@@ -1,7 +1,7 @@
 {
   "slug": "gemini-live-voices-personal-intelligence",
   "published": "2026-11-20",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "title": "Gemini Live Voices: All 10 Voices, Settings & Sync Fix",
   "description": "Compare every Google Gemini Live voice (female, male, and British accents), switch voices on iOS/Android, and fix the bug where Live ignores saved rules.",
   "pill": "Guide & Picker · Gemini Live",
@@ -84,7 +84,7 @@
     },
     {
       "kicker": "Claude Voice",
-      "label": "Claude Voice Mode: all 5 voices & how to switch",
+      "label": "Change Claude’s speaking voice",
       "href": "/guides/claude-voice-mode-voices"
     }
   ],

@@ -19,7 +19,7 @@
   window[DISABLE_KEY] = true;
 
   window.atTrack = function (event) {
-    if (!allowed || !["quiz_start", "quiz_complete", "quiz_share", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search", "cite_copy", "quick_jump_open"].includes(event)) return;
+    if (!allowed || !["quiz_start", "quiz_complete", "quiz_share", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "home_copy", "test_question_copy", "template_download", "editor_open", "setup_untried", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search", "cite_copy", "quick_jump_open"].includes(event)) return;
     window.gtag("event", event);
   };
 
@@ -84,7 +84,7 @@
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", "Analytics consent");
     el.innerHTML =
-      "<p>We use Google Analytics to understand traffic — no ads, no cross-site tracking. " +
+      "<p>Allow Google Analytics to measure site use? " +
       '<a href="/privacy">Privacy</a></p>' +
       '<div class="at-consent-row">' +
       '<button type="button" class="at-allow">Allow analytics</button>' +
@@ -109,17 +109,17 @@
     var style = document.createElement("style");
     style.id = "at-consent-style";
     style.textContent =
-      "#at-consent{position:fixed;left:16px;bottom:16px;z-index:9999;max-width:340px;" +
+      "#at-consent{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:320px;" +
       "background:var(--bg,#f6f3ef);color:var(--ink,#2a2a26);border:1px solid var(--border,#ddd6cb);" +
-      "border-radius:10px;box-shadow:0 8px 28px rgba(42,42,38,.18);padding:16px 18px;" +
+      "border-radius:10px;box-shadow:0 8px 28px rgba(42,42,38,.18);padding:14px 16px;" +
       "font-family:var(--font-sans,system-ui,sans-serif);font-size:14px;line-height:1.5}" +
       "#at-consent p{margin:0 0 12px}" +
       "#at-consent a{color:inherit;text-decoration:underline}" +
       "#at-consent .at-consent-row{display:flex;gap:10px}" +
-      "#at-consent button{font:inherit;font-size:13px;padding:7px 14px;border-radius:7px;cursor:pointer}" +
+      "#at-consent button{font:inherit;font-size:13px;min-height:44px;padding:7px 14px;border-radius:7px;cursor:pointer}" +
       "#at-consent .at-allow{background:var(--ink,#2a2a26);color:var(--bg,#f6f3ef);border:1px solid var(--ink,#2a2a26)}" +
       "#at-consent .at-decline{background:transparent;color:inherit;border:1px solid var(--border,#ddd6cb)}" +
-      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:10px 12px;font-size:12.5px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}#at-consent p{margin:0;flex:1 1 180px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:32px}}";
+      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 12px;font-size:13px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}#at-consent p{margin:0;flex:1 1 125px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:44px}}";
     document.head.appendChild(style);
   }
 

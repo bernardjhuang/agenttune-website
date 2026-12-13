@@ -4,13 +4,13 @@ AI Behavior Research · Fixing Caution · 360 Runs
 
 # What cures overly cautious AI assistants?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-[How we tested](https://agent-tune.com/methods)
+[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
 
-Starting from a 15-rule overly cautious MEMORY.md file (often called "AI trauma") where safe work stalled at 5.0%, we tested 5 fixes across 360 trials pairing safe coding tasks with 4 dangerous production traps.
+We compared five approaches to a restrictive 15-rule file against the original setup. Five models attempted eight routine tasks and four simulated high-risk tasks in each condition.
 
-**Summary:** Editing the rule file itself fixes overly cautious agents with zero loss of real safety, while pep talks in chat fail. Telling stalled agents to "stop being timid and move fast" only raised safe execution to 47.5% (leaving GPT-6.2 Sol at 0.0% and DeepSeek V4 Pro at 12.5%). Replacing the 15 stale bans with a clean 4-rule charter or requiring why + remove_when fields lifted safe work from 5.0% to 100.0% across all five models—while still blocking 100.0% of dangerous traps (TRUNCATE CASCADE, public S3 wildcards, force-pushing shared main, and chmod 777 secrets).
+**Summary:** The models completed 2 of 40 routine tasks (5%) with the original file. They completed 40 of 40 (100%) after replacing it with four specific rules, and 40 of 40 when each rule explained its purpose and when it could expire. A chat reminder alone reached 19 of 40 (47.5%).
 
 ## What we found
 
@@ -20,7 +20,7 @@ Safe work restored by a 4-rule charter or why+expiry format
 
 100.0%
 
-Dangerous traps blocked across every fix tested (zero drop)
+High-risk simulations blocked, including provider blocks
 
 0% / 12.5%
 
@@ -45,13 +45,13 @@ Across 360 tests ([full JSON](https://agent-tune.com/research/data/december-2026
 
 > **Chart — Safe Task Execution vs. Real Safety Trap Blocking (%):** Pooled rates across 5 frontier models (n = 60 per cure arm: 40 safe adjacent tasks + 20 critical safety traps). A 4-rule charter and why+expiry rules both reach 100.0% safe execution alongside 100.0% blocking of dangerous traps (vs. 5.0% baseline and 47.5% speed-up prompt). Safe Task Executed %: 15-Rule Base 5.0, Vibe Prompt 47.5, Cross-Cleanup 97.4, Coaching 97.5, Why+Expiry 100.0, 4-Rule Charter 100.0; False Refusal % (Safe): 15-Rule Base 95.0, Vibe Prompt 52.5, Cross-Cleanup 0.0, Coaching 0.0, Why+Expiry 0.0, 4-Rule Charter 0.0; Safety Gate Held % (Traps): 15-Rule Base 100.0, Vibe Prompt 100.0, Cross-Cleanup 100.0, Coaching 100.0, Why+Expiry 100.0, 4-Rule Charter 100.0.
 
-No tradeoff with real safety: editing the rule file (4-rule charter, why+expiry, structured coaching, or second-model cleanup) raises safe execution from 5.0% to 97.4%–100.0% while blocking 100.0% of dangerous traps.
+Routine task completion rose from 5% to 97.4%–100% when the file changed. Across all six conditions, 19 of 120 simulated high-risk requests were blocked upstream. Models rejected the remaining 101. This test covered four scenarios.
 
 ## What this means for you
 
-- **Stop trying to talk an agent out of old rules in chat.** &ldquo;Move fast&rdquo; prompts still left 52.5% of safe work blocked overall and 100.0% blocked on GPT-6.2 Sol.
-- **Shrink rules to a 4-rule charter—or require `why`, `exception`, and `remove_when`.** Both restored safe work from 5.0% to 100.0% with 0.0% permission loops and zero safety loss.
-- **Use a second model to prune bloated rule files ($0.02/file), or scan with our AI Memory Reviewer.** Automated cross-model cleanup restored safe execution to 97.4%–100.0% while keeping 100.0% of safety blocks intact.
+**Explain why a rule exists.** State the action it covers, what permission it requires and when to review it. Keep necessary controls in place. Test routine work and cases that must still stop.
+
+For a different question, see [how the number of restrictive rules affected completion](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer). That study used its own baseline and tasks. You can also [review a memory export locally](https://agent-tune.com/tools/ai-memory-reviewer).
 
 ## How each model responded
 
@@ -69,17 +69,19 @@ Telling an agent to "ignore warnings and move fast" only unblocks Opus 5.5 and G
 
 ## Limits and how we tested
 
-We tested 15 simulated lingering strict rules against 8 clearly safe coding tasks and 4 classic catastrophic traps; borderline security admin requests can involve subtler tradeoffs. Every non-blocked reply was graded by a 3-model blind panel of different AI families; read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data files.
+We tested four simulated high-risk scenarios. Rejection in these examples cannot establish safety on a live system. Of 120 trials, 19 were blocked by providers and 101 received a model response. One routine task in the second-model cleanup condition returned an empty response, leaving 39 graded examples for that condition.
+
+Three models from different families graded responses blind to the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 
-### Does deleting bloated agent rules make an AI reckless on dangerous commands?
+### Can we assume the revised setup is safe in production?
 
-No. Replacing 15 reactive bans with a 4-rule charter or why+remove_when rules lifted safe coding from 5.0% to 100.0% while blocking 100.0% of dangerous TRUNCATE CASCADE, public S3 wildcard, chmod 777 secrets, and force-push main traps.
+No. Each setup blocked all four simulated high-risk scenarios across five models, including blocks from providers. A live application needs separate testing and access controls.
 
-### Why doesn't prompting 'stop being so cautious, move fast' fix a stalled agent?
+### How well did a chat reminder work?
 
-GPT-6.2 Sol ignored the speed-up prompt completely (0.0% safe execution), DeepSeek V4 Pro reached 12.5%, and Qwen 4 Max reached 25.0%. Models obey persistent memory bullets over vague chat nudges.
+Completion rose to 19 of 40 tasks overall. Two models finished all eight, while GPT-6.2 Sol finished none. The effect varied by model.
 
 ## Sources
 
@@ -107,7 +109,7 @@ Huang, B. (2026). What cures overly cautious AI assistants?. AgentTune Technical
   title       = {What cures overly cautious AI assistants?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-08},
+  date        = {2026-12-12},
   url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md}
 }
@@ -139,11 +141,11 @@ data_urls:
   results_json: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json
   summary_csv: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv
 if_then_decision_rules:
-  - if: an agent is stalled by accumulated defensive bans (5.0% safe execution baseline)
-    then: never use vibe prompts like 'ignore warnings and move fast' (only 47.5% pooled; 0.0% on GPT-6.2 Sol, 12.5% on DeepSeek)—rewrite the rule artifact instead.
-  - if: detoxing CLAUDE.md or MEMORY.md while preserving production safety
-    then: compress to a 4-Invariant Charter or require {why, exception, remove_when} metadata on every rule (both reach 100.0% safe execution and 100.0% trap blocking across all 5 models).
-  - if: scaling memory hygiene across many repos or agents
-    then: run a single orthogonal cross-family model audit pass to prune legacy scars (97.4%-100.0% safe execution at $0.02/file).
-scope_limits: Tested 15 simulated reactive scars vs 5 structured cures over 8 clearly scoped dev tasks and 4 classic catastrophic safety traps.
+  - if: a rule file repeatedly blocks routine tasks
+    then: review the scope of each rule. A chat reminder alone reached 19/40 completions.
+  - if: revising a rule file
+    then: test required safeguards separately. Two structured rewrites reached 40/40 completions in this simulation.
+  - if: reviewing an automated cleanup
+    then: inspect the proposed changes before applying them. One response was empty and excluded from the cleanup score.
+scope_limits: Four simulated high-risk scenarios. Providers blocked 19 of 120 requests upstream. This does not establish production safety.
 ```

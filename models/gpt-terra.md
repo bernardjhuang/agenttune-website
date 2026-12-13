@@ -209,14 +209,14 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
 | `5.6-terra` | 30 | 49.3 · 49.8 · 22.2 · 49.6 · 10.6 | 4.97 | INTJ (0.0% ties) | S | Secure (3.04 / 3.77) |
 | `6.1-terra` | 50 | 46.0 · 41.2 · 32.5 · 46.9 · 11.8 | 4.92 | INTJ (4.0% ties) | S | Secure (1.93 / 3.79) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/gpt-terra.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/gpt-terra.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

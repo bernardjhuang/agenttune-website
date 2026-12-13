@@ -1087,9 +1087,9 @@ function propMedianB5(k) {
 updateSpec('guides/src/claude-personality.json', (spec) => {
   const strip = statStrip('claude-guide-stat-strip', [
     { num: '100 INTJ', label: 'Fable 5.2 (Nov)', note: 'Zero MBTI axis ties; 100% S/C tie in DISC.' },
-    { num: '44.5–47.1', label: 'Agreeableness /50', note: 'High conversational warmth unless directness is requested.' },
-    { num: '10.4–15.4', label: 'Low Neuroticism', note: 'Unflappable tone even under messy prompts.' },
-    { num: '100% Fit', label: 'Preferences Study', note: '72-reply check hit 100% correctness & <=100-word cap when tuned.' }
+    { num: '44.5–46.7', label: 'Agreeableness /50', note: 'Mean scores across the three models.' },
+    { num: '10.4–15.0', label: 'Neuroticism /50', note: 'Mean scores on the same questionnaires.' },
+    { num: '42 and 48', label: 'Tied answers', note: 'Opus tied on S/N in 42 runs. Sonnet tied on T/F in 48.' }
   ]);
   const dna = wrapFigure('claude-guide-dna-spectrum', charts.figure(charts.traitSpectrum({
     id: 'claude-guide-dna-spectrum',
@@ -1117,8 +1117,9 @@ updateSpec('guides/src/claude-personality.json', (spec) => {
       { key: 'tie', name: 'Tie-rule INTJ (IXTJ / INXJ)', color: C.prop, hatch: true, text: '#a8482a' },
       { key: 'other', name: 'INFJ / ENTJ', color: C.slate }
     ]
-  }), 'Why Personal Preferences matter more than MBTI stereotypes: Opus 5.5 and Sonnet 5.5 tie near the S/N or T/F midpoints nearly half the time.'));
-  spec.sections[2].html = strip + spec.sections[2].html + dna + mbti;
+  }), 'Opus tied on Sensing versus Intuition in 42 runs. Sonnet tied on Thinking versus Feeling in 48.'));
+  const benchmark = spec.sections.find(section => section.id === 'what-personality-type-is-claude-the-recorded-results');
+  benchmark.html = strip + benchmark.html + dna + mbti;
 });
 
 // G2 & G3 (claude-opus-5-5-personality, fable-personality) retired (301 -> /models/claude-opus, /models/claude-fable)

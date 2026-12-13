@@ -86,15 +86,16 @@
 
     <div class="legal">
       <div class="legal-summary">
-        <strong>The short version:</strong> AgentTune needs almost none of your data. All five personality tests and all ten browser tools run inside your browser tab—your answers and pasted instructions never reach our servers. Optional analytics only load if you click Allow, and we never sell data or train models on it.
+        <strong>The short version:</strong> AgentTune needs almost none of your data. Our six personality surveys, six quick quizzes and ten browser tools run inside your browser tab—your answers and pasted instructions never reach our servers. Optional analytics only load if you click Allow analytics, and we never sell data or train models on it.
       </div>
 
       <h2>1. Who we are</h2>
       <p>AgentTune (“we”, “us”) runs <a href="/">agent-tune.com</a> and the open-source AgentTune template library. Contact us anytime at <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</p>
 
       <h2>2. What stays in your browser</h2>
-      <p><strong>Tests and browser tools:</strong> All 5 personality tests (<a href="/tests/">Tests</a>) and all 10 web tools (<a href="/tools/">Free tools</a>) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages. If an external AI client invokes our stateless <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP server</a> (<code>/mcp</code>) tools such as <code>check_instructions</code> or <code>convert_instructions</code>, submitted instruction snippets are processed strictly in memory to return lint findings or formatted blocks and are immediately discarded without logging or storage.</p>
-      <p><strong>Local 7-day drafts:</strong> Unfinished quiz answers and generator drafts stay in your browser’s <code>localStorage</code> for up to 7 days so you can resume where you left off. Finishing a test, clicking Reset/Clear, or clearing browser storage deletes them immediately.</p>
+      <p><strong>Tests and browser tools:</strong> All 12 quizzes and surveys (<a href="/tests/">Tests</a>) and all 10 web tools (<a href="/tools/">Free tools</a>) score and process text locally in your browser tab. Your quiz answers, memory exports, and custom instructions never leave your device when using web pages. If an external AI client invokes our stateless <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP server</a> (<code>/mcp</code>) tools such as <code>check_instructions</code> or <code>convert_instructions</code>, submitted instruction snippets are processed strictly in memory to return lint findings or formatted blocks and are immediately discarded without logging or storage.</p>
+      <p><strong>Local 7-day drafts:</strong> We use <code>localStorage</code> on your device to resume unfinished quizzes and generator drafts. Drafts expire seven days after your last edit. The tool checks for expired drafts when you return. Clear drafts in the generator or clear site storage to remove them sooner.</p>
+      <p><strong>Moving between tools.</strong> When you choose to edit rules from the homepage or a guide, <code>sessionStorage</code> passes them to the editor in the same tab. The editor removes that transfer when it opens. Muse editor text stays in the page until you leave or clear it.</p>
       <p><strong>Share links:</strong> If you create a share link in the How to Work With Me card tool, the card text is placed in the URL’s <code>#card=...</code> hash fragment. That text is never stored on our servers, and the page strips the hash from the URL before any analytics script can see it. Because anyone with the link can read it, never put passwords or private keys in a shared card.</p>
 
       <h2>3. How we use aggregate data</h2>
@@ -115,7 +116,7 @@
       <p>You can change or withdraw your choice anytime via <a href="#" onclick="window.atConsentReset&amp;&amp;atConsentReset();return false">Analytics preferences</a>, which disables tracking immediately and clears first-party <code>_ga</code> cookies. Google also provides a <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">browser opt-out add-on</a>.</p>
 
       <h2>6. Retention &amp; your rights</h2>
-      <p>We never store your quiz answers or tool inputs. If you email us, we keep the thread only as long as needed to help you. You can ask to access, export, or delete any correspondence we hold by emailing <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. We honor GDPR, CCPA, and equivalent privacy rights for all visitors regardless of location.</p>
+      <p>We do not store your quiz answers or tool inputs on our servers. Saved quiz and generator drafts stay in your browser as described above. If you email us, we keep the thread only as long as needed to help you. You can ask to access, export, or delete any correspondence we hold by emailing <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. We honor GDPR, CCPA, and equivalent privacy rights for all visitors regardless of location.</p>
 
       <h2>7. Security, children &amp; updates</h2>
       <p>All pages are served over HTTPS. AgentTune is not directed to children under 13. When we update this policy, we will update the date at the top of the page. Questions? Email <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--> or read our <a href="/terms">Terms of Service</a>.</p>

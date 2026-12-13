@@ -65,7 +65,7 @@ Clear this tool’s text and history
 
 Thirty-six answers of 3 produce nine equal totals of 12—a nine-way tie that legacy scorers hid by picking Type 1.
 
-## Questions
+## Questions and limits
 
 ### Does this playground include OEPS questions?
 
@@ -83,6 +83,6 @@ Yes. The scoring engine and React TypeScript starter are MIT-licensed.
 
 [Build the React and TypeScript Enneagram starter](https://agent-tune.com/guides/enneagram-test-react-typescript) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents). See also [Open Psychometrics: OEPS development](https://openpsychometrics.org/tests/OEPS/development/).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.

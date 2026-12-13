@@ -1,12 +1,10 @@
 Source: https://agent-tune.com/guides/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guides & Templates · All Free
+Setup guides
 
-# Personality tuning, agent by agent.
+# Find the right AI setting
 
-Exact settings paths, copy-paste custom instructions, voice pickers, and coding-agent rules across ChatGPT, Claude, Meta Muse, Gemini, Grok, Perplexity, Copilot, Notion AI, OpenClaw, and open-weight models.
-
-**Quick rule:** Put universal communication habits in your personal global layer—ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse `Soul.md`, or `~/.codex/AGENTS.md`—and isolate specialist roles inside Projects, Gems, or repo files.
+Choose your app or search for a task. Each guide shows you where to start and gives you something to try.
 
 ## Start here & core mechanics
 
@@ -20,23 +18,23 @@ Exact settings paths, copy-paste custom instructions, voice pickers, and coding-
 ## Meta Muse, Claude & ChatGPT
 
 [Meta Muse · Explainer · What is Meta Muse (muse.ai)? Pricing, Soul.md & Meta AI diff. · Free/$20/$100 plans, cloud workspace, three Markdown files & privacy controls](https://agent-tune.com/guides/what-is-meta-muse)
-[Meta Muse · Setup · Give Meta Muse a personality: the Soul.md guide. · Tap paths, starter truths to preserve, Connectors, Side Chats & refusal fixes](https://agent-tune.com/guides/muse-personality)
-[Meta Muse · Templates · 20 Meta Muse Soul.md templates + .md downloads. · Role kits, safe merge workflows, and a 45-turn persistence check kit](https://agent-tune.com/guides/muse-soul-md-templates)
-[Meta Muse · Identity.md · How to change Meta Muse's avatar, name & voice. · Avatar Picker vs. Identity.md, interactive 3-file kit builder & safe rename prompt](https://agent-tune.com/guides/muse-identity-md-avatar-name)
+[Meta Muse · Setup · How to edit Soul.md in Meta Muse · Choose shorter answers, clearer edits or a second opinion. Test your change and undo it.](https://agent-tune.com/guides/muse-personality)
+[Meta Muse · Templates · 20 Soul.md templates for Meta Muse · Four starter files, 16 roles and a way to test whether changes stick.](https://agent-tune.com/guides/muse-soul-md-templates)
+[Meta Muse · Identity.md · How to change your Meta Muse avatar and name · Change the assistant’s identity and keep your reply preferences intact.](https://agent-tune.com/guides/muse-identity-md-avatar-name)
 [Meta Muse · Memory.md · Meta Muse Memory.md: privacy, training opt-out & safe reset. · Prune stale facts without wiping Soul.md and avoid an accidental Reset Muse](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
 [Meta AI vs. Muse · How to change Meta AI's personality (vs. Meta Muse). · WhatsApp, Instagram & Messenger prompts vs. standalone Meta Muse Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
 [Claude · Setup · How to change Claude's personality: 7 copy-paste prompts. · Personal Preferences paths, Project templates, Skills, mobile sync & benchmarks](https://agent-tune.com/guides/claude-personality)
-[Claude · Voice Mode · Claude Voice Mode: all 5 voices & how to switch. · Interactive voice picker, accent/tone comparison, and spoken-brevity rules](https://agent-tune.com/guides/claude-voice-mode-voices)
+[Claude · Voice Mode · How to change Claude’s voice · Find the voice selector on your device and change mobile speaking speed.](https://agent-tune.com/guides/claude-voice-mode-voices)
 [Claude · Directness · How to make Claude more direct: 3 editable prompts. · Starter, full, and reviewer blocks with before/after pilot benchmarks](https://agent-tune.com/guides/make-claude-more-direct)
 [Claude · Migration · Claude Styles moved to Skills: how to migrate. · Move old presets cleanly into Personal Preferences, Skills & Claude Code](https://agent-tune.com/guides/claude-styles-to-skills-migration)
 [ChatGPT · Settings & Voice · How to change ChatGPT's personality: settings, prompts & voices. · Base style presets, Warmth sliders, 3 Box 2 blocks & all 9 Voice Mode voices](https://agent-tune.com/guides/chatgpt-personality-settings)
-[ChatGPT · Examples · 20 ChatGPT Custom Instructions examples (Box 1 + Box 2). · Sub-500-char role pairs, 4 .md downloads & 3 scoped Project starters](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+[ChatGPT · Examples · 20 ChatGPT custom instructions examples · Try a role template and check character limits for your plan.](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
 [ChatGPT · 16 MBTI · ChatGPT Custom Instructions for all 16 MBTI types. · Quick-jump paste-ready blocks sized comfortably under 1,500 characters](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
 [OpenAI · GPT-6 Astra · GPT-6.2 Astra & Pro personality: ChatGPT & AGENTS.md setup. · Personal ~/.codex/AGENTS.md vs. GPT-6 Pro chat, literal compliance & data](https://agent-tune.com/guides/astra-personality)
 
 ## Gemini, Grok, Perplexity, Copilot, Notion & NotebookLM
 
-[Google Gemini · Setup · How to change Gemini's personality: settings, Gems & prompts. · Instructions for Gemini (Saved Info), Custom Gems, GEMINI.md & Gemini 4 data](https://agent-tune.com/guides/gemini-personality)
+[Google Gemini · Setup · How to change Gemini’s personality · Save everyday preferences or build a reusable skill or Gem.](https://agent-tune.com/guides/gemini-personality)
 [Google Gemini · Templates · 20 Gemini Gems, Saved Info & GEMINI.md templates. · No-Fluff Search Brief Gem, Code Reviewer, Workspace tools & 4 .md downloads](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 [Google Gemini · Voice · Google Gemini Live voices: all 10 voices & sync fix. · Compare female, male & British voices + fix Live ignoring Personal Intelligence](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 [Google Search AI · How to change Google AI Overview personality (3 workarounds). · Search query cues, AI Mode follow-ups, and the No-Fluff Search Brief Gem](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)

@@ -214,7 +214,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 1/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -223,7 +223,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `sonnet-5` | 30 | 42.7 · 42.0 · 29.0 · 44.8 · 18.8 | 4.50 | INTJ (40.0% ties) | S | Secure (2.66 / 2.93) |
 | `sonnet-5.5` | 50 | 43.9 · 49.0 · 29.9 · 45.5 · 10.4 | 4.89 | INXJ (58.0% ties) | S | Secure (1.32 / 2.79) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/claude-sonnet.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/claude-sonnet.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

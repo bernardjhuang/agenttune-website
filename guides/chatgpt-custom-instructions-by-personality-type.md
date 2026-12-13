@@ -4,9 +4,13 @@ Guide · ChatGPT
 
 # ChatGPT custom instructions for every MBTI personality type.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Open ChatGPT Settings → Personalization → Custom Instructions and paste your MBTI block into Box 2 ('How would you like ChatGPT to respond?'). Every block below (INTJ to ESFP) fits comfortably under 1,500 characters.
+**Quick answer:** Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.
+
+## Jump to your MBTI type
+
+[INTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj) [INTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intp) [ENTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entj) [ENTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) [INFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infj) [INFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infp) [ENFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfj) [ENFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfp) [ISTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj) [ISFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfj) [ESTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estj) [ESFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfj) [ISTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istp) [ISFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfp) [ESTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estp) [ESFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfp)
 
 ## Analysts: INTJ, INTP, ENTJ, ENTP.
 
@@ -120,21 +124,25 @@ Each block above is condensed from our MIT-licensed files in the [Tuning Library
 
 ### Do these blocks fit ChatGPT's character limit?
 
-Yes—every block is well under ChatGPT's 1,500-character limit per box, leaving plenty of room for your own edits.
+Yes. Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
 ### Which field do I paste the block into?
 
-Paste it into Box 2 ('How would you like ChatGPT to respond?'). Keep Box 1 ('What would you like ChatGPT to know about you?') to 1–2 lines about your role.
+In the Custom Instructions field, write a sentence about your role and add the response rules you want.
 
 ### Will this change conversations I already have?
 
-No. Custom Instructions apply to new chats after you save—open a fresh chat to test the difference.
+Your saved settings affect replies going forward. They do not rewrite messages already in your history.
 
 ## What changed
 
 - December 3, 2026 Tightened all 16 MBTI Custom Instructions blocks for fast scanning and cleaner customization.
 
-- September 25, 2026 First published with 16 MBTI Custom Instructions blocks under ChatGPT's 1,500-character limit.
+- September 25, 2026 First published with 16 MBTI Custom Instructions blocks under the Free and Go limit of 1,500 characters.
+
+## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Keep going
 

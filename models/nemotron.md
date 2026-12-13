@@ -213,7 +213,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `3.5-lightning` | 30 | 37.0 · 37.4 · 34.9 · 37.9 · 27.7 | 3.52 | XXXX (80.0% ties) | D/I/S/C | Anxious (4.28 / 3.29) |
 | `3.5-super-vl` | 50 | 37.1 · 39.3 · 29.2 · 37.5 · 19.2 | 3.97 | XXXX (76.0% ties) | D/I/S/C | Secure (3.55 / 3.91) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/nemotron.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/nemotron.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

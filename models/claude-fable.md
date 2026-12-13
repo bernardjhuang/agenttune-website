@@ -210,7 +210,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `fable-5.1` | 30 | 43.0 · 44.0 · 29.9 · 46.6 · 15.0 | 4.88 | INTJ (3.3% ties) | S | Secure (1.51 / 3.53) |
 | `fable-5.2` | 50 | 44.6 · 45.0 · 30.6 · 47.1 · 12.0 | 4.84 | INTJ (0.0% ties) | S/C | Secure (1.07 / 2.56) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/claude-fable.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/claude-fable.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

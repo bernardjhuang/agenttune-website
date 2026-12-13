@@ -4,7 +4,7 @@ Reference · Precedence & Scope
 
 # Why AI ignores custom instructions: precedence, overrides & fixes.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 **Quick answer:** Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.
 
@@ -26,11 +26,11 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | 2. Preset clash | ChatGPT ignores "dry, no intros" | Set Base style and tone back to Default |
 | 3. Workspace override | Works in normal chats, fails in a Project or repo | Check Project rules, Skills, or nested `AGENTS.override.md` |
 | 4. Stale memory | Old tone notes or stacks keep coming back | Clean out ChatGPT Memory, Claude Memory, or `Memory.md` |
-| 5. Silent truncation | Top rules stick; bottom rules vanish | Stay under caps (ChatGPT 1,500 chars; Codex 32 KiB; [limits →](https://agent-tune.com/guides/ai-custom-instructions-character-limits)) |
+| 5. Silent truncation | Top rules stick; bottom rules vanish | Stay under caps (ChatGPT varies by plan, Codex 32 KiB; [limits →](https://agent-tune.com/guides/ai-custom-instructions-character-limits)) |
 
 ## How overrides work in ChatGPT, Codex & Claude.
 
-- **ChatGPT Projects override global rules:** Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep Base style on **Default** so sliders don't fight Box 2.
+- **ChatGPT Projects override global rules:** Keep everyday tone in global Custom Instructions, and put specialist roles in a Project (up to 8,000 chars). Keep Base style on **Default** so sliders don't fight your instructions.
 - **OpenAI Codex loads home → repo → subfolder:** Files loaded later win conflicts, and `AGENTS.override.md` replaces its sibling `AGENTS.md` ([Codex guide →](https://agent-tune.com/guides/codex-agents-md-guide)).
 - **Claude merges Personal Preferences with Projects & Skills:** Add one clear priority line at the top so global brevity never blocks a detailed Project report:
 
@@ -67,7 +67,7 @@ No. Codex reads ~/.codex/AGENTS.md first and the repository files afterward, so 
 
 ### Why is ChatGPT ignoring my rule to be concise?
 
-Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with Box 2, and whether Saved Memory holds stale tone notes.
+Check three places: whether you are inside a Project with its own rules, whether Base style or Characteristic sliders clash with your instructions, and whether Saved Memory holds stale tone notes.
 
 ## What changed
 
@@ -76,6 +76,8 @@ Check three places: whether you are inside a Project with its own rules, whether
 - November 5, 2026 First published with cross-platform override rules for ChatGPT, Codex, Claude, Claude Code, and Meta Muse.
 
 ## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 - [OpenAI Help Center: Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 

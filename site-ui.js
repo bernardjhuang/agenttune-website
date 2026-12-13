@@ -4,7 +4,7 @@
   const observed = new WeakSet(), widths = new WeakMap();
   let pending = false;
   function resize(editor) {
-    if (!editor || editor.tagName !== 'TEXTAREA' || !editor.getBoundingClientRect().width) return;
+    if (!editor || editor.tagName !== 'TEXTAREA' || editor.id === 'quick-draft' || !editor.getBoundingClientRect().width) return;
     const style = getComputedStyle(editor);
     const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
     editor.style.height = 'auto';
@@ -68,126 +68,138 @@
   }
  });
 
- // Home interactive Prompt Workbench + Redline Slop Diff
+ // Each tab owns a real editor. Switching examples never replaces a draft.
  const wb = document.querySelector('[data-hp-workbench]');
  if (wb) {
-  const PRESETS = {
-   advisor: {
-    rules: 'Lead with your recommendation.\nExplain the main reason and practical trade-offs.\nUse a short list only when comparing discrete options.\nState material uncertainty and failure risks.\nChallenge a weak premise with evidence.\nFollow my current prompt when it differs.',
-    prompt: '“I’m feeling stuck on a project. What should I do?” — default assistant vs. rule-calibrated reply',
-    beforeHtml: '<del class="slop-strike">That’s completely normal! Everyone hits a wall sometimes. Here are a few approaches you might try:</del><br>1. Break the project into smaller steps<br>2. Take a short break<br>3. Talk it through with someone<br><del class="slop-strike">Which of these resonates most? Happy to explore any of them!</del>',
-    afterHtml: '<mark class="verdict-mark">List the project’s next three deliverables and mark which one has an unresolved dependency or decision.</mark> Being stuck is usually an unmapped decision rather than missing effort. Name the deliverable you are avoiding; we will isolate the blocker and pick one next move.'
-   },
-   auditor: {
-    rules: 'Start with pass/fail verdict and top defects.\nCite specific evidence or assumptions before proposing changes.\nReject flawed premises outright rather than softening disagreement.\nKeep fixes minimal and name second-order risks.\nOmit conversational throat-clearing and compliments.',
-    prompt: '“Does this architecture look ready for production traffic?” — default politeness vs. anti-sycophancy audit',
-    beforeHtml: '<del class="slop-strike">Great architecture overall! You’ve done an awesome job thinking through the components. One tiny thing you might optionally consider is</del> rate limiting on the public webhook endpoint <del class="slop-strike">depending on your traffic goals. Let me know if you’d like help!</del>',
-    afterHtml: '<mark class="verdict-mark">Not ready for production: two blocking defects.</mark> (1) Unauthenticated webhook lacks HMAC verification and idempotency keys, risking duplicate writes under retries. (2) Single connection pool shares batch analytics and checkout traffic. Fix authentication and split pools before rollout.'
-   },
-   coach: {
-    rules: 'Ask one targeted diagnostic question before prescribing a fix.\nSeparate structural bottlenecks from emotional fatigue.\nGive at most two concrete options with exit criteria.\nPreserve clear boundaries around scope and deadlines.',
-    prompt: '“Should I rewrite this module from scratch or patch the bugs?” — generic menu vs. calibrated coach',
-    beforeHtml: '<del class="slop-strike">That’s such a classic software engineering dilemma! Both options have their pros and cons. Rewriting can be super refreshing, while patching saves time in the short run. What feels most aligned with your team’s vision?</del>',
-    afterHtml: '<mark class="verdict-mark">Before choosing: how many tests currently pass on the module, and which invariant fails most often?</mark> If test coverage exceeds 60% and interfaces stay stable, patch incrementally. Only rewrite if coupling blocks fixing two bugs cleanly this sprint.'
-   }
-  };
-  const editor = wb.querySelector('[data-hp-editor]');
-  const fill = wb.querySelector('[data-hp-lint-fill]');
-  const msg = wb.querySelector('[data-hp-lint-msg]');
-  const stats = wb.querySelector('[data-hp-stats]');
-  const promptEl = wb.querySelector('[data-hp-diff-prompt]');
-  const beforeEl = wb.querySelector('[data-hp-diff-before]');
-  const afterEl = wb.querySelector('[data-hp-diff-after]');
-  const copyBtn = wb.querySelector('[data-hp-copy]');
   const tabs = Array.from(wb.querySelectorAll('[role="tab"]'));
-
-  function updateLint() {
-   if (!editor) return;
-   const val = editor.value || '';
-   const rules = val.split(/\n+/).map(s => s.trim()).filter(Boolean).length;
-   const chars = val.length;
-   const pct = Math.min(100, Math.max(8, Math.round((rules / 12) * 100)));
-   if (stats) stats.textContent = rules + (rules === 1 ? ' rule' : ' rules') + ' · ' + chars + ' chars';
-   if (fill) {
-    fill.style.width = pct + '%';
-    fill.classList.toggle('is-warn', rules < 2 || rules > 10);
-   }
-   if (msg) {
-    if (rules < 2) msg.textContent = 'Under-specified (' + rules + ' rule) — add explicit ordering and critique rules.';
-    else if (rules <= 8) msg.textContent = 'Optimal budget (' + rules + ' rules) — high compliance without lost-in-the-middle decay.';
-    else if (rules <= 10) msg.textContent = 'Near ceiling (' + rules + ' rules) — trim redundant phrasing before pasting.';
-    else msg.textContent = 'Budget cliff risk (' + rules + ' rules) — recall degrades sharply past 10 stacked rules.';
-   }
-  }
-
-  function selectTab(btn) {
-   const key = btn.dataset.preset;
-   const data = PRESETS[key];
-   if (!data) return;
-   tabs.forEach(t => {
-    const active = t === btn;
-    t.setAttribute('aria-selected', String(active));
-    t.tabIndex = active ? 0 : -1;
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const note = wb.querySelector('.reply-note');
+  const defaultNote = note.textContent;
+  function selectTab(index) {
+   tabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[i].hidden = !selected;
    });
-   const panelId = btn.getAttribute('aria-controls');
-   const panel = panelId && document.getElementById(panelId);
-   if (panel && btn.id) panel.setAttribute('aria-labelledby', btn.id);
-   if (editor) {
-    editor.value = data.rules;
-    if (window.ATTextareas) window.ATTextareas.resize(editor);
-   }
-   if (promptEl) promptEl.textContent = data.prompt;
-   if (beforeEl) beforeEl.innerHTML = data.beforeHtml;
-   if (afterEl) afterEl.innerHTML = data.afterHtml;
-   updateLint();
+   const field = panels[index].querySelector('textarea');
+   note.textContent = field.value === field.defaultValue ? defaultNote :
+    'You edited the rules. The example reply still shows the original style.';
+   window.ATTextareas?.resize(field);
   }
-
-  tabs.forEach((btn, idx) => {
-   btn.addEventListener('click', () => selectTab(btn));
-   btn.addEventListener('keydown', e => {
-    let next = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-    else if (e.key === 'Home') next = tabs[0];
-    else if (e.key === 'End') next = tabs[tabs.length - 1];
-    if (next) {
-     e.preventDefault();
-     next.focus();
-     selectTab(next);
+  tabs.forEach((tab, i) => {
+   const panel = panels[i];
+   panel.setAttribute('role', 'tabpanel');
+   panel.setAttribute('aria-labelledby', tab.id);
+   panel.querySelector('.demo-name').hidden = true;
+   const editor = panel.querySelector('textarea');
+   const reveal = panel.querySelector('[data-reveal]');
+   const box = panel.querySelector('.reply-editor');
+   const use = panel.querySelector('[data-use]');
+   const copy = panel.querySelector('[data-hp-copy]');
+   const reset = panel.querySelector('[data-reset]');
+   const status = panel.querySelector('[role="status"]');
+   function showRules(open) {
+    box.hidden = !open;
+    reveal.setAttribute('aria-expanded', String(open));
+    reveal.textContent = open ? 'Hide rules' : 'View rules';
+    if (open) window.ATTextareas?.resize(editor);
+   }
+   function update() {
+    status.textContent = '';
+    reset.hidden = editor.value === editor.defaultValue;
+    use.textContent = reset.hidden ? 'Use this style →' : 'Use my rules →';
+    copy.disabled = !editor.value.trim();
+    selectTab(i);
+   }
+   reveal.hidden = copy.hidden = false;
+   showRules(false);
+   tab.addEventListener('click', () => selectTab(i));
+   tab.addEventListener('keydown', e => {
+    const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[e.key];
+    if (typeof next !== 'number') return;
+    e.preventDefault();
+    selectTab(next);
+    tabs[next].focus();
+   });
+   reveal.addEventListener('click', () => showRules(box.hidden));
+   editor.addEventListener('input', update);
+   reset.addEventListener('click', () => {
+    if (!confirm('Replace your edits with the original rules?')) return;
+    editor.value = editor.defaultValue;
+    update();
+    editor.focus();
+   });
+   copy.addEventListener('click', async () => {
+    try {
+     await navigator.clipboard.writeText(editor.value);
+     status.textContent = 'Rules copied. Paste them into your assistant.';
+     window.atTrack?.('home_copy');
+    } catch {
+     editor.focus();
+     editor.select();
+     status.textContent = 'Rules selected. Use your device’s Copy command.';
+     window.atTrack?.('copy_error');
     }
    });
+   use.addEventListener('click', event => {
+    event.preventDefault();
+    if (copy.disabled) {
+     showRules(true);
+     status.textContent = 'Add a rule or restore the example first.';
+     editor.focus();
+     return;
+    }
+    try {
+     sessionStorage.setItem('at:from-home:v1', JSON.stringify({text: editor.value, style: panel.dataset.style}));
+    } catch {
+     showRules(true);
+     status.textContent = 'Your browser blocked the transfer. Copy your rules here instead.';
+     return;
+    }
+    window.atTrack?.('setup_select');
+    location.assign(use.href + '#from-home');
+   });
   });
-
-  editor?.addEventListener('input', updateLint);
-  copyBtn?.addEventListener('click', async () => {
-   const text = editor?.value || '';
-   const live = wb.querySelector('[data-hp-copy-status]');
-   try {
-    await navigator.clipboard.writeText(text);
-    if (live) live.textContent = 'Copied instruction block to clipboard.';
-    flashCopied(copyBtn);
-   } catch {
-    if (live) live.textContent = 'Clipboard unavailable — select text in editor and press Ctrl/Cmd+C.';
-   }
-  });
-  updateLint();
+  wb.querySelector('[role="tablist"]').hidden = false;
+  selectTab(0);
  }
-
  const form=document.querySelector('[data-resource-filter]');
  if(form){
   const library=form.dataset.resourceFilter==='library',cards=Array.from(document.querySelectorAll(library?'.type-card':'.hub-article-card'));
   const q=form.querySelector('input'), app=form.querySelector('#resource-app'),kind=form.querySelector('#resource-kind');
   function update(){
    let n=0;const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-   cards.forEach(card=>{const text=card.textContent.toLowerCase(),href=card.getAttribute('href');
-    const appMatch=!app.value || (library?href.includes('/'+app.value+'/'):app.value==='coding'?/code|cursor|copilot|cli|agents.md/.test(text):app.value==='claude'?/claude|opus|fable/.test(text):app.value==='chatgpt'?/chatgpt|gpt|astra|sol/.test(text):text.includes(app.value));
+   cards.forEach(card=>{const href=card.getAttribute('href'),text=(card.textContent+' '+href.replace(/[-/]/g,' ')).toLowerCase();
+    const appMatch=!app.value || (library?(app.value==='styles'?!href.startsWith('/library/roles/'):href.includes('/'+app.value+'/')):app.value==='coding'?/code|cursor|copilot|cli|agents.md/.test(text):app.value==='claude'?/claude|opus|fable/.test(text):app.value==='chatgpt'?/chatgpt|gpt|astra|sol/.test(text):text.includes(app.value));
     const kinds={template:/template|prompt/.test(text),developer:/developer|react|typescript|integration|scor|reproduc/.test(text),research:href.startsWith('/research/'),protocol:/test kit|protocol|persistence test/.test(text),setup:/setup|install|instructions|personality|tuning/.test(text)&&!href.startsWith('/research/')};
     card.hidden=!(words.every(w=>text.includes(w))&&appMatch&&(!kind?.value||kinds[kind.value]));if(!card.hidden)n++;
    });
-   form.querySelector('[data-filter-status]').textContent=n+' '+(library?(n===1?'template':'templates'):(n===1?'resource':'resources'))+' found'+(n?'':'. Try fewer filters.');
+   form.querySelector('[data-filter-status]').textContent=n+' '+(library?(n===1?'template':'templates'):(n===1?'resource':'resources'))+' found'+(n?'':'. Try a broader term or clear the filters.');
    if(library)document.querySelectorAll('.type-strip').forEach(s=>s.hidden=!Array.from(s.querySelectorAll('.type-card')).some(c=>!c.hidden));
    else document.querySelectorAll('.guides-grid').forEach(grid=>{grid.hidden=!Array.from(grid.querySelectorAll('.hub-article-card')).some(c=>!c.hidden);let h=grid.previousElementSibling;while(h&&h.tagName!=='H2'&&!h.matches('.hero,.resource-filter')){h.hidden=grid.hidden;h=h.previousElementSibling;}if(h?.tagName==='H2')h.hidden=grid.hidden;});
   }
-  form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',update);form.addEventListener('change',()=>{update();if(window.atTrack)window.atTrack('resource_search');});form.addEventListener('reset',()=>setTimeout(update,0));update();
+  // Restore the directory after Back without including search terms in a URL.
+  let saveTimer;
+  function remember(event){
+   update();
+   clearTimeout(saveTimer);
+   function save() {
+    try { history.replaceState({...history.state, filters:[q.value,app.value,kind?.value]}, ''); }
+    catch { /* Filtering also works with history disabled. */ }
+   }
+   if (event?.type === 'input') saveTimer = setTimeout(save, 120);
+   else save();
+  }
+  if (Array.isArray(history.state?.filters)) {
+   const [query, category, task] = history.state.filters;
+   q.value = query; app.value = category; if(kind)kind.value = task;
+  }
+  form.addEventListener('submit',e=>e.preventDefault());
+  form.addEventListener('input',remember);
+  form.addEventListener('change',()=>{remember();window.atTrack?.('resource_search');});
+  form.addEventListener('reset',()=>setTimeout(remember,0));
+  update();
  }
 
  const rf=document.querySelector('[data-research-filter]');
@@ -365,7 +377,13 @@
   clearBtn?.addEventListener('click',()=>{selected=[];syncUrl();renderCompare();});
   renderCompare();
  }
- const toc=document.querySelector('.article-toc');if(toc&&matchMedia('(max-width:1119px)').matches)toc.open=false;
+ const toc=document.querySelector('.article-toc');
+ if (toc && toc.closest('.press-spread')) {
+  const wide=matchMedia('(min-width:1120px)');
+  toc.open=wide.matches;
+  wide.addEventListener('change',()=>{toc.open=wide.matches;});
+  toc.addEventListener('click', e=>{if (!wide.matches && e.target.closest('a')) toc.open=false;});
+ }
  function openTarget(hash,focus){let target;try{target=document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return;}if(!target)return;let node=target;while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement;}if(focus){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}document.querySelectorAll('.lib-v2-anchor').forEach(a=>a.classList.toggle('is-active',a.hash===hash));}
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;if(document.getElementById(a.hash.slice(1))){e.preventDefault();history.pushState(null,'',a.hash);openTarget(a.hash,true);}});
  window.addEventListener('wheel',()=>document.querySelectorAll('.lib-v2-anchor.is-active').forEach(a=>a.classList.remove('is-active')),{passive:true});
@@ -402,7 +420,7 @@
 
  // ---- Quick-jump palette: "/" or Cmd/Ctrl+K or [data-open-cmdk] ----
  const CORE_ROUTES=[
-  ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive (28 studies)','/research'],['Hub','Platform setup guides (39 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
+  ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive','/research'],['Hub','Platform setup guides (39 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
   ['Tool','Custom instructions generator','/tools/custom-instructions-generator'],['Tool','CLAUDE.md & AGENTS.md generator','/tools/claude-md-generator'],['Tool','Communication preferences builder','/tools/communication-preferences-builder'],['Tool','Instruction checker','/tools/instruction-checker'],['Tool','Instruction converter & merger','/tools/instruction-converter'],['Tool','Instruction test bench','/tools/instruction-test-bench'],['Tool','Muse Soul.md editor','/tools/muse-soul-md-editor'],['Tool','AI memory export reviewer','/tools/ai-memory-reviewer'],['Tool','How to work with me card','/tools/how-to-work-with-me'],['Tool','Enneagram scoring playground','/tools/enneagram-scoring-playground'],
   ['Quiz','Which AI model matches you? (2 min)','/tests/which-ai-matches-you'],['Quiz','AI communication style (12 A/B pairs)','/tests/ai-communication-style'],['Quiz','Meta Muse Soul.md quiz (90 sec)','/tests/muse-soul-quiz'],['Quiz','Coding agent style (CLAUDE.md & AGENTS.md)','/tests/coding-agent-style'],['Quiz','Pushback & conflict style (1 min)','/tests/pushback-conflict-style'],['Quiz','AI slop & sycophancy challenge (8 rounds)','/tests/ai-slop-sycophancy-challenge'],
   ['Test','HEXACO-60 personality test (IPIP-60)','/tests/hexaco'],['Test','MBTI-style test (OEJTS)','/tests/mbti'],['Test','Enneagram test (OEPS)','/tests/enneagram'],['Test','DISC test (ODAT)','/tests/disc'],['Test','Attachment test (ECR-R)','/tests/attachment'],['Test','Big Five test (IPIP-50)','/tests/big-five'],
@@ -435,28 +453,32 @@
    return rows;
   }).catch(()=>(dynamicRoutes=[]));
  }
- let dlg=null,input=null,list=null,items=[],active=0,lastFocus=null;
+ let dlg=null,input=null,list=null,items=[],active=0,lastFocus=null,navigated=false;
  function build(){
   dlg=document.createElement('dialog');dlg.className='cmdk-dialog';dlg.setAttribute('aria-label','Quick jump');
-  dlg.innerHTML='<label for="cmdk-input">Jump to a page</label><input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search 25 roles, 25 models, 28 studies, 39 guides, 43 tunings, 12 quizzes…" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"><ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Results"></ul><div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>';
+  dlg.innerHTML='<label for="cmdk-input">Jump to a page</label><input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Find an app, template or study" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"><button type="button" aria-label="Close search" class="cmdk-close">×</button><ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Results"></ul><div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>';
   document.body.appendChild(dlg);
   input=dlg.querySelector('input');list=dlg.querySelector('ul');
+  dlg.querySelector('.cmdk-close').addEventListener('click',()=>dlg.close());
   input.addEventListener('input',render);
   input.addEventListener('keydown',e=>{
-   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;mark();}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;navigated=true;active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;mark();}
    else if(e.key==='Enter'){e.preventDefault();const a=list.querySelector('[aria-selected="true"] a');if(a)location.href=a.href;}
   });
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus();});
  }
  function score(entry,words){const hay=(entry[1]+' '+entry[2]+' '+(entry[3]||'')+' '+entry[0]).toLowerCase();let s=0;for(const w of words){const i=hay.indexOf(w);if(i<0)return -1;s+=i===0?3:(entry[1].toLowerCase().includes(w)?2:1);}return s;}
- function render(){
+ function render(reason){
+  if (reason !== 'catalog') navigated = false;
+  // A slow catalog response must not change where Enter will take a keyboard user.
+  const selected = navigated ? items[active]?.[2] : null;
   const q=input.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
   const pool=CORE_ROUTES.concat(dynamicRoutes||[]);
   items=(words.length?pool.map(e=>[score(e,words),e]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):pool.filter(e=>e[0]==='Hub'||e[0]==='Tool'||e[0]==='Quiz').slice(0,12)).slice(0,30);
-  active=0;list.textContent='';
+  active=selected ? Math.max(0, items.findIndex(entry=>entry[2]===selected)) : 0;list.textContent='';input.removeAttribute('aria-activedescendant');
   if(!items.length){const li=document.createElement('li');li.className='cmdk-empty';li.setAttribute('role','presentation');li.textContent='No match for “'+input.value.trim()+'”. Try a role, model, framework, or topic (e.g. backend, INTJ, Opus, Soul.md, sycophancy).';list.appendChild(li);input.removeAttribute('aria-activedescendant');return;}
-  items.forEach((e,i)=>{const li=document.createElement('li');li.className='cmdk-item';li.id='cmdk-opt-'+i;li.setAttribute('role','option');const a=document.createElement('a');a.href=e[2];a.tabIndex=-1;const k=document.createElement('span');k.className='cmdk-item-kind';k.textContent=e[0];const t=document.createElement('span');t.textContent=e[1];a.append(k,t);li.appendChild(a);li.addEventListener('mousemove',()=>{if(active!==i){active=i;mark();}});list.appendChild(li);});
+  items.forEach((e,i)=>{const li=document.createElement('li');li.className='cmdk-item';li.id='cmdk-opt-'+i;li.setAttribute('role','option');const a=document.createElement('a');a.href=e[2];a.tabIndex=-1;const k=document.createElement('span');k.className='cmdk-item-kind';k.textContent=e[0];const t=document.createElement('span');t.textContent=e[1];a.append(k,t);li.appendChild(a);li.addEventListener('mousemove',()=>{if(active!==i){navigated=true;active=i;mark();}});list.appendChild(li);});
   mark();
  }
  function mark(){Array.from(list.children).forEach((li,i)=>{if(li.getAttribute('role')!=='option')return;const on=i===active;li.setAttribute('aria-selected',String(on));if(on){input.setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'});}});}
@@ -464,8 +486,8 @@
   if(typeof HTMLDialogElement!=='function')return;
   if(!dlg)build();
   if(dlg.open)return;
-  lastFocus=document.activeElement;input.value='';render();dlg.showModal();input.focus();
-  loadDynamicRoutes().then(()=>{if(dlg.open)render();});
+  lastFocus=document.activeElement;input.value='';render();dlg.showModal();input.focus();list.scrollTop=0;
+  loadDynamicRoutes().then(()=>{if(dlg.open)render('catalog');});
   if(window.atTrack)window.atTrack('quick_jump_open');
  }
  window.ATQuickJump={open:openPalette};

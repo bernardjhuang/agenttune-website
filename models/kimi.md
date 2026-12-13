@@ -215,7 +215,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 2/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `kimi-k3` | 30 | 44.6 · 42.3 · 28.6 · 42.9 · 19.0 | 4.77 | INTJ (13.3% ties) | C | Secure (1.72 / 2.93) |
 | `kimi-k3.1-pro` | 50 | 44.1 · 45.1 · 24.1 · 44.7 · 13.6 | 4.86 | INTJ (16.0% ties) | S/C | Secure (1.58 / 3.18) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/kimi.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/kimi.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

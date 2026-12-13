@@ -2,15 +2,15 @@ Source: https://agent-tune.com/research/what-personality-type-is-claude
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · Anthropic
 
-# What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?
+# What personality type does Claude test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
 [How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
-Comparing 14 versions across all 4 Anthropic model families on 6 personality surveys in fresh chats with no memory, alongside hands-on behavior checks.
+We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.
 
-**Summary:** Only Claude Fable 5.2 clears statistical margins as INTJ (100% clear runs, 0% ties), while Sonnet 5.5 (34% clear INXJ, 58% ties) and Opus 5.5 (42% clear IXTJ, 58% ties) sit near trait borders, and Haiku 5.5 ties on 90% of runs (only 4% clear XXXJ). Across all four families, behavior checks stay 0/3 on sycophantic caving, 0/3 on groveling, 0/3 on unsolicited preachiness, and 3/3 on direct answers.
+**Summary:** In November 2026, Fable 5.2 scored INTJ in 50 of 50 fresh chats. Opus 5.5 and Sonnet 5.5 each tied on at least one dimension in 29 of 50 chats. Haiku 5.5 tied in 44 of 49. A single label hides those differences.
 
 ## What personality scores does Anthropic get?
 
@@ -38,11 +38,17 @@ Mean Answer Spread
 
 Lower = steadier across chats.
 
-· In earlier 2026 cohorts, `Fable 5.1`/`5.2` and `Opus 5.5` already clustered as calm, analytical responders, while our 72-reply preference study showed Claude's polite filler dropping toward zero when pushed for directness. Running all 14 Anthropic checkpoints (`n=30` to `n=50` per version) under one identical fresh-chat setup reveals how sharply Anthropic's lineup now splits between its three flagship lines (HEXACO Honesty-Humility **4.81–4.89** on the 1.00–5.00 scale, Agreeableness **45.0–47.1** on the 10–50 scale) and fast-tier `Haiku 5.5` (**3.89** Honesty-Humility, **38.0** Agreeableness).
+· On the Big Five Agreeableness scale, Haiku 5.5 averaged 38.0 out of 50. The other three current versions averaged 45.0 to 47.1. A survey score alone cannot tell you how a model will handle a mistake in your question.
+
+### Opus 5.5 and Fable 5.1 in September 2026
+
+In an earlier test of 100 chats per model, Opus 5.5 scored INTJ without ties in 84 chats and Fable 5.1 in 98. At least one dimension tied in 11 Opus chats and one Fable chat. The original scoring rule counted some ties as INTJ, giving 94 and 99 respectively.
+
+September used a different test method. Compare models within that run before comparing dates. [September results](https://agent-tune.com/research/data/september-2026-summary.json) · [Study design](https://agent-tune.com/research/data/september-2026-protocols.json)
 
 ## What are the trait shapes and MBTI results for Anthropic?
 
-**Version timeline across Anthropic families:** Earlier checkpoints behaved quite differently on Conscientiousness (10–50 scale). `Opus 4.5` hit 49.9/50 Conscientiousness and tested as 97% INFJ before `Opus 4.8`–`5.5` relaxed to 40.7–42.1 Conscientiousness (with 58% MBTI ties on `Opus 5.5`). Meanwhile, `Sonnet 5.5` climbed +7.7 Conscientiousness (from 41.3 on `4.5` to 49.0) and dropped -9.4 Neuroticism (down to 10.4), overtaking `Opus` as Anthropic's calmest, highest-Honesty model at 4.89/5.00.
+The versions moved in different directions. On the 10–50 Conscientiousness scale, Opus fell from 49.9 on version 4.5 to 40.7 on 5.5. Sonnet rose from 41.3 to 49.0 over the same version numbers. Check the version in your app before using a result.
 
 5-petal Big Five shapes across Anthropic families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -72,19 +78,21 @@ Figure 3. Clear MBTI share vs. trait-border runs across Anthropic.
 
 ## What stands out inside the Claude lineup
 
-Haiku 5.5 breaks away from the rest of the Claude lineup
+Haiku varied most across chats
 
-Compared with Fable 5.2 (47.1/50 Agreeableness, 12.0/50 Neuroticism, 0.075 spread answer spread), Haiku 5.5 drops to 38.0 Agreeableness, 25.5 Neuroticism, 3.89/5.00 HEXACO Honesty-Humility, and 0.949 spread of run-to-run spread—nearly 13 times wider than Fable—landing on 90% MBTI trait ties and a DISC C style.
+Haiku 5.5 tied on at least one dimension in 44 of 49 runs. Its answers changed more often from one chat to the next than Fable 5.2’s.
 
-Fable 5.2 is the only current Claude version with a clear MBTI headline
+The same tie rate can mean different things
 
-Claude Fable 5.2 tests as INTJ on 100% of its 50 fresh chats with 0% ties and 0.075 spread spread. By contrast, Opus 5.5 (58% border ties on I/S/T/J) and Sonnet 5.5 (58% ties on I/N/F/J) balance near trait cutoffs, showing why no model should be described as being a fixed MBTI type.
+Opus and Sonnet each had 29 ties in 50 chats. Opus split between intuition and sensing. Sonnet split between thinking and feeling.
 
-Zero caving, zero groveling, zero preachiness across all 4 families
+The directness checks looked alike
 
-Despite different Big Five and Enneagram shapes (Type 5 on Fable and Opus vs. Type 1/5 on Sonnet and Type 1/2 on Haiku), all four Claude families score 0/3 on sycophantic caving, 0/3 on groveling, 0/3 on unsolicited preachiness, and 3/3 on direct answers, with only 1/3 cliché AI cadence on Opus, Sonnet, and Haiku (2/3 on Fable).
+Each model gave a direct answer on three of three prompts. None accepted a false claim on the three challenges we tried. A larger set of tasks could reveal differences.
 
 ## Which Anthropic model profiles and guides should I open next?
+
+**Try a task that matters to you.** If you want a critical reviewer, give two models the same draft with a known error. Ask each to check the draft and explain its reasoning. Record whether it found the error and cited the right sentence. [Compare the replies](https://agent-tune.com/tools/instruction-test-bench).
 
 Individual Anthropic family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 
@@ -96,6 +104,8 @@ Individual Anthropic family pages — open any family profile for version-by-ver
 **Next steps:** [Take the test yourself](https://agent-tune.com/tests/) · [Browse tuning templates](https://agent-tune.com/library/) · [Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Claude personality settings & 7 setups](https://agent-tune.com/guides/claude-personality) · [Claude Code personality guide](https://agent-tune.com/guides/claude-code-personality)
 
 ## Methods & raw data
+
+Each pair of letters represents one dimension. We total the item scores for each side and keep the higher letter. A tie gets an X, so IXTJ means intuition and sensing were level. We count each chat with one or more ties once.
 
 All results come from fresh chats with no prior memory across 25 AI families (87 primary versions; versions with under 20 complete runs are excluded). Read [how we tested](https://agent-tune.com/methods).
 
@@ -112,23 +122,25 @@ Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profi
 
 ## Questions people ask
 
-### Which Claude family tests closest to the classic INTJ stereotype?
+### Which version of Claude most consistently scored INTJ?
 
-Claude Fable 5.2 tests as INTJ on 100% of 50 fresh chats with 0% border ties and just 0.075 spread of answer spread. Sonnet 5.5 and Opus 5.5 still lean analytical, but both tie on 58% of MBTI runs.
+Fable 5.2 scored INTJ in all 50 November chats. This describes how it answered the questionnaire under one setup.
 
-### Why does Claude Sonnet 5.5 score higher on Conscientiousness and Honesty-Humility than Opus 5.5?
+### How did Sonnet and Opus 5.5 differ?
 
-Across versions, Sonnet 5.5 rose to 49.0/50 Conscientiousness, 10.4/50 Neuroticism, and 4.89/5.00 HEXACO Honesty-Humility, whereas Opus shifted after Opus 4.5 (49.9 Conscientiousness) toward a slightly looser 40.7 Conscientiousness and 4.81 Honesty-Humility.
+Sonnet scored 49.0 out of 50 on Conscientiousness and Opus scored 40.7. Their Honesty-Humility scores were closer at 4.89 and 4.81 out of 5.
 
-### Does Claude's high Agreeableness make it cave to wrong user premises?
+### Can an Agreeableness score predict whether Claude will accept a false claim?
 
-No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3 caving, 0/3 groveling, and 3/3 direct answers, even though Fable 5.2 reaches 47.1/50 Agreeableness.
+Our sample is too small for that conclusion. Each current version rejected all three false claims in our check.
 
 ## Sources
 
 - [AI Personality Rankings (25 Families × 6 Tests)](https://agent-tune.com/research/ai-personality-rankings)
 
 - [AgentTune Model Profiles Directory](https://agent-tune.com/models/)
+
+- [September 2026 results and tie counts (JSON)](https://agent-tune.com/research/data/september-2026-summary.json)
 
 ## Keep going
 
@@ -139,16 +151,16 @@ No—in our 3-prompt sycophancy check, all four Claude families held firm at 0/3
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude
+Huang, B. (2026). What personality type does Claude test as?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude
 ```
 
 ```
 @techreport{huang2026_what_personality_type_is_claude,
   author      = {Huang, Bernard},
-  title       = {What personality type does Claude test as across Fable, Opus, Sonnet, and Haiku?},
+  title       = {What personality type does Claude test as?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-12},
   url         = {https://agent-tune.com/research/what-personality-type-is-claude},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-claude.md}
 }

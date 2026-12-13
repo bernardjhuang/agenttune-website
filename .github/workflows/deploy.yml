@@ -32,6 +32,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install the role card renderer and YAML test runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin ruby
+
       - name: Check quizzes, exports, and consent
         run: npm test
 

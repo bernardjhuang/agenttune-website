@@ -4,11 +4,13 @@ Guide · Gemini
 
 # Gemini Gems, Saved Info, and GEMINI.md templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Open Gemini → Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info) for account-wide rules, or Explore Gems → New Gem for specialized workflows. Pick any of the 4 starters or 16 presets below.
+**Quick answer:** On the web choose Settings → Personal Intelligence → Instructions for Gemini for everyday rules. For a specialist, check Customize → Skills or, where still available, Settings → Gems → New Gem.
 
 ## Quick pick: Top Gemini Gems & Saved Info downloads.
+
+Google is [moving personal accounts from Gems to skills](https://support.google.com/gemini/answer/18560919). Check the [current setup steps](https://agent-tune.com/guides/gemini-personality#skills-and-gems) for your account.
 
 | Template | Surface | Jump / Download |
 | --- | --- | --- |

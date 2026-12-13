@@ -54,7 +54,7 @@ Clear this tool’s text and history
 
 Prefer brief answers → “Start with the answer. Keep routine replies brief; expand when the task needs explanation.”
 
-## Questions
+## Questions and limits
 
 ### Do I need an MBTI or Enneagram type?
 
@@ -68,7 +68,7 @@ They are plain-English behavioral rules. Because models weigh system prompts dif
 
 [Custom instructions examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) explains the workflow. Compare defaults across [25 AI models](https://agent-tune.com/models/) or [For Agents](https://agent-tune.com/agents).
 
-- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Build paste-ready rules from 12 archetypes and 16 toggles.
+- [Custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator) — Edit a reply style, start blank or combine 16 behaviors.
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Instruction checker](https://agent-tune.com/tools/instruction-checker) — Find duplicate rules and wording worth revising.
 

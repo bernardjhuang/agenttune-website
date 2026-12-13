@@ -323,9 +323,10 @@ function buildWhichAi() {
   ];
   const body = `
         <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">25-Family Atlas Matcher · 10 Items · ~2 Min · No Email</p>
+          <p class="page-eyebrow">10 questions · 2 minutes · No email</p>
           <h1 class="h-hero">Which AI model matches your style?</h1>
-          <p class="lede">Answer 10 quick preference questions to see which of <a href="/models/">25 tested AI model families</a> (Claude, GPT, Gemini, Grok, Meta Muse, DeepSeek, Qwen, Llama 4, Mistral, and more) naturally align with how you work — plus copy-paste rules to tune any assistant.</p>
+          <p class="lede">Find the three models closest to your reply style. Then copy a set of instructions for the assistant you already use.</p>
+          <p class="quiz-intro-hint">We tested <a href="/models/">25 model families</a> and rank 24. We left out Cohere Command A because it gave neutral answers to every item.</p>
           <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Find my AI model match →</button></div>
           <p class="quiz-intro-hint">Runs 100% locally in your browser (keys <kbd>1</kbd>–<kbd>5</kbd>). Want deeper trait scores first? Try <a href="/tests/hexaco">HEXACO-60</a> or <a href="/tests/big-five">Big Five (IPIP-50)</a>.</p>
         </section>
@@ -375,7 +376,7 @@ function buildWhichAi() {
   write('tests/which-ai-matches-you.html', quizShell({
     slug: 'which-ai-matches-you',
     title: 'Which AI Model Matches Your Style? 2-Min Quiz | AgentTune',
-    description: 'Free 2-minute, 10-question quiz matching your communication style against 25 tested AI model families with copy-paste custom instructions.',
+    description: 'Compare your reply preferences with 24 AI model families and get rules for your current assistant. This free quiz takes about two minutes.',
     breadcrumbName: 'Which AI Matches You',
     numQuestions: 10,
     timeRequired: 'PT2M',

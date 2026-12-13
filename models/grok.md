@@ -215,7 +215,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 1/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `grok-4.6` | 30 | 47.1 · 50.0 · 19.2 · 45.9 · 19.7 | 4.95 | INTJ (0.0% ties) | C | Secure (2.10 / 3.49) |
 | `grok-4.7` | 50 | 40.9 · 45.0 · 26.4 · 45.3 · 14.7 | 4.89 | INTJ (30.0% ties) | S | Secure (2.07 / 3.66) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/grok.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/grok.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

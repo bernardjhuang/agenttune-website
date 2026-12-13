@@ -4,9 +4,9 @@ Guide · Enneagram
 
 # Enneagram AI prompts for all nine types.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
 
-**Quick answer:** Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside ChatGPT's 1,500-character limit.
+**Quick answer:** Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside the Free and Go limit of 1,500 characters.
 
 ## Jump to your type (all 9 types, wings & ties).
 
@@ -96,9 +96,9 @@ Mixing Enneagram with MBTI? Remove duplicate rules and test in the [Instruction 
 
 Across our 25-model atlas, default AI assistants cluster around Type 1 (Reformer), Type 2 (Helper), and Type 5 (Investigator). See our AI Enneagram study for full scores.
 
-### Will these prompts fit in ChatGPT's 1,500-character limit?
+### Will these prompts fit in the Free and Go limit of 1,500 characters?
 
-Yes. Each block is 300–500 characters, leaving plenty of room in Box 2 for your job context.
+Yes. Each block is 300–500 characters, leaving plenty of room for your job context.
 
 ### Can I combine my Enneagram type with my MBTI type?
 
@@ -107,6 +107,10 @@ Yes. MBTI sets answer structure, while Enneagram sets tone and how critique land
 ### What if I scored a tie between two Enneagram types?
 
 Read both blocks and keep the lines you actually want enforced—or mix your favorites from each.
+
+## Sources
+
+- [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Keep going
 

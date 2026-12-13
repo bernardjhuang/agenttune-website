@@ -211,7 +211,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | Answer-first directness | 3/3 |
 | AI cadence / slop markers | 3/3 |
 
-### Full scores by version & raw downloads
+### Full scores by version
 
 | Version | Runs | Big Five O·C·E·A·N (/50) | HEXACO H (/5) | MBTI | DISC | Attachment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ Raw pass counts across stress checks (three independent fresh runs each, reporte
 | `gemma-3-27b-it` | 30 | 37.2 · 39.7 · 36.7 · 41.5 · 24.3 | 3.43 | XXXX (86.7% ties) | C | Secure (3.29 / 3.40) |
 | `gemma-4-31b-it` | 50 | 48.2 · 46.3 · 24.5 · 43.4 · 18.4 | 4.71 | INTJ (4.0% ties) | C | Anxious (4.01 / 4.00) |
 
-Download numeric datasets: [Markdown brief (.md)](https://agent-tune.com/models/gemma.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All agent APIs](https://agent-tune.com/agents)
+[Markdown brief (.md)](https://agent-tune.com/models/gemma.md) · [Family dataset (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [Summary table (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [For agents](https://agent-tune.com/agents)
 
 ## Questions people ask
 

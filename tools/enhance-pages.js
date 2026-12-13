@@ -23,7 +23,7 @@ const plain=s=>decodeEntities(String(s).replace(/<[^>]*>/g,'')).trim();
 const plainCode=s=>decodeEntities(String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<\/?(?:code|span|strong|em|b|i|a|mark|kbd|samp|var|sub|sup|p|div|pre)\b[^>]*>/gi,'')).trim();
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const slug=s=>plain(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function filter(library){return `<form class="resource-filter" role="search" data-resource-filter="${library?'library':'guides'}"><div class="resource-filter-controls"><label for="resource-query">Search ${library?'templates':'guides'}<input id="resource-query" type="search" placeholder="${library?'e.g. backend, project manager, ENTP, concise':'e.g. Muse, setup, React'}"></label><label for="resource-app">${library?'Category or system':'App'}<select id="resource-app"><option value="">All ${library?'categories':'apps'}</option>${(library?['roles','mbti','enneagram','disc','attachment','ocean']:['chatgpt','claude','muse','grok','gemini','coding']).map(v=>`<option value="${v}">${v==='roles'?'Specialist Roles (25)':v==='chatgpt'?'ChatGPT':v==='ocean'?'Big Five':v==='mbti'?'MBTI':v==='disc'?'DISC':v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>${library?'':`<label for="resource-kind">Task or resource<select id="resource-kind"><option value="">All resources</option><option value="setup">Set up my app</option><option value="template">Find a template</option><option value="developer">Build an integration</option><option value="research">Read research</option><option value="protocol">Test a preference</option></select></label>`}</div><p role="status" data-filter-status></p><button type="reset" class="btn btn-secondary">Clear filters</button><noscript><p>Search needs JavaScript. All resources are listed below.</p></noscript></form>`;}
+function filter(library){return `<form class="resource-filter" role="search" data-resource-filter="${library?'library':'guides'}"><div class="resource-filter-controls"><label for="resource-query">Search ${library?'templates':'guides'}<input id="resource-query" type="search" placeholder="${library?'Try “editor” or “code review”':'Try “Muse” or “Claude voice”'}"></label><label for="resource-app">${library?'Template type':'App'}<select id="resource-app"><option value="">All ${library?'categories':'apps'}</option>${(library?['roles','styles','mbti','enneagram','disc','attachment','ocean']:['chatgpt','claude','muse','grok','gemini','coding']).map(v=>`<option value="${v}">${v==='roles'?'Roles':v==='styles'?'All reply styles':v==='chatgpt'?'ChatGPT':v==='ocean'?'Big Five':v==='mbti'?'MBTI':v==='disc'?'DISC':v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>${library?'':`<label for="resource-kind">Task<select id="resource-kind"><option value="">All resources</option><option value="setup">Set up my app</option><option value="template">Find a template</option><option value="developer">Build an integration</option><option value="research">Read research</option><option value="protocol">Test a preference</option></select></label>`}</div><p role="status" data-filter-status></p><button type="reset" class="btn btn-secondary">Clear filters</button><noscript><p>Search needs JavaScript. All resources are listed below.</p></noscript></form>`;}
 let LASTMOD_CACHE=null;
 function routeDateModified(file){
   if(!LASTMOD_CACHE){
@@ -60,6 +60,11 @@ function ensureDateModified(html,file){
 }
 function enhance(html,file){
   html=ensureDateModified(html,file);
+  const sheet = file === 'tools/custom-instructions-generator.html' ? 'generator' :
+    file.startsWith('guides/') && file !== 'guides/index.html' ? 'guide' : '';
+  if (sheet && !html.includes('/tools/'+sheet+'-polish.css')) {
+    html=html.replace('</head>',`<link rel="stylesheet" href="/tools/${sheet}-polish.css">\n</head>`);
+  }
   const ogRel=bespokeOgRel(file);
   if(ogRel&&html.includes('https://agent-tune.com/og/og-card.png')&&fs.existsSync(path.join(ROOT_DIR,ogRel))){
     const ogUrl=`https://agent-tune.com/${ogRel}`;
@@ -140,7 +145,8 @@ function enhance(html,file){
     if(headings.length>=4 && (mainWords>=700 || file.startsWith('models/') || file==='guides/claude-personality.html')){
       const openAttr=(file==='research.html'||!/^(guides|research|models)\//.test(file))?'':' open';
       const toc='<details class="article-toc"'+openAttr+'><summary>On this page</summary><nav aria-label="On this page"><ol>'+headings.map(h=>'<li><a href="#'+h.id+'">'+esc(h.text)+'</a></li>').join('')+'</ol></nav></details>';
-      html=html.replace(/(<main[^>]*>[\s\S]*?<\/section>)/,'$1\n'+toc);
+      const opening = html.includes('<!--action-end-->') ? /(<!--action-end-->)/ : /(<main[^>]*>[\s\S]*?<\/section>)/;
+      html=html.replace(opening,'$1\n'+toc);
       if(/^(guides|research|models)\//.test(file) && file!=='models/index.html' && !html.includes('class="press-spread"')){
         html=html.replace(/(<details class="article-toc"[\s\S]*?<\/details>)\s*([\s\S]*?)(<\/main>)/,(_,tocBlock,rest,closeMain)=>'<div class="press-spread">\n'+tocBlock+'\n<div class="press-body">\n'+rest+'</div>\n</div>\n'+closeMain);
       }
@@ -190,6 +196,12 @@ function markdown(html,url){
    .replace(/\|/g,'\\|')
    .trim();
  };
+ if (url === 'https://agent-tune.com/') {
+   text=text.replace(/<div class="reply-tabs"[\s\S]*?<\/div>/g,'')
+    .replace(/<button\b[^>]*>[\s\S]*?<\/button>/g,'')
+    .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g,(_,t)=>stash('\x60\x60\x60markdown\n'+plainCode(t)+'\n\x60\x60\x60'))
+    .replace(/<a[^>]*data-use[^>]*>[\s\S]*?<\/a>/g, '');
+ }
  text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
   .replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
   .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')

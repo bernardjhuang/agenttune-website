@@ -1,27 +1,27 @@
 {
   "slug": "chatgpt-custom-instructions-examples",
   "published": "2026-09-25",
-  "updated": "2026-12-03",
-  "title": "20 ChatGPT Custom Instructions Examples (Box 1 + Box 2)",
-  "description": "20 copy-paste ChatGPT Custom Instructions (Box 1 + Box 2 pairs under 1,500 chars) by role—plus 3 scoped ChatGPT Project templates and .md downloads.",
+  "updated": "2026-12-12",
+  "title": "20 ChatGPT Custom Instructions Examples by Role",
+  "description": "Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.",
   "pill": "Guide · ChatGPT",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
-  "h1": "20 ChatGPT custom instructions examples (Box 1 + Box 2).",
-  "dek": "Twenty short role blocks, four downloadable Box 1 + Box 2 pairs, and three Project templates—all well inside ChatGPT's 1,500-char limit.",
-  "lede": "ChatGPT gives you two 1,500-character boxes: who you are (Box 1) and how you want replies shaped (Box 2). Write 1–2 lines about your role and stack in Box 1, then paste one of the crisp Box 2 blocks below—or mix your own in the <a href=\"/tools/custom-instructions-generator#target=chatgpt-custom\">Custom Instructions Generator</a>.",
-  "answer": "Open Settings → Personalization → Custom Instructions (mobile: Settings → Customize ChatGPT). Put 1–2 lines about your role in Box 1, and paste one of the role blocks below into Box 2 ('How would you like ChatGPT to respond?').",
+  "h1": "20 ChatGPT custom instructions examples",
+  "dek": "Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.",
+  "lede": "On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, open Settings → Customize ChatGPT. Describe your work in one sentence and add a block of reply rules.",
+  "answer": "On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, open Settings → Customize ChatGPT. Describe your work in one sentence and add a block of reply rules.",
   "sections": [
     {
       "id": "chatgpt-picker-table",
-      "h2": "Quick pick: Top Box 1 + Box 2 pairs & .md downloads.",
-      "html": "<div id=\"at-template-gallery-meta\" data-platform=\"chatgpt\" data-limit=\"1500\" data-unit=\"chars\" data-generator=\"/tools/custom-instructions-generator#target=chatgpt-custom\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template Pair</th><th scope=\"col\">Best for</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Concise Pro</th><td>Answer-first daily driver</td><td><a href=\"#anyone-straight-answers\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-concise-pro.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Senior Developer</th><td>Root cause, diffs &amp; real tests</td><td><a href=\"#software-developer\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-senior-dev.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Skeptical Analyst</th><td>Objections &amp; anti-sycophancy</td><td><a href=\"#founder\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-skeptical-analyst.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Structured Study Coach</th><td>Intuition first + active practice</td><td><a href=\"#student\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-study-coach.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Project Templates</th><td>Workspace-specific rules</td><td><a href=\"#chatgpt-project-instruction-starters\">Jump ↓</a></td></tr></tbody></table></div>"
+      "h2": "Four downloads with context and reply rules",
+      "html": "<div id=\"at-template-gallery-meta\" data-platform=\"chatgpt\" data-unit=\"chars\" data-generator=\"/tools/custom-instructions-generator#target=chatgpt-custom\" hidden></div><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Template Pair</th><th scope=\"col\">Best for</th><th scope=\"col\">Jump / Download</th></tr></thead><tbody><tr><th scope=\"row\">Concise Pro</th><td>Answer-first daily driver</td><td><a href=\"#anyone-straight-answers\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-concise-pro.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Senior Developer</th><td>Root cause, diffs &amp; real tests</td><td><a href=\"#software-developer\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-senior-dev.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Skeptical Analyst</th><td>Objections &amp; anti-sycophancy</td><td><a href=\"#founder\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-skeptical-analyst.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Structured Study Coach</th><td>Intuition first + active practice</td><td><a href=\"#student\">Jump</a> · <a href=\"/resources/chatgpt/box1-box2-study-coach.md\" download>Download .md</a></td></tr><tr><th scope=\"row\">Project Templates</th><td>Workspace-specific rules</td><td><a href=\"#chatgpt-project-instruction-starters\">Jump ↓</a></td></tr></tbody></table></div>"
     },
     {
       "id": "how-to-use-box1-box2",
       "h2": "How to paste and test in 60 seconds.",
-      "html": "<ol><li>Open <strong>Settings → Personalization → Custom Instructions</strong>. Put your role, stack, or audience in <strong>Box 1</strong>, and paste one block below into <strong>Box 2</strong>.</li><li>If you combine blocks, run the draft through the <a href=\"/tools/instruction-checker\">Instruction Checker</a> so rules don't contradict each other.</li><li>Open a <strong>fresh chat</strong> and test with a real question plus one flawed premise. See <a href=\"/guides/chatgpt-personality-settings\">ChatGPT Personality Settings</a> for preset and Voice Mode tips.</li></ol>"
+      "html": "<p>Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.</p><ol><li>Combine your role and one set of reply rules in the Custom Instructions field. The downloads label these two parts Box 1 and Box 2.</li><li>If you combine blocks, run the draft through the <a href=\"/tools/instruction-checker\">Instruction Checker</a> so rules don't contradict each other.</li><li>Open a <strong>fresh chat</strong> and test with a real question plus one flawed premise. See <a href=\"/guides/chatgpt-personality-settings\">ChatGPT Personality Settings</a> for preset and Voice Mode tips.</li></ol>"
     },
     {
       "id": "twenty-role-blocks",
@@ -31,17 +31,17 @@
     {
       "id": "chatgpt-project-instruction-starters",
       "h2": "ChatGPT Project Instructions templates (per workspace).",
-      "html": "<p>Keep global tone in Box 2, and put workspace rubrics inside <strong>ChatGPT Projects</strong> (up to 8,000 chars; Project rules override global Custom Instructions inside that Project):</p><h3>1. Spec &amp; PRD Critic</h3><div class=\"guide-snippet\">Stress-test specs against edge cases and scope creep.\n- List the top 3 weak assumptions before editing copy.\n- Structure under: Evidence, Metric, Non-Goals, Rollout Risk, Open Questions.\n- Never invent dates or numbers missing from Project files.</div><h3>2. Debug &amp; SQL Pair</h3><div class=\"guide-snippet\">Stay grounded in uploaded schemas and logs.\n- Check uploaded schemas before naming columns; ask if a table is missing.\n- Lead with root cause, exact diff or query, and a minimal test check.</div><h3>3. Editorial &amp; Research Desk</h3><div class=\"guide-snippet\">Edit against uploaded style docs or summarize uploaded PDFs.\n- Cite filename and section for every figure.\n- Flag small samples or missing denominators instead of smoothing them over.</div>"
+      "html": "<p>Keep global tone in Custom Instructions, and put workspace rubrics inside <strong>ChatGPT Projects</strong> (up to 8,000 chars; Project rules override global Custom Instructions inside that Project):</p><h3>1. Spec &amp; PRD Critic</h3><div class=\"guide-snippet\">Stress-test specs against edge cases and scope creep.\n- List the top 3 weak assumptions before editing copy.\n- Structure under: Evidence, Metric, Non-Goals, Rollout Risk, Open Questions.\n- Never invent dates or numbers missing from Project files.</div><h3>2. Debug &amp; SQL Pair</h3><div class=\"guide-snippet\">Stay grounded in uploaded schemas and logs.\n- Check uploaded schemas before naming columns; ask if a table is missing.\n- Lead with root cause, exact diff or query, and a minimal test check.</div><h3>3. Editorial &amp; Research Desk</h3><div class=\"guide-snippet\">Edit against uploaded style docs or summarize uploaded PDFs.\n- Cite filename and section for every figure.\n- Flag small samples or missing denominators instead of smoothing them over.</div>"
     }
   ],
   "faq": [
     {
-      "q": "What should I write in ChatGPT Box 1 vs. Box 2?",
-      "a": "Put 1–2 lines about your role, stack, or audience in Box 1, and paste 5–7 clear rules for order, length, and honest pushback in Box 2."
+      "q": "What do the two parts of a downloaded example mean?",
+      "a": "Box 1 describes your role. Box 2 describes how you want replies written. You can paste both together in the same field."
     },
     {
       "q": "What is the character limit for ChatGPT Custom Instructions?",
-      "a": "Each Custom Instructions box is capped at 1,500 characters, while ChatGPT Projects and Custom GPTs allow up to 8,000 characters."
+      "a": "Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000."
     },
     {
       "q": "Do custom instructions apply to existing chats?",
@@ -60,8 +60,8 @@
   ],
   "sources": [
     {
-      "label": "OpenAI Help Center: Custom Instructions for ChatGPT",
-      "href": "https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt"
+      "label": "OpenAI help on Custom Instructions and plan limits",
+      "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
     },
     {
       "label": "ChatGPT Custom Instructions by Personality Type (16 MBTI)",

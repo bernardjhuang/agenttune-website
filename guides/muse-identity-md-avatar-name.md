@@ -1,26 +1,28 @@
 Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Meta Muse
+[Guides](https://agent-tune.com/guides/) / Meta Muse · Identity.md
 
-# How to change Meta Muse’s avatar, name, and Identity.md.
+# How to change your Meta Muse avatar and name
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.
 
-**Quick answer:** To change Meta Muse's avatar, name, or voice on mobile or muse.ai, tap your Assistant icon → Identity → Edit (Identity.md), or ask Muse in chat to update only Identity.md without touching Soul.md.
+Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 
-## Three ways to change Muse's avatar, name, or voice.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
-| Method | Where | What it changes |
-| --- | --- | --- |
-| Avatar & Identity sheet | Assistant icon → Identity → Edit | Swaps avatar, display name, tagline, and voice without touching `Soul.md`. |
-| Direct `Identity.md` edit | Assistant icon → Identity → Edit (Markdown) | Edits Name, Role, Vibe, and Avatar style in plain text. |
-| Chat command | Ask in Main Chat to edit only `Identity.md` | Updates `Identity.md` while leaving `Soul.md` and `Memory.md` untouched. |
+## What do you want to change?
 
-```markdown
-Update only Identity.md. Change your display name to "Ada", update your avatar vibe to "clean monochrome geometric mark", and keep your role description to one sentence: "Personal research and writing assistant." Do not modify Soul.md or Memory.md.
-```
+### Name or tagline
+
+Save a copy of Identity.md. Edit the name or tagline, then save and reopen Identity to check the result.
+
+### Avatar
+
+Look for an image or avatar control under Identity. If you see only text fields, don’t assume that changing the description will generate a new picture.
 
 ## 3-file kit builder & Identity.md templates.
+
+These examples describe an identity. The app decides which features it supports.
 
 Build a coordinated 3-file starter kit below, or copy a template directly:
 
@@ -52,9 +54,11 @@ Build a coordinated 3-file starter kit below, or copy a template directly:
 
 ## Keep Identity.md separate from Soul.md & Memory.md.
 
+· For example, give your assistant the name “Clara” in Identity.md. Ask Clara to keep feedback to three points in Soul.md.
+
 | File | Controls | Keep out |
 | --- | --- | --- |
-| `Identity.md` | Name, avatar, voice, and one-line role. | Formatting, tone rules, and personal facts. |
+| `Identity.md` | Name, tagline and role. | Formatting, tone rules, and personal facts. |
 | `Soul.md` | Directness, prose vs. lists, pushback, and pacing. | Avatar prompts, voice, and personal history. |
 | `Memory.md` | Facts about you and active projects. | Communication style rules. |
 
@@ -72,23 +76,17 @@ Put your writing rules in `Soul.md` ([20 Soul.md templates](https://agent-tune.c
 
 ## Questions people ask
 
-### Where do I change Meta Muse's name and avatar?
+### Can I change how Muse replies without renaming it?
 
-Tap the Assistant icon → Identity → Edit (or Settings → Personalization → Assistant Identity) to update the avatar, name, voice, or Identity.md text—or ask Muse in chat to edit only Identity.md.
+Yes. Go to Identity → Soul to edit tone and formatting rules separately.
 
-### What is the difference between Identity.md and Soul.md?
+### Can I upload a photo as my avatar?
 
-Identity.md sets who Muse is on screen: display name, avatar, voice, and a short role label. Soul.md sets how Muse talks—tone, brevity, formatting, and pushback.
-
-### Why did changing my Muse avatar reset my tone rules?
-
-If tone rules were stored inside Identity.md, regenerating the avatar or identity can overwrite them. Keep communication rules inside Soul.md instead.
-
-### Can I edit Identity.md without touching Memory.md?
-
-Yes. Tell Muse in chat to update only Identity.md and leave Soul.md and Memory.md alone, or edit Identity.md directly in Assistant Identity.
+Check the options under Identity in your app. The Identity.md text editor alone does not confirm support for photo uploads.
 
 ## What changed
+
+- December 12, 2026 Separated the documented Identity.md path from optional avatar controls.
 
 - December 3, 2026 Removed self-link, moved interactive 3-file kit builder and templates up, and consolidated file boundary + Soul.md pairing guidance.
 
@@ -96,7 +94,7 @@ Yes. Tell Muse in chat to update only Identity.md and leave Soul.md and Memory.m
 
 ## Sources
 
-- [Meta Help Center: Personalize your assistant in Meta Muse](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta help](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 
