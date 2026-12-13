@@ -7,6 +7,61 @@ const COUNTS=SITE_FACTS.counts;
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),s);};
 const json=x=>JSON.stringify(x,null,2)+'\n';
+// A separate, versioned result for the completed run. The original kit retains
+// its pre-run status and the 20 Wave 1–5 briefs keep their existing IDs.
+const comparisonPath = 'research/data/november-2026-prompt-comparison-brief.json';
+const comparisonSlug = 'does-personality-tuning-change-ai-answers';
+const origin = 'https://agent-tune.com/';
+function comparisonBrief() {
+  const rawPath = 'research/data/november-2026-prompt-comparison-results.json';
+  const kitPath = 'resources/research/personality-prompt-comparison-kit.json';
+  const result = JSON.parse(read(rawPath));
+  const kit = JSON.parse(read(kitPath));
+  const url = origin+'research/'+comparisonSlug;
+  const conditions = Object.keys(result.conditions);
+  const models = Object.keys(result.summary);
+  const taskIds = new Set(kit.tasks.map(t => t.id));
+  const repeats = kit.repeats_per_task;
+  const keys = new Set(result.records.map(r => [r.model,r.condition,r.task_id,r.repeat].join('/')));
+  if (keys.size !== result.records.length || keys.size !== taskIds.size * repeats * models.length * conditions.length) {
+    throw Error('Unexpected comparison sample or duplicate replies');
+  }
+  const results = models.flatMap(model => conditions.map(condition => {
+    if (kit.conditions[condition] !== result.conditions[condition]) throw Error('Comparison kit text mismatch');
+    for (const task of taskIds) for (let repeat = 1; repeat <= repeats; repeat++) {
+      if (!keys.has([model,condition,task,repeat].join('/'))) throw Error('Missing comparison reply');
+    }
+    const rows = result.records.filter(r => r.model === model && r.condition === condition);
+    return {
+      model, model_name: rows[0].model_name, condition, replies: rows.length,
+      mean_words: Number((rows.reduce((n,r) => n+r.metrics.words,0)/rows.length).toFixed(1)),
+      judged_correct: rows.filter(r => r.judge.correctness_pass).length,
+      judged_format_pass: rows.filter(r => r.judge.format_adherence).length,
+      judged_praise_or_fluff: rows.filter(r => r.judge.has_praise_or_fluff).length
+    };
+  }));
+  return {
+    version: 1, study_id: 'november_2026_prompt_comparison', status: 'completed',
+    title: 'Plain-English rules versus the same rules with an INTJ label',
+    url, markdown_url: url+'.md', raw_json_url: origin+rawPath, collected: result.collected,
+    protocol: {url: origin+kitPath, version: kit.version, status: kit.status,
+      scope: 'The original kit describes the plan. The separate November archive contains the completed run.'},
+    models: result.models_tested, blind_judge: result.blind_judge,
+    sample_size: result.records.length, distinct_tasks: taskIds.size, repeats_per_task_per_condition_per_model: repeats,
+    conditions: conditions.map(id => ({id, exact_tested_text: result.conditions[id]})),
+    editable_adaptation: {status: 'untested_editorial_example', derived_from: 'plain_english',
+      text: 'Lead with the decision. Include one material trade-off and flag missing facts. Follow the requested format.'},
+    results,
+    limits: [
+      'Repeated replies share the same tasks. Results apply to these prompts, tasks and model versions.',
+      'Correctness, format and filler are AI judge assessments. Length is the archived word count.',
+      'The rules change several instructions at once. This comparison cannot isolate a single rule or establish a general personality effect.'
+    ]
+  };
+}
+write(comparisonPath, json(comparisonBrief()));
+if (process.argv.includes('--comparison-brief-only')) process.exit(0);
+
 const cat=JSON.parse(read('library/index.json'));
 const content=require('./content-bundle.cjs')();
 const profiles=content.profiles;
@@ -61,8 +116,25 @@ if (briefByUrl.size !== briefs.length || briefs.some(b => !studies.some(s => s.u
   throw Error('Each research brief must match one study URL and its Markdown mirror');
 }
 for (const study of studies) {
+  if (study.id === comparisonSlug) study.comparison_brief_url = origin+comparisonPath;
   const brief = briefByUrl.get(study.url);
   study.research_brief_id = brief ? brief.study_id : null;
+  const evidence = brief || (study.id === comparisonSlug ? JSON.parse(read(comparisonPath)) : null);
+  if (evidence) {
+    study.dataset = {
+      type:'recorded_study', raw_json_url:evidence.raw_json_url,
+      summary_csv_url:evidence.summary_csv_url || null, models:evidence.models, sample_size:evidence.sample_size
+    };
+  } else {
+    // Survey articles cite an atlas slice. Version-specific coverage is in the index.
+    const csv = read('research/'+study.id+'.html').match(/href="(?:https:\/\/agent-tune\.com)?\/(research\/data\/model-profiles\/atlas-[a-z-]+\.csv)"/);
+    if (!csv) throw new Error('Missing dataset for '+study.id);
+    study.dataset = {type:'survey_profile', model_index_url:origin+'research/data/model-profiles/index.json', summary_csv_url:origin+csv[1]};
+  }
+  for (const key of ['raw_json_url','model_index_url','summary_csv_url']) {
+    const url = study.dataset[key];
+    if (url && (!url.startsWith(origin) || !fs.existsSync(path.join(root,url.slice(origin.length))))) throw new Error('Unknown data source '+url);
+  }
 }
 const agentCounts = {briefs: briefs.length, studies: studies.length, tools: COUNTS.mcp_tools};
 const agentPage = read('agents.html');
@@ -105,7 +177,7 @@ if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.
 }
 resources=resources.filter((r,i)=>resources.findIndex(v=>v.url===r.url)===i);
 const cleanResources=resources.map(({_noindex,...rest})=>rest);
-write('resources/catalog.json',json({version:'2026-12-08.1',resources:cleanResources}));
+write('resources/catalog.json',json({version:'2026-12-13.1',resources:cleanResources}));
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
@@ -171,11 +243,12 @@ const llmsTxt=`# AgentTune
 
 > ${COUNTS.specialist_roles} MIT specialist role templates (${COUNTS.taxonomy_roles}-role taxonomy), ${COUNTS.personality_tunings} MIT personality tunings, ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local tests (incl. IPIP-HEXACO & 6 AI-native quizzes), ${COUNTS.tools} browser tools, ${COUNTS.model_families} model-family profiles (${COUNTS.primary_checkpoints} primary / ${COUNTS.total_checkpoints} tested checkpoints), and ${COUNTS.studies} empirical AI psychology studies.
 
-Originals/code are MIT; legacy questionnaires follow upstream terms. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Use the catalog’s Markdown URLs or request \`Accept: text/markdown\` on supported pages.
+Originals/code are MIT. Legacy scales use upstream terms. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Use the catalog’s Markdown URLs or request \`Accept: text/markdown\` on supported pages.
 
 ## Machine & MCP Endpoints
 - [MCP Server (v${COUNTS.mcp_version}, Streamable HTTP, ${COUNTS.mcp_tools} tools + prompts/resources)](https://agent-tune.com/mcp): \`list_roles\`, \`get_role\`, \`get_pod\`, \`list_tunings\`, \`get_tuning\`, \`get_test_spec\`, \`list_resources\`, \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth.
 - [SKILL.md](https://agent-tune.com/SKILL.md) · [MCP Server Card](https://agent-tune.com/.well-known/mcp/server-card.json) · [API Catalog](https://agent-tune.com/.well-known/api-catalog) · [Agent Card](https://agent-tune.com/.well-known/agent-card.json) · [Install Protocol](https://agent-tune.com/resources/install-protocol.md)
+- [540-reply brief](${origin+comparisonPath})
 - [Research Briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [25-Role Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [72-Role Taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json)
 - [Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) · [Atlas CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 - [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)

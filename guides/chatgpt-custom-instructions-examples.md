@@ -4,29 +4,31 @@ Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
-**Quick answer:** On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, open Settings → Customize ChatGPT. Describe your work in one sentence and add a block of reply rules.
+**Quick answer:** Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
 
 ## Four downloads with context and reply rules
 
-| Template Pair | Best for | Jump / Download |
+| Template | Best for | Jump / Download |
 | --- | --- | --- |
-| Concise Pro | Answer-first daily driver | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#anyone-straight-answers) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-concise-pro.md) |
+| Concise Pro | Getting the answer first | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#anyone-straight-answers) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-concise-pro.md) |
 | Senior Developer | Root cause, diffs & real tests | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#software-developer) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-senior-dev.md) |
-| Skeptical Analyst | Objections & anti-sycophancy | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#founder) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-skeptical-analyst.md) |
+| Skeptical Analyst | Testing assumptions | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#founder) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-skeptical-analyst.md) |
 | Structured Study Coach | Intuition first + active practice | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#student) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-study-coach.md) |
-| Project Templates | Workspace-specific rules | [Jump ↓](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters) |
+| Project Templates | Rules for one project | [Jump ↓](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters) |
 
-## How to paste and test in 60 seconds.
+## Where to paste your example
+
+- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, use **Settings → Customize ChatGPT**.
+- Enable customization. Paste your context and reply rules together, edit them and save. The downloads call these parts Box 1 and Box 2.
+- Ask a familiar question in a fresh chat. If two rules pull in different directions, [check the wording](https://agent-tune.com/tools/instruction-checker) and try again.
 
 Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 
-- Combine your role and one set of reply rules in the Custom Instructions field. The downloads label these two parts Box 1 and Box 2.
-- If you combine blocks, run the draft through the [Instruction Checker](https://agent-tune.com/tools/instruction-checker) so rules don't contradict each other.
-- Open a **fresh chat** and test with a real question plus one flawed premise. See [ChatGPT Personality Settings](https://agent-tune.com/guides/chatgpt-personality-settings) for preset and Voice Mode tips.
+For a broader change in tone, [choose a personality preset](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers). To start from your communication preferences, [choose an MBTI example](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type).
 
-## The twenty role blocks.
+## Choose your role
 
 ### Software developer
 
@@ -156,9 +158,9 @@ Correct mistakes briefly and keep the chat moving: show the fix, the rule in one
 Lead with the answer or recommendation, then the key reason. Keep routine answers short; expand when asked or when detail changes the choice. State what you don't know in one line, skip praise and closing offers, and correct flawed premises upfront.
 ```
 
-## ChatGPT Project Instructions templates (per workspace).
+## Three templates for individual projects
 
-Keep global tone in Custom Instructions, and put workspace rubrics inside **ChatGPT Projects** (up to 8,000 chars; Project rules override global Custom Instructions inside that Project):
+Keep everyday preferences in Custom Instructions. Add a template below to the relevant project. Its instructions take priority over your saved rules inside that project.
 
 ### 1. Spec & PRD Critic
 
@@ -197,9 +199,11 @@ Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business 
 
 ### Do custom instructions apply to existing chats?
 
-Edits take effect on new chats right away—open a fresh thread to test without older messages anchoring the old style.
+Yes. Saved changes apply to new replies, including those in existing chats. Use a fresh chat to test without the influence of earlier messages.
 
 ## What changed
+
+- December 13, 2026 Added paths to presets and personality examples and clarified when to use project instructions.
 
 - December 3, 2026 Trimmed all 20 role blocks for fast scanning and kept 3 scoped Project starters.
 
@@ -209,10 +213,12 @@ Edits take effect on new chats right away—open a fresh thread to test without 
 
 - [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
+- [OpenAI on project instructions](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
 - [ChatGPT Custom Instructions by Personality Type (16 MBTI)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
 
 ## Keep going
 
 - [Tool: Free ChatGPT Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
-- [Settings: How to change ChatGPT's personality (presets & Voice Mode)](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [16 MBTI: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type)
+- [Settings: Choose a ChatGPT preset or speaking voice](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers)
+- [16 MBTI: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type)

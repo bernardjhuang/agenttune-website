@@ -2,9 +2,13 @@ Source: https://agent-tune.com/tests/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 12 Free Interactive Tests · Scored Locally · No Email
 
-# What do you want from your AI?
+# What would you like help choosing?
 
-Pick a short quiz for a practical setup, or take a longer survey to compare your answers with AI models. Scoring stays in your browser. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator).
+Start with a short quiz or compare your answers with 25 AI model families. Your answers stay in this tab.
+
+[An AI model](https://agent-tune.com/tests/which-ai-matches-you)[A writing style](https://agent-tune.com/tests/ai-communication-style)[A Muse personality](https://agent-tune.com/tests/muse-soul-quiz)[Coding rules](https://agent-tune.com/tests/coding-agent-style)
+
+[Take a personality test](https://agent-tune.com/tests/#psychometric-tests-heading) · [Write your own rules](https://agent-tune.com/tools/custom-instructions-generator)
 
 Quick quizzes · 1 to 3 minutes
 

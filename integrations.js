@@ -105,10 +105,12 @@
       '<details><summary>Optional model guidance</summary><label for="' + uid + '-model">Model<select id="' + uid + '-model" data-model></select></label><p>A prompt cannot switch models. Choose the model in your app separately. <a href="/models/" data-model-profile>View tested model profile →</a></p></details>' +
       '<article class="integration-deep-card prompt-picker-card"><div class="prompt-picker-heading"><h2 data-title></h2><span class="integration-badge" data-badge></span></div>' +
       '<p class="prompt-picker-sub" data-sub></p><p class="prompt-model-note" data-note></p><div class="prompt-picker-steps" data-steps></div>' +
+      (opts.roleEditor ? '<details><summary>Optional style adjustments</summary>' : '') +
       '<div class="prompt-modifiers" data-modifiers role="group" aria-label="Optional style modifiers"><span class="prompt-modifiers-label">Quick modifiers (optional):</span>' +
       MODIFIERS.map(m => '<button type="button" class="btn btn-secondary prompt-mod-btn" data-mod="' + m.id + '" aria-pressed="false">' + escapeHtml(m.label) + '</button>').join('') +
       '</div>' +
-      '<label for="' + uid + '-edit">3. Review and edit your instructions</label>' +
+      (opts.roleEditor ? '</details>' : '') +
+      '<label for="' + uid + '-edit">' + (opts.roleEditor ? '3. Your app export' : '3. Review and edit your instructions') + '</label>' +
       '<div class="prompt-budget-bar" data-budget data-state="empty" aria-hidden="true"><div class="prompt-budget-meta"><span class="prompt-budget-count" data-budget-text></span><span class="prompt-budget-hint" data-budget-hint></span></div><div class="prompt-budget-track"><div class="prompt-budget-fill" data-budget-fill></div></div></div>' +
       '<textarea id="' + uid + '-edit" class="prompt-edit snippet" data-edit spellcheck="false"></textarea>' +
       '<div class="prompt-actions"><button type="button" class="btn btn-primary" data-copy>Copy instructions</button><button type="button" class="btn btn-secondary" data-download>Download file</button><button type="button" class="btn btn-secondary" data-reset>Reset edits</button></div>' +
@@ -204,7 +206,7 @@
         }
       }
       budgetWrap.setAttribute('data-state', state);
-      if (budgetText) budgetText.textContent = countLabel;
+      if (budgetText) budgetText.textContent = (opts.roleEditor ? 'Export · ' : '') + countLabel;
       if (budgetHint) budgetHint.textContent = hintLabel;
       if (budgetFill) budgetFill.style.width = pct + '%';
     }

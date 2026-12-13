@@ -225,6 +225,16 @@ function ogRelForHtml(relFile) {
 // Kicker and deck are written for small link previews. The headline comes from
 // the page unless it needs a shorter version to fit at social-card size.
 const featured = {
+  "guides/ai-custom-instructions-character-limits.html": ["ChatGPT  /  Codex", "Count characters and UTF-8 bytes against the limit for your app.", "Will your custom instructions fit?"],
+  "guides/gemini-live-voices-personal-intelligence.html": ["Gemini Live  /  Voice", "Preview a voice on Android or iPhone and find the settings for spoken replies.", "Change Gemini Live’s voice"],
+  "guides/muse-vs-chatgpt-vs-claude-personality.html": ["Comparison  /  Saved instructions", "Find each setting and try the same planning question in a fresh chat.", "Meta Muse vs. ChatGPT vs. Claude"],
+  "guides/make-claude-more-direct.html": ["Claude  /  Research", "What happened when we asked for shorter replies in two different experiments.", "How to make Claude more direct"],
+  "guides/claude-personality.html": ["Claude  /  Preferences", "Try seven writing styles or set separate rules for one project.", "Change how Claude writes"],
+  "guides/grokbot-personality.html": ["Grok Bot  /  Characters", "Give your bot a job, set boundaries and choose how it should answer.", "16 Grok Bot personality profiles"],
+  "guides/grok-personality-settings.html": ["Grok  /  Preferences", "Choose how Grok replies in everyday chats. Try one of six prompts.", "Customize Grok’s personality"],
+  "tools/instruction-test-bench.html": ["Blind comparison  /  400 replies", "Read two real answers, pick one and reveal the instruction behind it.", "Which reply would you keep?"],
+  "tools/instruction-checker.html": ["Instruction checker", "Spot repeated rules and conflicting instructions before you save.", "Check your prompt for conflicts"],
+
   "index.html": ["Free custom instructions", "Compare three reply styles."],
   "about.html": ["About AgentTune", `${counts.studies} studies, ${counts.model_families} model families and ${counts.total_templates} free templates.`, "Why we study how AI answers"],
   "about/bernard-huang.html": ["About the author", "Meet the creator of AgentTune and explore his research on AI behavior."],
@@ -233,7 +243,7 @@ const featured = {
   "research.html": [`Research  /  ${counts.studies} studies`, "Compare experiments on prompts, memory and model behavior. Check the data behind each finding."],
   "models/index.html": [`Model profiles  /  ${counts.primary_checkpoints} ranked versions`, "Compare survey answers across fresh chats and see how each model handled specific tasks."],
   "guides/index.html": [`${counts.indexed_guides} setup guides`, "Set up ChatGPT, Claude, Meta Muse, Gemini and coding assistants."],
-  "library/index.html": [`Library  /  ${counts.total_templates} templates`, `Choose from ${counts.personality_tunings} reply styles and ${counts.specialist_roles} specialist roles. Edit the rules before you copy them.`],
+  "library/index.html": [`Library  /  ${counts.total_templates} templates`, `Pick a task, edit a starter or browse ${counts.specialist_roles} specialist roles.`],
   "tests/index.html": [`${counts.tests} free quizzes`, "Match your style to an AI model or take a personality survey. Results are scored in your browser."],
   "tools/index.html": [`${counts.tools} free tools`, "Write, check and convert instructions in your browser. No signup required."],
   "guides/muse-personality.html": ["Meta Muse  /  Setup guide", "Find Soul.md, add a short set of rules and test how Muse replies in a new chat."],

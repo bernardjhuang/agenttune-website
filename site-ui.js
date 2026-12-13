@@ -4,7 +4,7 @@
   const observed = new WeakSet(), widths = new WeakMap();
   let pending = false;
   function resize(editor) {
-    if (!editor || editor.tagName !== 'TEXTAREA' || editor.id === 'quick-draft' || !editor.getBoundingClientRect().width) return;
+    if (!editor || editor.tagName !== 'TEXTAREA' || ['quick-draft','count-text'].includes(editor.id) || !editor.getBoundingClientRect().width) return;
     const style = getComputedStyle(editor);
     const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
     editor.style.height = 'auto';
@@ -197,8 +197,27 @@
   }
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('input',remember);
-  form.addEventListener('change',()=>{remember();window.atTrack?.('resource_search');});
+  form.addEventListener('change',()=>{
+   remember();
+   window.atTrack?.('resource_search');
+   if(cards.every(c=>c.hidden))window.atTrack?.('resource_empty');
+  });
   form.addEventListener('reset',()=>setTimeout(remember,0));
+  if(library){
+   function browse(){
+    const prefix='#browse-templates=';
+    if(!location.hash.startsWith(prefix))return;
+    try{q.value=decodeURIComponent(location.hash.slice(prefix.length)).slice(0,150);}
+    catch{q.value='';}
+    app.value='';
+    remember();
+    try{history.replaceState(history.state,'','#browse-templates');}catch{}
+    document.getElementById('browse-templates')?.scrollIntoView();
+    q.focus({preventScroll:true});
+   }
+   window.addEventListener('hashchange',browse);
+   browse();
+  }
   update();
  }
 
@@ -296,7 +315,50 @@
   const clearBtn=compareTray.querySelector('[data-compare-clear]');
   const wrap=compareTray.querySelector('[data-compare-table-wrap]');
   const cStatus=compareTray.querySelector('[data-compare-status]');
+  const jump=document.querySelector('[data-jump-compare]');
+  const results=compareTray.querySelector('[data-compare-results]');
+  const link=compareTray.querySelector('[data-compare-link]');
   const MAX_COMPARE=3;
+  function updateJump(){
+   if(!jump)return;
+   jump.hidden=compareTray.hidden || compareTray.getBoundingClientRect().bottom>65;
+  }
+  window.addEventListener('scroll',updateJump,{passive:true});
+  window.addEventListener('resize',updateJump);
+  jump?.addEventListener('click',()=>compareTray.focus({preventScroll:true}));
+  compareTray.querySelector('[data-compare-copy]')?.addEventListener('click',async()=>{
+   const share=new URL(location.pathname,location.origin);
+   share.searchParams.set('compare',selected.join(','));
+   share.hash='comparison';
+   try{
+    await navigator.clipboard.writeText(share.href);
+    cStatus.textContent='Comparison link copied.';
+   }catch{
+    link.value=share.href;link.hidden=false;link.select();
+    cStatus.textContent='Copy the selected link.';
+   }
+  });
+  function renderResults(){
+   if(!results)return;
+   results.replaceChildren();
+   for(const slug of selected){
+    const {name,consistency,sample}=bySlug.get(slug);
+    const card=document.createElement('article');
+    function add(tag,label){
+     const el=document.createElement(tag);el.textContent=label;card.appendChild(el);return el;
+    }
+    add('strong',sample?.name||name);
+    add('p','Survey consistency · '+consistency);
+    if(sample){
+     add('p','Average words per reply · '+sample.baseline+' by default, '+sample.checklist+' with a checklist.');
+     add('a','Read two replies →').href='/tools/instruction-test-bench?task=plan_1&model='+sample.slug+'#compare';
+    }else{
+     add('p','This version was outside the 20-task experiment.');
+     add('a','Read the survey profile →').href='/models/'+slug;
+    }
+    results.appendChild(card);
+   }
+  }
 
   function parseCompareUrl(){
    try{
@@ -311,11 +373,15 @@
     const u=new URL(location.href);
     if(selected.length)u.searchParams.set('compare',selected.join(','));
     else u.searchParams.delete('compare');
+    if(!selected.length && u.hash==='#comparison') u.hash='';
     history.replaceState(null,'',u.pathname+(u.search?u.search:'')+u.hash);
    }catch{}
   }
 
   function renderCompare(){
+   if(link)link.hidden=true;
+   if(jump)jump.textContent='View selection ('+selected.length+'/3) ↑';
+   renderResults();
    buttons.forEach(btn=>{
     const slug=btn.dataset.compareToggle;
     const on=selected.includes(slug);
@@ -325,7 +391,7 @@
     btn.disabled=!on&&selected.length>=MAX_COMPARE;
    });
    if(!selected.length){
-    compareTray.hidden=true;
+    compareTray.hidden=true;updateJump();
     if(wrap)wrap.textContent='';
     if(cStatus)cStatus.textContent='';
     return;
@@ -364,7 +430,7 @@
     });
     tbody.appendChild(tr);
    });
-   tbl.appendChild(tbody);wrap.appendChild(tbl);
+   tbl.appendChild(tbody);wrap.appendChild(tbl);updateJump();
   }
 
   buttons.forEach(btn=>btn.addEventListener('click',()=>{
@@ -372,9 +438,16 @@
    if(!bySlug.has(slug))return;
    if(selected.includes(slug))selected=selected.filter(s=>s!==slug);
    else if(selected.length<MAX_COMPARE)selected=[...selected,slug];
+   const before=btn.getBoundingClientRect().top;
    syncUrl();renderCompare();
+   // Keep the selected card in place when a tall comparison appears above it.
+   const shift=btn.getBoundingClientRect().top-before;
+   if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});
+   updateJump();
   }));
-  clearBtn?.addEventListener('click',()=>{selected=[];syncUrl();renderCompare();});
+  clearBtn?.addEventListener('click',()=>{
+   selected=[];syncUrl();renderCompare();document.getElementById('models-keyword')?.focus({preventScroll:true});
+  });
   renderCompare();
  }
  const toc=document.querySelector('.article-toc');
@@ -420,6 +493,13 @@
 
  // ---- Quick-jump palette: "/" or Cmd/Ctrl+K or [data-open-cmdk] ----
  const CORE_ROUTES=[
+  ['Task','Shorter answers with no fluff','/library/#find-task=concise'],
+  ['Task','Get honest feedback and pushback','/library/#find-task=critic'],
+  ['Task','Edit my writing in my own voice','/library/#find-task=editor'],
+  ['Task','Make a plan','/library/#find-task=planner'],
+  ['Task','Review code','/library/#find-task=code'],
+  ['Task','Check sources','/library/#find-task=sources'],
+  ['Task','Check prompt length, character limits and bytes','/guides/ai-custom-instructions-character-limits'],
   ['Hub','Home','/'],['Hub','Specialist roles library (25 roles & 5 pods)','/library/roles/'],['Hub','Template library (68 MIT profiles)','/library/'],['Hub','Model personality profiles (25 families)','/models/'],['Hub','Research archive','/research'],['Hub','Platform setup guides (39 guides)','/guides/'],['Hub','Free AI & personality tests (12 quizzes)','/tests/'],['Hub','Free instruction tools (10 tools)','/tools/'],['Hub','About AgentTune & methodology','/about'],
   ['Tool','Custom instructions generator','/tools/custom-instructions-generator'],['Tool','CLAUDE.md & AGENTS.md generator','/tools/claude-md-generator'],['Tool','Communication preferences builder','/tools/communication-preferences-builder'],['Tool','Instruction checker','/tools/instruction-checker'],['Tool','Instruction converter & merger','/tools/instruction-converter'],['Tool','Instruction test bench','/tools/instruction-test-bench'],['Tool','Muse Soul.md editor','/tools/muse-soul-md-editor'],['Tool','AI memory export reviewer','/tools/ai-memory-reviewer'],['Tool','How to work with me card','/tools/how-to-work-with-me'],['Tool','Enneagram scoring playground','/tools/enneagram-scoring-playground'],
   ['Quiz','Which AI model matches you? (2 min)','/tests/which-ai-matches-you'],['Quiz','AI communication style (12 A/B pairs)','/tests/ai-communication-style'],['Quiz','Meta Muse Soul.md quiz (90 sec)','/tests/muse-soul-quiz'],['Quiz','Coding agent style (CLAUDE.md & AGENTS.md)','/tests/coding-agent-style'],['Quiz','Pushback & conflict style (1 min)','/tests/pushback-conflict-style'],['Quiz','AI slop & sycophancy challenge (8 rounds)','/tests/ai-slop-sycophancy-challenge'],

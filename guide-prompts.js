@@ -22,6 +22,25 @@
   });
   function offerFeedback(block) {
     if (!block.closest("[data-guide-card]") || block.querySelector(".guide-feedback")) return;
+    const card = block.closest("[data-guide-card]");
+    const trial = [...document.querySelectorAll("[data-guide-trial]")].find(t => t.dataset.guideTrial === card.id) ||
+      card.querySelector(".guide-try");
+    if (trial) {
+      if (!trial.id) trial.id = "try-" + card.id;
+      trial.tabIndex = -1;
+      const next = document.createElement("a");
+      next.className = "trial-link";
+      next.href = "#" + trial.id;
+      next.textContent = "After saving, try this question ↓";
+      next.addEventListener("click", event => {
+        event.preventDefault();
+        const example = trial.closest("details");
+        if (example) example.open = true;
+        trial.focus({preventScroll:true});
+        trial.scrollIntoView({block:"center"});
+      });
+      block.append(next);
+    }
     const feedback = document.createElement("span");
     feedback.className = "guide-feedback";
     feedback.setAttribute("role","group");

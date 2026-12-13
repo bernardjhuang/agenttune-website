@@ -4,7 +4,7 @@ AI behavior · November 2026 · 540 replies
 
 # Does personality tuning change AI answers?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
 [How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json)
 
@@ -50,11 +50,9 @@ Start with the answer or recommendation. Be concise and explicit about trade-off
 
 ## November 2026: 540-reply study and 72-reply Claude check
 
-We tested three models on November 23, 2026 ([540-reply JSON](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [20-task kit](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)).
+We tested three models on November 23, 2026 ([540-reply JSON](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [structured brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) · [20-task kit](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)).
 
 On DeepSeek, replies with filler fell from 36.7% to 20.0% with plain rules. Adding the INTJ label reduced filler to 3.3%, while accuracy moved from 95.0% to 93.3%.
-
-In a separate 72-reply check using the [Claude Preferences kit](https://agent-tune.com/resources/research/claude-preferences-kit.json) ([72-reply JSON](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json)), tuning lifted Claude Opus 5.5 (75% → 100% accuracy and <=100w pass, 123.0 → ~64w) and Claude Fable 5.2 (83.3% → 100% accuracy, 75% → 100% word pass, 102.6 → ~64w).
 
 | Model · Prompt (n = 60/row) | Accuracy | Format | Answer-First (/5) | Filler | Words | Questions |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -76,9 +74,13 @@ Blind-judged correctness pass rates (%) across 540 replies (n = 60 per bar). Dee
 
 Fluff rate (%) measured by blind judge Gemini 4 Argon. Both Sol and Fable 5.2 maintain 0% fluff, while DeepSeek V4 Pro drops from 36.7% at baseline to 3.3% under Rules + INTJ.
 
-> **Chart — 72-Reply Claude Preferences Check: Compliance Rates (%) & Mean Words:** Baseline vs. system-prompted Personal Preferences across Claude Opus 5.5 and Claude Fable 5.2 (n = 12 per arm). Correctness %: Opus 5.5 Baseline 75, Opus 5.5 Tuned 100, Fable 5.2 Baseline 83, Fable 5.2 Tuned 100; <=100-Word Pass %: Opus 5.5 Baseline 75, Opus 5.5 Tuned 100, Fable 5.2 Baseline 75, Fable 5.2 Tuned 100; Answer-First %: Opus 5.5 Baseline 100, Opus 5.5 Tuned 100, Fable 5.2 Baseline 92, Fable 5.2 Tuned 100.
+### How often did Claude stay within 100 words?
 
-System-prompt conditioning lifts both Claude Opus 5.5 and Claude Fable 5.2 to 100% correctness, 100%
+In a separate [72-reply check](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json), we used the [Claude Preferences kit](https://agent-tune.com/resources/research/claude-preferences-kit.json) to simulate account and project instructions through the API. The recorded count was at most 100 words in 6/12 Opus 5.5 and 7/12 Fable 5.2 baseline replies. Pooling both models, 24/24 account and 23/24 project replies stayed within the limit. [Compare recorded counts and AI grades](https://agent-tune.com/guides/make-claude-more-direct#what-changed-in-our-tests).
+
+> **Chart — Claude API replies within 100 words (%):** Recorded lengths and AI grades for 12 replies per baseline and 24 per simulation, pooling both models. Recorded word count (%): Opus 5.5 baseline 50.0, Fable 5.2 baseline 58.3, Account simulation 100.0, Project simulation 95.8; AI judge (%): Opus 5.5 baseline 75.0, Fable 5.2 baseline 75.0, Account simulation 100.0, Project simulation 100.0.
+
+The AI judge marked a 102-word project reply as within the limit. Both simulations use API system prompts. They cannot compare Claude’s app settings.
 
 ## September 2026: 60-reply pilot on Claude Opus 5.5
 
@@ -130,7 +132,7 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technica
   title       = {Does personality tuning change AI answers?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-12},
+  date        = {2026-12-13},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md}
 }

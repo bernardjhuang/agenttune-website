@@ -4,7 +4,7 @@ Guide · DeepSeek
 
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
 **Quick answer:** In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. For reasoning models like R1, set rules on the final answer instead of micromanaging step-by-step thinking.
 
@@ -15,6 +15,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | DeepSeek API (V3–V4) | `messages: [{ role: "system", content: "..." }]` | Group tone, bans, and format into `<role>`, `<constraints>`, and `<output_format>` tags. |
 | DeepSeek Reasoning (R1 / DeepThink) | `user` prompt header or short `system` block | Guide the final visible answer (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler. |
 | DeepSeek Web / Mobile | First message of a new chat (or saved snippet) | Start a fresh chat when switching tasks so old turns don't dilute your rules. |
+
+**Try a claim with a known answer.** Is 12 out of 40 a majority? The share is 30%. [See how a DeepSeek reply changed when the prompt asked it to correct false premises](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example). One example can show a failure without proving a general accuracy gain.
 
 ## Four copy-paste DeepSeek XML system prompt templates.
 

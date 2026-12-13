@@ -2,28 +2,27 @@ Source: https://agent-tune.com/guides/what-is-meta-muse
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Guide · Meta Muse
 
-# What is Meta Muse? How it works, plans, and the three files.
+# What is Meta Muse and how do I get started?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
-**Quick answer:** Meta Muse (muse.ai and iOS/Android) is Meta's standalone personal AI agent with its own cloud workspace, Connectors, scheduled Tasks, Side Chats, and three editable files: Soul.md (tone and rules), Identity.md (name, avatar, voice), and Memory.md (saved facts). Plans are Free ($0), Power ($20/month), and Maximum ($100/month).
+**Quick answer:** Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.
 
-## Meta Muse vs. Meta AI: what is different.
+## Try your first task in Main Chat
 
-Muse and Meta AI are separate products:
+Ask for a plan you can check without sharing private information.
 
-| Feature | Meta Muse (`muse.ai` & app) | Meta AI (WhatsApp, IG, web) |
-| --- | --- | --- |
-| Setup | Personal cloud workspace with backups, Connectors, and Tasks | Built-in chat assistant inside Meta apps |
-| Customization | Editable `Soul.md`, `Identity.md`, and `Memory.md` | Basic chat prompts and memory toggles |
-| Chats | One ongoing Main Chat plus throwaway Side Chats | Standard multi-thread chat history |
-| Actions | Approval prompts for email or purchases ([approval guide](https://agent-tune.com/guides/muse-personality#muse-connectors-and-tasks-approvals)) | No cloud workspace or Connector approvals |
+```markdown
+Help me plan a 30-minute weekly review for a small project.
+```
 
-See [Meta AI vs. Meta Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality) for a direct tone comparison.
+Do the steps fit into 30 minutes? If the answer is too long, try “Keep it to three steps with minutes for each.” Save a style preference only if you want it on future tasks.
+
+Already using Meta AI in WhatsApp or Instagram? [Move a chat preference into Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality).
 
 ## The three files: Soul.md, Identity.md, and Memory.md.
 
-· On `muse.ai` or mobile, tap **Assistant icon → Identity** to edit all three files:
+· Select the **assistant icon → Identity**. Choose the file that matches what you want to change.
 
 | File | Controls | Path | Next step |
 | --- | --- | --- | --- |
@@ -31,7 +30,7 @@ See [Meta AI vs. Meta Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-p
 | `Identity.md` | Name, avatar & voice | Identity → Edit | [Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name) |
 | `Memory.md` | Saved facts & context | Identity → Memory | [Memory.md guide](https://agent-tune.com/guides/muse-memory-md-privacy-reset) |
 
-Keep writing rules in `Soul.md` so avatar edits never erase them ([full Soul.md guide](https://agent-tune.com/guides/muse-personality)).
+For a reusable planning preference, [edit Soul.md](https://agent-tune.com/guides/muse-personality). Keep a copy of the original text first.
 
 ## Plans and pricing.
 
@@ -41,16 +40,11 @@ Keep writing rules in `Soul.md` so avatar edits never erase them ([full Soul.md 
 | Power | $20/month | 500M Muse tokens/week |
 | Maximum | $100/month | 3B Muse tokens/week |
 
-See [Meta’s plans page](https://www.meta.com/help/subscriptions/1021145227643680/) and [permissions guide](https://www.meta.com/help/artificial-intelligence/1047255454427887/) before connecting email or calendar.
+Check [Meta’s plans page](https://www.meta.com/help/subscriptions/1021145227643680/) for current prices and usage allowances before subscribing.
 
-## Memory, training opt-out, and how to reset safely.
+## Check privacy settings before connecting an app
 
-Muse remembers facts from what you say, patterns it notices, Connectors, and `Memory.md`:
-
-- **Edit facts:** Open **Assistant icon → Identity → Memory** to edit `Memory.md`, or ask Muse in chat to forget something.
-- **Opt out of training:** Help improve our AI models starts on by default—switch it off under **Settings → Data controls**.
-- **Use Side Chats:** Keep throwaway work in a Side Chat so it never clutters Main Chat.
-- **Reset warning:** **Settings → Data Controls → Reset Muse** permanently deletes chats, files, and Tasks ([safe reset guide →](https://agent-tune.com/guides/muse-memory-md-privacy-reset)).
+Review **Settings → Data controls → Help improve our AI models** and read [Meta’s permissions guide](https://www.meta.com/help/artificial-intelligence/1047255454427887/) before connecting email or calendar. To correct something Muse has saved, [check one fact in Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset). Reset Muse can permanently delete chats, files and Tasks.
 
 ## Muse's default personality—and where to go next.
 
@@ -66,21 +60,23 @@ Muse remembers facts from what you say, patterns it notices, Connectors, and `Me
 
 ### What is Meta Muse?
 
-Meta Muse is Meta's standalone personal AI agent on muse.ai and iOS/Android. Each account runs in an isolated cloud workspace with Connectors, scheduled Tasks, Side Chats, and three editable files: Soul.md, Identity.md, and Memory.md.
+Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.
 
 ### Is Meta Muse the same as Meta AI?
 
-No. Meta Muse is a separate standalone product with its own cloud workspace and editable Markdown files; Meta AI inside WhatsApp, Instagram, and Facebook does not use Soul.md or Muse's file system.
+Meta Muse is a separate app with a personal workspace and editable files. Meta AI in WhatsApp and Instagram uses chat prompts and available memory settings.
 
 ### Is Meta Muse free?
 
-Yes—Free ($0) includes a refreshing usage allowance, Power is $20/month (500M Muse tokens/week), and Maximum is $100/month (3B tokens/week).
+Muse offers a free plan with usage limits. Check the subscription page for current paid plans and allowances.
 
 ### How do I change Meta Muse's personality and opt out of training?
 
 Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), and switch off 'Help improve our AI models' under Settings → Data controls.
 
 ## What changed
+
+- December 13, 2026 Added a first task in Main Chat and linked the separate guide for moving a Meta AI preference.
 
 - December 3, 2026 Reordered sections so Meta Muse vs. Meta AI, the three files, plans, and privacy controls appear before next-step links.
 

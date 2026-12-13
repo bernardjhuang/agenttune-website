@@ -6,11 +6,11 @@
   <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
   <meta name="description" content="How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack." />
 
-  <meta property="og:title" content="OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates." />
+  <meta property="og:title" content="Set up AGENTS.md in Codex" />
   <meta property="og:description" content="How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-05" />
-  <meta property="article:modified_time" content="2026-12-03" />
+  <meta property="article:modified_time" content="2026-12-13" />
   <meta property="og:url" content="https://agent-tune.com/guides/codex-agents-md-guide" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates." />
+  <meta name="twitter:title" content="Set up AGENTS.md in Codex" />
   <meta name="twitter:description" content="How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,8 +28,8 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/codex-agents-md-guide.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates","description":"How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.","url":"https://agent-tune.com/guides/codex-agents-md-guide","datePublished":"2026-11-05","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Set up AGENTS.md in Codex","description":"How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.","url":"https://agent-tune.com/guides/codex-agents-md-guide","datePublished":"2026-11-05","dateModified":"2026-12-13","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Set up AGENTS.md in Codex"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the max size for AGENTS.md in OpenAI Codex?","acceptedAnswer":{"@type":"Answer","text":"Codex reads up to 32 KiB (32,768 bytes) combined across all AGENTS.md and AGENTS.override.md files, controlled by project_doc_max_bytes in ~/.codex/config.toml."}},{"@type":"Question","name":"What is the difference between AGENTS.md and AGENTS.override.md?","acceptedAnswer":{"@type":"Answer","text":"When AGENTS.override.md exists in a folder, Codex loads it instead of the sibling AGENTS.md in that folder."}},{"@type":"Question","name":"Which wins when ~/.codex/AGENTS.md and the repo's AGENTS.md conflict?","acceptedAnswer":{"@type":"Answer","text":"The repo's AGENTS.md (and any subfolder file closer to your working directory) loads later and wins conflicts."}},{"@type":"Question","name":"Why didn't Codex pick up my edits to AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Codex loads AGENTS.md once at session startup—start a fresh session after editing."}}]}</script>
 
 
@@ -66,23 +66,30 @@
       <span class="crumb-sep" aria-hidden="true">›</span>
       <a href="/guides/">Guides</a>
       <span class="crumb-sep" aria-hidden="true">›</span>
-      <span class="crumb-current" aria-current="page">OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates</span>
+      <span class="crumb-current" aria-current="page">Set up AGENTS.md in Codex</span>
     </nav>
 
-    <main class="article-wrap guide-prose" id="main" tabindex="-1">
+    <main class="article-wrap guide-prose guide-focused" id="main" tabindex="-1">
+
+      <section class="guide-opening" data-guide-opening="codex-agents-md-guide">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / Codex</p>
+          <h1 class="h-hero h-research-hero">Set up <em class="guide-title-accent">AGENTS.md</em> in Codex</h1>
+          <p class="guide-summary">Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.</p>
+          <p><a href="#agents-md-discovery-merge-order">Which file wins?</a> · <a href="/guides/ai-custom-instructions-character-limits#check-your-text">Count UTF-8 bytes</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-13">December 13, 2026</time> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex docs ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="start-an-agents-file">Start with one testable rule</h2>
+          <p>Back up your existing file. Add this short section and save.</p><div class="guide-snippet" data-guide-kind="rules">## Project checks
+Before changing a dependency, explain why the project needs it and ask for approval.
+After an edit, report which checks ran and which you skipped.</div><p>Ask in the new session</p><div class="guide-snippet" data-guide-kind="question">Without editing anything, what must you do before adding a dependency here? Which file says so?</div><p>Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.</p>
+        </div>
+      </section><!--action-end-->
 
 
-      <section class="hero" style="padding-bottom: 4px;">
-        <p class="page-eyebrow">Guide · OpenAI Codex</p>
-        <h1 class="h-hero h-research-hero">OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Codex loads ~/.codex/AGENTS.md first, then walks from the repo root to your working directory until combined files reach 32 KiB (project_doc_max_bytes = 32768). In any folder, AGENTS.override.md replaces its sibling AGENTS.md, and files closest to your working directory win conflicts.</div>
-      </section>
 
 
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="astra-6" data-guide-target="codex-cli"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=astra-6&amp;target=codex-cli">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="agents-md-discovery-merge-order">How Codex discovers and merges AGENTS.md files.</h2>
@@ -187,9 +194,6 @@
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
 </body>
 </html>

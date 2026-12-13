@@ -10,7 +10,7 @@ Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.
 
 Back up the file. Paste one set of rules at the bottom, keep the original text and save.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Pick a reply style
 
@@ -74,6 +74,8 @@ Look for a test of the assumption that people want the product.
 **Still getting the same reply?** Reopen Soul.md and check that your changes saved. Look for conflicting instructions, change one rule and repeat the same question.
 
 [Explore 20 Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates) · [Merge with an existing file](https://agent-tune.com/tools/muse-soul-md-editor)
+
+Want to check tomorrow too? [Use the five-step persistence test](https://agent-tune.com/guides/muse-soul-md-templates#compare-behavior-and-persistence-kit). We haven’t run the full Muse app trial yet.
 
 ## Three files, three jobs.
 

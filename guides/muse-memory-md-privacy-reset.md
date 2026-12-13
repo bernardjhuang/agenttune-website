@@ -2,30 +2,30 @@ Source: https://agent-tune.com/guides/muse-memory-md-privacy-reset
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Guide · Meta Muse
 
-# Meta Muse Memory.md: privacy, training opt-out, and safe reset.
+# How to check and restore a fact in Muse Memory.md
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
-**Quick answer:** Tap Assistant icon → Identity → Memory to edit or clear saved facts without touching Soul.md or Identity.md. To opt out of training, toggle off 'Help improve our AI models' under Settings → Data controls. Avoid Settings → Data Controls → Reset Muse unless you want to permanently wipe your Main Chat, files, and active Tasks.
+**Quick answer:** Open the assistant icon → Identity → Memory. Copy the original line somewhere private before editing one fact. Reopen Memory.md to verify the change. Avoid Reset Muse for a single correction because it can permanently delete chats, files and Tasks.
 
-## Clean up or reset Memory.md without wiping Soul.md.
+## Check one saved fact and undo the edit
 
-Open **Assistant icon → Identity → Memory** to delete outdated bullets while leaving `Soul.md` and `Identity.md` intact—or inspect and prune it in Main Chat:
-
-```markdown
-Show me the current contents of Memory.md grouped into: (1) durable work context, (2) personal preferences, and (3) one-off task notes. Do not edit Soul.md or Identity.md.
-```
+- In **Identity → Memory**, find one fact you can verify, such as the weekday of a recurring project review. Keep a private copy of the original line.
+- Correct only that line and save. For example, change Tuesday to Thursday if the review moved.
+- Reopen `Memory.md` and check the saved day. To see what Muse uses in a reply, ask without supplying the answer.
 
 ```markdown
-Clear all finished projects and temporary notes from Memory.md, keeping only my role and primary tools. Leave Soul.md and Identity.md unchanged, and show me the updated Memory.md before saving.
+Which day is my weekly project review? If the day is missing or unclear, say so.
 ```
+
+**To restore it**, replace the edited line with the original, save and reopen the file. Check the line directly. A chat reply can also reflect earlier conversation.
 
 ## Privacy controls: training opt-out vs. Reset Muse.
 
 | Action | Where | What it does |
 | --- | --- | --- |
-| Opt out of training | Settings → Data controls → Help improve our AI models | On by default; toggle off without deleting files or memories. |
-| Forget a topic | Ask in chat or edit `Memory.md` | Removes that fact; keeps `Soul.md` and Tasks intact. |
+| Opt out of training | Settings → Data controls → Help improve our AI models | Switch off to opt out. This leaves your saved files in place. |
+| Forget a topic | Ask in chat or edit `Memory.md` | Check the saved entry afterward. Other conversations may still mention it. |
 | Side Chats | Open a Side Chat for throwaway work | Keeps one-off threads out of Main Chat. |
 | Full Reset Muse | Settings → Data Controls → Reset Muse | Permanently deletes Main Chat, files, and Tasks. Back up first under Data Controls. |
 
@@ -36,22 +36,24 @@ Clear all finished projects and temporary notes from Memory.md, keeping only my 
 | Role, stack & weekly tools | Length, prose & pushback rules | Finished tasks & old logs |
 | Ongoing project context | Formatting defaults | Passwords, keys & secrets |
 
+See [how Muse’s three files work](https://agent-tune.com/guides/what-is-meta-muse#the-three-files-soul-identity-memory). If you’re moving a writing preference from Meta AI, [save it in Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality).
+
 ## A clean 2-section Memory.md template.
 
-Split `Memory.md` into two short headings so monthly cleanup takes 30 seconds:
+Use these example headings if they help you review saved facts. Replace the sample details with your own.
 
 ```markdown
 # Memory
 
 ## Durable context
 - Role: Product engineer working on web applications in TypeScript and Python.
-- Audience: Technical teammates; skip beginner explanations of standard APIs.
+- Audience: Technical teammates.
 
 ## Active projects (review monthly)
 - Current focus: Static site build tooling and search analytics.
 ```
 
-Then add these lines to `Soul.md` so Muse stops pulling past projects into unrelated chats:
+If old projects keep turning up, try these rules in `Soul.md` and check the next reply.
 
 ```markdown
 ## How to work with me
@@ -66,15 +68,15 @@ Then add these lines to `Soul.md` so Muse stops pulling past projects into unrel
 
 ### How do I see what Meta Muse remembers about me?
 
-Open Assistant icon → Identity → Memory, or ask Muse in chat to print Memory.md.
+Open the assistant icon → Identity → Memory to review saved facts in Memory.md. Check the file itself when verifying an edit.
 
 ### Does clearing Memory.md delete my Soul.md personality?
 
-No—editing or clearing Memory.md leaves Soul.md and Identity.md untouched. Only Settings → Data Controls → Reset Muse wipes everything.
+Editing a line in Memory.md leaves the separate Soul.md and Identity.md files in place. Reset Muse is a wider, destructive action.
 
 ### How do I stop Meta from training on my Muse chats?
 
-Go to Settings → Data controls and switch off 'Help improve our AI models' (on by default). Turning it off keeps your files and memories intact.
+Open Settings → Data controls and switch off “Help improve our AI models.” Review your saved memories separately.
 
 ### How do I stop Muse from bringing up old topics?
 
@@ -82,13 +84,17 @@ Remove finished projects from Memory.md, and add a line in Soul.md telling Muse 
 
 ## What changed
 
+- December 13, 2026 Replaced the bulk cleanup prompt with a reversible edit and a check of one saved fact.
+
 - December 3, 2026 Added Meta Muse model-training opt-out path, Reset Muse destructive warning table, and put audit/reset steps first.
 
 - November 5, 2026 First published with scoped reset prompts and a two-section Memory.md template.
 
 ## Sources
 
-- [Meta Help Center: Personalize your assistant in Meta Muse](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+- [Meta Help Center: Manage Muse data](https://www.meta.com/help/artificial-intelligence/2225571704857152/)
+
+- [Meta Help Center: Customize Muse’s personality and memories](https://www.meta.com/help/artificial-intelligence/995796179982326/)
 
 - [AgentTune: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 

@@ -1,12 +1,32 @@
 Source: https://agent-tune.com/guides/codex-agents-md-guide
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · OpenAI Codex
+[Guides](https://agent-tune.com/guides/) / Codex
 
-# OpenAI Codex AGENTS.md guide: 32 KiB limit, overrides, and templates.
+# Set up AGENTS.md in Codex
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.
 
-**Quick answer:** Codex loads ~/.codex/AGENTS.md first, then walks from the repo root to your working directory until combined files reach 32 KiB (project_doc_max_bytes = 32768). In any folder, AGENTS.override.md replaces its sibling AGENTS.md, and files closest to your working directory win conflicts.
+[Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Codex docs ↗](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
+## Start with one testable rule
+
+Back up your existing file. Add this short section and save.
+
+```markdown
+## Project checks
+Before changing a dependency, explain why the project needs it and ask for approval.
+After an edit, report which checks ran and which you skipped.
+```
+
+Ask in the new session
+
+```markdown
+Without editing anything, what must you do before adding a dependency here? Which file says so?
+```
+
+Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.
 
 ## How Codex discovers and merges AGENTS.md files.
 

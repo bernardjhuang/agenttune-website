@@ -4,16 +4,20 @@ Setup guides
 
 # Find the right AI setting
 
-Choose your app or search for a task. Each guide shows you where to start and gives you something to try.
+Choose an app for setup steps, or find a specific task below.
 
-## Start here & core mechanics
+[Meta Muse](https://agent-tune.com/guides/muse-personality)[Claude](https://agent-tune.com/guides/claude-personality)[Grok Bot](https://agent-tune.com/guides/grokbot-personality)[ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings)[Gemini](https://agent-tune.com/guides/gemini-personality)
+
+[Change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices) · [Get Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) · [Check a limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+
+## Common tasks
 
 [Start here · How to give your AI a personality: 6 copy-paste prompts. · Six tested rule blocks, settings paths for every app, and a live 6-slider tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 [Master Directory · AI personality & system prompt templates (all apps). · Pick by platform, specialist role, character voice, or personality framework](https://agent-tune.com/guides/ai-personality-templates)
 [Anti-Sycophancy · How to stop AI sycophancy & make AI push back. · Copy-paste challenge rules, 3 unbiased prompt habits, and Agreeableness data](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
-[Limits & Templates · AI custom instructions character limits (2026 cheat sheet). · ChatGPT 1,500 chars, Custom GPTs 8,000-char skeleton, Codex 32 KiB & more](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+[Limits & Templates · Will your custom instructions fit? · Check ChatGPT plan limits and count Codex bytes locally.](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 [Troubleshooting · Why AI ignores custom instructions: precedence & overrides. · Which layer wins across ChatGPT, Claude, Codex & Muse—plus memory migration](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
-[Comparison · Meta Muse vs. ChatGPT vs. Claude: personality & memory. · Settings paths, memory controls, benchmark DNA, and one portable prompt block](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
+[Comparison · Meta Muse vs. ChatGPT vs. Claude · Compare where rules live and run the same task in each app.](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
 
 ## Meta Muse, Claude & ChatGPT
 
@@ -23,7 +27,7 @@ Choose your app or search for a task. Each guide shows you where to start and gi
 [Meta Muse · Identity.md · How to change your Meta Muse avatar and name · Change the assistant’s identity and keep your reply preferences intact.](https://agent-tune.com/guides/muse-identity-md-avatar-name)
 [Meta Muse · Memory.md · Meta Muse Memory.md: privacy, training opt-out & safe reset. · Prune stale facts without wiping Soul.md and avoid an accidental Reset Muse](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
 [Meta AI vs. Muse · How to change Meta AI's personality (vs. Meta Muse). · WhatsApp, Instagram & Messenger prompts vs. standalone Meta Muse Soul.md](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
-[Claude · Setup · How to change Claude's personality: 7 copy-paste prompts. · Personal Preferences paths, Project templates, Skills, mobile sync & benchmarks](https://agent-tune.com/guides/claude-personality)
+[Claude · Setup · How to change Claude’s personality · Choose from seven setups for writing, project work and more.](https://agent-tune.com/guides/claude-personality)
 [Claude · Voice Mode · How to change Claude’s voice · Find the voice selector on your device and change mobile speaking speed.](https://agent-tune.com/guides/claude-voice-mode-voices)
 [Claude · Directness · How to make Claude more direct: 3 editable prompts. · Starter, full, and reviewer blocks with before/after pilot benchmarks](https://agent-tune.com/guides/make-claude-more-direct)
 [Claude · Migration · Claude Styles moved to Skills: how to migrate. · Move old presets cleanly into Personal Preferences, Skills & Claude Code](https://agent-tune.com/guides/claude-styles-to-skills-migration)
@@ -36,7 +40,7 @@ Choose your app or search for a task. Each guide shows you where to start and gi
 
 [Google Gemini · Setup · How to change Gemini’s personality · Save everyday preferences or build a reusable skill or Gem.](https://agent-tune.com/guides/gemini-personality)
 [Google Gemini · Templates · 20 Gemini Gems, Saved Info & GEMINI.md templates. · No-Fluff Search Brief Gem, Code Reviewer, Workspace tools & 4 .md downloads](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
-[Google Gemini · Voice · Google Gemini Live voices: all 10 voices & sync fix. · Compare female, male & British voices + fix Live ignoring Personal Intelligence](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+[Google Gemini · Voice · Change Gemini Live’s voice · Preview and confirm a new voice on Android or iPhone.](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 [Google Search AI · How to change Google AI Overview personality (3 workarounds). · Search query cues, AI Mode follow-ups, and the No-Fluff Search Brief Gem](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
 [Google NotebookLM · NotebookLM custom instructions & Audio Overview prompts. · Interactive studio builder + 4 prompts that cut generic podcast banter](https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview)
 [xAI Grok · How to change Grok's personality: settings & 6 custom prompts. · Customize Grok on X & grok.com, toggle Fun/Concise modes & Grok 4.7 data](https://agent-tune.com/guides/grok-personality-settings)

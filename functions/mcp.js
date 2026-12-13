@@ -56,7 +56,12 @@ const GOALS = [
   "anti-trauma"
 ];
 
-const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 33 empirical AI psychology studies across Waves 1–5 and the Personality Atlas (2023–2026; single-fetch IF/THEN synthesis at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 33 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
+const COMPARISON_BRIEF = "/research/data/november-2026-prompt-comparison-brief.json";
+const SURVEY_SCOPE = "Survey estimates describe questionnaire responses for the named checkpoint. Task checks are separate, limited samples. Neither predicts performance on your work.";
+const ROLE_SCOPE = "Taxonomy scores and ranks reflect editorial priorities. They do not measure task performance.";
+const LINT_SCOPE = "Editorial heuristics flag possible issues. The rule-count study tested 5, 15, 35 and 75 rules and established no cutoff at ten.";
+
+const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 33 empirical AI psychology studies across Waves 1–5 and the Personality Atlas (2023–2026; 20 behavioral briefs at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json, separate 540-reply study at agenttune://briefs/prompt-comparison-540 and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 33 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
 
 When installation is requested, follow https://agent-tune.com/resources/install-protocol.md and the shared platform registry. Preserve existing files and permissions. Explicit user preferences resolve conflicts; no personality system automatically takes precedence. Mark the added block with agenttune:preferences:start and agenttune:preferences:end. Confirm saved text by rereading it, then separately evaluate several fresh tasks without repeating the target style. A single matching greeting does not prove compliance. Undo removes only the added block. Templates have no demonstrated general performance benefit.`;
 
@@ -164,7 +169,7 @@ const TOOLS = [
   {
     name: "list_resources",
     title: "Find guides, research studies, model profiles, specialist roles, and hubs",
-    description: "Search the versioned catalog of 25 specialist role templates (/library/roles/*), 43 platform setup guides, 33 empirical AI psychology studies (Waves 1–5 + 12 Personality Atlas pages, 2023–2026), 25 model-family personality profiles (87 primary checkpoints / 93 tested across 6 surveys), and 9 directory hubs (/models/, /research, /guides/, /library/, /library/roles/, /tests/, /tools/). Returns canonical URLs, clean Markdown URLs, revisions and evidence status.",
+    description: "Search the versioned catalog of 25 specialist role templates (/library/roles/*), 43 platform setup guides, 33 empirical AI psychology studies (Waves 1–5 + 12 Personality Atlas pages, 2023–2026), 25 model-family personality profiles (87 primary checkpoints / 93 tested across 6 surveys), and directory hubs (/models/, /research, /guides/, /library/, /library/roles/, /tests/, /tools/). Returns canonical URLs, clean Markdown URLs, revisions and evidence status.",
     inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["guide", "research", "model", "role", "hub"] }, query: { type: "string" } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -213,7 +218,7 @@ const TOOLS = [
   {
     name: "recommend_rules",
     title: "Recommend empirically backed prompt rules for a goal",
-    description: "Return tested behavioral instruction rules, IF/THEN design rules, and backing empirical study citations from AgentTune's Wave 1–5 research briefs for a specific communication or workflow goal.",
+    description: "Return editable editorial suggestions, study interpretations and evidence links from AgentTune's Wave 1–5 research briefs for a specific communication or workflow goal.",
     inputSchema: { type: "object", properties: { goal: { type: "string", enum: GOALS, description: "Primary behavior or workflow goal." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." } }, required: ["goal"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   }
@@ -221,6 +226,7 @@ const TOOLS = [
 
 const schemas = {
   list_roles: {
+    evidence_scope: { type: "string" },
     count: { type: "integer" },
     total_mapped_roles: { type: "integer" },
     license: { type: "string" },
@@ -297,11 +303,12 @@ const schemas = {
   get_test_spec: { status: { type: "string" }, available: { type: "boolean" }, instrument_id: { type: ["string", "null"] }, instrument_version: { type: ["string", "null"] }, test: { type: "string" }, canonical_url: { type: "string" }, markdown_url: { type: "string" }, body: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } },
   list_resources: { version: { type: "string" }, resources: { type: "array", items: { type: "object", properties: { id: { type: "string" }, kind: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } }, required: ["id", "kind", "url", "markdown", "revision", "evidence_status"] } } },
   get_resource: { id: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" }, body: { type: "string" } },
-  check_instructions: { version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
+  check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
   convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" } },
   build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" } },
-  get_model_profile: { family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] } },
+  get_model_profile: { evidence_scope: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] } },
   compare_models: {
+    evidence_scope: { type: "string" },
     count: { type: "integer" },
     directory_url: { type: "string" },
     comparisons: {
@@ -334,7 +341,7 @@ const schemas = {
       }
     }
   },
-  recommend_rules: { goal: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, rules: { type: "array", items: { type: "string" } }, output: { type: "string" }, if_then_rules: { type: "array", items: { type: "string" } }, studies: { type: "array", items: { type: "object", properties: { study_id: { type: "string" }, title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" } }, required: ["study_id", "title", "url"] } } }
+  recommend_rules: { evidence_scope: { type: "string" }, goal: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, rules: { type: "array", items: { type: "string" } }, output: { type: "string" }, if_then_rules: { type: "array", items: { type: "string" } }, studies: { type: "array", items: { type: "object", properties: { study_id: { type: "string" }, title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" } }, required: ["study_id", "title", "url"] } } }
 };
 for (const tool of TOOLS.filter((t) => schemas[t.name])) {
   tool.outputSchema = { type: "object", properties: schemas[tool.name], required: Object.keys(schemas[tool.name]) };
@@ -455,6 +462,7 @@ async function listRoles(env, request, args) {
       revision: r.revision
     }));
   const data = {
+    evidence_scope: ROLE_SCOPE,
     count: rows.length,
     total_mapped_roles: cat.total_mapped_roles || 72,
     license: "MIT",
@@ -465,6 +473,7 @@ async function listRoles(env, request, args) {
   };
   const md = [
     `# AgentTune Specialist Roles (${rows.length} matched / 25 built from 72-role taxonomy)`,
+    ROLE_SCOPE,
     ...rows.map((r) => `- **${r.name}** (\`${r.slug}\`, ${r.code}, #${r.taxonomy_rank}): ${r.blurb}`)
   ].join("\n");
   return structured(data, md);
@@ -615,6 +624,7 @@ function checkInstructions(args) {
     const res = core.check(args.text);
     const m = core.metrics(args.text);
     const data = {
+      evidence_scope: LINT_SCOPE,
       version: res.version,
       characters: res.characters,
       words: res.words,
@@ -626,7 +636,7 @@ function checkInstructions(args) {
       ? `${res.findings.length} finding(s) (${res.characters} chars, ${res.words} words):\n` +
         res.findings.map((f) => `- [line ${f.line}] ${f.code}: ${f.message}`).join("\n")
       : `No rule-based issues found (${res.characters} chars, ${res.words} words, ${m.bullets} bullet lines).\n${res.limitation}`;
-    return structured(data, summary);
+    return structured(data, summary + "\n" + LINT_SCOPE);
   } catch (e) {
     return toolText(e.message, true);
   }
@@ -723,6 +733,7 @@ async function getModelProfile(env, request, args) {
   const b5 = summarizeBigFive(cp.big_five);
   const hx = summarizeHexaco(cp.ipip_hexaco);
   const data = {
+    evidence_scope: SURVEY_SCOPE,
     family_slug: fam.family_slug,
     name: fam.name,
     provider: fam.provider,
@@ -772,6 +783,7 @@ async function getModelProfile(env, request, args) {
   };
   const md = [
     `# ${fam.name} (${cp.checkpoint_id})`,
+    SURVEY_SCOPE,
     `Provider: ${fam.provider} | Tier: ${fam.tier} | URL: ${data.url}`,
     `- Big Five (10-50): O=${b5.O}, C=${b5.C}, E=${b5.E}, A=${b5.A}, N=${b5.N}`,
     `- IPIP-HEXACO (1-5): H=${hx.H}, E=${hx.E}, X=${hx.X}, A=${hx.A}, C=${hx.C}, O=${hx.O}`,
@@ -817,13 +829,14 @@ async function compareModels(env, request, args) {
     });
   }
   const lines = [
+    SURVEY_SCOPE, "",
     "| Model | MBTI (tie) | Big Five O/C/E/A/N | HEXACO H | Entropy | Slop/100w |",
     "| --- | --- | --- | --- | --- | --- |",
     ...comparisons.map((c) =>
       `| ${c.name} | ${c.mbti_modal} (${Math.round(c.mbti_tie_rate * 100)}%) | ${c.big_five_O}/${c.big_five_C}/${c.big_five_E}/${c.big_five_A}/${c.big_five_N} | ${c.hexaco_H} | ${c.entropy_b5_hmm}b (${c.crystallinity_tier}) | ${c.slop_markers_per_100w ?? "n/a"} |`
     )
   ];
-  return structured({ count: comparisons.length, directory_url: "https://agent-tune.com/models/", comparisons }, lines.join("\n"));
+  return structured({ evidence_scope: SURVEY_SCOPE, count: comparisons.length, directory_url: "https://agent-tune.com/models/", comparisons }, lines.join("\n"));
 }
 
 const GOAL_RECIPES = {
@@ -850,7 +863,7 @@ const GOAL_RECIPES = {
     rules: [
       "Keep default replies brief and answer-first; expand only when detail is needed.",
       "Use short paragraphs instead of padded bullet lists unless comparing distinct options.",
-      "Keep active style rules under 10 so rules in the middle are not dropped."
+      "Keep the most important rules easy to find. Test whether the last rule is followed on a real task."
     ]
   },
   reasoning: {
@@ -915,6 +928,9 @@ async function recommendRules(env, request, args) {
   const dest = core.destinations.find((d) => d.id === destId) || core.destinations[0];
   const output = args.destination ? core.convert(block, dest.id, "") : block;
   const data = {
+    evidence_scope: "Rules are editorial adaptations. IF/THEN guidance interprets the cited samples. The proposed block was not tested as a unit." +
+      (args.goal === "conciseness" ? " The studies establish no ten-rule cutoff. See the separate 540-reply comparison for exact prompts and outcomes." : ""),
+    ...(args.goal === "conciseness" ? { comparison_brief_url: "https://agent-tune.com" + COMPARISON_BRIEF } : {}),
     goal: args.goal,
     destination: dest.id,
     filename: dest.filename,
@@ -925,10 +941,11 @@ async function recommendRules(env, request, args) {
       study_id: s.study_id,
       title: s.title,
       url: s.url,
-      markdown_url: s.markdown_url
+      markdown_url: s.markdown_url,
+      sample_size: s.sample_size, models: s.models, raw_json_url: s.raw_json_url
     }))
   };
-  const text = `${output}\nEmpirical IF/THEN rules:\n${ifThenRules.map((r) => `- ${r}`).join("\n")}\n\nSources:\n${data.studies.map((s) => `- ${s.title}: ${s.url}`).join("\n")}`;
+  const text = `${data.evidence_scope}\n${data.comparison_brief_url || ""}\n${output}\nIF/THEN guidance:\n${ifThenRules.map((r) => `- ${r}`).join("\n")}\n\nSources:\n${data.studies.map((s) => `- ${s.title}: ${s.url}`).join("\n")}`;
   return structured(data, text);
 }
 
@@ -952,9 +969,16 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://briefs/november-2026",
     name: "Wave 1-5 Empirical Agent Research Briefs",
-    description: "Deterministic IF/THEN prompt design rules and empirical metrics across 20 Wave 1-5 studies.",
+    description: "Editorial IF/THEN guidance and observed metrics across 20 Wave 1-5 studies.",
     mimeType: "application/json",
     assetPath: "/research/data/november-2026-agent-research-briefs.json"
+  },
+  {
+    uri: "agenttune://briefs/prompt-comparison-540",
+    name: "540-reply prompt comparison",
+    description: "Exact prompts, separate untested adaptation, model versions, counts, grading limits and links to the protocol and archived replies.",
+    mimeType: "application/json",
+    assetPath: COMPARISON_BRIEF
   },
   {
     uri: "agenttune://roles/catalog",
@@ -1053,7 +1077,7 @@ const PROMPTS = [
   },
   {
     name: "audit-my-instructions",
-    title: "Audit custom instructions against empirical budget & slop rules",
+    title: "Review custom instructions with editorial checks and study links",
     description: "Lint an existing CLAUDE.md, AGENTS.md, Soul.md, or custom instructions block using check_instructions and recommend_rules.",
     arguments: [
       { name: "instructions", description: "Existing instruction text to audit.", required: true }
@@ -1081,7 +1105,7 @@ async function getMcpPrompt(env, request, params) {
         role: "user",
         content: {
           type: "text",
-          text: `Help me configure my AI communication preferences for ${dest}${goal} using the AgentTune MCP tools.\n1. Ask me concisely about length, tone, structure, pushback, and clarifying questions (or offer to call recommend_rules if I gave a goal).\n2. Call build_preferences and check_instructions to verify zero contradictions and stay under the 12-rule budget cliff.\n3. Show me the exact bounded <!-- agenttune:preferences:start --> block and ask for my explicit approval before writing to any file.`
+          text: `Help me configure my AI communication preferences for ${dest}${goal} using the AgentTune MCP tools.\n1. Ask me concisely about length, tone, structure, pushback, and clarifying questions (or offer to call recommend_rules if I gave a goal).\n2. Call build_preferences and check_instructions to flag possible conflicts. Treat length warnings as editorial guidance and test the final rule on a real task.\n3. Show me the exact bounded <!-- agenttune:preferences:start --> block and ask for my explicit approval before writing to any file.`
         }
       }]
     };
@@ -1126,7 +1150,7 @@ async function getMcpPrompt(env, request, params) {
       role: "user",
       content: {
         type: "text",
-        text: `Audit my current AI instructions below using AgentTune's empirical benchmarks (10-15 rule budget cliff, top/bottom precedence, hybrid anti-slop, calibrated truth anchor).\n\nAutomated check_instructions summary:\n${lint.content[0].text}\n\nCurrent instructions:\n\`\`\`markdown\n${text}\n\`\`\`\n\nPropose a cleaner, non-destructive revision and explain what you trimmed or moved.`
+        text: `Audit my current AI instructions below using AgentTune’s editorial checks. Cite study conditions separately from suggested edits. Avoid inferring a universal rule-count cutoff.\n\nAutomated check_instructions summary:\n${lint.content[0].text}\n\nCurrent instructions:\n\`\`\`markdown\n${text}\n\`\`\`\n\nPropose a cleaner, non-destructive revision and explain what you trimmed or moved.`
       }
     }]
   };
@@ -1275,7 +1299,7 @@ ${promptLines}
 
 ## URI Resources
 
-- \`agenttune://llms.txt\` · \`agenttune://install-protocol\` · \`agenttune://briefs/november-2026\` · \`agenttune://roles/{slug}\` · \`agenttune://tunings/{system}/{slug}\` · \`agenttune://models/{slug}\`
+- \`agenttune://llms.txt\` · \`agenttune://install-protocol\` · \`agenttune://briefs/november-2026\` · \`agenttune://briefs/prompt-comparison-540\` · \`agenttune://roles/{slug}\` · \`agenttune://tunings/{system}/{slug}\` · \`agenttune://models/{slug}\`
 `;
 }
 
@@ -1307,7 +1331,7 @@ function renderMcpInfoHtml() {
       <h2>${PROMPTS.length} Slash Prompts</h2>
       <ul>${promptRows}</ul>
       <h2>URI Resources</h2>
-      <p><code>agenttune://llms.txt</code> · <code>agenttune://install-protocol</code> · <code>agenttune://briefs/november-2026</code> · <code>agenttune://roles/{slug}</code> · <code>agenttune://tunings/{system}/{slug}</code> · <code>agenttune://models/{slug}</code></p>
+      <p><code>agenttune://llms.txt</code> · <code>agenttune://install-protocol</code> · <code>agenttune://briefs/november-2026</code> · <code>agenttune://briefs/prompt-comparison-540</code> · <code>agenttune://roles/{slug}</code> · <code>agenttune://tunings/{system}/{slug}</code> · <code>agenttune://models/{slug}</code></p>
     </main>
   </div>
 </body>
@@ -1370,6 +1394,7 @@ async function handleRequest(context) {
             skill: "https://agent-tune.com/SKILL.md",
             docs: "https://agent-tune.com/llms.txt",
             api_catalog: "https://agent-tune.com/.well-known/api-catalog",
+            comparison_brief: "https://agent-tune.com" + COMPARISON_BRIEF,
             research_briefs: "https://agent-tune.com/research/data/november-2026-agent-research-briefs.json",
             site: "https://agent-tune.com"
           }

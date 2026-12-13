@@ -1,19 +1,19 @@
 {
   "slug": "chatgpt-custom-instructions-by-personality-type",
   "published": "2026-09-25",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "title": "ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)",
   "description": "Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.",
   "pill": "Guide · ChatGPT",
-  "h1": "ChatGPT custom instructions for every MBTI personality type.",
-  "dek": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
-  "lede": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
-  "answer": "Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.",
+  "h1": "ChatGPT custom instructions for all 16 MBTI types",
+  "dek": "Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.",
+  "lede": "Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.",
+  "answer": "Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.",
   "sections": [
     {
       "id": "jump-to-your-mbti-type",
       "h2": "Jump to your MBTI type",
-      "html": "<p class=\"guide-type-links\"><a href=\"#intj\">INTJ</a> <a href=\"#intp\">INTP</a> <a href=\"#entj\">ENTJ</a> <a href=\"#entp\">ENTP</a> <a href=\"#infj\">INFJ</a> <a href=\"#infp\">INFP</a> <a href=\"#enfj\">ENFJ</a> <a href=\"#enfp\">ENFP</a> <a href=\"#istj\">ISTJ</a> <a href=\"#isfj\">ISFJ</a> <a href=\"#estj\">ESTJ</a> <a href=\"#esfj\">ESFJ</a> <a href=\"#istp\">ISTP</a> <a href=\"#isfp\">ISFP</a> <a href=\"#estp\">ESTP</a> <a href=\"#esfp\">ESFP</a></p>"
+      "html": "<p class=\"guide-type-links\"><a href=\"#intj\">INTJ</a> <a href=\"#intp\">INTP</a> <a href=\"#entj\">ENTJ</a> <a href=\"#entp\">ENTP</a> <a href=\"#infj\">INFJ</a> <a href=\"#infp\">INFP</a> <a href=\"#enfj\">ENFJ</a> <a href=\"#enfp\">ENFP</a> <a href=\"#istj\">ISTJ</a> <a href=\"#isfj\">ISFJ</a> <a href=\"#estj\">ESTJ</a> <a href=\"#esfj\">ESFJ</a> <a href=\"#istp\">ISTP</a> <a href=\"#isfp\">ISFP</a> <a href=\"#estp\">ESTP</a> <a href=\"#esfp\">ESFP</a></p><p>Unsure of your type? Try <a href=\"#intj\">a direct recommendation</a>, <a href=\"#entp\">more ideas</a> or <a href=\"#istj\">numbered steps</a>. Each example is a starting point you can edit.</p><p>On web or desktop, open <strong>Settings → Personalization → Custom instructions → ChatGPT</strong>. On mobile, use <strong>Settings → Customize ChatGPT</strong>.</p>"
     },
     {
       "id": "analysts-nt",
@@ -37,8 +37,8 @@
     },
     {
       "id": "how-to-go-deeper",
-      "h2": "Going beyond MBTI.",
-      "html": "<p>Each block above is condensed from our MIT-licensed files in the <a href=\"/library/\">Tuning Library</a>. You can also take our <a href=\"/tests/big-five\">Big Five</a>, <a href=\"/tests/enneagram\">Enneagram</a>, or <a href=\"/tests/disc\">DISC</a> quizzes, or read our <a href=\"/guides/chatgpt-personality-settings\">ChatGPT personality settings guide</a> to tune presets and Voice Mode.</p>"
+      "h2": "Want to adjust a specific task?",
+      "html": "<p>For a general tone change, <a href=\"/guides/chatgpt-personality-settings#chatgpt-personalization-layers\">choose a ChatGPT preset</a>. For a recurring task, try the <a href=\"/guides/chatgpt-custom-instructions-examples#software-developer\">developer</a> or <a href=\"/guides/chatgpt-custom-instructions-examples#student\">student</a> example. Keep rules for a single project in <a href=\"/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters\">project instructions</a> so they take priority there.</p><p>Each block above is condensed from our MIT-licensed files in the <a href=\"/library/\">Tuning Library</a>. You can also take our <a href=\"/tests/big-five\">Big Five</a>, <a href=\"/tests/enneagram\">Enneagram</a>, or <a href=\"/tests/disc\">DISC</a> quizzes.</p>"
     }
   ],
   "faq": [
@@ -64,17 +64,21 @@
     {
       "kicker": "Guide",
       "label": "ChatGPT personality settings, presets & Voice Mode",
-      "href": "/guides/chatgpt-personality-settings"
+      "href": "/guides/chatgpt-personality-settings#chatgpt-personalization-layers"
     },
     {
       "kicker": "Examples",
-      "label": "20 ChatGPT Custom Instructions examples (Box 1 + Box 2)",
-      "href": "/guides/chatgpt-custom-instructions-examples"
+      "label": "Choose from 20 examples by role",
+      "href": "/guides/chatgpt-custom-instructions-examples#twenty-role-blocks"
     }
   ],
   "promptModel": "sol-6",
   "promptDestination": "chatgpt-custom",
   "changelog": [
+    {
+      "date": "2026-12-13",
+      "note": "Added shortcuts by reply style and separated personal preferences from project rules."
+    },
     {
       "date": "2026-12-03",
       "note": "Tightened all 16 MBTI Custom Instructions blocks for fast scanning and cleaner customization."
@@ -88,6 +92,14 @@
     {
       "label": "OpenAI help on Custom Instructions and plan limits",
       "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
+    },
+    {
+      "label": "OpenAI on personality presets",
+      "href": "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality"
+    },
+    {
+      "label": "OpenAI on project instructions",
+      "href": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
     }
   ]
 }

@@ -1,8 +1,58 @@
 Source: https://agent-tune.com/library/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-# Find an AI template.
+Template library
 
-Choose a role for the job you need done, or a reply style for how you want the answer. Edit the rules before you paste them.
+[Browse all 68 ↓](https://agent-tune.com/library/#browse-templates)
+
+# What should AI do differently?
+
+Pick a task. Edit the rules and try them in your app.
+
+×
+
+Nothing matched these six starters. Try “editor” or “direct”, or [browse all templates](https://agent-tune.com/library/#browse-templates).
+
+Starter
+
+## Shorter answers
+
+## How to reply to me
+- Start with the answer.
+- Give one reason it matters.
+- Flag anything that could change the answer.
+Copy rules
+
+Edit rules
+
+Reset
+
+### Where to paste
+
+[Assistant icon → Identity → Soul ↗](https://agent-tune.com/guides/muse-personality)Back up Soul.md. Append one block and save. To undo, remove just that block.
+
+### Try a new chat
+
+Copy question
+
+Should I send a quick update today or wait for Friday’s review?
+
+Look for a decision first and one reason next.
+
+[Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)[See all 20 Muse templates ↗](https://agent-tune.com/guides/muse-soul-md-templates)
+
+From the research · November 2026
+
+## Does “be concise” always work?
+
+With a set of rules that asked for brevity, DeepSeek V4 Pro went from 80.7 words per reply to 67.3. Claude Fable 5.2 went from 68.5 to 84.1.
+
+We used a separate instruction block across 20 tasks, repeated three times per setting. Try the starter above on a task you know.
+
+[Read the study ↗](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+
+## All 68 templates
+
+Choose a role for the job you need done, or a reply style for how you want the answer.
 
 Specialist Roles · 25
 

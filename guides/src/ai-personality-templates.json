@@ -1,18 +1,23 @@
 {
   "slug": "ai-personality-templates",
   "published": "2026-11-23",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "title": "AI Personality & System Prompt Templates (All Major Apps)",
   "h1": "AI personality and system prompt templates.",
   "dek": "Tested copy-paste starters, character voices, and downloadable .md configs for Meta Muse, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "description": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
   "pill": "Directory · Templates",
   "lede": "Pick your AI app, role, or voice style below to open its template gallery and downloadable <code>.md</code> starter files. Every template uses clear, checkable habits tested in our <a href=\"/research\">model studies</a> (<a href=\"/methods\">how we test</a>).",
-  "answer": "Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or character & coaching templates.",
+  "answer": "Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.",
   "scripts": [
     "/resources/tools/template-gallery.js"
   ],
   "sections": [
+    {
+      "id": "choose-a-task",
+      "h2": "What would help today?",
+      "html": "<p><a href=\"/library/#find-task=concise\">Get a shorter answer</a> with the decision first.</p><p><a href=\"/library/#find-task=editor\">Edit a draft</a> without losing your voice.</p><p><a href=\"/library/#find-task=critic\">Check an assumption</a> before acting on a plan.</p><p><a href=\"/library/#find-task=code\">Review code</a> starting with issues that could block a release.</p><p><a href=\"/library/\">Browse all 68 templates →</a></p>"
+    },
     {
       "id": "platform-directory",
       "h2": "Template galleries by AI app, voice style & role.",
@@ -84,5 +89,10 @@
       "date": "2026-11-23",
       "note": "Launched master AI template directory unifying Muse, Claude, ChatGPT, Grok, Gemini, Coding Agents, and OpenRouter."
     }
-  ]
+  ],
+  "focus": {
+    "accent": "templates",
+    "sourceLabel": "Research",
+    "steps": "<p><a href=\"#platform-directory\">Find my app ↓</a> · <a href=\"/library/roles/\">Browse specialist roles</a></p>"
+  }
 }

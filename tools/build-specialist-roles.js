@@ -310,6 +310,35 @@ function buildRoleMarkdown(role, roleAnalysis, revision) {
   return { fullMd: fm + "\n" + body, bodyOnly: body };
 }
 
+// Short editorial versions of the longer paired examples under #demo.
+const ROLE_EXAMPLES = {
+  "backend-engineer": ["Here’s an index migration you can run right away.", "Check the query plan first. Building this index on 40 million orders could block writes during checkout."],
+  "frontend-engineer": ["I’ll use an effect to keep filtered rows in sync.", "Filter rows during render. Make Delete a native button with a confirmation step."],
+  "full-stack-engineer": ["Let’s add Redux and a new GraphQL mutation for drafts.", "Keep an unsaved draft locally. Reuse the existing server save action."],
+  "system-architect": ["Microservices let each team scale independently.", "Keep the current app together. Measure the slowest workload before splitting out a service."],
+  "code-reviewer": ["Great work. One small suggestion about the export feature…", "Request changes. Two issues block the release. Limit file access and handle missing files."],
+  "qa-test-engineer": ["Let’s check the discount total with a mock database.", "Reproduce the double click. Run two requests at once against the real transaction logic."],
+  "devops-sre-engineer": ["A blocked deploy is stressful. Be careful when unlocking.", "Pause the deploy. Check who holds the lock and whether another job is still running."],
+  "security-auditor": ["Changing permissions could fix that error quickly.", "Keep customer uploads private. Check which account needs access to the file."],
+  "data-analyst": ["Here’s your conversion rate by channel.", "Count each buyer once. Include only customers who have had all 30 days to convert."],
+  "data-engineer": ["Let’s reload the events table.", "Keep the other days intact. Retry yesterday’s partition and check for duplicate event IDs."],
+  "ai-ml-engineer": ["Fine-tuning could help the model learn your documentation.", "Run the same 50 cases first. Did the model get the right documents and still answer incorrectly?"],
+  "product-manager": ["Here’s a full spec for your workspace assistant.", "Find the task that makes customers leave. Test one fix before committing a quarter of engineering time."],
+  "ux-product-designer": ["Try a friendly illustration for the empty page.", "If the customer has no invoices, say so. If loading failed, give them a Retry button."],
+  "project-manager": ["Great progress on the billing migration this week!", "The release is at risk. We need a date from Legal to protect four days of testing."],
+  "agent-orchestrator": ["Have all four agents update the docs together.", "Start with a read-only review. Give each file one editor and assign a separate reviewer."],
+  "chief-of-staff": ["Here’s everything your teams discussed this morning.", "First decision of the day. Can Sales promise single sign-on in Q1? Hold the commitment until Engineering confirms."],
+  "technical-writer": ["Our powerful preview workflow makes deployment seamless.", "Run deploy-cli push --dry-run to preview the files that would change."],
+  "content-editor": ["Mastering AI is a transformative lever for forward-thinking teams.", "What changed for the team? Lead with one result the reader can verify."],
+  "growth-seo-strategist": ["Build 500 local pages to capture more searches.", "Skip the city pages. What would someone in one city learn that differs from the next?"],
+  "customer-support-specialist": ["I’m so sorry about this frustrating experience.", "Let’s get the export working before your board meeting. Then I’ll check the duplicate charge."],
+  "sales-strategist": ["Just checking in after our call!", "Is self-hosting a procurement requirement, or would a private cloud meet your team’s needs?"],
+  "research-analyst": ["A shorter week boosts productivity across the board.", "The studies suggest better retention. Evidence for sustained engineering output is weaker."],
+  "red-team-critic": ["Requiring a card has pros and cons.", "Imagine signups fell by half. How many buyers left before they could try the product?"],
+  "legal-contract-reviewer": ["This looks like standard software contract language.", "Flag the data-use clause and liability cap for counsel. What risks would the customer retain?"],
+  "financial-analyst": ["That growth rate makes 18 months of runway look realistic.", "At the current burn rate, $600,000 lasts 12 months. Show what growth the extra six months require."]
+};
+
 // ---------- Individual Specialist Role HTML Page ----------
 function buildRolePage(role, roleAnalysis, chartData, revision) {
   const group = GROUP_MAP[role.group];
@@ -335,8 +364,8 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
 
   // Top 5 aligned + 3 watch models table rows
   const modelRows = [
-    ...roleAnalysis.top_model_baselines.map((m, i) => ({ ...m, band: `Top fit #${i + 1}` })),
-    ...roleAnalysis.override_watch_models.map((m) => ({ ...m, band: "Watch / Override" }))
+    ...roleAnalysis.top_model_baselines.map((m, i) => ({ ...m, band: `Profile match #${i + 1}` })),
+    ...roleAnalysis.override_watch_models.map((m) => ({ ...m, band: "Lower match" }))
   ];
   const modelTableRowsHtml = modelRows.map((m) => `
           <tr>
@@ -450,6 +479,7 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/resources/tools/task-library.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -575,46 +605,53 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
       <span class="crumb-current" aria-current="page">${escHtml(role.name)}</span>
     </nav>
 
-    <header class="lib-header">
-      <div class="lib-avatar">${escHtml(role.code)}</div>
-      <div class="lib-header-text">
-        <h1 class="lib-code">${escHtml(role.name)} <span class="lib-code-sub">${escHtml(group.shortLabel)} specialist role system prompt</span></h1>
-        <div class="lib-name">${escHtml(group.label)} · <em>Top-25 Rank #${role.rank} (${sc.total}/100)</em></div>
+    <header class="role-quick">
+      <div>
+        <a class="task-label" href="/library/roles/">Specialist roles / ${escHtml(group.shortLabel)}</a>
+        <h1>${escHtml(role.name)}</h1>
+        <p>${role.slug === "code-reviewer" ? "Get a verdict first, then the blocking issues, where they happen and how to fix them." : escHtml(role.blurb)}</p>
+        <div class="role-buttons">
+          <button type="button" id="role-copy" hidden>Copy template</button>
+          <a href="#install">Edit for my app ↓</a>
+        </div>
+        <p id="role-result" role="status"></p>
+        <details id="role-original">
+          <summary>Preview the base template · ${t.characters.toLocaleString("en-US")} characters</summary>
+          <pre tabindex="0" id="role-plain">${escHtml(role.templateBody.trim())}</pre>
+          <a href="/resources/roles/${role.slug}.md" download>Download plain Markdown</a>
+        </details>
+      </div>
+      <div class="role-example">
+        <span class="task-label">Illustrative example</span>
+        <h2>Before and after</h2>
+        <p><b>Before</b>${escHtml(ROLE_EXAMPLES[role.slug][0])}</p>
+        <p><b>With the role</b>${escHtml(ROLE_EXAMPLES[role.slug][1])}</p>
+        <a href="#demo">Read both examples ↓</a>
       </div>
     </header>
 
-    <nav class="lib-v2-anchors" aria-label="Sections">
-      <a class="lib-v2-anchor is-active" href="#install">Use this role</a>
-      <a class="lib-v2-anchor is-file" href="#editor">${escHtml(filename)}</a>
-      <a class="lib-v2-anchor" href="#demo">Before &amp; after</a>
-      <a class="lib-v2-anchor" href="#rules">Rules &amp; budget</a>
-      <a class="lib-v2-anchor" href="#research">Research &amp; data</a>
-      <a class="lib-v2-anchor" href="#team">Agentic team</a>
-      <a class="lib-v2-anchor" href="#faq">FAQ</a>
+    <nav class="role-jumps" aria-label="Sections">
+      <a href="#install">Set up</a>
+      <a href="#editor">Markdown</a>
+      <a href="#demo">Examples</a>
+      <a href="#rules">Rules</a>
+      <a href="#research">Evidence</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <div class="lib-blurb-wrap" style="margin-top: 22px;">
-      <p class="lib-blurb">${escHtml(role.blurb)}</p>
-      <div class="role-meta-strip" aria-label="Template telemetry">
-        <span class="role-meta-pill"><strong>${t.active_rules}</strong> operating rules (5–15 range)</span>
-        <span class="role-meta-pill"><strong>${t.characters.toLocaleString()}</strong> chars · ~${t.approx_tokens} tokens</span>
-        <span class="role-meta-pill"><strong>0</strong> instruction-linter issues</span>
-        <span class="role-meta-pill"><strong>ChatGPT 1,500-char</strong> &amp; CLAUDE.md ready</span>
-      </div>
-    </div>
-
-    <section class="lib-v2-section lib-agents" id="install" style="margin-top: 32px;">
-      <div class="lib-v2-section-eyebrow">Step 1 · Copy or export</div>
-      <h2 class="lib-v2-section-h">Use this ${escHtml(role.name)} role <em>in your app.</em></h2>
-      <p class="lib-v2-section-lede">Pick ChatGPT, Claude, Claude Code (CLAUDE.md), Codex (AGENTS.md), Cursor, Meta Muse Soul.md, Gemini Gems, or API JSON, review or edit, then copy.</p>
+    <section class="lib-v2-section lib-agents" id="install">
+      <h2 class="lib-v2-section-h">Edit for your app</h2>
+      <p class="lib-v2-section-lede">Choose where to paste the template. Your export can include extra setup text. Review the exact wording and length below before copying.</p>
+      <noscript><p>Use the base template above or <a href="/resources/roles/${role.slug}.md">open the plain Markdown</a>. App-specific formatting requires JavaScript.</p></noscript>
       <div id="integration-deep" data-integration-deep></div>
       <p class="lib-ctx-guides">Platform walkthroughs: ${installGuides.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p>
     </section>
 
     <section class="lib-v2-section" id="editor">
-      <div class="lib-v2-section-eyebrow">Step 2 · MIT Markdown Template</div>
+      <div class="lib-v2-section-eyebrow">Base template · MIT license</div>
       <h2 class="lib-v2-section-h">The complete <em>${escHtml(filename)}</em> template.</h2>
-      <p class="lib-v2-positioning">Clear behavioral rules without theatrical roleplay fluff. Edit any line to match your repository, stack, or team boundaries.</p>
+      <p class="lib-v2-positioning">This is the original file. Changes in the app editor above apply only to that export.</p>
 
       <article class="c-editor">
         <div class="c-titlebar">
@@ -640,27 +677,27 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
 
       <div class="role-anchor-box">
         <div style="flex: 1; min-width: 240px;">
-          <strong style="font-size: 13px; color: var(--ink);">Multi-turn anti-drift anchor hook (~18 tokens)</strong>
+          <strong style="font-size: 13px; color: var(--ink);">A reminder for a long chat</strong>
           <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">Paste this 1-line reminder on Turn 6–8 of heavy threads or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
           <code id="role-anchor-code">${escHtml(role.anchorHook)}</code>
         </div>
-        <button class="btn btn-secondary" id="c-copy-anchor" type="button">Copy anchor hook</button>
+        <button class="btn btn-secondary" id="c-copy-anchor" type="button">Copy reminder</button>
       </div>
     </section>
 
     <section class="lib-v2-section" id="demo">
       <div class="lib-v2-section-eyebrow">See the difference</div>
       <h2 class="lib-v2-section-h">Same ${escHtml(role.shortTitle)} task. <em>Two outputs.</em></h2>
-      <p class="lib-v2-section-lede">Side-by-side comparison showing how explicit role boundaries fix default assistant failure modes.</p>
+      <p class="lib-v2-section-lede">These are written examples of the intended difference. Try the same task in two fresh chats to compare your own results. <a href="/tools/instruction-test-bench#compare">Compare replies →</a></p>
 
       <div class="lib-v2-demo">
         <div class="lib-v2-demo-prompt">
-          <div class="lib-v2-demo-prompt-label">Real-world prompt</div>
+          <div class="lib-v2-demo-prompt-label">Example request</div>
           <p class="lib-v2-demo-prompt-text">"${escHtml(role.demo.prompt)}"</p>
         </div>
         <div class="lib-v2-demo-grid">
           <div class="lib-v2-demo-panel is-generic">
-            <div class="lib-v2-demo-panel-label">Generic AI assistant</div>
+            <div class="lib-v2-demo-panel-label">Without the role</div>
             <p class="lib-v2-demo-response">${escHtml(role.demo.genericResponse)}</p>
           </div>
           <div class="lib-v2-demo-panel is-tuned">
@@ -676,14 +713,14 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
 
     <section class="lib-v2-section" id="rules">
       <div class="lib-v2-section-eyebrow">Operating rules &amp; checks</div>
-      <h2 class="lib-v2-section-h">Every rule in plain English, <em>and its budget score.</em></h2>
-      <p class="lib-v2-section-lede">Checked automatically with AgentTune's <a href="/tools/instruction-checker">Instruction Checker</a> against our 72-role rubric and 5–15 rule range.</p>
+      <h2 class="lib-v2-section-h">What the base rules do</h2>
+      <p class="lib-v2-section-lede">Our <a href="/library/roles/#taxonomy-72">editorial rubric</a> helps us choose which roles to publish. A high score tells you why we picked the role. It cannot predict how well your assistant will do the job.</p>
 
       <div class="role-telemetry-grid">
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">#${role.rank} / 72</div><div class="role-telemetry-lbl">Role rank (${sc.total}/100)</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">Optimal 5–15 range</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.characters} ch</div><div class="role-telemetry-lbl">Fits 1,500-char ChatGPT cap</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Verified by core.check()</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">#${role.rank} / 72</div><div class="role-telemetry-lbl">Editorial priority (${sc.total}/100)</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">Base template</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.characters} ch</div><div class="role-telemetry-lbl">Before app formatting</div></div>
+        <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Automated wording checks</div></div>
       </div>
 
       <ul class="lib-v2-summary">
@@ -693,8 +730,8 @@ ${opRules.map((rule) => `        <li>${escHtml(rule)}</li>`).join("\n")}
 
     <section class="lib-v2-section" id="research">
       <div class="lib-v2-section-eyebrow">Research &amp; benchmarks</div>
-      <h2 class="lib-v2-section-h">Why default models drift as <em>${escHtml(role.name)}.</em></h2>
-      <p class="lib-v2-section-lede">Every rule in this template traces back to measured failure rates in AgentTune's <a href="/research">behavioral studies</a> and <a href="/models/">25-family model directory</a> (<a href="/methods">how we tested</a>).</p>
+      <h2 class="lib-v2-section-h">What informed this template</h2>
+      <p class="lib-v2-section-lede">We drew on <a href="/research">behavior studies</a> and <a href="/models/">model profiles</a>. The studies measure specific tasks. This complete template still needs testing on your work.</p>
 
       <p class="role-research-prose">${escHtml(stripRoleJargon(role.researchAnchor.researchInsight))}</p>
 
@@ -702,21 +739,21 @@ ${opRules.map((rule) => `        <li>${escHtml(rule)}</li>`).join("\n")}
 
       <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.primary_study.title))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.secondary_study.title))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
 
-      <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">25-family AI model baseline alignment for ${escHtml(role.name)}</h3>
-      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">Computed from AgentTune's <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
+      <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">How model profiles compare for this role</h3>
+      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
 
-      <div class="role-table-wrap">
+      <div class="role-table-wrap" role="region" tabindex="0" aria-label="Model profile estimates">
         <table>
           <thead>
             <tr>
               <th scope="col">Model family</th>
-              <th scope="col">Baseline fit</th>
+              <th scope="col">Profile estimate</th>
               <th scope="col">Big Five C / A</th>
               <th scope="col">HEXACO H</th>
               <th scope="col">DISC D</th>
               <th scope="col">Answer spread</th>
-              <th scope="col">Slop/100w</th>
-              <th scope="col">Rule priority when deploying</th>
+              <th scope="col">Clichés per 100 words</th>
+              <th scope="col">What to try</th>
             </tr>
           </thead>
           <tbody>
@@ -730,7 +767,7 @@ ${modelTableRowsHtml}
 
     <section class="lib-v2-section" id="team">
       <div class="lib-v2-section-eyebrow">Agentic team handoffs</div>
-      <h2 class="lib-v2-section-h">How ${escHtml(role.name)} fits inside an <em>agentic pod.</em></h2>
+      <h2 class="lib-v2-section-h">How to use this role on a team</h2>
       <p class="lib-v2-section-lede">Define crisp upstream artifacts, downstream consumers, and stop gates so multi-agent seats do not step on each other.</p>
 
       <div class="lib-v2-cards">
@@ -813,7 +850,7 @@ ${faqHtml}
       const toast = document.getElementById("lib-toast");
       function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
       if (window.renderIntegrations) {
-        window.renderIntegrations(TUNING, { lazy: true });
+        window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
       }
       function doDownload() {
         const blob = new Blob([TUNING], { type: "text/markdown" });
@@ -823,6 +860,27 @@ ${faqHtml}
         URL.revokeObjectURL(url);
         showToast("Downloaded " + FILENAME + " ✓");
       }
+      const quickCopy = document.getElementById("role-copy");
+      const quickResult = document.getElementById("role-result");
+      quickCopy.hidden = false;
+      quickCopy.addEventListener("click", async function () {
+        const block = document.getElementById("role-plain");
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          quickResult.textContent = "Template copied. Paste it in a new chat, then send your task.";
+          window.atTrack?.("tuning_copy");
+        } catch {
+          document.getElementById("role-original").open = true;
+          block.focus();
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          quickResult.textContent = "Template selected. Use your device’s Copy command.";
+          window.atTrack?.("copy_error");
+        }
+      });
       const cCopy = document.getElementById("c-copy");
       const cDl = document.getElementById("c-dl");
       const cAnchor = document.getElementById("c-copy-anchor");
@@ -851,10 +909,10 @@ function buildRolesHub(analysis) {
     const cardsHtml = groupRoles.map((r) => {
       const ra = analysisBySlug.get(r.slug);
       return `
-        <a class="type-card card-accent" href="/library/roles/${r.slug}" data-role-group="${grp.id}" style="border-top-color: ${grp.accent};" aria-label="${escAttr(`${r.name} specialist role template`)}">
+        <a class="type-card card-accent" href="/library/roles/${r.slug}" data-role-group="${grp.id}" style="border-top-color: ${grp.accent};">
           <span class="type-card-pill" style="background: ${grp.pillBg}; color: ${grp.accentText};">${escHtml(r.code)} · #${r.rank}</span>
           <div class="type-card-name">${escHtml(r.name)}</div>
-          <div class="type-card-meta"><span style="color: ${grp.accentText}; font-weight: 600;">${ra.taxonomy_scores.total}/100</span> · ${ra.template_telemetry.active_rules} rules · ${ra.template_telemetry.characters} ch</div>
+          <div class="type-card-meta">${ra.template_telemetry.active_rules} rules · ${ra.template_telemetry.characters} characters</div>
           <div class="type-card-blurb">${escHtml(r.blurb)}</div>
         </a>`;
     }).join("");
@@ -1027,16 +1085,9 @@ function buildRolesHub(analysis) {
     <main id="main" tabindex="-1">
 
       <section class="hero">
-        <h1 class="h-hero">25 Specialist Role templates <em style="color: var(--accent); font-style: italic; font-family: var(--font-serif);">for your agentic team.</em></h1>
-        <p class="lede">
-          We mapped 72 common AI specialist roles across 9 functional domains and built MIT-licensed copy-paste contracts for the top 25—each a compact 7–8 rule block (mean ${analysis.summary.mean_characters} chars, 0 lint warnings) that fits ChatGPT, Claude, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor, and Meta Muse <code>Soul.md</code>.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#engineering">Browse Top 25 roles ↓</a>
-          <a class="btn btn-secondary" href="#blueprints">Multi-agent team pods ↓</a>
-          <a class="btn btn-secondary" href="#taxonomy-72">Full 72-role mapping ↓</a>
-        </div>
-        <p class="dateline-links" style="margin-top: 14px; font-size: 13px; color: var(--muted);">Also browse: <a href="/library/">43 Personality Tunings</a> · <a href="/models/">25 Model Profiles</a> · <a href="/methods">How we tested</a> · <a href="/agents">Agent catalogs &amp; endpoints</a></p>
+        <h1 class="h-hero">Choose a role for <em>your assistant</em></h1>
+        <p class="lede">Find a template for the job you need done. Preview an example, copy the rules or adapt them for your app.</p>
+        <p class="dateline-links"><a href="#blueprints">Five team setups ↓</a> · <a href="#taxonomy-72">How we chose the roles ↓</a> · <a href="/library/#find-task">Find a reply style →</a></p>
       </section>
 
       <form class="resource-filter" role="search" data-roles-filter>

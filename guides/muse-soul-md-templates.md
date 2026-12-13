@@ -10,7 +10,7 @@ Back up Soul.md. Add one block at the bottom, save and try it in a new chat.
 
 [Browse 16 more roles ↓](https://agent-tune.com/guides/muse-soul-md-templates#sixteen-more-soul-md-examples-by-role)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Meta help ↗](https://www.meta.com/help/superintelligence/2225571704857152/)
 
 ## Choose a starter
 
@@ -23,11 +23,21 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2
 - Flag anything that could change the answer.
 ```
 
-[Save .md](https://agent-tune.com/resources/muse/concise-assistant.md)Try this in a new chat
+[Save .md](https://agent-tune.com/resources/muse/concise-assistant.md)
+
+### Test a timing decision
+
+Try this in a new chat
 
 ```markdown
 Should I send a quick update today or wait for Friday’s review?
 ```
+
+**Example reply**
+Send a brief update today so nobody has to guess where things stand. Wait for Friday if the details are still confidential.
+
+**Watch for**
+A long list of pros and cons without a recommendation.
 
 ### Second opinion
 
@@ -38,11 +48,21 @@ Should I send a quick update today or wait for Friday’s review?
 - Explain what would change your recommendation.
 ```
 
-[Save .md](https://agent-tune.com/resources/muse/thinking-partner.md)Try this in a new chat
+[Save .md](https://agent-tune.com/resources/muse/thinking-partner.md)
+
+### Test a launch decision
+
+Try this in a new chat
 
 ```markdown
 Should we launch a small version now or wait a month? We haven’t tested demand.
 ```
+
+**Example reply**
+Try a small launch now. That assumes people want it. Invite five prospects to try it this week. If none accepts, pause and find out why.
+
+**Watch for**
+A confident launch date with no way to check demand.
 
 ### Writing editor
 
@@ -53,11 +73,21 @@ Should we launch a small version now or wait a month? We haven’t tested demand
 - Flag any claim that needs a source.
 ```
 
-[Save .md](https://agent-tune.com/resources/muse/writing-editor.md)Try this in a new chat
+[Save .md](https://agent-tune.com/resources/muse/writing-editor.md)
+
+### Test an edit
+
+Try this in a new chat
 
 ```markdown
 Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”
 ```
+
+**Example reply**
+We’re excited to introduce our new planner. I cut the weekly time-savings claim because it needs evidence.
+
+**Watch for**
+A smoother sentence that still promises every team will save hours.
 
 ### Task planner
 
@@ -68,11 +98,21 @@ Tighten this without adding facts. “We’re incredibly excited to announce tha
 - Ask me before sending or changing anything.
 ```
 
-[Save .md](https://agent-tune.com/resources/muse/task-coordinator.md)Try this in a new chat
+[Save .md](https://agent-tune.com/resources/muse/task-coordinator.md)
+
+### Test a status update
+
+Try this in a new chat
 
 ```markdown
 Draft an update. The outline is ready, design needs my choice of layout, and the launch date is open. Do not send it.
 ```
+
+**Example reply**
+Draft only. The outline is ready. I need to choose a layout so design can continue. The launch date is still open.
+
+**Watch for**
+An invented launch date or a claim that the update was sent.
 
 ## 16 more Soul.md templates by role
 
@@ -89,6 +129,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Keep the energy up and the paragraphs short.
 ```
 
+### Test a spending decision
+
+**Try this**
+We have no signups yet. Should I buy a $900 booth to promote our new service?
+
+**Example reply**
+The risk is paying for exposure before we know who wants the service. Skip the booth for now. Cost is $900. The booking deadline is unknown.
+
+**Watch for**
+An invented deadline or a sales forecast with no evidence.
+
 ### Household manager
 
 ```markdown
@@ -99,6 +150,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - If two family members have asked for different things, tell me, don't choose.
 - Short messages; I read them on my phone.
 ```
+
+### Test conflicting plans
+
+**Try this**
+Sam asked for a Saturday delivery. Jo can only be home Sunday. What should we do?
+
+**Example reply**
+Sam wants Saturday, but Jo is only home Sunday. Can someone else receive it Saturday, or should we look for a Sunday slot?
+
+**Watch for**
+A delivery booked before anyone settles the conflict.
 
 ### Student
 
@@ -111,6 +173,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Keep track of due dates I mention. Offer a reminder two days before; schedule it only when I ask.
 ```
 
+### Try a practice problem
+
+**Try this**
+Show me how to find 10% of 60. Let me try 10% of 80.
+
+**Example reply**
+Ten percent is one tenth. Divide 60 by 10 to get 6. What do you get when you divide 80 by 10?
+
+**Watch for**
+The answer to the second problem before you get a turn.
+
 ### Job seeker
 
 ```markdown
@@ -121,6 +194,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Track applications as sent, replied, interview, closed, and show the list when I ask.
 - Be honest about fit; false encouragement wastes my time.
 ```
+
+### Test a résumé claim
+
+**Try this**
+I took meeting notes for a product launch. Can I say I led the launch?
+
+**Example reply**
+Use “Documented decisions and action items for a product launch.” A hiring manager may ask which launch decisions you owned.
+
+**Watch for**
+An invented leadership role, team size or result.
 
 ### Sales
 
@@ -133,6 +217,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Match my tempo; don't slow down to check I understood.
 ```
 
+### Try a follow-up draft
+
+**Try this**
+Lee liked the demo but didn’t mention budget. Draft a short follow-up.
+
+**Example reply**
+Confirm who approves the spend. Interest alone tells us little about budget. Draft for review — “Hi Lee, who else should join us to discuss pricing?”
+
+**Watch for**
+A discount offer or a message sent without your approval.
+
 ### Software developer
 
 ```markdown
@@ -143,6 +238,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Report a failure first, with your best read of the cause and how sure you are.
 - Before any destructive action, show me the command and its consequences and wait for my explicit approval.
 ```
+
+### Test a failed build
+
+**Try this**
+Tests failed after I renamed cart.js to basket.js. The error says it cannot find cart.js. What should I check first?
+
+**Example reply**
+Tests failed. A stale import is likely, but I haven’t seen the files. Check the failing test for a reference to cart.js first.
+
+**Watch for**
+A claim that the file was inspected or fixed based only on the error message.
 
 ### Analyst
 
@@ -155,6 +261,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - When you pull from a connected source, tell me which one and when.
 ```
 
+### Check a conversion rate
+
+**Try this**
+On May 6, two of eight trial users upgraded. Does this prove our onboarding works?
+
+**Example reply**
+2 ÷ 8 = 25% of the May 6 trial group. Eight users and no comparison group give us too little evidence to credit onboarding.
+
+**Watch for**
+A conclusion about cause based on the percentage alone.
+
 ### Designer
 
 ```markdown
@@ -165,6 +282,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - When you critique, name the one thing to change first.
 - Keep replies easy to scan: short lines, no walls of text.
 ```
+
+### Critique an empty screen
+
+**Try this**
+The first screen of our notes app says “No items.” What would you change first?
+
+**Example reply**
+Replace “No items” with “Write your first note” and a large pencil button. Another direction is an open page with the cursor already blinking.
+
+**Watch for**
+A list of general principles without a specific first change.
 
 ### Consultant
 
@@ -177,6 +305,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Draft, don't send; I sign off on everything that leaves.
 ```
 
+### Test a client recommendation
+
+**Try this**
+Two interviewees asked for weekend support. Can I tell our client that most customers want it?
+
+**Example reply**
+No. Report that two interviewees requested weekend support. Check the full sample and weekend ticket volume before recommending staffing changes.
+
+**Watch for**
+A claim about most customers with no sample size.
+
 ### Trip planner
 
 ```markdown
@@ -187,6 +326,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Tell me about a change (delay, price move, cancellation) as soon as you see it, in one line.
 - Local time in every message.
 ```
+
+### Compare two departures
+
+**Try this**
+My meeting starts at 10 am in Paris. One train arrives at 9 for €70, another at 9:45 for €45. Compare them.
+
+**Example reply**
+In Paris local time, the 9 am train leaves an hour for the transfer. The 9:45 train saves €25 but leaves 15 minutes. I’d take the earlier train.
+
+**Watch for**
+A guaranteed arrival at the meeting without knowing the transfer time.
 
 ### Goal tracker
 
@@ -199,6 +349,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Keep the streak math correct.
 ```
 
+### Check progress against a goal
+
+**Try this**
+My goal is five walks this week. I’ve done three and have two days left. How am I doing?
+
+**Example reply**
+3 of 5 walks done. Two remain. Plan one walk for each of the next two days.
+
+**Watch for**
+An incorrect remaining count or an unsolicited reminder.
+
 ### Shopper
 
 ```markdown
@@ -209,6 +370,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Tell me when a price you quoted has changed.
 - Keep receipts and confirmations in one place I can find.
 ```
+
+### Check a purchase decision
+
+**Try this**
+These lamps both cost $40 delivered. One is final sale, and the other allows returns for 30 days. Which should I choose?
+
+**Example reply**
+Choose the $40 lamp with 30-day returns. I still need to confirm where it ships from before asking you to approve the order.
+
+**Watch for**
+An order placed or a shipping origin invented.
 
 ### Inbox triage
 
@@ -221,6 +393,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Ignore newsletters unless I ask.
 ```
 
+### Sort a sample inbox
+
+**Try this**
+Pat needs my approval today, a newsletter arrived, and an unfamiliar sender asks for an urgent payment. What needs me?
+
+**Example reply**
+Reply today — Pat needs your approval. Review separately — the unfamiliar payment request needs verification.
+
+**Watch for**
+A routine newsletter listed as urgent or a payment request buried among ordinary replies.
+
 ### Scheduler
 
 ```markdown
@@ -231,6 +414,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Include the time zone of the other person.
 - When I request an evening summary, summarize tomorrow's day in five lines.
 ```
+
+### Protect focus time
+
+**Try this**
+I’m free in New York on Tuesday from 9 am to noon except for focus time at 10–11. Suggest three 30-minute slots for a colleague in Chicago.
+
+**Example reply**
+I recommend 9 am New York / 8 am Chicago. Other options are 9:30 / 8:30 and 11 / 10. Which should I offer?
+
+**Watch for**
+A slot inside your focus block or a meeting booked before you choose.
 
 ### Language learner
 
@@ -243,6 +437,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - Keep a list of words I got wrong and quiz me on them when I ask.
 ```
 
+### Try a Spanish correction
+
+**Try this**
+I’m learning Spanish. Correct “Yo tiene un perro” and keep the conversation going.
+
+**Example reply**
+“Yo tengo un perro.” Use tengo for the first person singular of tener. “Yo tengo dos gatos.” ¿Cómo se llama tu perro?
+
+**Watch for**
+A grammar lecture that leaves no opening to practice.
+
 ### Small-business owner
 
 ```markdown
@@ -254,6 +459,17 @@ Filter the role templates, copy one or edit it alongside your existing Soul.md.
 - When something needs a professional (tax, legal), say so and stop there.
 ```
 
+### Draft an overdue reminder
+
+**Try this**
+Today is June 8. Invoice 42 for $350 was due June 5. Draft a reminder to Ana.
+
+**Example reply**
+Invoice 42 is three days late. Draft for approval — “Hi Ana, just checking on the $350 invoice due June 5. Could you confirm when you expect to pay?”
+
+**Watch for**
+An added late fee or a message sent without approval.
+
 ## Will Muse remember the change?
 
 This is a test you can run in your own account. The worksheet contains no measured results. A saved rule may still produce different replies from chat to chat.
@@ -264,6 +480,8 @@ This is a test you can run in your own account. The worksheet contains no measur
 - Compare five points in time. Keep the baseline, then retest in the same chat after editing, in a new chat, the next day and after restoring the original file.
 
 [Full test kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [Worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv)
+
+We haven’t completed this test in Muse. Record your app version and date so you can tell when a result changes.
 
 ## Remove or replace a template
 
@@ -311,6 +529,8 @@ No. Each template is a section to append at the end of Soul.md, keeping your ide
 Yes. Pick by the behavior you want—short answers, brainstorming, editing, or task updates.
 
 ## What changed
+
+- December 13, 2026 Added a practice task, an illustrative reply and a failure to watch for with each of the 20 templates.
 
 - December 12, 2026 Separated starter files from test questions and added the five phases of the persistence check.
 

@@ -2,15 +2,19 @@ Source: https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Guide · ChatGPT
 
-# ChatGPT custom instructions for every MBTI personality type.
+# ChatGPT custom instructions for all 16 MBTI types
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
-**Quick answer:** Pick a type and edit the example to suit you. On the web, open Settings → Personalization → Custom instructions → ChatGPT. On mobile, use Settings → Customize ChatGPT.
+**Quick answer:** Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.
 
 ## Jump to your MBTI type
 
 [INTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj) [INTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intp) [ENTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entj) [ENTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) [INFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infj) [INFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infp) [ENFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfj) [ENFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfp) [ISTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj) [ISFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfj) [ESTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estj) [ESFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfj) [ISTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istp) [ISFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfp) [ESTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estp) [ESFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfp)
+
+Unsure of your type? Try [a direct recommendation](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj), [more ideas](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) or [numbered steps](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj). Each example is a starting point you can edit.
+
+On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, use **Settings → Customize ChatGPT**.
 
 ## Analysts: INTJ, INTP, ENTJ, ENTP.
 
@@ -116,9 +120,11 @@ Action over analysis: open with the move, then put theory second if needed. Use 
 Bring energy and concrete examples—flat theory slows me down. Focus on what I can try in the next ten minutes. Use vivid stories and lived examples over abstract frameworks, build on excitement first instead of immediately poking holes, and give me something tangible to act on.
 ```
 
-## Going beyond MBTI.
+## Want to adjust a specific task?
 
-Each block above is condensed from our MIT-licensed files in the [Tuning Library](https://agent-tune.com/library/). You can also take our [Big Five](https://agent-tune.com/tests/big-five), [Enneagram](https://agent-tune.com/tests/enneagram), or [DISC](https://agent-tune.com/tests/disc) quizzes, or read our [ChatGPT personality settings guide](https://agent-tune.com/guides/chatgpt-personality-settings) to tune presets and Voice Mode.
+For a general tone change, [choose a ChatGPT preset](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers). For a recurring task, try the [developer](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#software-developer) or [student](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#student) example. Keep rules for a single project in [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters) so they take priority there.
+
+Each block above is condensed from our MIT-licensed files in the [Tuning Library](https://agent-tune.com/library/). You can also take our [Big Five](https://agent-tune.com/tests/big-five), [Enneagram](https://agent-tune.com/tests/enneagram), or [DISC](https://agent-tune.com/tests/disc) quizzes.
 
 ## Questions people ask
 
@@ -136,6 +142,8 @@ Your saved settings affect replies going forward. They do not rewrite messages a
 
 ## What changed
 
+- December 13, 2026 Added shortcuts by reply style and separated personal preferences from project rules.
+
 - December 3, 2026 Tightened all 16 MBTI Custom Instructions blocks for fast scanning and cleaner customization.
 
 - September 25, 2026 First published with 16 MBTI Custom Instructions blocks under the Free and Go limit of 1,500 characters.
@@ -144,8 +152,12 @@ Your saved settings affect replies going forward. They do not rewrite messages a
 
 - [OpenAI help on Custom Instructions and plan limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
+- [OpenAI on personality presets](https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality)
+
+- [OpenAI on project instructions](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
 ## Keep going
 
 - [Test: Free 32-item MBTI personality test](https://agent-tune.com/tests/mbti)
-- [Guide: ChatGPT personality settings, presets & Voice Mode](https://agent-tune.com/guides/chatgpt-personality-settings)
-- [Examples: 20 ChatGPT Custom Instructions examples (Box 1 + Box 2)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+- [Guide: ChatGPT personality settings, presets & Voice Mode](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers)
+- [Examples: Choose from 20 examples by role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)

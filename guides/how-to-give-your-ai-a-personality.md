@@ -1,12 +1,28 @@
 Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Getting started
+[Guides](https://agent-tune.com/guides/) / Guide · Getting started
 
 # How to give your AI a personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.
 
-**Quick answer:** Write five to eight clear rules—covering openings, length, formatting, pushback, and tone—and paste them into your AI's settings box (ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse Soul.md, Gemini Saved Info/Gems, Perplexity Spaces, or Grok Customize).
+[See six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#six-copy-paste-prompts) · [Find your app settings](https://agent-tune.com/guides/)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+
+## Ask for a second opinion
+
+```markdown
+Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.
+```
+
+Try the same question with and without that rule.
+
+```markdown
+Should I spend a month building a prototype? No customers have asked for it yet.
+```
+
+Look for a way to test demand before committing a month. [Edit the second-opinion template](https://agent-tune.com/library/#find-task=critic).
 
 ## Six copy-paste AI personality prompts.
 

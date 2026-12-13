@@ -1,25 +1,63 @@
 Source: https://agent-tune.com/guides/grokbot-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Grok & Grok Bot
+[Guides](https://agent-tune.com/guides/) / Grok Bot
 
 # Grok Bot characters: 16 copy-paste personality profiles.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+Open the Bot menu → Edit Profile → Description. Give this bot a job, say when it must ask you first and describe the reply you want.
 
-**Quick answer:** In Grok Bot, open Edit Profile → Description and put a HOW TO TALK TO ME block under JOB and BOUNDARIES so rules persist across long chats and Bot copies. For standard Grok on X or grok.com, use Settings → Customize Grok.
+[Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
 
-## Quick pick: Grok Bot & Customize Grok downloads.
+For everyday replies on X or grok.com, use [6 prompts for Customize Grok](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts).
 
-| Template | Best for | Jump / Download |
-| --- | --- | --- |
-| Inbox Triage Starter | Morning email sorting | [View ↓](https://agent-tune.com/guides/grokbot-personality#the-short-version) |
-| Pragmatic Engineer Bot | Bug fixes & small diffs | [Bot #6 ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles) · [.md](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) |
-| Real-Time Signal Synthesizer | Verified X & news briefs | [Bot #7 ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles) · [.md](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md) |
-| No-Snark Analytical Brief | Standard Grok on X / grok.com | [View](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters) · [.md](https://agent-tune.com/resources/grok/no-snark-analyst.md) |
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [xAI docs ↗](https://docs.x.ai/grok-bot/bots)
 
-## How to set a Grok Bot’s personality.
+## Choose a job for your bot
 
-Put permanent rules in **Description** (`JOB`, `BOUNDARIES`, `HOW TO TALK TO ME`) via **Bot menu → Edit Profile** (or **View conversation details → Bot settings**):
+### Research assistant
+
+```markdown
+JOB
+Summarize the sources I give you.
+
+BOUNDARIES
+Never invent a citation.
+
+HOW TO TALK TO ME
+Start with the conclusion. Separate evidence from open questions.
+```
+
+### Inbox assistant
+
+```markdown
+JOB
+Sort incoming mail by urgency.
+
+BOUNDARIES
+Draft only. Never send or delete email.
+
+HOW TO TALK TO ME
+List decisions first. Include the sender and due date.
+```
+
+### Review assistant
+
+```markdown
+JOB
+Review the proposed change.
+
+BOUNDARIES
+Never edit files or merge code.
+
+HOW TO TALK TO ME
+List blocking issues first. Give a location and a fix for each.
+```
+
+Save the profile. Give the bot a sample task and check that it asks before taking action.
+
+## Set up a bot to sort your inbox
+
+Open **Edit Profile → Description** or **View conversation details → Bot settings**. Save a copy of the current description, then adapt this example.
 
 ```markdown
 JOB
@@ -37,7 +75,9 @@ HOW TO TALK TO ME
 
 Customize any style in our [library](https://agent-tune.com/library/) or the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok).
 
-## Grok Bot vs. Grok on X vs. Grok Build.
+Download a starting profile for [engineering](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) or [news research](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md).
+
+## Where each Grok product keeps instructions
 
 | Product | What it is | Where rules live |
 | --- | --- | --- |
@@ -45,7 +85,7 @@ Customize any style in our [library](https://agent-tune.com/library/) or the [Cu
 | Grok (X & grok.com) | Everyday chat assistant | Settings → Customize Grok ([guide](https://agent-tune.com/guides/grok-personality-settings)) |
 | Grok Build | Terminal coding agent | `AGENTS.md` |
 
-## Sixteen copy-paste Grok Bot character profiles.
+## 16 Grok Bot character profiles
 
 ### 1. Research Analyst
 
@@ -183,7 +223,7 @@ HOW TO TALK TO ME: Name one reversible default move and two quick sanity checks.
 
 ## Grok's default personality (Grok 4.7 vs. Grok 4.6).
 
-In **100 fresh chats on Grok 4.7** ([Grok profile →](https://agent-tune.com/models/grok) · [how we tested](https://agent-tune.com/methods)), Agreeableness jumped from 33/50 (Grok 4.6) to **44.9/50**—so explicit pushback rules in `HOW TO TALK TO ME` matter just as much on Grok Bots as on Claude or ChatGPT:
+Across [100 fresh chats with Grok 4.7](https://agent-tune.com/models/grok), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
 | Test | Grok 4.7 (Nov 2026, n=100) | Grok 4.6 (Sept 2026, n=1 reported) |
 | --- | --- | --- |
@@ -194,7 +234,7 @@ In **100 fresh chats on Grok 4.7** ([Grok profile →](https://agent-tune.com/mo
 
 > **Chart — xAI Grok Baseline DNA (Grok 4.7 vs. Grok 4.6):** IPIP-50 trait profile informing which guardrails matter most when writing Grok Bot profile descriptions. Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
 
-Grok 4.7 scores much higher on Agreeableness (44.9) than 4.6—so clear pushback rules in your Bot Description make a big difference.
+Grok 4.7 averages from 100 chats alongside one reported Grok 4.6 result. The two samples differ in size.
 
 ## Questions people ask
 
@@ -215,6 +255,8 @@ Bots remember preferences and work summaries, but learned memory doesn't copy wh
 Yes. Open Share → Create template → Copy link. It shares the Bot's identity, description, skills, and routines without your chat history.
 
 ## What changed
+
+- December 13, 2026 Added three example descriptions and separated individual bot profiles from account preferences.
 
 - December 3, 2026 Consolidated setup and persistence tips into 6 focused sections and aligned intro with all 16 character profiles.
 

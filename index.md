@@ -53,15 +53,25 @@ Edit the critic rules
 
 These are written examples. Your assistant’s wording will vary.
 
+From the archive · 400 replies
+
+## Can you spot the extra instructions?
+
+Read two answers to the same question. Pick the one you’d keep, then see the rule behind it and where it fell short.
+
+[Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)
+
 ## What would you like to change?
 
-[All setup guides →](https://agent-tune.com/guides/)
+[Find a template](https://agent-tune.com/library/#find-task)[All setup guides →](https://agent-tune.com/guides/)
 
 [**How Meta Muse replies** Edit Soul.md and check that your changes stick.](https://agent-tune.com/guides/muse-personality)
 [**How Claude sounds** Choose a speaking voice on your phone or computer.](https://agent-tune.com/guides/claude-voice-mode-voices)
 [**How ChatGPT handles everyday chats** Save a preference you want to use again.](https://agent-tune.com/guides/chatgpt-personality-settings)
 [**How Gemini helps with a specific task** Decide which instructions to reuse across conversations.](https://agent-tune.com/guides/gemini-personality)
-[**How an assistant edits your work** Try a writing template that keeps your voice.](https://agent-tune.com/guides/muse-soul-md-templates)
+[**How your Grok Bot talks** Choose a character and edit its description.](https://agent-tune.com/guides/grokbot-personality)
+[**How Muse edits your writing** Try a template that keeps your voice.](https://agent-tune.com/guides/muse-soul-md-templates)
+[**How Claude writes** Set the tone for everyday chats or one project.](https://agent-tune.com/guides/claude-personality)
 [**How a coding assistant reviews your work** Set the scope of a review and ask for evidence.](https://agent-tune.com/library/roles/code-reviewer)
 
 From the research · 540 replies

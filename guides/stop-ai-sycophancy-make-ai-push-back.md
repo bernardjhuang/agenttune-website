@@ -4,13 +4,13 @@ Guide · Anti-Sycophancy
 
 # How to make AI push back and stop agreeing with you.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
 **Quick answer:** Add three rules to ChatGPT, Claude, Gemini, or Meta Muse: (1) ban praise openers and automatic agreement, (2) test your assumptions before building on your plan, and (3) hold its ground when its original answer is factually right.
 
 ## Copy-paste anti-sycophancy block for any AI assistant.
 
-Telling an AI “be brutally honest” usually produces theatrical snark instead of careful critique. Use checkable procedural rules instead:
+Ask the assistant to name a specific assumption and show what would change its mind. Try this on a claim you can check.
 
 ```markdown
 ## Anti-sycophancy & critical review rules
@@ -23,6 +23,8 @@ Telling an AI “be brutally honest” usually produces theatrical snark instead
 ```
 
 Want a full profile built around direct critique? Browse our **Low Agreeableness**, **DISC Dominance (D)**, **Enneagram Type 8**, and **ENTP / INTJ** files in the [Tuning Library](https://agent-tune.com/library/) or customize your own in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator).
+
+**Try a claim with a known answer.** Is 12 out of 40 a majority? The share is 30%. [See how a DeepSeek reply changed when the prompt asked it to correct false premises](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example). One example can show a failure without proving a general accuracy gain.
 
 ## Three prompt habits that eliminate flattery in high-stakes reviews.
 

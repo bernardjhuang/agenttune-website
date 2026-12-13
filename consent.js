@@ -19,7 +19,7 @@
   window[DISABLE_KEY] = true;
 
   window.atTrack = function (event) {
-    if (!allowed || !["quiz_start", "quiz_complete", "quiz_share", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "home_copy", "test_question_copy", "template_download", "editor_open", "setup_untried", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search", "cite_copy", "quick_jump_open"].includes(event)) return;
+    if (!allowed || !["quiz_start", "quiz_complete", "quiz_share", "tuning_copy", "tuning_download", "generator_copy", "guide_copy", "home_copy", "test_question_copy", "template_download", "editor_open", "setup_untried", "integration_copy", "setup_select", "copy_error", "quiz_resume", "setup_useful", "setup_needs_work", "resource_search", "resource_empty", "task_search", "task_empty", "counter_edit", "cite_copy", "quick_jump_open"].includes(event)) return;
     window.gtag("event", event);
   };
 

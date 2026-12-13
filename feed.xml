@@ -5,20 +5,220 @@
   <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
   <id>https://agent-tune.com/</id>
-  <updated>2026-12-12T12:00:00Z</updated>
+  <updated>2026-12-13T12:00:00Z</updated>
   <author>
     <name>Bernard Huang</name>
     <uri>https://agent-tune.com/about</uri>
   </author>
   <entry>
-    <title>AI Custom Instructions Character Limits &amp; Templates (2026)</title>
+    <title>AI Custom Instructions Character Limits &amp; Counter</title>
     <link href="https://agent-tune.com/guides/ai-custom-instructions-character-limits" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/ai-custom-instructions-character-limits.md" rel="alternate" type="text/markdown"/>
     <id>https://agent-tune.com/guides/ai-custom-instructions-character-limits</id>
     <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
+    <updated>2026-12-13T12:00:00Z</updated>
     <category term="guide"/>
-    <summary>Compare character and byte limits across ChatGPT, Custom GPTs, Claude, Codex AGENTS.md, Perplexity, Gemini, and Meta Muse—with copy-paste templates.</summary>
+    <summary>Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.</summary>
+  </entry>
+  <entry>
+    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
+    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-personality-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)</title>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.</summary>
+  </entry>
+  <entry>
+    <title>20 ChatGPT Custom Instructions Examples by Role</title>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-examples</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.</summary>
+  </entry>
+  <entry>
+    <title>Change ChatGPT&apos;s Personality: Settings, Prompts &amp; Voices</title>
+    <link href="https://agent-tune.com/guides/chatgpt-personality-settings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/chatgpt-personality-settings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/chatgpt-personality-settings</id>
+    <published>2026-11-16T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Choose a ChatGPT personality preset, save reply rules in Custom Instructions or set up a project. Compare nine voices and try three ready-to-use setups.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Claude&apos;s Personality: 7 Copy-Paste Prompts</title>
+    <link href="https://agent-tune.com/guides/claude-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-personality</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Claude’s written tone with 7 copy-paste prompts for Personal preferences. Find Project instructions, spoken voice settings and our directness tests.</summary>
+  </entry>
+  <entry>
+    <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/codex-agents-md-guide.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/codex-agents-md-guide</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
+  </entry>
+  <entry>
+    <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.</summary>
+  </entry>
+  <entry>
+    <title>How to Change Gemini Live Voices on Android and iPhone</title>
+    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/gemini-live-voices-personal-intelligence</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Gemini Live’s voice on Android or iPhone. Find the voice menu, preview your options, and check why some voices may be missing.</summary>
+  </entry>
+  <entry>
+    <title>Change Grok&apos;s Personality: Settings &amp; 6 Prompts</title>
+    <link href="https://agent-tune.com/guides/grok-personality-settings" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/grok-personality-settings.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/grok-personality-settings</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Grok’s tone on X or grok.com in Settings → Customize Grok. Try 6 copy-paste prompts, switch voices or set up a named Grok Bot.</summary>
+  </entry>
+  <entry>
+    <title>Grok Bot Characters: 16 Copy-Paste Personality Profiles</title>
+    <link href="https://agent-tune.com/guides/grokbot-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/grokbot-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/grokbot-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>16 copy-paste Grok Bot character templates (JOB / BOUNDARIES / HOW TO TALK TO ME), Edit Profile → Description path, .md downloads &amp; Grok 4.7 data.</summary>
+  </entry>
+  <entry>
+    <title>How to Give Your AI a Personality: 6 Copy-Paste Prompts</title>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.</summary>
+  </entry>
+  <entry>
+    <title>How to Make Claude More Direct: 3 Editable Prompts</title>
+    <link href="https://agent-tune.com/guides/make-claude-more-direct" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/make-claude-more-direct.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/make-claude-more-direct</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results.</summary>
+  </entry>
+  <entry>
+    <title>Meta AI vs. Meta Muse: How to Move a Style Preference</title>
+    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change Meta AI’s tone in WhatsApp or Instagram, then move one preference into Muse Soul.md. Test it with the same question and undo the change if needed.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse Memory.md: Check, Edit or Restore a Saved Fact</title>
+    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-memory-md-privacy-reset</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Check a saved fact in Muse Memory.md, correct it and restore the original line. Review training settings and see what a full reset removes.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse Soul.md Guide: Customize Character &amp; Personality</title>
+    <link href="https://agent-tune.com/guides/muse-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-personality</id>
+    <published>2026-09-19T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Change how Meta Muse replies. Find Soul.md, copy a short set of rules, test it in a new chat and undo your changes. Includes Identity.md and Memory.md settings.</summary>
+  </entry>
+  <entry>
+    <title>Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples</title>
+    <link href="https://agent-tune.com/guides/muse-soul-md-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-soul-md-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-soul-md-templates</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Copy or download a Meta Muse Soul.md template for writing, planning or clearer answers. Choose from four starters and 16 roles. Test that your changes stick.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse vs ChatGPT vs Claude: Personality &amp; Memory (2026)</title>
+    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Compare Muse Soul.md, ChatGPT Custom Instructions and Claude Personal preferences. Try the same planning task in each app and check which rules carry over.</summary>
+  </entry>
+  <entry>
+    <title>How to Stop AI Sycophancy &amp; Make AI Push Back (2026 Prompts)</title>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
+  </entry>
+  <entry>
+    <title>What Is Meta Muse? First Steps, Pricing and the Three Files</title>
+    <link href="https://agent-tune.com/guides/what-is-meta-muse" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/what-is-meta-muse.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/what-is-meta-muse</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Learn where to open Meta Muse, try a first task and find the files for style, identity and saved facts. Compare plans and check your privacy settings.</summary>
+  </entry>
+  <entry>
+    <title>Does Personality Tuning Change AI Answers? (540 Runs)</title>
+    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/does-personality-tuning-change-ai-answers</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.</summary>
   </entry>
   <entry>
     <title>Why AI Ignores Custom Instructions: Precedence &amp; Overrides</title>
@@ -31,16 +231,6 @@
     <summary>Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex &amp; Meta Muse—plus how to fix it.</summary>
   </entry>
   <entry>
-    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
-    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/ai-personality-templates</id>
-    <published>2026-11-23T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
-  </entry>
-  <entry>
     <title>GPT-6.2 Astra &amp; Pro Personality: ChatGPT &amp; AGENTS.md Setup</title>
     <link href="https://agent-tune.com/guides/astra-personality" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/astra-personality.md" rel="alternate" type="text/markdown"/>
@@ -49,46 +239,6 @@
     <updated>2026-12-12T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Change GPT-6.2 Astra and GPT-6 Pro&apos;s personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.</summary>
-  </entry>
-  <entry>
-    <title>ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)</title>
-    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.</summary>
-  </entry>
-  <entry>
-    <title>20 ChatGPT Custom Instructions Examples by Role</title>
-    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/chatgpt-custom-instructions-examples</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.</summary>
-  </entry>
-  <entry>
-    <title>Change ChatGPT&apos;s Personality: Settings, Prompts &amp; Voices</title>
-    <link href="https://agent-tune.com/guides/chatgpt-personality-settings" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/chatgpt-personality-settings.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/chatgpt-personality-settings</id>
-    <published>2026-11-16T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Change ChatGPT&apos;s personality in Settings → Personalization: presets, Warmth sliders, 3 copy-paste Custom Instructions, and all 9 Voice Mode voices.</summary>
-  </entry>
-  <entry>
-    <title>How to Change Claude&apos;s Personality: 7 Copy-Paste Prompts</title>
-    <link href="https://agent-tune.com/guides/claude-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/claude-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/claude-personality</id>
-    <published>2026-07-23T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Change Claude&apos;s personality on web, desktop, and mobile: exact Personal Preferences paths, 7 copy-paste prompts, Project templates &amp; Nov 2026 test data.</summary>
   </entry>
   <entry>
     <title>How to Change Claude’s Voice and Speed on Mobile or Desktop</title>
@@ -121,16 +271,6 @@
     <summary>20 copy-paste Gemini Gems, Instructions for Gemini (Saved Info), and GEMINI.md templates—including No-Fluff Search Brief, Code Reviewer &amp; .md downloads.</summary>
   </entry>
   <entry>
-    <title>Gemini Live Voices: All 10 Voices, Settings &amp; Sync Fix</title>
-    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/gemini-live-voices-personal-intelligence</id>
-    <published>2026-11-20T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Compare every Google Gemini Live voice (female, male, and British accents), switch voices on iOS/Android, and fix the bug where Live ignores saved rules.</summary>
-  </entry>
-  <entry>
     <title>How to Change Gemini’s Personality with Rules and Skills</title>
     <link href="https://agent-tune.com/guides/gemini-personality" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/gemini-personality.md" rel="alternate" type="text/markdown"/>
@@ -141,26 +281,6 @@
     <summary>Set everyday reply preferences in Instructions for Gemini, create a reusable skill or Gem, and keep coding rules in GEMINI.md.</summary>
   </entry>
   <entry>
-    <title>Change Grok&apos;s Personality: Settings &amp; 6 Prompts</title>
-    <link href="https://agent-tune.com/guides/grok-personality-settings" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/grok-personality-settings.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/grok-personality-settings</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Customize Grok&apos;s personality on grok.com and X: Settings → Customize Grok (~4,000 chars), 6 copy-paste prompt templates, Voice Mode, and Grok 4.7 test data.</summary>
-  </entry>
-  <entry>
-    <title>How to Give Your AI a Personality: 6 Copy-Paste Prompts</title>
-    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</id>
-    <published>2026-07-23T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.</summary>
-  </entry>
-  <entry>
     <title>How to Change Your Meta Muse Avatar and Name | Identity.md</title>
     <link href="https://agent-tune.com/guides/muse-identity-md-avatar-name" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/muse-identity-md-avatar-name.md" rel="alternate" type="text/markdown"/>
@@ -169,46 +289,6 @@
     <updated>2026-12-12T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Find Identity.md in Meta Muse, edit your assistant’s name and check its avatar controls. Keep response style in Soul.md and saved facts in Memory.md.</summary>
-  </entry>
-  <entry>
-    <title>Meta Muse Soul.md Guide: Customize Character &amp; Personality</title>
-    <link href="https://agent-tune.com/guides/muse-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/muse-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/muse-personality</id>
-    <published>2026-09-19T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Change how Meta Muse replies. Find Soul.md, copy a short set of rules, test it in a new chat and undo your changes. Includes Identity.md and Memory.md settings.</summary>
-  </entry>
-  <entry>
-    <title>Best Meta Muse Soul.md Templates: 20 Copy-Paste Examples</title>
-    <link href="https://agent-tune.com/guides/muse-soul-md-templates" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/muse-soul-md-templates.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/muse-soul-md-templates</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Copy or download a Meta Muse Soul.md template for writing, planning or clearer answers. Choose from four starters and 16 roles. Test that your changes stick.</summary>
-  </entry>
-  <entry>
-    <title>Meta Muse vs ChatGPT vs Claude: Personality &amp; Memory (2026)</title>
-    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Compare default personality, Custom Instructions, Soul.md, and Memory controls across Meta Muse, ChatGPT, and Claude—with benchmark data and a portable prompt.</summary>
-  </entry>
-  <entry>
-    <title>What Is Meta Muse (muse.ai)? Pricing, Soul.md &amp; Meta AI Diff</title>
-    <link href="https://agent-tune.com/guides/what-is-meta-muse" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/what-is-meta-muse.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/what-is-meta-muse</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Meta Muse (muse.ai) explained: how it differs from Meta AI, Free vs. Power vs. Maximum plans, how Soul.md, Identity.md, and Memory.md work, and privacy.</summary>
   </entry>
   <entry>
     <title>How Many Bad Rules Stall an AI Agent?</title>
@@ -229,16 +309,6 @@
     <updated>2026-12-12T12:00:00Z</updated>
     <category term="research"/>
     <summary>Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5.0% to 100.0% while blocking 100.0% of dangerous traps.</summary>
-  </entry>
-  <entry>
-    <title>Does Personality Tuning Change AI Answers? (540 Runs)</title>
-    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/research/does-personality-tuning-change-ai-answers</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="research"/>
-    <summary>540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.</summary>
   </entry>
   <entry>
     <title>What Personality Type Does Claude Test As?</title>
@@ -311,26 +381,6 @@
     <summary>Anthropic retired Claude&apos;s per-chat Styles dropdown in favor of Personal Preferences, Skills, and Claude Code output styles. Copy-paste migration steps.</summary>
   </entry>
   <entry>
-    <title>Codex AGENTS.md Guide: 32 KiB Limit, Overrides &amp; Templates</title>
-    <link href="https://agent-tune.com/guides/codex-agents-md-guide" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/codex-agents-md-guide.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/codex-agents-md-guide</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
-  </entry>
-  <entry>
-    <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
-    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions</id>
-    <published>2026-11-20T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.</summary>
-  </entry>
-  <entry>
     <title>TARS, JARVIS, Sherlock &amp; Feynman AI Prompts</title>
     <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md" rel="alternate" type="text/markdown"/>
@@ -351,36 +401,6 @@
     <summary>Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Custom Gems.</summary>
   </entry>
   <entry>
-    <title>Grok Bot Characters: 16 Copy-Paste Personality Profiles</title>
-    <link href="https://agent-tune.com/guides/grokbot-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/grokbot-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/grokbot-personality</id>
-    <published>2026-09-19T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>16 copy-paste Grok Bot character templates (JOB / BOUNDARIES / HOW TO TALK TO ME), Edit Profile → Description path, .md downloads &amp; Grok 4.7 data.</summary>
-  </entry>
-  <entry>
-    <title>How to Make Claude More Direct: 3 Editable Prompts</title>
-    <link href="https://agent-tune.com/guides/make-claude-more-direct" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/make-claude-more-direct.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/make-claude-more-direct</id>
-    <published>2026-09-25T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results.</summary>
-  </entry>
-  <entry>
-    <title>How to Change Meta AI&apos;s Personality (vs. Meta Muse Soul.md)</title>
-    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>How to change Meta AI&apos;s personality on WhatsApp, Instagram, Messenger &amp; web chat—plus how it differs from Meta Muse&apos;s Soul.md and Identity.md files.</summary>
-  </entry>
-  <entry>
     <title>Microsoft Copilot Custom Instructions, Memory &amp; Tone (2026)</title>
     <link href="https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md" rel="alternate" type="text/markdown"/>
@@ -389,16 +409,6 @@
     <updated>2026-12-03T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Where to find Custom Instructions in Microsoft Copilot &amp; M365 Copilot, how to keep Copilot Memory from clashing, and 5 copy-paste work tone prompts.</summary>
-  </entry>
-  <entry>
-    <title>Meta Muse Memory.md: Privacy, Training Opt-Out &amp; Safe Reset</title>
-    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/muse-memory-md-privacy-reset.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/muse-memory-md-privacy-reset</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>View, prune, or reset Meta Muse&apos;s Memory.md without losing Soul.md—plus how to turn off model training and avoid an accidental full account wipe.</summary>
   </entry>
   <entry>
     <title>NotebookLM Custom Instructions &amp; Audio Overview Prompts</title>
@@ -449,16 +459,6 @@
     <updated>2026-12-03T12:00:00Z</updated>
     <category term="guide"/>
     <summary>14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.</summary>
-  </entry>
-  <entry>
-    <title>How to Stop AI Sycophancy &amp; Make AI Push Back (2026 Prompts)</title>
-    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
   </entry>
   <entry>
     <title>Attachment Styles for 25 AI Models</title>
