@@ -64,6 +64,8 @@ No. This tool runs deterministic text checks in your browser. Always review the 
 - [CLAUDE.md generator](https://agent-tune.com/tools/claude-md-generator) — Create concise repo testing, diff-scope, and package rules.
 - [Muse Soul.md editor](https://agent-tune.com/tools/muse-soul-md-editor) — Preview changes to Muse Soul.md and back up your original.
 
-## Why keeping instructions under 15 rules matters
+## Which rule would you miss?
 
-Once global instructions grow past 15–35 rules, models drop rules buried in the middle and contradict themselves under length pressure. Removing duplicates and rewriting rigid blanket bans ("ALWAYS" / "NEVER") as conditional defaults keeps compliance high across long sessions.
+Pick the last rule in your draft. Write one question that would make a failure obvious. Run it in a fresh chat before and after removing a duplicate, then [compare the two replies](https://agent-tune.com/tools/instruction-test-bench#manual).
+
+In our [rule-count study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), 44 of 48 replies passed all three checks with five rules. With 75 rules, 38 of 48 passed. The experiment did not establish a universal cutoff. [Check your character or byte limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits).

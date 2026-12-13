@@ -124,6 +124,14 @@
         </div>
       </section>
 
+      <details class="ci-evidence">
+        <summary>Try the exact instructions from our studies</summary>
+        <div>
+          <article><h2>Plain English</h2><p>Ask for a correction when the question gets a fact wrong. <a href="/research/does-personality-tuning-change-ai-answers#survey-majority-example">See the example</a>.</p><button type="button" data-quick="plain" aria-pressed="false">Use the plain English prompt ↑</button></article>
+          <article><h2>Reply checklist</h2><p>Try a word target with exceptions. It sometimes adds an unwanted introduction. <a href="/tools/instruction-test-bench?task=extract_1#compare">Compare two replies</a>.</p><button type="button" data-quick="checklist" aria-pressed="false">Use the checklist ↑</button></article>
+        </div>
+        <p>Each opens a separate draft. Switch back to your first style to recover your edits. <a href="/guides/ai-custom-instructions-character-limits">Check your app’s limit</a>.</p>
+      </details>
       <details class="ci-more" id="more-options">
         <summary id="advanced-start">More options <span>12 roles, behavior controls, personality templates and app formats</span></summary>
         <p class="ci-note">Build a separate draft here. The latest advanced draft is saved locally. Other advanced edits stay available until you reload. These controls leave your quick draft intact. Check the preview for extra text added by your app format and model choice.</p>
@@ -316,6 +324,8 @@
     const choices = [...document.querySelectorAll('[data-quick]')];
     const starters = {
       concise: draft.defaultValue,
+      plain: "Start with the answer or recommendation. Be concise and explicit about trade-offs. Correct false premises. State what is unknown instead of inventing facts. Follow the requested output format.",
+      checklist: "Lead sentence 1 with the exact verdict or answer. Keep replies under 90 words unless detail is explicitly required. When a premise is false, state the correction first and show the corrected number. When required facts are missing, state what is missing in one line. Obey exact count, bullet, or one-sentence constraints verbatim.",
       editor: '## How to reply to me\n- Lead with the revised text.\n- Keep my voice and factual claims.\n- Flag any change that could alter my meaning.',
       critic: '## How to reply to me\n- Identify the assumption that matters most.\n- Explain what could change the decision.\n- Propose one quick way to check.',
       planner: '## How to reply to me\n- Start with the next action.\n- List the remaining steps in order.\n- Mark any decision I need to make.',
@@ -363,6 +373,7 @@
         const value = JSON.parse(raw);
         if (typeof value?.text === 'string' && value.text.trim() && value.text.length <= 30000) {
           starters.imported = value.text;
+          if (Object.hasOwn(destinations, value.app)) app.value = value.app;
           selected = 'imported';
           $('quick-import').hidden = false;
           if (typeof value.style === 'string' && value.style.trim()) $('quick-import').textContent = value.style.slice(0, 36) + ' · imported';
@@ -384,7 +395,7 @@
     function measure() {
       revision++;
       $('quick-feedback').hidden = true;
-      const value = draft.value, n = value.length, empty = !value.trim();
+      const value = draft.value, n = Array.from(value).length, empty = !value.trim();
       $('quick-count').textContent = n.toLocaleString() + (n === 1 ? ' character' : ' characters');
       $('quick-reset').disabled = value === starters[selected];
       $('quick-copy').disabled = $('quick-save').disabled = empty;
@@ -396,6 +407,9 @@
       }
       if (/\b(short|brief|concise)\b/i.test(value) && /\b(detailed|exhaustive|every detail)\b/i.test(value)) {
         advice.push('You asked for short replies and detailed explanations. When should each apply?');
+      }
+      if (selected === 'plain' || selected === 'checklist') {
+        advice.push(value === starters[selected] ? 'This matches the study prompt exactly.' : 'Your edits differ from the prompt used in the study.');
       }
       $('quick-advice').textContent = advice.join(' ');
       status('');
@@ -420,7 +434,7 @@
     for (const option of choices) option.addEventListener('click', () => {
       selectStyle(option.dataset.quick);
       persist();
-      if (selected === 'blank') draft.focus();
+      if (selected === 'blank' || selected === 'plain' || selected === 'checklist') draft.focus();
     });
     app.addEventListener('change', () => { updateApp(); persist(); });
     draft.addEventListener('input', () => {

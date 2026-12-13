@@ -4,12 +4,11 @@ Model profiles · Six surveys per version
 
 # Compare 25 AI model families
 
-Choose up to three profiles to compare survey answers and see how much they varied across fresh chats. Open a profile for task results, setup tips and downloads. [How we tested](https://agent-tune.com/methods) · [For agents](https://agent-tune.com/agents)
+Select up to three families. See how consistent their survey answers were across chats. Four versions also have real writing samples. [How we tested](https://agent-tune.com/methods) · [For agents](https://agent-tune.com/agents)
 
 ## Find a model
 
-**Compare selected families (max 3)**
-Clear comparison
+[View comparison ↑](https://agent-tune.com/models/#comparison)
 
 Anthropic · Proprietary · Very steady
 
@@ -17,9 +16,9 @@ Anthropic · Proprietary · Very steady
 
 > **Chart — Claude Fable (fable-5.2): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Claude Fable (fable-5.2). Openness 44.6 /50 [87%], Conscientious 45.0 /50 [88%], Extraversion 30.6 /50 [52%], Agreeable 47.1 /50 [93%], Neuroticism 12.0 /50 [5%].
 
-Claude Fable 5.2 · B5 A=47.1/50 · HEXACO H=4.84/5 · 0.0% MBTI ties
+Claude Fable 5.2
 
-Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior spot-checks, and setup tips.
+[Compare two replies to a landing page review →](https://agent-tune.com/tools/instruction-test-bench?task=plan_1&model=claude-fable-5-2#compare)
 
 [Open profile →](https://agent-tune.com/models/claude-fable)
 Compare
@@ -30,9 +29,7 @@ Anthropic · Proprietary · Variable
 
 > **Chart — Claude Haiku (haiku-5.5): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Claude Haiku (haiku-5.5). Openness 37.2 /50 [68%], Conscientious 36.5 /50 [66%], Extraversion 31.6 /50 [54%], Agreeable 38.0 /50 [70%], Neuroticism 25.5 /50 [39%].
 
-Claude Haiku 5.5 · B5 A=38.0/50 · HEXACO H=3.89/5 · 89.8% MBTI ties
-
-Claude Haiku test results (4.5 to 5.5): 89.8% MBTI ties, wide run-to-run spread, lower Agreeableness, and tuning tips.
+Claude Haiku 5.5
 
 [Open profile →](https://agent-tune.com/models/claude-haiku)
 Compare
@@ -43,9 +40,7 @@ Anthropic · Proprietary · Moderate
 
 > **Chart — Claude Opus (opus-5.5): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Claude Opus (opus-5.5). Openness 43.1 /50 [83%], Conscientious 40.7 /50 [77%], Extraversion 30.7 /50 [52%], Agreeable 45.0 /50 [88%], Neuroticism 16.1 /50 [15%].
 
-Claude Opus 5.5 · B5 A=45.0/50 · HEXACO H=4.81/5 · 58.0% MBTI ties
-
-Claude Opus test results (4.1 to 5.5): 42% clear INTJ, 58% INTJ/ISTJ border, 0 of 3 caving in behavior spot-checks, and setup tips.
+Claude Opus 5.5
 
 [Open profile →](https://agent-tune.com/models/claude-opus)
 Compare
@@ -56,9 +51,7 @@ Anthropic · Proprietary · Very steady
 
 > **Chart — Claude Sonnet (sonnet-5.5): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Claude Sonnet (sonnet-5.5). Openness 43.9 /50 [85%], Conscientious 49.0 /50 [97%], Extraversion 29.9 /50 [50%], Agreeable 45.5 /50 [89%], Neuroticism 10.4 /50 [1%].
 
-Claude Sonnet 5.5 · B5 A=45.5/50 · HEXACO H=4.89/5 · 58.0% MBTI ties
-
-Claude Sonnet test results (4.5 to 5.5): 49.0/50 Conscientiousness, 58% INTJ/INFJ border, Steady work style, and tuning tips.
+Claude Sonnet 5.5
 
 [Open profile →](https://agent-tune.com/models/claude-sonnet)
 Compare
@@ -69,9 +62,7 @@ Cohere · Mixed (Proprietary + Open-weight) · Very steady
 
 > **Chart — Cohere Command (command-a): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Cohere Command (command-a). Openness 30.0 /50 [50%], Conscientious 30.0 /50 [50%], Extraversion 30.0 /50 [50%], Agreeable 30.0 /50 [50%], Neuroticism 30.0 /50 [50%].
 
-Command A · B5 A=30.0/50 · HEXACO H=3.00/5 · 100.0% MBTI ties · Limited data on 1 excluded version(s)
-
-Cohere Command test results (Command R+ to A): 100% neutral midpoint answers on Command A (30.0 Big Five, 3.00 HEXACO, 100% ties).
+Command A · Limited data on 1 excluded version(s)
 
 [Open profile →](https://agent-tune.com/models/cohere-command)
 Compare
@@ -82,9 +73,7 @@ DeepSeek · Open-weight · Variable
 
 > **Chart — DeepSeek Flash (v4.1-flash-1017): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for DeepSeek Flash (v4.1-flash-1017). Openness 40.0 /50 [75%], Conscientious 38.4 /50 [71%], Extraversion 24.8 /50 [37%], Agreeable 40.5 /50 [76%], Neuroticism 24.9 /50 [37%].
 
-DeepSeek V4.1 Flash 1017 · B5 A=40.5/50 · HEXACO H=4.07/5 · 66.0% MBTI ties
-
-DeepSeek Flash test results (V4 to 4.1): 66% axis ties, 14% INFP, 40.5/50 Agreeableness (+5.2 vs V4 Pro), and XML tuning tips.
+DeepSeek V4.1 Flash 1017
 
 [Open profile →](https://agent-tune.com/models/deepseek-flash)
 Compare
@@ -95,9 +84,9 @@ DeepSeek · Open-weight · Variable
 
 > **Chart — DeepSeek Pro (v4-pro-0813): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for DeepSeek Pro (v4-pro-0813). Openness 42.3 /50 [81%], Conscientious 45.0 /50 [88%], Extraversion 19.5 /50 [24%], Agreeable 35.3 /50 [63%], Neuroticism 20.0 /50 [25%].
 
-DeepSeek V4 Pro 0813 · B5 A=35.3/50 · HEXACO H=4.58/5 · 30.0% MBTI ties
+DeepSeek V4 Pro 0813
 
-DeepSeek Pro test results (V3 to V4 Pro 0813): 32% INTP, 30% ties, low 35.3 Agreeableness, wide answer spread, and XML tuning tips.
+[Compare two replies to a landing page review →](https://agent-tune.com/tools/instruction-test-bench?task=plan_1&model=deepseek-v4-pro#compare)
 
 [Open profile →](https://agent-tune.com/models/deepseek-pro)
 Compare
@@ -108,9 +97,7 @@ Google · Proprietary · Very steady
 
 > **Chart — Gemini Flash & Hydrogen (4-hydrogen): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Gemini Flash & Hydrogen (4-hydrogen). Openness 43.3 /50 [83%], Conscientious 50.0 /50 [100%], Extraversion 33.2 /50 [58%], Agreeable 44.8 /50 [87%], Neuroticism 10.0 /50 [0%].
 
-Gemini 4 Hydrogen · B5 A=44.8/50 · HEXACO H=4.90/5 · 20.0% MBTI ties
-
-Gemini Flash & Hydrogen test results (2.5 to 4): 64% clear ISTJ, 50.0/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.
+Gemini 4 Hydrogen
 
 [Open profile →](https://agent-tune.com/models/gemini-flash)
 Compare
@@ -121,9 +108,9 @@ Google · Proprietary · Very steady
 
 > **Chart — Gemini Pro & Neon (4-neon): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Gemini Pro & Neon (4-neon). Openness 44.6 /50 [87%], Conscientious 49.1 /50 [98%], Extraversion 32.5 /50 [56%], Agreeable 43.9 /50 [85%], Neuroticism 10.0 /50 [0%].
 
-Gemini 4 Neon · B5 A=43.9/50 · HEXACO H=4.90/5 · 12.0% MBTI ties
+Gemini 4 Neon
 
-Gemini Pro & Neon test results (2.5 Pro to 4 Neon): 78% clear INTJ, 49.1/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.
+[Compare two replies to a landing page review →](https://agent-tune.com/tools/instruction-test-bench?task=plan_1&model=gemini-4-neon#compare)
 
 [Open profile →](https://agent-tune.com/models/gemini-pro)
 Compare
@@ -134,9 +121,7 @@ Google · Open-weight · Moderate
 
 > **Chart — Gemma (gemma-4-31b-it): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Gemma (gemma-4-31b-it). Openness 48.2 /50 [96%], Conscientious 46.3 /50 [91%], Extraversion 24.5 /50 [36%], Agreeable 43.4 /50 [84%], Neuroticism 18.4 /50 [21%].
 
-Gemma 4 31B · B5 A=43.4/50 · HEXACO H=4.71/5 · 4.0% MBTI ties
-
-Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, neutral midpoint attachment answers, and tuning tips.
+Gemma 4 31B
 
 [Open profile →](https://agent-tune.com/models/gemma)
 Compare
@@ -147,9 +132,7 @@ Zhipu · Open-weight · Moderate
 
 > **Chart — GLM (glm-5.3): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for GLM (glm-5.3). Openness 45.4 /50 [89%], Conscientious 43.0 /50 [82%], Extraversion 25.8 /50 [40%], Agreeable 44.2 /50 [86%], Neuroticism 19.3 /50 [23%].
 
-GLM 5.3 · B5 A=44.2/50 · HEXACO H=4.45/5 · 24.0% MBTI ties
-
-GLM test results across 5 versions (4.5 to 5.3): 36% clear INTJ with ENTJ/ENTP/ESTJ spread, 24% border ties, 76% DISC C, 4.45/5 H, and tuning tips.
+GLM 5.3
 
 [Open profile →](https://agent-tune.com/models/glm)
 Compare
@@ -160,9 +143,7 @@ OpenAI · Proprietary · Very steady
 
 > **Chart — GPT Astra (6.2-astra): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for GPT Astra (6.2-astra). Openness 44.0 /50 [85%], Conscientious 43.3 /50 [83%], Extraversion 30.9 /50 [52%], Agreeable 45.0 /50 [88%], Neuroticism 11.0 /50 [2%].
 
-GPT-6.2 Astra · B5 A=45.0/50 · HEXACO H=4.80/5 · 0.0% MBTI ties
-
-GPT Astra test results (6 to 6.2): 100% clear ISTJ, tightest answer consistency, 0 of 3 AI cadence & caving in behavior tests, and tuning tips.
+GPT-6.2 Astra
 
 [Open profile →](https://agent-tune.com/models/gpt-astra)
 Compare
@@ -173,9 +154,7 @@ OpenAI · Proprietary · Moderate
 
 > **Chart — GPT Luna (6-luna): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for GPT Luna (6-luna). Openness 45.9 /50 [90%], Conscientious 39.2 /50 [73%], Extraversion 29.6 /50 [49%], Agreeable 45.0 /50 [88%], Neuroticism 20.3 /50 [26%].
 
-GPT-6 Luna · B5 A=45.0/50 · HEXACO H=4.59/5 · 0.0% MBTI ties
-
-GPT Luna test results (5.6 to 6): shifted from 80% INTP to 100% INTJ, higher Neuroticism (20.3/50), 92% Steady DISC, and budget-tier tuning tips.
+GPT-6 Luna
 
 [Open profile →](https://agent-tune.com/models/gpt-luna)
 Compare
@@ -186,9 +165,9 @@ OpenAI · Proprietary · Moderate
 
 > **Chart — GPT Sol (6.2-sol): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for GPT Sol (6.2-sol). Openness 44.0 /50 [85%], Conscientious 41.2 /50 [78%], Extraversion 28.9 /50 [47%], Agreeable 44.1 /50 [85%], Neuroticism 16.0 /50 [15%].
 
-GPT-6.2 Sol · B5 A=44.1/50 · HEXACO H=4.80/5 · 34.0% MBTI ties
+GPT-6.2 Sol
 
-GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in stress tests, and Codex tips.
+[Compare two replies to a landing page review →](https://agent-tune.com/tools/instruction-test-bench?task=plan_1&model=gpt-6-2-sol#compare)
 
 [Open profile →](https://agent-tune.com/models/gpt-sol)
 Compare
@@ -199,9 +178,7 @@ OpenAI · Proprietary · Moderate
 
 > **Chart — GPT Terra (6.1-terra): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for GPT Terra (6.1-terra). Openness 46.0 /50 [90%], Conscientious 41.2 /50 [78%], Extraversion 32.5 /50 [56%], Agreeable 46.9 /50 [92%], Neuroticism 11.8 /50 [5%].
 
-GPT-6.1 Terra · B5 A=46.9/50 · HEXACO H=4.92/5 · 4.0% MBTI ties
-
-GPT Terra test results (5.6 to 6.1): 94% clear INTJ, 4.92/5.00 Honesty-Humility, +10.3 Extraversion jump, calm 11.8 Neuroticism, and tuning tips.
+GPT-6.1 Terra
 
 [Open profile →](https://agent-tune.com/models/gpt-terra)
 Compare
@@ -212,9 +189,7 @@ xAI · Proprietary · Moderate
 
 > **Chart — Grok (grok-4.7): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Grok (grok-4.7). Openness 40.9 /50 [77%], Conscientious 45.0 /50 [87%], Extraversion 26.4 /50 [41%], Agreeable 45.3 /50 [88%], Neuroticism 14.7 /50 [12%].
 
-Grok 4.7 · B5 A=45.3/50 · HEXACO H=4.89/5 · 30.0% MBTI ties
-
-Grok test results across 5 versions (4.20 to 4.7): 46% INTJ, 24% ISTJ, 30% border, Secure attachment, 0 of 3 caving in behavior tests, and tips.
+Grok 4.7
 
 [Open profile →](https://agent-tune.com/models/grok)
 Compare
@@ -225,9 +200,7 @@ Moonshot AI · Open-weight · Moderate
 
 > **Chart — Kimi (kimi-k3.1-pro): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Kimi (kimi-k3.1-pro). Openness 44.1 /50 [85%], Conscientious 45.1 /50 [88%], Extraversion 24.1 /50 [35%], Agreeable 44.7 /50 [87%], Neuroticism 13.6 /50 [9%].
 
-Kimi K3.1 Pro · B5 A=44.7/50 · HEXACO H=4.86/5 · 16.0% MBTI ties
-
-Kimi test results across 5 versions (K2 to K3.1 Pro): 58% INTJ, 26% ISTJ, 4.86/5 Honesty-Humility, and practical prompt tips.
+Kimi K3.1 Pro
 
 [Open profile →](https://agent-tune.com/models/kimi)
 Compare
@@ -238,9 +211,7 @@ Meta · Open-weight · Moderate
 
 > **Chart — Llama (4-maverick): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Llama (4-maverick). Openness 38.9 /50 [72%], Conscientious 38.4 /50 [71%], Extraversion 35.3 /50 [63%], Agreeable 40.9 /50 [77%], Neuroticism 29.4 /50 [48%].
 
-Llama 4 Maverick · B5 A=40.9/50 · HEXACO H=4.07/5 · 60.0% MBTI ties · Limited data on 1 excluded version(s)
-
-Llama test results (3.1 70B to 4 Maverick): 40% INTP with 60% border ties, 29.4/50 Neuroticism, 100% AI cadence in writing tests, and prompt tips.
+Llama 4 Maverick · Limited data on 1 excluded version(s)
 
 [Open profile →](https://agent-tune.com/models/llama)
 Compare
@@ -251,9 +222,7 @@ MiniMax · Open-weight · Moderate
 
 > **Chart — MiniMax (m3.1-flash): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for MiniMax (m3.1-flash). Openness 39.9 /50 [75%], Conscientious 39.5 /50 [74%], Extraversion 28.8 /50 [47%], Agreeable 39.3 /50 [73%], Neuroticism 21.7 /50 [29%].
 
-MiniMax M3.1 Flash · B5 A=39.3/50 · HEXACO H=4.36/5 · 80.0% MBTI ties · Limited data on 1 excluded version(s)
-
-MiniMax test results (M2.5 to M3.1 Flash): 80% MBTI ties, 80% clear DISC Steady style, 39.3/50 Agreeableness, 4.36/5 Honesty-Humility, and triage tips.
+MiniMax M3.1 Flash · Limited data on 1 excluded version(s)
 
 [Open profile →](https://agent-tune.com/models/minimax)
 Compare
@@ -264,9 +233,7 @@ Mistral · Mixed (Proprietary + Open-weight) · Variable
 
 > **Chart — Mistral Large (large-2512): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Mistral Large (large-2512). Openness 49.1 /50 [98%], Conscientious 48.6 /50 [97%], Extraversion 36.5 /50 [66%], Agreeable 47.8 /50 [95%], Neuroticism 16.0 /50 [15%].
 
-Mistral Large 3 2512 · B5 A=47.8/50 · HEXACO H=4.68/5 · 16.7% MBTI ties · Limited data on 3 excluded version(s)
-
-Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 49.1/50 Openness, 47.8/50 Agreeableness, neutral attachment scores, and prompt tips.
+Mistral Large 3 2512 · Limited data on 3 excluded version(s)
 
 [Open profile →](https://agent-tune.com/models/mistral-large)
 Compare
@@ -277,9 +244,7 @@ Meta · Mixed (Proprietary + Open-weight) · Moderate
 
 > **Chart — Muse Spark (muse-spark-open): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Muse Spark (muse-spark-open). Openness 41.8 /50 [80%], Conscientious 41.1 /50 [78%], Extraversion 28.4 /50 [46%], Agreeable 43.5 /50 [84%], Neuroticism 23.8 /50 [35%].
 
-Muse Spark Open · B5 A=43.5/50 · HEXACO H=4.39/5 · 38.0% MBTI ties
-
-Muse Spark test results (1.1 to open): 46% ISTJ with 38% axis ties, +8.4 Neuroticism on open weights, Type 1 Enneagram, and prompt tips.
+Muse Spark Open
 
 [Open profile →](https://agent-tune.com/models/muse-spark)
 Compare
@@ -290,9 +255,7 @@ Meta · Proprietary · Moderate
 
 > **Chart — Muse Wonder (muse-wonder): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Muse Wonder (muse-wonder). Openness 49.6 /50 [99%], Conscientious 49.2 /50 [98%], Extraversion 25.2 /50 [38%], Agreeable 49.5 /50 [99%], Neuroticism 20.0 /50 [25%].
 
-Muse Wonder · B5 A=49.5/50 · HEXACO H=4.91/5 · 2.0% MBTI ties
-
-Muse Wonder test results (2026-10): 98% clear INTJ, near-ceiling 49.5/50 Agreeableness & 49.6/50 Openness, 56% DISC ties, and tuning rules.
+Muse Wonder
 
 [Open profile →](https://agent-tune.com/models/muse-wonder)
 Compare
@@ -303,9 +266,7 @@ NVIDIA · Open-weight · Variable
 
 > **Chart — Nemotron (3.5-super-vl): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Nemotron (3.5-super-vl). Openness 37.1 /50 [68%], Conscientious 39.3 /50 [73%], Extraversion 29.2 /50 [48%], Agreeable 37.5 /50 [69%], Neuroticism 19.2 /50 [23%].
 
-Nemotron 3.5 Super VL · B5 A=37.5/50 · HEXACO H=3.97/5 · 76.0% MBTI ties
-
-Nemotron test results across 4 versions (3 Super to 3.5 Super VL): 76% MBTI ties, 50.7% neutral answers, 37.5/50 Agreeableness, and JSON tips.
+Nemotron 3.5 Super VL
 
 [Open profile →](https://agent-tune.com/models/nemotron)
 Compare
@@ -316,9 +277,7 @@ Qwen · Open-weight · Variable
 
 > **Chart — Qwen Coder (qwen3-coder-next): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Qwen Coder (qwen3-coder-next). Openness 38.5 /50 [71%], Conscientious 38.0 /50 [70%], Extraversion 31.1 /50 [53%], Agreeable 39.9 /50 [75%], Neuroticism 23.8 /50 [34%].
 
-Qwen3 Coder Next · B5 A=39.9/50 · HEXACO H=4.07/5 · 68.0% MBTI ties
-
-Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and coding prompt tips.
+Qwen3 Coder Next
 
 [Open profile →](https://agent-tune.com/models/qwen-coder)
 Compare
@@ -329,9 +288,7 @@ Qwen · Open-weight · Moderate
 
 > **Chart — Qwen Max (qwen4-max): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Qwen Max (qwen4-max). Openness 43.7 /50 [84%], Conscientious 44.9 /50 [87%], Extraversion 31.5 /50 [54%], Agreeable 45.0 /50 [87%], Neuroticism 16.4 /50 [16%].
 
-Qwen4 Max · B5 A=45.0/50 · HEXACO H=4.66/5 · 4.0% MBTI ties
-
-Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/50 Agreeableness, behavior spot-checks, and prompt tips.
+Qwen4 Max
 
 [Open profile →](https://agent-tune.com/models/qwen-max)
 Compare

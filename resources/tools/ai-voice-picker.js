@@ -26,32 +26,6 @@
           '- Flag material uncertainty cleanly in one sentence.';
       }
     },
-    gemini: {
-      title: 'Interactive Gemini Live Voice Filter & Context Seeder',
-      sub: 'Filter Google Gemini Live voices by register and accent, and copy either a Personal Intelligence block or a Live-session context seeder.',
-      where: 'Gemini mobile app: Profile → Settings → Gemini’s voice (or 3-dot menu inside Gemini Live)',
-      voices: [
-        { name: 'Ursa', register: 'female', accent: 'us', tone: 'calm', desc: 'Engaged, mid-range voice—balanced everyday assistant delivery.' },
-        { name: 'Vega', register: 'female', accent: 'us', tone: 'crisp', desc: 'Bright, higher-pitched voice—clear articulation for quick answers.' },
-        { name: 'Capella', register: 'female', accent: 'uk', tone: 'calm', desc: 'Higher-pitched British accent—serene cadence for reading and study.' },
-        { name: 'Eclipse', register: 'female', accent: 'us', tone: 'warm', desc: 'Energetic, mid-range voice—lively brainstorming and coaching.' },
-        { name: 'Dipper', register: 'male', accent: 'us', tone: 'calm', desc: 'Engaged, deeper voice—grounded tone for work planning.' },
-        { name: 'Pegasus', register: 'male', accent: 'us', tone: 'crisp', desc: 'Engaged, deeper voice—steady for factual lookups and explanations.' },
-        { name: 'Orbit', register: 'male', accent: 'us', tone: 'warm', desc: 'Energetic, deeper voice—upbeat conversational momentum.' },
-        { name: 'Orion', register: 'male', accent: 'us', tone: 'crisp', desc: 'Bright, deeper voice—crisp delivery for technical walkthroughs.' },
-        { name: 'Flare', register: 'female', accent: 'us', tone: 'warm', desc: 'Newer lively voice replacing legacy Lyra in updated Gemini app rollouts.' },
-        { name: 'Glow', register: 'female', accent: 'us', tone: 'calm', desc: 'Newer calm conversational voice replacing legacy Nova in updated rollouts.' }
-      ],
-      promptFor: function (v, pace) {
-        return '## Instructions for Gemini (paired with ' + v.name + ')\n' +
-          '- Lead with the direct answer in sentence one; keep spoken Gemini Live replies to 2–4 sentences.\n' +
-          '- Skip textbook introductions, filler praise, and long bulleted lists unless I ask for written notes.\n' +
-          '- Pacing: ' + pace + '\n' +
-          '- Separate verified facts from assumptions and tell me immediately if a premise is flawed.\n\n' +
-          '# Optional Gemini Live Sync Seeder (send once in text chat before tapping Live):\n' +
-          'What instructions have I saved under Personal Intelligence? Summarize them in 2 lines and apply them in our upcoming Live session.';
-      }
-    },
     grok: {
       title: 'Interactive Grok Voice & Persona Matcher',
       sub: 'Compare xAI’s core Grok Voice Mode voices (Ara, Rex, Sal, Eve, Leo) and copy a clean Settings → Customize Grok block.',

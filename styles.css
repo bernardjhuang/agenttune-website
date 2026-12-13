@@ -7305,16 +7305,6 @@ select::picker-icon {
   }
 }
 
-/* Sticky /models/ compare tray whenever >= 1 model is selected */
-.research-page .models-compare-tray:not([hidden]) {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  max-height: 44vh;
-  overflow-y: auto;
-  box-shadow: 0 -4px 18px rgba(30, 29, 26, 0.14);
-}
-
 @media (max-width: 640px) {
   .model-glance-grid { grid-template-columns: 1fr; }
 

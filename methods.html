@@ -32,7 +32,7 @@
     "description": "Plain-language methodology for AgentTune benchmarks: fresh-session sampling, blind jury tiers, tie preservation, and raw survey scales.",
     "url": "https://agent-tune.com/methods",
     "datePublished": "2026-12-12",
-    "dateModified": "2026-12-12",
+    "dateModified": "2026-12-13",
     "author": {
       "@type": "Person",
       "name": "Bernard Huang",
@@ -67,7 +67,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Methodology &amp; Uncertainty</p>
         <h1 class="h-hero h-research-hero">How we test AI models and instructions.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-13">December 13, 2026</time></p>
         <div class="guide-tldr" role="note" aria-label="Summary">Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.</div>
       </section>
 
@@ -78,6 +78,7 @@
         <p>For the <a href="/models/">25 model profiles</a>, we ran six questionnaires in fresh chats through OpenRouter. A model version needed at least 20 complete runs per scale. We included 87 versions in the main comparisons. Six others have limited data and stay out of the rankings.</p>
         <p>Run counts vary. For instance, <a href="/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026">September’s Claude comparison</a> used 100 runs per model. The November profiles use a different protocol. Keep those samples separate.</p>
         <p>In the <a href="/research/does-personality-tuning-change-ai-answers">540-reply experiment</a>, three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.</p>
+        <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite.</p>
         <p>Reported results, simulations and fresh responses have different limitations. See the <a href="/research#september-methods">archived collection notes</a> for missing prompts and other gaps.</p>
       </section>
 
@@ -85,6 +86,7 @@
 
       <section>
         <h2 id="judging">Three ways we grade answers</h2>
+        <p>For length, use the recorded word count. In the <a href="/research/data/november-2026-claude-preferences-results.json">72 Claude API replies</a>, the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. <a href="/guides/make-claude-more-direct#what-changed-in-our-tests">See all four groups</a>.</p>
         <ul>
           <li><strong>3-judge blind panels (11 studies):</strong> Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.</li>
           <li><strong>Single blind judge + deterministic checks (8 studies):</strong> Exact regex/length/format rules run automatically, paired with one blind grader (clearly disclosed; where a judge shares a family with Gemini 4 Neon, that overlap is flagged).</li>

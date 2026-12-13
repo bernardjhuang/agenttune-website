@@ -1,5 +1,4 @@
 'use strict';
-const {catalog, INDEXED_TOOL_SLUGS} = require('./build-tools');
 
 function navigation(route) {
   function link(href, label, section = href) {
@@ -7,7 +6,6 @@ function navigation(route) {
       route.startsWith(section) ? ' class="is-section"' : '';
     return `<a href="${href}"${current}>${label}</a>`;
   }
-  const utilities = catalog.tools.filter(t => INDEXED_TOOL_SLUGS.has(new URL(t.url).pathname.slice('/tools/'.length)));
   return `<nav class="nav" aria-label="Primary">
   <a class="brand" href="/">
     <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
@@ -16,17 +14,20 @@ function navigation(route) {
   <div class="nav-links" id="site-links">
     ${link('/guides/','Guides')}
     ${link('/library/','Templates')}
+    ${link('/tools/instruction-test-bench','Compare')}
+    ${link('/research','Research')}
     <details class="nav-tools"><summary>Tools</summary>
       <div class="nav-tool-list">
         ${link('/tools/custom-instructions-generator','Instructions generator')}
+        ${link('/tools/muse-soul-md-editor','Muse Soul.md editor')}
         ${link('/tools/claude-md-generator','CLAUDE.md generator')}
-        ${utilities.map(t=>link(new URL(t.url).pathname,t.name)).join('\n')}
+        ${link('/tools/instruction-checker','Check instructions')}
+        ${link('/guides/ai-custom-instructions-character-limits','Count characters and bytes')}
+        ${link('/models/','Compare model profiles')}
+        ${link('/tests/','Help me choose · Quizzes')}
         ${link('/tools/','All free tools →')}
       </div>
     </details>
-    ${link('/tests/','Quizzes')}
-    ${link('/research','Research')}
-    ${link('/models/','Models')}
     <a class="nav-mobile-link" href="/agents">For agents</a>
     <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
   </div>

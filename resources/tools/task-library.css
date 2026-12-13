@@ -1,0 +1,164 @@
+.task-finder{--paper:#f8f5ee;--ink:#22251f;--muted:#5f635b;--line:#d8d4c8;--hot:#a23716;--dark:#203d35;--teal:#285948;--white:#fffefa;--wash:#e8eae1}
+.task-finder *{box-sizing:border-box}
+.task-finder a, .task-finder button, .task-finder input, .task-finder select{font:inherit;color:inherit}
+.task-finder a{text-decoration-color:currentColor;text-underline-offset:4px;text-decoration-thickness:1px}
+.task-finder a:hover{color:var(--hot)}
+.task-finder button, .task-finder select{cursor:pointer;background:transparent;border:0;padding:0}
+.task-finder button{font-weight:550}
+.task-finder a:focus-visible, .task-finder button:focus-visible, .task-finder input:focus-visible, .task-finder select:focus-visible, .task-finder textarea:focus-visible{outline:3px solid #d77938;outline-offset:3px}
+.task-finder [hidden]{display:none!important}
+.task-finder .eyebrow, .task-finder .row{display:flex;align-items:center}
+.task-finder{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);column-gap:7%;padding:60px 0 52px;align-items:start}
+.task-finder .eyebrow, .task-finder small{font:500 12px/1.4 var(--font-mono);letter-spacing:.095em;text-transform:uppercase}
+.task-finder .eyebrow{color:var(--hot);gap:12px}
+.task-finder #mark{width:58px;height:28px}
+.task-finder h1, .task-finder h2, .task-finder h3, .task-finder p{margin:0}
+.task-finder h1, .task-finder h2, .task-finder h3{font-family:var(--font-serif);font-weight:400;line-height:1.02;letter-spacing:-.04em}
+.task-finder h1{font-size:clamp(54px,5.05vw,74px);margin:22px 0 16px;line-height:.98;letter-spacing:-.055em}
+.task-finder h1 em{color:var(--hot)}
+.task-finder .intro{font-size:18px;color:#4d5148}
+.task-finder .search{position:relative;margin:25px 0 15px;display:flex;align-items:center}
+.task-finder .search svg{position:absolute;left:16px;pointer-events:none}
+.task-finder .search input{width:100%;height:55px;background:var(--white);border:1px solid #aaa89c;border-radius:9px;padding:0 52px 0 48px;font-size:17px}
+.task-finder .search input::placeholder{color:#6a6b62}
+.task-finder .search button{position:absolute;right:4px;width:43px;height:44px;font-size:21px}
+.task-finder .task{display:flex;align-items:center;text-align:left;gap:17px;border-bottom:1px solid var(--line);width:100%;min-height:56px;font-size:17px;padding:8px 15px}
+.task-finder .task:hover{background:#f0ece3}
+.task-finder .task svg{height:21px;width:21px;flex-shrink:0;color:var(--muted)}
+.task-finder .task:after{content:'→';margin-left:auto;font-size:20px;font-weight:400;color:var(--muted)}
+.task-finder .task[aria-pressed=true]{color:var(--hot);background:#f2e7db;border-color:transparent;border-radius:7px}
+.task-finder .task[aria-pressed=true] svg, .task-finder .task[aria-pressed=true]:after{color:inherit}
+.task-finder #alt{color:var(--hot);font-weight:550;display:block;margin:6px 0 14px}
+.task-finder #empty{padding:12px 0 16px;color:var(--muted)}
+.task-finder .mobile{display:none}
+.task-finder aside{box-shadow:0 12px 30px #342d1b0c,0 2px 3px #342d1b05;border:1px solid #cfcabc;background:var(--white);border-radius:15px;overflow:hidden}
+.task-finder .panel{color:#fcfaf2;background:var(--dark);padding:26px 30px 28px}
+.task-finder .row{justify-content:space-between;gap:12px}
+.task-finder .panel small{color:#ccdbd3}
+.task-finder #wave{width:99px;height:31px;color:#d6be8b}
+.task-finder .panel h2{color:inherit}
+.task-finder h2{font-size:clamp(37px,3.4vw,49px);margin:14px 0 19px}
+.task-finder textarea{border:0;display:block;padding:0;margin:0;width:100%;height:116px;font:500 14px/1.72 var(--font-mono);resize:none;color:inherit;background:transparent;overflow:hidden}
+.task-finder textarea:not([readonly]){background:#142e27;box-shadow:0 0 0 7px #142e27;border-radius:3px;overflow:auto}
+.task-finder .acts{display:flex;gap:19px;margin-top:19px;align-items:center}
+.task-finder .acts button{min-height:46px;line-height:1.2;font-size:15px;display:flex;gap:9px;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff78}
+.task-finder .acts button:hover{text-decoration-color:currentColor}
+.task-finder #copy{background:#fff9ec;color:var(--dark);text-decoration:none;padding:11px 18px;border-radius:7px;font-weight:600}
+.task-finder #copy:hover{background:#f0dfbc}
+.task-finder #copy:disabled{opacity:.6}
+.task-finder #status{font-size:14px;color:#f1d79f}
+.task-finder #status:not(:empty){margin-top:10px}
+.task-finder .install, .task-finder .trial{padding:21px 30px 22px}
+.task-finder .install{border-bottom:1px solid var(--line)}
+.task-finder h3{font-size:28px}
+.task-finder select{background:var(--white);border:1px solid #bcb7a9;border-radius:7px;padding:0 10px;height:44px;font-weight:550}
+.task-finder #path{display:inline-block;margin:11px 0 4px;font-weight:550;color:var(--hot)}
+.task-finder #note, .task-finder #expect{font-size:15px;color:var(--muted)}
+.task-finder .trial .row{margin-bottom:10px}
+.task-finder .trial button{font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.task-finder #question{font-size:17px;line-height:1.4;margin-bottom:7px}
+.task-finder .trial{padding-top:12px}
+.task-finder #source{color:var(--muted);display:block;text-align:right;font-size:14px;margin-top:13px}
+.task-finder #source:hover{color:var(--hot)}
+@media(max-width:960px){.task-finder{column-gap:4%}
+.task-finder h1{font-size:50px}
+.task-finder .panel, .task-finder .install, .task-finder .trial{padding-inline:21px}
+}
+@media(max-width:760px){.task-finder{display:block;padding:26px 0 30px}
+.task-finder .eyebrow{font-size:11px}
+.task-finder #mark{width:44px;height:22px}
+.task-finder h1{font-size:clamp(39px,11.6vw,53px);margin:15px 0 8px}
+.task-finder h1 br{display:none}
+.task-finder .intro{display:none}
+.task-finder .search{margin:16px 0 10px}
+.task-finder .search input{height:48px;font-size:16px}
+.task-finder #tasks{display:none}
+.task-finder .mobile{display:block;width:100%;margin-bottom:16px}
+.task-finder .panel{padding:16px 18px 19px}
+.task-finder .install, .task-finder .trial{padding:16px 18px 19px}
+.task-finder h2{font-size:34px;margin:7px 0 13px}
+.task-finder h3{font-size:24px}
+.task-finder .panel small{font-size:11px}
+.task-finder #wave{width:74px;height:26px}
+.task-finder textarea{font-size:13px;line-height:1.6}
+.task-finder .acts{gap:16px;margin-top:14px}
+.task-finder .acts button{font-size:14px}
+.task-finder #copy{padding:10px 13px}
+.task-finder .install select{font-size:16px;max-width:50%}
+.task-finder .trial .row{margin-bottom:4px}
+.task-finder .trial{padding-top:9px}
+.task-finder #note, .task-finder #expect{font-size:15px}
+.task-finder #question{font-size:16px}
+.task-finder .install .row{gap:5px}
+}
+
+
+.task-finder{font:16px/1.5 var(--font-sans);padding-top:38px}
+.task-finder .catalog-link{color:var(--hot);font-size:15px;font-weight:550}
+.task-finder .extras{font-size:14px;margin-top:12px;flex-wrap:wrap}
+.task-finder #source{margin:0}
+.task-finder .search input{padding-right:40px}
+.task-finder textarea{max-width:100%;min-height:0;white-space:pre-wrap}
+.task-finder #catalog-matches a{display:block;padding:10px 0;color:var(--hot)}
+.task-finder #catalog-matches p{margin-top:20px;color:var(--muted)}
+.task-finder .trial button{padding-inline:0}
+.task-finder select{width:auto}
+.task-finder .mobile{width:100%}
+.task-finder [hidden],.task-finder [data-finder][hidden]{display:none!important}
+.task-evidence,.task-catalog{border-top:1px solid var(--ink);padding:36px 0}
+.task-evidence{display:grid;grid-template-columns:.91fr 1.09fr;gap:7%}
+.task-evidence h2,.task-catalog h2{font:400 clamp(32px,3vw,43px)/1.05 var(--font-serif);letter-spacing:-.04em;margin:12px 0 8px}
+.task-label{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;color:var(--accent-text);text-transform:uppercase}
+.task-evidence a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.task-evidence p,.task-catalog p{font:400 17px/1.5 var(--font-sans);margin:0 0 11px}
+.task-catalog{padding-bottom:0}
+.task-finder .panel textarea{border:0}
+.task-finder .panel textarea:not([style]){height:8lh;overflow:auto}
+.task-finder .preview-link{display:inline-block;padding:12px 16px;margin-top:18px;border-radius:7px;font-weight:600;background:#fff9ec;color:var(--dark)}
+.task-finder .preview-link:hover{background:#f0dfbc}
+.task-finder .panel p{color:inherit}
+@media(max-width:760px){
+  .task-finder{padding:22px 0 29px}
+  .task-finder .row .eyebrow{font-size:10px;gap:7px}
+  .task-finder .catalog-link{font-size:14px}
+  .task-finder #mark{width:38px}
+  .task-finder .extras{gap:8px}
+  .task-finder .search input{padding-left:40px}
+  .task-finder .search svg{left:11px}
+  .task-finder .search input::placeholder{font-size:14px}
+  .task-evidence{display:block}
+  .task-evidence h2{margin-bottom:15px}
+}
+
+/* Standalone role pages use the same action hierarchy as the task finder. */
+.role-quick{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6%;align-items:start;padding:38px 0 30px;font:400 17px/1.5 var(--font-sans)}
+.role-quick h1,.role-quick h2{font:400 clamp(48px,5.2vw,70px)/1.03 var(--font-serif);letter-spacing:-.045em;margin:18px 0 12px;overflow-wrap:anywhere}
+.role-quick h2{font-size:32px;margin:10px 0 18px;letter-spacing:-.025em}
+.role-quick p{margin:0}
+.role-quick a,.role-jumps a{text-decoration:underline;text-underline-offset:4px;color:var(--accent-text)}
+.role-buttons{display:flex;gap:18px;align-items:center;margin:18px 0 7px;font:550 15px var(--font-sans);flex-wrap:wrap}
+.role-buttons button{background:var(--accent-text);color:white;font:inherit;border:0;border-radius:7px;min-height:48px;padding:10px 16px;cursor:pointer}
+.role-buttons button:hover{background:var(--ink)}
+.role-quick details{font:400 15px/1.5 var(--font-sans);color:var(--muted)}
+.role-quick summary{padding:10px 0;cursor:pointer}
+.role-quick pre{background:var(--surface);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:22rem;overflow:auto;color:var(--ink);font:400 14px/1.6 var(--font-mono)}
+#role-result{font-size:15px;color:var(--green)}
+.role-example{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:24px;overflow-wrap:anywhere;font-size:16px}
+.role-example p{margin:12px 0}
+.role-example b{display:block;color:var(--muted);font:550 14px/1.6 var(--font-sans)}
+.role-example p+p{border-top:1px solid var(--border);padding-top:12px}
+.role-example p+p b{color:var(--green)}
+.role-example a{display:inline-block;padding:6px 0;font-size:15px}
+.role-jumps{border-block:1px solid var(--border);display:flex;flex-wrap:wrap;gap:0 24px;font:500 15px/1.4 var(--font-sans)}
+.role-jumps a{display:flex;align-items:center;min-height:44px;color:var(--muted)}
+.role-jumps a:hover{color:var(--accent-text)}
+.role-quick ~ #install .prompt-picker-controls select{min-height:46px}
+@media(max-width:760px){
+  .role-quick{grid-template-columns:minmax(0,1fr);padding:20px 0;gap:12px;font-size:16px}
+  .role-quick h1{font-size:clamp(38px,10vw,50px);margin:14px 0 8px}
+  .role-example{padding:17px}
+  .role-example h2{font-size:27px;margin-bottom:8px}
+  .role-buttons{gap:12px}
+  .role-jumps{gap:0 14px}
+  .role-buttons button{padding-inline:12px}
+}

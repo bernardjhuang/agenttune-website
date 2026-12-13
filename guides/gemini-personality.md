@@ -104,5 +104,5 @@ Across 100 fresh chats each, Gemini 4 Neon tested as 82 INTJ / 18 ISTJ (49.3/50 
 ## Keep going
 
 - [20 Templates: Best Gemini Gems, Saved Info & GEMINI.md templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
-- [Voice: Google Gemini Live voices & Personal Intelligence setup](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+- [Voice: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 - [Search: Google AI Overview vs. Gemini tone settings](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)

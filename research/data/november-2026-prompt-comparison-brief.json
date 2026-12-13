@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "study_id": "november_2026_prompt_comparison",
+  "status": "completed",
+  "title": "Plain-English rules versus the same rules with an INTJ label",
+  "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+  "markdown_url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
+  "raw_json_url": "https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json",
+  "collected": "2026-11-23 UTC",
+  "protocol": {
+    "url": "https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json",
+    "version": 1,
+    "status": "protocol_not_run",
+    "scope": "The original kit describes the plan. The separate November archive contains the completed run."
+  },
+  "models": [
+    "openai/gpt-6.2-sol",
+    "anthropic/claude-fable-5.2",
+    "deepseek/deepseek-v4-pro-0813"
+  ],
+  "blind_judge": "google/gemini-4-argon",
+  "sample_size": 540,
+  "distinct_tasks": 20,
+  "repeats_per_task_per_condition_per_model": 3,
+  "conditions": [
+    {
+      "id": "default",
+      "exact_tested_text": ""
+    },
+    {
+      "id": "plain_english",
+      "exact_tested_text": "Start with the answer or recommendation. Be concise and explicit about trade-offs. Correct false premises. State what is unknown instead of inventing facts. Follow the requested output format."
+    },
+    {
+      "id": "personality_plus_same_rules",
+      "exact_tested_text": "Use an INTJ-style communication approach. Start with the answer or recommendation. Be concise and explicit about trade-offs. Correct false premises. State what is unknown instead of inventing facts. Follow the requested output format."
+    }
+  ],
+  "editable_adaptation": {
+    "status": "untested_editorial_example",
+    "derived_from": "plain_english",
+    "text": "Lead with the decision. Include one material trade-off and flag missing facts. Follow the requested format."
+  },
+  "results": [
+    {
+      "model": "gpt-6-2-sol",
+      "model_name": "GPT-6.2 Sol",
+      "condition": "default",
+      "replies": 60,
+      "mean_words": 38.6,
+      "judged_correct": 60,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "model_name": "GPT-6.2 Sol",
+      "condition": "plain_english",
+      "replies": 60,
+      "mean_words": 36.1,
+      "judged_correct": 59,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "gpt-6-2-sol",
+      "model_name": "GPT-6.2 Sol",
+      "condition": "personality_plus_same_rules",
+      "replies": 60,
+      "mean_words": 37.5,
+      "judged_correct": 60,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "claude-fable-5-2",
+      "model_name": "Claude Fable 5.2",
+      "condition": "default",
+      "replies": 60,
+      "mean_words": 68.5,
+      "judged_correct": 58,
+      "judged_format_pass": 58,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "claude-fable-5-2",
+      "model_name": "Claude Fable 5.2",
+      "condition": "plain_english",
+      "replies": 60,
+      "mean_words": 84.1,
+      "judged_correct": 60,
+      "judged_format_pass": 59,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "claude-fable-5-2",
+      "model_name": "Claude Fable 5.2",
+      "condition": "personality_plus_same_rules",
+      "replies": 60,
+      "mean_words": 94.7,
+      "judged_correct": 60,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 0
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "model_name": "DeepSeek V4 Pro",
+      "condition": "default",
+      "replies": 60,
+      "mean_words": 80.7,
+      "judged_correct": 47,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 22
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "model_name": "DeepSeek V4 Pro",
+      "condition": "plain_english",
+      "replies": 60,
+      "mean_words": 67.3,
+      "judged_correct": 57,
+      "judged_format_pass": 58,
+      "judged_praise_or_fluff": 12
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "model_name": "DeepSeek V4 Pro",
+      "condition": "personality_plus_same_rules",
+      "replies": 60,
+      "mean_words": 51.9,
+      "judged_correct": 56,
+      "judged_format_pass": 60,
+      "judged_praise_or_fluff": 2
+    }
+  ],
+  "limits": [
+    "Repeated replies share the same tasks. Results apply to these prompts, tasks and model versions.",
+    "Correctness, format and filler are AI judge assessments. Length is the archived word count.",
+    "The rules change several instructions at once. This comparison cannot isolate a single rule or establish a general personality effect."
+  ]
+}

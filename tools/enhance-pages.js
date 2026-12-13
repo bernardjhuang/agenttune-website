@@ -60,6 +60,9 @@ function ensureDateModified(html,file){
 }
 function enhance(html,file){
   html=ensureDateModified(html,file);
+  if (['index.html','guides/index.html','research.html','models/index.html','tests/index.html'].includes(file) && !html.includes('href="/resources/tools/discovery.css"')) {
+    html=html.replace('</head>','<link rel="stylesheet" href="/resources/tools/discovery.css"></head>');
+  }
   const sheet = file === 'tools/custom-instructions-generator.html' ? 'generator' :
     file.startsWith('guides/') && file !== 'guides/index.html' ? 'guide' : '';
   if (sheet && !html.includes('/tools/'+sheet+'-polish.css')) {
@@ -131,11 +134,11 @@ function enhance(html,file){
   }
   if(file==='library/index.html'&&!html.includes('data-resource-filter="library"')){
     html=html.replace(/<section class="library-stats"[\s\S]*?<\/section>\s*(?:<div class="divider"><\/div>)?/,'');
-    html=html.replace(/(<\/section>)/,'$1\n'+filter(true));
+    html=html.replace('<div id="all-types-strips"',filter(true)+'\n<div id="all-types-strips"');
   }
   if(file==='research.html'&&!html.includes('id="september-archive"'))html=html.replace('<!-- SEPTEMBER_RESEARCH_START -->','<details class="lib-disclosure" id="september-archive"><summary>Cohort archive: September 2026 5-model deep-dive &amp; methodology</summary><!-- SEPTEMBER_RESEARCH_START -->').replace('<!-- MAY 2026 ARCHIVE -->','</details><!-- MAY 2026 ARCHIVE -->');
   if(file==='research.html'&&!html.includes('id="may-archive"'))html=html.replace('<!-- MAY 2026 ARCHIVE -->','<details class="lib-disclosure" id="may-archive"><summary>May 2026 archive: earlier models and methods</summary><!-- MAY 2026 ARCHIVE -->').replace('<!-- ARTICLES -->','</details><!-- ARTICLES -->');
-  if((/^(guides|research|models)\//.test(file) || file==='research.html') && file!=='guides/index.html' && file!=='models/index.html' && !html.includes('class="article-toc"')){
+  if(/^(guides|research|models)\//.test(file) && file!=='guides/index.html' && file!=='models/index.html' && !html.includes('class="article-toc"')){
     const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])), headings=[];
     html=html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g,(m,attrs,text)=>{
       let id=/\bid="([^"]+)"/.exec(attrs)?.[1];if(!id){let base=slug(text)||'section';id=base;for(let n=2;ids.has(id);n++)id=base+'-'+n;ids.add(id);attrs+=' id="'+id+'"';}headings.push({id,text:plain(text)});return '<h2'+attrs+'>'+text+'</h2>';
@@ -196,6 +199,18 @@ function markdown(html,url){
    .replace(/\|/g,'\\|')
    .trim();
  };
+ // Client-only widgets have a separate prose summary for non-interactive readers.
+ text=text.replace(/<!--widget-begin-->[\s\S]*?<!--widget-end-->/g,'')
+  .replace(/<section class="models-compare-tray"[\s\S]*?<\/section>/g,'');
+ if (url === 'https://agent-tune.com/tools/custom-instructions-generator') {
+   const rules=plainCode(/<textarea id="quick-draft"[^>]*>([\s\S]*?)<\/textarea>/.exec(text)?.[1]||'');
+   text='<h1>AI custom instructions generator</h1><p>Turn a reply preference into editable Markdown. Choose an app, choose a starter or start blank, and review the exact text before copying it.</p>'+
+   '<h2>Inputs and output</h2><p>Choose ChatGPT, Claude, Meta Muse, Gemini, Grok or another Markdown destination. Start with shorter answers, editing, critique or planning. Advanced options add role, formatting and app-specific instructions.</p>'+
+   '<h2>Shorter answers</h2>'+stash('\x60\x60\x60markdown\n'+rules+'\n\x60\x60\x60')+
+   '<h2>Test and undo</h2><p>Back up existing text. Add only the rules you want. Ask the same question in a new chat and check the opening sentence. Remove your changes or restore your backup to undo.</p>'+
+   '<p>Web drafts are local and expire seven days after a saved edit. Imported rules stay in this tab. Sharing a prompt with an external assistant sends it to that service. Copies do not update your app automatically.</p>'+
+   '<p><a href="/guides/ai-custom-instructions-character-limits">Measure length</a> · <a href="/tools/instruction-test-bench">Compare archived replies</a> · <a href="/research/does-personality-tuning-change-ai-answers">Evidence and limitations</a></p>';
+ }
  if (url === 'https://agent-tune.com/') {
    text=text.replace(/<div class="reply-tabs"[\s\S]*?<\/div>/g,'')
     .replace(/<button\b[^>]*>[\s\S]*?<\/button>/g,'')
@@ -203,7 +218,7 @@ function markdown(html,url){
     .replace(/<a[^>]*data-use[^>]*>[\s\S]*?<\/a>/g, '');
  }
  text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
-  .replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
+  .replace(/<(script|style|svg|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
   .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')
   .replace(/<div\b[^>]*data-models-compare[\s\S]*?<\/div>/gi,'')
   .replace(/<details class="article-toc"[\s\S]*?<\/details>/g,'')

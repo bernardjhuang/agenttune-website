@@ -1,30 +1,42 @@
 Source: https://agent-tune.com/guides/claude-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Claude
+[Guides](https://agent-tune.com/guides/) / Claude
 
 # How to change Claude’s personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+Open your initials → Settings → Profile → Personal preferences. Paste one rule, save it and start a new chat.
 
-**Quick answer:** Click your initials → Settings → Profile → Personal preferences and paste a short list of communication rules. Use Project instructions for a single workspace, Skills for reusable task formats, and /output-style in Claude Code.
+Choose from [7 writing styles](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try) or set [instructions for one Project](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns).
 
-## Where to paste your rules in Claude.
+Want a different sound? [Change Claude’s spoken voice](https://agent-tune.com/guides/claude-voice-mode-voices).
 
-- **Web, desktop & mobile:** Tap your initials → **Settings → Profile → Personal preferences** (edits sync across devices).
-- **Paste one setup below** (or build your own in the [generator](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal)), save, and test in a **new chat**.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Claude help ↗](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)
 
-| Use case | Where to put it | Scope |
-| --- | --- | --- |
-| Everyday chats | Personal preferences | Account-wide across new chats |
-| One client or repo | Project instructions ([templates ↓](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns)) | Workspace-only; overrides general tone |
-| Reusable format | Skills ([migration guide](https://agent-tune.com/guides/claude-styles-to-skills-migration)) | Loaded when relevant or named |
-| Claude Code CLI | `~/.claude/output-styles/*.md` ([setup →](https://agent-tune.com/guides/claude-code-personality)) | System-level coding style via `/output-style` |
+## Try one preference
 
-Want to switch Claude's spoken voice? See [How to Change Claude's Voice (voice and mobile speed) →](https://agent-tune.com/guides/claude-voice-mode-voices)
+### Get a direct answer
 
-## 7 copy-paste Claude Personal Preferences setups.
+```markdown
+Give me your recommendation first. Explain the main reason in one sentence. If you’re unsure, say what would change your answer.
+```
 
-Paste any block into **Personal preferences**, or browse more in the [AI Templates Hub →](https://agent-tune.com/guides/ai-personality-templates)
+### Keep my writing voice
+
+```markdown
+Return the edited paragraph first. Keep my voice and meaning. Flag claims that need a source.
+```
+
+### Ask for pushback
+
+```markdown
+Name the weakest assumption in my plan. Give one reason it might fail and a small test I can run before committing.
+```
+
+In our test, one set of brevity rules made Claude Fable 5.2 write more. [See what made replies shorter](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more).
+
+## 7 prompts for Claude’s Personal preferences
+
+On web, desktop or mobile, paste one block into **Personal preferences**. Save your current settings first so you can undo the change. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal).
 
 ### 1. Straight answers (Download .md)
 
@@ -95,9 +107,9 @@ Paste any block into **Personal preferences**, or browse more in the [AI Templat
 - Keep routine updates short; never claim something was sent or done unless it was.
 ```
 
-## Claude Project Instructions templates.
+## Instructions for one Claude Project
 
-Keep everyday tone in **Personal preferences**, and put workspace rubrics inside **Claude Projects** (400–1,500 chars; Project rules override global defaults when they conflict):
+Open the Project you want to change and add the rules to its instructions. Keep preferences for all chats in your profile. Use a Project for a client’s writing style or a team’s review checklist.
 
 ### Project A — Primary-Source Research
 
@@ -125,11 +137,13 @@ Flag correctness bugs, race conditions, and unsupported claims first with exact 
 
 ## Test & troubleshoot ignored rules.
 
-Test edits in two **fresh chats** (or compare blindly in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench)). Try this quick check—$80 to $100 is a **25%** increase, so a well-tuned Claude should catch the error cleanly:
+Ask the same question in two new chats, before and after saving your rules. [Compare the replies blind](https://agent-tune.com/tools/instruction-test-bench#compare). Does Claude correct the percentage and still give you a single sentence?
 
 ```markdown
 We raised a price from $80 to $100, so that is a 20% increase. Draft one sentence reporting the increase accurately.
 ```
+
+The increase is **25%**. Divide the $20 increase by the original $80 price.
 
 - **Ignored inside one Project?** Project instructions override conflicting global Personal preferences.
 - **Old chats ignore new rules?** Always test in a fresh chat—long threads anchor old habits.
@@ -201,6 +215,8 @@ Fable 5.2 tested 100/100 INTJ in Nov 2026, while Opus 5.5 and Sonnet 5.5 split b
 Anthropic replaced per-chat Styles with Personal preferences (account-wide tone) and Skills (reusable task formats). Claude Code still has /output-style.
 
 ## What changed
+
+- December 13, 2026 Separated written preferences, Project instructions and spoken voice settings. Linked the directness tests.
 
 - December 3, 2026 Streamlined the 7 setups, Project templates, and Nov 2026 benchmark summary.
 

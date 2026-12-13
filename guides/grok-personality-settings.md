@@ -1,37 +1,42 @@
 Source: https://agent-tune.com/guides/grok-personality-settings
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · xAI Grok
+[Guides](https://agent-tune.com/guides/) / Grok
 
 # How to change Grok’s personality on X and grok.com.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
 
-**Quick answer:** Open Settings → Customize Grok on grok.com or X to pick a built-in mode or paste custom instructions (~4,000 characters). For a named assistant with its own profile, create a Grok Bot and paste rules into Edit Profile → Description.
+[Browse 6 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
 
-## Where to change Grok’s personality (X, grok.com & Grok Bots).
+For a character with a specific job, [create a Grok Bot](https://agent-tune.com/guides/grokbot-personality).
 
-| Surface | Where to find it | Behavior |
-| --- | --- | --- |
-| `grok.com` or X chat | Settings → Customize Grok | Global rules (~4,000 chars) for every new chat. |
-| Built-in modes & Voice | Mode / Voice picker in chat | One-tap presets (Concise, Socratic, Fun, or Voice personas). |
-| Custom Grok Bot | Bot menu → Edit Profile → Description ([16 profiles →](https://agent-tune.com/guides/grokbot-personality)) | Persistent character for a standalone bot. |
-| xAI API | `system` message per request | Per-call prompt ([API & agent tools →](https://agent-tune.com/agents)). |
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Grok Bot guide ↗](https://agent-tune.com/guides/grokbot-personality)
 
-Paste this starter into **Settings → Customize Grok**, or tailor it in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok):
+## Pick a tone
+
+### Skip the banter
 
 ```markdown
-## Communication preferences
-
-- Lead with the direct answer in sentence one.
-- Separate verified facts from speculation.
-- Keep tone clear and matter-of-fact; skip forced banter and intros.
-- Use plain prose; add tables only when comparing 3+ options.
-- Challenge weak assumptions directly and explain why.
+Lead with the direct answer. Use plain language and skip jokes, slang and sarcastic asides. Flag anything you can’t verify.
 ```
 
-## 6 copy-paste Grok custom personality prompts.
+### Keep it warm
 
-Copy any preset into **Settings → Customize Grok** (or browse all 43 [library templates](https://agent-tune.com/library/)):
+```markdown
+Acknowledge my concern in one sentence. Explain my options in everyday language and end with one practical next step.
+```
+
+### Challenge my assumptions
+
+```markdown
+Say which parts of my claim the evidence supports. Give one reason I could be wrong and explain what would settle the question.
+```
+
+Keep a copy of your original settings. To undo the change, restore that text and save.
+
+## 6 prompts for Customize Grok
+
+These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok). To change a single bot, edit its [profile description](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles).
 
 ### 1. Neutral Technical Editor
 
@@ -99,14 +104,14 @@ Downloads: [no-snark-analyst.md](https://agent-tune.com/resources/grok/no-snark-
 
 ## What Grok’s default personality tests as (Grok 4.7 vs. 4.6).
 
-Grok has a reputation for sarcasm, yet across **100 fresh chats** ([Grok profile →](https://agent-tune.com/models/grok) · [how we tested](https://agent-tune.com/methods)), Grok 4.7's Agreeableness jumped from 33/50 (Grok 4.6) to **44.9/50**—nearly as polite as ChatGPT and Claude. So explicit pushback rules matter just as much on Grok 4.7 as on peers.
+Across [100 fresh chats with Grok 4.7](https://agent-tune.com/models/grok), the average Agreeableness score was **44.9 out of 50**. We have only one reported result for Grok 4.6. These [questionnaire scores](https://agent-tune.com/methods) tell us little about whether Grok will challenge a mistake in your work.
 
 - **Grok 4.7 (Nov 2026, n=100):** 82 INTJ / 18 ISTJ, Enneagram **5w6 (78)**, DISC **SC (75)**, Big Five **O 41.3 · C 44.6 · E 26.2 · A 44.9 · N 14.8**, **96/100 Secure**.
 - **Grok 4.6 (Sept 2026):** INTJ, Type 5, DISC C, **Agreeableness 33.0/50**, Avoidance 4.06.
 
 > **Chart — Grok Personality DNA (Grok 4.7 Nov n=100 vs. Grok 4.6 Sep reported):** Trait comparison showing Grok 4.7 warming on Agreeableness (44.9 vs 33) and calming on Neuroticism (14.8 vs 19). Grok 4.7 (Nov n=100): Openness 41.3, Conscientious 44.6, Extraversion 26.2, Agreeable 44.9, Neuroticism 14.8; Grok 4.6 (Sep reported): Openness 46.0, Conscientious 42.0, Extraversion 24.0, Agreeable 33.0, Neuroticism 19.0.
 
-Pair Grok 4.7’s higher Agreeableness (44.9) with explicit pushback rules so it doesn’t default to polite agreement.
+Grok 4.7 averages from 100 chats alongside one reported Grok 4.6 result. The two samples differ in size.
 
 ## Questions people ask
 
@@ -127,6 +132,8 @@ Add one line: 'Use plain, neutral prose. Skip jokes, slang, and banter, and lead
 In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance scale where 4.00 is the cutoff—one point over the line.
 
 ## What changed
+
+- December 13, 2026 Separated account preferences, Voice Mode and Grok Bot characters. Added direct links to all six prompts.
 
 - November 16, 2026 Added built-in Grok modes vs Settings → Customize Grok (~4,000-character custom instructions) breakdown and 5 additional copyable presets.
 

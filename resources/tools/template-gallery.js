@@ -194,6 +194,8 @@
 
     function collectAssociatedNodes(card) {
       var nodes = [card.block, card.bar];
+      var example = card.bar.nextElementSibling;
+      if (example && example.matches('details.guide-example')) nodes.push(example);
       if (!card.heading || card.hLevel !== 'H3') return nodes;
       var cur = card.heading;
       nodes.unshift(cur);

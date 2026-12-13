@@ -153,7 +153,10 @@ test("dist _headers prevents duplicate CORS/noindex headers, dist CSS is minifie
     const html = readDist(rel);
     assert.doesNotMatch(html, /\/guide-prompts\.js|\/compact-tunings\.js/, `dist/${rel} should not load unused prompt scripts`);
   }
-  const guideHtml = readDist("guides/claude-personality.html");
+  const focused = readDist("guides/claude-personality.html");
+  assert.match(focused, /<script\s+defer\s+src="\/guide-prompts\.js\?v=/);
+  assert.doesNotMatch(focused, /\/(?:compact-tunings|integrations|platforms)\.js/);
+  const guideHtml = readDist("guides/deepseek-system-prompt-custom-instructions.html");
   for (const script of ["compact-tunings.js", "platforms.js", "integrations.js", "guide-prompts.js"]) {
     assert.match(guideHtml, new RegExp(`<script\\s+defer\\s+src="/${script.replace(".", "\\.")}\\?v=`));
   }

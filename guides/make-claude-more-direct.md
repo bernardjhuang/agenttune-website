@@ -4,13 +4,15 @@ Guide · Claude
 
 # How to make Claude more direct.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
 
-**Quick answer:** Paste a clear directness block into Claude Settings → Profile → Personal preferences telling Claude to: (1) lead with the answer, (2) state what it doesn't know in one line, (3) skip praise and closing offers, and (4) flag flawed premises first.
+**Quick answer:** In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
 
 ## Three copy-paste directness prompts for Claude.
 
-### Block 1: Four-line starter (fastest win)
+These are editable examples. The studies below used different wording.
+
+### Block 1: Four-line starter
 
 ```markdown
 # Communication preferences
@@ -60,21 +62,53 @@ Should I rewrite our Python scraper in Go? It's slow.
 
 Check that Claude points out likely scraper bottlenecks (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.
 
-## What changed in our before/after tests.
+## Why did Claude write more after “be concise”?
 
-In our [60-reply pilot](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) ([how we tested](https://agent-tune.com/methods)), a short directness block lifted answer-first scores (4.55 → 4.95/5) and cut hedging (0.35 → 0.05 per reply) without hurting accuracy (4.95 vs. 4.85/5) or usefulness (4.80/5). Average length stayed flat (380 vs. 382 words) because answer-first rules reorder replies rather than shortening them.
+Claude Fable 5.2 wrote more on average with a prompt that asked for both concision and explicit trade-offs. A different checklist gave shorter answers on average.
 
-When we added a length rule in a 72-reply API test on Claude Opus 5.5 and Fable 5.2, both hit 100% across correctness, ≤100-word compliance, and answer-first openings:
+- On [November 23, 2026](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json), the mean rose from **68.5 to 84.1 words** with the plain-English rules. Each condition had 60 replies, three per task.
+- On [November 25](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json), the mean fell from **74.0 to 35.9 words** with a checklist asking for fewer than 90 words. Each condition had 20 replies, one per task.
 
-> **Chart — Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%):** Shows Opus 5.5 and Fable 5.2 reaching 100% correctness, 100% <=100-word compliance, and 100% answer-first when direct preferences are applied. Opus 5.5 Baseline: Correctness % 75, <=100-Word Pass % 75, Answer-First % 100; Opus 5.5 Tuned: Correctness % 100, <=100-Word Pass % 100, Answer-First % 100; Fable 5.2 Baseline: Correctness % 83, <=100-Word Pass % 75, Answer-First % 92; Fable 5.2 Tuned: Correctness % 100, <=100-Word Pass % 100, Answer-First % 100.
+> **Chart — Claude Fable 5.2 mean reply length in words:** The first study used plain-English rules and three replies per task. The second used a checklist and one reply per task. Default: Nov 23 · Plain rules 68.5, Nov 25 · Checklist 74.0; With instructions: Nov 23 · Plain rules 84.1, Nov 25 · Checklist 35.9.
 
-Adding a 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness, <=100-word brevity, and answer-first openings.
+Mean words per reply within each study. Compare each prompt with its own baseline.
 
-## Three rules so directness never hurts accuracy.
+The studies shared 20 task IDs. The wording, repeats and baseline replies differed, so we cannot isolate the effect of the word target.
 
-- **Keep honest uncertainty:** Keep “Say what you don’t know in one line. Direct doesn’t mean certain.” Banning all caveats makes models overconfident.
-- **Set proportional length:** Add “1–3 sentences for simple lookups; full trade-offs for design calls.”
-- **Ask for evidence-backed pushback:** Have Claude name the weakest assumption rather than arguing for sport ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
+### Two deadlines, one extra sentence
+
+In the November 25 study, the [landing-page plan shrank from 324 to 87 words](https://agent-tune.com/tools/instruction-test-bench?task=plan_1#compare). The same checklist made a simple extraction longer. The task asked for only two deadlines.
+
+**Default · 10 words**
+
+- Design review: May 4
+- Release freeze: May 9**Checklist · 19 words**
+
+The two deadlines are May 4 and May 9.
+
+- Design review: May 4
+- Release freeze: May 9Both gave the right dates. The AI judge marked the second reply down for format. [Compare the original task, checklist and replies →](https://agent-tune.com/tools/instruction-test-bench?task=extract_1#compare)
+
+## Which replies actually stayed within 100 words?
+
+In a separate [72-reply API check](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json), we simulated account and project instructions with system prompts. Each simulation combines Claude Opus 5.5 and Fable 5.2. We did not test the settings in Claude’s app.
+
+*Replies at or below 100 words*
+
+| Condition | Recorded count | AI judge |
+| --- | --- | --- |
+| Opus 5.5 baseline | 6/12 | 9/12 |
+| Fable 5.2 baseline | 7/12 | 9/12 |
+| Account simulation | 24/24 | 24/24 |
+| Project simulation | 23/24 | 24/24 |
+
+Use the recorded count for length. The AI judge accepted a 102-word reply in the project simulation. [Read the test prompts](https://agent-tune.com/resources/research/claude-preferences-kit.json) or [check how we scored them](https://agent-tune.com/methods#judging).
+
+## How to check accuracy alongside brevity
+
+- Keep a line for uncertainty. Try “Say what you don’t know in one line.”
+- Give a separate length target for routine tasks. A complex decision may need more room.
+- Ask for the weakest assumption and [check the evidence behind the pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back).
 
 ## Questions people ask
 
@@ -84,17 +118,19 @@ Paste Block 1 or Block 2 into Settings → Profile → Personal preferences so C
 
 ### Will these prompts make Claude's answers shorter?
 
-Only if you add a length rule (like 'Keep routine replies under 150 words'). Answer-first rules put the takeaway first without shortening total length.
+Length varied across tasks and prompts. If you need a short answer, set a word limit and count the words in a few replies. Check the facts and format separately.
 
 ### Does making Claude direct reduce accuracy?
 
-Not when you keep an explicit uncertainty rule ('Say what you don't know in one line'). Without it, anti-hedging rules can make a model sound overconfident.
+We cannot guarantee accuracy with any style rule. Test a question with a known answer and one with a missing fact. Check whether Claude flags what it cannot verify.
 
 ### Where else can I use these Claude blocks?
 
 Paste them into a Claude Project's instructions, a Claude Code output style (~/.claude/output-styles/), or the system field in the API.
 
 ## What changed
+
+- December 13, 2026 Separated recorded word counts from AI grades and compared two Fable 5.2 prompt studies.
 
 - September 25, 2026 First published, with the 60-reply before-and-after test on Claude Opus 5.5.
 

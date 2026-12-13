@@ -1,15 +1,20 @@
 {
   "slug": "how-to-give-your-ai-a-personality",
   "published": "2026-07-23",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "title": "How to Give Your AI a Personality: 6 Copy-Paste Prompts",
   "description": "Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.",
   "pill": "Guide · Getting started",
   "h1": "How to give your AI a personality.",
   "dek": "Six tested prompt blocks, exact settings paths for every major AI app, and a 6-slider tuner—without losing answer accuracy.",
   "lede": "Most people want an assistant that fits how they work (direct answers, honest pushback, clean formatting) or a distinct character voice. Vague prompts like <em>\"Be witty and act like Sherlock\"</em> backfire—in our <a href=\"/research/ai-roleplay-tax-fictional-character-prompts\">300-reply study</a> (<a href=\"/methods\">how we tested</a>), full roleplay cut Claude Fable 5.2 accuracy to 85% and tripled length. Clear rules avoid that drop.",
-  "answer": "Write five to eight clear rules—covering openings, length, formatting, pushback, and tone—and paste them into your AI's settings box (ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse Soul.md, Gemini Saved Info/Gems, Perplexity Spaces, or Grok Customize).",
+  "answer": "Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.",
   "sections": [
+    {
+      "id": "try-a-single-change",
+      "h2": "Ask for a second opinion",
+      "html": "<div class=\"guide-snippet\" data-guide-kind=\"rules\">Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.</div><p>Try the same question with and without that rule.</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Should I spend a month building a prototype? No customers have asked for it yet.</div><p>Look for a way to test demand before committing a month. <a href=\"/library/#find-task=critic\">Edit the second-opinion template</a>.</p>"
+    },
     {
       "id": "six-copy-paste-prompts",
       "h2": "Six copy-paste AI personality prompts.",
@@ -76,8 +81,6 @@
       "href": "/research/does-personality-tuning-change-ai-answers"
     }
   ],
-  "promptModel": "any",
-  "promptDestination": "anywhere",
   "scripts": [
     "/resources/tools/personality-slider-tuner.js"
   ],
@@ -86,5 +89,10 @@
       "label": "OpenAI help on Custom Instructions and plan limits",
       "href": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions"
     }
-  ]
+  ],
+  "focus": {
+    "accent": "personality",
+    "sourceLabel": "OpenAI help",
+    "steps": "<p><a href=\"#six-copy-paste-prompts\">See six prompts</a> · <a href=\"/guides/\">Find your app settings</a></p>"
+  }
 }

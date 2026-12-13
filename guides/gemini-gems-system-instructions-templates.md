@@ -200,4 +200,4 @@ Instructions for Gemini apply across standard Gemini chats. Custom Gems are save
 
 - [How-to: How to change Gemini's personality (app vs AI Overview)](https://agent-tune.com/guides/gemini-personality)
 - [Search vs App: Google AI Overview vs Gemini tone settings](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
-- [Voice: Gemini Live voices & Personal Intelligence guide](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+- [Voice: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)

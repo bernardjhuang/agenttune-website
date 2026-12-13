@@ -81,4 +81,4 @@ No. Gemini CLI reads local Markdown files—put personal tone in ~/.gemini/GEMIN
 
 - [Guide: How to change Gemini's personality (Settings, Gems & Prompts)](https://agent-tune.com/guides/gemini-personality)
 - [20 Templates: Gemini Gems & Saved Info templates (.md downloads)](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
-- [Voice: Google Gemini Live voices & Personal Intelligence sync fix](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+- [Voice: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)

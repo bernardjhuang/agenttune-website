@@ -1,34 +1,34 @@
 {
   "slug": "what-is-meta-muse",
   "published": "2026-09-25",
-  "updated": "2026-12-12",
-  "title": "What Is Meta Muse (muse.ai)? Pricing, Soul.md & Meta AI Diff",
-  "description": "Meta Muse (muse.ai) explained: how it differs from Meta AI, Free vs. Power vs. Maximum plans, how Soul.md, Identity.md, and Memory.md work, and privacy.",
+  "updated": "2026-12-13",
+  "title": "What Is Meta Muse? First Steps, Pricing and the Three Files",
+  "description": "Learn where to open Meta Muse, try a first task and find the files for style, identity and saved facts. Compare plans and check your privacy settings.",
   "pill": "Guide · Meta Muse",
-  "h1": "What is Meta Muse? How it works, plans, and the three files.",
-  "dek": "How Meta Muse (muse.ai) differs from Meta AI, what each plan includes, and how Soul.md, Identity.md, and Memory.md work.",
-  "lede": "Meta Muse is Meta’s standalone personal AI agent on <strong>muse.ai</strong> and iOS/Android—separate from the Meta AI chatbot inside WhatsApp and Instagram. Each account gets its own cloud workspace, connected apps, scheduled Tasks, and three plain Markdown files: <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code>.",
-  "answer": "Meta Muse (muse.ai and iOS/Android) is Meta's standalone personal AI agent with its own cloud workspace, Connectors, scheduled Tasks, Side Chats, and three editable files: Soul.md (tone and rules), Identity.md (name, avatar, voice), and Memory.md (saved facts). Plans are Free ($0), Power ($20/month), and Maximum ($100/month).",
+  "h1": "What is Meta Muse and how do I get started?",
+  "dek": "A first task, a guide to the three files, and a look at plans and privacy controls.",
+  "lede": "Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.",
+  "answer": "Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.",
   "sections": [
     {
       "id": "what-muse-is",
-      "h2": "Meta Muse vs. Meta AI: what is different.",
-      "html": "<p>Muse and Meta AI are separate products:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Meta Muse (<code>muse.ai</code> &amp; app)</th><th scope=\"col\">Meta AI (WhatsApp, IG, web)</th></tr></thead><tbody><tr><th scope=\"row\">Setup</th><td>Personal cloud workspace with backups, Connectors, and Tasks</td><td>Built-in chat assistant inside Meta apps</td></tr><tr><th scope=\"row\">Customization</th><td>Editable <code>Soul.md</code>, <code>Identity.md</code>, and <code>Memory.md</code></td><td>Basic chat prompts and memory toggles</td></tr><tr><th scope=\"row\">Chats</th><td>One ongoing <strong>Main Chat</strong> plus throwaway <strong>Side Chats</strong></td><td>Standard multi-thread chat history</td></tr><tr><th scope=\"row\">Actions</th><td>Approval prompts for email or purchases (<a href=\"/guides/muse-personality#muse-connectors-and-tasks-approvals\">approval guide</a>)</td><td>No cloud workspace or Connector approvals</td></tr></tbody></table></div><p>See <a href=\"/guides/meta-ai-vs-meta-muse-personality\">Meta AI vs. Meta Muse</a> for a direct tone comparison.</p>"
+      "h2": "Try your first task in Main Chat",
+      "html": "<p>Ask for a plan you can check without sharing private information.</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Help me plan a 30-minute weekly review for a small project.</div><p>Do the steps fit into 30 minutes? If the answer is too long, try “Keep it to three steps with minutes for each.” Save a style preference only if you want it on future tasks.</p><p>Already using Meta AI in WhatsApp or Instagram? <a href=\"/guides/meta-ai-vs-meta-muse-personality\">Move a chat preference into Muse</a>.</p>"
     },
     {
       "id": "the-three-files-soul-identity-memory",
       "h2": "The three files: Soul.md, Identity.md, and Memory.md.",
-      "html": "<span id=\"the-three-files-soul-md-identity-md-and-memory-md\"></span><span id=\"the-three-files\"></span><p>On <code>muse.ai</code> or mobile, tap <strong>Assistant icon → Identity</strong> to edit all three files:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Controls</th><th scope=\"col\">Path</th><th scope=\"col\">Next step</th></tr></thead><tbody><tr><th scope=\"row\"><code>Soul.md</code></th><td>Tone, brevity &amp; pushback</td><td>Identity → Soul</td><td><a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a></td></tr><tr><th scope=\"row\"><code>Identity.md</code></th><td>Name, avatar &amp; voice</td><td>Identity → Edit</td><td><a href=\"/guides/muse-identity-md-avatar-name\">Identity.md guide</a></td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Saved facts &amp; context</td><td>Identity → Memory</td><td><a href=\"/guides/muse-memory-md-privacy-reset\">Memory.md guide</a></td></tr></tbody></table></div><p>Keep writing rules in <code>Soul.md</code> so avatar edits never erase them (<a href=\"/guides/muse-personality\">full Soul.md guide</a>).</p>"
+      "html": "<span id=\"the-three-files-soul-md-identity-md-and-memory-md\"></span><span id=\"the-three-files\"></span><p>Select the <strong>assistant icon → Identity</strong>. Choose the file that matches what you want to change.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Controls</th><th scope=\"col\">Path</th><th scope=\"col\">Next step</th></tr></thead><tbody><tr><th scope=\"row\"><code>Soul.md</code></th><td>Tone, brevity &amp; pushback</td><td>Identity → Soul</td><td><a href=\"/guides/muse-soul-md-templates\">20 Soul.md templates</a></td></tr><tr><th scope=\"row\"><code>Identity.md</code></th><td>Name, avatar &amp; voice</td><td>Identity → Edit</td><td><a href=\"/guides/muse-identity-md-avatar-name\">Identity.md guide</a></td></tr><tr><th scope=\"row\"><code>Memory.md</code></th><td>Saved facts &amp; context</td><td>Identity → Memory</td><td><a href=\"/guides/muse-memory-md-privacy-reset\">Memory.md guide</a></td></tr></tbody></table></div><p>For a reusable planning preference, <a href=\"/guides/muse-personality\">edit Soul.md</a>. Keep a copy of the original text first.</p>"
     },
     {
       "id": "plans-and-pricing",
       "h2": "Plans and pricing.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Plan</th><th scope=\"col\">Price</th><th scope=\"col\">Allowance</th></tr></thead><tbody><tr><th scope=\"row\">Free</th><td>$0</td><td>Refreshing usage limit</td></tr><tr><th scope=\"row\">Power</th><td>$20/month</td><td>500M Muse tokens/week</td></tr><tr><th scope=\"row\">Maximum</th><td>$100/month</td><td>3B Muse tokens/week</td></tr></tbody></table></div><p>See <a href=\"https://www.meta.com/help/subscriptions/1021145227643680/\">Meta’s plans page</a> and <a href=\"https://www.meta.com/help/artificial-intelligence/1047255454427887/\">permissions guide</a> before connecting email or calendar.</p>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Plan</th><th scope=\"col\">Price</th><th scope=\"col\">Allowance</th></tr></thead><tbody><tr><th scope=\"row\">Free</th><td>$0</td><td>Refreshing usage limit</td></tr><tr><th scope=\"row\">Power</th><td>$20/month</td><td>500M Muse tokens/week</td></tr><tr><th scope=\"row\">Maximum</th><td>$100/month</td><td>3B Muse tokens/week</td></tr></tbody></table></div><p>Check <a href=\"https://www.meta.com/help/subscriptions/1021145227643680/\">Meta’s plans page</a> for current prices and usage allowances before subscribing.</p>"
     },
     {
       "id": "memory-and-privacy-controls",
-      "h2": "Memory, training opt-out, and how to reset safely.",
-      "html": "<span id=\"memory-what-it-collects-and-how-to-control-it\"></span><p>Muse remembers facts from what you say, patterns it notices, Connectors, and <code>Memory.md</code>:</p><ul><li><strong>Edit facts:</strong> Open <strong>Assistant icon → Identity → Memory</strong> to edit <code>Memory.md</code>, or ask Muse in chat to forget something.</li><li><strong>Opt out of training:</strong> <em>Help improve our AI models</em> starts on by default—switch it off under <strong>Settings → Data controls</strong>.</li><li><strong>Use Side Chats:</strong> Keep throwaway work in a Side Chat so it never clutters Main Chat.</li><li><strong>Reset warning:</strong> <strong>Settings → Data Controls → Reset Muse</strong> permanently deletes chats, files, and Tasks (<a href=\"/guides/muse-memory-md-privacy-reset\">safe reset guide →</a>).</li></ul>"
+      "h2": "Check privacy settings before connecting an app",
+      "html": "<span id=\"memory-what-it-collects-and-how-to-control-it\"></span><p>Review <strong>Settings → Data controls → Help improve our AI models</strong> and read <a href=\"https://www.meta.com/help/artificial-intelligence/1047255454427887/\">Meta’s permissions guide</a> before connecting email or calendar. To correct something Muse has saved, <a href=\"/guides/muse-memory-md-privacy-reset\">check one fact in Memory.md</a>. Reset Muse can permanently delete chats, files and Tasks.</p>"
     },
     {
       "id": "default-personality-and-next-steps",
@@ -39,15 +39,15 @@
   "faq": [
     {
       "q": "What is Meta Muse?",
-      "a": "Meta Muse is Meta's standalone personal AI agent on muse.ai and iOS/Android. Each account runs in an isolated cloud workspace with Connectors, scheduled Tasks, Side Chats, and three editable files: Soul.md, Identity.md, and Memory.md."
+      "a": "Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps."
     },
     {
       "q": "Is Meta Muse the same as Meta AI?",
-      "a": "No. Meta Muse is a separate standalone product with its own cloud workspace and editable Markdown files; Meta AI inside WhatsApp, Instagram, and Facebook does not use Soul.md or Muse's file system."
+      "a": "Meta Muse is a separate app with a personal workspace and editable files. Meta AI in WhatsApp and Instagram uses chat prompts and available memory settings."
     },
     {
       "q": "Is Meta Muse free?",
-      "a": "Yes—Free ($0) includes a refreshing usage allowance, Power is $20/month (500M Muse tokens/week), and Maximum is $100/month (3B tokens/week)."
+      "a": "Muse offers a free plan with usage limits. Check the subscription page for current paid plans and allowances."
     },
     {
       "q": "How do I change Meta Muse's personality and opt out of training?",
@@ -55,6 +55,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-13",
+      "note": "Added a first task in Main Chat and linked the separate guide for moving a Meta AI preference."
+    },
     {
       "date": "2026-12-03",
       "note": "Reordered sections so Meta Muse vs. Meta AI, the three files, plans, and privacy controls appear before next-step links."

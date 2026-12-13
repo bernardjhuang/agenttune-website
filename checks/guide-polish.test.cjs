@@ -67,7 +67,10 @@ test('published guide fragments still have exactly one destination', () => {
 });
 
 test('focused guides put an actionable answer ahead of the contents and export it to Markdown', () => {
-  for (const slug of ['muse-personality','muse-soul-md-templates','muse-identity-md-avatar-name','claude-voice-mode-voices','gemini-personality']) {
+  for (const slug of ['muse-personality','muse-soul-md-templates','muse-identity-md-avatar-name','claude-voice-mode-voices','gemini-personality',
+    'claude-personality','grokbot-personality','grok-personality-settings','gemini-live-voices-personal-intelligence',
+    'muse-vs-chatgpt-vs-claude-personality','ai-custom-instructions-character-limits','ai-personality-templates',
+    'how-to-give-your-ai-a-personality','codex-agents-md-guide']) {
     const spec = JSON.parse(read('guides/src/' + slug + '.json'));
     const rel = 'guides/' + slug + '.html';
     assert.equal(read(rel), buildPage(spec, spec), slug);

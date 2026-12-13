@@ -85,5 +85,5 @@ Yes. Uncheck the other sources in the Sources panel, or name the exact document 
 ## Keep going
 
 - [Gemini: How to change Google Gemini's personality (Settings, Gems & Prompts)](https://agent-tune.com/guides/gemini-personality)
-- [Gemini Live: Google Gemini Live voices list & Personal Intelligence sync fix](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+- [Gemini Live: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
 - [Research AI: Perplexity Spaces custom instructions & prompts](https://agent-tune.com/guides/perplexity-spaces-custom-instructions)

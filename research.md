@@ -1,58 +1,20 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · 33 studies
+AI behavior · 33 studies
 
 # What changes how AI answers?
 
-See how models respond to written rules, compare their survey answers and check the data behind each finding.
+Read two real replies before you see the prompt. Choose the one you’d keep, then check how often the same instruction helped on other tasks.
 
-[Browse all 33 studies ↓](https://agent-tune.com/research#study-index-heading)
-[Compare 25 model families](https://agent-tune.com/models/)
-[How we tested](https://agent-tune.com/methods)
+[Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)[All studies ↓](https://agent-tune.com/research#study-index-heading)
 
-## Four questions to start with
+[Model profiles](https://agent-tune.com/models/) · [How we tested](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
 
-Written instructions · 540 replies
+Start with a question
 
-### Do written rules improve accuracy?
-
-DeepSeek V4 Pro · 78.3% → 95.0%
-
-Claude Fable 5.2 also improved, from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%. One AI grader scored 60 replies per model per condition.
-
-[See the three models →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
-[Data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json)
-
-Memory rules · 5 models
-
-### Can strict rules get in the way?
-
-Tasks completed · 47/50 → 23/50
-
-Completion fell as we increased the number of approval rules from five to 30. We tested deliberately restrictive rules. Everyday writing preferences could behave differently.
-
-[See the rule count study →](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-[What helped in a separate test?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-
-Model history · 32 versions
-
-### Did models get more willing to answer?
-
-Survey refusals · 60% → 5.5%
-
-The models we tested from 2026 refused fewer personality questions than the 2023 group. These surveys tell us little about refusals on other kinds of tasks.
-
-[Explore the timeline →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-
-Personality tests · 20 models
-
-### How much do survey scores overlap?
-
-One factor · 63.6% of variation
-
-Many Big Five scores rose and fell together across models. A single statistical pattern explained much of the variation. It cannot tell us why those answers were similar.
-
-[Inspect the survey results →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+[Do instructions improve accuracy?See one mistake and the corrected answer.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example)
+[Which prompt makes replies shorter?Compare five approaches across four models.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
+[What gets lost in a long list of rules?Find out which formatting checks failed.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
 Study archive
 

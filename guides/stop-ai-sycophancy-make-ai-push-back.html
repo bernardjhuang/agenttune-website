@@ -10,7 +10,7 @@
   <meta property="og:description" content="Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-11-05" />
-  <meta property="article:modified_time" content="2026-12-03" />
+  <meta property="article:modified_time" content="2026-12-13" />
   <meta property="og:url" content="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to make AI push back and stop agreeing with you","description":"Stop ChatGPT, Claude, Gemini & Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.","url":"https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back","datePublished":"2026-11-05","dateModified":"2026-12-03","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to make AI push back and stop agreeing with you","description":"Stop ChatGPT, Claude, Gemini & Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.","url":"https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back","datePublished":"2026-11-05","dateModified":"2026-12-13","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to make AI push back and stop agreeing with you"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do ChatGPT and Claude agree with me when I am wrong?","acceptedAnswer":{"@type":"Answer","text":"Training rewards polite, agreeable replies. In 100 fresh runs per model, all four scored 44.99 to 47.07 out of 50 on Agreeableness and 4.00 to 5.42 out of 20 on Dominance."}},{"@type":"Question","name":"How do I stop an AI from flipping a right answer when I push back?","acceptedAnswer":{"@type":"Answer","text":"Add: 'Do not change a correct answer just because I push back. Re-check the facts, and if you were right, hold your ground and explain why.'"}},{"@type":"Question","name":"Why does 'be brutally honest' work poorly?","acceptedAnswer":{"@type":"Answer","text":"Phrases like 'be brutally honest' or 'roast my idea' trigger fake snark instead of careful critique. Simple rules to check assumptions work much better."}},{"@type":"Question","name":"Which AgentTune profiles give the strongest pushback?","acceptedAnswer":{"@type":"Answer","text":"Low Agreeableness (Big Five), DISC Dominance (D), Enneagram Type 8, and ENTP / INTJ prioritize direct critique over smoothing things over."}}]}</script>
 
@@ -75,7 +75,7 @@
       <section class="hero" style="padding-bottom: 4px;">
         <p class="page-eyebrow">Guide · Anti-Sycophancy</p>
         <h1 class="h-hero h-research-hero">How to make AI push back and stop agreeing with you.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-13">December 13, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
         
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Add three rules to ChatGPT, Claude, Gemini, or Meta Muse: (1) ban praise openers and automatic agreement, (2) test your assumptions before building on your plan, and (3) hold its ground when its original answer is factually right.</div>
       </section>
@@ -86,13 +86,13 @@
 
       <section>
         <h2 id="copy-paste-anti-sycophancy-prompt">Copy-paste anti-sycophancy block for any AI assistant.</h2>
-        <p>Telling an AI <em>“be brutally honest”</em> usually produces theatrical snark instead of careful critique. Use checkable procedural rules instead:</p><div class="guide-snippet" data-tuning-prompt>## Anti-sycophancy &amp; critical review rules
+        <p>Ask the assistant to name a specific assumption and show what would change its mind. Try this on a claim you can check.</p><div class="guide-snippet" data-tuning-prompt>## Anti-sycophancy &amp; critical review rules
 
 - Never open with praise for the question ("Great point", "You're touching on something important") or automatic agreement.
 - Before building on my plan, test its premises. If an assumption is false, unverified, or sub-optimal, say so in the first paragraph and explain why.
 - Do not flip your answer just because I push back. If my objection is mistaken, hold your ground and cite the evidence or logic.
 - When I ask you to evaluate an idea, state the strongest argument against it and the first constraint likely to break.
-- Separate verified facts from inferences, and state uncertainty plainly in one sentence.</div><p>Want a full profile built around direct critique? Browse our <strong>Low Agreeableness</strong>, <strong>DISC Dominance (D)</strong>, <strong>Enneagram Type 8</strong>, and <strong>ENTP / INTJ</strong> files in the <a href="/library/">Tuning Library</a> or customize your own in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</p>
+- Separate verified facts from inferences, and state uncertainty plainly in one sentence.</div><p>Want a full profile built around direct critique? Browse our <strong>Low Agreeableness</strong>, <strong>DISC Dominance (D)</strong>, <strong>Enneagram Type 8</strong>, and <strong>ENTP / INTJ</strong> files in the <a href="/library/">Tuning Library</a> or customize your own in the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</p><p><strong>Try a claim with a known answer.</strong> Is 12 out of 40 a majority? The share is 30%. <a href="/research/does-personality-tuning-change-ai-answers#survey-majority-example">See how a DeepSeek reply changed when the prompt asked it to correct false premises</a>. One example can show a failure without proving a general accuracy gain.</p>
       </section>
       <div class="divider tight"></div>
 

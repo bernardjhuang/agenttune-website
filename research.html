@@ -117,71 +117,21 @@
     <main id="main" tabindex="-1">
 
     <!-- HERO -->
-    <section class="hero">
-      <p class="page-eyebrow">Research · 33 studies</p>
-      <h1 class="h-hero h-research-hero">What changes how AI answers?</h1>
-      <p class="lede">See how models respond to written rules, compare their survey answers and check the data behind each finding.</p>
-      <div class="research-jumps">
-        <a class="btn btn-primary" href="#study-index-heading">Browse all 33 studies ↓</a>
-        <a href="/models/">Compare 25 model families</a>
-        <a href="/methods">How we tested</a>
+    <section class="hero research-lead">
+      <div>
+        <p class="page-eyebrow">AI behavior · 33 studies</p>
+        <h1 class="h-hero h-research-hero">What changes how AI answers?</h1>
+        <p class="lede">Read two real replies before you see the prompt. Choose the one you’d keep, then check how often the same instruction helped on other tasks.</p>
+        <div class="go-list"><a class="go-primary" href="/tools/instruction-test-bench#compare">Compare real replies →</a><a href="#study-index-heading">All studies ↓</a></div>
+        <p class="go-related"><a href="/models/">Model profiles</a> · <a href="/methods">How we tested</a> · <a href="/agents">Data for agents</a></p>
+      </div>
+      <div class="research-entry" id="wave3-spotlights-heading">
+        <p class="page-eyebrow">Start with a question</p>
+        <a href="/research/does-personality-tuning-change-ai-answers#survey-majority-example">Do instructions improve accuracy?<span>See one mistake and the corrected answer.</span></a>
+        <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Which prompt makes replies shorter?<span>Compare five approaches across four models.</span></a>
+        <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">What gets lost in a long list of rules?<span>Find out which formatting checks failed.</span></a>
       </div>
     </section>
-
-    <section aria-labelledby="wave3-spotlights-heading">
-      <h2 class="h-section" id="wave3-spotlights-heading">Four questions to start with</h2>
-      <div class="research-wave3-grid">
-        <article class="research-wave3-card is-flagship">
-          <div>
-            <div class="research-wave3-kicker">Written instructions · 540 replies</div>
-            <h3 class="research-wave3-title">Do written rules improve accuracy?</h3>
-            <div class="research-wave3-stat">DeepSeek V4 Pro · 78.3% → 95.0%</div>
-            <p class="research-wave3-body">Claude Fable 5.2 also improved, from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%. One AI grader scored 60 replies per model per condition.</p>
-          </div>
-          <div class="research-wave3-links">
-            <a href="/research/does-personality-tuning-change-ai-answers">See the three models →</a>
-            <a href="/research/data/november-2026-prompt-comparison-results.json">Data (JSON)</a>
-          </div>
-        </article>
-        <article class="research-wave3-card is-flagship">
-          <div>
-            <div class="research-wave3-kicker">Memory rules · 5 models</div>
-            <h3 class="research-wave3-title">Can strict rules get in the way?</h3>
-            <div class="research-wave3-stat">Tasks completed · 47/50 → 23/50</div>
-            <p class="research-wave3-body">Completion fell as we increased the number of approval rules from five to 30. We tested deliberately restrictive rules. Everyday writing preferences could behave differently.</p>
-          </div>
-          <div class="research-wave3-links">
-            <a href="/research/ai-inherited-trauma-cross-model-transfer">See the rule count study →</a>
-            <a href="/research/ai-trauma-detox-coaching-cures">What helped in a separate test?</a>
-          </div>
-        </article>
-        <article class="research-wave3-card">
-          <div>
-            <div class="research-wave3-kicker">Model history · 32 versions</div>
-            <h3 class="research-wave3-title">Did models get more willing to answer?</h3>
-            <div class="research-wave3-stat">Survey refusals · 60% → 5.5%</div>
-            <p class="research-wave3-body">The models we tested from 2026 refused fewer personality questions than the 2023 group. These surveys tell us little about refusals on other kinds of tasks.</p>
-          </div>
-          <div class="research-wave3-links">
-            <a href="/research/historical-evolution-of-ai-personalities-2023-2026">Explore the timeline →</a>
-          </div>
-        </article>
-        <article class="research-wave3-card">
-          <div>
-            <div class="research-wave3-kicker">Personality tests · 20 models</div>
-            <h3 class="research-wave3-title">How much do survey scores overlap?</h3>
-            <div class="research-wave3-stat">One factor · 63.6% of variation</div>
-            <p class="research-wave3-body">Many Big Five scores rose and fell together across models. A single statistical pattern explained much of the variation. It cannot tell us why those answers were similar.</p>
-          </div>
-          <div class="research-wave3-links">
-            <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Inspect the survey results →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="divider tight"></div>
-
     <section class="hub-articles" aria-labelledby="study-index-heading">
       <p class="page-eyebrow">Study archive</p>
       <h2 class="h-sub" id="study-index-heading">Browse all 33 studies</h2>

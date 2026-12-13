@@ -1302,6 +1302,26 @@ function buildHub(contacts) {
     mainEntity: { "@type": "ItemList", numberOfItems: itemList.length, itemListElement: itemList }
   };
 
+
+  // Reuse the published source blocks so the finder and each download stay in sync.
+  const starters = ["concise-assistant", "thinking-partner", "writing-editor", "task-coordinator"].map(name =>
+    fs.readFileSync(path.join(ROOT, "resources", "muse", name + ".md"), "utf8").trim()
+  );
+  const codeReview = SPECIALIST_ROLES.ROLES.find(r => r.slug === "code-reviewer").templateBody;
+  const factCheck = require("../guides/src/grok-personality-settings.json").sections
+    .map(s => s.html).join("").match(/News Fact-Checker<\/h3><div class="guide-snippet">([^<]+)<\/div>/);
+  if (!factCheck) throw new Error("Missing source for the library fact-checker starter");
+  starters.push(codeReview.split("## Operating rules\n")[1].split("\n").slice(0, 3).join("\n"), factCheck[1].trim());
+  const examples = [
+    "Should I send a quick update today or wait for Friday’s review?",
+    "Should we launch a small version now or wait a month? We haven’t tested demand.",
+    "Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”",
+    "Draft an update. The outline is ready, design needs my choice of layout, and the launch date is open. Do not send it.",
+    "Review this change. Report only the issues I need to fix before merging.",
+    "Which details in this news story are confirmed? What are we still waiting to learn?"
+  ];
+  const taskCards = starters.map((rules, i) => ({ rules, example: examples[i] }));
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1347,7 +1367,9 @@ function buildHub(contacts) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <script defer src="/resources/tools/task-library.js"></script>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/resources/tools/task-library.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23a8482a'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -1378,10 +1400,48 @@ function buildHub(contacts) {
 
     <main id="main" tabindex="-1">
 
-    <!-- HERO -->
-    <section class="hero directory-hero">
-      <h1 class="h-hero">Find an AI <em>template.</em></h1>
-      <p class="lede">Choose a role for the job you need done, or a reply style for how you want the answer. Edit the rules before you paste them.</p>
+    <script type="application/json" id="task-data">${jsonInline(taskCards)}</script>
+    <div id="find-task" class="task-finder">
+      <div>
+      <div class="row"><div class="eyebrow"><svg id="mark" aria-hidden="true"></svg>Template library</div><a class="catalog-link" href="#browse-templates">Browse all ${itemList.length} ↓</a></div>
+      <h1>What should AI <br>do <em>differently?</em></h1>
+      <p class="intro">Pick a task. Edit the rules and try them in your app.</p>
+      <div data-finder hidden>
+      <div class="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="task-query" aria-label="Find a task or app" placeholder="Try “no fluff”, “Muse” or “designer”" autocomplete="off" spellcheck="false"><button id="clear" aria-label="Clear search" hidden>×</button></div>
+      <a id="alt" hidden></a>
+      <p id="empty" role="status" hidden>Nothing matched these six starters. Try “editor” or “direct”, or <a href="#browse-templates">browse all templates</a>.</p>
+      <div id="tasks" role="group" aria-label="Choose a task"></div>
+      <select aria-label="Choose a task" id="pick" class="mobile"></select>
+      <div id="catalog-matches"></div></div>
+      <noscript><p><a href="/guides/muse-soul-md-templates">Choose a starter</a> or select the rules to copy them.</p></noscript>
+      </div>
+      <div>
+      <aside aria-label="Your starter">
+      <div class="panel">
+      <div class="row"><small id="kind">Starter</small><svg id="wave" aria-hidden="true"></svg></div>
+      <h2 id="task-title" aria-live="polite">Shorter answers</h2><textarea id="task-rules" aria-label="Rules to copy" rows="6" readonly spellcheck="false">${escHtml(starters[0])}</textarea>
+      <div class="acts" data-finder hidden><button id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5Q15 3 13 3H5Q3 3 3 5V14Q3 16 5 16H8"/></svg><span>Copy rules</span></button><button id="edit">Edit rules</button><button id="reset" hidden>Reset</button></div><p role="status" id="status"></p></div>
+      <div class="install"><div class="row"><h3>Where to paste</h3><select id="task-app" data-finder hidden aria-label="Choose your app"></select></div>
+      <a id="path" href="/guides/muse-personality">Assistant icon → Identity → Soul ↗</a><p id="note">Back up Soul.md. Append one block and save. To undo, remove just that block.</p></div>
+      <div class="trial"><div class="row"><h3>Try a new chat</h3><button id="test" data-finder hidden>Copy question</button></div><p id="question">${escHtml(examples[0])}</p><p id="expect">Look for a decision first and one reason next.</p><p id="testStatus" role="status"></p></div>
+      </aside>
+      <div class="row extras"><a href="/tools/instruction-test-bench#compare">Compare real replies →</a><a id="source" href="/guides/muse-soul-md-templates">See all 20 Muse templates ↗</a></div>
+      </div>
+    </div>
+    <div class="task-evidence">
+      <div>
+        <span class="task-label">From the research · November 2026</span>
+        <h2>Does “be concise” always work?</h2>
+      </div>
+      <div>
+        <p>With a set of rules that asked for brevity, DeepSeek V4 Pro went from 80.7 words per reply to 67.3. Claude Fable 5.2 went from 68.5 to 84.1.</p>
+        <p>We used a separate instruction block across 20 tasks, repeated three times per setting. Try the starter above on a task you know.</p>
+        <a href="/research/does-personality-tuning-change-ai-answers">Read the study ↗</a>
+      </div>
+    </div>
+    <section class="task-catalog" id="browse-templates" tabindex="-1">
+      <h2>All ${itemList.length} templates</h2>
+      <p>Choose a role for the job you need done, or a reply style for how you want the answer.</p>
     </section>
 
     <!-- SYSTEM STRIPS -->

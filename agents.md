@@ -25,6 +25,8 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 
 [Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 20 of the 33 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
 
+For all 33 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
+
 For a shorter list of starting points, use the [curated index](https://agent-tune.com/llms.txt). The [extended index](https://agent-tune.com/llms-full.txt) includes template text.
 
 ## Connect via MCP

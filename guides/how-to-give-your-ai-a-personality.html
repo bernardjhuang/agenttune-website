@@ -10,7 +10,7 @@
   <meta property="og:description" content="Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths." />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-07-23" />
-  <meta property="article:modified_time" content="2026-12-12" />
+  <meta property="article:modified_time" content="2026-12-13" />
   <meta property="og:url" content="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
@@ -28,7 +28,7 @@
   <link rel="alternate" type="text/markdown" title="This article as Markdown" href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" />
   <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to give your AI a personality","description":"Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.","url":"https://agent-tune.com/guides/how-to-give-your-ai-a-personality","datePublished":"2026-07-23","dateModified":"2026-12-12","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to give your AI a personality","description":"Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.","url":"https://agent-tune.com/guides/how-to-give-your-ai-a-personality","datePublished":"2026-07-23","dateModified":"2026-12-13","author":{"@type":"Person","name":"Bernard Huang","url":"https://agent-tune.com/about/bernard-huang","sameAs":["https://github.com/bernardjhuang","https://x.com/bernardjhuang"]},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"inLanguage":"en","isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"How to give your AI a personality"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I really give ChatGPT a personality?","acceptedAnswer":{"@type":"Answer","text":"Yes, via Settings → Personalization → Custom Instructions (limits vary by plan) or Project Instructions. Concrete rules hold up much better than vague adjectives."}},{"@type":"Question","name":"What's the difference between a persona prompt and a tuning file?","acceptedAnswer":{"@type":"Answer","text":"A persona prompt gives the AI a character to play. A tuning file sets how the AI works with you: pushback, reply length, and formatting."}},{"@type":"Question","name":"Do personality prompts actually change AI behavior?","acceptedAnswer":{"@type":"Answer","text":"Specific behavioral rules do; standalone adjectives mostly don't. In our 540-reply study, clear rules lifted DeepSeek V4 Pro correctness by +16.7 points and cut filler from 36.7% to 3.3%."}},{"@type":"Question","name":"Doesn't my AI already have a default personality?","acceptedAnswer":{"@type":"Answer","text":"Yes—most assistants default to a polite, structured style (44–47/50 Agreeableness). Custom instructions tell the model where your preferences differ."}}]}</script>
 
@@ -69,20 +69,25 @@
       <span class="crumb-current" aria-current="page">How to give your AI a personality</span>
     </nav>
 
-    <main class="article-wrap guide-prose" id="main" tabindex="-1">
+    <main class="article-wrap guide-prose guide-focused" id="main" tabindex="-1">
+
+      <section class="guide-opening" data-guide-opening="how-to-give-your-ai-a-personality">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / Guide · Getting started</p>
+          <h1 class="h-hero h-research-hero">How to give your AI a <em class="guide-title-accent">personality</em>.</h1>
+          <p class="guide-summary">Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.</p>
+          <p><a href="#six-copy-paste-prompts">See six prompts</a> · <a href="/guides/">Find your app settings</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-13">December 13, 2026</time> · <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI help ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="try-a-single-change">Ask for a second opinion</h2>
+          <div class="guide-snippet" data-guide-kind="rules">Before endorsing my plan, name the assumption most likely to change your recommendation. Suggest one way to test it.</div><p>Try the same question with and without that rule.</p><div class="guide-snippet" data-guide-kind="question">Should I spend a month building a prototype? No customers have asked for it yet.</div><p>Look for a way to test demand before committing a month. <a href="/library/#find-task=critic">Edit the second-opinion template</a>.</p>
+        </div>
+      </section><!--action-end-->
 
 
-      <section class="hero" style="padding-bottom: 4px;">
-        <p class="page-eyebrow">Guide · Getting started</p>
-        <h1 class="h-hero h-research-hero">How to give your AI a personality.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Write five to eight clear rules—covering openings, length, formatting, pushback, and tone—and paste them into your AI's settings box (ChatGPT Custom Instructions, Claude Personal Preferences, Meta Muse Soul.md, Gemini Saved Info/Gems, Perplexity Spaces, or Grok Customize).</div>
-      </section>
 
 
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="six-copy-paste-prompts">Six copy-paste AI personality prompts.</h2>
@@ -188,10 +193,7 @@
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
   <script defer src="/resources/tools/personality-slider-tuner.js" fetchpriority="low"></script>
 </body>
 </html>

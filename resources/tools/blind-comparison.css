@@ -1,0 +1,214 @@
+/* The blind comparison sits above the independent manual test. */
+.blind {--bg:#f8f5ee;--ink:#21231f;--muted:#605e56;--line:#d2ccbd;--red:#a33716;--pine:#223b34;--green:#25594b;--panel:#fffefa;--warm:#f0ede4;--head:Newsreader, Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;color:var(--ink);font:16px/1.5 var(--sans);}
+.blind * {box-sizing:border-box}
+.blind h1, .blind h2, .blind h3, .blind p, .blind blockquote, .blind figure, .blind dl, .blind dd {margin:0}
+.blind a {color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+.blind button, .blind select, .blind summary {cursor:pointer}
+.blind button, .blind select, .blind textarea {font:inherit;color:inherit}
+.blind button, .blind select {min-height:44px;border:0;background:none;padding:0}
+.blind button {font-weight:600;touch-action:manipulation}
+.blind button:focus-visible, .blind a:focus-visible, .blind select:focus-visible, .blind summary:focus-visible, .blind textarea:focus-visible {outline:3px solid var(--red);outline-offset:3px}
+.blind :focus:not(:focus-visible), .blind [tabindex="-1"]:focus {outline:0}
+.blind [hidden] {display:none!important}
+.blind svg {display:block;flex-shrink:0}
+.blind a:hover, .blind summary:hover, .blind .quiet:hover {color:var(--red)}
+.blind small, .blind .muted {color:var(--muted);font-size:14px}
+.blind .meta, .blind .label, .blind legend, .blind .num {font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em}
+.blind .meta, .blind .eyebrow {color:var(--red)}
+.blind .comparison-top {display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin:0 0 24px}
+.blind .eyebrow {display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.blind h1 {font:400 clamp(48px,5.3vw,69px)/1 var(--head);letter-spacing:-.038em;text-wrap:balance}
+.blind em {font-style:italic;color:var(--red)}
+.blind .intro {font-size:18px;line-height:1.45;color:#484a42;margin-top:9px}
+.blind .source-note {font-size:14px;line-height:1.6;color:var(--muted);text-align:right;padding-bottom:2px}
+.blind .source-note span {display:block;color:var(--ink);font-weight:600}
+.blind .settings {margin-bottom:18px}
+.blind .settings summary {display:none}
+.blind .bars {display:grid;grid-template-columns:1.19fr 1fr 1fr;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 0}
+.blind .field {padding:0 21px;position:relative;min-width:0}
+.blind .field+.field {border-left:1px solid var(--line)}
+.blind .field .label {display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.blind .field select {display:block;appearance:none;width:100%;font-size:17px;font-weight:600;min-height:24px;position:relative;z-index:1;padding-right:21px}
+.blind .field svg {position:absolute;right:24px;bottom:5px}
+.blind .field:hover {color:var(--red)}
+.blind .experiment {border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 5px 14px #251f1110;background:var(--panel)}
+.blind .question {background:var(--pine);color:white;padding:20px 29px 24px;display:flex;align-items:center;gap:30px;justify-content:space-between}
+.blind .question .label {color:#d0e6dd;display:block;margin-bottom:9px}
+.blind .question h2 {color:white;font:400 25px/1.19 var(--head);max-width:62ch;text-wrap:pretty;letter-spacing:-.018em}
+.blind .pager {display:flex;gap:8px}
+.blind .pager button {color:#fff;border-radius:50%;width:44px;height:44px;border:1px solid #adc2ba99;display:grid;place-items:center}
+.blind .pager button:hover {background:#ffffff1a}
+.blind .pager button:focus-visible {outline-color:#f9e2a4}
+.blind .pair {display:grid;grid-template-columns:1fr 1fr}
+.blind .response {min-width:0;padding:24px 28px;display:flex;flex-direction:column}
+.blind .response+.response {border-left:1px solid var(--line)}
+.blind .replyTitle {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.blind .initial {background:var(--warm);border:1px solid #ded7c6;border-radius:7px;display:grid;place-items:center;font:500 16px var(--mono);height:34px;width:34px;flex-shrink:0}
+.blind .replyTitle h3 {font:500 16px/1.25 var(--sans);color:var(--muted)}
+.blind .replyTitle .pick {margin-left:auto;color:var(--green);font-weight:600;font-size:14px}
+.blind .response.chosen .initial {color:#fff;background:var(--green);border-color:var(--green)}
+.blind .response.chosen h3 {color:var(--ink)}
+.blind .copy {font:400 17px/1.53 var(--sans);overflow-wrap:anywhere}
+.blind .copy p, .blind .copy ul, .blind .copy ol, .blind .copy h4 {margin:0 0 .65em}
+.blind .copy li+li {margin-top:.18em}
+.blind .copy ul, .blind .copy ol {padding-left:1.25em}
+.blind .copy li::marker {color:#686455}
+.blind .copy>*:last-child {margin-bottom:0}
+.blind .copy h4 {font-weight:600;line-height:1.25}
+.blind .copy code {font:500 .85em var(--mono)}
+.blind .measure {margin-top:auto;padding-top:18px}
+.blind .measure div {display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}
+.blind .fail {color:var(--red);font-weight:600}
+.blind .votes {padding:17px 28px;display:grid;grid-template-columns:1fr auto 1fr;gap:13px;align-items:center;background:#f0ede5;border-top:1px solid var(--line)}
+.blind .action {padding:0 20px;background:var(--red);display:flex;justify-content:center;align-items:center;gap:9px;border:1px solid var(--red);border-radius:7px;font-size:16px;color:white;min-height:48px;font-weight:600}
+.blind .action:hover {background:#882d13;border-color:#882d13}
+.blind .action.secondary {color:var(--ink);background:var(--panel);border-color:#beb6a5}
+.blind .action.secondary:hover {border-color:var(--ink);background:var(--warm)}
+.blind .votes .secondary {min-width:128px}
+.blind .under {display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:14px;margin-top:7px}
+.blind .quiet {color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:500;white-space:nowrap}
+.blind #results {margin-top:32px;scroll-margin-top:20px}
+.blind #verdict {font:400 41px/1.06 var(--head);letter-spacing:-.04em;margin:14px 0 12px;max-width:36ch}
+.blind #change {font-size:18px;line-height:1.52;max-width:68ch}
+.blind .stats {margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.blind .block {padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.blind .block h3 {font:400 29px/1.12 var(--head);letter-spacing:-.034em;margin:10px 0 14px}
+.blind #exact {font-size:16px;line-height:1.56;white-space:pre-wrap;overflow-wrap:anywhere}
+.blind #copied:not(:empty) {display:block;margin-top:10px}
+.blind #summaryStats {font-size:16px}
+.blind .chart {display:flex;gap:3px;margin:24px 0 13px;height:16px;overflow:hidden;border-radius:3px}
+.blind #key {display:flex;gap:12px;flex-wrap:wrap;font:500 13px var(--sans)}
+.blind #key span {display:flex;gap:6px;align-items:center}
+.blind #key i {display:block;width:10px;height:10px;border-radius:2px;background:var(--color)}
+.blind table {border-collapse:collapse;width:100%;font-size:15px;margin-top:18px}
+.blind th, .blind td {padding:9px 0;border-bottom:1px solid var(--line);text-align:right}
+.blind thead th {font-weight:600}
+.blind th:first-child {text-align:left}
+.blind tbody th {font-weight:400}
+.blind #limits {margin-top:17px;font-size:14px;color:var(--muted)}
+.blind #testAnother {margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.blind #details {margin:20px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blind #details summary, .blind #method summary {list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;font-weight:600}
+.blind summary::-webkit-details-marker {display:none}
+.blind #method summary:after, .blind #details summary:after {content:"+";font:24px var(--sans)}
+.blind #method[open] summary:after, .blind #details[open] summary:after {content:"−"}
+.blind #details p {margin:0 0 12px;max-width:75ch;overflow-wrap:anywhere}
+.blind #details .sources {display:flex;gap:10px 20px;flex-wrap:wrap;margin:12px 0 20px}
+.blind #links {display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.blind #links button {text-decoration:underline;text-underline-offset:3px}
+.blind #method {scroll-margin-top:20px}
+.blind #method p {max-width:78ch;margin:0 0 14px}
+.blind #method p:first-of-type {margin-top:5px}
+.blind #method a, .blind .sources a {color:var(--red);font-weight:500}
+@media(min-width:781px){
+.blind .settings:not([open]) .bars {display:grid}
+.blind .settings:not([open])::details-content {content-visibility:visible}
+}
+@media(max-width:930px){
+.blind .source-note {display:none}
+.blind .field {padding-inline:15px}
+.blind .field svg {right:16px}
+}
+@media(max-width:780px){
+.blind .comparison-top {margin:25px 0 11px}
+.blind .eyebrow {margin-bottom:10px;gap:10px}
+.blind .eyebrow svg {width:45px;height:20px}
+.blind .eyebrow .meta {font-size:11px}
+.blind h1 {font-size:clamp(39px,9vw,51px);line-height:1.01;max-width:15ch}
+.blind .intro {font-size:16px;line-height:1.45;margin-top:5px;max-width:44ch}
+.blind .settings {margin-bottom:10px}
+.blind .settings summary {display:flex;align-items:center;gap:8px;justify-content:space-between;list-style:none;padding:0 12px;min-height:46px;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.blind .settings summary svg {margin-left:auto}
+.blind .settings[open] summary {border-radius:8px 8px 0 0}
+.blind .settings[open] summary svg {transform:rotate(180deg)}
+.blind .bars {grid-template-columns:1fr;border-top:none;border-radius:0 0 8px 8px;padding:8px 0}
+.blind .field {padding:4px 14px 8px}
+.blind .field+.field {border-left:0;border-top:1px solid var(--line);padding-top:9px}
+.blind .field select {font-size:16px;min-height:38px}
+.blind .field svg {bottom:16px}
+.blind .question {padding:15px 16px 18px;display:block;position:relative}
+.blind .question .label {margin:4px 0 13px;font-size:11px}
+.blind .question h2 {font-size:21px;line-height:1.19;letter-spacing:-.014em}
+.blind .pager {position:absolute;top:3px;right:6px;gap:0}
+.blind .pager button {border:none;border-radius:6px}
+.blind .pair {grid-template-columns:1fr}
+.blind .response {padding:16px}
+.blind .response+.response {border-left:0;border-top:1px solid var(--line)}
+.blind .replyTitle {gap:9px;margin-bottom:7px}
+.blind .initial {width:27px;height:27px;font-size:14px;border-radius:6px}
+.blind .replyTitle h3 {font-size:14px}
+.blind .copy {font-size:16px;line-height:1.41}
+.blind .copy p, .blind .copy ul, .blind .copy ol, .blind .copy h4 {margin-bottom:.45em}
+.blind .copy li+li {margin-top:0}
+.blind .votes {padding:13px 12px;gap:8px;grid-template-columns:1fr 58px 1fr}
+.blind .votes .action {min-width:0;padding:0 6px;font-size:15px;min-height:46px}
+.blind .under {gap:10px;font-size:13px}
+.blind .under .quiet {font-size:14px}
+.blind #results {margin-top:22px}
+.blind #verdict {font-size:33px;margin-top:9px}
+.blind #change {font-size:16px}
+.blind .stats {grid-template-columns:1fr;gap:16px;margin-top:20px}
+.blind .block {padding:19px 16px}
+.blind .block h3 {font-size:26px}
+.blind #testAnother {gap:14px;flex-wrap:wrap}
+.blind #testAnother .action {padding:0 15px}
+.blind #details .sources {font-size:15px}
+}
+@media(max-width:365px){
+.blind .votes .action {font-size:14px}
+.blind .question h2 {font-size:20px}
+.blind .settings summary {font-size:13px}
+.blind .under {flex-wrap:wrap;gap:2px}
+.blind #key {gap:9px}
+}
+.blind .eyebrow {min-height:38px;gap:12px;margin:0 0 8px}
+.blind .manual-link {color:var(--ink);font-size:15px;display:inline-flex;align-items:center;min-height:44px;margin-left:12px}
+.blind .manual-link:hover {color:var(--red)}
+.blind .reuse-row {display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.blind #reuse {margin-top:0}
+.blind .archive-example {background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:10px}
+.blind .archive-example pre {font:inherit;white-space:pre-wrap}
+.blind .archive-example h3 {margin:14px 0 4px}
+.blind .archive-example h2 {font:400 28px/1.2 var(--head);margin-bottom:12px}
+.blind .archive-status:not(:empty) {color:var(--red);margin:12px 0}
+.blind #method {margin-top:14px;border-block:1px solid var(--line)}
+.blind #shareNote {overflow-wrap:anywhere}
+#manual {scroll-margin-top:12px;border-bottom:1px solid var(--border)}
+#manual > summary {font:400 27px/1.25 var(--font-serif);padding:20px 0}
+#manual > summary:hover {color:var(--accent-text)}
+.blind .response .copy {white-space:normal}
+.blind .copy h4 {font:600 17px/1.4 var(--font-sans)}
+.blind .copy ul,.blind .copy ol {margin-left:0}
+.blind .settings summary {padding:0 12px}
+.blind .label {font-variant:normal}
+@media(max-width:780px){
+  .tools-main:has(.blind) {padding-top:14px}
+  .blind .comparison-top {margin-top:0}
+  .blind .eyebrow {gap:7px;margin-bottom:6px}
+  .blind .manual-link {margin-left:auto;font-size:14px}
+  .blind .under {gap:8px}
+  .blind .under .quiet {font-size:14px}
+}
+@media(max-width:370px){
+  .blind .eyebrow svg {width:28px}
+  .blind .eyebrow .meta {font-size:10px}
+  .blind .manual-link {font-size:13px}
+}
+.blind .settings {margin-top:0;border:0;padding:0}
+.blind .settings:not([open]) {padding:0}
+@media(max-width:780px){
+  .blind .response:has(.measure[hidden]) {display:grid;grid-template-columns:27px minmax(0,1fr);gap:12px;align-items:start}
+  .blind .response:has(.measure[hidden]) .replyTitle {margin-bottom:0}
+  .blind .response:has(.measure[hidden]) .replyTitle h3 {position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+  .blind .question {padding-bottom:14px}
+}
+
+.blind #archive-host[aria-busy=true] {display:none}
+.blind:has(#archive-host[aria-busy=true]) .archive-status {min-height:420px}
+@media(min-width:781px) {
+  .tools-main:has(.blind) {padding-top:22px}
+  .blind .comparison-top {margin-bottom:18px}
+  .blind .response {padding-block:20px}
+  .blind .question {padding-block:18px}
+  .blind .settings {margin-bottom:15px}
+}

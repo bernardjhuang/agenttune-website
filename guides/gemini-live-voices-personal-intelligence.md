@@ -1,83 +1,85 @@
 Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide & Picker · Gemini Live
+[Guides](https://agent-tune.com/guides/) / Gemini · Live
 
-# Google Gemini Live voices: full voice list, setup, and sync fix.
+# How to change Gemini Live’s voice
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
 
-**Quick answer:** Open the Gemini app → Profile → Settings → Gemini's voice (or tap the three-dot menu during a Live call) to pick from 10 voices across female, male, and British styles. Save tone and length rules under Settings & help → Personal Intelligence → Instructions for Gemini.
+[Compare voice examples ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#interactive-gemini-voice-picker)
 
-## All Google Gemini Live voices (female, male, British & refreshed).
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Google help ↗](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
-Google moved Gemini’s voice picker to a vertical list and updated older names like Lyra and Nova to newer options like **Flare** and **Glow** depending on your app version:
+## Android and iPhone
 
-| Voice | Style & tone | Best for |
-| --- | --- | --- |
-| Ursa | Female · Engaged, mid-range | Balanced everyday chats |
-| Vega | Female · Bright, higher-pitched | Crisp Q&A and quick lookups |
-| Capella | Female · British accent, calm | Reading summaries, studying, and review |
-| Eclipse | Female · Energetic, mid-range | Brainstorming and active coaching |
-| Dipper / Pegasus | Male · Engaged, deeper | Structured planning and walkthroughs |
-| Orbit / Orion | Male · Energetic or bright, deeper | Technical explanations and fast ideation |
-| Flare / Glow | Female · Refreshed lineup | Lively (Flare) and calm (Glow) replacements for Lyra/Nova |
+### Find the voice menu
 
-**How to switch:** Open the Gemini app → **Profile → Settings → Gemini’s voice** (or use the three-dot menu mid-call). Android tip: if a new voice flips back, switch to another voice and back or clear the Gemini app cache.
+Sign in to the Gemini app. Tap **Menu** on the left, then your profile picture or initial. Open **Settings → Gemini’s Voice**.
 
-## Filter Gemini Live voices & build a spoken-tone prompt.
+### Preview and save
 
-Filter Gemini’s voices by style or accent and copy a short rule block so Live stops giving long spoken monologues:
+Tap a name to hear a sample. Try a second voice, then tap the one you prefer and select **Confirm**.
 
-Loading interactive Gemini voice filter…
+Missing the setting? Google offers voice selection only in the mobile app, and availability varies by language.
 
-## Fix: why Gemini Live ignores saved Personal Intelligence rules.
+## Which Gemini Live voice should I try?
 
-Many users add rules under **Settings & help → Personal Intelligence → Instructions for Gemini** (formerly Saved info) and see them work in text chat—only for **Gemini Live** to revert to chatty answers.
+Choose the sound you want, then listen in the app. These names and descriptions are examples. Your list may differ, and the same voice can sound different to two listeners.
 
-**Why it happens:** Live calls optimize for fast audio replies and sometimes skip loading your saved Personal Intelligence rules on a fresh start.
+### Calm
 
-**The 10-second fix:** Add a spoken-length rule in Instructions for Gemini (&ldquo;Keep spoken replies to 2–4 natural sentences and lead with the takeaway&rdquo;), then before tapping Live, send this message in text chat:
+Look for **Ursa**, **Capella** or **Glow**. For reading aloud, listen for pauses between ideas. Can you follow a full paragraph without replaying it?
+
+### Bright
+
+Try **Vega**, **Eclipse** or **Flare**. For quick answers, listen for clear emphasis on names and numbers.
+
+### Deeper
+
+Compare **Dipper**, **Pegasus**, **Orbit** or **Orion**. Try your usual speaker or headphones. Does the lower pitch still sound clear at a comfortable volume?
+
+**Compare two voices fairly.** Tap Listen on one written reply, change the voice, then replay the same reply. Keeping the words the same makes it easier to hear differences in pace and pitch.
+
+## Want shorter spoken answers?
+
+Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.
 
 ```markdown
-What instructions have I saved under Personal Intelligence? List them in two short lines and follow them when I switch to Live mode now.
+Give me the answer in two sentences. Start with the main point, then give one reason. Wait for me to ask for details.
 ```
 
-Once Gemini repeats your rules back, tap **Gemini Live**—the voice call picks up the active chat right away.
+Try asking, “What’s the difference between weather and climate?” If the answer still runs long, ask for just the main point. For written chats, see [how to set Gemini’s reply style](https://agent-tune.com/guides/gemini-personality).
 
 ## Questions people ask
 
-### How do I change Google Gemini's voice on Android or iOS?
+### How many Gemini Live voices are there?
 
-Open the Gemini app, tap your profile picture → Settings → Gemini's voice, preview the choices, and pick one. You can also switch mid-call via the three-dot menu in Gemini Live.
+The number depends on your language. The list under Gemini’s Voice in your mobile app shows the choices available to you.
 
-### Where did Gemini 'Saved info' move?
+### Can I choose a British accent or a male or female voice?
 
-Google groups Saved info and Memory under Settings & help → Personal Intelligence, with separate toggles for Instructions for Gemini (your rules) and Memory (facts learned from chats). Work or school accounts may restrict these toggles.
+Use the previews to judge the accent and pitch. For example, if you’re looking for a British accent, try Capella if it appears. A name alone doesn’t guarantee a particular sound.
 
-### Which Gemini voice has a British accent?
+### Can I change the voice on a computer?
 
-Capella offers a calm British accent in Gemini's main lineup, with more regional accents rolling out in newer app updates.
-
-### How do I make Gemini Live stop talking so much?
-
-Save a spoken-length rule ('Keep spoken answers to 2–4 sentences and lead with the takeaway') under Personal Intelligence → Instructions for Gemini, and nudge the text chat before tapping Live if it forgets.
+Google puts this setting in the mobile app. Choose a voice there while signed in to the account you use on your computer. The choice applies across Gemini Apps.
 
 ## What changed
 
-- December 3, 2026 Put the complete 10-voice table and 3-tap switch instructions first, tightened meta copy, and updated voice guide cross-links.
+- December 13, 2026 Checked both mobile paths against Google’s instructions, labeled voice names as examples and removed an unverified workaround.
 
-- November 20, 2026 First published covering Gemini Live voices (Ursa through Flare/Glow), Personal Intelligence menu paths, and the Live context-sync workaround.
+- December 3, 2026 Moved the voice comparison and instructions to the top of the guide.
+
+- November 20, 2026 Published the Gemini Live voice guide.
 
 ## Sources
 
-- [Google Gemini Help: Change Gemini's voice](https://support.google.com/gemini/)
+- [Google Gemini Help for Android](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DAndroid&hl=en)
 
-- [Google Gemini Help: Personal Intelligence & Saved info](https://support.google.com/gemini/answer/15637730)
-
-- [AgentTune Guide: How to Change Google Gemini's Personality](https://agent-tune.com/guides/gemini-personality)
+- [Google Gemini Help for iOS](https://support.google.com/gemini/answer/15277943?co=GENIE.Platform%3DiOS&hl=en)
 
 ## Keep going
 
-- [Guide: How to change Gemini's personality (Settings, Gems & GEMINI.md)](https://agent-tune.com/guides/gemini-personality)
-- [Search AI: How to change Google AI Overview personality (what works)](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
+- [Guide: How to change Gemini’s personality](https://agent-tune.com/guides/gemini-personality)
+- [Search AI: How to adjust the tone of Google AI Overviews](https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings)
 - [Claude Voice: Change Claude’s speaking voice](https://agent-tune.com/guides/claude-voice-mode-voices)

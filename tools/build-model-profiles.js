@@ -935,6 +935,21 @@ function cpsLabelRange(dataset) {
 
 function buildModelsHub(items, fixtureMode) {
   const { navigation } = require('./navigation');
+  // Only attach task evidence where the survey and experiment used the same checkpoint.
+  const study = require('../research/data/november-2026-prompt-syntax-results.json');
+  const tasks = new Map();
+  for (const [slug, version] of Object.entries({
+    'gpt-6-2-sol':'openai/gpt-6.2-sol','claude-fable-5-2':'anthropic/claude-fable-5.2',
+    'gemini-4-neon':'google/gemini-4-neon','deepseek-v4-pro':'deepseek/deepseek-v4-pro-0813'
+  })) {
+    const rows = study.records.filter(r=>r.model===slug);
+    function average(condition) {
+      const sample = rows.filter(r=>r.condition===condition);
+      if (new Set(sample.map(r=>r.task_id)).size!==20 || sample.length!==20) throw new Error('Incomplete task comparison for '+slug);
+      return (sample.reduce((n,r)=>n+r.words,0)/sample.length).toFixed(1);
+    }
+    tasks.set(version,{slug,name:rows[0].model_name,baseline:average('default'),checklist:average('behavioral_rubric')});
+  }
   const comparePayload = items.map(({ dataset }) => {
     const cp = getLatestCheckpoint(dataset);
     return {
@@ -944,6 +959,8 @@ function buildModelsHub(items, fixtureMode) {
       tier: dataset.tier,
       phase: dataset.phase,
       current_checkpoint: cp.checkpoint_id,
+      consistency: renderCharts.plainConsistencyLabel(cp.crystallinity_tier),
+      sample: tasks.get(cp.checkpoint_id),
       crystallinity_tier: cp.crystallinity_tier,
       entropy_b5_hmm: cp.entropy_b5_hmm,
       mbti_tie_rate: cp.mbti_tie_rate,
@@ -990,8 +1007,8 @@ function buildModelsHub(items, fixtureMode) {
         </div>
         <div class="model-hub-thumb">${thumbSvg}</div>
       </div>
-      <div class="hub-article-meta">${esc(cp.pretty_name || cp.label)} · B5 A=${f1(cp.big_five.A.mean)}/50 · HEXACO H=${f2(cp.ipip_hexaco.H.mean)}/5 · ${pctStr(cp.mbti_tie_rate)} MBTI ties${esc(qNote)}</div>
-      <p style="font-size:0.9rem;color:var(--muted);margin:10px 0 12px;">${esc(stripJargon(spec.description))}</p>
+      <div class="hub-article-meta">${esc(cp.pretty_name || cp.label)}${esc(qNote)}</div>
+${tasks.has(cp.checkpoint_id) ? `      <p class="model-example"><a href="/tools/instruction-test-bench?task=plan_1&amp;model=${tasks.get(cp.checkpoint_id).slug}#compare">Compare two replies to a landing page review →</a></p>` : ''}
       <div class="model-card-actions">
         <a class="hub-article-arrow" href="/models/${escAttr(dataset.family_slug)}">Open profile →</a>
         <button type="button" class="btn btn-secondary model-compare-btn" data-compare-toggle="${escAttr(dataset.family_slug)}" aria-pressed="false">Compare</button>
@@ -1115,7 +1132,7 @@ ${nav}
       <section class="hero">
         <p class="page-eyebrow">Model profiles · Six surveys per version</p>
         <h1 class="h-hero h-research-hero">Compare ${items.length} AI model families</h1>
-        <p class="lede" style="margin-top: 12px;">Choose up to three profiles to compare survey answers and see how much they varied across fresh chats. Open a profile for task results, setup tips and downloads. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
+        <p class="lede" style="margin-top: 12px;">Select up to three families. See how consistent their survey answers were across chats. Four versions also have real writing samples. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
       </section>
 
       <section aria-labelledby="models-browse-heading">
@@ -1137,13 +1154,21 @@ ${nav}
         <p class="research-filter-status" data-models-filter-status aria-live="polite"></p>
         <noscript><p class="research-filter-status">Filtering and interactive comparison require JavaScript. All active profiles and metrics appear in the static table below.</p></noscript>
 
-        <section class="models-compare-tray" data-models-compare hidden aria-label="Side-by-side model family comparison">
+        <a href="#comparison" data-jump-compare hidden>View comparison ↑</a>
+        <section class="models-compare-tray" id="comparison" tabindex="-1" data-models-compare hidden aria-label="Side-by-side model family comparison">
           <div class="models-compare-head">
             <strong>Compare selected families (max 3)</strong>
+            <button type="button" class="btn btn-secondary model-compare-btn" data-compare-copy>Copy link</button>
             <button type="button" class="btn btn-secondary model-compare-btn" data-compare-clear>Clear comparison</button>
           </div>
           <p class="research-filter-status" data-compare-status aria-live="polite" style="margin-top:0;"></p>
+          <input readonly hidden type="text" aria-label="Comparison URL" data-compare-link>
+          <div class="compare-results" data-compare-results></div>
+          <p class="research-filter-status">Consistency measures how often survey answers changed. Word counts are averages from the same 20 tasks in a <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">separate prompt experiment</a>. A shorter reply can still miss the request.</p>
+          <details class="compare-technical">
+            <summary>Show detailed survey scores</summary>
           <div class="guide-table-wrap" role="region" aria-label="Selected model families comparison" tabindex="0" data-compare-table-wrap></div>
+          </details>
         </section>
 
         <div class="hub-articles-grid" data-models-grid>

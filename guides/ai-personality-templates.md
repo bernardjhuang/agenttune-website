@@ -1,12 +1,26 @@
 Source: https://agent-tune.com/guides/ai-personality-templates
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Directory · Templates
+[Guides](https://agent-tune.com/guides/) / Directory · Templates
 
 # AI personality and system prompt templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.
 
-**Quick answer:** Choose your platform or style gallery below—Meta Muse Soul.md & Identity.md, Claude Personal Preferences, ChatGPT Custom Instructions, Grok, Gemini Gems, coding agent CLAUDE.md / AGENTS.md, OpenRouter open-weight configs, 25 specialist agent roles, or character & coaching templates.
+[Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Research ↗](https://agent-tune.com/research)
+
+## What would help today?
+
+[Get a shorter answer](https://agent-tune.com/library/#find-task=concise) with the decision first.
+
+[Edit a draft](https://agent-tune.com/library/#find-task=editor) without losing your voice.
+
+[Check an assumption](https://agent-tune.com/library/#find-task=critic) before acting on a plan.
+
+[Review code](https://agent-tune.com/library/#find-task=code) starting with issues that could block a release.
+
+[Browse all 68 templates →](https://agent-tune.com/library/)
 
 ## Template galleries by AI app, voice style & role.
 

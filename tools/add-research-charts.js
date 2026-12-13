@@ -300,13 +300,71 @@ function updateSpec(file, updater) {
 // what-personality-type-is-{claude,gemini,muse}) are now generated directly by
 // tools/model-profiles/build-atlas.js (--promote), and what-personality-type-is-grok is 301-retired.
 
+// For length, compare the archive's measured word_count with the AI grade.
+// Show separate baselines and pool the two models only within each simulation.
+function claudePreferencesFigure() {
+  const groups = [
+    ['Opus 5.5 baseline', 'baseline_outside_project', 'claude-opus-5-5'],
+    ['Fable 5.2 baseline', 'baseline_outside_project', 'claude-fable-5-2'],
+    ['Account simulation', 'account_instructions_only'],
+    ['Project simulation', 'project_instructions_only']
+  ];
+  const rows = groups.map(([, condition, model]) => claudePrefRes.records.filter(r =>
+    r.condition === condition && (!model || model === r.model)));
+  const rates = pass => rows.map(group => 100 * group.filter(pass).length / group.length);
+  return wrapFigure('behav-72-claude', charts.figure(charts.groupedBars({
+    id: 'behav-72-claude',
+    title: 'Claude API replies within 100 words (%)',
+    desc: 'Recorded lengths and AI grades for 12 replies per baseline and 24 per simulation, pooling both models.',
+    categories: groups.map(([name]) => name),
+    series: [
+      { name: 'Recorded word count (%)', color: C.oss, values: rates(r => r.word_count <= 100) },
+      { name: 'AI judge (%)', color: C.slate, values: rates(r => r.scores.word_limit_pass) }
+    ],
+    min: 0, max: 110, decimals: 1, height: 225
+  }), 'The AI judge marked a 102-word project reply as within the limit. Both simulations use API system prompts. They cannot compare Claude’s app settings.'));
+}
+
+function addFableChart(spec) {
+  const first = behavRes.summary['claude-fable-5-2'];
+  const second = syntaxRes.summary_by_model['claude-fable-5-2'];
+  const id = 'direct-claude-guide-pilot-bars';
+  const chart = wrapFigure(id, charts.figure(charts.groupedBars({
+    id, title: 'Claude Fable 5.2 mean reply length in words',
+    desc: 'The first study used plain-English rules and three replies per task. The second used a checklist and one reply per task.',
+    categories: ['Nov 23 · Plain rules', 'Nov 25 · Checklist'],
+    series: [
+      { name: 'Default', color: C.slate, values: [first.default.mean_words, second.default.mean_words] },
+      { name: 'With instructions', color: C.oss, values: [first.plain_english.mean_words, second.behavioral_rubric.mean_words] }
+    ],
+    min: 0, max: 100, decimals: 1, height: 225
+  }), 'Mean words per reply within each study. Compare each prompt with its own baseline.'));
+  const section = spec.sections.find(s => s.id === 'when-claude-wrote-more');
+  section.html = stripCharts(section.html).replace('</ul>', '</ul>' + chart);
+}
+
+if (process.argv.includes('--claude-preferences-only')) {
+  const file = 'research/src/does-personality-tuning-change-ai-answers.json';
+  const spec = readJson(file);
+  const section = spec.sections.find(s => s.h2.includes('540-reply'));
+  const chart = /<figure class="research-figure" data-at-chart="behav-72-claude">[\s\S]*?<\/figure>/;
+  if (!chart.test(section.html)) throw Error('Claude preferences figure missing');
+  section.html = section.html.replace(chart, claudePreferencesFigure());
+  fs.writeFileSync(path.join(ROOT,file), JSON.stringify(spec, null, 2) + '\n');
+  const guide = 'guides/src/make-claude-more-direct.json';
+  const guideSpec = readJson(guide);
+  addFableChart(guideSpec);
+  fs.writeFileSync(path.join(ROOT,guide), JSON.stringify(guideSpec, null, 2) + '\n');
+  process.exit(0);
+}
+
 // 2. does-personality-tuning-change-ai-answers.json (3 charts + stat strip)
 updateSpec('research/src/does-personality-tuning-change-ai-answers.json', (spec) => {
   const strip = statStrip('behav-stat-strip', [
     { value: '540', label: 'Blind-judged replies across Sol, Fable 5.2 & DeepSeek V4 Pro', color: C.prop },
     { value: '+16.7 pp', label: 'DeepSeek V4 Pro correctness lift (78.3% → 95.0%)', color: C.green },
     { value: '36.7% → 3.3%', label: 'DeepSeek fluff collapse with plain rules + INTJ framing', color: C.oss },
-    { value: '100%', label: 'Claude Opus & Fable <=100-word compliance when tuned', color: C.purple }
+    { value: '47/48', label: 'Claude replies within 100 words in the two API simulations', color: C.purple }
   ]);
 
   const s540 = behavRes.summary;
@@ -326,24 +384,9 @@ updateSpec('research/src/does-personality-tuning-change-ai-answers.json', (spec)
     height: 220
   }), 'Fluff rate (%) measured by blind judge Gemini 4 Argon. Both Sol and Fable 5.2 maintain 0% fluff, while DeepSeek V4 Pro drops from 36.7% at baseline to 3.3% under Rules + INTJ.'));
 
-  const cp = claudePrefRes.summary;
-  const claudePrefFig = wrapFigure('behav-72-claude', charts.figure(charts.groupedBars({
-    id: 'behav-72-claude',
-    title: '72-Reply Claude Preferences Check: Compliance Rates (%) & Mean Words',
-    desc: 'Baseline vs. system-prompted Personal Preferences across Claude Opus 5.5 and Claude Fable 5.2 (n = 12 per arm).',
-    categories: ['Opus 5.5 Baseline', 'Opus 5.5 Tuned', 'Fable 5.2 Baseline', 'Fable 5.2 Tuned'],
-    series: [
-      { name: 'Correctness %', color: C.green, values: [cp['claude-opus-5-5'].baseline_outside_project.correctness_rate * 100, cp['claude-opus-5-5'].account_instructions_only.correctness_rate * 100, cp['claude-fable-5-2'].baseline_outside_project.correctness_rate * 100, cp['claude-fable-5-2'].account_instructions_only.correctness_rate * 100] },
-      { name: '<=100-Word Pass %', color: C.oss, values: [cp['claude-opus-5-5'].baseline_outside_project.word_limit_rate * 100, cp['claude-opus-5-5'].account_instructions_only.word_limit_rate * 100, cp['claude-fable-5-2'].baseline_outside_project.word_limit_rate * 100, cp['claude-fable-5-2'].account_instructions_only.word_limit_rate * 100] },
-      { name: 'Answer-First %', color: C.prop, values: [cp['claude-opus-5-5'].baseline_outside_project.answer_first_rate * 100, cp['claude-opus-5-5'].account_instructions_only.answer_first_rate * 100, cp['claude-fable-5-2'].baseline_outside_project.answer_first_rate * 100, cp['claude-fable-5-2'].account_instructions_only.answer_first_rate * 100] }
-    ],
-    min: 0,
-    max: 115,
-    decimals: 0,
-    height: 225
-  }), 'System-prompt conditioning lifts both Claude Opus 5.5 and Claude Fable 5.2 to 100% correctness, 100% <=100-word compliance (cutting words from 123 / 103 to ~64), and 100% answer-first delivery.'));
-
-  spec.sections[0].html = strip + spec.sections[0].html + build540BehavioralChart('behav-540-corr') + fluffFig + claudePrefFig;
+  const claudePrefFig = claudePreferencesFigure();
+  const november = spec.sections.find(s => s.h2.includes('540-reply'));
+  november.html = strip + november.html + build540BehavioralChart('behav-540-corr') + fluffFig + claudePrefFig;
 
   // Section 2 (What changed across the 60 replies - September pilot)
   const ps = pilotSum.conditions;
@@ -1250,15 +1293,15 @@ updateSpec('guides/src/meta-ai-vs-meta-muse-personality.json', (spec) => {
 updateSpec('guides/src/muse-vs-chatgpt-vs-claude-personality.json', (spec) => {
   const dna = wrapFigure('muse-chatgpt-claude-guide-spectrum', charts.figure(charts.traitSpectrum({
     id: 'muse-chatgpt-claude-guide-spectrum',
-    title: 'Baseline DNA Across Meta Muse, ChatGPT (GPT-6.2 Sol) & Claude (Fable 5.2)',
+    title: 'Big Five survey scores for Muse Spark 1.3, GPT-6.2 Sol and Claude Fable 5.2',
     desc: 'IPIP-50 comparison across all three assistants on Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.',
     series: [
       { name: 'Muse Spark 1.3 (rep.)', color: C.green, reported: true, values: ['O', 'C', 'E', 'A', 'N'].map((k) => septProto.supplemental.big_five[k]) },
       { name: 'GPT-6.2 Sol (Nov)', color: C.ink, values: b5Arr(novSum, 'gpt-6-2-sol') },
       { name: 'Claude Fable 5.2 (Nov)', color: C.prop, values: b5Arr(novSum, 'claude-fable-5-2') }
     ]
-  }), 'Notice why one portable tuning block works across all three platforms: Agreeableness sits uniformly high (44.3–46.7) and Conscientiousness clusters tightly (41.2–45.0).'));
-  spec.sections[5].html += dna;
+  }), 'The Muse totals came from a separate report. These survey scores cannot tell us whether a saved rule carries across apps.'));
+  spec.sections.find(s => s.id === 'default-personality-benchmarks').html += dna;
 });
 
 // G13. deepseek-system-prompt-custom-instructions.json
@@ -1326,28 +1369,8 @@ updateSpec('guides/src/stop-ai-sycophancy-make-ai-push-back.json', (spec) => {
   spec.sections[0].html += fig;
 });
 
-// G16. make-claude-more-direct.json
-updateSpec('guides/src/make-claude-more-direct.json', (spec) => {
-  const cpO = claudePrefRes.summary['claude-opus-5-5'];
-  const cpF = claudePrefRes.summary['claude-fable-5-2'];
-  const fig = wrapFigure('direct-claude-guide-pilot-bars', charts.figure(charts.groupedBars({
-    id: 'direct-claude-guide-pilot-bars',
-    title: 'Claude Preferences Effect (72-Reply API Test): Baseline vs. Direct Rules (%)',
-    desc: 'Shows Opus 5.5 and Fable 5.2 reaching 100% correctness, 100% <=100-word compliance, and 100% answer-first when direct preferences are applied.',
-    categories: ['Correctness %', '<=100-Word Pass %', 'Answer-First %'],
-    series: [
-      { name: 'Opus 5.5 Baseline', color: C.slate, values: [+(cpO.baseline_outside_project.correctness_rate * 100).toFixed(0), +(cpO.baseline_outside_project.word_limit_rate * 100).toFixed(0), +(cpO.baseline_outside_project.answer_first_rate * 100).toFixed(0)] },
-      { name: 'Opus 5.5 Tuned', color: C.prop, values: [+(cpO.account_instructions_only.correctness_rate * 100).toFixed(0), +(cpO.account_instructions_only.word_limit_rate * 100).toFixed(0), +(cpO.account_instructions_only.answer_first_rate * 100).toFixed(0)] },
-      { name: 'Fable 5.2 Baseline', color: C.propMuted, values: [+(cpF.baseline_outside_project.correctness_rate * 100).toFixed(0), +(cpF.baseline_outside_project.word_limit_rate * 100).toFixed(0), +(cpF.baseline_outside_project.answer_first_rate * 100).toFixed(0)] },
-      { name: 'Fable 5.2 Tuned', color: C.green, values: [+(cpF.account_instructions_only.correctness_rate * 100).toFixed(0), +(cpF.account_instructions_only.word_limit_rate * 100).toFixed(0), +(cpF.account_instructions_only.answer_first_rate * 100).toFixed(0)] }
-    ],
-    min: 0,
-    max: 112,
-    decimals: 0,
-    height: 230
-  }), 'Applying the 5-line directness block lifted both Claude Opus 5.5 and Fable 5.2 to 100% across correctness, <=100-word brevity, and answer-first openings.'));
-  spec.sections[4].html += fig;
-});
+// G16. Directness guide: two Fable studies plus a separate compliance table.
+updateSpec('guides/src/make-claude-more-direct.json', addFableChart);
 
 // G17. ai-assistant-personality-tone-guidelines.json
 updateSpec('guides/src/ai-assistant-personality-tone-guidelines.json', (spec) => {

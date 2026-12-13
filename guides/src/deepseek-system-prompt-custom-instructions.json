@@ -1,7 +1,7 @@
 {
   "slug": "deepseek-system-prompt-custom-instructions",
   "published": "2026-11-20",
-  "updated": "2026-12-03",
+  "updated": "2026-12-13",
   "title": "DeepSeek System Prompts & Custom Instructions (XML Guide)",
   "description": "Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.",
   "scripts": [
@@ -16,7 +16,7 @@
     {
       "id": "deepseek-xml-vs-prose",
       "h2": "Why structured XML blocks work best for DeepSeek.",
-      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Where instructions go</th><th scope=\"col\">Best rule to follow</th></tr></thead><tbody><tr><th scope=\"row\"><strong>DeepSeek API (V3–V4)</strong></th><td><code>messages: [{ role: &quot;system&quot;, content: &quot;...&quot; }]</code></td><td>Group tone, bans, and format into <code>&lt;role&gt;</code>, <code>&lt;constraints&gt;</code>, and <code>&lt;output_format&gt;</code> tags.</td></tr><tr><th scope=\"row\"><strong>DeepSeek Reasoning (R1 / DeepThink)</strong></th><td><code>user</code> prompt header or short <code>system</code> block</td><td>Guide the <em>final visible answer</em> (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler.</td></tr><tr><th scope=\"row\"><strong>DeepSeek Web / Mobile</strong></th><td>First message of a new chat (or saved snippet)</td><td>Start a fresh chat when switching tasks so old turns don't dilute your rules.</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Where instructions go</th><th scope=\"col\">Best rule to follow</th></tr></thead><tbody><tr><th scope=\"row\"><strong>DeepSeek API (V3–V4)</strong></th><td><code>messages: [{ role: &quot;system&quot;, content: &quot;...&quot; }]</code></td><td>Group tone, bans, and format into <code>&lt;role&gt;</code>, <code>&lt;constraints&gt;</code>, and <code>&lt;output_format&gt;</code> tags.</td></tr><tr><th scope=\"row\"><strong>DeepSeek Reasoning (R1 / DeepThink)</strong></th><td><code>user</code> prompt header or short <code>system</code> block</td><td>Guide the <em>final visible answer</em> (structure, length, honesty) and skip &ldquo;think step by step&rdquo; filler.</td></tr><tr><th scope=\"row\"><strong>DeepSeek Web / Mobile</strong></th><td>First message of a new chat (or saved snippet)</td><td>Start a fresh chat when switching tasks so old turns don't dilute your rules.</td></tr></tbody></table></div><p><strong>Try a claim with a known answer.</strong> Is 12 out of 40 a majority? The share is 30%. <a href=\"/research/does-personality-tuning-change-ai-answers#survey-majority-example\">See how a DeepSeek reply changed when the prompt asked it to correct false premises</a>. One example can show a failure without proving a general accuracy gain.</p>"
     },
     {
       "id": "four-deepseek-templates",

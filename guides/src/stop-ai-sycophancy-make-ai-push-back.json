@@ -1,7 +1,7 @@
 {
   "slug": "stop-ai-sycophancy-make-ai-push-back",
   "published": "2026-11-05",
-  "updated": "2026-12-03",
+  "updated": "2026-12-13",
   "title": "How to Stop AI Sycophancy & Make AI Push Back (2026 Prompts)",
   "description": "Stop ChatGPT, Claude, Gemini & Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.",
   "pill": "Guide · Anti-Sycophancy",
@@ -13,7 +13,7 @@
     {
       "id": "copy-paste-anti-sycophancy-prompt",
       "h2": "Copy-paste anti-sycophancy block for any AI assistant.",
-      "html": "<p>Telling an AI <em>“be brutally honest”</em> usually produces theatrical snark instead of careful critique. Use checkable procedural rules instead:</p><div class=\"guide-snippet\" data-tuning-prompt>## Anti-sycophancy &amp; critical review rules\n\n- Never open with praise for the question (\"Great point\", \"You're touching on something important\") or automatic agreement.\n- Before building on my plan, test its premises. If an assumption is false, unverified, or sub-optimal, say so in the first paragraph and explain why.\n- Do not flip your answer just because I push back. If my objection is mistaken, hold your ground and cite the evidence or logic.\n- When I ask you to evaluate an idea, state the strongest argument against it and the first constraint likely to break.\n- Separate verified facts from inferences, and state uncertainty plainly in one sentence.</div><p>Want a full profile built around direct critique? Browse our <strong>Low Agreeableness</strong>, <strong>DISC Dominance (D)</strong>, <strong>Enneagram Type 8</strong>, and <strong>ENTP / INTJ</strong> files in the <a href=\"/library/\">Tuning Library</a> or customize your own in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</p>"
+      "html": "<p>Ask the assistant to name a specific assumption and show what would change its mind. Try this on a claim you can check.</p><div class=\"guide-snippet\" data-tuning-prompt>## Anti-sycophancy &amp; critical review rules\n\n- Never open with praise for the question (\"Great point\", \"You're touching on something important\") or automatic agreement.\n- Before building on my plan, test its premises. If an assumption is false, unverified, or sub-optimal, say so in the first paragraph and explain why.\n- Do not flip your answer just because I push back. If my objection is mistaken, hold your ground and cite the evidence or logic.\n- When I ask you to evaluate an idea, state the strongest argument against it and the first constraint likely to break.\n- Separate verified facts from inferences, and state uncertainty plainly in one sentence.</div><p>Want a full profile built around direct critique? Browse our <strong>Low Agreeableness</strong>, <strong>DISC Dominance (D)</strong>, <strong>Enneagram Type 8</strong>, and <strong>ENTP / INTJ</strong> files in the <a href=\"/library/\">Tuning Library</a> or customize your own in the <a href=\"/tools/custom-instructions-generator\">Custom Instructions Generator</a>.</p><p><strong>Try a claim with a known answer.</strong> Is 12 out of 40 a majority? The share is 30%. <a href=\"/research/does-personality-tuning-change-ai-answers#survey-majority-example\">See how a DeepSeek reply changed when the prompt asked it to correct false premises</a>. One example can show a failure without proving a general accuracy gain.</p>"
     },
     {
       "id": "three-unbiased-prompt-patterns",
