@@ -52,7 +52,10 @@
     actions.className = "guide-actions";
     const label = labels[kind] || "Copy";
     const copy = button(label, "guide-snippet-copy");
-    copy.setAttribute("aria-label", label + " · " + title);
+    function copyLabel(value) {
+      copy.textContent = value;
+      copy.setAttribute("aria-label", value + " · " + title);
+    }
     const status = document.createElement("span");
     status.className = "guide-copy-status";
     status.setAttribute("role", "status");
@@ -67,7 +70,7 @@
       const adapted = kind === "rules" && block.hasAttribute("data-tuning-prompt") && selector?.value && prompts;
       const text = adapted ? prompts.snippet(original, selector.value, block.dataset.promptTarget || "anywhere") : original;
       content.textContent = text;
-      copy.textContent = label;
+      copyLabel(label);
       status.textContent = adapted ? "Adapted for " + prompts.modelFor(selector.value).name + " · " + text.length + " characters" : "";
     }
     function selectText() {
@@ -91,12 +94,12 @@
       else if (kind !== "restore") window.atTrack?.("guide_copy");
       if (version !== revision) return;
       clearTimeout(clearMessage);
-      copy.textContent = "Copied ✓";
+      copyLabel("Copied ✓");
       if (kind === "rules") offerFeedback(block);
       status.textContent = "Copied to clipboard.";
       clearMessage = setTimeout(() => {
         if (version === revision) {
-          copy.textContent = label;
+          copyLabel(label);
           status.textContent = "";
         }
       }, 2400);

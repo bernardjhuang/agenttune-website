@@ -6992,8 +6992,8 @@ select::picker-icon {
   font-size: 0.9rem;
 }
 .cmdk-item-kind { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.cmdk-item[aria-selected="true"] a { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
-.cmdk-item[aria-selected="true"] .cmdk-item-kind { color: var(--accent-text); }
+.cmdk-item a[aria-selected="true"] { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
+.cmdk-item a[aria-selected="true"] .cmdk-item-kind { color: var(--accent-text); }
 .cmdk-empty { padding: 0.9rem 1.1rem; font-family: var(--font-sans); font-size: 0.86rem; color: var(--muted); }
 .cmdk-foot {
   display: flex;
