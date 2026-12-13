@@ -302,11 +302,19 @@ test('feeds, well-known discovery, subagents pack, self-hosted fonts, clean Mark
     const html = read(path.join(DIST, htmlRel));
     assert.doesNotMatch(html, /fonts\.googleapis\.com/, `External Google Fonts leaked in dist/${htmlRel}`);
     assert.match(html, /\/resources\/fonts\/fonts\.css/, `Missing self-hosted fonts.css in dist/${htmlRel}`);
-    if (htmlRel !== 'index.html' && !/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
-      const og = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(html)?.[1] || '';
-      assert.ok(og && og !== 'https://agent-tune.com/og/og-card.png', `Indexed page dist/${htmlRel} still uses generic og-card.png`);
-      const ogFile = og.replace(/^https:\/\/agent-tune\.com\//, '');
-      assert.ok(fs.existsSync(path.join(DIST, ogFile)), `Missing OG PNG dist/${ogFile} referenced by ${htmlRel}`);
+    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
+      const og = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(html)?.[1];
+      assert.ok(og, `Missing social image in ${htmlRel}`);
+      const url = new URL(og);
+      assert.equal(url.origin, 'https://agent-tune.com');
+      if (htmlRel !== 'index.html') assert.notEqual(url.pathname, '/og/og-card.png', htmlRel);
+      const ogFile = path.join(DIST, url.pathname);
+      assert.ok(fs.existsSync(ogFile), `Missing OG PNG ${ogFile} referenced by ${htmlRel}`);
+      const hash = require('node:crypto').createHash('sha1').update(fs.readFileSync(ogFile)).digest('hex').slice(0,10);
+      assert.equal(url.search, '?v=' + hash, htmlRel);
+      for (const [,image] of html.matchAll(/<meta[^>]+(?:property="og:image:secure_url"|name="twitter:image")[^>]+content="([^"]+)"/gi)) {
+        assert.equal(image, og, `Inconsistent preview in ${htmlRel}`);
+      }
     }
   }
 });
