@@ -156,4 +156,4 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 
 ## Try it yourself
 
-- [**Check which rules load** Try an example project with two kinds of rules.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)
+- [**Check Cursor rules and AGENTS.md** See which files the terminal finds in a sample project.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)

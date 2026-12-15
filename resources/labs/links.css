@@ -1,5 +1,6 @@
 .lab-links {max-width:1080px;margin:40px auto 30px;padding:24px 0;border-block:1px solid #d4ccbc;display:grid;grid-template-columns:minmax(144px,1fr) 2.6fr;gap:24px;align-items:center;text-align:left}
 .lab-links.lab-hub {display:block;margin:32px auto;padding:26px 0}
+.lab-links[hidden],.lab-links [hidden]{display:none!important}
 .lab-links h2#try-labs {font:400 clamp(26px,2.4vw,35px)/1.08 var(--font-serif);color:var(--ink);letter-spacing:-.035em;margin:0;text-wrap:balance}
 .lab-links.lab-hub h2#try-labs {margin-bottom:14px}
 main .lab-links ul {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px 26px}

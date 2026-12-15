@@ -123,4 +123,4 @@ Codex stops loading additional AGENTS.md files once combined bytes pass project_
 
 ## Try it yourself
 
-- [**Check which rules load** Try an example project with two kinds of rules.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)
+- [**Check Cursor rules and AGENTS.md** See which files the terminal finds in a sample project.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)
