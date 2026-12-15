@@ -243,3 +243,7 @@ Anthropic replaced per-chat Styles with Personal preferences (account-wide tone)
 - [Voice Mode: How to change Claude's voice (voice and mobile speed)](https://agent-tune.com/guides/claude-voice-mode-voices)
 - [Claude Code: Set a coding-session output style](https://agent-tune.com/guides/claude-code-personality)
 - [Directness: How to make Claude more direct: 3 editable prompts](https://agent-tune.com/guides/make-claude-more-direct)
+
+## Try it yourself
+
+- [**Choose a Claude voice** Compare pace, clarity and listening comfort.](https://agent-tune.com/guides/claude-voice-comparison)

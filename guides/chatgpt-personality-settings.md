@@ -140,3 +140,7 @@ Try saving “End after answering my question. Only ask a follow-up if you need 
 - [Model Matcher: Which AI Model Matches Your Style? (25 families)](https://agent-tune.com/tests/which-ai-matches-you)
 - [Guide: Choose a reply style by role](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
 - [Comparison: Meta Muse vs ChatGPT vs Claude personality](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
+
+## Try it yourself
+
+- [**Adjust ChatGPT’s tone** Compare warmth, enthusiasm and a written rule.](https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions)

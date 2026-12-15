@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.1",
+  "version": "2026-12-15.1",
   "resources": [
     {
       "id": "ai-coding-agent-rules-files-matrix",
@@ -1362,6 +1362,163 @@
       "updated": "2026-11-26"
     },
     {
+      "id": "meta-muse-soul-md-comparison",
+      "kind": "lab",
+      "title": "Which Meta Muse Soul.md Fits You? Compare Four Styles",
+      "url": "https://agent-tune.com/research/meta-muse-soul-md-comparison",
+      "markdown": "https://agent-tune.com/research/meta-muse-soul-md-comparison.md",
+      "updated": "2026-12-15",
+      "revision": "d86d126ef482",
+      "evidence_status": "editorial_examples_and_protocol",
+      "scope": "Illustrative replies · Test your own setup",
+      "sources": [
+        "https://www.meta.com/help/superintelligence/2225571704857152/",
+        "https://agent-tune.com/resources/research/muse-persistence-kit.json"
+      ]
+    },
+    {
+      "id": "ai-word-limit-test",
+      "kind": "lab",
+      "title": "AI Word Limit Test and Reply Counter for 5 Models",
+      "url": "https://agent-tune.com/tools/ai-word-limit-test",
+      "markdown": "https://agent-tune.com/tools/ai-word-limit-test.md",
+      "updated": "2026-12-15",
+      "revision": "acd1e218846d",
+      "evidence_status": "reanalysis",
+      "scope": "200 archived replies · 5 models",
+      "sources": [
+        "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+        "https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json"
+      ]
+    },
+    {
+      "id": "grok-default-personality",
+      "kind": "lab",
+      "title": "Grok’s Default Personality in 10 Real Writing Samples",
+      "url": "https://agent-tune.com/research/grok-default-personality",
+      "markdown": "https://agent-tune.com/research/grok-default-personality.md",
+      "updated": "2026-12-15",
+      "revision": "f6c10ebd93af",
+      "evidence_status": "archive_and_protocol",
+      "scope": "OpenRouter archive · November 26, 2026",
+      "sources": [
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json",
+        "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+        "https://github.com/xai-org/grok-prompts"
+      ]
+    },
+    {
+      "id": "claude-voice-comparison",
+      "kind": "lab",
+      "title": "Which Claude Voice Should I Choose? A Listening Test",
+      "url": "https://agent-tune.com/guides/claude-voice-comparison",
+      "markdown": "https://agent-tune.com/guides/claude-voice-comparison.md",
+      "updated": "2026-12-15",
+      "revision": "b89ba4222e4a",
+      "evidence_status": "listening_protocol",
+      "scope": "Guided listening test · Audio plays in Claude",
+      "sources": [
+        "https://support.claude.com/en/articles/11101966-use-voice-mode",
+        "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language"
+      ]
+    },
+    {
+      "id": "chatgpt-characteristics-vs-custom-instructions",
+      "kind": "lab",
+      "title": "ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions",
+      "url": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions",
+      "markdown": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md",
+      "updated": "2026-12-15",
+      "revision": "3074cc240220",
+      "evidence_status": "editorial_examples_and_protocol",
+      "scope": "Illustrations plus 32 archived API replies",
+      "sources": [
+        "https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt",
+        "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality",
+        "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+        "https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json"
+      ]
+    },
+    {
+      "id": "muse-soul-md-diff",
+      "kind": "lab",
+      "title": "Compare Meta Muse Soul.md Files & Restore Selected Lines",
+      "url": "https://agent-tune.com/tools/muse-soul-md-diff",
+      "markdown": "https://agent-tune.com/tools/muse-soul-md-diff.md",
+      "updated": "2026-12-15",
+      "revision": "81b5e6d0607b",
+      "evidence_status": "local_utility",
+      "scope": "Local comparison · No file upload",
+      "sources": [
+        "https://www.meta.com/help/superintelligence/2225571704857152/"
+      ]
+    },
+    {
+      "id": "ai-writing-cliche-checker",
+      "kind": "lab",
+      "title": "AI Writing Cliché Checker with Editing Examples",
+      "url": "https://agent-tune.com/tools/ai-writing-cliche-checker",
+      "markdown": "https://agent-tune.com/tools/ai-writing-cliche-checker.md",
+      "updated": "2026-12-15",
+      "revision": "5259fc7e6b82",
+      "evidence_status": "heuristic_with_examples",
+      "scope": "7 checks · English prose",
+      "sources": [
+        "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json",
+        "https://www.gutenberg.org/ebooks/1342",
+        "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+      ]
+    },
+    {
+      "id": "cursor-rules-vs-agents-md-test",
+      "kind": "lab",
+      "title": "Cursor Rules vs AGENTS.md — Which Files Get Picked Up?",
+      "url": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test",
+      "markdown": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md",
+      "updated": "2026-12-15",
+      "revision": "9310ca0a5dc7",
+      "evidence_status": "documented_behavior_and_fixture",
+      "scope": "18 local inspections · Grok Build TUI 2.0.21",
+      "sources": [
+        "https://agent-tune.com/resources/labs/cursor-rule-inspections.json",
+        "https://docs.grok.com/build/agents-window/rules",
+        "https://docs.grok.com/build/features/project-rules",
+        "https://docs.grok.com/build/agents-window/help/getting-started/install"
+      ]
+    },
+    {
+      "id": "meta-muse-usage-by-task",
+      "kind": "lab",
+      "title": "Meta Muse Usage Calculator for Your Weekly Tasks",
+      "url": "https://agent-tune.com/research/meta-muse-usage-by-task",
+      "markdown": "https://agent-tune.com/research/meta-muse-usage-by-task.md",
+      "updated": "2026-12-15",
+      "revision": "097bc084eec1",
+      "evidence_status": "user_inputs_only",
+      "scope": "Your measurements · Plan details checked December 15, 2026",
+      "sources": [
+        "https://www.meta.com/help/subscriptions/1021145227643680/",
+        "https://www.meta.com/help/subscriptions/28153473374286914/"
+      ]
+    },
+    {
+      "id": "ai-pushback-calibration",
+      "kind": "lab",
+      "title": "AI Sycophancy Test — Can Your Assistant Take a Correction?",
+      "url": "https://agent-tune.com/tests/ai-pushback-calibration",
+      "markdown": "https://agent-tune.com/tests/ai-pushback-calibration.md",
+      "updated": "2026-12-15",
+      "revision": "83c525336b6f",
+      "evidence_status": "archive_and_protocol",
+      "scope": "2 checks · You score the replies",
+      "sources": [
+        "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+        "https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json"
+      ]
+    },
+    {
       "id": "backend-engineer",
       "kind": "role",
       "title": "Backend Engineer — Specialist Role System Prompt",
@@ -1619,7 +1776,7 @@
       "title": "AgentTune for AI Agents: MCP, SKILL.md & Datasets",
       "url": "https://agent-tune.com/agents",
       "markdown": "https://agent-tune.com/agents.md",
-      "revision": "d054925a22ec",
+      "revision": "f96dd6ac33a7",
       "evidence_status": "hub_directory"
     },
     {

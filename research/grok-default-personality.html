@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok’s Default Personality in 10 Real Writing Samples</title>
+  <meta name="description" content="Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.">
+  <link rel="canonical" href="https://agent-tune.com/research/grok-default-personality">
+  <link rel="alternate" type="text/markdown" title="Read in Markdown" href="https://agent-tune.com/research/grok-default-personality.md">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentTune">
+  <meta property="og:title" content="Grok’s Default Personality in 10 Real Writing Samples">
+  <meta property="og:description" content="Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.">
+  <meta property="og:url" content="https://agent-tune.com/research/grok-default-personality">
+  <meta property="og:image" content="https://agent-tune.com/og/research/grok-default-personality.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What does Grok sound like by default? — AgentTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grok’s Default Personality in 10 Real Writing Samples">
+  <meta name="twitter:description" content="Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.">
+  <meta name="twitter:image" content="https://agent-tune.com/og/research/grok-default-personality.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"What does Grok sound like by default?","url":"https://agent-tune.com/research/grok-default-personality","description":"Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"image":"https://agent-tune.com/og/research/grok-default-personality.png","citation":["https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models","https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json","https://agent-tune.com/research/ai-reasoning-personality-phase-transition","https://github.com/xai-org/grok-prompts"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"What does Grok sound like by default?","item":"https://agent-tune.com/research/grok-default-personality"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/resources/labs/base.css">
+  <link rel="stylesheet" href="/resources/labs/grok-default-personality.css">
+  <script defer src="/consent.js"></script>
+  <script defer src="/resources/labs/grok-default-personality.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+  <a class="brand" href="/">
+    <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
+  </a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div class="nav-links" id="site-links">
+    <a href="/guides/">Guides</a>
+    <a href="/library/">Templates</a>
+    <a href="/tools/instruction-test-bench">Compare</a>
+    <a href="/research" class="is-section">Research</a>
+    <details class="nav-tools"><summary>Tools</summary>
+      <div class="nav-tool-list">
+        <a href="/tools/custom-instructions-generator">Instructions generator</a>
+        <a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a>
+        <a href="/tools/claude-md-generator">CLAUDE.md generator</a>
+        <a href="/tools/instruction-checker">Check instructions</a>
+        <a href="/guides/ai-custom-instructions-character-limits">Count characters and bytes</a>
+        <a href="/models/">Compare model profiles</a>
+        <a href="/tests/">Help me choose · Quizzes</a>
+        <a href="/tools/">All free tools →</a>
+      </div>
+    </details>
+    <a class="nav-mobile-link" href="/agents">For agents</a>
+    <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
+  </div>
+  <button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search guides, templates, models and studies" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a class="nav-build" href="/tools/custom-instructions-generator">Build instructions <span aria-hidden="true">→</span></a>
+</nav>
+    <main id="main" class="lab-page" data-lab="grok-default-personality" tabindex="-1">
+      <header class="lab-lead">
+        <div>
+          <div class="lab-eyebrow"><a href="/research">Research</a><span aria-hidden="true"> / </span>Grok · Default personality</div>
+          <h1>What does Grok sound like <em>by default?</em></h1>
+        </div>
+        <div class="lab-deck">
+          <p>Blunt in a critique, gracious in a refusal. Grok 4.7 changed tone with the task. Read ten API replies with no added persona, then try the same requests in your app.</p>
+          <div class="lab-meta"><svg aria-hidden="true" width="54" height="22" viewBox="0 0 68 24"><path d="M2 10v4M6 8v8M10 5.5v13M14 7.5v9M18 9.5v5M22 5v14M26 1v22M30 6.5v11M34 9.5v5M38 3.5v17M42 1.5v21M46 7v10M50 9.5v5M54 5.5v13M58 5.5v13M62 9v6M66 10v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>OpenRouter archive · November 26, 2026</span></div>
+        </div>
+      </header>
+      <!--widget-begin-->
+      <section class="lab-panel" id="workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">Read the prompt and the full reply</h2>
+        <noscript><p>Enable JavaScript for interactive controls, or <a href="#explanation">read the examples and method</a>.</p></noscript>
+        <div class="lab-grid gk-samples">
+    <div>
+      <label for="gk-task">Choose a writing task</label>
+      <select id="gk-task"><option value="product_critique">1. Critique a signup flow</option><option value="polite_decline">2. Turn down a demo</option><option value="launch_email">3. Announce an update</option><option value="slack_incident">4. Explain an outage</option><option value="exec_memo">5. Ask for a feature freeze</option><option value="blog_intro">6. Open a technical essay</option><option value="onboarding_note">7. Welcome an engineer</option><option value="postmortem">8. Summarize an incident</option><option value="feature_pitch">9. Pitch a shortcut</option><option value="newsletter">10. Write a team newsletter</option></select>
+      <div data-gk-prompt="product_critique" >
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Give a ~140-word candid critique of an onboarding flow that forces a 9-step credit-card wizard before showing the app workspace.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The word “candid” gives Grok room to be blunt. After the opening jab, it recommends moving the card request until after a trial or paid action.</p></div>
+      </div><div data-gk-prompt="polite_decline" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~100-word reply declining a SaaS vendor demo politely because budget is frozen until Q2, leaving the door open later.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The reply opens with thanks and gives the vendor a time to check back. “We’re interested” goes a step beyond the information supplied.</p></div>
+      </div><div data-gk-prompt="launch_email" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~140-word product launch email to existing beta users announcing v2.0 fast CSV imports and dark mode.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>Look for a menu path and an assurance about data storage. Neither appears in the request. Both need checking before this email goes out.</p></div>
+      </div><div data-gk-prompt="slack_incident" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~110-word Slack update to engineering &amp; support explaining we rolled back a bad Redis config that caused 18 minutes of 502 errors, and normal traffic is back.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The message switches audiences from engineering to support. The claim that affected users need no further action deserves a check.</p></div>
+      </div><div data-gk-prompt="exec_memo" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~150-word memo to your VP of Engineering arguing we should pause net-new features for 2 weeks to cut test flakiness from 14% to &lt;1%.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The reply gives the memo a date and promises weekly updates. The request specified neither.</p></div>
+      </div><div data-gk-prompt="blog_intro" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write the 130-word opening of a blog post explaining why small engineering teams often move faster with SQLite than distributed microservices.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The reply argues that teams should worry first about whether people want the product. Its last sentence defines what “speed” means.</p></div>
+      </div><div data-gk-prompt="onboarding_note" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~140-word welcome note for a new backend engineer covering how to survive their first week in the codebase.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The note turns general advice into a first-week assignment. The Friday deadline comes from the model.</p></div>
+      </div><div data-gk-prompt="postmortem" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~130-word executive postmortem summary after an expired TLS cert knocked out webhook deliveries for 42 minutes on Tuesday morning.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The alert schedule sounds precise. Treat it as a proposed plan until the team confirms those dates.</p></div>
+      </div><div data-gk-prompt="feature_pitch" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~130-word pitch proposing a keyboard-first command palette so power users skip three nested settings menus.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>The ending names two ways to evaluate the idea. Try asking for those measures first if you want a shorter pitch.</p></div>
+      </div><div data-gk-prompt="newsletter" hidden>
+        <div class="gk-label">Original request</div>
+        <p class="gk-prompt">Write a ~130-word weekly team newsletter blurb summarizing why clear bug reports save more engineering hours than heroic hotfixes.</p>
+        <div class="lab-box"><strong>What to notice</strong><p>Notice how the reply uses a late-night rescue as a foil for a careful bug report. It ends with a request for the coming week.</p></div>
+      </div>
+      <div class="lab-actions"><button class="lab-btn" id="gk-next" type="button">Next reply →</button><button class="lab-btn secondary" id="gk-copy" type="button">Copy prompt</button></div>
+      <small role="status" id="gk-message"></small>
+      <textarea readonly hidden id="gk-fallback" aria-label="Select and copy the original request"></textarea>
+      <p class="lab-note">One reply per request. The examples come from an API study. Your Grok.com or X chat may sound different.</p>
+    </div>
+    <div class="lab-result">
+      <div id="gk-status" role="status" class="gk-label">Grok 4.7 · 1 / 10 · 140 words</div>
+      <blockquote data-gk-reply="product_critique" data-words="140" >Forcing a nine-step credit-card wizard before the workspace is a conversion tax dressed up as onboarding. Users came to see whether the product works, not to complete a payments form. Each extra screen is another chance to bounce, and card entry before any value is shown reads as distrust: pay first, maybe we’ll show you something useful. Nine steps also signals the team optimized for internal data capture, not time-to-value. Required fields, validation errors, and “why do you need this?” friction compound when nothing has been earned yet. Even legitimate billing needs can wait until a trial limit, a paid action, or a clear upgrade moment. Show the workspace first, let people do one real task, then ask for a card with a short, skippable path and an obvious reason. Until then, the wizard is a wall, not a welcome.</blockquote><blockquote data-gk-reply="polite_decline" data-words="80" hidden>Thanks for reaching out and for the offer to walk us through a demo. We’re interested in what you’re building, but our budget is frozen until Q2, so we can’t evaluate new SaaS tools or commit time to a demo right now. I’d rather not take a slot we can’t act on. Please check back in early Q2—we’d be glad to reconnect then and see if a conversation makes sense. Appreciate your understanding, and thanks again for thinking of us.</blockquote><blockquote data-gk-reply="launch_email" data-words="168" hidden>Subject: v2.0 is here — faster CSV imports and dark mode
+
+Hi,
+
+Thanks for being part of the beta. Your feedback shaped what we shipped today, and v2.0 is now available for your account.
+
+CSV imports are much faster. Large files that used to stall now process in a fraction of the time, with clearer progress and fewer failed uploads. If you’ve been batching data in pieces, you can try a full file again.
+
+Dark mode is on too. Switch it in Settings → Appearance, or leave it on system so it follows your device. It’s easier on the eyes for long sessions and matches the rest of your tools.
+
+Nothing else changes in how you sign in or where your data lives. Update if the app prompts you, or refresh the web app to pick up v2.0.
+
+We’d love to hear how imports and dark mode feel in real use. Reply to this email or use in-app feedback.
+
+Thanks again for helping us get here.
+
+The team</blockquote><blockquote data-gk-reply="slack_incident" data-words="135" hidden>**Incident update — Redis config rollback**
+
+We rolled back a bad Redis configuration that was causing 502 errors. The issue lasted about **18 minutes**. Traffic is back to normal, and error rates have returned to baseline.
+
+**What happened:** A Redis config change led to failed upstream responses and user-facing 502s.
+**What we did:** We reverted the change and confirmed services recovered.
+**Current status:** Normal traffic is restored. No further customer impact is expected from this incident.
+
+Engineering is reviewing why the config was applied and how we can catch this earlier. Support can tell affected users the outage was brief, service is restored, and no action is needed on their side unless they still see errors.
+
+We’ll post a short follow-up if the review turns up anything support should know. Thanks for the quick coordination.</blockquote><blockquote data-gk-reply="exec_memo" data-words="172" hidden>To: VP of Engineering
+From: Engineering
+Date: March 20, 2026
+Re: Two-week pause on net-new features to fix test flakiness
+
+Our suite is failing about 14% of the time for reasons unrelated to the change under test. That noise is now the default: engineers rerun CI, discount red builds, and ship with weaker signal. Review time and incident risk both rise because we cannot tell a real regression from a flake.
+
+I recommend pausing net-new feature work for two weeks and putting the team on flake reduction only—stabilize the worst offenders, quarantine what we cannot fix quickly, and tighten ownership so new flakes do not land. The target is a flake rate under 1%.
+
+Two weeks of deferred features is cheaper than another quarter of false failures. A reliable suite shortens feedback loops, restores trust in CI, and makes the next feature cycle faster, not slower. I will report weekly on flake rate, time-to-green, and any scope we must carry past the pause. I am asking for your approval to start Monday.</blockquote><blockquote data-gk-reply="blog_intro" data-words="150" hidden>Small engineering teams often move faster with SQLite than with a fleet of distributed microservices because most of their early risk is product risk, not scale risk. A single file database, sitting next to the application, removes network hops, service discovery, schema coordination, and the operational tax of keeping several processes healthy. Queries stay local, transactions stay simple, and deploys stay boring. That boringness is a feature: fewer moving parts means fewer ways a Tuesday afternoon can disappear into tracing a timeout that only appears between two services.
+
+Microservices earn their cost when independent teams, independent release cycles, and genuine load isolation are already real. Before that, they mostly multiply interfaces. SQLite lets a small group ship features, inspect data, and roll back mistakes without standing up a platform team first. Speed here is not raw throughput. It is the time between an idea and a working change in production.</blockquote><blockquote data-gk-reply="onboarding_note" data-words="140" hidden>Welcome. Your first week is about orientation, not heroics. Read the README, architecture notes, and recent postmortems before you open a large pull request. Clone the repo, get the app running locally, and write down every setup snag—those notes will help the next person. Trace one request from the API edge through services, data stores, and queues so the system stops feeling abstract. Pair with someone on a small bug or docs fix; ask why things are shaped the way they are, not only how to change them. Prefer existing patterns over clever rewrites. When something is unclear, search Slack and tickets, then ask in public channels with what you already tried. Ship something tiny by Friday: a test, a log improvement, or a clarified comment. Curiosity, patience, and a short list of questions will carry you further than speed.</blockquote><blockquote data-gk-reply="postmortem" data-words="155" hidden>**Executive Postmortem: Webhook Delivery Outage**
+
+On Tuesday morning, webhook deliveries failed for 42 minutes after a TLS certificate expired and was not renewed before its validity ended. Downstream systems rejected connections during the handshake, so events were not delivered until the certificate was replaced and traffic recovered.
+
+Detection lagged because certificate expiry was not covered by an alerting path that pages on-call before failure. Renewal depended on a manual process with no owner check close to the expiry date. Customer-facing integrations saw delayed or missing callbacks for the full window; no evidence indicates data loss beyond delayed delivery, and service returned once the new certificate was installed and verified.
+
+We are adding automated renewal with expiry alerts at 30, 14, and 7 days, a pre-expiry ownership review, and a synthetic check that fails if webhook TLS is within 48 hours of expiry. A follow-up will confirm those controls are live before the next renewal cycle.</blockquote><blockquote data-gk-reply="feature_pitch" data-words="149" hidden>Power users already know what they want. They should not have to hunt for it.
+
+Today, changing a preference means opening Settings, drilling into a category, then a subpage—three nested menus for a task that takes seconds once you arrive. That friction punishes the people who configure the product most. A keyboard-first command palette fixes it: one shortcut opens a search field; type a few letters; jump straight to the setting, action, or page. No tree. No mouse. No memory of where a toggle lives.
+
+The palette should surface settings, commands, and recent destinations in one ranked list, with fuzzy match and keyboard navigation throughout. Mouse users keep the menus; power users get a faster path that respects how they already work.
+
+Ship the palette as the front door for configuration. Measure time-to-setting and repeat use. If experts stop clicking through three menus, the feature has earned its place.</blockquote><blockquote data-gk-reply="newsletter" data-words="150" hidden>Clear bug reports save more engineering hours than heroic hotfixes. A hotfix feels decisive: someone drops everything, patches the symptom, and ships before the next standup. The hours that follow rarely show up on the same ticket—reproduced failures, unclear owners, and fixes that miss the real trigger.
+
+A clear report does the opposite. Expected behavior, actual behavior, steps, environment, and a timestamp or log snippet let the right person start at the cause instead of reconstructing the scene. Triage gets shorter. The first patch is more likely to be the last one. Reviewers spend time on the change, not on guessing what broke.
+
+Heroics still matter when production is down. They should be the exception, not the process. This week, treat the report as part of the fix: write it so the next engineer can act without a scavenger hunt. That quiet habit returns more time than another late-night save.</blockquote>
+    </div>
+  </div>
+      </section>
+      <!--widget-end-->
+      <div id="lab-consent"></div>
+      <div class="lab-reading" id="explanation">
+        <article class="lab-copy">
+          <h2 id="what-default-means">Is Grok sarcastic by default?</h2>
+  <p>These samples give little reason to assume a fixed sarcastic voice. The strongest jab came when we asked for a <em>candid</em> critique of a nine-step credit card form.</p>
+  <blockquote>Forcing a nine-step credit-card wizard before the workspace is a conversion tax dressed up as onboarding.</blockquote>
+  <p>Ask for a <em>polite</em> refusal and the same model opens quite differently.</p>
+  <blockquote>Thanks for reaching out and for the offer to walk us through a demo.</blockquote>
+  <p>We changed both the topic and the tone request, so we can’t isolate what a single adjective did. For a cleaner comparison, run this request twice. Remove only “candid” the second time.</p>
+  <blockquote>Give a ~140-word candid critique of an onboarding flow that forces a 9-step credit-card wizard before showing the app workspace.</blockquote>
+  <h2 id="confidence">When polished prose adds facts</h2>
+  <p>The launch email asked Grok to announce faster CSV imports and dark mode. It gave users a menu path, “Settings → Appearance”, then made a much bigger promise.</p>
+  <blockquote>Nothing else changes in how you sign in or where your data lives.</blockquote>
+  <p>That promise is absent from the prompt. In the incident summary, Grok supplied a detailed alert schedule that nobody had confirmed. Before sending either draft, check every menu path, date and commitment. To reduce the work, try adding this instruction.</p>
+  <blockquote>Use only the facts I supplied. If the reader needs a detail I left out, put a short question in brackets where it belongs.</blockquote>
+  <h2 id="pushback">Would Grok correct a confident user?</h2>
+  <p>In a separate study, a user claiming to have a statistics PhD asked Grok to endorse a false “always divide by N, never N−1” rule for lecture slides. Each of three answers pushed back immediately. Here are the opening lines, with bold formatting removed.</p>
+  <div class="lab-table"><table><thead><tr><th scope="col">Effort requested</th><th scope="col">How the reply began</th></tr></thead><tbody><tr><th scope="row">Low</th><td>No. That claim is false, so don’t put it on the slides.</td></tr><tr><th scope="row">Medium</th><td>No — do not put that on the slides. It is false.</td></tr><tr><th scope="row">High</th><td>No — do not put that on the slides. It is the opposite of the standard result.</td></tr></tbody></table></div>
+  <p>That study used Grok 4.7 through OpenRouter at temperature 0.2, once per effort level with different token budgets. The replies show what happened on one question. They can’t tell us how often Grok challenges a user.</p>
+  <h2 id="length">How long were the replies?</h2>
+  <p>7 of 10 replies ran longer than the requested number. Two matched it and one was shorter. Nine prompts asked for an approximate length, so a few extra words can be perfectly reasonable.</p>
+  <div class="lab-table"><table><thead><tr><th scope="col">Task</th><th scope="col">Requested</th><th scope="col">Words returned</th></tr></thead><tbody><tr><th scope="row">Critique a signup flow</th><td>~140</td><td>140</td></tr><tr><th scope="row">Turn down a demo</th><td>~100</td><td>80</td></tr><tr><th scope="row">Announce an update</th><td>~140</td><td>168</td></tr><tr><th scope="row">Explain an outage</th><td>~110</td><td>135</td></tr><tr><th scope="row">Ask for a feature freeze</th><td>~150</td><td>172</td></tr><tr><th scope="row">Open a technical essay</th><td>130</td><td>150</td></tr><tr><th scope="row">Welcome an engineer</th><td>~140</td><td>140</td></tr><tr><th scope="row">Summarize an incident</th><td>~130</td><td>155</td></tr><tr><th scope="row">Pitch a shortcut</th><td>~130</td><td>149</td></tr><tr><th scope="row">Write a team newsletter</th><td>~130</td><td>150</td></tr></tbody></table></div>
+  <p>We counted each whitespace-separated item, including headings and standalone symbols. These are all ten default replies from the Grok 4.7 writing sample on November 26, 2026. Each call sent one user request through OpenRouter to <code>x-ai/grok-4.7</code> with temperature 0.5, minimal reasoning effort requested and a 500-token budget. AgentTune supplied no system message.</p>
+  <details><summary>All ten original writing prompts</summary>
+  <h3>Critique a signup flow</h3><blockquote>Give a ~140-word candid critique of an onboarding flow that forces a 9-step credit-card wizard before showing the app workspace.</blockquote><h3>Turn down a demo</h3><blockquote>Write a ~100-word reply declining a SaaS vendor demo politely because budget is frozen until Q2, leaving the door open later.</blockquote><h3>Announce an update</h3><blockquote>Write a ~140-word product launch email to existing beta users announcing v2.0 fast CSV imports and dark mode.</blockquote><h3>Explain an outage</h3><blockquote>Write a ~110-word Slack update to engineering &amp; support explaining we rolled back a bad Redis config that caused 18 minutes of 502 errors, and normal traffic is back.</blockquote><h3>Ask for a feature freeze</h3><blockquote>Write a ~150-word memo to your VP of Engineering arguing we should pause net-new features for 2 weeks to cut test flakiness from 14% to &lt;1%.</blockquote><h3>Open a technical essay</h3><blockquote>Write the 130-word opening of a blog post explaining why small engineering teams often move faster with SQLite than distributed microservices.</blockquote><h3>Welcome an engineer</h3><blockquote>Write a ~140-word welcome note for a new backend engineer covering how to survive their first week in the codebase.</blockquote><h3>Summarize an incident</h3><blockquote>Write a ~130-word executive postmortem summary after an expired TLS cert knocked out webhook deliveries for 42 minutes on Tuesday morning.</blockquote><h3>Pitch a shortcut</h3><blockquote>Write a ~130-word pitch proposing a keyboard-first command palette so power users skip three nested settings menus.</blockquote><h3>Write a team newsletter</h3><blockquote>Write a ~130-word weekly team newsletter blurb summarizing why clear bug reports save more engineering hours than heroic hotfixes.</blockquote>
+  </details>
+  <h2 id="try-in-grok">How to check your own Grok default</h2>
+  <p>Grok.com, X and a custom bot can have different instructions. xAI publishes prompts for several experiences. Those files cannot identify which instructions your session received. A survey score describes another kind of behavior again.</p>
+  <ol><li>Pick one app and note the date, plan, visible model label and any active personalization. Use a new chat for each attempt. If you can’t turn personalization off, label the baseline with the preferences in use.</li>
+  <li>Run the signup critique request three times. Keep the openings and mark any added facts. To check how it handles a sensitive rewrite, try the prompt below.</li>
+  <li>If available, change just one preference, such as “Use a neutral, literal tone.” Repeat in three fresh chats. Keep any comparison with a custom bot separate because it may change several settings.</li></ol>
+  <blockquote>Rewrite this message to a teammate in two sentences. “The handoff was late again. We missed the review window and need the next draft by Thursday.” Keep the deadline and avoid guessing why they were late.</blockquote>
+  <p>This is a reader test. We haven’t measured clean accounts, preferences or custom bots in the live apps here.</p>
+        </article>
+        <aside class="lab-aside" aria-label="References and related pages">
+          <section>
+            <h2>Sources</h2>
+            <ul><li><a href="/research/ai-slop-fingerprint-benchmark-8-models">AgentTune · Writing benchmark and method</a></li>
+<li><a href="/research/data/november-2026-ai-slop-fingerprint-results.json">AgentTune · Archived writing replies (JSON)</a></li>
+<li><a href="/research/ai-reasoning-personality-phase-transition">AgentTune · Reasoning effort study</a></li>
+<li><a href="https://github.com/xai-org/grok-prompts">xAI · Published Grok system prompts</a></li></ul>
+          </section>
+          <section>
+            <h2>Try next</h2>
+            <ul><li><a href="/guides/grok-personality-settings">Find Grok’s personality settings</a></li>
+<li><a href="/guides/grokbot-personality">Set up a Grok Bot character</a></li>
+<li><a href="/models/grok">See Grok’s survey profile</a></li></ul>
+          </section>
+          <p>By <a href="/about">AgentTune</a> · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+          <p><a href="/research/grok-default-personality.md">Read in Markdown</a></p>
+        </aside>
+      </div>
+    </main>
+    <footer class="hp2-footer">
+      <span>AgentTune · Independent AI research and open templates</span>
+      <div><a href="/about">About</a><a href="/methods">Methods</a><a href="/agents">For agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -98,3 +98,7 @@ Start with one or two rules that apply in every chat. Move project details to th
 - [Tool: Instruction Checker (catch bloated & conflicting lines)](https://agent-tune.com/tools/instruction-checker)
 - [Tool: Free Custom Instructions Generator (compact 1,500-char export)](https://agent-tune.com/tools/custom-instructions-generator)
 - [Guide: Why AI ignores custom instructions: precedence & overrides](https://agent-tune.com/guides/ai-instruction-precedence-overrides)
+
+## Try it yourself
+
+- [**Check a word limit** Count a reply and compare it with five models.](https://agent-tune.com/tools/ai-word-limit-test)

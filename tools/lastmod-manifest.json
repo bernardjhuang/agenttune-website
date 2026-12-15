@@ -728,7 +728,47 @@
     "lastmod": "2026-12-13"
   },
   "/agents": {
-    "hash": "d21c61074131fbcc",
-    "lastmod": "2026-12-13"
+    "hash": "ccf6a250a0aa13b4",
+    "lastmod": "2026-12-15"
+  },
+  "/research/meta-muse-soul-md-comparison": {
+    "hash": "2c147e7483bb6808",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/ai-word-limit-test": {
+    "hash": "0f28744c45c2d0cb",
+    "lastmod": "2026-12-15"
+  },
+  "/research/grok-default-personality": {
+    "hash": "8eacf0b0c07f1b14",
+    "lastmod": "2026-12-15"
+  },
+  "/guides/claude-voice-comparison": {
+    "hash": "86c274269b3e995c",
+    "lastmod": "2026-12-15"
+  },
+  "/research/chatgpt-characteristics-vs-custom-instructions": {
+    "hash": "d035ae45dda9af44",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/muse-soul-md-diff": {
+    "hash": "85b1aa89ddb83f5d",
+    "lastmod": "2026-12-15"
+  },
+  "/tools/ai-writing-cliche-checker": {
+    "hash": "37ae88b2434c9708",
+    "lastmod": "2026-12-15"
+  },
+  "/guides/cursor-rules-vs-agents-md-test": {
+    "hash": "32fe349f91e652f5",
+    "lastmod": "2026-12-15"
+  },
+  "/research/meta-muse-usage-by-task": {
+    "hash": "fb42a81a9d9f777f",
+    "lastmod": "2026-12-15"
+  },
+  "/tests/ai-pushback-calibration": {
+    "hash": "f993627086a8177c",
+    "lastmod": "2026-12-15"
   }
 }

@@ -549,3 +549,9 @@ Yes. Pick by the behavior you want—short answers, brainstorming, editing, or t
 - [Interactive Quiz: Build a custom Soul.md in 90 seconds (Muse Quiz)](https://agent-tune.com/tests/muse-soul-quiz)
 - [Free browser tool: Edit and merge your Muse Soul.md](https://agent-tune.com/tools/muse-soul-md-editor)
 - [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
+
+## Try it yourself
+
+- [**Choose a Muse personality** Pick a reply, then reveal the rules behind it.](https://agent-tune.com/research/meta-muse-soul-md-comparison)
+
+- [**Restore lines in Soul.md** Compare two copies and choose what to keep.](https://agent-tune.com/tools/muse-soul-md-diff)

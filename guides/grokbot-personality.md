@@ -289,3 +289,7 @@ Yes. Open Share → Create template → Copy link. It shares the Bot's identity,
 - [Settings: How to change Grok's personality on X & grok.com](https://agent-tune.com/guides/grok-personality-settings)
 - [Model profile: Grok — 4.7 & 4.6 test results & profile](https://agent-tune.com/models/grok)
 - [Coding Agents: Give your coding agent a personality (AGENTS.md & CLAUDE.md)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+
+## Try it yourself
+
+- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)

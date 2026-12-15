@@ -1,0 +1,18 @@
+#muse-week [hidden], #muse-week p:empty{display:none!important}
+#muse-week label>input,#muse-week label>select{margin-top:6px}
+#muse-week .mw-work{border-top:1px solid var(--border);margin-top:20px;padding-top:20px;align-items:start}
+#muse-week .mw-work h3{margin:0 0 7px}
+#muse-week #mw-token-controls{margin-top:14px}
+#muse-week .mw-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:13px}
+#muse-week label.mw-freq{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;border-top:1px solid var(--border);padding:9px 0}
+#muse-week label.mw-freq small{display:block;font-size:13px;line-height:1.4;color:#53584e;font-weight:400}
+#muse-week label.mw-freq input{width:85px;min-width:0;flex-shrink:0;margin:0}
+#muse-week #mw-answer{margin-top:14px;padding:18px;overflow-wrap:anywhere}
+#muse-week #mw-range{font:400 29px/1.15 var(--font-serif);color:inherit}
+#muse-week #mw-answer p{font-size:15px;margin:6px 0 0;color:inherit}
+#muse-week #mw-rows{padding:0;list-style:none}
+#muse-week #mw-rows li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding:10px 0}
+#muse-week #mw-rows li span{min-width:0;overflow-wrap:anywhere}
+#muse-week #mw-feedback,#muse-week #mw-file-status{color:#773818;font-size:16px}
+#muse-week .mw-unit-label{font-size:14px}
+@media(max-width:480px){#muse-week .mw-work>.lab-box{padding:13px}#muse-week label.mw-freq{font-size:15px}#muse-week label.mw-freq input{width:74px}}

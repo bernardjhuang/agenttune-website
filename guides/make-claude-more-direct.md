@@ -147,3 +147,7 @@ Paste them into a Claude Project's instructions, a Claude Code output style (~/.
 - [Guide: Seven best Claude personality setups & settings](https://agent-tune.com/guides/claude-personality)
 - [Guide: Change Claude Code's personality](https://agent-tune.com/guides/claude-code-personality)
 - [Research: What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
+
+## Try it yourself
+
+- [**Check a word limit** Count a reply and compare it with five models.](https://agent-tune.com/tools/ai-word-limit-test)

@@ -222,3 +222,7 @@ Yes. Saved changes apply to new replies, including those in existing chats. Use 
 - [Tool: Free ChatGPT Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator)
 - [Settings: Choose a ChatGPT preset or speaking voice](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers)
 - [16 MBTI: ChatGPT custom instructions for all 16 MBTI types](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#jump-to-your-mbti-type)
+
+## Try it yourself
+
+- [**Adjust ChatGPT’s tone** Compare warmth, enthusiasm and a written rule.](https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions)

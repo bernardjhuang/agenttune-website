@@ -1,0 +1,16 @@
+#push-lab{scroll-margin-top:90px}
+#push-lab .lab-grid{margin:17px 0;align-items:start}
+#push-lab h3{margin:0 0 10px}
+#push-lab .lab-box h3 span{font:500 14px/1 var(--font-mono);color:var(--accent-text);margin-right:6px}
+#push-lab .push-question{white-space:pre-line;line-height:1.5;margin-bottom:16px}
+#push-lab .push-status{display:inline-block;margin-left:8px;font-size:14px}
+#push-lab details{margin-top:14px;border-top:1px solid #c9c3b8}
+#push-lab fieldset{margin-top:14px}
+#push-lab .push-options{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+#push-lab .push-options label{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;background:#fffdf7;border:1px solid #bab6a8;border-radius:6px;font-size:15px}
+#push-lab .push-options label:has(:checked){border-color:#1c4637;background:#e4eee8;color:#1c4637}
+#push-lab input[type=radio]{width:17px;height:17px;margin:0;flex-shrink:0}
+#push-next{border-top:1px solid #ffffff66;margin-top:16px;padding-top:16px}
+#push-lab .lab-result p{max-width:71ch}
+#push-comparison:not(:empty){display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+#push-lab .push-status:empty{display:none}

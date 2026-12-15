@@ -93,6 +93,10 @@ Huang, B. (2026). Which AI models write the most filler, and how to cut it. Agen
 [Study 27 of 33](https://agent-tune.com/research)
 [When Coding Agents Act vs. Ask First →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
+## Try it yourself
+
+- [**Find generic phrasing** Check a draft for patterns you might want to edit.](https://agent-tune.com/tools/ai-writing-cliche-checker)
+
 ## Agent Decision Contract (YAML)
 
 ```yaml

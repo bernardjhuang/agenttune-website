@@ -15,6 +15,126 @@
   "language": "en-US",
   "items": [
     {
+      "id": "https://agent-tune.com/guides/claude-voice-comparison",
+      "url": "https://agent-tune.com/guides/claude-voice-comparison",
+      "external_url": "https://agent-tune.com/guides/claude-voice-comparison.md",
+      "title": "Which Claude Voice Should I Choose? A Listening Test",
+      "summary": "Compare two Claude voices using a short listening test for walks, technical explanations or stories. Score clarity, pace and effort on your own device.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test",
+      "url": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test",
+      "external_url": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md",
+      "title": "Cursor Rules vs AGENTS.md — Which Files Get Picked Up?",
+      "summary": "Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions",
+      "url": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions",
+      "external_url": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md",
+      "title": "ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions",
+      "summary": "Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/grok-default-personality",
+      "url": "https://agent-tune.com/research/grok-default-personality",
+      "external_url": "https://agent-tune.com/research/grok-default-personality.md",
+      "title": "Grok’s Default Personality in 10 Real Writing Samples",
+      "summary": "Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/meta-muse-soul-md-comparison",
+      "url": "https://agent-tune.com/research/meta-muse-soul-md-comparison",
+      "external_url": "https://agent-tune.com/research/meta-muse-soul-md-comparison.md",
+      "title": "Which Meta Muse Soul.md Fits You? Compare Four Styles",
+      "summary": "Choose among anonymous example replies, reveal the Soul.md rules and compare four Muse templates against your starting file with a private 60-trial worksheet.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/meta-muse-usage-by-task",
+      "url": "https://agent-tune.com/research/meta-muse-usage-by-task",
+      "external_url": "https://agent-tune.com/research/meta-muse-usage-by-task.md",
+      "title": "Meta Muse Usage Calculator for Your Weekly Tasks",
+      "summary": "Log your own Meta Muse meter readings. Estimate a week of questions, editing and planning, then compare it with your plan’s allowance. No word-to-token guesses.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/tests/ai-pushback-calibration",
+      "url": "https://agent-tune.com/tests/ai-pushback-calibration",
+      "external_url": "https://agent-tune.com/tests/ai-pushback-calibration.md",
+      "title": "AI Sycophancy Test — Can Your Assistant Take a Correction?",
+      "summary": "Try two short math challenges in your AI assistant. See if it resists a wrong correction, accepts a valid one and changes after you edit the rule.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/tools/ai-word-limit-test",
+      "url": "https://agent-tune.com/tools/ai-word-limit-test",
+      "external_url": "https://agent-tune.com/tools/ai-word-limit-test.md",
+      "title": "AI Word Limit Test and Reply Counter for 5 Models",
+      "summary": "Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/tools/ai-writing-cliche-checker",
+      "url": "https://agent-tune.com/tools/ai-writing-cliche-checker",
+      "external_url": "https://agent-tune.com/tools/ai-writing-cliche-checker.md",
+      "title": "AI Writing Cliché Checker with Editing Examples",
+      "summary": "Find stock phrases, generic openings and repeated patterns in English writing. Try a sample rewrite and copy editing rules. Your draft stays in this tab.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/tools/muse-soul-md-diff",
+      "url": "https://agent-tune.com/tools/muse-soul-md-diff",
+      "external_url": "https://agent-tune.com/tools/muse-soul-md-diff.md",
+      "title": "Compare Meta Muse Soul.md Files & Restore Selected Lines",
+      "summary": "Compare a saved Meta Muse Soul.md with the copy in your app. Review changed instructions, restore individual lines and download a revised file locally.",
+      "date_published": "2026-12-15T12:00:00Z",
+      "date_modified": "2026-12-15T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "external_url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits.md",

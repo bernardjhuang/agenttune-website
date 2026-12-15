@@ -1,0 +1,14 @@
+.cr-demo .cr-options,.cr-demo .cr-frame{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
+.cr-demo .cr-options label,.cr-demo .cr-frame>*{min-width:0}
+.cr-demo .cr-list{display:grid;align-content:start;gap:5px}
+.cr-demo .cr-list button{display:flex;gap:4px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;min-height:52px;border:1px solid transparent;border-radius:6px;color:#29362e;background:#f5f1e8;padding:10px 12px;font:500 14px/1.4 var(--font-mono);overflow-wrap:anywhere;cursor:pointer}
+.cr-demo .cr-list button[aria-pressed=true],.cr-demo .cr-list button:hover{background:#f5e3d6;border-color:#b04420}
+.cr-demo .cr-flag{font:500 13px/1.35 var(--font-sans);color:#666259}
+.cr-demo .cr-flag[data-state=Listed]{color:#1f5746}
+.cr-demo .cr-flag[data-state=Disabled]{color:#9e3215}
+.cr-demo .cr-result #cr-name{display:block;font:500 15px/1.4 var(--font-mono);margin:20px 0 8px;padding:0;background:none;color:#f6dfb8;overflow-wrap:anywhere}
+.cr-demo #cr-count,.cr-demo #cr-token{color:#dae8df;font-size:14px}
+.cr-demo #cr-state{display:block;font:400 29px/1.12 var(--font-serif);letter-spacing:-.02em}
+.cr-demo .cr-result p{font:400 16px/1.47 var(--font-sans);margin:12px 0}
+@media(max-width:760px){.cr-demo .cr-options,.cr-demo .cr-frame{grid-template-columns:minmax(0,1fr);gap:12px}.cr-demo .cr-list button{min-height:44px;font-size:13px;padding:7px 10px}}
+@media(max-width:420px){.cr-demo .cr-list button{flex-direction:column;align-items:flex-start;gap:0}}

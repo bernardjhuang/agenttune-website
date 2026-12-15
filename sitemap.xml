@@ -2,6 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://agent-tune.com/research/meta-muse-soul-md-comparison</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tools/ai-word-limit-test</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/grok-default-personality</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/guides/claude-voice-comparison</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tools/muse-soul-md-diff</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tools/ai-writing-cliche-checker</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/guides/cursor-rules-vs-agents-md-test</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/research/meta-muse-usage-by-task</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://agent-tune.com/tests/ai-pushback-calibration</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
     <loc>https://agent-tune.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -26,7 +96,7 @@
     <loc>https://agent-tune.com/agents</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
 
   <url>

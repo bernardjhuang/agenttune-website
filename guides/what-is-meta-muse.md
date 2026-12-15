@@ -99,3 +99,7 @@ Edit Soul.md under Assistant icon → Identity → Soul (keep a backup first), a
 - [Guide: Give Meta Muse a character: the Soul.md guide](https://agent-tune.com/guides/muse-personality)
 - [Guide: Twenty Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Guide: Muse vs ChatGPT vs Claude: where the personality lives](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality)
+
+## Try it yourself
+
+- [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)

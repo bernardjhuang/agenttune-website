@@ -94,3 +94,7 @@ Low Agreeableness (Big Five), DISC Dominance (D), Enneagram Type 8, and ENTP / I
 - [Pushback Quiz: Standalone AI Pushback & Conflict Style Quiz (1 min)](https://agent-tune.com/tests/pushback-conflict-style)
 - [Benchmark Study: Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 - [Claude: How to make Claude more direct (3 editable prompts)](https://agent-tune.com/guides/make-claude-more-direct)
+
+## Try it yourself
+
+- [**Test when AI should agree** Try one true correction and one false one.](https://agent-tune.com/tests/ai-pushback-calibration)

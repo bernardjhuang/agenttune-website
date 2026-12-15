@@ -102,7 +102,9 @@
       removeBanner();
     });
 
-    document.body.appendChild(el);
+    const slot = document.getElementById("lab-consent");
+    if (slot) el.setAttribute("role", "region");
+    (slot || document.body).appendChild(el);
   }
 
   function injectStyle() {

@@ -4,7 +4,7 @@
   const observed = new WeakSet(), widths = new WeakMap();
   let pending = false;
   function resize(editor) {
-    if (!editor || editor.tagName !== 'TEXTAREA' || ['quick-draft','count-text'].includes(editor.id) || !editor.getBoundingClientRect().width) return;
+    if (!editor || editor.tagName !== 'TEXTAREA' || editor.closest?.('.lab-page') || ['quick-draft','count-text'].includes(editor.id) || !editor.getBoundingClientRect().width) return;
     const style = getComputedStyle(editor);
     const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
     editor.style.height = 'auto';
@@ -166,14 +166,18 @@
  }
  const form=document.querySelector('[data-resource-filter]');
  if(form){
-  const library=form.dataset.resourceFilter==='library',cards=Array.from(document.querySelectorAll(library?'.type-card':'.hub-article-card'));
+  const library=form.dataset.resourceFilter==='library',cards=Array.from(document.querySelectorAll(library?'.type-card':'.hub-article-card, .lab-links a'));
   const q=form.querySelector('input'), app=form.querySelector('#resource-app'),kind=form.querySelector('#resource-kind');
   function update(){
    let n=0;const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
    cards.forEach(card=>{const href=card.getAttribute('href'),text=(card.textContent+' '+href.replace(/[-/]/g,' ')).toLowerCase();
     const appMatch=!app.value || (library?(app.value==='styles'?!href.startsWith('/library/roles/'):href.includes('/'+app.value+'/')):app.value==='coding'?/code|cursor|copilot|cli|agents.md/.test(text):app.value==='claude'?/claude|opus|fable/.test(text):app.value==='chatgpt'?/chatgpt|gpt|astra|sol/.test(text):text.includes(app.value));
-    const kinds={template:/template|prompt/.test(text),developer:/developer|react|typescript|integration|scor|reproduc/.test(text),research:href.startsWith('/research/'),protocol:/test kit|protocol|persistence test/.test(text),setup:/setup|install|instructions|personality|tuning/.test(text)&&!href.startsWith('/research/')};
+    const kinds={template:/template|prompt/.test(text),developer:/developer|react|typescript|integration|scor|reproduc/.test(text),research:href.startsWith('/research/'),protocol:!!card.closest('.lab-links')||/test kit|protocol|persistence test/.test(text),setup:/setup|install|instructions|personality|tuning/.test(text)&&!href.startsWith('/research/')};
     card.hidden=!(words.every(w=>text.includes(w))&&appMatch&&(!kind?.value||kinds[kind.value]));if(!card.hidden)n++;
+    if(card.closest('.lab-links'))card.parentElement.hidden=card.hidden;
+   });
+   if(!library)document.querySelectorAll('.lab-links').forEach(group=>{
+    group.hidden=!group.querySelector('a:not([hidden])');
    });
    form.querySelector('[data-filter-status]').textContent=n+' '+(library?(n===1?'template':'templates'):(n===1?'resource':'resources'))+' found'+(n?'':'. Try a broader term or clear the filters.');
    if(library)document.querySelectorAll('.type-strip').forEach(s=>s.hidden=!Array.from(s.querySelectorAll('.type-card')).some(c=>!c.hidden));
@@ -509,7 +513,7 @@
  let dynamicRoutes=null;
  function loadDynamicRoutes(){
   if(dynamicRoutes)return Promise.resolve(dynamicRoutes);
-  const kindLabel={role:'Role',model:'Model',research:'Study',guide:'Guide'};
+  const kindLabel={lab:'Lab',role:'Role',model:'Model',research:'Study',guide:'Guide'};
   return Promise.all([
    fetch('/resources/catalog.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]})),
    fetch('/library/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{tunings:[]}).catch(()=>({tunings:[]}))

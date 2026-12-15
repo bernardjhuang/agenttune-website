@@ -21,6 +21,7 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 | Guides and directories | Page text, links and tables | [Muse setup](https://agent-tune.com/guides/muse-personality.md) |
 | Templates | YAML front matter followed by editable rules | [Code reviewer](https://agent-tune.com/library/roles/code-reviewer.md) |
 | Model profiles | Scores and a fenced YAML block with the model version and data URL | [Claude Opus](https://agent-tune.com/models/claude-opus.md) |
+| Interactive pages | For the 10 entries with `kind=lab`, check `scope` and `sources`. Reader tests provide instructions. Only archived data or recorded observations support measured results. | [Word limits](https://agent-tune.com/tools/ai-word-limit-test.md) |
 | Studies | Article text and sources. Studies with a JSON brief also include fenced YAML. | [Rule count experiment](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) |
 
 [Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 20 of the 33 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).

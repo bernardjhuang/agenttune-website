@@ -69,3 +69,7 @@ Keep project CLAUDE.md files concise—well under 200 lines works best. Claude C
 ### Does this generator upload my repository setup?
 
 No. Everything runs locally inside your browser tab with no API calls, accounts, or server storage.
+
+## Try it yourself
+
+- [**Check Cursor rules and AGENTS.md** See which files the terminal finds in a sample project.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)

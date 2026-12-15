@@ -1,0 +1,248 @@
+{
+  "title": "Cursor rule discovery in Grok Build Terminal",
+  "collected": "2026-12-15",
+  "platform": "macOS arm64",
+  "client": "Grok Build TUI 2.0.21 (87734434fd21, public 1.0.112), unified",
+  "binary_sha256": "c4f9068969649f2b16253efd237348d93f34dd06d4f423422e756f149a8662e9",
+  "source": "https://x.ai/cli/unified/agent-host-2.0.21-macos-aarch64",
+  "fixture": "https://agent-tune.com/resources/labs/cursor-rule-fixture.zip",
+  "fixture_sha256": "de5479990b10c90419ae586dee7f59117832dd220924fbe9da71801ea64ca177",
+  "method": "Local git init in fruit-check. Fresh isolated HOME and GROK_HOME per run and condition. Initial folder state or trusted test folder. Cursor rules at default or GROK_CURSOR_RULES_ENABLED=false. Ran grok inspect --json. Only project instruction paths and disabled flags retained, relative to the root. Agents.md case normalized to match archive.",
+  "limitations": "Configuration discovery only. No model requested, generated reply scored or graphical client tested. A discovered file may supply just metadata.",
+  "observations": [
+    {
+      "run": 1,
+      "cwd": ".",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 1,
+      "cwd": "recipes",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 1,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 1,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 1,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    },
+    {
+      "run": 1,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    },
+    {
+      "run": 2,
+      "cwd": ".",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 2,
+      "cwd": "recipes",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 2,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 2,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 2,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    },
+    {
+      "run": 2,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    },
+    {
+      "run": 3,
+      "cwd": ".",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 3,
+      "cwd": "recipes",
+      "trusted": false,
+      "cursor_compat": true,
+      "listed": [],
+      "disabled": []
+    },
+    {
+      "run": 3,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 3,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": true,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": []
+    },
+    {
+      "run": 3,
+      "cwd": ".",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    },
+    {
+      "run": 3,
+      "cwd": "recipes",
+      "trusted": true,
+      "cursor_compat": false,
+      "listed": [
+        "AGENTS.md",
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc",
+        "recipes/AGENTS.md"
+      ],
+      "disabled": [
+        ".cursor/rules/recipe.mdc",
+        ".cursor/rules/terminal.md",
+        ".cursor/rules/window.mdc"
+      ]
+    }
+  ]
+}

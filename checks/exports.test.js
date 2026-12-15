@@ -113,7 +113,7 @@ test('inline scripts and structured data parse; every integration and quiz loads
       assert.ok(fs.existsSync(path.join(ROOT,src)), 'Missing script: ' + src);
     }
     for (const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (m[1].includes('application/ld+json')) JSON.parse(m[2]);
+      if (m[1].includes('application/ld+json') || m[1].includes('application/json')) JSON.parse(m[2]);
       else if (m[2].trim()) new vm.Script(m[2],{filename:file});
     }
     assert.doesNotMatch(html,/googletagmanager\.com\/gtag|gtag\(["']config/);

@@ -225,6 +225,7 @@ function ogRelForHtml(relFile) {
 // Kicker and deck are written for small link previews. The headline comes from
 // the page unless it needs a shorter version to fit at social-card size.
 const featured = {
+  ...Object.fromEntries(require('./lab-registry').map(e=>[e.key+'.html',['Interactive  /  '+String(e.number).padStart(2,'0'),e.summary,e.label]])),
   "guides/ai-custom-instructions-character-limits.html": ["ChatGPT  /  Codex", "Count characters and UTF-8 bytes against the limit for your app.", "Will your custom instructions fit?"],
   "guides/gemini-live-voices-personal-intelligence.html": ["Gemini Live  /  Voice", "Preview a voice on Android or iPhone and find the settings for spoken replies.", "Change Gemini Live’s voice"],
   "guides/muse-vs-chatgpt-vs-claude-personality.html": ["Comparison  /  Saved instructions", "Find each setting and try the same planning question in a fresh chat.", "Meta Muse vs. ChatGPT vs. Claude"],
