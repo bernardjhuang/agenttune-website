@@ -88,3 +88,10 @@
 /* Leave the work area unobstructed while visitors decide about analytics. */
 #lab-consent #at-consent {position:static;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;padding:12px 0;max-width:none;border:none;box-shadow:none;margin:14px auto 0}
 #lab-consent #at-consent p {margin:0}
+/* Use the longest word in each column when distributing narrow table widths. */
+.lab-page .lab-table :is(td,th){overflow-wrap:normal}
+@media(max-width:380px){
+ .lab-page .lab-table :is(td,th){font-size:14px;padding:9px 5px}
+ .lab-page .lab-table :is(td,th):first-child{padding-left:1px}
+ .lab-page .lab-table :is(td,th):last-child{padding-right:1px}
+}
