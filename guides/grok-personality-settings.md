@@ -150,3 +150,7 @@ In its September 2026 self-report, Grok 4.6 scored 4.06 on a 1-to-7 avoidance sc
 - [Guide: How to give a Grok Bot a personality](https://agent-tune.com/guides/grokbot-personality)
 - [Model profile: Grok — 4.7, 4.6 & 4.3 data & analysis](https://agent-tune.com/models/grok)
 - [Guide: How to make AI push back and stop agreeing with you](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
+
+## Try it yourself
+
+- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)

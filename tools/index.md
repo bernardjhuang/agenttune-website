@@ -26,6 +26,14 @@ Compare replies
 
 Pick the better answer, then see the exact instruction and the scores.
 
+## Check a draft or compare files
+
+- [**Check a word limit** Count a reply and compare it with five models.](https://agent-tune.com/tools/ai-word-limit-test)
+
+- [**Restore lines in Soul.md** Compare two copies and choose what to keep.](https://agent-tune.com/tools/muse-soul-md-diff)
+
+- [**Find generic phrasing** Check a draft for patterns you might want to edit.](https://agent-tune.com/tools/ai-writing-cliche-checker)
+
 ## Set up a project or update Muse
 
 Set up a codebase

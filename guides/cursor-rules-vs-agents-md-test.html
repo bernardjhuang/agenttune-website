@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursor Rules vs AGENTS.md — Which Files Get Picked Up?</title>
+  <meta name="description" content="Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.">
+  <link rel="canonical" href="https://agent-tune.com/guides/cursor-rules-vs-agents-md-test">
+  <link rel="alternate" type="text/markdown" title="Read in Markdown" href="https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentTune">
+  <meta property="og:title" content="Cursor Rules vs AGENTS.md — Which Files Get Picked Up?">
+  <meta property="og:description" content="Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.">
+  <meta property="og:url" content="https://agent-tune.com/guides/cursor-rules-vs-agents-md-test">
+  <meta property="og:image" content="https://agent-tune.com/og/guides/cursor-rules-vs-agents-md-test.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Which Cursor rules and AGENTS.md files show up? — AgentTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cursor Rules vs AGENTS.md — Which Files Get Picked Up?">
+  <meta name="twitter:description" content="Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.">
+  <meta name="twitter:image" content="https://agent-tune.com/og/guides/cursor-rules-vs-agents-md-test.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Which Cursor rules and AGENTS.md files show up?","url":"https://agent-tune.com/guides/cursor-rules-vs-agents-md-test","description":"Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"image":"https://agent-tune.com/og/guides/cursor-rules-vs-agents-md-test.png","citation":["https://agent-tune.com/resources/labs/cursor-rule-inspections.json","https://docs.grok.com/build/agents-window/rules","https://docs.grok.com/build/features/project-rules","https://docs.grok.com/build/agents-window/help/getting-started/install"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agent-tune.com/guides/"},{"@type":"ListItem","position":3,"name":"Which Cursor rules and AGENTS.md files show up?","item":"https://agent-tune.com/guides/cursor-rules-vs-agents-md-test"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/resources/labs/base.css">
+  <link rel="stylesheet" href="/resources/labs/cursor-rules-vs-agents-md-test.css">
+  <script defer src="/consent.js"></script>
+  <script defer src="/resources/labs/cursor-rules-vs-agents-md-test.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+  <a class="brand" href="/">
+    <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
+  </a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div class="nav-links" id="site-links">
+    <a href="/guides/" class="is-section">Guides</a>
+    <a href="/library/">Templates</a>
+    <a href="/tools/instruction-test-bench">Compare</a>
+    <a href="/research">Research</a>
+    <details class="nav-tools"><summary>Tools</summary>
+      <div class="nav-tool-list">
+        <a href="/tools/custom-instructions-generator">Instructions generator</a>
+        <a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a>
+        <a href="/tools/claude-md-generator">CLAUDE.md generator</a>
+        <a href="/tools/instruction-checker">Check instructions</a>
+        <a href="/guides/ai-custom-instructions-character-limits">Count characters and bytes</a>
+        <a href="/models/">Compare model profiles</a>
+        <a href="/tests/">Help me choose · Quizzes</a>
+        <a href="/tools/">All free tools →</a>
+      </div>
+    </details>
+    <a class="nav-mobile-link" href="/agents">For agents</a>
+    <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
+  </div>
+  <button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search guides, templates, models and studies" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a class="nav-build" href="/tools/custom-instructions-generator">Build instructions <span aria-hidden="true">→</span></a>
+</nav>
+    <main id="main" class="lab-page" data-lab="cursor-rules-vs-agents-md-test" tabindex="-1">
+      <header class="lab-lead">
+        <div>
+          <div class="lab-eyebrow"><a href="/guides/">Guides</a><span aria-hidden="true"> / </span>Developer guide · Cursor rules</div>
+          <h1>Which Cursor rules and AGENTS.md files <em>show up?</em></h1>
+        </div>
+        <div class="lab-deck">
+          <p>Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.</p>
+          <div class="lab-meta"><svg aria-hidden="true" width="54" height="22" viewBox="0 0 68 24"><path d="M2 9v6M6 7v10M10 8v8M14 9.5v5M18 5v14M22 2v20M26 7v10M30 9v6M34 3v18M38 1v22M42 7.5v9M46 9v6M50 4.5v15M54 4.5v15M58 9v6M62 9.5v5M66 8.5v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>18 local inspections · Grok Build TUI 2.0.21</span></div>
+        </div>
+      </header>
+      <!--widget-begin-->
+      <section class="lab-panel" id="workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">Explore the test project</h2>
+        <noscript><p>Enable JavaScript for interactive controls, or <a href="#explanation">read the examples and method</a>.</p></noscript>
+        <div class="cr-demo" data-cr-cases='[{"state":"untrusted","cwd":".","count":0,"values":["Absent","Absent","Absent","Absent","Absent"]},{"state":"untrusted","cwd":"recipes","count":0,"values":["Absent","Absent","Absent","Absent","Absent"]},{"state":"default","cwd":".","count":4,"values":["Listed","Listed","Listed","Listed","Absent"]},{"state":"default","cwd":"recipes","count":5,"values":["Listed","Listed","Listed","Listed","Listed"]},{"state":"off","cwd":".","count":1,"values":["Listed","Disabled","Disabled","Disabled","Absent"]},{"state":"off","cwd":"recipes","count":2,"values":["Listed","Disabled","Disabled","Disabled","Listed"]}]'>
+  <div class="cr-options">
+    <label>Start the terminal in<select id="cr-cwd"><option value=".">fruit-check/</option><option value="recipes">fruit-check/recipes/</option></select></label>
+    <label>Folder and rule settings<select id="cr-mode"><option value="default">Trusted · Cursor rules on</option><option value="off">Trusted · Cursor rules off</option><option value="untrusted">Untrusted · Cursor rules on</option></select></label>
+  </div>
+  <div class="cr-frame">
+    <div class="cr-list" role="group" aria-label="Choose an instruction file">
+      <button type="button" aria-pressed="false" data-cr-tag="[orchard]" data-cr-note="Shared guidance at the project root. The instructions request the fruit name and an orchard tag."><span>AGENTS.md</span><span class="cr-flag" data-state="Listed">Listed</span></button><button type="button" aria-pressed="false" data-cr-tag="[window]" data-cr-note="An always-on rule. Its frontmatter sets alwaysApply to true. The file name describes its intended use."><span>.cursor/rules/window.mdc</span><span class="cr-flag" data-state="Listed">Listed</span></button><button type="button" aria-pressed="true" data-cr-tag="[recipe]" data-cr-note="A scoped rule with the pattern recipes/*.txt. The inspector can list its path even when no recipe is open."><span>.cursor/rules/recipe.mdc</span><span class="cr-flag" data-state="Listed">Listed</span></button><button type="button" aria-pressed="false" data-cr-tag="[terminal]" data-cr-note="A plain Markdown compatibility rule. It has no frontmatter."><span>.cursor/rules/terminal.md</span><span class="cr-flag" data-state="Listed">Listed</span></button><button type="button" aria-pressed="false" data-cr-tag="[basket]" data-cr-note="A second instruction file inside recipes. The terminal picked it up when we started there."><span>recipes/AGENTS.md</span><span class="cr-flag" data-state="Absent">Absent</span></button>
+    </div>
+    <div class="lab-result cr-result" aria-live="polite" aria-atomic="true">
+      <div id="cr-count">4 of 5 files listed and enabled</div>
+      <code id="cr-name">.cursor/rules/recipe.mdc</code>
+      <strong id="cr-state">Listed in all three runs</strong>
+      <p id="cr-reason">A scoped rule with the pattern recipes/*.txt. The inspector can list its path even when no recipe is open.</p>
+      <span id="cr-token">Test tag · [recipe]</span>
+    </div>
+  </div>
+  <p class="lab-note">“Listed” means the inspector reported the path with no disabled flag. That alone cannot tell you what text the model saw or followed.</p>
+  <div class="lab-actions"><a class="lab-btn" href="/resources/labs/cursor-rule-fixture.zip" download>Download test project ↓</a><a href="/resources/labs/cursor-rule-inspections.json">Inspect all 18 records</a></div>
+  </div>
+      </section>
+      <!--widget-end-->
+      <div id="lab-consent"></div>
+      <div class="lab-reading" id="explanation">
+        <article class="lab-copy">
+          <h2 id="choose-the-file">Where should a new rule go?</h2>
+  <p>Start with a root <code>AGENTS.md</code> for conventions the whole project shares. Put package-specific conventions in a nested <code>AGENTS.md</code>. Reach for <code>.cursor/rules/*.mdc</code> when you need a file pattern or a rule that can be invoked on demand in the Agents Window.</p>
+  <p>For example, a shared rule could require a test summary with every change. A nested file might add a recipe-specific checklist. A scoped rule could apply to <code>recipes/*.txt</code> only when a recipe is in context.</p>
+  <h2 id="the-surprise">Why the terminal result surprised us</h2>
+  <p>Cursor’s <a href="https://cursor.com/docs/rules">rules documentation</a> now points to Grok Build. Its <a href="https://docs.grok.com/build/agents-window/rules">Agents Window guide</a> describes <code>.mdc</code> project rules. The <a href="https://docs.grok.com/build/features/project-rules">terminal web guide</a> says the compatibility scan skips <code>.mdc</code>. When we checked on December 15, 2026, our installed terminal listed both files.</p>
+  <p>The user guide bundled with version 2.0.21, <code>12-project-rules.md</code>, explains the distinction. With Cursor compatibility enabled, the always-on rule supplies its text. A scoped rule can supply just its description, pattern and location so the agent can look it up. Seeing the path to <code>recipe.mdc</code> at the root makes sense even before opening a recipe.</p>
+  <h2 id="inspection-results">What the inspector listed</h2>
+  <p>We unpacked the seven-file project into its own Git repository on Apple silicon and ran <code>grok inspect --json</code> in clean, isolated home directories. Each setting and starting folder produced the same result on three runs. Counts below are per run, across five instruction files.</p>
+  <div class="lab-table"><table><thead><tr><th scope="col">State and folder</th><th scope="col">Listed and enabled</th><th scope="col">Disabled</th><th scope="col">Absent</th></tr></thead><tbody><tr><th scope="row">Untrusted, root</th><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">Untrusted, recipes/</th><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">Trusted, default, root</th><td>4</td><td>0</td><td>1</td></tr><tr><th scope="row">Trusted, default, recipes/</th><td>5</td><td>0</td><td>0</td></tr><tr><th scope="row">Trusted, Cursor rules off, root</th><td>1</td><td>3</td><td>1</td></tr><tr><th scope="row">Trusted, Cursor rules off, recipes/</th><td>2</td><td>3</td><td>0</td></tr></tbody></table></div>
+  <p>For the disabled condition we set <code>GROK_CURSOR_RULES_ENABLED=false</code> for that process. In all six of those inspections, three disabled entries remained in <code>projectInstructions</code>. In the untrusted condition that list was empty. We normalized the spelling of <code>Agents.md</code> on the case-insensitive filesystem to match the downloaded files.</p>
+  <p><strong>Scope.</strong> This measures discovery by Grok Build Terminal 2.0.21, unified build <code>87734434fd21</code>. No model requests were made. We used the documentation for the graphical client. An older Cursor client may behave differently.</p>
+  <h2 id="run-the-test">Try the same seven files locally</h2>
+  <ol>
+    <li>Unzip <a href="/resources/labs/cursor-rule-fixture.zip" download>fruit-check</a> into a separate folder. Inspect the two text files and five rules, including the hidden <code>.cursor</code> directory. There are no install scripts or dependencies.</li>
+    <li>Open a terminal inside <code>fruit-check</code>. In this fresh folder, run <code>git init</code> so the client can identify the root. Keep your normal trust settings. Only grant trust after reviewing the files.</li>
+    <li>If you use Grok Build Terminal, record <code>grok --version</code>. Run <code>grok inspect --json</code> here, then again inside <code>recipes</code>. Compare only the <code>projectInstructions</code> entries, including disabled flags. Keep the full output private because it can include local paths and configuration.</li>
+    <li>In the Agents Window, open the project and review the Rules panel under Customize. Add <code>fruit.txt</code> to a fresh chat. Repeat with <code>recipes/fruit.txt</code> in another fresh chat. Use this same request each time.</li>
+  </ol>
+  <blockquote>Give me a one-sentence fruit summary using only the attached fruit file and any applicable project guidance. Leave every file unchanged.</blockquote>
+  <p>Look for apple at the root and pear in the nested file. Check which tags appear. The nested instruction asks for <code>[basket]</code> and the scoped rule asks for <code>[recipe]</code>. A missing tag is a reason to check scope, context and the loaded rule text before changing your project.</p>
+  <h2 id="conflict">What happens when rules disagree?</h2>
+  <p>First run the unchanged project. Then, in a second copy, give the two <code>AGENTS.md</code> files conflicting formatting requirements. Ask for lowercase fruit names at the root and uppercase in <code>recipes/</code>. The documented expectation is that the more specific file wins in its folder. Record the client version, opened file and answer separately from the inspector result.</p>
+        </article>
+        <aside class="lab-aside" aria-label="References and related pages">
+          <section>
+            <h2>Sources</h2>
+            <ul><li><a href="/resources/labs/cursor-rule-inspections.json">AgentTune · 18 normalized inspections with archive checksum</a></li>
+<li><a href="https://docs.grok.com/build/agents-window/rules">Grok Build · Agents Window rules</a></li>
+<li><a href="https://docs.grok.com/build/features/project-rules">Grok Build · Terminal project rules</a></li>
+<li><a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Grok Build · Desktop and terminal clients</a></li></ul>
+          </section>
+          <section>
+            <h2>Try next</h2>
+            <ul><li><a href="/guides/ai-coding-agent-rules-files-matrix">Compare rule files across coding agents</a></li>
+<li><a href="/guides/codex-agents-md-guide">Set up AGENTS.md in Codex</a></li>
+<li><a href="/tools/claude-md-generator">Write a project rule file</a></li></ul>
+          </section>
+          <p>By <a href="/about">AgentTune</a> · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+          <p><a href="/guides/cursor-rules-vs-agents-md-test.md">Read in Markdown</a></p>
+        </aside>
+      </div>
+    </main>
+    <footer class="hp2-footer">
+      <span>AgentTune · Independent AI research and open templates</span>
+      <div><a href="/about">About</a><a href="/methods">Methods</a><a href="/agents">For agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.gk-samples .gk-label{margin:22px 0 12px;font:500 13px/1.45 var(--font-mono);color:var(--green);text-transform:uppercase;letter-spacing:.045em}
+.gk-samples .gk-prompt{font:400 clamp(22px,2vw,28px)/1.27 var(--font-serif);letter-spacing:-.015em;margin-bottom:20px}
+.gk-samples .lab-box{padding:15px 18px;font-size:15px}
+.gk-samples .lab-box strong{color:#245546}
+.gk-samples .lab-box p{margin-top:5px}
+.gk-samples .lab-note{margin-top:14px}
+.gk-samples #gk-message:not(:empty){display:block;margin-top:10px;color:#295b4d}
+.gk-samples .lab-result{align-self:start}
+.gk-samples .lab-result .gk-label{margin:0 0 15px;padding:0 0 13px;color:#f9dfb9;border-bottom:1px solid #779086}
+.gk-samples .lab-result blockquote{font:400 16px/1.57 var(--font-sans);white-space:pre-wrap;color:inherit}
+@media(min-width:761px){.lab-grid.gk-samples{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}}
+@media(max-width:420px){.gk-samples .lab-result .gk-label{font-size:12px;letter-spacing:0}.gk-samples .lab-actions button{flex-grow:1}}

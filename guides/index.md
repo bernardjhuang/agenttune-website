@@ -10,6 +10,12 @@ Choose an app for setup steps, or find a specific task below.
 
 [Change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices) · [Get Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) · [Check a limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
 
+## Test a setting
+
+- [**Choose a Claude voice** Compare pace, clarity and listening comfort.](https://agent-tune.com/guides/claude-voice-comparison)
+
+- [**Check which rules load** Try an example project with two kinds of rules.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)
+
 ## Common tasks
 
 [Start here · How to give your AI a personality: 6 copy-paste prompts. · Six tested rule blocks, settings paths for every app, and a live 6-slider tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)

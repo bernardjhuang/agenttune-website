@@ -29,17 +29,18 @@ test('the research hub includes the archived figures without browser JavaScript 
   }
 });
 
-test('every published research page includes accessible, finite inline SVG charts with unique IDs', () => {
+test('every published study and the research hub include accessible, finite inline SVG charts with unique IDs', () => {
   const researchDir = path.join(__dirname, '../research');
   const pages = [
     path.join(__dirname, '../research.html'),
     ...fs.readdirSync(researchDir).filter((f) => f.endsWith('.html')).map((f) => path.join(researchDir, f))
   ];
-  assert.ok(pages.length >= 16);
+  const activities = new Set(require('../tools/lab-registry').filter(e => e.section === 'research').map(e => e.slug + '.html'));
+  assert.equal(pages.length - activities.size, require('../tools/site-facts.json').counts.studies + 1);
   for (const file of pages) {
     const pageHtml = fs.readFileSync(file, 'utf8');
     const svgs = [...pageHtml.matchAll(/<svg class="research-chart"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
-    assert.ok(svgs.length >= 1, `${path.relative(path.join(__dirname, '..'), file)} should include at least 1 SVG chart`);
+    if (!activities.has(path.basename(file))) assert.ok(svgs.length >= 1, `${path.relative(path.join(__dirname, '..'), file)} should include at least 1 SVG chart`);
     const ids = [...pageHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, `Duplicate element IDs in ${path.basename(file)}`);
     for (const svg of svgs) {

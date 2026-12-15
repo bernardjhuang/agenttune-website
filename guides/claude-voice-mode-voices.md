@@ -73,3 +73,7 @@ No. You can switch the speaking voice without choosing a different model.
 - [Pillar guide: Change Claude's personality: Settings & 7 prompts](https://agent-tune.com/guides/claude-personality)
 - [Comparison: ChatGPT Voice Mode: all 9 voices & tone](https://agent-tune.com/guides/chatgpt-personality-settings)
 - [Comparison: Change Gemini Live voices on Android and iPhone](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence)
+
+## Try it yourself
+
+- [**Choose a Claude voice** Compare pace, clarity and listening comfort.](https://agent-tune.com/guides/claude-voice-comparison)

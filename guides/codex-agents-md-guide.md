@@ -153,3 +153,7 @@ Codex loads AGENTS.md once at session startup—start a fresh session after edit
 - [Generator: Interactive CLAUDE.md & AGENTS.md Coding Rules Builder](https://agent-tune.com/tools/claude-md-generator)
 - [Guide: All 7 coding agent rules files compared (CLAUDE.md, Cursor, Copilot)](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
 - [Guide: How to give GPT-6 Astra a personality](https://agent-tune.com/guides/astra-personality)
+
+## Try it yourself
+
+- [**Check which rules load** Try an example project with two kinds of rules.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)

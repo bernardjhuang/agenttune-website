@@ -1531,6 +1531,7 @@ function gitLastmod(relPath) {
 
 // Non-library pages in the sitemap: route → source file + crawl hints.
 const STATIC_PAGES = [
+  ...require('./lab-registry').map(({key})=>({route:'/'+key,file:key+'.html',changefreq:'monthly',priority:'0.8'})),
   { route: "/about", file: "about.html", changefreq: "monthly", priority: "0.8" },
   { route: "/about/bernard-huang", file: "about/bernard-huang.html", changefreq: "monthly", priority: "0.7" },
   { route: "/methods", file: "methods.html", changefreq: "monthly", priority: "0.8" },

@@ -279,3 +279,7 @@ Huang, B. (2026). Grok personality: test results and how they've changed. AgentT
 [← All Model Profiles](https://agent-tune.com/models/)
 [All Models](https://agent-tune.com/models/)
 [Research Studies →](https://agent-tune.com/research)
+
+## Try it yourself
+
+- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)

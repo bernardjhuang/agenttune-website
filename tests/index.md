@@ -42,6 +42,10 @@ Part 2 · Six Open Personality Questionnaires (Live AI Comparison)
 
 [Relationships · 5 min · Attachment tuning · Check-in & tone · 4 templates · Calibrates check-in frequency, autonomy boundaries, and critique cushioning. 36 items (ECR-R) on 1–7 anxiety & avoidance axes. · Take the Attachment test →](https://agent-tune.com/tests/attachment)
 
+## Test an assistant
+
+- [**Test when AI should agree** Try one true correction and one false one.](https://agent-tune.com/tests/ai-pushback-calibration)
+
 Compare Against AI Models
 
 ## See how your answers compare against 25 AI models.

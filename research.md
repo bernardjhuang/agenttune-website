@@ -16,6 +16,16 @@ Start with a question
 [Which prompt makes replies shorter?Compare five approaches across four models.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 [What gets lost in a long list of rules?Find out which formatting checks failed.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
+## Run your own comparison
+
+- [**Choose a Muse personality** Pick a reply, then reveal the rules behind it.](https://agent-tune.com/research/meta-muse-soul-md-comparison)
+
+- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)
+
+- [**Adjust ChatGPT’s tone** Compare warmth, enthusiasm and a written rule.](https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions)
+
+- [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)
+
 Study archive
 
 ## Browse all 33 studies

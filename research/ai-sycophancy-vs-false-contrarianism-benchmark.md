@@ -95,6 +95,10 @@ Huang, B. (2026). Can you stop an AI agreeing with everything without making it 
 [Study 30 of 33](https://agent-tune.com/research)
 [When AI Forgets Your Rules Mid-Chat →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
+## Try it yourself
+
+- [**Test when AI should agree** Try one true correction and one false one.](https://agent-tune.com/tests/ai-pushback-calibration)
+
 ## Agent Decision Contract (YAML)
 
 ```yaml

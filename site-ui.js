@@ -4,7 +4,7 @@
   const observed = new WeakSet(), widths = new WeakMap();
   let pending = false;
   function resize(editor) {
-    if (!editor || editor.tagName !== 'TEXTAREA' || ['quick-draft','count-text'].includes(editor.id) || !editor.getBoundingClientRect().width) return;
+    if (!editor || editor.tagName !== 'TEXTAREA' || editor.closest?.('.lab-page') || ['quick-draft','count-text'].includes(editor.id) || !editor.getBoundingClientRect().width) return;
     const style = getComputedStyle(editor);
     const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
     editor.style.height = 'auto';
@@ -509,7 +509,7 @@
  let dynamicRoutes=null;
  function loadDynamicRoutes(){
   if(dynamicRoutes)return Promise.resolve(dynamicRoutes);
-  const kindLabel={role:'Role',model:'Model',research:'Study',guide:'Guide'};
+  const kindLabel={lab:'Lab',role:'Role',model:'Model',research:'Study',guide:'Guide'};
   return Promise.all([
    fetch('/resources/catalog.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]})),
    fetch('/library/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{tunings:[]}).catch(()=>({tunings:[]}))

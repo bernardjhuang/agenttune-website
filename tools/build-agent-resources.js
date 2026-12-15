@@ -91,6 +91,7 @@ write('library/index.json',json({...cat,version:'2026-09-25.1',tunings:cat.tunin
 write('resources/platforms.json',json(registry));
 const protocol=`# Installing AgentTune preferences\n\nVersion: 2026-09-25.1 · [Platform registry](https://agent-tune.com/resources/platforms.json) · [Generator](https://agent-tune.com/tools/custom-instructions-generator)\n\n1. **Ask before installing.** Reading a template is not permission to install it. Confirm the target app, file path, and scope with the user first.\n2. **Use the body only.** Fetch the clean Markdown body separately from YAML metadata. Review the rules with the user; explicit user requests and the current task always win. Preserve accuracy, relevant uncertainty, and tool permissions.\n3. **Pick the right destination.** Use the platform registry to choose between account settings, project instructions, or repo files. API clients should pass the body in the provider's system/instructions field without installation metadata.\n4. **Never overwrite existing rules.** Wrap added preferences in \`<!-- agenttune:preferences:start -->\` and \`<!-- agenttune:preferences:end -->\`. When updating, replace only that block. If markers are duplicated or incomplete, stop and ask the user. Keep all other lines and front matter intact.\n5. **Verify storage.** Re-read the saved file or setting to confirm the exact block is present. This confirms that the text was saved, not that it is always applied.\n6. **Test on real work.** Try a factual question, a planning task, and a critique request in a fresh chat without repeating the style rules in your prompt. Compare the replies and note where the model drifts.\n7. **Undo cleanly.** To undo, remove only the managed block or exact added text and keep everything else. If the block was edited by hand, show the diff before removing it.\n\n## Evidence limits\n\nPersonality templates are editable communication rules, not medical diagnoses or guaranteed capability upgrades. Questionnaire scores only describe how a model answered a survey under one prompt. See each research article for exact methods and limits.\n\n## Compact exports\n\nChatGPT exports use a 1,500-character budget so they fit inside a single Custom Instructions box. Other destinations receive the full Markdown block.\n\n## Data handling\n\nScore questionnaires locally in the browser or local runtime. Hosted MCP tools receive their input arguments. Keep quiz answers local and remove private material before submitting text for checking or conversion. Report missing answers and tied scores openly.\n`;
 write('resources/install-protocol.md',protocol);
+const labs=require('./lab-registry');
 let resources=[];
 for(const [folder,kind] of [['guides/src','guide'],['research/src','research']])for(const name of fs.readdirSync(path.join(root,folder)).filter(n=>n.endsWith('.json'))){const spec=JSON.parse(read(folder+'/'+name));if(!spec.slug)continue;const route=spec.route||`/${kind==='guide'?'guides':'research'}/${spec.slug}`;resources.push({id:spec.slug,kind,title:spec.title||spec.h1,url:'https://agent-tune.com'+route,markdown:'https://agent-tune.com'+route+'.md',revision:crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex').slice(0,12),evidence_status:kind==='research'?'see_article_methods_and_limitations':'practical_guidance',updated:spec.updated||null});}
 if(fs.existsSync(path.join(root,'models/src')))for(const name of fs.readdirSync(path.join(root,'models/src')).filter(n=>n.endsWith('.json')&&!n.startsWith('_'))){const spec=JSON.parse(read('models/src/'+name));if(!spec.family_slug)continue;const route='/models/'+spec.family_slug;resources.push({id:spec.family_slug,kind:'model',title:spec.title||spec.family||spec.family_slug,url:'https://agent-tune.com'+route,markdown:'https://agent-tune.com'+route+'.md',revision:crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex').slice(0,12),evidence_status:'see_article_methods_and_limitations',updated:spec.updated||null});}
@@ -100,6 +101,7 @@ for(const folder of ['guides','research','models']){
  const dir=path.join(root,folder);
  if(!fs.existsSync(dir))continue;
  for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.html')&&n!=='index.html')){
+  if(labs.some(l=>l.key+'.html'===folder+'/'+name))continue;
   const html=read(folder+'/'+name), canonical=/<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];if(!canonical)continue;
   const id=name.replace(/\.html$/,''),revision=crypto.createHash('sha256').update(html).digest('hex').slice(0,12);
   const kind=folder==='research'?'research':folder==='models'?'model':'guide';
@@ -107,6 +109,15 @@ for(const folder of ['guides','research','models']){
   let record=resources.find(r=>r.url===canonical);if(!record){record={id,kind,title:plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||id).replace(/\s*[|·]\s*AgentTune$/,''),url:canonical,markdown:canonical+'.md',evidence_status:folder==='guide'?'practical_guidance':'see_article_methods_and_limitations'};resources.push(record);}else{record.title=plain((/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||record.title).replace(/\s*[|·]\s*AgentTune$/,'');}record.revision=revision;if(isNoindex)record._noindex=true;
   if(folder!=='models'||!fs.existsSync(path.join(root,folder,id+'.md')))write(folder+'/'+id+'.md',markdown(enhance(html,folder+'/'+name),canonical));
  }
+}
+for(const {slug,key,evidence} of labs){
+ const html=read(key+'.html');
+ const spec=require('./labs/'+slug);
+ const url=origin+key;
+ write(key+'.md',markdown(enhance(html,key+'.html'),url));
+ const revision=crypto.createHash('sha256').update(html).update(read('resources/labs/'+slug+'.js')).digest('hex').slice(0,12);
+ resources.push({id:slug,kind:'lab',title:spec.title,url,markdown:url+'.md',updated:'2026-12-15',
+   revision,evidence_status:evidence,scope:spec.status,sources:spec.sources.map(s=>new URL(s.href,url).href)});
 }
 // Keep coverage visible in the static page, its Markdown mirror and the resource index.
 const studies = resources.filter(r => r.kind === 'research');
@@ -177,7 +188,7 @@ if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.
 }
 resources=resources.filter((r,i)=>resources.findIndex(v=>v.url===r.url)===i);
 const cleanResources=resources.map(({_noindex,...rest})=>rest);
-write('resources/catalog.json',json({version:'2026-12-13.1',resources:cleanResources}));
+write('resources/catalog.json',json({version:'2026-12-15.1',resources:cleanResources}));
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
@@ -251,7 +262,7 @@ Originals/code are MIT. Legacy scales use upstream terms. Ask before editing use
 - [540-reply brief](${origin+comparisonPath})
 - [Research Briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [25-Role Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [72-Role Taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json)
 - [Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) · [Atlas CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
+- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) (includes 10 interactive pages, kind=lab) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
 - [Hub Mirrors](https://agent-tune.com/models/index.md): [Home](/index.md), [About](/about.md), [Models](/models/index.md), [Research](/research.md), [Guides](/guides/index.md), [Library](/library/index.md), [Roles](/library/roles/index.md), [Tests](/tests/index.md), [Tools](/tools/index.md).
 
 ## 25 Specialist Role Templates (Agentic Teams)
@@ -294,6 +305,9 @@ const fullDirectoryDoc=`# AgentTune (Full Documentation)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))
 ${rolesIndexLines}
 
+## Interactive pages and reader tests
+${resources.filter(r=>r.kind==='lab').map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown})) · ${r.scope}`).join('\n')}
+
 ## Key Empirical Research Findings (All ${COUNTS.studies} Studies)
 - [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full ${COUNTS.studies}-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
 ${researchHighlightsText}
@@ -319,7 +333,7 @@ write('llms-full.txt',fullDirectoryDoc+'\n'+protocol+'\n## Platform destinations
 // Generate Atom 1.0 (/feed.xml) and JSON Feed 1.1 (/feed.json) for all indexed studies & guides
 const escXml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const feedItems=[];
-for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide')){
+for(const r of resources.filter(x=>x.kind==='research'||x.kind==='guide'||x.kind==='lab')){
   const relHtml=new URL(r.url).pathname.slice(1)+'.html';
   if(!fs.existsSync(path.join(root,relHtml)))continue;
   const html=read(relHtml);

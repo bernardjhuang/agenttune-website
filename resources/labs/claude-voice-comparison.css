@@ -1,0 +1,29 @@
+.cv-test .cv-scenes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.cv-test .cv-scenes button,.cv-test .cv-picks label{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border:1px solid #b4ac9c;border-radius:7px;padding:8px 12px;background:var(--surface);font-size:14px}
+.cv-test .cv-scenes button:hover,.cv-test .cv-picks label:hover{background:#f5f1e8}
+.cv-test .cv-scenes button[aria-pressed=true],.cv-test .cv-picks label:has(:checked){border-color:#28705c;color:#184c3d;background:#e4f0e8}
+.cv-test .cv-kicker{color:#f7dfb7;font:500 12px/1.5 var(--font-mono);letter-spacing:.07em;text-transform:uppercase}
+.cv-test .cv-script [data-passage]>p{font:400 clamp(22px,2vw,28px)/1.32 var(--font-serif);letter-spacing:-.015em;margin:16px 0 20px}
+.cv-test .cv-script details{border-top:1px solid #779086;padding-top:4px}
+.cv-test .cv-script summary{color:inherit;font-size:15px}
+.cv-test .cv-script summary:focus-visible{outline:2px solid #ffd7b5}
+.cv-test .cv-script .lab-note{color:#e9f6ed}
+.cv-test .lab-actions+small:not(:empty){display:block;color:#295b4d;margin:10px 0}
+.cv-test .lab-actions{gap:16px}
+.cv-test section>p.lab-note{margin:13px 0 8px}
+.cv-test .cv-help,.cv-test .cv-reset{font-size:14px}
+.cv-test .cv-score h3{font:400 28px/1.15 var(--font-serif);letter-spacing:-.02em;margin-bottom:14px}
+.cv-test .cv-names,.cv-test .cv-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cv-test .cv-names input{margin-top:5px}
+.cv-test fieldset{margin:15px 0}
+.cv-test .cv-picks{margin-top:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cv-test .cv-picks label{padding:6px}
+.cv-test .cv-picks input{width:17px;height:17px;margin:0}
+.cv-test .cv-picks label:has(:focus-visible){outline:2px solid #af381f;outline-offset:2px}
+.cv-test .cv-verdict{background:#f4f0e6;padding:15px 18px;border-radius:8px}
+.cv-test .cv-verdict strong{font:400 26px/1.2 var(--font-serif);color:#1c4c3f}
+.cv-test .cv-verdict p{font-size:15px;margin-top:4px}
+.cv-test .cv-reset{display:block;background:transparent;color:var(--accent-text);border:none;text-decoration:underline;text-underline-offset:3px;padding:13px 0}
+@media(max-width:920px){.cv-test .cv-scenes button{padding:6px 9px;flex:1 auto}}
+@media(max-width:760px){.cv-test .cv-score{padding-top:20px;border-top:1px solid var(--border)}}
+@media(max-width:380px){.cv-test .cv-names{grid-template-columns:1fr}}

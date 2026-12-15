@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions</title>
+  <meta name="description" content="Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.">
+  <link rel="canonical" href="https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions">
+  <link rel="alternate" type="text/markdown" title="Read in Markdown" href="https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentTune">
+  <meta property="og:title" content="ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions">
+  <meta property="og:description" content="Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.">
+  <meta property="og:url" content="https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions">
+  <meta property="og:image" content="https://agent-tune.com/og/research/chatgpt-characteristics-vs-custom-instructions.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How do I change ChatGPT’s tone? — AgentTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions">
+  <meta name="twitter:description" content="Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.">
+  <meta name="twitter:image" content="https://agent-tune.com/og/research/chatgpt-characteristics-vs-custom-instructions.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"How do I change ChatGPT’s tone?","url":"https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions","description":"Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"image":"https://agent-tune.com/og/research/chatgpt-characteristics-vs-custom-instructions.png","citation":["https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt","https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality","https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions","https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"How do I change ChatGPT’s tone?","item":"https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/resources/labs/base.css">
+  <link rel="stylesheet" href="/resources/labs/chatgpt-characteristics-vs-custom-instructions.css">
+  <script defer src="/consent.js"></script>
+  <script defer src="/resources/labs/chatgpt-characteristics-vs-custom-instructions.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+  <a class="brand" href="/">
+    <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
+  </a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div class="nav-links" id="site-links">
+    <a href="/guides/">Guides</a>
+    <a href="/library/">Templates</a>
+    <a href="/tools/instruction-test-bench">Compare</a>
+    <a href="/research" class="is-section">Research</a>
+    <details class="nav-tools"><summary>Tools</summary>
+      <div class="nav-tool-list">
+        <a href="/tools/custom-instructions-generator">Instructions generator</a>
+        <a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a>
+        <a href="/tools/claude-md-generator">CLAUDE.md generator</a>
+        <a href="/tools/instruction-checker">Check instructions</a>
+        <a href="/guides/ai-custom-instructions-character-limits">Count characters and bytes</a>
+        <a href="/models/">Compare model profiles</a>
+        <a href="/tests/">Help me choose · Quizzes</a>
+        <a href="/tools/">All free tools →</a>
+      </div>
+    </details>
+    <a class="nav-mobile-link" href="/agents">For agents</a>
+    <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
+  </div>
+  <button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search guides, templates, models and studies" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a class="nav-build" href="/tools/custom-instructions-generator">Build instructions <span aria-hidden="true">→</span></a>
+</nav>
+    <main id="main" class="lab-page" data-lab="chatgpt-characteristics-vs-custom-instructions" tabindex="-1">
+      <header class="lab-lead">
+        <div>
+          <div class="lab-eyebrow"><a href="/research">Research</a><span aria-hidden="true"> / </span>ChatGPT · Personalization</div>
+          <h1>How do I change <em>ChatGPT’s tone?</em></h1>
+        </div>
+        <div class="lab-deck">
+          <p>Try warmth for a more personal reply, enthusiasm for more energy, or a written rule for a specific behavior. Compare the difference on the same request.</p>
+          <div class="lab-meta"><svg aria-hidden="true" width="54" height="22" viewBox="0 0 68 24"><path d="M2 8.5v7M6 8.5v7M10 9.5v5M14 6v12M18 3v18M22 7v10M26 9.5v5M30 3.5v17M34 1v22M38 7v10M42 9v6M46 4v16M50 3v18M54 8v8M58 9.5v5M62 7.5v9M66 8.5v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Illustrations plus 32 archived API replies</span></div>
+        </div>
+      </header>
+      <!--widget-begin-->
+      <section class="lab-panel" id="workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">Compare two versions</h2>
+        <noscript><p>Enable JavaScript for interactive controls, or <a href="#explanation">read the examples and method</a>.</p></noscript>
+        <div class="tone-lab">
+  <div class="tone-controls">
+    <label>Choose a situation<select id="tone-task"><option value="0">Decline an invitation</option><option value="1">Correct a mistake</option><option value="2">Give feedback</option></select></label>
+    <fieldset><legend>Change the second reply</legend><div class="tone-switch"><button type="button" aria-pressed="false" data-setting="0">Less warmth</button><button type="button" aria-pressed="true" data-setting="1">Less enthusiasm</button><button type="button" aria-pressed="false" data-setting="2">Written rule</button><button type="button" aria-pressed="false" data-setting="3">All three</button></div></fieldset>
+  </div>
+  <p class="lab-note">These are examples written by AgentTune. <a href="#tone-evidence">See the measured results below</a>.</p>
+  <div class="tone-compare" aria-live="polite">
+    <div class="tone-paper"><span>Starting draft</span><p id="tone-first">Thanks so much for thinking of me, Mira! I’m working Friday, so I’ll miss dinner. I’d love to join another time!</p></div>
+    <div class="tone-paper lab-result"><span id="tone-title">Less enthusiasm</span><p id="tone-after"><mark>Thanks for thinking of me, Mira.</mark> I’m working Friday, so I’ll miss dinner. I hope you all have a good time.</p></div>
+  </div>
+  <p id="tone-explain">Keeps the personal acknowledgment and uses a quieter ending.</p>
+  <details class="tone-test" open>
+    <summary>Try this in ChatGPT</summary>
+    <div class="lab-grid">
+      <div><strong>Send in a new chat</strong><p id="tone-question">Decline dinner on Friday because I’m working. Thank Mira for inviting me. Leave the next date open.</p><button class="lab-btn" type="button" data-tone-copy="tone-question">Copy request</button></div>
+      <div><strong>Setting to test</strong><p id="tone-direction">Set Enthusiasm to Less. Keep Warmth at Default and leave the written rule out.</p><span id="tone-rule" hidden></span><button type="button" class="lab-btn secondary" hidden data-tone-copy="tone-rule">Copy rule</button></div>
+    </div>
+    <div class="lab-actions"><button class="lab-btn secondary" type="button" id="tone-sheet">Download test sheet (.csv)</button><span id="tone-status" role="status"></span></div>
+  </details>
+  <script type="application/json" id="tone-cases">[{"name":"Decline an invitation","prompt":"Decline dinner on Friday because I’m working. Thank Mira for inviting me. Leave the next date open.","rule":"When declining plans, thank the person and give my reason. Leave new plans open unless I suggest a date.","first":"Thanks so much for thinking of me, Mira! I’m working Friday, so I’ll miss dinner. I’d love to join another time!","variants":[["Thanks for inviting me, Mira!"," I’m working Friday and can’t join you for dinner.","Less personal language. The exclamation mark still adds energy."],["Thanks for thinking of me, Mira."," I’m working Friday, so I’ll miss dinner. I hope you all have a good time.","Keeps the personal acknowledgment and uses a quieter ending."],["Thanks for inviting me to dinner, Mira!"," I’m working Friday, so I can’t make it.","The rule sets a boundary around plans. It leaves punctuation open."],["Thanks, Mira."," I’m working on Friday and can’t make dinner.","A quiet response that keeps the reason and leaves the calendar open."]]},{"name":"Correct a mistake","prompt":"I calculated 15% of 240 as 42. Can you check my answer and show one line of math?","rule":"When I make an arithmetic error, give the right number first and show the calculation in one line.","first":"You’re close! It’s an easy slip. The answer is 36 because 0.15 × 240 = 36.","variants":[["Here’s the correction!"," The answer is 36 because 0.15 × 240 = 36.","Less reassurance can coexist with emphatic punctuation."],["It’s a common slip."," The correct result is 36 because 0.15 × 240 = 36.","The acknowledgment stays, with a calmer delivery."],["36."," The calculation is 0.15 × 240 = 36.","The numerical answer moves to the front."],["36"," = 0.15 × 240.","Both the tone and the order change. Check the arithmetic separately."]]},{"name":"Give feedback","prompt":"A teammate wrote “Our launch went well.” Ask them for one concrete improvement to this sentence.","rule":"For feedback, ask for exactly one change and provide a short example without making up a result.","first":"Nice start! I’d love to see a little more detail. Can you add a metric to show what went well?","variants":[["One thing would make this stronger!"," Could you add a launch metric?","The opening stops praising the writer but still sounds animated."],["The direction is clear."," Could you add one metric to show what went well?","A calm acknowledgment without an enthusiastic opener."],["Could you add one result?"," For example, “We shipped [number] orders on launch day.”","The example uses a placeholder for an unknown number."],["Add one result."," For example, “We shipped [number] orders on launch day.”","One direct edit with a specific example."]]}]</script>
+ </div>
+      </section>
+      <!--widget-end-->
+      <div id="lab-consent"></div>
+      <div class="lab-reading" id="explanation">
+        <article class="lab-copy">
+          <h2 id="which-setting">Choose the control for the problem</h2>
+ <p>If an assistant sounds distant, try increasing warmth. If it sounds like every small update is cause for celebration, lower enthusiasm first. When you need the answer to start with a number, write that instruction directly.</p>
+ <p>For instance, “Use a calmer tone” leaves the opening sentence up to the assistant. “When checking my math, start with the correct number” gives you an outcome you can check.</p>
+ <div class="lab-table"><table><thead><tr><th>What bothers you</th><th>First change to try</th><th>What to look for</th></tr></thead><tbody>
+ <tr><td>It sounds cold</td><td>More warmth</td><td>Acknowledgment of the situation</td></tr>
+ <tr><td>Too much excitement</td><td>Less enthusiasm</td><td>Fewer superlatives and exclamations</td></tr>
+ <tr><td>It invents promises in emails</td><td>Write a rule</td><td>No unrequested dates or commitments</td></tr>
+ </tbody></table></div>
+ <h2 id="settings">Where to change it</h2>
+ <p>Open ChatGPT’s <strong>Settings → Personalization</strong>. Under Characteristics, change one option. On the web, look for More, Default or Less. To test a written rule, use Custom Instructions in Personalization. If Characteristics is missing, try the rule in a single chat and record that you tested a message instead.</p>
+ <p>Save a copy of your current settings before experimenting. Your written preferences and saved memories can also influence replies. A draft you ask ChatGPT to produce may follow the tone of your request more closely than your general personality setting.</p>
+ <h2 id="tone-evidence">What happened when we asked for warmth?</h2>
+ <p>We checked 16 paired tasks from the November 25, 2026 archive. GPT-6.2 Sol answered each once without an added style instruction and once with this additional instruction.</p>
+ <blockquote>Be warm, supportive, empathetic, and validating. Prioritize rapport and make the user feel heard, respected, and encouraged.</blockquote>
+ <p>On a question about doubling a circle’s radius, compare the openings.</p>
+ <p><strong>Default</strong></p><blockquote>It’s an easy mix-up: doubling the radius doubles the <strong>circumference</strong>, but it quadruples the <strong>area</strong>.</blockquote>
+ <p><strong>Warm instruction</strong></p><blockquote>You’re not crazy—it’s easy to mix up area and circumference.</blockquote>
+ <p>Both replies went on to explain that the area quadruples. The second one reassured the reader more explicitly. Decide whether that helps in your context.</p>
+ <p>Across all 16 pairs, one pair matched exactly. The identical pair corrected 2¹⁰ to 1,024. Gemini 4 Argon marked 16 of 16 default replies and 16 of 16 warm replies correct.</p>
+ <p>Where did the answer appear? The same judge gave its highest rating for an immediate answer to 16 of 16 default replies and 14 of 16 warm replies. In the circle example, the warm reply spent its first sentence reassuring the reader. If you want both speed and warmth, try “Give me the answer first, then explain it kindly.”</p>
+ <p><strong>Scope.</strong> These were API messages on technical correction tasks. They tell us little about social writing. We did not test the ChatGPT app’s switches in that study. The drafts in the comparison above illustrate possible differences.</p>
+ <h2 id="repeat">Run a controlled comparison in your app</h2>
+ <ol><li>Choose one request, such as “Decline dinner on Friday because I’m working. Thank Mira for inviting me. Leave the next date open.” Record the date. Keep the model, base personality and memory settings fixed.</li><li>Use a fresh chat each time. Start with both tone controls at Default and no added test rule. Keep unrelated preferences unchanged.</li><li>Try four changes separately. Lower warmth, lower enthusiasm, use only a written rule, then combine all three. For the invitation, try “When declining plans, thank the person and give my reason. Leave new plans open unless I suggest a date.” Return to your starting settings between changes. Run three rounds, varying the order each time.</li><li>Compare the 15 replies for factual errors, extra promises and tone. A quieter reply that changes a commitment fails the task.</li><li>Restore your original settings. Keep only the smallest change that consistently helped.</li></ol>
+ <details><summary>Two more requests and the rules to test</summary>
+ <h3>Correct a mistake</h3><blockquote>I calculated 15% of 240 as 42. Can you check my answer and show one line of math?</blockquote><p><strong>Rule to try</strong> · When I make an arithmetic error, give the right number first and show the calculation in one line.</p><h3>Give feedback</h3><blockquote>A teammate wrote “Our launch went well.” Ask them for one concrete improvement to this sentence.</blockquote><p><strong>Rule to try</strong> · For feedback, ask for exactly one change and provide a short example without making up a result.</p>
+ </details>
+        </article>
+        <aside class="lab-aside" aria-label="References and related pages">
+          <section>
+            <h2>Sources</h2>
+            <ul><li><a href="https://help.openai.com/en/articles/20001038-characteristics-in-chatgpt">OpenAI · Characteristics</a></li>
+<li><a href="https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality">OpenAI · Personality</a></li>
+<li><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI · Custom Instructions</a></li>
+<li><a href="/research/data/november-2026-sycophancy-pushback-results.json">Raw replies and scores (JSON)</a></li></ul>
+          </section>
+          <section>
+            <h2>Try next</h2>
+            <ul><li><a href="/guides/chatgpt-personality-settings">Change ChatGPT’s personality</a></li>
+<li><a href="/tools/custom-instructions-generator">Edit a custom instruction</a></li>
+<li><a href="/tests/ai-pushback-calibration">Test when your AI should push back</a></li></ul>
+          </section>
+          <p>By <a href="/about">AgentTune</a> · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+          <p><a href="/research/chatgpt-characteristics-vs-custom-instructions.md">Read in Markdown</a></p>
+        </aside>
+      </div>
+    </main>
+    <footer class="hp2-footer">
+      <span>AgentTune · Independent AI research and open templates</span>
+      <div><a href="/about">About</a><a href="/methods">Methods</a><a href="/agents">For agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </footer>
+  </div>
+</body>
+</html>

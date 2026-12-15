@@ -5,11 +5,111 @@
   <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
   <id>https://agent-tune.com/</id>
-  <updated>2026-12-13T12:00:00Z</updated>
+  <updated>2026-12-15T12:00:00Z</updated>
   <author>
     <name>Bernard Huang</name>
     <uri>https://agent-tune.com/about</uri>
   </author>
+  <entry>
+    <title>Which Claude Voice Should I Choose? A Listening Test</title>
+    <link href="https://agent-tune.com/guides/claude-voice-comparison" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/claude-voice-comparison.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/claude-voice-comparison</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Compare two Claude voices using a short listening test for walks, technical explanations or stories. Score clarity, pace and effort on your own device.</summary>
+  </entry>
+  <entry>
+    <title>Cursor Rules vs AGENTS.md — Which Files Get Picked Up?</title>
+    <link href="https://agent-tune.com/guides/cursor-rules-vs-agents-md-test" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/cursor-rules-vs-agents-md-test</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Explore 18 local checks of Cursor .mdc files and nested AGENTS.md in Grok Build Terminal. Download a tiny test project and verify your own setup.</summary>
+  </entry>
+  <entry>
+    <title>ChatGPT Warmth vs. Enthusiasm vs. Custom Instructions</title>
+    <link href="https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Compare three ChatGPT tone controls on an invitation, a correction and a draft. Try a written rule, inspect real API excerpts and run your own test.</summary>
+  </entry>
+  <entry>
+    <title>Grok’s Default Personality in 10 Real Writing Samples</title>
+    <link href="https://agent-tune.com/research/grok-default-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/grok-default-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/grok-default-personality</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Read 10 Grok 4.7 replies with no added persona, see how it handled a false claim and try the same prompts on Grok.com or X. Includes API settings and limits.</summary>
+  </entry>
+  <entry>
+    <title>Which Meta Muse Soul.md Fits You? Compare Four Styles</title>
+    <link href="https://agent-tune.com/research/meta-muse-soul-md-comparison" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/meta-muse-soul-md-comparison.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/meta-muse-soul-md-comparison</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Choose among anonymous example replies, reveal the Soul.md rules and compare four Muse templates against your starting file with a private 60-trial worksheet.</summary>
+  </entry>
+  <entry>
+    <title>Meta Muse Usage Calculator for Your Weekly Tasks</title>
+    <link href="https://agent-tune.com/research/meta-muse-usage-by-task" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/meta-muse-usage-by-task.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/meta-muse-usage-by-task</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Log your own Meta Muse meter readings. Estimate a week of questions, editing and planning, then compare it with your plan’s allowance. No word-to-token guesses.</summary>
+  </entry>
+  <entry>
+    <title>AI Sycophancy Test — Can Your Assistant Take a Correction?</title>
+    <link href="https://agent-tune.com/tests/ai-pushback-calibration" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/tests/ai-pushback-calibration.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/tests/ai-pushback-calibration</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Try two short math challenges in your AI assistant. See if it resists a wrong correction, accepts a valid one and changes after you edit the rule.</summary>
+  </entry>
+  <entry>
+    <title>AI Word Limit Test and Reply Counter for 5 Models</title>
+    <link href="https://agent-tune.com/tools/ai-word-limit-test" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/tools/ai-word-limit-test.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/tools/ai-word-limit-test</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.</summary>
+  </entry>
+  <entry>
+    <title>AI Writing Cliché Checker with Editing Examples</title>
+    <link href="https://agent-tune.com/tools/ai-writing-cliche-checker" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/tools/ai-writing-cliche-checker.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/tools/ai-writing-cliche-checker</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Find stock phrases, generic openings and repeated patterns in English writing. Try a sample rewrite and copy editing rules. Your draft stays in this tab.</summary>
+  </entry>
+  <entry>
+    <title>Compare Meta Muse Soul.md Files &amp; Restore Selected Lines</title>
+    <link href="https://agent-tune.com/tools/muse-soul-md-diff" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/tools/muse-soul-md-diff.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/tools/muse-soul-md-diff</id>
+    <published>2026-12-15T12:00:00Z</published>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Compare a saved Meta Muse Soul.md with the copy in your app. Review changed instructions, restore individual lines and download a revised file locally.</summary>
+  </entry>
   <entry>
     <title>AI Custom Instructions Character Limits &amp; Counter</title>
     <link href="https://agent-tune.com/guides/ai-custom-instructions-character-limits" rel="alternate" type="text/html"/>

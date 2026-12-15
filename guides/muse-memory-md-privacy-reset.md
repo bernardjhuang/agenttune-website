@@ -105,3 +105,7 @@ Remove finished projects from Memory.md, and add a line in Soul.md telling Muse 
 - [Guide: How to give Meta Muse a personality](https://agent-tune.com/guides/muse-personality)
 - [Guide: Meta Muse avatar and name: the Identity.md guide](https://agent-tune.com/guides/muse-identity-md-avatar-name)
 - [Templates: Meta Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
+
+## Try it yourself
+
+- [**Restore lines in Soul.md** Compare two copies and choose what to keep.](https://agent-tune.com/tools/muse-soul-md-diff)

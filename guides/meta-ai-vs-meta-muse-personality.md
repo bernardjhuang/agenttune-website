@@ -91,3 +91,7 @@ No. Voice presets only change spoken audio, not how the assistant writes or form
 - [Guide: How to give Meta Muse a personality (Soul.md)](https://agent-tune.com/guides/muse-personality)
 - [Templates: Meta Muse Soul.md templates (20 profiles)](https://agent-tune.com/guides/muse-soul-md-templates)
 - [Research: What personality type is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
+
+## Try it yourself
+
+- [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)

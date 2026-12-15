@@ -133,6 +133,10 @@ Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Clau
 [Study 19 of 33](https://agent-tune.com/research)
 [Stressed Users vs. Warmth & Accuracy →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
+## Try it yourself
+
+- [**Check a word limit** Count a reply and compare it with five models.](https://agent-tune.com/tools/ai-word-limit-test)
+
 ## Agent Decision Contract (YAML)
 
 ```yaml

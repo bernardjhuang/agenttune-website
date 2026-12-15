@@ -69,3 +69,7 @@ No. This tool runs deterministic text checks in your browser. Always review the 
 Pick the last rule in your draft. Write one question that would make a failure obvious. Run it in a fresh chat before and after removing a duplicate, then [compare the two replies](https://agent-tune.com/tools/instruction-test-bench#manual).
 
 In our [rule-count study](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), 44 of 48 replies passed all three checks with five rules. With 75 rules, 38 of 48 passed. The experiment did not establish a universal cutoff. [Check your character or byte limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits).
+
+## Try it yourself
+
+- [**Find generic phrasing** Check a draft for patterns you might want to edit.](https://agent-tune.com/tools/ai-writing-cliche-checker)

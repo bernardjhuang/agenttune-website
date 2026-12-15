@@ -92,6 +92,14 @@ It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT s
 
 One AI grader scored 60 replies per model in each condition. The full study also tested rules with a personality label. Other tasks and graders may give different results.
 
+## Try it on a real task
+
+- [**Choose a Muse personality** Pick a reply, then reveal the rules behind it.](https://agent-tune.com/research/meta-muse-soul-md-comparison)
+
+- [**Check a word limit** Count a reply and compare it with five models.](https://agent-tune.com/tools/ai-word-limit-test)
+
+- [**Find generic phrasing** Check a draft for patterns you might want to edit.](https://agent-tune.com/tools/ai-writing-cliche-checker)
+
 ## Explore by task
 
 ### Find a starting point

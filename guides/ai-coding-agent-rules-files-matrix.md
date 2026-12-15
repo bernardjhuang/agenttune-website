@@ -120,3 +120,7 @@ Codex stops loading additional AGENTS.md files once combined bytes pass project_
 - [Generator: CLAUDE.md & Coding Rules Generator (all 7 agents)](https://agent-tune.com/tools/claude-md-generator)
 - [Claude Code: CLAUDE.md examples & /output-style setup](https://agent-tune.com/guides/claude-code-personality)
 - [Codex CLI: OpenAI Codex AGENTS.md guide: 32 KiB limit & templates](https://agent-tune.com/guides/codex-agents-md-guide)
+
+## Try it yourself
+
+- [**Check which rules load** Try an example project with two kinds of rules.](https://agent-tune.com/guides/cursor-rules-vs-agents-md-test)

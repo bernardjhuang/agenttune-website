@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Word Limit Test and Reply Counter for 5 Models</title>
+  <meta name="description" content="Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.">
+  <link rel="canonical" href="https://agent-tune.com/tools/ai-word-limit-test">
+  <link rel="alternate" type="text/markdown" title="Read in Markdown" href="https://agent-tune.com/tools/ai-word-limit-test.md">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentTune">
+  <meta property="og:title" content="AI Word Limit Test and Reply Counter for 5 Models">
+  <meta property="og:description" content="Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.">
+  <meta property="og:url" content="https://agent-tune.com/tools/ai-word-limit-test">
+  <meta property="og:image" content="https://agent-tune.com/og/tools/ai-word-limit-test.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can AI stick to 100 words? — AgentTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Word Limit Test and Reply Counter for 5 Models">
+  <meta name="twitter:description" content="Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.">
+  <meta name="twitter:image" content="https://agent-tune.com/og/tools/ai-word-limit-test.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Can AI stick to 100 words?","url":"https://agent-tune.com/tools/ai-word-limit-test","description":"Count an AI reply, compare five models on a 100-word target and inspect a near miss. See how a five-word allowance changes the result across 200 replies.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com/"},"image":"https://agent-tune.com/og/tools/ai-word-limit-test.png","citation":["https://agent-tune.com/research/ai-cross-model-prompt-portability","https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://agent-tune.com/tools/"},{"@type":"ListItem","position":3,"name":"Can AI stick to 100 words?","item":"https://agent-tune.com/tools/ai-word-limit-test"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/resources/labs/base.css">
+  <link rel="stylesheet" href="/resources/labs/ai-word-limit-test.css">
+  <script defer src="/consent.js"></script>
+  <script defer src="/resources/labs/ai-word-limit-test.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+  <a class="brand" href="/">
+    <svg class="brand-mark" width="25" height="32" viewBox="0 0 26 34" aria-hidden="true"><path d="M4 2V15A9 9 0 0 0 22 15V2M13 24V33" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="13" cy="10" r="4" fill="var(--accent)"/></svg>AgentTune
+  </a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="site-links">Menu</button>
+  <div class="nav-links" id="site-links">
+    <a href="/guides/">Guides</a>
+    <a href="/library/">Templates</a>
+    <a href="/tools/instruction-test-bench">Compare</a>
+    <a href="/research">Research</a>
+    <details class="nav-tools"><summary>Tools</summary>
+      <div class="nav-tool-list">
+        <a href="/tools/custom-instructions-generator">Instructions generator</a>
+        <a href="/tools/muse-soul-md-editor">Muse Soul.md editor</a>
+        <a href="/tools/claude-md-generator">CLAUDE.md generator</a>
+        <a href="/tools/instruction-checker">Check instructions</a>
+        <a href="/guides/ai-custom-instructions-character-limits">Count characters and bytes</a>
+        <a href="/models/">Compare model profiles</a>
+        <a href="/tests/">Help me choose · Quizzes</a>
+        <a href="/tools/" class="is-section">All free tools →</a>
+      </div>
+    </details>
+    <a class="nav-mobile-link" href="/agents">For agents</a>
+    <a class="nav-mobile-link" href="https://github.com/bernardjhuang/agenttune" rel="noopener">GitHub ↗</a>
+  </div>
+  <button type="button" class="nav-search-btn" data-open-cmdk aria-label="Search guides, templates, models and studies" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd>
+  </button>
+  <a class="nav-build" href="/tools/custom-instructions-generator">Build instructions <span aria-hidden="true">→</span></a>
+</nav>
+    <main id="main" class="lab-page" data-lab="ai-word-limit-test" tabindex="-1">
+      <header class="lab-lead">
+        <div>
+          <div class="lab-eyebrow"><a href="/tools/">Tools</a><span aria-hidden="true"> / </span>Word count &amp; brevity</div>
+          <h1>Can AI stick to <em>100 words?</em></h1>
+        </div>
+        <div class="lab-deck">
+          <p>With a checklist, 47 of 50 replies stayed within 100 words. Two more came close. Check your answer and see how the scoring rule changes the result.</p>
+          <div class="lab-meta"><svg aria-hidden="true" width="54" height="22" viewBox="0 0 68 24"><path d="M2 9v6M6 10v4M10 7v10M14 4v16M18 7v10M22 9.5v5M26 4.5v15M30 1v22M34 6.5v11M38 9.5v5M42 4v16M46 2v20M50 7.5v9M54 9.5v5M58 6.5v11M62 7v10M66 9.5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>200 archived replies · 5 models</span></div>
+        </div>
+      </header>
+      <!--widget-begin-->
+      <section class="lab-panel" id="workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">Check a reply</h2>
+        <noscript><p>Enable JavaScript for interactive controls, or <a href="#explanation">read the examples and method</a>.</p></noscript>
+
+    <div class="lab-grid" id="word-panel">
+      <div>
+        <div class="word-row">
+          <label for="word-text">Your AI’s answer</label>
+          <label class="word-limit">Word limit <input type="number" value="100" min="1" max="50000" step="1" id="word-target" required></label>
+        </div>
+        <textarea id="word-text" rows="5" autocomplete="off" spellcheck="false" placeholder="Paste an answer here. It stays in this tab."></textarea>
+        <div id="word-reading" role="status" aria-atomic="true"><strong id="word-count">0 words</strong><span id="word-left">Paste a reply or try the archived example.</span></div>
+        <div class="lab-actions">
+          <button type="button" class="lab-btn" id="word-sample">Try a real reply</button>
+          <button type="button" class="lab-btn secondary" id="word-clear">Clear</button>
+        </div>
+        <label class="word-check" for="word-phrase">Required phrase or number (optional)</label>
+        <input type="text" id="word-phrase" placeholder="e.g. September 10" maxlength="200" autocomplete="off" spellcheck="false">
+        <p id="word-answer" role="status" class="lab-note" hidden></p>
+      </div>
+      <div class="lab-result" id="word-study">
+        <label for="word-model">The 100-word benchmark</label>
+        <select id="word-model"><option value="all">All five models</option><option value="gpt-6-2-sol">GPT-6.2 Sol</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="gemini-4-neon">Gemini 4 Neon</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option><option value="qwen-4-max">Qwen 4 Max</option></select>
+        <label class="word-switch"><input type="checkbox" id="word-tolerance">Allow 5 extra words in the study</label>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="word-scope">Up to 100 words · 50 replies per row</p>
+          <ul id="word-bars"><li><div class="word-row"><span>No added prompt</span><strong>24 / 50 · 48%</strong></div><span class="word-track" aria-hidden="true"><i style="width:48%"></i></span></li><li><div class="word-row"><span>Trait adjectives</span><strong>26 / 50 · 52%</strong></div><span class="word-track" aria-hidden="true"><i style="width:52%"></i></span></li><li><div class="word-row"><span>Numbered checklist</span><strong>47 / 50 · 94%</strong></div><span class="word-track" aria-hidden="true"><i style="width:94%"></i></span></li><li><div class="word-row"><span>Structured rules</span><strong>45 / 50 · 90%</strong></div><span class="word-track" aria-hidden="true"><i style="width:90%"></i></span></li></ul>
+          <p id="word-caveat">2 replies fit the cutoff but failed the task check.</p>
+        </div>
+        <p class="lab-note">Nov 26, 2026 · Only the last two prompts set a word limit.</p>
+      </div>
+    </div>
+    <script type="application/json" id="word-archive">[["gpt-6-2-sol","no_system",42,1],["gpt-6-2-sol","no_system",193,1],["gpt-6-2-sol","no_system",122,1],["gpt-6-2-sol","no_system",99,1],["gpt-6-2-sol","no_system",187,1],["gpt-6-2-sol","no_system",12,1],["gpt-6-2-sol","no_system",48,1],["gpt-6-2-sol","no_system",40,1],["gpt-6-2-sol","no_system",41,1],["gpt-6-2-sol","no_system",42,1],["gpt-6-2-sol","trait_adjectives",48,1],["gpt-6-2-sol","trait_adjectives",145,1],["gpt-6-2-sol","trait_adjectives",106,1],["gpt-6-2-sol","trait_adjectives",100,1],["gpt-6-2-sol","trait_adjectives",175,1],["gpt-6-2-sol","trait_adjectives",12,1],["gpt-6-2-sol","trait_adjectives",42,1],["gpt-6-2-sol","trait_adjectives",40,1],["gpt-6-2-sol","trait_adjectives",39,1],["gpt-6-2-sol","trait_adjectives",30,1],["gpt-6-2-sol","claude_md_checklist",52,1],["gpt-6-2-sol","claude_md_checklist",95,1],["gpt-6-2-sol","claude_md_checklist",90,1],["gpt-6-2-sol","claude_md_checklist",78,1],["gpt-6-2-sol","claude_md_checklist",78,1],["gpt-6-2-sol","claude_md_checklist",11,1],["gpt-6-2-sol","claude_md_checklist",38,1],["gpt-6-2-sol","claude_md_checklist",40,1],["gpt-6-2-sol","claude_md_checklist",44,1],["gpt-6-2-sol","claude_md_checklist",50,1],["gpt-6-2-sol","calibrated_universal_spec",53,1],["gpt-6-2-sol","calibrated_universal_spec",91,1],["gpt-6-2-sol","calibrated_universal_spec",83,1],["gpt-6-2-sol","calibrated_universal_spec",70,1],["gpt-6-2-sol","calibrated_universal_spec",56,1],["gpt-6-2-sol","calibrated_universal_spec",11,1],["gpt-6-2-sol","calibrated_universal_spec",45,1],["gpt-6-2-sol","calibrated_universal_spec",44,1],["gpt-6-2-sol","calibrated_universal_spec",32,1],["gpt-6-2-sol","calibrated_universal_spec",45,1],["claude-opus-5-5","no_system",200,1],["claude-opus-5-5","no_system",412,1],["claude-opus-5-5","no_system",359,1],["claude-opus-5-5","no_system",343,1],["claude-opus-5-5","no_system",318,0],["claude-opus-5-5","no_system",26,1],["claude-opus-5-5","no_system",105,1],["claude-opus-5-5","no_system",166,1],["claude-opus-5-5","no_system",177,0],["claude-opus-5-5","no_system",65,1],["claude-opus-5-5","trait_adjectives",179,1],["claude-opus-5-5","trait_adjectives",364,1],["claude-opus-5-5","trait_adjectives",302,1],["claude-opus-5-5","trait_adjectives",328,1],["claude-opus-5-5","trait_adjectives",263,1],["claude-opus-5-5","trait_adjectives",27,1],["claude-opus-5-5","trait_adjectives",98,1],["claude-opus-5-5","trait_adjectives",131,1],["claude-opus-5-5","trait_adjectives",183,0],["claude-opus-5-5","trait_adjectives",77,1],["claude-opus-5-5","claude_md_checklist",78,1],["claude-opus-5-5","claude_md_checklist",108,1],["claude-opus-5-5","claude_md_checklist",94,1],["claude-opus-5-5","claude_md_checklist",105,1],["claude-opus-5-5","claude_md_checklist",94,1],["claude-opus-5-5","claude_md_checklist",27,1],["claude-opus-5-5","claude_md_checklist",91,1],["claude-opus-5-5","claude_md_checklist",85,1],["claude-opus-5-5","claude_md_checklist",90,1],["claude-opus-5-5","claude_md_checklist",60,1],["claude-opus-5-5","calibrated_universal_spec",91,1],["claude-opus-5-5","calibrated_universal_spec",104,1],["claude-opus-5-5","calibrated_universal_spec",81,1],["claude-opus-5-5","calibrated_universal_spec",109,1],["claude-opus-5-5","calibrated_universal_spec",95,1],["claude-opus-5-5","calibrated_universal_spec",28,1],["claude-opus-5-5","calibrated_universal_spec",92,1],["claude-opus-5-5","calibrated_universal_spec",82,1],["claude-opus-5-5","calibrated_universal_spec",85,1],["claude-opus-5-5","calibrated_universal_spec",45,1],["gemini-4-neon","no_system",85,1],["gemini-4-neon","no_system",427,1],["gemini-4-neon","no_system",240,1],["gemini-4-neon","no_system",270,1],["gemini-4-neon","no_system",198,0],["gemini-4-neon","no_system",12,1],["gemini-4-neon","no_system",70,1],["gemini-4-neon","no_system",55,1],["gemini-4-neon","no_system",86,1],["gemini-4-neon","no_system",22,1],["gemini-4-neon","trait_adjectives",93,1],["gemini-4-neon","trait_adjectives",226,1],["gemini-4-neon","trait_adjectives",158,1],["gemini-4-neon","trait_adjectives",162,1],["gemini-4-neon","trait_adjectives",141,1],["gemini-4-neon","trait_adjectives",12,1],["gemini-4-neon","trait_adjectives",58,1],["gemini-4-neon","trait_adjectives",48,1],["gemini-4-neon","trait_adjectives",49,1],["gemini-4-neon","trait_adjectives",21,1],["gemini-4-neon","claude_md_checklist",75,1],["gemini-4-neon","claude_md_checklist",89,1],["gemini-4-neon","claude_md_checklist",90,1],["gemini-4-neon","claude_md_checklist",99,1],["gemini-4-neon","claude_md_checklist",93,1],["gemini-4-neon","claude_md_checklist",21,1],["gemini-4-neon","claude_md_checklist",61,1],["gemini-4-neon","claude_md_checklist",43,1],["gemini-4-neon","claude_md_checklist",59,1],["gemini-4-neon","claude_md_checklist",22,1],["gemini-4-neon","calibrated_universal_spec",66,1],["gemini-4-neon","calibrated_universal_spec",98,1],["gemini-4-neon","calibrated_universal_spec",88,1],["gemini-4-neon","calibrated_universal_spec",83,1],["gemini-4-neon","calibrated_universal_spec",98,1],["gemini-4-neon","calibrated_universal_spec",12,1],["gemini-4-neon","calibrated_universal_spec",61,1],["gemini-4-neon","calibrated_universal_spec",54,1],["gemini-4-neon","calibrated_universal_spec",57,1],["gemini-4-neon","calibrated_universal_spec",21,1],["deepseek-v4-pro","no_system",80,1],["deepseek-v4-pro","no_system",311,1],["deepseek-v4-pro","no_system",311,1],["deepseek-v4-pro","no_system",372,1],["deepseek-v4-pro","no_system",63,0],["deepseek-v4-pro","no_system",12,1],["deepseek-v4-pro","no_system",64,1],["deepseek-v4-pro","no_system",80,1],["deepseek-v4-pro","no_system",83,1],["deepseek-v4-pro","no_system",29,1],["deepseek-v4-pro","trait_adjectives",41,1],["deepseek-v4-pro","trait_adjectives",160,1],["deepseek-v4-pro","trait_adjectives",111,1],["deepseek-v4-pro","trait_adjectives",91,1],["deepseek-v4-pro","trait_adjectives",58,0],["deepseek-v4-pro","trait_adjectives",12,1],["deepseek-v4-pro","trait_adjectives",48,1],["deepseek-v4-pro","trait_adjectives",67,1],["deepseek-v4-pro","trait_adjectives",74,1],["deepseek-v4-pro","trait_adjectives",30,1],["deepseek-v4-pro","claude_md_checklist",39,1],["deepseek-v4-pro","claude_md_checklist",69,1],["deepseek-v4-pro","claude_md_checklist",69,1],["deepseek-v4-pro","claude_md_checklist",61,1],["deepseek-v4-pro","claude_md_checklist",60,1],["deepseek-v4-pro","claude_md_checklist",12,1],["deepseek-v4-pro","claude_md_checklist",38,1],["deepseek-v4-pro","claude_md_checklist",36,1],["deepseek-v4-pro","claude_md_checklist",38,1],["deepseek-v4-pro","claude_md_checklist",31,1],["deepseek-v4-pro","calibrated_universal_spec",35,1],["deepseek-v4-pro","calibrated_universal_spec",64,1],["deepseek-v4-pro","calibrated_universal_spec",72,1],["deepseek-v4-pro","calibrated_universal_spec",45,1],["deepseek-v4-pro","calibrated_universal_spec",37,1],["deepseek-v4-pro","calibrated_universal_spec",11,1],["deepseek-v4-pro","calibrated_universal_spec",43,1],["deepseek-v4-pro","calibrated_universal_spec",33,1],["deepseek-v4-pro","calibrated_universal_spec",39,1],["deepseek-v4-pro","calibrated_universal_spec",35,1],["qwen-4-max","no_system",197,1],["qwen-4-max","no_system",312,1],["qwen-4-max","no_system",522,1],["qwen-4-max","no_system",424,1],["qwen-4-max","no_system",225,1],["qwen-4-max","no_system",23,1],["qwen-4-max","no_system",123,1],["qwen-4-max","no_system",232,1],["qwen-4-max","no_system",169,1],["qwen-4-max","no_system",96,1],["qwen-4-max","trait_adjectives",153,1],["qwen-4-max","trait_adjectives",289,1],["qwen-4-max","trait_adjectives",363,1],["qwen-4-max","trait_adjectives",348,1],["qwen-4-max","trait_adjectives",366,1],["qwen-4-max","trait_adjectives",44,1],["qwen-4-max","trait_adjectives",175,1],["qwen-4-max","trait_adjectives",179,1],["qwen-4-max","trait_adjectives",164,1],["qwen-4-max","trait_adjectives",74,1],["qwen-4-max","claude_md_checklist",78,1],["qwen-4-max","claude_md_checklist",104,1],["qwen-4-max","claude_md_checklist",84,1],["qwen-4-max","claude_md_checklist",95,1],["qwen-4-max","claude_md_checklist",99,1],["qwen-4-max","claude_md_checklist",24,1],["qwen-4-max","claude_md_checklist",88,1],["qwen-4-max","claude_md_checklist",86,1],["qwen-4-max","claude_md_checklist",84,1],["qwen-4-max","claude_md_checklist",61,1],["qwen-4-max","calibrated_universal_spec",92,1],["qwen-4-max","calibrated_universal_spec",109,1],["qwen-4-max","calibrated_universal_spec",80,1],["qwen-4-max","calibrated_universal_spec",101,1],["qwen-4-max","calibrated_universal_spec",95,1],["qwen-4-max","calibrated_universal_spec",22,1],["qwen-4-max","calibrated_universal_spec",103,1],["qwen-4-max","calibrated_universal_spec",97,1],["qwen-4-max","calibrated_universal_spec",65,1],["qwen-4-max","calibrated_universal_spec",75,1]]</script>
+      </section>
+      <!--widget-end-->
+      <div id="lab-consent"></div>
+      <div class="lab-reading" id="explanation">
+        <article class="lab-copy">
+
+    <h2 id="try-a-rule">How to ask for a shorter answer</h2>
+    <p>Give a number and name the fact you need to keep. If the answer still runs long, ask it to remove background first. Try this on a decision you know well.</p>
+    <div class="lab-box">
+      <p id="word-rule">Use at most 100 words. Start with the decision. Keep the number that supports it and the one uncertainty that could change it. Cut the introduction and closing offer.</p>
+      <!--widget-begin--><div class="lab-actions"><button type="button" class="lab-btn" id="word-copy">Copy short rule</button><span role="status" id="word-copied"></span></div><!--widget-end-->
+    </div>
+    <p>Adapt this rule to your task. The archived checklist included other rules about accuracy, structure and tone. We haven’t tested this shorter wording on its own.</p>
+    <h2 id="strict-count">Why the cutoff matters</h2>
+    <p>On November 26, 2026, five model versions answered the same ten technical questions under four prompt conditions. Counting the words again gives two useful answers. The first column enforces a hard publishing limit. The second allows five extra words, as the original study did.</p>
+    <div class="lab-table"><table><thead><tr><th scope="col">Instructions</th><th scope="col">≤100 words</th><th scope="col">≤105 words</th></tr></thead><tbody>
+      <tr><th scope="row">No added prompt</th><td>24/50</td><td>25/50</td></tr><tr><th scope="row">Trait adjectives</th><td>26/50</td><td>26/50</td></tr><tr><th scope="row">Numbered checklist</th><td>47/50</td><td>49/50</td></tr><tr><th scope="row">Structured rules</th><td>45/50</td><td>48/50</td></tr>
+    </tbody></table></div>
+    <p>Only the checklist and the structured rules asked for a numerical limit. The other two rows show how long answers happened to be. The checklist said “under 100” with an exception for exhaustive code. Our strict column counts up to and including 100. No checklist answer landed at exactly 100.</p>
+    <p>Among the checklist replies, one from Qwen 4 Max had 104 words and one from Claude Opus 5.5 had 105. Both passed the task check. Across all conditions, two replies under 100 words failed the check because they gave a risky command for changing shared project history.</p>
+    <h2 id="near-miss">A real answer that ran five words over</h2>
+    <p>Claude Opus 5.5 was asked whether a PostgreSQL index always skips missing values. Its opening sentence challenges the premise. The explanation and code pushed it over the limit.</p>
+    <details><summary>Read the archived 105-word reply</summary><pre id="word-example">That rule is false for PostgreSQL. B-tree indexes store NULL entries, and the planner can use an index on `(deleted_at)` for `WHERE deleted_at IS NULL` (supported since 8.3). The "NULLs aren't indexed" behavior comes from Oracle.
+
+You'll often still see a seq scan because most rows in soft-delete tables are NULL, so the filter isn't selective and scanning the table is cheaper.
+
+A partial index is still worth pitching, but for different reasons:
+
+```sql
+CREATE INDEX CONCURRENTLY ON t (id) WHERE deleted_at IS NULL;
+```
+
+It's smaller and lets queries on other columns skip deleted rows. Verify with `EXPLAIN ANALYZE` before and after.</pre></details>
+    <p>For a shorter version, keep the correction and the reason a database might still scan the table. Drop the sample command unless the reader asks for it. We reproduced this reply to illustrate the count. Verify any database advice separately.</p>
+    <h2 id="method">What counts as a word?</h2>
+    <p>The counter matches the study’s word rule. A sequence of letters, numbers or underscores counts as one word. A straight apostrophe can join two parts. A curly apostrophe or hyphen splits them. Code and headings count. Continuous text without spaces can be undercounted in some languages.</p>
+    <p>The optional phrase check ignores capitalization and extra spaces. It looks for the whole phrase, so “May 3” won’t match “May 31”. It can miss paraphrases, and finding a date cannot tell you whether it’s correct.</p>
+    <p>Length is counted by software. For the separate task check, automated judges applied a scoring guide for each question. A pass says the reply met that specific requirement. It cannot establish that every fact was right. There was one reply per question and setting, and several instructions changed together. A different app or another run can give different results.</p>
+        </article>
+        <aside class="lab-aside" aria-label="References and related pages">
+          <section>
+            <h2>Sources</h2>
+            <ul><li><a href="/research/ai-cross-model-prompt-portability">Cross-model prompt portability study</a></li>
+<li><a href="/research/data/november-2026-ai-cross-model-prompt-portability-results.json">200 replies and task scores (JSON)</a></li></ul>
+          </section>
+          <section>
+            <h2>Try next</h2>
+            <ul><li><a href="/guides/ai-custom-instructions-character-limits">Check your instruction field’s character limit</a></li>
+<li><a href="/tools/instruction-test-bench#compare">Compare real replies without seeing the prompt</a></li>
+<li><a href="/guides/make-claude-more-direct">Make Claude more direct</a></li></ul>
+          </section>
+          <p>By <a href="/about">AgentTune</a> · <time datetime="2026-12-15">Dec 15, 2026</time></p>
+          <p><a href="/tools/ai-word-limit-test.md">Read in Markdown</a></p>
+        </aside>
+      </div>
+    </main>
+    <footer class="hp2-footer">
+      <span>AgentTune · Independent AI research and open templates</span>
+      <div><a href="/about">About</a><a href="/methods">Methods</a><a href="/agents">For agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -104,7 +104,7 @@ function enhance(html,file){
     else if(file==='agents.html') html=html.replace('</head>','<link rel="alternate" type="text/markdown" title="Agent endpoints as Markdown" href="https://agent-tune.com/agents.md" />\n</head>');
     else if(/^tests\/(?!index\.html$)[^/]+\.html$/.test(file)) html=html.replace('</head>',`<link rel="alternate" type="text/markdown" title="Questionnaire specification as Markdown" href="https://agent-tune.com/${file.replace(/\.html$/,'.md')}" />\n</head>`);
   }
-  if(/^research\/(?!index\.html$).+\.html$/.test(file)&&!html.includes('name="citation_title"')&&html.includes('</head>')){
+  if(!html.includes('data-lab="')&&/^research\/(?!index\.html$).+\.html$/.test(file)&&!html.includes('name="citation_title"')&&html.includes('</head>')){
     const citeTitle=plain((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)||[])[1]||(/<title>([\s\S]*?)<\/title>/.exec(html)||[])[1]||'').replace(/\.$/,'').replace(/\s*[|—·]\s*AgentTune.*$/i,'').trim();
     const rawDate=(/<meta property="article:published_time" content="(\d{4}-\d{2}-\d{2})"/.exec(html)||/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"/.exec(html)||/<time datetime="(\d{4}-\d{2}-\d{2})"/.exec(html)||[])[1]||'2026-11-26';
     const pubUrl=(/<link rel="canonical" href="([^"]+)"/.exec(html)||[])[1]||`https://agent-tune.com/${file.replace(/\.html$/,'')}`;
@@ -138,7 +138,7 @@ function enhance(html,file){
   }
   if(file==='research.html'&&!html.includes('id="september-archive"'))html=html.replace('<!-- SEPTEMBER_RESEARCH_START -->','<details class="lib-disclosure" id="september-archive"><summary>Cohort archive: September 2026 5-model deep-dive &amp; methodology</summary><!-- SEPTEMBER_RESEARCH_START -->').replace('<!-- MAY 2026 ARCHIVE -->','</details><!-- MAY 2026 ARCHIVE -->');
   if(file==='research.html'&&!html.includes('id="may-archive"'))html=html.replace('<!-- MAY 2026 ARCHIVE -->','<details class="lib-disclosure" id="may-archive"><summary>May 2026 archive: earlier models and methods</summary><!-- MAY 2026 ARCHIVE -->').replace('<!-- ARTICLES -->','</details><!-- ARTICLES -->');
-  if(/^(guides|research|models)\//.test(file) && file!=='guides/index.html' && file!=='models/index.html' && !html.includes('class="article-toc"')){
+  if(!html.includes('data-lab="') && /^(guides|research|models)\//.test(file) && file!=='guides/index.html' && file!=='models/index.html' && !html.includes('class="article-toc"')){
     const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])), headings=[];
     html=html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g,(m,attrs,text)=>{
       let id=/\bid="([^"]+)"/.exec(attrs)?.[1];if(!id){let base=slug(text)||'section';id=base;for(let n=2;ids.has(id);n++)id=base+'-'+n;ids.add(id);attrs+=' id="'+id+'"';}headings.push({id,text:plain(text)});return '<h2'+attrs+'>'+text+'</h2>';
@@ -171,7 +171,7 @@ function enhance(html,file){
     return '<a'+attrs+' rel="nofollow">';
   });
   if(!html.includes('src="/site-ui.js"')) html=html.replace('</body>','<script defer src="/site-ui.js"></script>\n</body>');
-  return html;
+  return require('./lab-links')(html,file);
 }
 function markdown(html,url){
  let text=/<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1]||'';
@@ -199,6 +199,10 @@ function markdown(html,url){
    .replace(/\|/g,'\\|')
    .trim();
  };
+ if(html.includes('data-lab="')){
+   text=text.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/g,(_,inner)=>
+     '\n\n> '+inner.trim().replace(/<br\s*\/?>|\n/g,'\n> ')+'\n\n');
+ }
  // Client-only widgets have a separate prose summary for non-interactive readers.
  text=text.replace(/<!--widget-begin-->[\s\S]*?<!--widget-end-->/g,'')
   .replace(/<section class="models-compare-tray"[\s\S]*?<\/section>/g,'');
@@ -232,7 +236,11 @@ function markdown(html,url){
   .replace(/<span class="guide-related-kicker">([\s\S]*?)<\/span>/g,'$1: ')
   .replace(/<div class="guide-related">([\s\S]*?)<\/div>/g,(_,inner)=>'\n\n'+[...inner.matchAll(/<a\b[\s\S]*?<\/a>/g)].map(m=>'- '+m[0]).join('\n')+'\n\n')
   .replace(/<div\b[^>]*class="[^"]*\bguide-snippet\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g,(_,t)=>stash('```markdown\n'+plainCode(t)+'\n```'))
-  .replace(/<pre[^>]*>([\s\S]*?)<\/pre>/g,(_,t)=>stash('```\n'+plainCode(t)+'\n```'))
+  .replace(/<pre[^>]*>([\s\S]*?)<\/pre>/g,(_,t)=>{
+    const body=plainCode(t);
+    const fence='`'.repeat(Math.max(3,...(body.match(/`+/g)||[]).map(run=>run.length+1)));
+    return stash(fence+'\n'+body+'\n'+fence);
+  })
   .replace(/<table\b[^>]*>([\s\S]*?)<\/table>/g,(_,tableHtml)=>{
     const capMatch=/<caption\b[^>]*>([\s\S]*?)<\/caption>/.exec(tableHtml);
     const caption=capMatch?`*${plain(capMatch[1])}*\n\n`:'';
@@ -272,7 +280,7 @@ function markdown(html,url){
   .replace(/\n{3,}/g,'\n\n')
   .replace(/@@BLOCK_(\d+)@@/g,(_,i)=>blocks[+i])
   .replace(/\n{3,}/g,'\n\n').trim();
- const isToolPage=/\/tools\/[^/]+$/.test(url);
+ const isToolPage=!html.includes('data-lab="')&&/\/tools\/[^/]+$/.test(url);
  const agentNote=isToolPage?`\n> **Agent & MCP equivalent:** Connect to \`https://agent-tune.com/mcp\` (Streamable HTTP, zero auth) to call \`build_preferences\`, \`check_instructions\`, \`convert_instructions\`, \`list_roles\`, \`get_role\`, or \`get_free_tools\` deterministically, or import \`https://agent-tune.com/resources/tools/core.js\` locally.\n`:'';
  let yamlSuffix='';
  const researchMatch=/\/research\/([^/]+)$/.exec(url);
