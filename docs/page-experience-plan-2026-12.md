@@ -30,6 +30,8 @@ The article renderer `buildPage` in `tools/build-guides.js` renders guides, stud
 
 Study and model pages also get a data line ("Data and citation: Raw data (JSON) · CSV · Markdown · Cite · How we tested") from `jsonHref`, `csvHref` and the slug. The cite drawer has `id="cite"`. The dateline no longer shows a stray "· ·" and read time counts tables and charts.
 
+Hubs use one header pattern (`.hub-header` with `.hub-kicker`, `.hub-title`, `.hub-verdict`, `.hub-actions`; markup in the comment above its CSS). `parseStatStrip`, `keyFindingsHtml` and `tryThisHtml` are exported from `tools/build-guides.js` for reuse.
+
 CSS for these components is at the end of `styles.css` ("Shared page-experience components"). Area stylesheets load last on their pages (see `areaSheet` in `tools/enhance-pages.js`):
 
 | Stylesheet | Pages |

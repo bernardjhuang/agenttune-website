@@ -561,7 +561,7 @@ ${relatedHtml}${research ? (() => { const { citeHtml, trailHtml } = buildResearc
 `;
 }
 
-module.exports = { buildPage, datesFor, RESEARCH_SERIES, estimateReadMinutes, buildResearchCiteAndTrail };
+module.exports = { buildPage, datesFor, RESEARCH_SERIES, estimateReadMinutes, buildResearchCiteAndTrail, parseStatStrip, keyFindingsHtml, tryThisHtml };
 if (require.main === module) {
 const selected = process.argv.slice(2);
 const specs = fs.readdirSync(SRC).filter((f) => f.endsWith(".json") && (!selected.length || selected.includes(f.replace(/\.json$/, ""))));
