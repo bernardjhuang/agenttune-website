@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-big-five-personalities
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · Big Five
-
 # Big Five scores for 25 AI models.
 
+> Answer: On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
+> Cite: https://agent-tune.com/research/ai-big-five-personalities#cite
+
+Source: https://agent-tune.com/research/ai-big-five-personalities
+Research · Personality Atlas · Big Five
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
-
-**Summary:** On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [Markdown](https://agent-tune.com/research/ai-big-five-personalities.md) · [Cite](https://agent-tune.com/research/ai-big-five-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.
 

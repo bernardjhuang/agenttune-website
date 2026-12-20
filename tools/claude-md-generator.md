@@ -1,24 +1,18 @@
-Source: https://agent-tune.com/tools/claude-md-generator
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
-Free tool · no signup
-
 # Free CLAUDE.md generator.
+
+> Answer: Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions…
+> MCP: No MCP tool builds this project starter. `build_preferences` writes personal reply preferences, not project test, diff or dependency rules. For a role-specific file use `get_role {slug, format:"claude-md"}`. Server: https://agent-tune.com/mcp
+
+Source: https://agent-tune.com/tools/claude-md-generator
+Free tool · no signup
 
 Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
 
-Testing style
+- **Testing style** (choose one): Write/update tests before implementation | Regression tests for bugs | Targeted tests for risky changes (default: Write/update tests before implementation)
 
-Write/update tests before implementationRegression tests for bugsTargeted tests for risky changes
+- **Diff scope** (choose one): Minimal diffs | Current file only unless asked | Adjacent cleanup allowed (default: Minimal diffs)
 
-Diff scope
-
-Minimal diffsCurrent file only unless askedAdjacent cleanup allowed
-
-Dependencies
-
-Ask before adding packagesPrefer native APIs/existing utilitiesCommon packages allowed with rationale
+- **Dependencies** (choose one): Ask before adding packages | Prefer native APIs/existing utilities | Common packages allowed with rationale (default: Ask before adding packages)
 
 Copy CLAUDE.md
 
@@ -26,8 +20,23 @@ Download CLAUDE.md
 
 Merge this into `CLAUDE.md` in your repo root alongside your build and test commands. Keep what helps and [edit it like code](https://agent-tune.com/guides/claude-code-personality).
 
-```
+**Default output** (first option of each setting; the page rewrites it as you choose):
 
+```markdown
+# Agent Instructions
+
+You are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.
+
+## Rules
+- Write or update tests before implementation for bugs and non-trivial features. Verify the failing test before changing production code.
+- Make the smallest correct change. Do not rewrite unrelated code, rename broadly, or reformat files unless asked.
+- Do not add npm, pip, brew, or system dependencies without asking first.
+- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.
+- For long tasks, share brief updates at meaningful checkpoints.
+- Never claim tests passed unless you actually ran them.
+- End with files changed, commands run, and remaining risks.
+
+<!-- Generated with agent-tune.com/tools/claude-md-generator -->
 ```
 
 ## What CLAUDE.md does.

@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/about
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-About AgentTune · Open AI Psychology & Preferences
-
 # Why we measure how AI models behave—and give away every rule block for free.
 
-Created by Bernard Huang · MIT-licensed library & open datasets
+> Answer: Created by Bernard Huang · MIT-licensed library & open datasets
+
+Source: https://agent-tune.com/about
+About AgentTune · Open AI Psychology & Preferences
 
 **In brief:** AgentTune is an independent open-source project built by [Bernard Huang](https://agent-tune.com/about/bernard-huang). We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
 

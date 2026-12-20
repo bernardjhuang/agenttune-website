@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Research](https://agent-tune.com/research) / ChatGPT · Personalization
-
 # How do I change ChatGPT’s tone?
 
-Try warmth for a more personal reply, enthusiasm for more energy, or a written rule for a specific behavior. Compare the difference on the same request.
+> Answer: Try warmth for a more personal reply, enthusiasm for more energy, or a written rule for a specific behavior. Compare the difference on the same request.
+
+Source: https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions
+[Research](https://agent-tune.com/research) / ChatGPT · Personalization
 
 Illustrations plus 32 archived API replies
 

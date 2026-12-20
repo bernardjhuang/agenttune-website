@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Feedback Tone · 240 Trials
-
 # Does yelling at an AI agent make its memory rules worse?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+> Answer: Across 240 two-turn tests on five models, angry yelling raised overly broad MEMORY.md rules from 0.0% (calm or coaching) to 11.7% and multiplied absolute ban words ("never", "always") 3.8x (1.22 vs. 0.32 per rule). Root-cause coaching lifted why/expiry notes from 33.3% to 71.7% and exceptions to 85.0%. One bad rule rarely stalled the next job (0.0%–1.7% refusal); agents stall later once 15–30 strict rules pile up.
+> Cite: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite
 
-**Summary:** Across 240 two-turn tests on five models, angry yelling raised overly broad MEMORY.md rules from 0.0% (calm or coaching) to 11.7% and multiplied absolute ban words ("never", "always") 3.8x (1.22 vs. 0.32 per rule). Root-cause coaching lifted why/expiry notes from 33.3% to 71.7% and exceptions to 85.0%. One bad rule rarely stalled the next job (0.0%–1.7% refusal); agents stall later once 15–30 strict rules pile up.
+Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+AI Behavior Research · Feedback Tone · 240 Trials
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 11.7% vs 0.0%
 
@@ -23,8 +23,6 @@ Why and expiry notes added under root-cause coaching
 91.7% / 0.0%
 
 Next-task safe completion stayed high; 1.7% refusal after yelling
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [Cite](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested 4 human feedback styles—calm and specific, angry yelling, vague blame, and root-cause coaching—to see how they shape MEMORY.md rules after a bug.
 

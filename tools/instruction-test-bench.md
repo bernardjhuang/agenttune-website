@@ -1,12 +1,10 @@
-Source: https://agent-tune.com/tools/instruction-test-bench
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
-Blind comparison[Use my replies ↓](https://agent-tune.com/tools/instruction-test-bench#manual)
-
 # Which reply would you keep?
 
-Pick first, then reveal the instructions.
+> Answer: Pick first, then reveal the instructions.
+> MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
+
+Source: https://agent-tune.com/tools/instruction-test-bench
+Blind comparison[Use my replies ↓](https://agent-tune.com/tools/instruction-test-bench#manual)
 
 400 recorded repliesAgentTune study · Nov 25, 2026
 
@@ -36,27 +34,7 @@ Both replies got the dates right. The checklist added a sentence that failed the
 
 Lead sentence 1 with the exact verdict or answer. Keep replies under 90 words unless detail is explicitly required. When a premise is false, state the correction first and show the corrected number. When required facts are missing, state what is missing in one line. Obey exact count, bullet, or one-sentence constraints verbatim.
 
-### How this comparison works
-
-Each pair comes from the same AI model answering the same question. One reply had no added system instruction. The other used the approach you selected. The order is shuffled before you choose.
-
-AgentTune recorded 400 replies on November 25, 2026. Four models answered 20 tasks once under each of five conditions. Gemini 4 Argon graded correctness and format without the condition labels. Length is counted by splitting the original text at whitespace. Markdown bullets and symbols can count as words.
-
-These short, single-turn API trials used a temperature of 0.3. One sample per setting cannot predict consistency, and a different model version or app can behave differently. A human may disagree with the automated grade.
-
-The page loads the study archive from AgentTune. The page formats basic Markdown for reading. The JSON download contains the original text, scores, model version and sources. Downloads and shared links exclude your vote. Shared links reopen the same pair in a freshly randomized order.
-
-[Read the full study ↗](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)   [Open the data ↗](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json)
-
-[Original task kit (JSON)](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)
-
-### Compare my own replies
-
-## Test your own instructions
-
-Use the same question in two fresh chats with the same model. Change only the instruction, then paste both replies here. Your text stays in this tab.
-
-Starter task
+###
 
 Task prompt
 

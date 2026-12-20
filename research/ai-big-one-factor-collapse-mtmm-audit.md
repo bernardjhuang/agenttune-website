@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Personality Test Audit · 10,000 Sheets
-
 # Why AI personality scores collapse into one helpfulness factor
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: In human testing, the five Big Five traits are independent. Across 20 AI models (10,000 frozen test sheets), 63.58% of Big Five variation collapses onto one general helpfulness factor (Openness +0.47, Conscientiousness +0.51, Agreeableness +0.47, low Neuroticism -0.52), and the first two factors explain 85.74%. Different tests also fail cross-checks (DISC Dominance correlates +0.93 with Neuroticism; MBTI Thinking–Feeling correlates +0.25 with Agreeableness and +0.68 with Openness), showing why quizzes cannot replace hands-on behavior tests.
+> Cite: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite
 
-**Summary:** In human testing, the five Big Five traits are independent. Across 20 AI models (10,000 frozen test sheets), 63.58% of Big Five variation collapses onto one general helpfulness factor (Openness +0.47, Conscientiousness +0.51, Agreeableness +0.47, low Neuroticism -0.52), and the first two factors explain 85.74%. Different tests also fail cross-checks (DISC Dominance correlates +0.93 with Neuroticism; MBTI Thinking–Feeling correlates +0.25 with Agreeableness and +0.68 with Openness), showing why quizzes cannot replace hands-on behavior tests.
+Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Personality Test Audit · 10,000 Sheets
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 63.6%
 
@@ -23,8 +23,6 @@ DISC Dominance vs. Neuroticism cross-test clash
 36.4% vs 13.4%
 
 Neutral "3" answers on physical-body vs. thinking items
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [Cite](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite) · [How we tested](https://agent-tune.com/methods)
 
 In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
 

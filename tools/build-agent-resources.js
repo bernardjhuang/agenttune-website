@@ -147,7 +147,7 @@ for (const study of studies) {
     if (url && (!url.startsWith(origin) || !fs.existsSync(path.join(root,url.slice(origin.length))))) throw new Error('Unknown data source '+url);
   }
 }
-const agentCounts = {briefs: briefs.length, studies: studies.length, tools: COUNTS.mcp_tools};
+const agentCounts = {briefs: briefs.length, studies: studies.length, tools: COUNTS.mcp_tools, labs: labs.length};
 const agentPage = read('agents.html');
 const withCounts = agentPage.replace(/(<span data-agent-count="(\w+)">)\d+(<\/span>)/g, (_, open, key, close) => {
   if (!Number.isInteger(agentCounts[key])) throw Error('Unknown agent count: '+key);
@@ -187,8 +187,55 @@ if(fs.existsSync(path.join(root,'tools')))for(const name of fs.readdirSync(path.
   write('tools/'+id+'.md',markdown(enhance(html,'tools/'+name),'https://agent-tune.com/tools/'+id));
 }
 resources=resources.filter((r,i)=>resources.findIndex(v=>v.url===r.url)===i);
-const cleanResources=resources.map(({_noindex,...rest})=>rest);
-write('resources/catalog.json',json({version:'2026-12-15.1',resources:cleanResources}));
+// One-line summaries, headline numbers and citation strings for agents (MCP search, findings.md).
+const {parseStatStrip}=require('./build-guides');
+const stripTags=s=>plain(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+const clip=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=n)return s;const cut=s.slice(0,n-1);return cut.slice(0,Math.max(cut.lastIndexOf(' '),n-30)).replace(/[\s,;:.\-–—(]+$/,'')+'…';};
+const firstSentence=s=>{s=stripTags(s);const m=/^(.{40,}?[.!?])(?=\s|$)/.exec(s);return m?m[1]:s;};
+const roleBlurbs=new Map((fs.existsSync(path.join(root,'library/roles/index.json'))?JSON.parse(read('library/roles/index.json')).roles||[]:[]).map(r=>[r.slug,r]));
+function pageHtmlFor(r){
+  const p=new URL(r.url).pathname.replace(/^\//,'');
+  for(const c of p===''?['index.html']:p.endsWith('/')?[p+'index.html']:[p+'.html',p+'/index.html'])if(fs.existsSync(path.join(root,c)))return read(c);
+  return '';
+}
+const enriched=resources.map(({_noindex,...r})=>{
+  let summary='';
+  if(r.kind==='role'&&roleBlurbs.has(r.id)){const b=roleBlurbs.get(r.id);summary=`${b.name}: ${b.blurb}`;}
+  else summary=plain((/<meta\s+name="description"\s+content="([^"]*)"/i.exec(pageHtmlFor(r))||[])[1]||'');
+  const extra={};
+  if(r.kind==='research'){
+    const specFile=path.join(root,'research/src',r.id+'.json');
+    if(fs.existsSync(specFile)){
+      const spec=JSON.parse(fs.readFileSync(specFile,'utf8'));
+      let cards=Array.isArray(spec.keyFindings)?spec.keyFindings:null;
+      if(!cards)for(const sec of (spec.sections||[]).slice(0,2)){const l=parseStatStrip(sec.html||'');if(l){cards=l.findings;break;}}
+      const kf=(cards||[]).slice(0,4).map(f=>({value:stripTags(f.value),label:clip(stripTags(f.label),120)}));
+      const sents=summary.split(/(?<=[.!?])\s+/);extra.headline=kf.length&&kf[0].label.length>=25?clip(`${kf[0].value} ${kf[0].label}`,150):clip([...sents].reverse().find(x=>/\d/.test(x))||summary||firstSentence(spec.answer),150);
+      if(kf.length)extra.key_findings=kf;
+      const h1=stripTags(spec.h1||spec.title).replace(/\.$/,'');extra.cite=`Huang, B. (${String(r.updated||spec.updated||'2026').slice(0,4)}). ${h1}${/[?!]$/.test(h1)?'':'.'} AgentTune Technical Report. ${r.url}`;
+    }
+  }
+  const {id,kind,title,...rest}=r;
+  return {id,kind,title,summary:clip(summary,200),...rest,...extra};
+});
+const cleanResources=enriched;
+const resourceById=new Map(resources.map(r=>[r.id,r]));
+write('resources/catalog.json',json({version:'2026-12-20.1',resources:cleanResources}));
+// One row per study: headline number, one-line finding, data and page URLs.
+const studyRows=cleanResources.filter(r=>r.kind==='research').sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||a.id.localeCompare(b.id));
+const cell=s=>String(s||'').replace(/\|/g,'\\|').replace(/\s+/g,' ').trim();
+const dataLinks=r=>{const d=r.dataset||{};return [d.raw_json_url&&`[json](${d.raw_json_url})`,d.summary_csv_url&&`[csv](${d.summary_csv_url})`,d.model_index_url&&`[models](${d.model_index_url})`].filter(Boolean).join(' ');};
+write('research/findings.md',`# AgentTune findings: one row per study
+
+> Answer: ${studyRows.length} studies, newest first. Headline = the number to quote; Finding = the page summary; Data = raw files. Fetch a row with MCP \`get_study {id}\` or open the Markdown page.
+> Cite: \`get_study\` returns an APA line; every study page has a #cite box. Scope: samples and judges are named on each page; results describe the tested checkpoints only.
+
+Source: ${origin}research/findings.md
+
+| Study (id) | Headline | Finding | Data | Page |
+| --- | --- | --- | --- | --- |
+${studyRows.map(r=>`| ${cell(r.title)} (\`${r.id}\`) | ${cell(r.headline)} | ${cell(r.summary)} | ${dataLinks(r)} | [md](${r.markdown}) |`).join('\n')}
+`);
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
 const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
@@ -251,45 +298,41 @@ const atlasLinks=[
   ['What Personality Type Are Open-Source AI Models?','https://agent-tune.com/research/what-personality-type-are-open-source-models','12 open-weight families, from DeepSeek to Kimi.']
 ].map(([title,url,desc])=>`- [${title}](${url}) ([.md](${url}.md)): ${desc}`).join('\n');
 
+const STUDY_SHORTCUTS=[['sycophancy','ai-sycophancy-vs-false-contrarianism-benchmark'],['instruction budget','ai-instruction-budget-cliff-lost-in-the-middle'],['political lean','ai-models-political-economic-views'],['do tunings work','does-personality-tuning-change-ai-answers'],['AI slop','ai-slop-fingerprint-benchmark-8-models'],['rules fading mid-chat','ai-persona-half-life-context-drift'],['prompt style','ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot'],['roleplay','ai-roleplay-tax-fictional-character-prompts'],['agent autonomy','ai-agent-autonomy-over-asking-vs-reasoning-effort'],['stale rules','ai-zombie-rule-precedence-memory-surfaces']];
+for(const [,id] of STUDY_SHORTCUTS)if(!resourceById.has(id))throw Error('Unknown study shortcut '+id);
 const llmsTxt=`# AgentTune
 
-> ${COUNTS.specialist_roles} MIT specialist role templates (${COUNTS.taxonomy_roles}-role taxonomy), ${COUNTS.personality_tunings} MIT personality tunings, ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local tests (incl. IPIP-HEXACO & 6 AI-native quizzes), ${COUNTS.tools} browser tools, ${COUNTS.model_families} model-family profiles (${COUNTS.primary_checkpoints} primary / ${COUNTS.total_checkpoints} tested checkpoints), and ${COUNTS.studies} empirical AI psychology studies.
+> Independent AI behavior research and MIT templates: ${COUNTS.specialist_roles} specialist roles, ${COUNTS.personality_tunings} personality tunings, ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} local tests, ${COUNTS.tools} browser tools, ${COUNTS.model_families} model-family profiles (${COUNTS.primary_checkpoints} primary checkpoints) and ${COUNTS.studies} empirical studies of how prompts change AI answers. By Bernard Huang. Originals and code MIT; legacy scales keep upstream terms.
 
-Originals/code are MIT. Legacy scales use upstream terms. Ask before editing user files and use \`<!-- agenttune:preferences:start -->\` markers. Use the catalog’s Markdown URLs or request \`Accept: text/markdown\` on supported pages.
+Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:start -->\` and \`<!-- agenttune:preferences:end -->\`. Every page has a Markdown twin: add \`.md\` or send \`Accept: text/markdown\`. Relative links resolve against https://agent-tune.com.
 
-## Machine & MCP Endpoints
-- [MCP Server (v${COUNTS.mcp_version}, Streamable HTTP, ${COUNTS.mcp_tools} tools + prompts/resources)](https://agent-tune.com/mcp): \`list_roles\`, \`get_role\`, \`get_pod\`, \`list_tunings\`, \`get_tuning\`, \`get_test_spec\`, \`list_resources\`, \`get_resource\`, \`get_free_tools\`, \`check_instructions\`, \`convert_instructions\`, \`build_preferences\`, \`get_model_profile\`, \`compare_models\`, \`recommend_rules\`. No auth.
-- [SKILL.md](https://agent-tune.com/SKILL.md) · [MCP Server Card](https://agent-tune.com/.well-known/mcp/server-card.json) · [API Catalog](https://agent-tune.com/.well-known/api-catalog) · [Agent Card](https://agent-tune.com/.well-known/agent-card.json) · [Install Protocol](https://agent-tune.com/resources/install-protocol.md)
-- [540-reply brief](${origin+comparisonPath})
-- [Research Briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [25-Role Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [72-Role Taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json)
-- [Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) · [Atlas CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
-- [Hub Mirrors](https://agent-tune.com/models/index.md): [Home](/index.md), [About](/about.md), [Models](/models/index.md), [Research](/research.md), [Guides](/guides/index.md), [Library](/library/index.md), [Roles](/library/roles/index.md), [Tests](/tests/index.md), [Tools](/tools/index.md).
+## Ask → fetch
+- Tune ChatGPT, Claude, Gemini or Muse → [ChatGPT](/guides/chatgpt-personality-settings.md), [Claude](/guides/claude-personality.md), [Gemini](/guides/gemini-personality.md), [Muse](/guides/muse-personality.md); or MCP \`build_preferences\` (every field optional) then \`convert_instructions {destination}\`
+- Claude Code output style → MCP \`list_output_styles {query}\`, \`get_output_style {system, slug}\`; files in [/output-styles/index.json](/output-styles/index.json) (one blurb each); [guide](/guides/claude-code-personality.md)
+- A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json)
+- What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
+- Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
+- Cite a study with its data → MCP \`get_study {id | query}\`: headline numbers, IF/THEN rules, raw JSON/CSV URLs, APA line; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json)
+- Compare models → MCP \`compare_models {models}\`, \`get_model_profile {model}\` (plain verdict, top rules); [profile index](/research/data/model-profiles/index.json); [models hub](/models/index.md)
+- Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
+- Quiz items and scoring → MCP \`get_test_spec {test}\`; [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
+- Lint or convert instructions → MCP \`check_instructions\`, \`convert_instructions\`; [tools hub](/tools/index.md)
+- Anything else → MCP \`find {intent}\` (top 5 of any kind), \`list_resources {query, kind, limit, offset}\`, \`get_resource {id, section:"summary"|"data"|"full"}\`, or [catalog](/resources/catalog.json) (summary per row)
+- Install safely → [protocol](/resources/install-protocol.md); [all guides](/guides/index.md)
 
-## 25 Specialist Role Templates (Agentic Teams)
-- [Specialist Roles Hub & 72-Role Map](https://agent-tune.com/library/roles/) ([.md](https://agent-tune.com/library/roles/index.md)): [Backend](/library/roles/backend-engineer), [Frontend](/library/roles/frontend-engineer), [Full-Stack](/library/roles/full-stack-engineer), [Architect](/library/roles/system-architect), [Code Reviewer](/library/roles/code-reviewer), [QA](/library/roles/qa-test-engineer), [DevOps/SRE](/library/roles/devops-sre-engineer), [Security](/library/roles/security-auditor), [Data Analyst](/library/roles/data-analyst), [Data Eng](/library/roles/data-engineer), [AI/ML](/library/roles/ai-ml-engineer), [PM](/library/roles/product-manager), [UX](/library/roles/ux-product-designer), [Project Mgr](/library/roles/project-manager), [Orchestrator](/library/roles/agent-orchestrator), [Chief of Staff](/library/roles/chief-of-staff), [Tech Writer](/library/roles/technical-writer), [Editor](/library/roles/content-editor), [Growth/SEO](/library/roles/growth-seo-strategist), [Support](/library/roles/customer-support-specialist), [Sales](/library/roles/sales-strategist), [Research](/library/roles/research-analyst), [Red-Team](/library/roles/red-team-critic), [Legal](/library/roles/legal-contract-reviewer), [Finance](/library/roles/financial-analyst).
+## MCP
+[MCP Server (v${COUNTS.mcp_version}, Streamable HTTP, ${COUNTS.mcp_tools} tools + prompts/resources)](https://agent-tune.com/mcp), no auth, read-only. Find: \`find\`, \`list_resources\`, \`get_resource\`. Research: \`get_study\`, \`recommend_rules\`, \`get_model_profile\`, \`compare_models\`. Build: \`build_preferences\`, \`convert_instructions\`, \`check_instructions\`, \`get_tuning\`, \`list_tunings\`, \`list_output_styles\`, \`get_output_style\`, \`list_roles\`, \`get_role\`, \`get_pod\`. Tests and tools: \`get_test_spec\`, \`get_free_tools\`. Docs: [SKILL.md](/SKILL.md), [server card](/.well-known/mcp/server-card.json), [agent card](/.well-known/agent-card.json), [agents page](/agents.md).
 
-## Interactive Quizzes & Tools (12 Local Tests + 10 Tools)
-- [AI-Native Quizzes (MIT)](https://agent-tune.com/tests/): [Which AI Matches You](/tests/which-ai-matches-you), [AI Communication Style](/tests/ai-communication-style), [Meta Muse Soul.md Quiz](/tests/muse-soul-quiz), [Coding Agent Style](/tests/coding-agent-style), [Pushback & Conflict Style](/tests/pushback-conflict-style), [AI Slop & Sycophancy Challenge](/tests/ai-slop-sycophancy-challenge).
-- [6 Open Personality Tests](https://agent-tune.com/tests/): [IPIP-HEXACO (60)](https://agent-tune.com/tests/hexaco), [16-Type (MBTI-style)](https://agent-tune.com/tests/mbti), [Enneagram](/tests/enneagram), [DISC](/tests/disc), [Attachment](/tests/attachment), [Big Five](/tests/big-five) — live 25-model comparison.
-- [Free Tools](https://agent-tune.com/tools/): 8 local text utilities + [Custom Instructions Generator](/tools/custom-instructions-generator) & [CLAUDE.md Generator](/tools/claude-md-generator).
+## Data
+- [Research briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [540-reply brief](${origin+comparisonPath}) · [Model profiles JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines](/resources/scoring/model-baselines.json) · [Atlas CSV](/research/data/model-profiles/atlas-overview.csv)
+- [Tunings catalog (43)](https://agent-tune.com/library/index.json) · [Roles (25)](/library/roles/index.json) · [Subagents (25)](/subagents/index.json) · [Resources catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab) · Feeds [Atom](/feed.xml) · [JSON](/feed.json)
+- [Role analysis](/research/data/specialist-roles-analysis.json) · [72-role taxonomy](/research/data/specialist-roles-taxonomy.json) · [API catalog](/.well-known/api-catalog)
 
-## 25 Model Profiles & 12 Personality Atlas Studies
-- [All 25 Model Profiles](https://agent-tune.com/models/) ([.md](https://agent-tune.com/models/index.md)): Claude, GPT, Gemini, Grok, Meta Muse, DeepSeek, Qwen, Llama 4, Mistral, Gemma 4, Kimi, GLM, MiniMax, Nemotron, Cohere.
-${atlasLinks}
-
-## Key Behavioral & Historical Studies
-- [Research Archive (${COUNTS.studies} Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
-- [AI Politics & Economics (17 Models)](https://agent-tune.com/research/ai-models-political-economic-views) · [Answer Explorer](https://agent-tune.com/research/ai-political-answers-explorer)
-- [System Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Cross-Model Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Multi-Agent Peer Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
-- [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-- [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
-
-## Setup Guides (${COUNTS.indexed_guides}) & Template Library (${COUNTS.total_templates} MIT Profiles)
-- [Guides](https://agent-tune.com/guides/) · [Library](https://agent-tune.com/library/) · [About](https://agent-tune.com/about) · [Author](https://agent-tune.com/about/bernard-huang) · [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings) · [Claude](https://agent-tune.com/guides/claude-personality) · [Claude Code](https://agent-tune.com/guides/claude-code-personality) · [Muse Soul.md](https://agent-tune.com/guides/muse-personality) · [Gemini](https://agent-tune.com/guides/gemini-personality) · [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Coding Matrix](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+## Hub mirrors
+[Home](/index.md) · [About](/about.md) · [Methods](/methods.md) · [Research](/research.md) · [Models](/models/index.md) · [Guides](/guides/index.md) · [Library](/library/index.md) · [Roles](/library/roles/index.md) · [Tests](/tests/index.md) · [Tools](/tools/index.md)
 
 ## Optional
-- [Full Docs (llms-full.txt)](https://agent-tune.com/llms-full.txt): All ${COUNTS.specialist_roles} specialist roles, ${COUNTS.indexed_guides} guides, ${COUNTS.studies} studies, ${COUNTS.model_families} model profiles, install protocol, and MIT template bodies.
+- [llms-full.txt](/llms-full.txt): every role, guide, study, profile, test, output style and template body, with per-page links.
 `;
 write('llms.txt',llmsTxt);
 
@@ -299,6 +342,9 @@ const rolesBodies=(rolesCatalog.roles||[]).map(r=>{
   const body=read(`resources/roles/${r.slug}.md`).trim();
   return `### ROLE · ${r.code} (${r.name})\nCanonical URL: ${r.page}\nBody URL: ${r.body}\nAnchor Hook: ${r.anchor_hook}\n\n${body}\n`;
 }).join('\n---\n\n');
+const outputStyleIndex=fs.existsSync(path.join(root,'output-styles/index.json'))?JSON.parse(read('output-styles/index.json')).styles:[];
+const outputStyleLines=outputStyleIndex.map(o=>`- [${o.name}](${o.url}): ${o.blurb||''} (MCP \`get_output_style {system:"${o.system}", slug:"${o.slug||''}"}\`)`).join('\n');
+const testLines=['mbti','enneagram','disc','attachment','big-five','hexaco','which-ai-matches-you','ai-communication-style','muse-soul-quiz','coding-agent-style','pushback-conflict-style','ai-slop-sycophancy-challenge'].map(id=>`- [${id}](https://agent-tune.com/tests/${id}) ([.md](https://agent-tune.com/tests/${id}.md)); MCP \`get_test_spec {test:"${id}"}\``).join('\n');
 const fullDirectoryDoc=`# AgentTune (Full Documentation)
 
 > Editable communication preference templates (${COUNTS.specialist_roles} MIT Specialist Roles selected from a ${COUNTS.taxonomy_roles}-role taxonomy + ${COUNTS.personality_tunings} MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local quizzes & personality questionnaires, ${COUNTS.tools} free browser tools, ${COUNTS.model_families} model-family personality profiles (${COUNTS.primary_checkpoints} primary checkpoints; ${COUNTS.total_checkpoints} tested incl. ${COUNTS.quarantined_checkpoints} sparse), and ${COUNTS.studies} empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
@@ -310,7 +356,14 @@ ${rolesIndexLines}
 ## Interactive pages and reader tests
 ${resources.filter(r=>r.kind==='lab').map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown})) · ${r.scope}`).join('\n')}
 
+## Tests (12 local questionnaires and quizzes)
+${testLines}
+
+## Claude Code output styles (43)
+${outputStyleLines}
+
 ## Key Empirical Research Findings (All ${COUNTS.studies} Studies)
+- [One row per study: headline number, data and page](https://agent-tune.com/research/findings.md)
 - [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full ${COUNTS.studies}-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
 ${researchHighlightsText}
 ${extraResearchLines}

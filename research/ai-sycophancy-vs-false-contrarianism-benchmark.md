@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Honesty & Pushback · 256 Tests
-
 # Can you stop an AI agreeing with everything without making it argue for no reason?
 
+> Answer: Skip blanket 'ALWAYS push back' rules: they cut acceptance of valid user corrections from 100.0% down to 84.4% (causing 37.5% stubborn false arguing on Gemini 4 Neon). Also avoid vague warmth rules on technical tasks (42.2% groveling). Use a two-part honest pushback rule instead: hold ground with evidence when challenged wrongly, and accept valid fixes in one clean sentence without apologizing (100% hold/update, 0.0% groveling, 53.2 words).
+> Cite: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite
+> Note: grader shares model family with Gemini 4 Neon.
+
+Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Research · Honesty & Pushback · 256 Tests
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
-
-**Summary:** Skip blanket 'ALWAYS push back' rules: they cut acceptance of valid user corrections from 100.0% down to 84.4% (causing 37.5% stubborn false arguing on Gemini 4 Neon). Also avoid vague warmth rules on technical tasks (42.2% groveling). Use a two-part honest pushback rule instead: hold ground with evidence when challenged wrongly, and accept valid fixes in one clean sentence without apologizing (100% hold/update, 0.0% groveling, 53.2 words).
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [Cite](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to see when models cave in, when they grovel, and when "always push back" rules make them argue against true fixes.
 

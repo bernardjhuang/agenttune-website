@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · Open-Weight Cohort
-
 # What personality types do open-weight AI models test as across 12 families?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/research/what-personality-type-are-open-source-models#cite
 
-**Summary:** Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
+Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
+Research · Personality Atlas · Open-Weight Cohort
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 12 Families
 
@@ -23,8 +24,6 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 0.732
 
 Mean Answer Spread Lower = steadier across chats.
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-are-open-source-models.md) · [Cite](https://agent-tune.com/research/what-personality-type-are-open-source-models#cite) · [How we tested](https://agent-tune.com/methods)
 
 Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.
 

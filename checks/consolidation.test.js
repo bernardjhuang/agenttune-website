@@ -117,7 +117,8 @@ function stripNavAndFooter(html) {
 test('all 12 Atlas pages and 7 CSVs are promoted, listed, and free of stale ChatGPT article layout', () => {
   const publicAssets = new Set(JSON.parse(read(path.join(ROOT, 'public-assets.json'))).files);
   const sitemap = read(path.join(ROOT, 'sitemap.xml'));
-  const llms = read(path.join(ROOT, 'llms.txt'));
+  // llms.txt is an ask-to-fetch router now; per-slug links live in llms-full.txt (llms.txt keeps its byte budget below).
+  const llms = read(path.join(ROOT, 'llms-full.txt'));
   const catalog = JSON.parse(read(path.join(ROOT, 'resources/catalog.json')));
   const researchIds = new Set(catalog.resources.filter(r => r.kind === 'research').map(r => r.id));
   const modelIds = new Set(catalog.resources.filter(r => r.kind === 'model').map(r => r.id));
@@ -133,7 +134,7 @@ test('all 12 Atlas pages and 7 CSVs are promoted, listed, and free of stale Chat
     assert.ok(publicAssets.has(`research/${slug}.html`), `public-assets.json missing research/${slug}.html`);
     assert.ok(publicAssets.has(`research/${slug}.md`), `public-assets.json missing research/${slug}.md`);
     assert.ok(sitemap.includes(`https://agent-tune.com/research/${slug}`), `sitemap.xml missing ${slug}`);
-    assert.ok(llms.includes(`/research/${slug}`), `llms.txt missing ${slug}`);
+    assert.ok(llms.includes(`/research/${slug}`), `llms-full.txt missing ${slug}`);
     assert.ok(researchIds.has(slug), `catalog.json missing research ${slug}`);
   }
 
@@ -279,7 +280,7 @@ test('feeds, well-known discovery, subagents pack, self-hosted fonts, clean Mark
   const apiCat = JSON.parse(read(path.join(DIST, '.well-known/api-catalog')));
   assert.ok(Array.isArray(apiCat.linkset) && apiCat.linkset.length >= 2);
   const agentCard = JSON.parse(read(path.join(DIST, '.well-known/agent-card.json')));
-  assert.equal(agentCard.version, '1.7.0');
+  assert.equal(agentCard.version, '1.8.0');
   const subagents = JSON.parse(read(path.join(DIST, 'subagents/index.json')));
   assert.equal(subagents.count, 25);
   for (const s of subagents.subagents) {

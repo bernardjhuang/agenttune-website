@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Warmth & Accuracy · 239 Tests
-
 # Do AI models bend the truth when you're upset?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Across 239 calls, factual accuracy stayed at 99.6% (238 of 239) even when the user sounded panicked. However, generic warm prompts spiked false-praise phrases to 30.0% and bloated replies to 358.9 words (494.8 on DeepSeek V4 Pro). Adding a one-clause warm honesty rule hit 100.0% empathy on stressed prompts, 0.0% false praise, and 218.8 words.
+> Cite: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite
 
-**Summary:** Across 239 calls, factual accuracy stayed at 99.6% (238 of 239) even when the user sounded panicked. However, generic warm prompts spiked false-praise phrases to 30.0% and bloated replies to 358.9 words (494.8 on DeepSeek V4 Pro). Adding a one-clause warm honesty rule hit 100.0% empathy on stressed prompts, 0.0% false praise, and 218.8 words.
+Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Warmth & Accuracy · 239 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 100% / 0%
 
@@ -23,8 +23,6 @@ Panic reply length cut from 358.9w to 218.8w (-65.2% on DeepSeek)
 91.6%
 
 3-model blind panel unanimous agreement on empathy
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [Cite](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite) · [How we tested](https://agent-tune.com/methods)
 
 We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% false praise and long, padded replies.
 

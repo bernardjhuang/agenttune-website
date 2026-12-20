@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI behavior · 34 studies
-
 # What changes how AI answers?
 
-Read two real replies before you see the prompt. Choose the one you’d keep, then check how often the same instruction helped on other tasks.
+> Answer: Read two real replies before you see the prompt. Choose the one you’d keep, then check how often the same instruction helped on other tasks.
+
+Source: https://agent-tune.com/research
+AI behavior · 34 studies
 
 [Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)[All studies ↓](https://agent-tune.com/research#study-index-heading)
 

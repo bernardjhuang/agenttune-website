@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tools/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Browser-only · Free · No signup
-
 # What do you want to change?
 
-Write instructions, fix conflicting rules or compare two replies. Choose a task to get started.
+> Answer: Write instructions, fix conflicting rules or compare two replies. Choose a task to get started.
+
+Source: https://agent-tune.com/tools/
+Browser-only · Free · No signup
 
 Your text stays in this browser. The generator saves drafts on this device for seven days.
 

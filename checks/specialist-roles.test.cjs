@@ -70,6 +70,7 @@ test("all 25 specialist role templates pass core.check() with zero findings and 
 test("all 25 specialist role pages, hub, OG PNGs, SVG charts, sitemap, and dist assets are published cleanly", () => {
   const sitemap = readDist("sitemap.xml");
   const llms = readDist("llms.txt");
+  const llmsFull = readDist("llms-full.txt");
   const catalog = JSON.parse(readDist("library/roles/index.json"));
 
   assert.equal(catalog.count, 25);
@@ -117,7 +118,7 @@ test("all 25 specialist role pages, hub, OG PNGs, SVG charts, sitemap, and dist 
       assert.ok(fs.existsSync(path.join(DIST, rel)), `dist missing ${rel}`);
     }
     assert.ok(sitemap.includes(`<loc>https://agent-tune.com/library/roles/${r.slug}</loc>`), `sitemap missing ${r.slug}`);
-    assert.ok(llms.includes(`/library/roles/${r.slug}`), `llms.txt missing ${r.slug}`);
+    assert.ok(llmsFull.includes(`/library/roles/${r.slug}`), `llms-full.txt missing ${r.slug}`); // llms.txt is a router; per-slug lists live in llms-full.txt
     assert.ok(libraryHubHtml.includes(`/library/roles/${r.slug}`), `/library/ missing link to ${r.slug}`);
 
     const html = readDist(htmlRel);
@@ -151,7 +152,7 @@ test("MCP server exposes all 25 specialist roles via list_resources(kind='role')
       env
     });
 
-  const list = await (await call({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_resources", arguments: { kind: "role" } } })).json();
+  const list = await (await call({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_resources", arguments: { kind: "role", limit: 100 } } })).json();
   assert.ok(!list.result.isError);
   assert.equal(list.result.structuredContent.resources.length, 25);
 

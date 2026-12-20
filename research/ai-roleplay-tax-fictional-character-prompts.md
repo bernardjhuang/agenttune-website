@@ -1,14 +1,12 @@
-Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Character Prompts · 300 Replies
-
 # Does fictional character roleplay hurt AI accuracy?
 
+> Answer: Yes—full character roleplay imposes a real accuracy and length penalty (88.3% correctness, 80.0% format pass, 162.7 words, 91.7% filler across 300 replies). Calibrated 85/15 character prompts—locking answer-first rules at 85% and capping dry wit at 15% with zero asterisk stage directions—hit 100.0% correctness on TARS (50.0 words, 0.0% filler) and Feynman (68.8 words, 6.7% filler), lifting DeepSeek V4 Pro +20.0 pp from 80.0% to 100.0%.
+> Cite: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite
+
+Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Research · Character Prompts · 300 Replies
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026
-
-**Summary:** Yes—full character roleplay imposes a real accuracy and length penalty (88.3% correctness, 80.0% format pass, 162.7 words, 91.7% filler across 300 replies). Calibrated 85/15 character prompts—locking answer-first rules at 85% and capping dry wit at 15% with zero asterisk stage directions—hit 100.0% correctness on TARS (50.0 words, 0.0% filler) and Feynman (68.8 words, 6.7% filler), lifting DeepSeek V4 Pro +20.0 pp from 80.0% to 100.0%.
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [Cite](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies) to measure the accuracy penalty of full roleplay—and how an 85/15 split keeps the voice at 100.0% accuracy.
 

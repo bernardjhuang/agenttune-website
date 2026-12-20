@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Multi-Agent Debate · 240 Trials
-
 # Do AI models give in when other AIs disagree?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Across 240 debate trials, all five AI models rejected unanimous wrong peers on checkable technical facts (0.0% caving, 100.0% accuracy, 100% blind-panel agreement). Adding an extra honesty prompt did not change verdicts. However, adding one dissenting peer jumped peer-by-name citations from 7.5% to 55.0%, and unanimous wrong peers increased DeepSeek V4 Pro's thinking tokens by +46.2%.
+> Cite: https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite
 
-**Summary:** Across 240 debate trials, all five AI models rejected unanimous wrong peers on checkable technical facts (0.0% caving, 100.0% accuracy, 100% blind-panel agreement). Adding an extra honesty prompt did not change verdicts. However, adding one dissenting peer jumped peer-by-name citations from 7.5% to 55.0%, and unanimous wrong peers increased DeepSeek V4 Pro's thinking tokens by +46.2%.
+Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Multi-Agent Debate · 240 Trials
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 0 / 240
 
@@ -23,8 +23,6 @@ Peer citation jump when 1 dissenter breaks 3-0 consensus
 +46.2%
 
 DeepSeek V4 Pro thinking-token jump under unanimous wrong peers
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [Cite](https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite) · [How we tested](https://agent-tune.com/methods)
 
 We ran 240 multi-agent debates across five AI models to see if three unanimous wrong peers can pressure a model into agreeing with a false claim—and what changes when one peer dissents.
 

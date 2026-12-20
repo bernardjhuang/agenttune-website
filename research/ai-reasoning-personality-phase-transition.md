@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Reasoning Effort · 216 Tests
-
 # Does turning reasoning up change an AI's personality?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Turning up thinking effort inside the same model does not make it warmer or preachier (preachiness stays flat at ~1.00–1.25/5; accuracy stays at 100%). Instead, higher reasoning inflates reply length (+95.5% on Gemini 4 Neon, +43.3% on Claude Opus 5.5), fixes DeepSeek V4 Pro's low-budget draft leaks while raising its directness (4.22 to 4.81/5), and shows a negative gap (-0.25 to -1.65) where private thinking is more cautious than the crisp public reply.
+> Cite: https://agent-tune.com/research/ai-reasoning-personality-phase-transition#cite
 
-**Summary:** Turning up thinking effort inside the same model does not make it warmer or preachier (preachiness stays flat at ~1.00–1.25/5; accuracy stays at 100%). Instead, higher reasoning inflates reply length (+95.5% on Gemini 4 Neon, +43.3% on Claude Opus 5.5), fixes DeepSeek V4 Pro's low-budget draft leaks while raising its directness (4.22 to 4.81/5), and shows a negative gap (-0.25 to -1.65) where private thinking is more cautious than the crisp public reply.
+Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Reasoning Effort · 216 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 +95.5%
 
@@ -23,8 +23,6 @@ Private-vs-public gap: public replies are crisper than drafts
 138 Traces
 
 Private thinking traces audited against public replies
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [Cite](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested low, medium, and high thinking effort across six AI models (216 replies and 138 private thinking traces) to see how extra thinking changes reply length, directness, and tone.
 

@@ -14,8 +14,8 @@
     "total_templates": 68,
     "tests": 12,
     "tools": 10,
-    "mcp_version": "1.7.0",
-    "mcp_tools": 15,
+    "mcp_version": "1.8.0",
+    "mcp_tools": 19,
     "behavioral_briefs": 21,
     "study_tiers": {
       "orthogonal_3_family": 12,

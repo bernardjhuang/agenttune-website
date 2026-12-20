@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Prompt Writing · 400 Replies
-
 # Which way of writing instructions works best?
 
+> Answer: Lead with a ~50-word behavioral checklist: it hit 100.0% accuracy across all 4 models in 26.3 words. Add 2–3 specific 'never' bans when zero filler is essential (100.0% zero-filler, 0.0% backfire leaks), and save trait adjectives (52.8 words, 3.71/5 voice) or worked examples (25.7 words) for style rather than task accuracy.
+> Cite: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#cite
+> Note: grader shares model family with Gemini 4 Neon.
+
+Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Research · Prompt Writing · 400 Replies
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
-
-**Summary:** Lead with a ~50-word behavioral checklist: it hit 100.0% accuracy across all 4 models in 26.3 words. Add 2–3 specific 'never' bans when zero filler is essential (100.0% zero-filler, 0.0% backfire leaks), and save trait adjectives (52.8 words, 3.71/5 voice) or worked examples (25.7 words) for style rather than task accuracy.
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [Cite](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro comparing four prompt styles: trait adjectives, "never" bans, short checklists, and worked examples.
 

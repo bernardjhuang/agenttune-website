@@ -73,14 +73,53 @@ export async function onRequest(context) {
     }
   }
 
+  const wantsMarkdown = prefersMarkdown(request.headers.get('accept'));
   const res = await next();
   const ct = (res.headers.get('content-type') || '').toLowerCase();
+
+  // A 404 for a client that asked for Markdown gets a short Markdown pointer, not the HTML error page.
+  if (res.status === 404 && wantsMarkdown && (method === 'GET' || method === 'HEAD') && !/\.(?:json|csv|xml|js|css|png|svg|ico|woff2?)$/i.test(url.pathname)) {
+    const body = notFoundMarkdown(url.pathname);
+    const headers = withVaryAccept(new Headers({ 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'no-store' }));
+    headers.set('x-markdown-tokens', String(Math.max(1, Math.ceil(body.length / 4))));
+    return new Response(method === 'HEAD' ? null : body, { status: 404, headers });
+  }
+
+  // Direct .md responses carry the same token estimate as negotiated ones.
+  if (res.status === 200 && (method === 'GET' || method === 'HEAD') && /\.md$/i.test(url.pathname) && !res.headers.get('x-markdown-tokens')) {
+    const len = Number(res.headers.get('content-length'));
+    const buf = Number.isFinite(len) && len > 0 && method === 'HEAD' ? null : await res.arrayBuffer();
+    const bytes = buf ? buf.byteLength : len;
+    const headers = new Headers(res.headers);
+    headers.set('x-markdown-tokens', String(Math.max(1, Math.ceil(bytes / 4))));
+    return new Response(method === 'HEAD' ? null : buf, { status: res.status, statusText: res.statusText, headers });
+  }
+
   if (ct.includes('text/html')) {
-    return new Response(res.body, {
-      status: res.status,
-      statusText: res.statusText,
-      headers: withVaryAccept(res.headers)
-    });
+    const headers = withVaryAccept(res.headers);
+    // Point crawlers and agents at the Markdown twin when one exists.
+    if (res.status === 200 && (method === 'GET' || method === 'HEAD') && env && env.ASSETS) {
+      const mdPath = candidateMarkdownPath(url.pathname);
+      if (mdPath) {
+        try {
+          const probe = await env.ASSETS.fetch(new Request(new URL(mdPath, url.origin).toString(), { method: 'HEAD' }));
+          if (probe.ok) headers.append('link', `<${new URL(mdPath, url.origin).href}>; rel="alternate"; type="text/markdown"`);
+        } catch (_) { /* no mirror header */ }
+      }
+    }
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   return res;
+}
+
+function notFoundMarkdown(pathname) {
+  const safe = String(pathname).replace(/[^\w\-./~%]/g, '').slice(0, 120);
+  return `# Not found
+
+> Answer: There is no page at \`${safe}\`. Start from https://agent-tune.com/llms.txt (ask-to-fetch routes) or search with the MCP \`find {intent}\` tool at https://agent-tune.com/mcp.
+
+- Catalog of every page, with summaries: https://agent-tune.com/resources/catalog.json
+- One row per study: https://agent-tune.com/research/findings.md
+- Hubs: /research.md, /models/index.md, /guides/index.md, /library/index.md, /tools/index.md
+`;
 }

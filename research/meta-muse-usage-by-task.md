@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research/meta-muse-usage-by-task
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Research](https://agent-tune.com/research) / Meta Muse · Usage worksheet
-
 # How far will your Muse allowance go?
 
-Measure a task once, then see what a week of similar work could use. Add more readings to see the range you actually observed.
+> Answer: Measure a task once, then see what a week of similar work could use. Add more readings to see the range you actually observed.
+
+Source: https://agent-tune.com/research/meta-muse-usage-by-task
+[Research](https://agent-tune.com/research) / Meta Muse · Usage worksheet
 
 Your measurements · Plan details checked December 15, 2026
 

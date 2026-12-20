@@ -100,8 +100,10 @@ ${body}
     fs.writeFileSync(path.join(OUT, file), md);
     return {
       system: c.system,
+      slug,
       code: c.code,
       name: `AgentTune ${label}`,
+      blurb: c.blurb,
       file,
       url: `${SITE}/output-styles/${file}`,
       library: `${SITE}/library/${c.system}/${slug}`
@@ -113,7 +115,7 @@ ${body}
     JSON.stringify(
       {
         name: "AgentTune output-style pack for Claude Code",
-        description: "One Claude Code output style per AgentTune tuning. Save a file to ~/.claude/output-styles/ (or .claude/output-styles/ in a project), then select it with /output-style.",
+        description: "One Claude Code output style per AgentTune tuning (blurb = how it changes replies). Read one with MCP get_output_style, or list with list_output_styles. Save a file to ~/.claude/output-styles/ (or .claude/output-styles/ in a project), then select it with /output-style.",
         license: "MIT",
         count: index.length,
         styles: index

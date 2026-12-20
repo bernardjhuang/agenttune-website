@@ -1,14 +1,11 @@
-Source: https://agent-tune.com/tools/instruction-checker
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
-[Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction checker
-
-Free · No signup · Browser only
-
 # Instruction checker
 
-Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
+> Answer: Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
+> MCP: `check_instructions` runs the same lint on pasted text. Server: https://agent-tune.com/mcp
+
+Source: https://agent-tune.com/tools/instruction-checker
+[Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction checker
+Free · No signup · Browser only
 
 Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 

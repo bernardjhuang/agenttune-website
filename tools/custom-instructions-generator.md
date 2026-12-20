@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tools/custom-instructions-generator
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
 # AI custom instructions generator
 
-Turn a reply preference into editable Markdown. Choose an app, choose a starter or start blank, and review the exact text before copying it.
+> Answer: Turn a reply preference into editable Markdown. Choose an app, choose a starter or start blank, and review the exact text before copying it.
+> MCP: `build_preferences` compiles the same preference rules to Markdown (all fields optional, defaults applied), then `convert_instructions` formats them for an app. Server: https://agent-tune.com/mcp
+
+Source: https://agent-tune.com/tools/custom-instructions-generator
 
 ## Inputs and output
 

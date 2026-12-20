@@ -8,7 +8,7 @@
     "organization": "AgentTune",
     "url": "https://agent-tune.com"
   },
-  "version": "1.7.0",
+  "version": "1.8.0",
   "documentationUrl": "https://agent-tune.com/SKILL.md",
   "iconUrl": "https://agent-tune.com/og/logo.png",
   "capabilities": {

@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research/ai-political-answers-explorer
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Research](https://agent-tune.com/research) / Politics & economics · Answer explorer
-
 # Ask 17 AI models the same political question
 
-Read every model’s answer side by side: agree or disagree, asked in plain words, economists’ statements, ballot measures and numbers. Copy the exact prompt to try it in your own app.
+> Answer: Read every model’s answer side by side: agree or disagree, asked in plain words, economists’ statements, ballot measures and numbers. Copy the exact prompt to try it in your own app.
+
+Source: https://agent-tune.com/research/ai-political-answers-explorer
+[Research](https://agent-tune.com/research) / Politics & economics · Answer explorer
 
 OpenRouter archive · December 20, 2026
 

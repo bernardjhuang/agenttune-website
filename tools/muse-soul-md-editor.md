@@ -1,14 +1,11 @@
-Source: https://agent-tune.com/tools/muse-soul-md-editor
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
-[Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Muse Soul.md editor
-
-Free · No signup · Browser only
-
 # Muse Soul.md editor
 
-Compare your reply rules with the original. You decide what to paste into Muse.
+> Answer: Compare your reply rules with the original. You decide what to paste into Muse.
+> MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
+
+Source: https://agent-tune.com/tools/muse-soul-md-editor
+[Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Muse Soul.md editor
+Free · No signup · Browser only
 
 Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · [How we tested](https://agent-tune.com/methods)
 

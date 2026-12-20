@@ -134,12 +134,13 @@ test('all 7 new quiz pages and .md mirrors are published, in sitemap, parse JS/J
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
   assert.ok(Buffer.byteLength(llms, 'utf8') <= 10240, 'llms.txt exceeds 10 KB budget');
+  const llmsFull = fs.readFileSync(path.join(ROOT, 'llms-full.txt'), 'utf8'); // per-slug lists live here; llms.txt is a router
 
   for (const slug of NEW_SLUGS) {
     assert.ok(publicAssets.has(`tests/${slug}.html`), `public-assets missing tests/${slug}.html`);
     assert.ok(publicAssets.has(`tests/${slug}.md`), `public-assets missing tests/${slug}.md`);
     assert.ok(sitemap.includes(`https://agent-tune.com/tests/${slug}`), `sitemap missing ${slug}`);
-    assert.ok(llms.includes(`/tests/${slug}`), `llms.txt missing ${slug}`);
+    assert.ok(llmsFull.includes(`/tests/${slug}`), `llms-full.txt missing ${slug}`);
     assert.ok(fs.existsSync(path.join(DIST, 'tests', `${slug}.html`)), `dist missing tests/${slug}.html`);
     assert.ok(fs.existsSync(path.join(DIST, 'tests', `${slug}.md`)), `dist missing tests/${slug}.md`);
 
