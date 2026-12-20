@@ -106,5 +106,5 @@ GPT-6 Luna, GPT-6.2 Sol, Tencent HY4 Flash, Kimi K3.1 Pro, MiniMax M3.1 Flash, N
 
 - **December 20, before analysis.** Added the reporting rule for indices above, the D+n and R+n notation, and the
   call order: calls are sent in a fixed shuffled order so that no single model's rate limit slows the run. The first
-  attempt at the main run was stopped after about 250 calls and resumed from its cache with this order; no call was
-  discarded or repeated.
+  attempt at the main run was stopped after 300 saved calls and resumed from its cache with this order. Replies that
+  arrived after the last save were never recorded, so those calls were sent again; no saved reply was changed.
