@@ -3,7 +3,7 @@ const labs=require('./lab-registry');
 // Keep activities out of the study and quiz counts, and off unrelated pages.
 const hubs={
  'index.html':['Try it on a real task','<section class="home-band" aria-labelledby="hp2-tests-h2">'],
- 'research.html':['Run your own comparison','<section class="hub-articles"'],
+ 'research.html':['Run your own comparison','<!-- STUDY_INDEX_END -->'],
  'guides/index.html':['Test a setting','<h2 class="h-sub guides-section-label">Common tasks'],
  'tests/index.html':['Test an assistant','<section style="margin-top: 36px;" aria-labelledby="atlas-compare-heading">'],
  'tools/index.html':['Check a draft or compare files','<section class="tools-prose">']

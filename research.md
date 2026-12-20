@@ -7,18 +7,6 @@ Research · 34 studies
 
 [Compare real replies](https://agent-tune.com/tools/instruction-test-bench#compare)[Model profiles](https://agent-tune.com/models/)[How we tested](https://agent-tune.com/methods)[Data for agents](https://agent-tune.com/agents)
 
-## Run your own comparison
-
-- [**Choose a Muse personality** Pick a reply, then reveal the rules behind it.](https://agent-tune.com/research/meta-muse-soul-md-comparison)
-
-- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)
-
-- [**Adjust ChatGPT’s tone** Compare warmth, enthusiasm and a written rule.](https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions)
-
-- [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)
-
-- [**Compare AI answers on politics** Read 17 models’ answers to the same question side by side.](https://agent-tune.com/research/ai-political-answers-explorer)
-
 ## Browse all 34 studies
 
 Run your own comparison: [read two real replies side by side](https://agent-tune.com/tools/instruction-test-bench#compare) or [test a setting in the generator](https://agent-tune.com/tools/custom-instructions-generator).
@@ -61,6 +49,18 @@ Run your own comparison: [read two real replies side by side](https://agent-tune
 Show all 34 studies
 
 Related: [all model profiles](https://agent-tune.com/models/) · [Grok profile](https://agent-tune.com/models/grok) · [open-model prompt templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) · [Claude personality guide](https://agent-tune.com/guides/claude-personality)
+
+## Run your own comparison
+
+- [**Choose a Muse personality** Pick a reply, then reveal the rules behind it.](https://agent-tune.com/research/meta-muse-soul-md-comparison)
+
+- [**Meet Grok’s default voice** Read real samples before changing a setting.](https://agent-tune.com/research/grok-default-personality)
+
+- [**Adjust ChatGPT’s tone** Compare warmth, enthusiasm and a written rule.](https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions)
+
+- [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)
+
+- [**Compare AI answers on politics** Read 17 models’ answers to the same question side by side.](https://agent-tune.com/research/ai-political-answers-explorer)
 
 ### November and September 2026 summaries, with charts
 
