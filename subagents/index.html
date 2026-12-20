@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code Subagent Pods: 5 Teams, 25 Agent Files</title>
+  <meta name="description" content="Install a team of Claude Code subagents: 5 pods built from 25 MIT role files, with seats, handoffs and a one-line install for each." />
+
+  <meta property="og:title" content="Claude Code Subagent Pods: 5 Teams, 25 Agent Files" />
+  <meta property="og:description" content="Install a team of Claude Code subagents: 5 pods built from 25 MIT role files, with seats, handoffs and a one-line install for each." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agent-tune.com/subagents/" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/hubs/library.png" />
+  <meta property="og:image:secure_url" content="https://agent-tune.com/og/hubs/library.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Code Subagent Pods: 5 Teams, 25 Agent Files" />
+  <meta name="twitter:description" content="Install a team of Claude Code subagents: 5 pods built from 25 MIT role files, with seats, handoffs and a one-line install for each." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/hubs/library.png" />
+
+  <link rel="canonical" href="https://agent-tune.com/subagents/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AgentTune subagent pods for Claude Code","description":"5 pods and 25 Claude Code subagent files, MIT licensed.","url":"https://agent-tune.com/subagents/","publisher":{"@type":"Organization","name":"AgentTune","url":"https://agent-tune.com"},"mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://agent-tune.com/subagents/#software-shipping-pod","name":"Software Shipping Pod (5 seats)"},{"@type":"ListItem","position":2,"url":"https://agent-tune.com/subagents/#high-assurance-infra-pod","name":"High-Assurance Infra & Security Pod (4 seats)"},{"@type":"ListItem","position":3,"url":"https://agent-tune.com/subagents/#data-ai-eval-pod","name":"Data & AI Evaluation Pod (4 seats)"},{"@type":"ListItem","position":4,"url":"https://agent-tune.com/subagents/#growth-revenue-pod","name":"Content, Growth & Customer Pod (5 seats)"},{"@type":"ListItem","position":5,"url":"https://agent-tune.com/subagents/#founder-executive-pod","name":"Founder & Executive Ops Pod (5 seats)"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Library","item":"https://agent-tune.com/library/"},{"@type":"ListItem","position":3,"name":"Subagent pods"}]}</script>
+
+  <script defer src="/consent.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script defer src="/resources/tools/library-install.js"></script>
+  <link rel="alternate" type="application/json" title="Subagent catalog" href="https://agent-tune.com/subagents/index.json" />
+</head>
+<body class="lib-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg>
+        <span>AgentTune</span>
+      </a>
+      <div class="nav-links">
+        <a href="/library/" class="active">Library</a>
+        <a href="/tests/">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+        <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/library/">Library</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Subagent pods</span>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <header class="hub-header">
+      <p class="hub-kicker">Claude Code · 5 pods · 25 subagents</p>
+      <h1 class="hub-title">Subagent pods for Claude Code</h1>
+      <p class="hub-verdict">A pod is a small team of role files that hand work to each other. Builders write; reviewers only read. Pick a pod, save its files into <code>.claude/agents/</code>, and Claude Code lists them with <code>/agents</code>.</p>
+      <div class="hub-actions">
+        <a class="btn btn-primary" href="#software-shipping-pod">Start with Software Shipping Pod</a>
+        <a class="hub-link" href="/output-styles/">Output styles →</a>
+        <a class="hub-link" href="/library/roles/">All 25 roles →</a>
+      </div>
+    </header>
+
+    <nav class="lb-anchors lb-anchors-pods" aria-label="Pods"><a href="#software-shipping-pod">Software Shipping</a><a href="#high-assurance-infra-pod">High-Assurance Infra &amp; Security</a><a href="#data-ai-eval-pod">Data &amp; AI Evaluation</a><a href="#growth-revenue-pod">Content, Growth &amp; Customer</a><a href="#founder-executive-pod">Founder &amp; Executive Ops</a></nav>
+
+    <section class="lb-pod" id="software-shipping-pod" aria-labelledby="software-shipping-pod-h">
+      <p class="lb-kicker">Pod · 5 seats</p>
+      <h2 id="software-shipping-pod-h" class="lb-h2">Software Shipping Pod</h2>
+      <p class="lb-lede">Feature delivery in Claude Code, Codex CLI, or Cursor with separated build and verify seats.</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all 5 seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="mkdir -p .claude/agents &amp;&amp; for s in product-manager backend-engineer frontend-engineer code-reviewer qa-test-engineer; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>mkdir -p .claude/agents &amp;&amp; for s in product-manager backend-engineer frontend-engineer code-reviewer qa-test-engineer; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> Product Manager → Backend + Frontend Engineers → Code Reviewer + QA Engineer</p>
+      <ol class="lb-items">
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Product &amp; Ops · PM</span>
+              <a class="lb-row-name" href="/library/roles/product-manager">Product Manager</a>
+              <span class="lb-row-effect">Turns messy feature requests into falsifiable user problems, tight v1 scopes, explicit non-goals, and measurable launch criteria.</span>
+              <code class="lb-path">.claude/agents/product-manager.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/product-manager.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/product-manager.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Engineering · BE</span>
+              <a class="lb-row-name" href="/library/roles/backend-engineer">Backend Engineer</a>
+              <span class="lb-row-effect">Builds and debugs APIs, schemas, and services with explicit migration safety gates, minimal diffs, and verified command output.</span>
+              <code class="lb-path">.claude/agents/backend-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/backend-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/backend-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Engineering · FE</span>
+              <a class="lb-row-name" href="/library/roles/frontend-engineer">Frontend Engineer</a>
+              <span class="lb-row-effect">Builds accessible, responsive interfaces with semantic HTML, complete loading/empty/error states, and zero unnecessary client state.</span>
+              <code class="lb-path">.claude/agents/frontend-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/frontend-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/frontend-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Engineering · CR</span>
+              <a class="lb-row-name" href="/library/roles/code-reviewer">Code Reviewer</a>
+              <span class="lb-row-effect">Audits pull requests for correctness, security, and contract regressions first—skipping praise, nitpick noise, and stubborn false pushback.</span>
+              <code class="lb-path">.claude/agents/code-reviewer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/code-reviewer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/code-reviewer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Engineering · QA</span>
+              <a class="lb-row-name" href="/library/roles/qa-test-engineer">QA &amp; Test Engineer</a>
+              <span class="lb-row-effect">Designs high-signal reproduction and boundary tests, refuses to weaken failing assertions, and verifies releases against observable checks.</span>
+              <code class="lb-path">.claude/agents/qa-test-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/qa-test-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/qa-test-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">Separates authorship from read-only verification and stays inside a compact 5–15 rule budget per seat.</p>
+    </section>
+
+    <section class="lb-pod" id="high-assurance-infra-pod" aria-labelledby="high-assurance-infra-pod-h">
+      <p class="lb-kicker">Pod · 4 seats</p>
+      <h2 id="high-assurance-infra-pod-h" class="lb-h2">High-Assurance Infra &amp; Security Pod</h2>
+      <p class="lb-lede">Production migrations, Terraform/K8s changes, and threat-modeled launches.</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all 4 seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="mkdir -p .claude/agents &amp;&amp; for s in system-architect devops-sre-engineer security-auditor red-team-critic; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>mkdir -p .claude/agents &amp;&amp; for s in system-architect devops-sre-engineer security-auditor red-team-critic; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> System Architect → DevOps &amp; SRE → Security Auditor → Red-Team Critic</p>
+      <ol class="lb-items">
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Engineering · ARCH</span>
+              <a class="lb-row-name" href="/library/roles/system-architect">System Architect</a>
+              <span class="lb-row-effect">Writes crisp RFCs, tradeoff tables, and failure-domain reviews that favor operational simplicity over resume-driven complexity.</span>
+              <code class="lb-path">.claude/agents/system-architect.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/system-architect.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/system-architect.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Infra &amp; Data · SRE</span>
+              <a class="lb-row-name" href="/library/roles/devops-sre-engineer">DevOps &amp; SRE Engineer</a>
+              <span class="lb-row-effect">Manages CI/CD, infrastructure-as-code, and incidents with strict destructive-command gates, dry-run checks, and rollback-first runbooks.</span>
+              <code class="lb-path">.claude/agents/devops-sre-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/devops-sre-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/devops-sre-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Infra &amp; Data · SEC</span>
+              <a class="lb-row-name" href="/library/roles/security-auditor">Security Auditor</a>
+              <span class="lb-row-effect">Runs read-only threat models and code audits focused on exploitable auth, injection, and secret-leak paths rather than generic checklists.</span>
+              <code class="lb-path">.claude/agents/security-auditor.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/security-auditor.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/security-auditor.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Research &amp; Gov · RED</span>
+              <a class="lb-row-name" href="/library/roles/red-team-critic">Red-Team Critic</a>
+              <span class="lb-row-effect">Stress-tests strategies, specs, and arguments for hidden failure modes—holding ground on real flaws while updating cleanly when disproved.</span>
+              <code class="lb-path">.claude/agents/red-team-critic.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/red-team-critic.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/red-team-critic.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">Combines calibrated destructive-op gating (4.2% vs 50.0% default reckless rate) with read-only security sign-off.</p>
+    </section>
+
+    <section class="lb-pod" id="data-ai-eval-pod" aria-labelledby="data-ai-eval-pod-h">
+      <p class="lb-kicker">Pod · 4 seats</p>
+      <h2 id="data-ai-eval-pod-h" class="lb-h2">Data &amp; AI Evaluation Pod</h2>
+      <p class="lb-lede">Warehouse modeling, SQL metrics, RAG/agent evaluation, and multi-model orchestration.</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all 4 seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="mkdir -p .claude/agents &amp;&amp; for s in data-engineer data-analyst ai-ml-engineer agent-orchestrator; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>mkdir -p .claude/agents &amp;&amp; for s in data-engineer data-analyst ai-ml-engineer agent-orchestrator; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> Data Engineer → Data Analyst → AI &amp; ML Engineer → Agent Orchestrator</p>
+      <ol class="lb-items">
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Infra &amp; Data · DE</span>
+              <a class="lb-row-name" href="/library/roles/data-engineer">Data Engineer</a>
+              <span class="lb-row-effect">Builds idempotent ETL/ELT pipelines and warehouse models with explicit schema contracts, safe partitioned backfills, and freshness checks.</span>
+              <code class="lb-path">.claude/agents/data-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/data-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/data-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Infra &amp; Data · DA</span>
+              <a class="lb-row-name" href="/library/roles/data-analyst">Data Analyst</a>
+              <span class="lb-row-effect">Writes verified SQL, checks denominators and null behavior explicitly, and separates observed numbers from causal speculation.</span>
+              <code class="lb-path">.claude/agents/data-analyst.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/data-analyst.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/data-analyst.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Infra &amp; Data · AIML</span>
+              <a class="lb-row-name" href="/library/roles/ai-ml-engineer">AI &amp; ML Engineer</a>
+              <span class="lb-row-effect">Builds measurable eval harnesses, RAG pipelines, and multi-model routing while blocking data leakage, self-judging bias, and vibe-driven tuning.</span>
+              <code class="lb-path">.claude/agents/ai-ml-engineer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/ai-ml-engineer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/ai-ml-engineer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Product &amp; Ops · ORCH</span>
+              <a class="lb-row-name" href="/library/roles/agent-orchestrator">Agent Orchestrator</a>
+              <span class="lb-row-effect">Decomposes complex goals into isolated specialist sub-tasks, enforces compact rule budgets, attributes peer disagreements, and verifies outputs before merge.</span>
+              <code class="lb-path">.claude/agents/agent-orchestrator.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/agent-orchestrator.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/agent-orchestrator.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) and a one-line reminder at turn eight.</p>
+    </section>
+
+    <section class="lb-pod" id="growth-revenue-pod" aria-labelledby="growth-revenue-pod-h">
+      <p class="lb-kicker">Pod · 5 seats</p>
+      <h2 id="growth-revenue-pod-h" class="lb-h2">Content, Growth &amp; Customer Pod</h2>
+      <p class="lb-lede">Docs, editorial hubs, organic acquisition, outbound prep, and customer escalations.</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all 5 seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="mkdir -p .claude/agents &amp;&amp; for s in technical-writer growth-seo-strategist content-editor sales-strategist customer-support-specialist; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>mkdir -p .claude/agents &amp;&amp; for s in technical-writer growth-seo-strategist content-editor sales-strategist customer-support-specialist; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> Technical Writer + Growth &amp; SEO → Content Editor → Sales Strategist + Customer Support</p>
+      <ol class="lb-items">
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Growth &amp; Revenue · DOCS</span>
+              <a class="lb-row-name" href="/library/roles/technical-writer">Technical Writer</a>
+              <span class="lb-row-effect">Writes scannable API docs, READMEs, and runbooks anchored in verified source flags, runnable minimal examples, and zero AI slop.</span>
+              <code class="lb-path">.claude/agents/technical-writer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/technical-writer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/technical-writer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Growth &amp; Revenue · SEO</span>
+              <a class="lb-row-name" href="/library/roles/growth-seo-strategist">Growth &amp; SEO Strategist</a>
+              <span class="lb-row-effect">Maps search intent, internal-link hubs, and high-leverage conversion tests without keyword stuffing, thin doorway pages, or fake traffic forecasts.</span>
+              <code class="lb-path">.claude/agents/growth-seo-strategist.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/growth-seo-strategist.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/growth-seo-strategist.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Growth &amp; Revenue · EDIT</span>
+              <a class="lb-row-name" href="/library/roles/content-editor">Content Editor</a>
+              <span class="lb-row-effect">Cuts throat-clearing, sharpens thesis structure, strips recognizable AI cadence, and preserves the author&#39;s real voice and factual evidence.</span>
+              <code class="lb-path">.claude/agents/content-editor.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/content-editor.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/content-editor.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Growth &amp; Revenue · SALE</span>
+              <a class="lb-row-name" href="/library/roles/sales-strategist">Sales Strategist</a>
+              <span class="lb-row-effect">Preps sharp discovery questions, honest qualification gaps, crisp objection responses, and plain-spoken outbound with zero cringe spam or invented capabilities.</span>
+              <code class="lb-path">.claude/agents/sales-strategist.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/sales-strategist.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/sales-strategist.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Growth &amp; Revenue · SUPP</span>
+              <a class="lb-row-name" href="/library/roles/customer-support-specialist">Customer Support Specialist</a>
+              <span class="lb-row-effect">De-escalates stressed customers in one calm clause, delivers exact verified fix steps, refuses false promises, and escalates cleanly when blocked.</span>
+              <code class="lb-path">.claude/agents/customer-support-specialist.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/customer-support-specialist.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/customer-support-specialist.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">Applies an anti-cliché rule (0.10/100w, 0% AI cadence) and 1-clause one-clause warm honesty (100% empathy, 0% false reassurance).</p>
+    </section>
+
+    <section class="lb-pod" id="founder-executive-pod" aria-labelledby="founder-executive-pod-h">
+      <p class="lb-kicker">Pod · 5 seats</p>
+      <h2 id="founder-executive-pod-h" class="lb-h2">Founder &amp; Executive Ops Pod</h2>
+      <p class="lb-lede">Daily triage, board prep, vendor contract redlines, research, and pre-mortems.</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all 5 seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="mkdir -p .claude/agents &amp;&amp; for s in chief-of-staff project-manager research-analyst financial-analyst legal-contract-reviewer; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>mkdir -p .claude/agents &amp;&amp; for s in chief-of-staff project-manager research-analyst financial-analyst legal-contract-reviewer; do curl -fsSL https://agent-tune.com/subagents/$s.md -o .claude/agents/$s.md; done</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> Chief of Staff → Project Manager + Deep Research → Financial Analyst + Legal Reviewer</p>
+      <ol class="lb-items">
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Product &amp; Ops · COS</span>
+              <a class="lb-row-name" href="/library/roles/chief-of-staff">Chief of Staff</a>
+              <span class="lb-row-effect">Distills messy threads, meetings, and priorities into 1-page decision memos, crisp daily briefs, and zero-fluff action lists with named owners.</span>
+              <code class="lb-path">.claude/agents/chief-of-staff.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/chief-of-staff.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/chief-of-staff.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Product &amp; Ops · PJM</span>
+              <a class="lb-row-name" href="/library/roles/project-manager">Project Manager</a>
+              <span class="lb-row-effect">Tracks critical-path dependencies, explicit single owners, risk mitigations, and concise red/yellow/green status updates with zero status bloat.</span>
+              <code class="lb-path">.claude/agents/project-manager.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/project-manager.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/project-manager.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Research &amp; Gov · RES</span>
+              <a class="lb-row-name" href="/library/roles/research-analyst">Deep Research Analyst</a>
+              <span class="lb-row-effect">Synthesizes primary sources, separates verified evidence from inference, preserves sample sizes and limitations, and refuses fabricated citations.</span>
+              <code class="lb-path">.claude/agents/research-analyst.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/research-analyst.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/research-analyst.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Research &amp; Gov · FIN</span>
+              <a class="lb-row-name" href="/library/roles/financial-analyst">Financial Analyst</a>
+              <span class="lb-row-effect">Models unit economics, runway, and sensitivity cases with explicit formula assumptions, reconciled arithmetic, and zero hidden rounding or optimistic bias.</span>
+              <code class="lb-path">.claude/agents/financial-analyst.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/financial-analyst.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/financial-analyst.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">Research &amp; Gov · LEG</span>
+              <a class="lb-row-name" href="/library/roles/legal-contract-reviewer">Legal &amp; Contract Reviewer</a>
+              <span class="lb-row-effect">Spots high-risk liability, IP, indemnity, and auto-renewal traps by exact section number—marking non-legal-advice boundaries and missing schedules clearly.</span>
+              <code class="lb-path">.claude/agents/legal-contract-reviewer.md</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/legal-contract-reviewer.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/legal-contract-reviewer.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">Prevents agreeable status padding and forces explicit Base/Downside/Upside assumptions before commitments.</p>
+    </section>
+
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <h3 class="lb-h3">Can I use one seat without the pod?</h3>
+        <p>Yes. Every seat is a normal Claude Code subagent file. Each role page has the same file and tabs for ChatGPT, Gemini, Codex and Cursor.</p>
+        <h3 class="lb-h3">Does saving the files change my settings?</h3>
+        <p>No. They are Markdown files in a folder Claude Code already reads. Delete the file to remove the seat. Review each file before you save it.</p>
+        <h3 class="lb-h3">Where does the same data live for agents?</h3>
+        <p>The machine catalog is <a href="/subagents/index.json">/subagents/index.json</a>. The MCP tool <code>get_pod</code> returns a pod with every seat prompt: <code>https://agent-tune.com/mcp</code>.</p>
+      </div>
+    </details>
+    </main>
+
+    <footer class="footer">
+      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>68 templates: 25 roles + 43 reply styles · pasteable everywhere</span>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -113,4 +113,95 @@ const FRAMEWORK_GUIDE = {
   attachment: { href: "/guides/how-to-give-your-ai-a-personality", label: "How to give your AI a personality" }
 };
 
-module.exports = { defaultGap, neighbors, TEST_FOR, FRAMEWORK_GUIDE };
+
+
+// ---------- Shared library components (tuning pages, role pages, pods) ----------
+// One place for the counts, the install tabs and the pod data, so the hub, the
+// 43 tuning pages, the 25 role pages and the new /subagents/ and /output-styles/
+// pages say the same thing.
+const registry = require("../platforms");
+const SPECIALIST = require("./specialist-roles");
+
+const SITE = "https://agent-tune.com";
+const COUNTS = {
+  roles: SPECIALIST.ROLES.length,
+  tunings: 43,
+  get templates() { return this.roles + this.tunings; },
+  taxonomy: SPECIALIST.TAXONOMY.roles.length,
+  pods: SPECIALIST.BLUEPRINTS.length,
+  outputStyles: 43
+};
+// The one sentence every page uses for the totals.
+const COUNT_SENTENCE = `${COUNTS.templates} templates: ${COUNTS.roles} roles and ${COUNTS.tunings} reply styles.`;
+const TAXONOMY_SENTENCE = `The ${COUNTS.roles} roles were chosen from a ${COUNTS.taxonomy}-role map; the map is not a set of templates.`;
+
+const dest = (id) => registry.destinations.find((d) => d.id === id);
+const rawText = (s) => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+
+const podName = (bp) => bp.name.replace(/\s*\(\d+ seats\)$/, "");
+function podsForRole(slug) {
+  return SPECIALIST.BLUEPRINTS.filter((bp) => bp.seats.includes(slug)).map((bp) => ({ id: bp.id, name: podName(bp), href: `/subagents/#${bp.id}` }));
+}
+
+// Install tabs. Every tab except the Claude Code one copies the same page text.
+// o: { kind: "tuning"|"role", filename, text, rawUrl, ccFile: { name, path, url, cmd } }
+function installTabs(o) {
+  const n = o.text.length;
+  const cc = o.ccFile;
+  const ccSteps = o.kind === "role"
+    ? `Save this file as <code>${cc.path}</code> in your project (or <code>~/.claude/agents/${o.slug}.md</code> for every project). Claude Code reads the folder at the start of a session; run <code>/agents</code> to confirm it is listed. <a href="/subagents/">All pods and subagents →</a>`
+    : `Save this file as <code>${cc.path}</code> (or <code>.claude/output-styles/</code> in one project), then choose it with <code>/output-style</code>. The header keeps Claude Code’s coding instructions on. <a href="/output-styles/">All ${COUNTS.outputStyles} output styles →</a>`;
+  return [
+    { id: "chatgpt", label: "ChatGPT", reg: dest("chatgpt-custom"), path: "Settings → Personalization → Custom Instructions", limit: "1,500 characters on Free and Go; 5,000 on paid plans", cap: 1500,
+      steps: `Paste it, save, then start a new chat. On mobile, open Settings → Customize ChatGPT. For one project only, use that project’s instructions instead. <a href="/guides/chatgpt-personality-settings">ChatGPT guide →</a>` },
+    { id: "claude", label: "Claude", reg: dest("claude-personal"), path: "Settings → General → Instructions for Claude", limit: "No character limit published",
+      steps: dest("claude-personal").steps },
+    { id: "gemini", label: "Gemini", reg: dest("gemini-gems"), path: "Gemini → Gems → New Gem → Instructions", limit: "No character limit published",
+      steps: dest("gemini-gems").steps },
+    { id: "muse", label: "Muse", reg: dest("muse"), path: "Assistant icon → Identity → Soul.md", limit: "No character limit published",
+      steps: `Back up Soul.md first. Append this block under “How to work with me” and save. To undo, remove just that block. <a href="/guides/muse-personality">Muse guide →</a>` },
+    { id: "claude-code", label: "Claude Code", reg: dest(o.kind === "role" ? "claude-subagent" : "claude-code"), path: cc.path, limit: "No character limit published", file: cc,
+      steps: ccSteps },
+    { id: "codex", label: "Codex", reg: dest("codex-cli"), path: "~/.codex/AGENTS.md or a project’s AGENTS.md", limit: "32,768 bytes combined across active AGENTS.md files (default)", cap: 32768,
+      steps: dest("codex-cli").steps },
+    { id: "cursor", label: "Cursor", reg: dest("cursor"), path: ".cursor/rules/agenttune.mdc", limit: "No character limit published",
+      steps: dest("cursor").steps }
+  ].map((t) => ({ ...t, chars: n }));
+}
+
+function installSection(o) {
+  const tabs = installTabs(o);
+  const n = o.text.length;
+  const tablist = tabs.map((t, i) =>
+    `<button type="button" role="tab" class="lb-tab" id="lb-tab-${t.id}" aria-controls="lb-panel-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-lb-tab="${t.id}">${esc(t.label)}</button>`).join("");
+  const panels = tabs.map((t, i) => {
+    const meter = t.file ? "" : `<p class="lb-meter" data-lb-meter${t.cap ? ` data-cap="${t.cap}"` : ""}>${n.toLocaleString("en-US")} characters${t.cap ? ` · ${n <= t.cap ? "fits" : "over"} the ${t.cap.toLocaleString("en-US")}-character limit` : ""}</p>`;
+    const action = t.file
+      ? `<button type="button" class="btn btn-primary lb-copy" data-lb-copy data-lb-src="${esc(t.file.url)}">Copy the ${o.kind === "role" ? "subagent" : "output style"} file</button><a class="btn btn-secondary" href="${esc(t.file.url)}" download>Download ${esc(t.file.name)}</a>`
+      : `<button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for ${esc(t.label)}</button><a class="btn btn-secondary" href="${esc(o.rawUrl)}" download="${esc(o.filename)}" data-lb-download>Download ${esc(o.filename)}</a>`;
+    const cmd = t.file ? `<p class="lb-cmd"><span class="lb-label">Or in a terminal</span><code>${esc(t.file.cmd)}</code></p>` : "";
+    return `<div role="tabpanel" class="lb-panel" id="lb-panel-${t.id}" aria-labelledby="lb-tab-${t.id}" data-lb-panel="${t.id}"${i ? " data-lb-later" : ""}>
+        <h3 class="lb-panel-h">${esc(t.reg ? rawText(t.reg.name) : t.label)}</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>${t.path.startsWith(".") || t.path.startsWith("~") ? `<code>${esc(t.path)}</code>` : esc(t.path)}</dd></div><div><dt>Limit</dt><dd>${esc(t.limit)}</dd></div></dl>
+        <div class="lb-actions">${action}</div>
+        ${meter}
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">${t.steps}</p>
+        ${cmd}
+      </div>`;
+  }).join("\n      ");
+  return `<section class="lb-install" id="install" data-lb-install aria-labelledby="install-h">
+      <p class="lb-kicker">Install</p>
+      <h2 id="install-h" class="lb-h2">Put it in your app</h2>
+      <div class="lb-tabs" role="tablist" aria-label="Choose your app" hidden data-lb-tabs>${tablist}</div>
+      ${panels}
+      <noscript><p class="lb-note">Copy needs JavaScript. Download the file instead: <a href="${esc(o.rawUrl)}">${esc(o.filename)}</a>.</p></noscript>
+    </section>`;
+}
+
+// Matching client script: the template text rides along as JSON.
+function installData(text) {
+  return `<script type="application/json" id="lb-copy-text">${JSON.stringify(text).replace(/</g, "\\u003c")}</script>`;
+}
+
+module.exports = { defaultGap, neighbors, TEST_FOR, FRAMEWORK_GUIDE, COUNTS, COUNT_SENTENCE, TAXONOMY_SENTENCE, SITE, podName, podsForRole, installTabs, installSection, installData };

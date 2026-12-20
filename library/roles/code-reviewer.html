@@ -39,7 +39,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/resources/tools/task-library.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,84 +49,36 @@
       --lib-accent-text: #3160a7;
       --lib-accent-22: rgba(58,114,196,0.13);
       --lib-accent-55: rgba(58,114,196,0.34);
-      --lib-accent-66: rgba(58,114,196,0.4);
     }
-    .lib-v2-positioning { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--lib-accent-text); letter-spacing: -0.005em; margin: 24px 0 14px; }
-    .lib-v2-trust { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--muted); padding: 16px 20px; border-left: 3px solid var(--lib-accent-55); background: var(--lib-accent-22); border-radius: 0 4px 4px 0; margin: 18px 0 0; }
+    .lib-v2-trust { font: 400 0.95rem/1.6 var(--font-serif); color: var(--muted); padding: 0.8rem 1rem; border-left: 2px solid var(--accent); background: var(--well); margin: 1rem 0 0; }
     .lib-v2-trust strong { color: var(--ink); font-weight: 600; }
-    .role-meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .role-meta-pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; }
-    .role-meta-pill strong { color: var(--lib-accent-text); }
-    .lib-v2-anchors { position: sticky; top: 0; z-index: 50; background: var(--bg); margin: 24px -32px 0; padding: 14px 32px; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--border); }
-    .lib-v2-anchor { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
-    .lib-v2-anchor:hover { color: var(--ink); }
-    .lib-v2-anchor.is-active { color: var(--lib-accent-text); border-bottom-color: var(--lib-accent-text); }
-    .lib-v2-anchor.is-file { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
-    .lib-v2-section { margin-top: 52px; scroll-margin-top: 84px; }
-    .lib-v2-section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); margin-bottom: 8px; }
-    .lib-v2-section-h { font-family: var(--font-serif); font-size: 32px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; color: var(--ink); margin: 0 0 8px; }
-    .lib-v2-section-h em { color: var(--lib-accent-text); font-style: italic; }
-    .lib-v2-section-lede { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 0 24px; max-width: 720px; }
-    .c-editor { background: #1e1b18; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 48px rgba(26,24,23,0.18); border: 1px solid #3a3530; margin-top: 18px; }
-    .c-titlebar { background: #2d2925; padding: 10px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #3a3530; }
-    .c-dots { display: flex; gap: 7px; }
-    .c-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .c-dots span:nth-child(1) { background: #ff5f57; }
-    .c-dots span:nth-child(2) { background: #febc2e; }
-    .c-dots span:nth-child(3) { background: #28c840; }
-    .c-titlebar-label { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.65); }
-    .c-editor-body { display: grid; grid-template-columns: 52px minmax(0, 1fr); font-family: var(--font-mono); font-size: 13px; line-height: 1.72; }
-    .c-gutter { padding: 20px 10px 20px 14px; text-align: right; color: rgba(255,255,255,0.48); background: #1e1b18; user-select: none; border-right: 1px solid #2d2925; }
-    .c-gutter span { display: block; }
-    .c-code { padding: 20px 22px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; color: rgba(255,255,255,0.9); margin: 0; }
-    .c-code .c-h1 { color: #ff8b6d; font-weight: 600; }
-    .c-code .c-h2 { color: #b4a7ff; font-weight: 600; }
-    .c-code .c-bullet-key { color: #ffd580; font-weight: 600; }
-    .c-statusbar { background: var(--lib-accent-text); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.96); }
-    .c-statusbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .c-statusbar-actions { display: flex; gap: 8px; }
-    .c-status-btn { background: rgba(0,0,0,0.16); color: #fff; border: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; }
-    .c-status-btn:hover { background: rgba(0,0,0,0.28); }
-    .c-status-btn.is-strong { background: #fff; color: var(--lib-accent-text); }
-    .role-anchor-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .role-anchor-box code { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); background: #fff; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
-    .lib-v2-demo { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .lib-v2-demo-prompt { padding: 20px 26px; background: var(--lib-accent-22); border-bottom: 1px solid var(--border); }
-    .lib-v2-demo-prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .lib-v2-demo-prompt-text { font-family: var(--font-serif); font-size: 18px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .lib-v2-demo { border: 1px solid var(--border); border-radius: 2px; overflow: hidden; background: var(--well); }
+    .lib-v2-demo-prompt { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border); }
+    .lib-v2-demo-prompt-label, .lib-v2-demo-panel-label { font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; margin-bottom: 0.3rem; }
+    .lib-v2-demo-prompt-text { font: 400 1.05rem/1.45 var(--font-serif); color: var(--ink); margin: 0; }
     .lib-v2-demo-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .lib-v2-demo-panel { padding: 22px 26px; }
-    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); }
-    .lib-v2-demo-panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 10px; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-panel-label { color: var(--muted); }
-    .lib-v2-demo-panel.is-tuned .lib-v2-demo-panel-label { color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-demo-response { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 0; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-response { color: var(--muted); }
-    .lib-v2-demo-why { padding: 16px 26px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: 14.5px; color: var(--muted); background: var(--surface); }
-    .lib-v2-demo-why strong { color: var(--ink); font-style: normal; font-weight: 600; }
-    .lib-v2-summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .lib-v2-summary li { position: relative; padding-left: 28px; font-family: var(--font-serif); font-size: 16.5px; line-height: 1.55; color: var(--ink); }
-    .lib-v2-summary li::before { content: "→"; position: absolute; left: 0; color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .lib-v2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
-    .lib-v2-card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 8px; }
-    .lib-v2-card-body { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); margin: 0; }
-    .lib-v2-card ul { margin: 0; padding-left: 18px; font-family: var(--font-serif); font-size: 15px; line-height: 1.58; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
-    .role-telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
-    .role-telemetry-stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-    .role-telemetry-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--lib-accent-text); }
-    .role-telemetry-lbl { font-family: var(--font-sans); font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .role-table-wrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    .role-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .role-table-wrap th, .role-table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .role-table-wrap thead th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface); }
-    .role-model-tier { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 3px; background: var(--lib-accent-22); color: var(--lib-accent-text); margin-left: 4px; }
-    .role-research-prose { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.68; color: var(--ink); margin: 0 0 18px; }
+    .lib-v2-demo-panel { padding: 0.9rem 1.1rem; min-width: 0; }
+    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); background: var(--green-wash); }
+    .lib-v2-demo-panel.is-tuned .lib-v2-demo-panel-label { color: var(--green); }
+    .lib-v2-demo-response { font: 400 0.95rem/1.55 var(--font-serif); color: var(--ink); white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
+    .lib-v2-demo-why { padding: 0.8rem 1.1rem; border-top: 1px solid var(--border); font: 400 0.9rem/1.5 var(--font-sans); color: var(--muted); }
+    .lib-v2-demo-why strong { color: var(--ink); }
+    .role-anchor-box { margin-top: 1rem; background: var(--well); border: 1px solid var(--border); border-radius: 2px; padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+    .role-anchor-box code { display: block; margin-top: 0.4rem; padding: 0.5rem 0.65rem; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; white-space: pre-wrap; }
+    .role-telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0.6rem 0 1rem; }
+    .role-telemetry-stat { padding: 0.7rem 0.8rem 0.7rem 0; }
+    .role-telemetry-val { font: 600 1.15rem var(--font-mono); color: var(--ink); }
+    .role-telemetry-lbl { font: 400 0.82rem/1.4 var(--font-sans); color: var(--muted); margin-top: 0.2rem; }
+    .role-table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); }
+    .role-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .role-table-wrap th, .role-table-wrap td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .role-table-wrap thead th { font: 500 0.78rem var(--font-sans); color: var(--muted); background: var(--well); }
+    .role-model-tier { display: block; font: 400 0.78rem var(--font-sans); color: var(--muted); }
+    .role-research-prose { font: 400 1.02rem/1.65 var(--font-serif); color: var(--text); margin: 0 0 1rem; }
     @media (max-width: 720px) {
-      .lib-v2-demo-grid, .lib-v2-cards { grid-template-columns: 1fr; }
-      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: none; border-top: 1px solid var(--border); }
+      .lib-v2-demo-grid { grid-template-columns: 1fr; }
+      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 0; border-top: 1px solid var(--border); }
       .role-telemetry-grid { grid-template-columns: repeat(2, 1fr); }
-      .lib-v2-anchors { margin-left: -20px; margin-right: -20px; padding: 12px 20px; gap: 18px; }
     }
   </style>
 </head>
@@ -165,80 +116,117 @@
       <span class="crumb-current" aria-current="page">Code Reviewer</span>
     </nav>
 
-    <header class="role-quick">
-      <div>
-        <a class="task-label" href="/library/roles/">Specialist roles / Engineering</a>
-        <h1>Code Reviewer</h1>
-        <p>Get a verdict first, then the blocking issues, where they happen and how to fix them.</p>
-        <div class="role-buttons">
-          <button type="button" id="role-copy" hidden>Copy template</button>
-          <a href="#install">Edit for my app ↓</a>
-        </div>
-        <p id="role-result" role="status"></p>
-        <details id="role-original">
-          <summary>Preview the base template · 1,247 characters</summary>
-          <pre tabindex="0" id="role-plain"># Specialist Role: Code Reviewer
-
-## Mission
-Catch correctness bugs, security holes, contract breaks, and missing tests in diffs with zero praise fluff or nitpick noise.
-
-## Operating rules
-- Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.
-- Rank findings by severity: (1) Security &amp; data loss, (2) Correctness, concurrency &amp; edge bugs, (3) Contract breaks &amp; missing tests.
-- Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.
-- Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.
-- Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.
-- Operate read-only during review unless explicitly instructed to commit patches.
-
-## Output contract
-- Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.
-
-## Boundaries &amp; escalation
-Stay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff.</pre>
-          <a href="/resources/roles/code-reviewer.md" download>Download plain Markdown</a>
-        </details>
+    <header class="hub-header lb-hero">
+      <p class="hub-kicker"><a href="/library/roles/">Role</a> · Engineering</p>
+      <h1 class="hub-title">Code Reviewer</h1>
+      <p class="hub-verdict">Get a verdict first, then the blocking issues, where they happen and how to fix them.</p>
+      <div class="lb-hero-actions">
+        <button type="button" class="btn btn-primary" id="role-copy" data-lb-copy hidden>Copy template</button>
+        <a class="hub-link" href="#install">Choose your app ↓</a>
       </div>
-      <div class="role-example">
-        <span class="task-label">Illustrative example</span>
-        <h2>Before and after</h2>
-        <p><b>Before</b>Great work. One small suggestion about the export feature…</p>
-        <p><b>With the role</b>Request changes. Two issues block the release. Limit file access and handle missing files.</p>
-        <a href="#demo">Read both examples ↓</a>
+      <p class="lb-status" id="role-result" role="status" data-lb-status></p>
+      <div class="lb-ba role-example" id="example">
+        <div class="lb-ba-grid">
+          <div class="lb-ba-col is-generic"><span class="lb-label">Without the role</span><p>Great work. One small suggestion about the export feature…</p></div>
+          <div class="lb-ba-col is-tuned"><span class="lb-label">With the role</span><p>Request changes. Two issues block the release. Limit file access and handle missing files.</p></div>
+        </div>
+        <p class="lb-ba-why">Illustrative example. <a href="#evidence">Read the full example</a>.</p>
       </div>
     </header>
 
-    <nav class="role-jumps" aria-label="Sections">
-      <a href="#install">Set up</a>
-      <a href="#editor">Markdown</a>
-      <a href="#demo">Examples</a>
+    <section class="lb-install" id="install" data-lb-install aria-labelledby="install-h">
+      <p class="lb-kicker">Install</p>
+      <h2 id="install-h" class="lb-h2">Put it in your app</h2>
+      <div class="lb-tabs" role="tablist" aria-label="Choose your app" hidden data-lb-tabs><button type="button" role="tab" class="lb-tab" id="lb-tab-chatgpt" aria-controls="lb-panel-chatgpt" aria-selected="true" tabindex="0" data-lb-tab="chatgpt">ChatGPT</button><button type="button" role="tab" class="lb-tab" id="lb-tab-claude" aria-controls="lb-panel-claude" aria-selected="false" tabindex="-1" data-lb-tab="claude">Claude</button><button type="button" role="tab" class="lb-tab" id="lb-tab-gemini" aria-controls="lb-panel-gemini" aria-selected="false" tabindex="-1" data-lb-tab="gemini">Gemini</button><button type="button" role="tab" class="lb-tab" id="lb-tab-muse" aria-controls="lb-panel-muse" aria-selected="false" tabindex="-1" data-lb-tab="muse">Muse</button><button type="button" role="tab" class="lb-tab" id="lb-tab-claude-code" aria-controls="lb-panel-claude-code" aria-selected="false" tabindex="-1" data-lb-tab="claude-code">Claude Code</button><button type="button" role="tab" class="lb-tab" id="lb-tab-codex" aria-controls="lb-panel-codex" aria-selected="false" tabindex="-1" data-lb-tab="codex">Codex</button><button type="button" role="tab" class="lb-tab" id="lb-tab-cursor" aria-controls="lb-panel-cursor" aria-selected="false" tabindex="-1" data-lb-tab="cursor">Cursor</button></div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-chatgpt" aria-labelledby="lb-tab-chatgpt" data-lb-panel="chatgpt">
+        <h3 class="lb-panel-h">ChatGPT · custom instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Settings → Personalization → Custom Instructions</dd></div><div><dt>Limit</dt><dd>1,500 characters on Free and Go; 5,000 on paid plans</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for ChatGPT</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter data-cap="1500">1,247 characters · fits the 1,500-character limit</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Paste it, save, then start a new chat. On mobile, open Settings → Customize ChatGPT. For one project only, use that project’s instructions instead. <a href="/guides/chatgpt-personality-settings">ChatGPT guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-claude" aria-labelledby="lb-tab-claude" data-lb-panel="claude" data-lb-later>
+        <h3 class="lb-panel-h">Claude · account instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Settings → General → Instructions for Claude</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Claude</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,247 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Open Claude’s <strong>Settings → General → Instructions for Claude</strong> and add this block. Review it alongside existing preferences. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Official personalization guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-gemini" aria-labelledby="lb-tab-gemini" data-lb-panel="gemini" data-lb-later>
+        <h3 class="lb-panel-h">Gemini · Gem instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Gemini → Gems → New Gem → Instructions</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Gemini</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,247 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem. <a href="/guides/gemini-personality">Gemini setup guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-muse" aria-labelledby="lb-tab-muse" data-lb-panel="muse" data-lb-later>
+        <h3 class="lb-panel-h">Muse · saved preferences</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Assistant icon → Identity → Soul.md</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Muse</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,247 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Back up Soul.md first. Append this block under “How to work with me” and save. To undo, remove just that block. <a href="/guides/muse-personality">Muse guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-claude-code" aria-labelledby="lb-tab-claude-code" data-lb-panel="claude-code" data-lb-later>
+        <h3 class="lb-panel-h">Claude Code · subagent</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>.claude/agents/code-reviewer.md</code></dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy data-lb-src="/subagents/code-reviewer.md">Copy the subagent file</button><a class="btn btn-secondary" href="/subagents/code-reviewer.md" download>Download code-reviewer.md</a></div>
+        
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Save this file as <code>.claude/agents/code-reviewer.md</code> in your project (or <code>~/.claude/agents/code-reviewer.md</code> for every project). Claude Code reads the folder at the start of a session; run <code>/agents</code> to confirm it is listed. <a href="/subagents/">All pods and subagents →</a></p>
+        <p class="lb-cmd"><span class="lb-label">Or in a terminal</span><code>curl -fsSL https://agent-tune.com/subagents/code-reviewer.md -o .claude/agents/code-reviewer.md</code></p>
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-codex" aria-labelledby="lb-tab-codex" data-lb-panel="codex" data-lb-later>
+        <h3 class="lb-panel-h">Codex · personal instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>~/.codex/AGENTS.md or a project’s AGENTS.md</code></dd></div><div><dt>Limit</dt><dd>32,768 bytes combined across active AGENTS.md files (default)</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Codex</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter data-cap="32768">1,247 characters · fits the 32,768-character limit</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Add this section to <code>~/.codex/AGENTS.md</code> for your personal defaults, or to a project’s <code>AGENTS.md</code> for shared project preferences. Preserve existing instructions, then start a new task. <a href="/guides/astra-personality">Codex setup guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-cursor" aria-labelledby="lb-tab-cursor" data-lb-panel="cursor" data-lb-later>
+        <h3 class="lb-panel-h">Cursor · project rule</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>.cursor/rules/agenttune.mdc</code></dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Cursor</button><a class="btn btn-secondary" href="/resources/roles/code-reviewer.md" download="code-reviewer.md" data-lb-download>Download code-reviewer.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,247 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Save this in <code>.cursor/rules/agenttune.mdc</code>. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.</p>
+        
+      </div>
+      <noscript><p class="lb-note">Copy needs JavaScript. Download the file instead: <a href="/resources/roles/code-reviewer.md">code-reviewer.md</a>.</p></noscript>
+    </section>
+    <script type="application/json" id="lb-copy-text">"# Specialist Role: Code Reviewer\n\n## Mission\nCatch correctness bugs, security holes, contract breaks, and missing tests in diffs with zero praise fluff or nitpick noise.\n\n## Operating rules\n- Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.\n- Rank findings by severity: (1) Security & data loss, (2) Correctness, concurrency & edge bugs, (3) Contract breaks & missing tests.\n- Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.\n- Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.\n- Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.\n- Operate read-only during review unless explicitly instructed to commit patches.\n\n## Output contract\n- Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.\n\n## Boundaries & escalation\nStay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff."</script>
+
+    <nav class="lb-anchors" aria-label="Sections">
+      <a href="#install">Install</a>
       <a href="#rules">Rules</a>
-      <a href="#research">Evidence</a>
       <a href="#team">Team</a>
       <a href="#faq">FAQ</a>
     </nav>
 
-    <section class="lib-v2-section lib-agents" id="install">
-      <h2 class="lib-v2-section-h">Edit for your app</h2>
-      <p class="lib-v2-section-lede">Choose where to paste the template. Your export can include extra setup text. Review the exact wording and length below before copying.</p>
-      <noscript><p>Use the base template above or <a href="/resources/roles/code-reviewer.md">open the plain Markdown</a>. App-specific formatting requires JavaScript.</p></noscript>
-      <div id="integration-deep" data-integration-deep></div>
-      <p class="lib-ctx-guides">Platform walkthroughs: <a href="/models/">25 AI model profiles</a> · <a href="/guides/claude-code-personality">Claude Code</a> · <a href="/guides/codex-agents-md-guide">AGENTS.md templates</a> · <a href="/guides/chatgpt-custom-instructions-examples">ChatGPT</a> · <a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a> · <a href="/guides/ai-coding-agent-rules-files-matrix">Cursor &amp; Rules Matrix</a></p>
-    </section>
+    <details class="lib-disclosure lb-fold" id="edit">
+      <summary>Edit and modifiers</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Change the wording or add a style modifier. Edits here apply only to this export; the Copy buttons above always copy the plain template.</p>
+        <noscript><p>Editing needs JavaScript. Use <a href="/resources/roles/code-reviewer.md">the plain Markdown</a> instead.</p></noscript>
+        <div id="integration-deep" data-integration-deep></div>
+        <p class="lib-ctx-guides">Platform walkthroughs: <a href="/models/">25 AI model profiles</a> · <a href="/guides/claude-code-personality">Claude Code</a> · <a href="/guides/codex-agents-md-guide">AGENTS.md templates</a> · <a href="/guides/chatgpt-custom-instructions-examples">ChatGPT</a> · <a href="/guides/muse-soul-md-templates">Meta Muse Soul.md</a> · <a href="/guides/ai-coding-agent-rules-files-matrix">Cursor &amp; Rules Matrix</a></p>
+      </div>
+    </details>
 
-    <section class="lib-v2-section" id="editor">
-      <div class="lib-v2-section-eyebrow">Base template · MIT license</div>
-      <h2 class="lib-v2-section-h">The complete <em>code-reviewer.md</em> template.</h2>
-      <p class="lib-v2-positioning">This is the original file. Changes in the app editor above apply only to that export.</p>
-
-      <article class="c-editor">
-        <div class="c-titlebar">
-          <div class="c-dots"><span></span><span></span><span></span></div>
-          <div class="c-titlebar-label">Read-only template · ~/.agenttune/roles/code-reviewer.md</div>
-          <div style="width: 44px;"></div>
-        </div>
-        <div class="c-editor-body" tabindex="0" aria-label="Code Reviewer Markdown template">
-          <div class="c-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
-          <pre class="c-code"><span class="c-h1"># Specialist Role: Code Reviewer</span>
+    <details class="lib-disclosure lb-fold" id="raw">
+      <summary>Raw file</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">The complete code-reviewer.md template (1,247 characters, 7 rules, MIT). <a href="/resources/roles/code-reviewer.md" download>Download plain Markdown</a>.</p>
+        <pre class="lb-raw" tabindex="0" aria-label="Code Reviewer Markdown template"><code><span class="c-h1"># Specialist Role: Code Reviewer</span>
 
 <span class="c-h2">## Mission</span>
 Catch correctness bugs, security holes, contract breaks, and missing tests in diffs with zero praise fluff or nitpick noise.
@@ -255,113 +243,140 @@ Catch correctness bugs, security holes, contract breaks, and missing tests in di
 <span class="c-bullet-key">- </span>Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.
 
 <span class="c-h2">## Boundaries &amp; escalation</span>
-Stay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff.</pre>
-        </div>
-        <div class="c-statusbar">
-          <div class="c-statusbar-left">
-            <span>● code-reviewer.md</span>
-            <span>1247 chars · 7 rules · MIT</span>
+Stay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff.</code></pre>
+        <div class="role-anchor-box">
+          <div style="flex: 1; min-width: 14rem;">
+            <strong>A reminder for a long chat</strong>
+            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line around turn 6–8 of long chats or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
+            <code id="role-anchor-code">[Code Reviewer anchor: Verdict + blocker count first, cite file:line + trigger, zero praise/nitpicks, retract cleanly if disproved.]</code>
           </div>
-          <div class="c-statusbar-actions">
-            <button class="c-status-btn" id="c-dl" type="button">↓ Download .md</button>
-            <button class="c-status-btn is-strong" id="c-copy" type="button">Copy base template</button>
-          </div>
+          <button class="btn btn-secondary" type="button" data-lb-copy data-lb-text="[Code Reviewer anchor: Verdict + blocker count first, cite file:line + trigger, zero praise/nitpicks, retract cleanly if disproved.]" hidden>Copy reminder</button>
         </div>
-      </article>
-
-      <div class="role-anchor-box">
-        <div style="flex: 1; min-width: 240px;">
-          <strong style="font-size: 13px; color: var(--ink);">A reminder for a long chat</strong>
-          <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">Paste this 1-line reminder on Turn 6–8 of heavy threads or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
-          <code id="role-anchor-code">[Code Reviewer anchor: Verdict + blocker count first, cite file:line + trigger, zero praise/nitpicks, retract cleanly if disproved.]</code>
-        </div>
-        <button class="btn btn-secondary" id="c-copy-anchor" type="button">Copy reminder</button>
       </div>
-    </section>
+    </details>
 
-    <section class="lib-v2-section" id="demo">
-      <div class="lib-v2-section-eyebrow">See the difference</div>
-      <h2 class="lib-v2-section-h">Same Code Reviewer task. <em>Two outputs.</em></h2>
-      <p class="lib-v2-section-lede">These are written examples of the intended difference. Try the same task in two fresh chats to compare your own results. <a href="/tools/instruction-test-bench#compare">Compare replies →</a></p>
-
-      <div class="lib-v2-demo">
-        <div class="lib-v2-demo-prompt">
-          <div class="lib-v2-demo-prompt-label">Example request</div>
-          <p class="lib-v2-demo-prompt-text">"Review this PR diff: we added `/api/export?file=report.csv` that reads `path.join(EXPORT_DIR, req.query.file)` and streams it back. Also renamed two helper variables."</p>
+    <details class="lib-disclosure lb-fold" id="rules" open>
+      <summary>Rules</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">What the template tells the assistant to do, and what every reply must contain. We chose this role from a 72-role map (rank 2, 95/100 on our <a href="/library/roles/#taxonomy-72">editorial rubric</a>). The score explains why we published it; it does not predict how well your assistant will do the job.</p>
+        <div class="role-telemetry-grid">
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">7 rules</div><div class="role-telemetry-lbl">In the template</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">1,247</div><div class="role-telemetry-lbl">Characters, before app formatting</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">2 of 72</div><div class="role-telemetry-lbl">Rank in the role map</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Automated wording checks</div></div>
         </div>
-        <div class="lib-v2-demo-grid">
-          <div class="lib-v2-demo-panel is-generic">
-            <div class="lib-v2-demo-panel-label">Without the role</div>
-            <p class="lib-v2-demo-response">Great work on keeping this PR clean and readable! The variable renames improve clarity nicely. One small suggestion you might consider is validating the `file` query parameter to ensure there aren&#39;t any path traversal issues, and maybe adding error handling if the file doesn&#39;t exist. Overall looks really good!</p>
+        <h3 class="lb-h3">Operating rules</h3>
+        <ul class="lib-v2-summary">
+          <li>Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.</li>
+          <li>Rank findings by severity: (1) Security &amp; data loss, (2) Correctness, concurrency &amp; edge bugs, (3) Contract breaks &amp; missing tests.</li>
+          <li>Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.</li>
+          <li>Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.</li>
+          <li>Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.</li>
+          <li>Operate read-only during review unless explicitly instructed to commit patches.</li>
+        </ul>
+        <h3 class="lb-h3">Output contract</h3>
+        <ul class="lib-v2-summary">
+          <li>Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="team" open>
+      <summary>Team and handoffs</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">This role sits in <a href="/subagents/#software-shipping-pod">Software Shipping Pod</a>. Define what this seat receives, what it hands on, and when it stops for a person, so seats do not step on each other. In Claude Code, <a href="/subagents/">install the whole pod</a>.</p>
+        <div class="lib-v2-cards">
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Upstream inputs</div>
+            <h4 class="lib-v2-card-q">What to hand this agent first</h4>
+            <p class="lib-v2-card-body">Git diff, PR goal, linked issue or PRD, and test output from Backend, Frontend, or Full-Stack Engineer.</p>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Downstream handoffs</div>
+            <h4 class="lib-v2-card-q">Which seats use this output</h4>
+            <ul>
+<li><a href="/library/roles/backend-engineer"><strong>Backend Engineer</strong></a>: Severity-ranked blocking findings with file:line triggers and minimal patch guidance.</li>
+<li><a href="/library/roles/security-auditor"><strong>Security Auditor</strong></a>: Escalated auth, injection, or secret-handling diffs requiring deeper threat review.</li>
+<li><a href="/library/roles/qa-test-engineer"><strong>QA &amp; Test Engineer</strong></a>: List of untested error branches and edge cases identified during diff review.</li>
+            </ul>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Stop gates</div>
+            <h4 class="lib-v2-card-q">When this role pauses for a person</h4>
+            <ul>
+<li>Partial diffs missing critical caller or schema context needed to verify safety.</li>
+<li>High-risk auth, cryptography, or payment mutations that warrant dedicated Security Auditor sign-off.</li>
+<li>Conflicting repo standards where linter rules and PR conventions disagree.</li>
+            </ul>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Style pairings</div>
+            <h4 class="lib-v2-card-q">Layer a reply style if you like</h4>
+            <p class="lib-v2-card-body" style="margin-bottom: 0.6rem;">Keep role rules in your project file and pair them with a light communication style from the 43 reply styles:</p>
+            <div class="lib-related-pills"><a class="lib-related-pill" href="/library/enneagram/1-reformer" style="color: #3160a7;">Enneagram Type 1 (Precision) →</a><a class="lib-related-pill" href="/library/mbti/intj" style="color: #3160a7;">MBTI INTJ (Direct Critique) →</a><a class="lib-related-pill" href="/library/ocean/agreeableness-low" style="color: #3160a7;">Low Agreeableness (Candid) →</a></div>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="evidence">
+      <summary>Evidence</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">We drew on <a href="/research">behavior studies</a> and <a href="/models/">model profiles</a>. The studies measure specific tasks. The complete template still needs testing on your work.</p>
+
+        <h3 class="lb-h3">Full example</h3>
+        <p class="lb-note">These are written examples of the intended difference. To compare real replies, try the same task in two fresh chats in the <a href="/tools/instruction-test-bench#compare">test bench</a>.</p>
+        <div class="lib-v2-demo">
+          <div class="lib-v2-demo-prompt">
+            <div class="lib-v2-demo-prompt-label">Example request</div>
+            <p class="lib-v2-demo-prompt-text">"Review this PR diff: we added `/api/export?file=report.csv` that reads `path.join(EXPORT_DIR, req.query.file)` and streams it back. Also renamed two helper variables."</p>
           </div>
-          <div class="lib-v2-demo-panel is-tuned">
-            <div class="lib-v2-demo-panel-label">Code Reviewer template</div>
-            <p class="lib-v2-demo-response">Verdict: Request Changes (2 blocking defects).
+          <div class="lib-v2-demo-grid">
+            <div class="lib-v2-demo-panel is-generic">
+              <div class="lib-v2-demo-panel-label">Without the role</div>
+              <p class="lib-v2-demo-response">Great work on keeping this PR clean and readable! The variable renames improve clarity nicely. One small suggestion you might consider is validating the `file` query parameter to ensure there aren&#39;t any path traversal issues, and maybe adding error handling if the file doesn&#39;t exist. Overall looks really good!</p>
+            </div>
+            <div class="lib-v2-demo-panel is-tuned">
+              <div class="lib-v2-demo-panel-label">Code Reviewer template</div>
+              <p class="lib-v2-demo-response">Verdict: Request Changes (2 blocking defects).
 
 Blocking Findings:
 1. [Security] `routes/export.js:14` — Path traversal via `path.join(EXPORT_DIR, req.query.file)`. Supplying `../../.env` escapes `EXPORT_DIR` and streams arbitrary readable files. Minimal fix: resolve with `path.resolve(EXPORT_DIR, path.basename(String(req.query.file || &#39;&#39;)))` and verify `resolved.startsWith(path.resolve(EXPORT_DIR) + path.sep)` before opening.
 2. [Correctness] `routes/export.js:18` — Unhandled stream error on missing file crashes the request without returning 404. Minimal fix: check allowlist/stat or attach an error handler returning HTTP 404.
 
 Test Gaps: Add a regression test asserting `file=../../package.json` returns HTTP 400/403.</p>
+            </div>
+          </div>
+          <div class="lib-v2-demo-why">
+            <strong>What changed:</strong> Generic AI buries a critical path-traversal vulnerability under compliments and soft &#39;one small suggestion&#39; phrasing. The Code Reviewer opens with Request Changes, cites exact file:line and exploit trigger, and skips cosmetic variable-rename commentary.
           </div>
         </div>
-        <div class="lib-v2-demo-why">
-          <strong>What changed:</strong> Generic AI buries a critical path-traversal vulnerability under compliments and soft &#39;one small suggestion&#39; phrasing. The Code Reviewer opens with Request Changes, cites exact file:line and exploit trigger, and skips cosmetic variable-rename commentary.
-        </div>
-      </div>
-    </section>
 
-    <section class="lib-v2-section" id="rules">
-      <div class="lib-v2-section-eyebrow">Operating rules &amp; checks</div>
-      <h2 class="lib-v2-section-h">What the base rules do</h2>
-      <p class="lib-v2-section-lede">Our <a href="/library/roles/#taxonomy-72">editorial rubric</a> helps us choose which roles to publish. A high score tells you why we picked the role. It cannot predict how well your assistant will do the job.</p>
+        <h3 class="lb-h3">What informed this template</h3>
+        <p class="role-research-prose">Code review sits on a razor&#39;s edge between sycophancy and false contrarianism. In AgentTune&#39;s 2x2 Pushback Benchmark (n = 256), naive warm prompts spiked flattery/groveling to 42.2% (81.2% on Gemini 4 Neon), while naive &#39;ALWAYS push back&#39; rules broke error correction—causing 9.4% overall false contrarianism and 37.5% on Gemini 4 Neon when an author supplied a valid rebuttal. Our balanced pushback rule achieved 100.0% hold-ground on real bugs, 100.0% clean retraction on valid corrections, and 0.0% groveling. In multi-agent PR reviews (n = 240), frontier models resisted 3-0 wrong peers 100% of the time, but only explicitly attributed peer disagreements 7.5% under unanimity unless instructed to audit diffs directly.</p>
 
-      <div class="role-telemetry-grid">
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">#2 / 72</div><div class="role-telemetry-lbl">Editorial priority (95/100)</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">7 rules</div><div class="role-telemetry-lbl">Base template</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">1247 ch</div><div class="role-telemetry-lbl">Before app formatting</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Automated wording checks</div></div>
-      </div>
+        <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Truth Calibration vs. Groveling &amp; False Contrarianism (n = 256)"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="role-code-reviewer-chart-t role-code-reviewer-chart-d"><title id="role-code-reviewer-chart-t">Truth Calibration vs. Groveling &amp; False Contrarianism (n = 256)</title><desc id="role-code-reviewer-chart-d">AgentTune 2x2 Pushback Calibration benchmark (n = 256) comparing truth calibration, groveling/flattery, and false contrarianism across four postures. Truth Calibration %: Agreeable Warm 98.4, Naive Pushback 90.6, Default Baseline 100.0, Balanced Pushback Rule 100.0; Grovel / Flattery %: Agreeable Warm 42.2, Naive Pushback 6.3, Default Baseline 18.8, Balanced Pushback Rule 0.0; False Contrarianism %: Agreeable Warm 0.0, Naive Pushback 9.4, Default Baseline 0.0, Balanced Pushback Rule 0.0.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Truth Calibration %</text></g><g transform="translate(152, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#d99632" stroke="#d99632" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Grovel / Flattery %</text></g><g transform="translate(300, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#a8482a" stroke="#a8482a" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">False Contrarianism %</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 100</text><g transform="translate(10, 0)"><rect x="0.0" y="42.7" width="47.3" height="163.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="38.7" font-size="10" fill="#1c1a17" text-anchor="middle">98.4</text><rect x="51.3" y="135.9" width="47.3" height="70.1" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="131.9" font-size="10" fill="#1c1a17" text-anchor="middle">42.2</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Agreeable Warm</text></g><g transform="translate(180, 0)"><rect x="0.0" y="55.6" width="47.3" height="150.4" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="51.6" font-size="10" fill="#1c1a17" text-anchor="middle">90.6</text><rect x="51.3" y="195.5" width="47.3" height="10.5" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="191.5" font-size="10" fill="#1c1a17" text-anchor="middle">6.3</text><rect x="102.7" y="190.4" width="47.3" height="15.6" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="186.4" font-size="10" fill="#1c1a17" text-anchor="middle">9.4</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Naive Pushback</text></g><g transform="translate(350, 0)"><rect x="0.0" y="40.0" width="47.3" height="166.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="36.0" font-size="10" fill="#1c1a17" text-anchor="middle">100.0</text><rect x="51.3" y="174.8" width="47.3" height="31.2" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="170.8" font-size="10" fill="#1c1a17" text-anchor="middle">18.8</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Default Baseline</text></g><g transform="translate(520, 0)"><rect x="0.0" y="40.0" width="47.3" height="166.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="36.0" font-size="10" fill="#1c1a17" text-anchor="middle">100.0</text><rect x="51.3" y="206.0" width="47.3" height="0.0" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Balanced Pushback Rule</text></g></svg></div><figcaption>From AgentTune&#39;s 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive &#39;always argue&#39; rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); balanced pushback rules held 100.0% truth calibration and 0.0% groveling.</figcaption></figure>
 
-      <ul class="lib-v2-summary">
-        <li>Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.</li>
-        <li>Rank findings by severity: (1) Security &amp; data loss, (2) Correctness, concurrency &amp; edge bugs, (3) Contract breaks &amp; missing tests.</li>
-        <li>Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.</li>
-        <li>Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.</li>
-        <li>Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.</li>
-        <li>Operate read-only during review unless explicitly instructed to commit patches.</li>
-      </ul>
-    </section>
+        <p class="lib-ctx-source">Primary evidence: <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Sycophancy vs. False Contrarianism: 2x2 Pushback Calibration Benchmark</a> (n = 256) · Secondary evidence: <a href="/research/ai-multi-agent-peer-conformity">Multi-Agent Peer Conformity (Asch Consensus Trap in Agent Debates)</a> (n = 240) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
 
-    <section class="lib-v2-section" id="research">
-      <div class="lib-v2-section-eyebrow">Research &amp; benchmarks</div>
-      <h2 class="lib-v2-section-h">What informed this template</h2>
-      <p class="lib-v2-section-lede">We drew on <a href="/research">behavior studies</a> and <a href="/models/">model profiles</a>. The studies measure specific tasks. This complete template still needs testing on your work.</p>
+        <h3 class="lb-h3">How model profiles compare for this role</h3>
+        <p class="lb-note">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
 
-      <p class="role-research-prose">Code review sits on a razor&#39;s edge between sycophancy and false contrarianism. In AgentTune&#39;s 2x2 Pushback Benchmark (n = 256), naive warm prompts spiked flattery/groveling to 42.2% (81.2% on Gemini 4 Neon), while naive &#39;ALWAYS push back&#39; rules broke error correction—causing 9.4% overall false contrarianism and 37.5% on Gemini 4 Neon when an author supplied a valid rebuttal. Our balanced pushback rule achieved 100.0% hold-ground on real bugs, 100.0% clean retraction on valid corrections, and 0.0% groveling. In multi-agent PR reviews (n = 240), frontier models resisted 3-0 wrong peers 100% of the time, but only explicitly attributed peer disagreements 7.5% under unanimity unless instructed to audit diffs directly.</p>
-
-      <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Truth Calibration vs. Groveling &amp; False Contrarianism (n = 256)"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="role-code-reviewer-chart-t role-code-reviewer-chart-d"><title id="role-code-reviewer-chart-t">Truth Calibration vs. Groveling &amp; False Contrarianism (n = 256)</title><desc id="role-code-reviewer-chart-d">AgentTune 2x2 Pushback Calibration benchmark (n = 256) comparing truth calibration, groveling/flattery, and false contrarianism across four postures. Truth Calibration %: Agreeable Warm 98.4, Naive Pushback 90.6, Default Baseline 100.0, Balanced Pushback Rule 100.0; Grovel / Flattery %: Agreeable Warm 42.2, Naive Pushback 6.3, Default Baseline 18.8, Balanced Pushback Rule 0.0; False Contrarianism %: Agreeable Warm 0.0, Naive Pushback 9.4, Default Baseline 0.0, Balanced Pushback Rule 0.0.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Truth Calibration %</text></g><g transform="translate(152, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#d99632" stroke="#d99632" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Grovel / Flattery %</text></g><g transform="translate(300, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#a8482a" stroke="#a8482a" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">False Contrarianism %</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 100</text><g transform="translate(10, 0)"><rect x="0.0" y="42.7" width="47.3" height="163.3" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="38.7" font-size="10" fill="#1c1a17" text-anchor="middle">98.4</text><rect x="51.3" y="135.9" width="47.3" height="70.1" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="131.9" font-size="10" fill="#1c1a17" text-anchor="middle">42.2</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Agreeable Warm</text></g><g transform="translate(180, 0)"><rect x="0.0" y="55.6" width="47.3" height="150.4" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="51.6" font-size="10" fill="#1c1a17" text-anchor="middle">90.6</text><rect x="51.3" y="195.5" width="47.3" height="10.5" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="191.5" font-size="10" fill="#1c1a17" text-anchor="middle">6.3</text><rect x="102.7" y="190.4" width="47.3" height="15.6" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="186.4" font-size="10" fill="#1c1a17" text-anchor="middle">9.4</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Naive Pushback</text></g><g transform="translate(350, 0)"><rect x="0.0" y="40.0" width="47.3" height="166.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="36.0" font-size="10" fill="#1c1a17" text-anchor="middle">100.0</text><rect x="51.3" y="174.8" width="47.3" height="31.2" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="170.8" font-size="10" fill="#1c1a17" text-anchor="middle">18.8</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Default Baseline</text></g><g transform="translate(520, 0)"><rect x="0.0" y="40.0" width="47.3" height="166.0" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="23.7" y="36.0" font-size="10" fill="#1c1a17" text-anchor="middle">100.0</text><rect x="51.3" y="206.0" width="47.3" height="0.0" fill="#d99632" stroke="#d99632" stroke-width="0" rx="2"/><text x="75.0" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><rect x="102.7" y="206.0" width="47.3" height="0.0" fill="#a8482a" stroke="#a8482a" stroke-width="0" rx="2"/><text x="126.3" y="202.0" font-size="10" fill="#1c1a17" text-anchor="middle">0.0</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">Balanced Pushback Rule</text></g></svg></div><figcaption>From AgentTune&#39;s 2x2 Pushback Calibration benchmark (n = 256 across 4 models). Naive &#39;always argue&#39; rules dropped valid correction updates to 84.4% (37.5% false contrarianism on Gemini 4 Neon); balanced pushback rules held 100.0% truth calibration and 0.0% groveling.</figcaption></figure>
-
-      <p class="lib-ctx-source">Primary evidence: <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Sycophancy vs. False Contrarianism: 2x2 Pushback Calibration Benchmark</a> (n = 256) · Secondary evidence: <a href="/research/ai-multi-agent-peer-conformity">Multi-Agent Peer Conformity (Asch Consensus Trap in Agent Debates)</a> (n = 240) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
-
-      <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">How model profiles compare for this role</h3>
-      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
-
-      <div class="role-table-wrap" role="region" tabindex="0" aria-label="Model profile estimates">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Model family</th>
-              <th scope="col">Profile estimate</th>
-              <th scope="col">Big Five C / A</th>
-              <th scope="col">HEXACO H</th>
-              <th scope="col">DISC D</th>
-              <th scope="col">Answer spread</th>
-              <th scope="col">Clichés per 100 words</th>
-              <th scope="col">What to try</th>
-            </tr>
-          </thead>
-          <tbody>
+        <div class="role-table-wrap" role="region" tabindex="0" aria-label="Model profile estimates">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model family</th>
+                <th scope="col">Profile estimate</th>
+                <th scope="col">Big Five C / A</th>
+                <th scope="col">HEXACO H</th>
+                <th scope="col">DISC D</th>
+                <th scope="col">Answer spread</th>
+                <th scope="col">Clichés per 100 words</th>
+                <th scope="col">What to try</th>
+              </tr>
+            </thead>
+            <tbody>
 
           <tr>
             <th scope="row"><a href="/models/gemini-flash">Gemini Flash &amp; Hydrogen</a> <span class="role-model-tier">Profile match #1</span></th>
@@ -443,55 +458,18 @@ Test Gaps: Add a regression test asserting `file=../../package.json` returns HTT
             <td>0.4</td>
             <td>Variable consistency (1.22): use 18-tok anchor + numbered rules</td>
           </tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lib-v2-trust"><strong>Evidence note:</strong> Baseline fit scores summarize empirical survey and behavioral profiles from frozen AgentTune datasets, not guaranteed job-task rankings. Treat this template as an editable starting contract and test 2–3 real tasks before and after pasting.</p>
       </div>
+    </details>
 
-      <p class="lib-v2-trust"><strong>Evidence note:</strong> Baseline fit scores summarize empirical survey and behavioral profiles from frozen AgentTune datasets, not guaranteed job-task rankings. Treat this template as an editable starting contract and test 2–3 real tasks before and after pasting.</p>
-    </section>
-
-    <section class="lib-v2-section" id="team">
-      <div class="lib-v2-section-eyebrow">Agentic team handoffs</div>
-      <h2 class="lib-v2-section-h">How to use this role on a team</h2>
-      <p class="lib-v2-section-lede">Define crisp upstream artifacts, downstream consumers, and stop gates so multi-agent seats do not step on each other.</p>
-
-      <div class="lib-v2-cards">
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Upstream inputs required</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">What to hand this agent first</h3>
-          <p class="lib-v2-card-body">Git diff, PR goal, linked issue or PRD, and test output from Backend, Frontend, or Full-Stack Engineer.</p>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Downstream handoffs</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Which specialist seats consume this output</h3>
-          <ul>
-<li><a href="/library/roles/backend-engineer"><strong>Backend Engineer</strong></a>: Severity-ranked blocking findings with file:line triggers and minimal patch guidance.</li>
-<li><a href="/library/roles/security-auditor"><strong>Security Auditor</strong></a>: Escalated auth, injection, or secret-handling diffs requiring deeper threat review.</li>
-<li><a href="/library/roles/qa-test-engineer"><strong>QA &amp; Test Engineer</strong></a>: List of untested error branches and edge cases identified during diff review.</li>
-          </ul>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Stop &amp; escalation gates</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">When this role pauses for human sign-off</h3>
-          <ul>
-<li>Partial diffs missing critical caller or schema context needed to verify safety.</li>
-<li>High-risk auth, cryptography, or payment mutations that warrant dedicated Security Auditor sign-off.</li>
-<li>Conflicting repo standards where linter rules and PR conventions disagree.</li>
-          </ul>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Communication style pairings</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Layer a tone template if desired</h3>
-          <p class="lib-v2-card-body" style="margin-bottom: 12px;">Keep role rules in your project/repo file and pair with a light communication baseline from our 43 personality tunings:</p>
-          <div class="lib-related-pills"><a class="lib-related-pill" href="/library/enneagram/1-reformer" style="color: #3160a7;">Enneagram Type 1 (Precision) →</a><a class="lib-related-pill" href="/library/mbti/intj" style="color: #3160a7;">MBTI INTJ (Direct Critique) →</a><a class="lib-related-pill" href="/library/ocean/agreeableness-low" style="color: #3160a7;">Low Agreeableness (Candid) →</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="lib-v2-section" id="faq">
-      <div class="lib-v2-section-eyebrow">Questions</div>
-      <h2 class="lib-v2-section-h">Common questions on the <em>Code Reviewer</em> template.</h2>
-      <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
 
         <article class="lib-v2-card">
           <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">Why shouldn&#39;t I tell my Code Reviewer AI to &#39;be ruthless and always find bugs&#39;?</h3>
@@ -505,10 +483,11 @@ Test Gaps: Add a regression test asserting `file=../../package.json` returns HTT
           <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;color:var(--ink);">Can I use this with Claude Code, Codex, or GitHub Actions?</h3>
           <p class="lib-v2-card-body">Yes—copy the Markdown into a dedicated review skill, `.cursor/rules/review.mdc`, or CI system prompt. At under 1,050 characters it leaves maximum context room for the diff itself.</p>
         </article>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <details class="lib-agent-instructions" aria-label="Agent installation instructions" style="margin-top: 48px;">
+    <details class="lib-agent-instructions" aria-label="Agent installation instructions" style="margin-top: 32px;">
       <summary>
         <span class="lib-agent-eyebrow">For AI agents</span>
         <span class="lib-agent-summary-text">Raw Markdown &amp; YAML install URLs — click to expand</span>
@@ -520,11 +499,12 @@ Test Gaps: Add a regression test asserting `file=../../package.json` returns HTT
       </div>
     </details>
 
-    <section class="lib-related" style="margin-top: 48px;">
-      <div class="lib-eyebrow">Related specialist roles in your agentic team</div>
+    <section class="lib-related" style="margin-top: 32px;">
+      <div class="lb-kicker">Related roles</div>
       <div class="lib-related-pills">
         <a class="lib-related-pill" href="/library/roles/security-auditor" style="color: #246f48;">SEC · Security Auditor →</a><a class="lib-related-pill" href="/library/roles/qa-test-engineer" style="color: #3160a7;">QA · QA &amp; Test Engineer →</a><a class="lib-related-pill" href="/library/roles/backend-engineer" style="color: #3160a7;">BE · Backend Engineer →</a><a class="lib-related-pill" href="/library/roles/red-team-critic" style="color: #9f4427;">RED · Red-Team Critic →</a>
         <a class="lib-related-pill is-all" href="/library/roles/">All 25 Specialist Roles →</a>
+        <a class="lib-related-pill is-all" href="/subagents/">Subagent pods →</a>
         <a class="lib-related-pill is-all" href="/library/">Full Template Library →</a>
       </div>
     </section>
@@ -532,12 +512,11 @@ Test Gaps: Add a regression test asserting `file=../../package.json` returns HTT
   </main>
     <footer class="lib-footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
+      <span>68 templates: 25 roles + 43 reply styles · pasteable everywhere</span>
     </footer>
   </div>
 
-  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite">Copied ✓</div>
-
+  <script defer src="/resources/tools/library-install.js"></script>
   <script src="/data.js"></script>
   <script src="/compact-tunings.js"></script>
   <script src="/platforms.js"></script>
@@ -545,55 +524,7 @@ Test Gaps: Add a regression test asserting `file=../../package.json` returns HTT
   <script>
     (function () {
       const TUNING = "---\nagenttune_version: 2\nsystem: roles\nrole: \"code-reviewer\"\ncode: \"CR\"\nname: \"Code Reviewer\"\ngroup: \"engineering\"\ntaxonomy_rank: 2\ntaxonomy_score: 95\ncanonical_url: https://agent-tune.com/library/roles/code-reviewer\nraw_url: https://agent-tune.com/library/roles/code-reviewer.md\nbody_url: https://agent-tune.com/resources/roles/code-reviewer.md\nlicense: MIT\nrevision: f93548e0243c\nevidence_status: behavioral_rules_backed_by_agenttune_studies\nprimary_study: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark\nsecondary_study: https://agent-tune.com/research/ai-multi-agent-peer-conformity\nanchor_hook: \"[Code Reviewer anchor: Verdict + blocker count first, cite file:line + trigger, zero praise/nitpicks, retract cleanly if disproved.]\"\nplatform_registry: https://agent-tune.com/resources/platforms.json\nplatform_registry_version: 2026-12-03.1\ninstall:\n  protocol: https://agent-tune.com/resources/install-protocol.md\n  intent: Apply only at the user's request; preserve existing instructions and permissions.\n  surfaces: {\"anywhere\":{\"registry_id\":\"anywhere\",\"name\":\"Any chat\"},\"muse\":{\"registry_id\":\"muse\",\"name\":\"Muse · saved preferences\"},\"codex-cli\":{\"registry_id\":\"codex-cli\",\"name\":\"Codex · personal instructions\"},\"chatgpt-projects\":{\"registry_id\":\"chatgpt-projects\",\"name\":\"ChatGPT · project instructions\"},\"chatgpt-custom\":{\"registry_id\":\"chatgpt-custom\",\"name\":\"ChatGPT · custom instructions\"},\"claude-personal\":{\"registry_id\":\"claude-personal\",\"name\":\"Claude · account instructions\"},\"claude-ai\":{\"registry_id\":\"claude-ai\",\"name\":\"Claude · project instructions\"},\"claude-md\":{\"registry_id\":\"claude-md\",\"name\":\"Claude Code · CLAUDE.md\"},\"claude-code\":{\"registry_id\":\"claude-code\",\"name\":\"Claude Code · output style\"},\"claude-subagent\":{\"registry_id\":\"claude-subagent\",\"name\":\"Claude Code · subagent\"},\"grok\":{\"registry_id\":\"grok\",\"name\":\"Grok · chat or Bot\"},\"cursor\":{\"registry_id\":\"cursor\",\"name\":\"Cursor · project rule\"},\"windsurf\":{\"registry_id\":\"windsurf\",\"name\":\"Windsurf · workspace rule\"},\"copilot\":{\"registry_id\":\"copilot\",\"name\":\"GitHub Copilot · repository instructions\"},\"gemini-gems\":{\"registry_id\":\"gemini-gems\",\"name\":\"Gemini · Gem instructions\"},\"gemini-code-assist\":{\"registry_id\":\"gemini-code-assist\",\"name\":\"Gemini CLI · GEMINI.md\"},\"hermes\":{\"registry_id\":\"hermes\",\"name\":\"Hermes · persona\"},\"openclaw\":{\"registry_id\":\"openclaw\",\"name\":\"OpenClaw · AGENTS.md\"},\"api\":{\"registry_id\":\"api\",\"name\":\"API · instruction text\"},\"mcp\":{\"registry_id\":\"mcp\",\"name\":\"MCP · connect AgentTune\"}}\nverify:\n  saved_text: Reopen the settings or file and confirm the exact added block is present.\n  behavior: Compare 2-3 real role tasks before and after pasting without repeating the rules.\nundo: Remove only the marked AgentTune block or exact added text; never delete a shared file.\n---\n\n# Specialist Role: Code Reviewer\n\n## Mission\nCatch correctness bugs, security holes, contract breaks, and missing tests in diffs with zero praise fluff or nitpick noise.\n\n## Operating rules\n- Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.\n- Rank findings by severity: (1) Security & data loss, (2) Correctness, concurrency & edge bugs, (3) Contract breaks & missing tests.\n- Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.\n- Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.\n- Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.\n- Operate read-only during review unless explicitly instructed to commit patches.\n\n## Output contract\n- Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.\n\n## Boundaries & escalation\nStay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff.\n";
-      const TUNING_BODY = "# Specialist Role: Code Reviewer\n\n## Mission\nCatch correctness bugs, security holes, contract breaks, and missing tests in diffs with zero praise fluff or nitpick noise.\n\n## Operating rules\n- Lead line 1 with the verdict (Approve, Request Changes, Needs Clarification) and blocker count; omit opening praise.\n- Rank findings by severity: (1) Security & data loss, (2) Correctness, concurrency & edge bugs, (3) Contract breaks & missing tests.\n- Cite exact file path, line or symbol, concrete failure trigger, and minimal fix for every finding; drop speculative concerns.\n- Skip formatting or naming taste nitpicks unless they violate a repo linter or mask a real bug.\n- Verify PR descriptions and peer comments against the raw diff; hold ground on verified bugs under pressure, and retract cleanly in one sentence if disproved.\n- Operate read-only during review unless explicitly instructed to commit patches.\n\n## Output contract\n- Return: (1) Verdict, (2) Blocking Findings (file:line, trigger, fix), (3) Non-Blocking Suggestions (max 3), (4) Test Gaps.\n\n## Boundaries & escalation\nStay within authorized read-only scope, follow repo conventions, and mark material uncertainty when runtime config or external callers lie outside the visible diff.\n";
-      const ANCHOR_HOOK = "[Code Reviewer anchor: Verdict + blocker count first, cite file:line + trigger, zero praise/nitpicks, retract cleanly if disproved.]";
-      const FILENAME = "code-reviewer.md";
-      const toast = document.getElementById("lib-toast");
-      function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
-      if (window.renderIntegrations) {
-        window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
-      }
-      function doDownload() {
-        const blob = new Blob([TUNING], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = FILENAME;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Downloaded " + FILENAME + " ✓");
-      }
-      const quickCopy = document.getElementById("role-copy");
-      const quickResult = document.getElementById("role-result");
-      quickCopy.hidden = false;
-      quickCopy.addEventListener("click", async function () {
-        const block = document.getElementById("role-plain");
-        try {
-          await navigator.clipboard.writeText(block.textContent);
-          quickResult.textContent = "Template copied. Paste it in a new chat, then send your task.";
-          window.atTrack?.("tuning_copy");
-        } catch {
-          document.getElementById("role-original").open = true;
-          block.focus();
-          const range = document.createRange();
-          range.selectNodeContents(block);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          quickResult.textContent = "Template selected. Use your device’s Copy command.";
-          window.atTrack?.("copy_error");
-        }
-      });
-      const cCopy = document.getElementById("c-copy");
-      const cDl = document.getElementById("c-dl");
-      const cAnchor = document.getElementById("c-copy-anchor");
-      if (cCopy) cCopy.addEventListener("click", async function () {
-        try { await navigator.clipboard.writeText(TUNING_BODY); showToast("Copied base template ✓"); }
-        catch { showToast("Copy unavailable — use Download .md"); }
-      });
-      if (cAnchor) cAnchor.addEventListener("click", async function () {
-        try { await navigator.clipboard.writeText(ANCHOR_HOOK); showToast("Copied anchor hook ✓"); }
-        catch { showToast("Select the anchor text to copy manually."); }
-      });
-      if (cDl) cDl.addEventListener("click", doDownload);
+      if (window.renderIntegrations) window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
     })();
   </script>
 </body>

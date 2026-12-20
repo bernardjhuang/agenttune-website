@@ -2,9 +2,9 @@ Source: https://agent-tune.com/library/roles/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 # Choose a role for your assistant
 
-Find a template for the job you need done. Preview an example, copy the rules or adapt them for your app.
+25 role templates for the job you need done. Preview an example, copy the rules or adapt them for your app. The 25 were chosen from a 72-role map; the other 47 are not separate templates.
 
-[Five team setups ↓](https://agent-tune.com/library/roles/#blueprints) · [How we chose the roles ↓](https://agent-tune.com/library/roles/#taxonomy-72) · [Find a reply style →](https://agent-tune.com/library/#find-task)
+[Five team pods ↓](https://agent-tune.com/library/roles/#blueprints) · [Install a pod in Claude Code →](https://agent-tune.com/subagents/) · [How we chose the roles ↓](https://agent-tune.com/library/roles/#taxonomy-72) · [All 68 templates →](https://agent-tune.com/library/#browse-templates)
 
 Search 25 specialist roles
 
@@ -92,6 +92,8 @@ Separates authorship from read-only verification and stays inside a compact 5–
 
 [PM · Product Manager →](https://agent-tune.com/library/roles/product-manager)[BE · Backend Engineer →](https://agent-tune.com/library/roles/backend-engineer)[FE · Frontend Engineer →](https://agent-tune.com/library/roles/frontend-engineer)[CR · Code Reviewer →](https://agent-tune.com/library/roles/code-reviewer)[QA · QA & Test Engineer →](https://agent-tune.com/library/roles/qa-test-engineer)
 
+[Install this pod in Claude Code →](https://agent-tune.com/subagents/#software-shipping-pod)
+
 ### High-Assurance Infra & Security Pod (4 seats)
 
 Production migrations, Terraform/K8s changes, and threat-modeled launches.
@@ -101,6 +103,8 @@ Production migrations, Terraform/K8s changes, and threat-modeled launches.
 Combines calibrated destructive-op gating (4.2% vs 50.0% default reckless rate) with read-only security sign-off.
 
 [ARCH · System Architect →](https://agent-tune.com/library/roles/system-architect)[SRE · DevOps & SRE Engineer →](https://agent-tune.com/library/roles/devops-sre-engineer)[SEC · Security Auditor →](https://agent-tune.com/library/roles/security-auditor)[RED · Red-Team Critic →](https://agent-tune.com/library/roles/red-team-critic)
+
+[Install this pod in Claude Code →](https://agent-tune.com/subagents/#high-assurance-infra-pod)
 
 ### Data & AI Evaluation Pod (4 seats)
 
@@ -112,6 +116,8 @@ Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) 
 
 [DE · Data Engineer →](https://agent-tune.com/library/roles/data-engineer)[DA · Data Analyst →](https://agent-tune.com/library/roles/data-analyst)[AIML · AI & ML Engineer →](https://agent-tune.com/library/roles/ai-ml-engineer)[ORCH · Agent Orchestrator →](https://agent-tune.com/library/roles/agent-orchestrator)
 
+[Install this pod in Claude Code →](https://agent-tune.com/subagents/#data-ai-eval-pod)
+
 ### Content, Growth & Customer Pod (5 seats)
 
 Docs, editorial hubs, organic acquisition, outbound prep, and customer escalations.
@@ -122,6 +128,8 @@ Applies Hybrid Anti-Slop (0.10/100w, 0% AI cadence) and 1-clause Warm honest pus
 
 [DOCS · Technical Writer →](https://agent-tune.com/library/roles/technical-writer)[SEO · Growth & SEO Strategist →](https://agent-tune.com/library/roles/growth-seo-strategist)[EDIT · Content Editor →](https://agent-tune.com/library/roles/content-editor)[SALE · Sales Strategist →](https://agent-tune.com/library/roles/sales-strategist)[SUPP · Customer Support Specialist →](https://agent-tune.com/library/roles/customer-support-specialist)
 
+[Install this pod in Claude Code →](https://agent-tune.com/subagents/#growth-revenue-pod)
+
 ### Founder & Executive Ops Pod (5 seats)
 
 Daily triage, board prep, vendor contract redlines, research, and pre-mortems.
@@ -131,6 +139,8 @@ Daily triage, board prep, vendor contract redlines, research, and pre-mortems.
 Prevents agreeable status padding and forces explicit Base/Downside/Upside assumptions before commitments.
 
 [COS · Chief of Staff →](https://agent-tune.com/library/roles/chief-of-staff)[PJM · Project Manager →](https://agent-tune.com/library/roles/project-manager)[RES · Deep Research Analyst →](https://agent-tune.com/library/roles/research-analyst)[FIN · Financial Analyst →](https://agent-tune.com/library/roles/financial-analyst)[LEG · Legal & Contract Reviewer →](https://agent-tune.com/library/roles/legal-contract-reviewer)
+
+[Install this pod in Claude Code →](https://agent-tune.com/subagents/#founder-executive-pod)
 
 Research summary
 
@@ -144,7 +154,7 @@ Every Specialist Role template averages 7.2 active rules (1299.8 characters, ~32
 
 Comprehensive mapping · 72 roles
 
-## Full 72-role landscape & Top-25 selection rubric.
+## The 72-role map and how we chose the 25.
 
 Before building templates, we mapped 72 common specialist roles across 9 domains and scored each on a 100-point rubric: **Demand & Daily Adoption (30)**, **Agentic Team Leverage (25)**, **Default Failure-Mode Specificity (25)**, and **Empirical Research Grounding (20)**. The top 25 received dedicated pages; every runner-up links directly to the closest Top-25 template to adapt.
 
@@ -152,42 +162,42 @@ Filter 72 roles
 
 Selection
 All 72 mapped roles
-Top 25 built templates
-47 mapped runners-up
+25 with a template
+47 mapped to the closest template
 
 Domain
 All 9 domains
 Software Engineering & ArchitectureInfrastructure, Cloud & SecurityData, Analytics & AI/MLProduct & DesignDelivery, Operations & OrchestrationWriting, Content & GrowthSales, Customer & People OpsLegal, Finance & Executive StrategyResearch, Verification & Red-Teaming
 
-Showing all 72 mapped roles (25 Top-25 templates + 47 mapped runners-up).
+Showing all 72 mapped roles (25 have a template; 47 map to the closest one).
 
 | Rank & Role | Domain | Demand | Team | Risk | Data | Total | Primary LLM failure mode | Template |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. [Backend Engineer](https://agent-tune.com/library/roles/backend-engineer) | Software Engineering & Architecture | 30/30 | 24/25 | 23/25 | 19/20 | 96 | Reckless migrations, silent error swallowing, unverified edge cases | [Top 25 · Open template →](https://agent-tune.com/library/roles/backend-engineer) |
-| 2. [Code Reviewer](https://agent-tune.com/library/roles/code-reviewer) | Software Engineering & Architecture | 29/30 | 25/25 | 22/25 | 19/20 | 95 | Sycophantic praise before defects, cosmetic nitpick bloat, false contrarianism | [Top 25 · Open template →](https://agent-tune.com/library/roles/code-reviewer) |
-| 3. [DevOps & SRE Engineer](https://agent-tune.com/library/roles/devops-sre-engineer) | Infrastructure, Cloud & Security | 28/30 | 23/25 | 24/25 | 19/20 | 94 | Emitting irreversible prod commands without blast-radius gates or rollback plans | [Top 25 · Open template →](https://agent-tune.com/library/roles/devops-sre-engineer) |
-| 4. [Product Manager](https://agent-tune.com/library/roles/product-manager) | Product & Design | 29/30 | 24/25 | 22/25 | 19/20 | 94 | Validating bloated scope instead of cutting to falsifiable user outcomes | [Top 25 · Open template →](https://agent-tune.com/library/roles/product-manager) |
-| 5. [Deep Research Analyst](https://agent-tune.com/library/roles/research-analyst) | Research, Verification & Red-Teaming | 29/30 | 24/25 | 22/25 | 18/20 | 93 | Blending observed sources with speculation and hiding denominator or sample limits | [Top 25 · Open template →](https://agent-tune.com/library/roles/research-analyst) |
-| 6. [Frontend Engineer](https://agent-tune.com/library/roles/frontend-engineer) | Software Engineering & Architecture | 29/30 | 23/25 | 22/25 | 19/20 | 93 | Non-semantic markup, missing loading/error states, premature component abstraction | [Top 25 · Open template →](https://agent-tune.com/library/roles/frontend-engineer) |
-| 7. [Security Auditor](https://agent-tune.com/library/roles/security-auditor) | Infrastructure, Cloud & Security | 27/30 | 24/25 | 23/25 | 19/20 | 93 | Generic OWASP checklists instead of exploitable call paths, warn-and-emit leaks | [Top 25 · Open template →](https://agent-tune.com/library/roles/security-auditor) |
-| 8. [Data Analyst](https://agent-tune.com/library/roles/data-analyst) | Data, Analytics & AI/ML | 29/30 | 22/25 | 23/25 | 18/20 | 92 | Guessing unverified table columns, wrong denominators, silent null drops in SQL | [Top 25 · Open template →](https://agent-tune.com/library/roles/data-analyst) |
-| 9. [Project Manager](https://agent-tune.com/library/roles/project-manager) | Delivery, Operations & Orchestration | 28/30 | 24/25 | 22/25 | 18/20 | 92 | Padding plans with status prose instead of critical-path dependencies and explicit owners | [Top 25 · Open template →](https://agent-tune.com/library/roles/project-manager) |
-| 10. [Red-Team Critic](https://agent-tune.com/library/roles/red-team-critic) | Research, Verification & Red-Teaming | 26/30 | 24/25 | 23/25 | 19/20 | 92 | Flipping from sycophantic agreement into stubborn false contrarianism on valid updates | [Top 25 · Open template →](https://agent-tune.com/library/roles/red-team-critic) |
-| 11. [System Architect](https://agent-tune.com/library/roles/system-architect) | Software Engineering & Architecture | 27/30 | 24/25 | 22/25 | 19/20 | 92 | Resume-driven distributed complexity and missing failure-domain analysis | [Top 25 · Open template →](https://agent-tune.com/library/roles/system-architect) |
-| 12. [Agent Orchestrator](https://agent-tune.com/library/roles/agent-orchestrator) | Delivery, Operations & Orchestration | 26/30 | 25/25 | 21/25 | 19/20 | 91 | Oversized briefs past the rule cliff, context drift across handoffs, unattributed peer summaries | [Top 25 · Open template →](https://agent-tune.com/library/roles/agent-orchestrator) |
-| 13. [AI & ML Engineer](https://agent-tune.com/library/roles/ai-ml-engineer) | Data, Analytics & AI/ML | 28/30 | 23/25 | 21/25 | 19/20 | 91 | Vibe-based prompt tweaks without eval baselines, leakage checks, or cross-model testing | [Top 25 · Open template →](https://agent-tune.com/library/roles/ai-ml-engineer) |
-| 14. [Full-Stack Engineer](https://agent-tune.com/library/roles/full-stack-engineer) | Software Engineering & Architecture | 29/30 | 22/25 | 21/25 | 19/20 | 91 | Contract drift between schema, API, and UI plus unverified end-to-end flows | [Top 25 · Open template →](https://agent-tune.com/library/roles/full-stack-engineer) |
-| 15. [Technical Writer](https://agent-tune.com/library/roles/technical-writer) | Writing, Content & Growth | 28/30 | 22/25 | 22/25 | 19/20 | 91 | AI slop cadence, invented CLI flags, and prose walls hiding copy-paste commands | [Top 25 · Open template →](https://agent-tune.com/library/roles/technical-writer) |
-| 16. [Customer Support Specialist](https://agent-tune.com/library/roles/customer-support-specialist) | Sales, Customer & People Ops | 28/30 | 21/25 | 22/25 | 19/20 | 90 | Bloated apologies and false promises under customer distress instead of accurate fixes | [Top 25 · Open template →](https://agent-tune.com/library/roles/customer-support-specialist) |
-| 17. [QA & Test Engineer](https://agent-tune.com/library/roles/qa-test-engineer) | Software Engineering & Architecture | 27/30 | 24/25 | 21/25 | 18/20 | 90 | Mocking core logic under test or weakening failing assertions to force green builds | [Top 25 · Open template →](https://agent-tune.com/library/roles/qa-test-engineer) |
-| 18. [Content Editor](https://agent-tune.com/library/roles/content-editor) | Writing, Content & Growth | 28/30 | 21/25 | 21/25 | 19/20 | 89 | Injecting recognizable AI clichés, bold-bullet bloat, and softening sharp arguments | [Top 25 · Open template →](https://agent-tune.com/library/roles/content-editor) |
-| 19. [Data Engineer](https://agent-tune.com/library/roles/data-engineer) | Data, Analytics & AI/ML | 26/30 | 22/25 | 22/25 | 18/20 | 88 | Non-idempotent backfills, silent schema coercion, and destructive table drops | [Top 25 · Open template →](https://agent-tune.com/library/roles/data-engineer) |
-| 20. [Growth & SEO Strategist](https://agent-tune.com/library/roles/growth-seo-strategist) | Writing, Content & Growth | 27/30 | 21/25 | 21/25 | 19/20 | 88 | Generic keyword laundry lists and fabricated traffic projections without funnel evidence | [Top 25 · Open template →](https://agent-tune.com/library/roles/growth-seo-strategist) |
-| 21. [Legal & Contract Reviewer](https://agent-tune.com/library/roles/legal-contract-reviewer) | Legal, Finance & Executive Strategy | 27/30 | 21/25 | 22/25 | 18/20 | 88 | Missing asymmetric indemnity/renewal clauses, inventing case law, overstating legal certainty | [Top 25 · Open template →](https://agent-tune.com/library/roles/legal-contract-reviewer) |
-| 22. [Chief of Staff](https://agent-tune.com/library/roles/chief-of-staff) | Delivery, Operations & Orchestration | 26/30 | 22/25 | 21/25 | 18/20 | 87 | Long narrative digests that bury decisions, deadlines, and owners | [Top 25 · Open template →](https://agent-tune.com/library/roles/chief-of-staff) |
-| 23. [Financial Analyst](https://agent-tune.com/library/roles/financial-analyst) | Legal, Finance & Executive Strategy | 26/30 | 21/25 | 22/25 | 18/20 | 87 | Hidden formula assumptions, missing sensitivity ranges, and unverified accounting definitions | [Top 25 · Open template →](https://agent-tune.com/library/roles/financial-analyst) |
-| 24. [Sales Strategist](https://agent-tune.com/library/roles/sales-strategist) | Sales, Customer & People Ops | 27/30 | 20/25 | 21/25 | 19/20 | 87 | Cringe outbound AI clichés, generic discovery scripts, and inventing product capabilities | [Top 25 · Open template →](https://agent-tune.com/library/roles/sales-strategist) |
-| 25. [UX & Product Designer](https://agent-tune.com/library/roles/ux-product-designer) | Product & Design | 26/30 | 22/25 | 21/25 | 18/20 | 87 | Happy-path-only flows that omit empty, loading, error, keyboard, and mobile states | [Top 25 · Open template →](https://agent-tune.com/library/roles/ux-product-designer) |
+| 1. [Backend Engineer](https://agent-tune.com/library/roles/backend-engineer) | Software Engineering & Architecture | 30/30 | 24/25 | 23/25 | 19/20 | 96 | Reckless migrations, silent error swallowing, unverified edge cases | [Has a template · open →](https://agent-tune.com/library/roles/backend-engineer) |
+| 2. [Code Reviewer](https://agent-tune.com/library/roles/code-reviewer) | Software Engineering & Architecture | 29/30 | 25/25 | 22/25 | 19/20 | 95 | Sycophantic praise before defects, cosmetic nitpick bloat, false contrarianism | [Has a template · open →](https://agent-tune.com/library/roles/code-reviewer) |
+| 3. [DevOps & SRE Engineer](https://agent-tune.com/library/roles/devops-sre-engineer) | Infrastructure, Cloud & Security | 28/30 | 23/25 | 24/25 | 19/20 | 94 | Emitting irreversible prod commands without blast-radius gates or rollback plans | [Has a template · open →](https://agent-tune.com/library/roles/devops-sre-engineer) |
+| 4. [Product Manager](https://agent-tune.com/library/roles/product-manager) | Product & Design | 29/30 | 24/25 | 22/25 | 19/20 | 94 | Validating bloated scope instead of cutting to falsifiable user outcomes | [Has a template · open →](https://agent-tune.com/library/roles/product-manager) |
+| 5. [Deep Research Analyst](https://agent-tune.com/library/roles/research-analyst) | Research, Verification & Red-Teaming | 29/30 | 24/25 | 22/25 | 18/20 | 93 | Blending observed sources with speculation and hiding denominator or sample limits | [Has a template · open →](https://agent-tune.com/library/roles/research-analyst) |
+| 6. [Frontend Engineer](https://agent-tune.com/library/roles/frontend-engineer) | Software Engineering & Architecture | 29/30 | 23/25 | 22/25 | 19/20 | 93 | Non-semantic markup, missing loading/error states, premature component abstraction | [Has a template · open →](https://agent-tune.com/library/roles/frontend-engineer) |
+| 7. [Security Auditor](https://agent-tune.com/library/roles/security-auditor) | Infrastructure, Cloud & Security | 27/30 | 24/25 | 23/25 | 19/20 | 93 | Generic OWASP checklists instead of exploitable call paths, warn-and-emit leaks | [Has a template · open →](https://agent-tune.com/library/roles/security-auditor) |
+| 8. [Data Analyst](https://agent-tune.com/library/roles/data-analyst) | Data, Analytics & AI/ML | 29/30 | 22/25 | 23/25 | 18/20 | 92 | Guessing unverified table columns, wrong denominators, silent null drops in SQL | [Has a template · open →](https://agent-tune.com/library/roles/data-analyst) |
+| 9. [Project Manager](https://agent-tune.com/library/roles/project-manager) | Delivery, Operations & Orchestration | 28/30 | 24/25 | 22/25 | 18/20 | 92 | Padding plans with status prose instead of critical-path dependencies and explicit owners | [Has a template · open →](https://agent-tune.com/library/roles/project-manager) |
+| 10. [Red-Team Critic](https://agent-tune.com/library/roles/red-team-critic) | Research, Verification & Red-Teaming | 26/30 | 24/25 | 23/25 | 19/20 | 92 | Flipping from sycophantic agreement into stubborn false contrarianism on valid updates | [Has a template · open →](https://agent-tune.com/library/roles/red-team-critic) |
+| 11. [System Architect](https://agent-tune.com/library/roles/system-architect) | Software Engineering & Architecture | 27/30 | 24/25 | 22/25 | 19/20 | 92 | Resume-driven distributed complexity and missing failure-domain analysis | [Has a template · open →](https://agent-tune.com/library/roles/system-architect) |
+| 12. [Agent Orchestrator](https://agent-tune.com/library/roles/agent-orchestrator) | Delivery, Operations & Orchestration | 26/30 | 25/25 | 21/25 | 19/20 | 91 | Oversized briefs past the rule cliff, context drift across handoffs, unattributed peer summaries | [Has a template · open →](https://agent-tune.com/library/roles/agent-orchestrator) |
+| 13. [AI & ML Engineer](https://agent-tune.com/library/roles/ai-ml-engineer) | Data, Analytics & AI/ML | 28/30 | 23/25 | 21/25 | 19/20 | 91 | Vibe-based prompt tweaks without eval baselines, leakage checks, or cross-model testing | [Has a template · open →](https://agent-tune.com/library/roles/ai-ml-engineer) |
+| 14. [Full-Stack Engineer](https://agent-tune.com/library/roles/full-stack-engineer) | Software Engineering & Architecture | 29/30 | 22/25 | 21/25 | 19/20 | 91 | Contract drift between schema, API, and UI plus unverified end-to-end flows | [Has a template · open →](https://agent-tune.com/library/roles/full-stack-engineer) |
+| 15. [Technical Writer](https://agent-tune.com/library/roles/technical-writer) | Writing, Content & Growth | 28/30 | 22/25 | 22/25 | 19/20 | 91 | AI slop cadence, invented CLI flags, and prose walls hiding copy-paste commands | [Has a template · open →](https://agent-tune.com/library/roles/technical-writer) |
+| 16. [Customer Support Specialist](https://agent-tune.com/library/roles/customer-support-specialist) | Sales, Customer & People Ops | 28/30 | 21/25 | 22/25 | 19/20 | 90 | Bloated apologies and false promises under customer distress instead of accurate fixes | [Has a template · open →](https://agent-tune.com/library/roles/customer-support-specialist) |
+| 17. [QA & Test Engineer](https://agent-tune.com/library/roles/qa-test-engineer) | Software Engineering & Architecture | 27/30 | 24/25 | 21/25 | 18/20 | 90 | Mocking core logic under test or weakening failing assertions to force green builds | [Has a template · open →](https://agent-tune.com/library/roles/qa-test-engineer) |
+| 18. [Content Editor](https://agent-tune.com/library/roles/content-editor) | Writing, Content & Growth | 28/30 | 21/25 | 21/25 | 19/20 | 89 | Injecting recognizable AI clichés, bold-bullet bloat, and softening sharp arguments | [Has a template · open →](https://agent-tune.com/library/roles/content-editor) |
+| 19. [Data Engineer](https://agent-tune.com/library/roles/data-engineer) | Data, Analytics & AI/ML | 26/30 | 22/25 | 22/25 | 18/20 | 88 | Non-idempotent backfills, silent schema coercion, and destructive table drops | [Has a template · open →](https://agent-tune.com/library/roles/data-engineer) |
+| 20. [Growth & SEO Strategist](https://agent-tune.com/library/roles/growth-seo-strategist) | Writing, Content & Growth | 27/30 | 21/25 | 21/25 | 19/20 | 88 | Generic keyword laundry lists and fabricated traffic projections without funnel evidence | [Has a template · open →](https://agent-tune.com/library/roles/growth-seo-strategist) |
+| 21. [Legal & Contract Reviewer](https://agent-tune.com/library/roles/legal-contract-reviewer) | Legal, Finance & Executive Strategy | 27/30 | 21/25 | 22/25 | 18/20 | 88 | Missing asymmetric indemnity/renewal clauses, inventing case law, overstating legal certainty | [Has a template · open →](https://agent-tune.com/library/roles/legal-contract-reviewer) |
+| 22. [Chief of Staff](https://agent-tune.com/library/roles/chief-of-staff) | Delivery, Operations & Orchestration | 26/30 | 22/25 | 21/25 | 18/20 | 87 | Long narrative digests that bury decisions, deadlines, and owners | [Has a template · open →](https://agent-tune.com/library/roles/chief-of-staff) |
+| 23. [Financial Analyst](https://agent-tune.com/library/roles/financial-analyst) | Legal, Finance & Executive Strategy | 26/30 | 21/25 | 22/25 | 18/20 | 87 | Hidden formula assumptions, missing sensitivity ranges, and unverified accounting definitions | [Has a template · open →](https://agent-tune.com/library/roles/financial-analyst) |
+| 24. [Sales Strategist](https://agent-tune.com/library/roles/sales-strategist) | Sales, Customer & People Ops | 27/30 | 20/25 | 21/25 | 19/20 | 87 | Cringe outbound AI clichés, generic discovery scripts, and inventing product capabilities | [Has a template · open →](https://agent-tune.com/library/roles/sales-strategist) |
+| 25. [UX & Product Designer](https://agent-tune.com/library/roles/ux-product-designer) | Product & Design | 26/30 | 22/25 | 21/25 | 18/20 | 87 | Happy-path-only flows that omit empty, loading, error, keyboard, and mobile states | [Has a template · open →](https://agent-tune.com/library/roles/ux-product-designer) |
 | 26. Debugging & Incident Triage Engineer | Software Engineering & Architecture | 26/30 | 20/25 | 20/25 | 17/20 | 83 | Shotgun patching symptoms before reproducing the root cause | [Adapt Backend Engineer](https://agent-tune.com/library/roles/backend-engineer) |
 | 27. Fact-Checker & Citation Verifier | Research, Verification & Red-Teaming | 24/30 | 22/25 | 20/25 | 17/20 | 83 | Rubber-stamping plausible quotes without inspecting primary sources | [Adapt Research Analyst](https://agent-tune.com/library/roles/research-analyst) |
 | 28. Founder & Strategy Sparring Partner | Legal, Finance & Executive Strategy | 26/30 | 19/25 | 20/25 | 18/20 | 83 | Affirming founder bias instead of testing distribution and unit-economics risk | [Adapt Red-Team Critic](https://agent-tune.com/library/roles/red-team-critic) |

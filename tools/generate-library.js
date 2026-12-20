@@ -650,23 +650,29 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
   const fwGuide = CTX.FRAMEWORK_GUIDE[c.system];
 
   const gapSection = gap ? `
-    <section class="lib-v2-section" id="default">
-      <div class="lib-v2-section-eyebrow">Research context</div>
-      <h2 class="lib-v2-section-h">${escHtml(grammar.shortLabel.charAt(0).toUpperCase() + grammar.shortLabel.slice(1))} and the <em>research context.</em></h2>
-      <p class="lib-v2-section-lede">${escHtml(gap.lede)}</p>
+      <h3 class="lb-h3">${escHtml(grammar.shortLabel.charAt(0).toUpperCase() + grammar.shortLabel.slice(1))} and the research context</h3>
+      <p class="lb-lede">${escHtml(gap.lede)}</p>
       ${gap.html}
-    </section>
 ` : "";
 
   const nearSection = near ? `
-    <section class="lib-v2-section" id="neighbors">
-      <div class="lib-v2-section-eyebrow">Close, but not this</div>
-      <h2 class="lib-v2-section-h">The closest tunings, and <em>what changes.</em></h2>
-      <p class="lib-v2-section-lede">${near.lede}</p>
+      <p class="lb-lede">${near.lede}</p>
       ${near.html}
       <p class="lib-ctx-source">Not sure of your type? Take the <a href="${testLink.href}">${escHtml(testLink.label)}</a>. It runs in your browser and links to the matching file. More on using ${escHtml(sysLabel)} with AI: <a href="${fwGuide.href}">${escHtml(fwGuide.label)}</a>.</p>
-    </section>
 ` : "";
+
+  // One text for every Copy on this page: the tuning body, as published at /resources/tunings/.
+  const copyText = tuningBody.trim();
+  const rawBodyUrl = `/resources/tunings/${c.system}/${slug}.md`;
+  const ccFileName = `agenttune-${c.system}-${slug}.md`;
+  const installHtml = CTX.installSection({
+    kind: "tuning", slug, text: copyText, filename: downloadFilename, rawUrl: rawBodyUrl,
+    ccFile: {
+      name: ccFileName, path: `~/.claude/output-styles/${ccFileName}`, url: `/output-styles/${ccFileName}`,
+      cmd: `curl -fsSL ${SITE}/output-styles/${ccFileName} -o ~/.claude/output-styles/${ccFileName}`
+    }
+  });
+  const shortOf = (t) => t.length <= 240 ? t : t.slice(0, 237).replace(/\s+\S*$/, "") + "…";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -718,157 +724,6 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
       --lib-accent-text: ${TEXT_SAFE[accent.toLowerCase()] || accent};
       --lib-accent-22: ${hexToRgba(accent, 0.13)};
       --lib-accent-55: ${hexToRgba(accent, 0.34)};
-      --lib-accent-66: ${hexToRgba(accent, 0.4)};
-    }
-
-    /* v2 reference styles */
-    .lib-v2-positioning { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--lib-accent-text); letter-spacing: -0.005em; margin: 32px 0 14px; }
-    .lib-v2-trust { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--muted); padding: 16px 20px; border-left: 3px solid var(--lib-accent-55); background: var(--lib-accent-22); border-radius: 0 4px 4px 0; margin: 18px 0 0; }
-    .lib-v2-trust strong { color: var(--ink); font-weight: 500; }
-
-    /* Anchor nav — placed right under the hero */
-    .lib-v2-anchors {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--bg);
-      margin: 24px -32px 0;
-      padding: 14px 32px;
-      display: flex; gap: 28px; overflow-x: auto; scrollbar-width: thin;
-    }
-    .lib-v2-anchor { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.12s ease, border-color 0.12s ease; }
-    .lib-v2-anchor:hover { color: var(--ink); }
-    .lib-v2-anchor.is-active { color: var(--lib-accent-text); border-bottom-color: var(--lib-accent-text); }
-    .lib-v2-anchor.is-file { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
-    .lib-v2-anchor.is-file::before { content: "●"; color: var(--lib-accent-text); margin-right: 6px; font-size: 8px; vertical-align: middle; }
-
-    .lib-v2-section { margin-top: 56px; scroll-margin-top: 80px; }
-    .lib-v2-section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); margin-bottom: 8px; }
-    .lib-v2-section-h { font-family: var(--font-serif); font-size: 32px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.1; color: var(--ink); margin: 0 0 8px; }
-    .lib-v2-section-h em { color: var(--lib-accent-text); font-style: italic; }
-    .lib-v2-section-lede { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; max-width: 680px; }
-
-    .lib-v2-demo { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .lib-v2-demo-prompt { padding: 22px 28px; background: var(--lib-accent-22); border-bottom: 1px solid var(--border); }
-    .lib-v2-demo-prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.20em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .lib-v2-demo-prompt-text { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--ink); margin: 0; }
-    .lib-v2-demo-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .lib-v2-demo-panel { padding: 24px 28px; }
-    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); }
-    .lib-v2-demo-panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-panel-label { color: var(--muted); }
-    .lib-v2-demo-panel.is-tuned   .lib-v2-demo-panel-label { color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-demo-response { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 0; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-response { color: var(--muted); }
-    .lib-v2-demo-why { padding: 16px 28px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: 14px; color: var(--muted); background: var(--surface); }
-    .lib-v2-demo-why strong { color: var(--ink); font-weight: 500; font-style: normal; }
-
-    .lib-v2-summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-    .lib-v2-summary li {
-      position: relative;
-      padding-left: 32px;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--inkSoft, var(--ink));
-    }
-    .lib-v2-summary li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--lib-accent-text);
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: 17px;
-      line-height: 1.55;
-    }
-    .lib-v2-summary strong { color: var(--ink); font-weight: 600; }
-
-    .lib-v2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .lib-v2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; }
-    .lib-v2-card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 10px; }
-    .lib-v2-card-h { font-family: var(--font-serif); font-size: 18px; font-weight: 500; letter-spacing: -0.005em; color: var(--ink); margin: 0 0 10px; }
-    .lib-v2-card-body { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--inkSoft, #4a4538); margin: 0; }
-    .lib-v2-card-body em { font-style: italic; color: var(--ink); background: var(--lib-accent-22); padding: 0 4px; border-radius: 2px; }
-
-    /* Agent jump-link buttons — sit between trust block and § I */
-    .lib-v2-jump { margin-top: 28px; }
-    .lib-v2-jump-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 14px; }
-    .lib-v2-jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .lib-v2-jump-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 18px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px;
-      transition: all 0.15s ease;
-      text-align: left;
-      font-family: inherit;
-    }
-    .lib-v2-jump-btn:hover {
-      border-color: var(--lib-accent-text);
-      background: var(--lib-accent-22);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(91,77,192,0.10);
-    }
-    .lib-v2-jump-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink); }
-    .lib-v2-jump-tag {
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--lib-accent-text);
-      background: var(--lib-accent-22);
-      padding: 3px 8px; border-radius: 3px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    @media (max-width: 720px) {
-      .lib-v2-jump-grid { grid-template-columns: 1fr; }
-    }
-
-    /* === Editor — VS Code window aesthetic === */
-    .c-editor { background: #1e1b18; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(26,24,23,0.22), 0 4px 14px rgba(26,24,23,0.10); border: 1px solid #3a3530; margin-top: 18px; }
-    .c-titlebar { background: #2d2925; padding: 10px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #3a3530; }
-    .c-dots { display: flex; gap: 7px; }
-    .c-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .c-dots span:nth-child(1) { background: #ff5f57; }
-    .c-dots span:nth-child(2) { background: #febc2e; }
-    .c-dots span:nth-child(3) { background: #28c840; }
-    .c-titlebar-label { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
-    .c-tabs { background: #2d2925; padding: 0 8px; display: flex; align-items: flex-end; border-bottom: 1px solid #3a3530; }
-    .c-tab { padding: 8px 16px 10px; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.5); background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; display: flex; align-items: center; gap: 8px; }
-    .c-tab.is-active { background: #1e1b18; color: #fff; border-color: #3a3530; border-bottom: 1px solid #1e1b18; margin-bottom: -1px; }
-    .c-tab-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lib-accent); }
-    .c-tab-close { color: rgba(255,255,255,0.3); cursor: pointer; padding: 0 4px; }
-    .c-editor-body { display: grid; grid-template-columns: 56px minmax(0, 1fr); font-family: var(--font-mono); font-size: 13px; line-height: 1.75; }
-    .c-editor-body::-webkit-scrollbar { width: 8px; }
-    .c-editor-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
-    .c-gutter { padding: 22px 12px 22px 16px; text-align: right; color: rgba(255,255,255,0.55); background: #1e1b18; user-select: none; border-right: 1px solid #2d2925; }
-    .c-gutter span { display: block; }
-    .c-code { padding: 22px 24px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; color: rgba(255,255,255,0.88); }
-    .c-code .c-h1 { color: #ff8b6d; }
-    .c-code .c-h2 { color: #b4a7ff; font-weight: 600; }
-    .c-code .c-bullet-key { color: #ffd580; font-weight: 600; }
-    .prompt-modifiers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
-    .prompt-modifiers-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-right: 4px; }
-    .prompt-mod-btn.is-active { background: var(--ink, #1a1817); color: #fff; border-color: var(--ink, #1a1817); }
-    .c-statusbar { background: var(--lib-accent-text, #9f4427); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.95); letter-spacing: 0.04em; }
-    .c-statusbar-left { display: flex; align-items: center; gap: 16px; }
-    .c-statusbar-actions { display: flex; gap: 8px; }
-    .c-status-btn { background: rgba(0,0,0,0.12); color: #fff; border: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; transition: background 0.12s ease; }
-    .c-status-btn:hover { background: rgba(0,0,0,0.22); }
-    .c-status-btn.is-strong { background: #fff; color: var(--lib-accent-text); }
-
-    @media (max-width: 720px) {
-      .c-editor-body { grid-template-columns: 36px minmax(0, 1fr); }
-      .c-gutter { padding: 18px 8px 18px 12px; font-size: 11px; }
-      .c-code { padding: 18px 16px; font-size: 12px; }
-    }
-
-    @media (max-width: 720px) {
-      .lib-v2-demo-grid { grid-template-columns: 1fr; }
-      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: none; border-top: 1px solid var(--border); }
-      .lib-v2-cards { grid-template-columns: 1fr; }
-      .lib-v2-anchors { margin-left: -20px; margin-right: -20px; padding: 12px 20px; gap: 20px; }
     }
   </style>
 </head>
@@ -906,150 +761,92 @@ function buildPage(c, allContacts, prompt, defaultResponse, research) {
       <span class="crumb-current" aria-current="page">${escHtml(displayCode)}</span>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header class="lib-header">
-      <div class="lib-avatar">${escHtml(avatarChars)}</div>
-      <div class="lib-header-text">
-        <h1 class="lib-code">${escHtml(displayCode)} <span class="lib-code-sub">${escHtml(h1Sub)}</span></h1>
-        <div class="lib-name">${namePrefix}<em>${escHtml(displayName)}</em></div>
+    <header class="hub-header lb-hero">
+      <p class="hub-kicker">${escHtml(sysLabel)} · reply style</p>
+      <h1 class="hub-title lib-code">${escHtml(displayCode)} <span class="lib-code-sub">${escHtml(h1Sub)}</span></h1>
+      <p class="hub-verdict">${escHtml(c.blurb)} <span class="lb-name">${namePrefix}${escHtml(displayName)}.</span></p>
+      <div class="lb-ba" id="example">
+        <p class="lb-ba-prompt"><span class="lb-label">You ask</span> “${escHtml(prompt)}”</p>
+        <div class="lb-ba-grid">
+          <div class="lb-ba-col is-generic"><span class="lb-label">Without it</span><p>${escHtml(defaultResponse)}</p></div>
+          <div class="lb-ba-col is-tuned"><span class="lb-label">With ${escHtml(displayCode)}</span><p>${escHtml(tunedResp)}</p></div>
+        </div>
+        <p class="lb-ba-why"><strong>Intended difference:</strong> ${escHtml(shortOf(demoWhy))}</p>
       </div>
     </header>
 
-    <!-- Anchor nav — immediately below the hero header -->
-    <nav class="lib-v2-anchors" aria-label="Sections">
-      <a class="lib-v2-anchor is-file is-active" href="#editor">${escHtml(downloadFilename)}</a>
-      <a class="lib-v2-anchor" href="#demo">See it</a>
-      <a class="lib-v2-anchor" href="#tune">For your AI</a>
-      <a class="lib-v2-anchor" href="#default">Research context</a>
-      <a class="lib-v2-anchor" href="#talk-to">For humans</a>
-      <a class="lib-v2-anchor" href="#this-is-me">If this is you</a>
-      <a class="lib-v2-anchor" href="#neighbors">Neighbors</a>
-      <a class="lib-v2-anchor" href="#install">Install</a>
+    ${installHtml}
+    ${CTX.installData(copyText)}
+
+    <nav class="lb-anchors" aria-label="Sections">
+      <a href="#install">Install</a>
+      <a href="#rules">Rules</a>
+      <a href="#related">Related</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <div class="lib-blurb-wrap" style="margin-top: 24px;">
-      <p class="lib-blurb">${escHtml(c.blurb)}</p>
-    </div>
-
-    <p class="lib-v2-positioning">Use this template as a starting draft. Keep the rules that help and delete any line that gets in your way.</p>
-
-    <!-- THE EDITOR — VS Code-style window between positioning and trust -->
-    <article class="c-editor" id="editor">
-      <div class="c-titlebar">
-        <div class="c-dots"><span></span><span></span><span></span></div>
-        <div class="c-titlebar-label">${escHtml(editorFilename)}</div>
-        <div style="width: 50px;"></div>
+    <details class="lib-disclosure lb-fold" id="edit">
+      <summary>Edit and modifiers</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Change the wording, pick a model, or add a quick modifier. Edits here apply only to this export; the Copy button above always copies the plain template.</p>
+        <div id="integration-deep" data-integration-deep></div>
+        <p class="lib-ctx-guides">Step-by-step guides: ${INSTALL_GUIDES.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p>
       </div>
-      <div class="c-tabs">
-        <div class="c-tab is-active">
-          <span class="c-tab-dot"></span>
-          ${escHtml(downloadFilename)}
-          <span class="c-tab-close">×</span>
-        </div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="raw">
+      <summary>Raw file</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">The complete ${escHtml(downloadFilename)} template (${copyText.length.toLocaleString("en-US")} characters, MIT). <a href="${rawBodyUrl}" download="${escAttr(downloadFilename)}">Download</a> or <a href="/library/${c.system}/${slug}.md">open the file with install metadata</a>.</p>
+        <pre class="lb-raw" tabindex="0" aria-label="Tuning file"><code>${editorCode}</code></pre>
       </div>
-      <div class="c-editor-body" tabindex="0" aria-label="Tuning file">
-        <div class="c-gutter" aria-hidden="true">
-          ${gutter}
-        </div>
-        <pre class="c-code">${editorCode}</pre>
-      </div>
-      <div class="c-statusbar">
-        <div class="c-statusbar-left">
-          <span>● ${escHtml(downloadFilename)}</span>
-          <span>Markdown · UTF-8 · MIT</span>
-        </div>
-        <div class="c-statusbar-actions">
-          <button class="c-status-btn" id="c-dl" type="button">↓ Download</button>
-          <button class="c-status-btn is-strong" id="c-copy" type="button">⌘C · Copy base tuning</button>
-        </div>
-      </div>
-    </article>
+    </details>
 
-    <p class="lib-v2-trust"><strong>Editable communication rules — not a diagnosis.</strong> Start with this template and cut or rewrite any line that doesn't match how you work.</p>
-
-    <section class="lib-v2-jump" aria-label="Choose a model for your prompt">
-      <div class="lib-v2-jump-eyebrow">Jump to a model preset ↑</div>
-      <div class="lib-v2-jump-grid">
-        <button class="lib-v2-jump-btn" data-prompt-model="muse" type="button"><span class="lib-v2-jump-name">Muse</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="astra-6" type="button"><span class="lib-v2-jump-name">Astra 6</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="fable-5-1" type="button"><span class="lib-v2-jump-name">Fable 5.1</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="sol-6" type="button"><span class="lib-v2-jump-name">Sol 6</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="opus-5-5" type="button"><span class="lib-v2-jump-name">Opus 5.5</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="gemini-neon" type="button"><span class="lib-v2-jump-name">Gemini Neon</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="grok-4-7" type="button"><span class="lib-v2-jump-name">Grok 4.7</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="deepseek-v4" type="button"><span class="lib-v2-jump-name">DeepSeek V4</span><span class="lib-v2-jump-tag">Prompt</span></button>
-      </div>
-      <p class="lib-ctx-guides"><a href="#install">All apps, files, and APIs ↑</a></p>
-    </section>
-
-    <section class="lib-v2-section" id="demo">
-      <div class="lib-v2-section-eyebrow">See it</div>
-      <h2 class="lib-v2-section-h">The same question. <em>Two answers.</em></h2>
-      <p class="lib-v2-section-lede">Side-by-side example showing how these rules change an AI's reply structure.</p>
-
-      <div class="lib-v2-demo">
-        <div class="lib-v2-demo-prompt">
-          <div class="lib-v2-demo-prompt-label">You ask</div>
-          <p class="lib-v2-demo-prompt-text">"${escHtml(prompt)}"</p>
-        </div>
-        <div class="lib-v2-demo-grid">
-          <div class="lib-v2-demo-panel is-generic">
-            <div class="lib-v2-demo-panel-label">Generic AI</div>
-            <p class="lib-v2-demo-response">${escHtml(defaultResponse)}</p>
-          </div>
-          <div class="lib-v2-demo-panel is-tuned">
-            <div class="lib-v2-demo-panel-label">${escHtml(displayCode)}-tuned</div>
-            <p class="lib-v2-demo-response">${escHtml(tunedResp)}</p>
-          </div>
-        </div>
-        <div class="lib-v2-demo-why">
-          <strong>Intended difference:</strong> ${escHtml(demoWhy)}
-        </div>
-      </div>
-    </section>
-
-    <section class="lib-v2-section" id="tune">
-      <div class="lib-v2-section-eyebrow">For your AI</div>
-      <h2 class="lib-v2-section-h">The tuning, in <em>plain English.</em></h2>
-      <p class="lib-v2-section-lede">Optional preferences to try. Keep the ones that fit and edit the rest.</p>
-
-      <ul class="lib-v2-summary">
+    <details class="lib-disclosure lb-fold" id="rules">
+      <summary>Rules</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Optional preferences to try. Keep the ones that fit and edit the rest. <strong>Editable communication rules, not a diagnosis.</strong></p>
+        <ul class="lib-v2-summary">
 ${summaryLis}
-      </ul>
-
-    </section>
-
-    <!-- AT:default -->${gapSection}    <!-- /AT:default -->
-
-    <section class="lib-v2-section" id="talk-to">
-      <div class="lib-v2-section-eyebrow">For humans</div>
-      <h2 class="lib-v2-section-h">How to talk to ${grammar.article} <em>${escHtml(grammar.label)}.</em></h2>
-      <p class="lib-v2-section-lede">Four situations that come up over and over again. Concrete moves, not abstract principles.</p>
-
-      <div class="lib-v2-cards">${humanCardsHtml}
+        </ul>
       </div>
-    </section>
+    </details>
 
-    <section class="lib-v2-section" id="this-is-me">
-      <div class="lib-v2-section-eyebrow">If this is you</div>
-      <h2 class="lib-v2-section-h">How to <em>explain yourself</em> outward.</h2>
-      <p class="lib-v2-section-lede">The other direction. What ${escHtml(grammar.plural)} sound like to other types — and how to bridge the gap when it matters.</p>
-
-      <div class="lib-v2-cards">${outwardCardsHtml}
+    <details class="lib-disclosure lb-fold" id="related">
+      <summary>Related templates</summary>
+      <div class="lb-fold-body">
+        <!-- AT:neighbors -->${nearSection}    <!-- /AT:neighbors -->
+        <div class="lib-related-pills">
+          ${relatedHtml}
+          <a class="lib-related-pill is-all" href="${relatedAllUrl}">${escHtml(relatedAllLabel)} →</a>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <!-- AT:neighbors -->${nearSection}    <!-- /AT:neighbors -->
+    <details class="lib-disclosure lb-fold" id="evidence">
+      <summary>Evidence</summary>
+      <div class="lb-fold-body">
+        <!-- AT:default -->${gapSection}    <!-- /AT:default -->
+        <p class="lb-note"><strong>Intended difference:</strong> ${escHtml(demoWhy)}</p>
+        <p class="lib-ctx-source">The two replies above show the intended difference. To compare real replies, use the <a href="/tools/instruction-test-bench#compare">test bench</a> with the same question in two fresh chats.</p>
+      </div>
+    </details>
 
-    <section class="lib-v2-section lib-agents" id="install">
-      <div class="lib-v2-section-eyebrow">Set up</div>
-      <h2 class="lib-v2-section-h">Use this template <em>in your app.</em></h2>
-      <p class="lib-v2-section-lede">Choose your app, review the text, then copy it.</p>
-<div id="integration-deep" data-integration-deep></div>
-      <!-- AT:guides --><p class="lib-ctx-guides">Step-by-step guides: ${INSTALL_GUIDES.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p><!-- /AT:guides -->
-    </section>
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <h3 class="lb-h3">How to talk to ${grammar.article} ${escHtml(grammar.label)}</h3>
+        <p class="lb-lede">Four situations that come up over and over. Concrete moves, not abstract principles.</p>
+        <div class="lib-v2-cards">${humanCardsHtml}
+        </div>
+        <h3 class="lb-h3">If this is you</h3>
+        <p class="lb-lede">What ${escHtml(grammar.plural)} sound like to other types, and how to bridge the gap when it matters.</p>
+        <div class="lib-v2-cards">${outwardCardsHtml}
+        </div>
+      </div>
+    </details>
 
-    <details class="lib-agent-instructions" aria-label="Agent install instructions" style="margin-top: 56px;">
+    <details class="lib-agent-instructions" aria-label="Agent install instructions" style="margin-top: 32px;">
       <summary>
         <span class="lib-agent-eyebrow">For AI agents</span>
         <span class="lib-agent-summary-text">Raw Markdown &amp; YAML install URLs — click to expand</span>
@@ -1061,24 +858,15 @@ ${summaryLis}
       </div>
     </details>
 
-    <section class="lib-related" style="margin-top: 56px;">
-      <div class="lib-eyebrow">You might also browse</div>
-      <div class="lib-related-pills">
-        ${relatedHtml}
-        <a class="lib-related-pill is-all" href="${relatedAllUrl}">${escHtml(relatedAllLabel)} →</a>
-      </div>
-    </section>
-
   </main>
     <footer class="lib-footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>43 standalone tunings · pasteable everywhere</span>
+      <span>${CTX.COUNTS.templates} templates: ${CTX.COUNTS.roles} roles + ${CTX.COUNTS.tunings} reply styles · pasteable everywhere</span>
     </footer>
 
   </div>
 
-  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite">Copied ✓</div>
-
+  <script defer src="/resources/tools/library-install.js"></script>
   <script src="/data.js"></script>
   <script src="/compact-tunings.js"></script>
   <script src="/platforms.js"></script>
@@ -1086,58 +874,7 @@ ${summaryLis}
   <script>
     (function () {
       const TUNING = ${jsonInline(tuning)};
-      const TUNING_BODY = ${jsonInline(tuningBody)};
-      const FILENAME = ${jsonInline(downloadFilename)};
-      const TYPE_ID = ${jsonInline(c.id)};
-      const SYSTEM = ${jsonInline(c.system)};
-
-      const toast = document.getElementById("lib-toast");
-      function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
-      function track(event) { if (window.atTrack) window.atTrack(event === "download_md" ? "tuning_download" : "tuning_copy"); }
-
-      if (window.renderIntegrations) {
-        window.renderIntegrations(TUNING, { lazy: true });
-      }
-
-      function doDownload() {
-        const blob = new Blob([TUNING], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = FILENAME;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Downloaded ✓"); track("download_md");
-      }
-
-      // Download or copy the base tuning; model-specific prompts are in Install.
-      const cCopyBtn = document.getElementById("c-copy");
-      const cDlBtn = document.getElementById("c-dl");
-      const copyLabel = cCopyBtn && cCopyBtn.textContent;
-      if (cCopyBtn) cCopyBtn.addEventListener("click", async function () {
-        try {
-          await navigator.clipboard.writeText(TUNING_BODY);
-          cCopyBtn.textContent = copyLabel;
-          showToast("Copied ✓"); track("copy_tuning_markdown");
-        } catch {
-          cCopyBtn.textContent = "Copy unavailable — use Download";
-          showToast("Copy unavailable. Select the text or use Download.");
-        }
-      });
-      if (cDlBtn) cDlBtn.addEventListener("click", doDownload);
-
-      // Model shortcuts are handled by the shared prompt picker.
-      const anchors = document.querySelectorAll(".lib-v2-anchor");
-      const sections = ["editor", "demo", "tune", "default", "talk-to", "this-is-me", "neighbors", "install"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      if ("IntersectionObserver" in window && sections.length) {
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              anchors.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + id); });
-            }
-          });
-        }, { rootMargin: "-30% 0px -60% 0px" });
-        sections.forEach(function (s) { io.observe(s); });
-      }
+      if (window.renderIntegrations) window.renderIntegrations(TUNING, { lazy: true });
     })();
   </script>
 </body>
@@ -1145,238 +882,8 @@ ${summaryLis}
 `;
 }
 
-// ---------- Library hub page (/library) ----------
-function buildHub(contacts) {
-  const systemMeta = [
-    {
-      key: "mbti",
-      label: "MBTI",
-      pillBg: "rgba(91,77,192,0.12)",
-      pillColor: "#5b4dc0",
-      sub: "16 communication styles",
-      desc: "How you process. How you want to be communicated with.",
-      gridCols: 4,
-      test: { path: "/tests/mbti", label: "5-min OEJTS test", cta: "Take the MBTI test" }
-    },
-    {
-      key: "enneagram",
-      label: "Enneagram",
-      pillBg: "rgba(47,138,91,0.12)",
-      pillColor: "#246f48",
-      sub: "9 core motivations",
-      desc: "What you're protecting. What you're seeking.",
-      gridCols: 3,
-      test: { path: "/tests/enneagram", label: "5-min OEPS test", cta: "Take the Enneagram test" }
-    },
-    {
-      key: "disc",
-      label: "DISC",
-      pillBg: "rgba(217,150,50,0.12)",
-      pillColor: "#855b1c",
-      sub: "4 workplace modes",
-      desc: "How you behave in teams and under pressure.",
-      gridCols: 4,
-      test: { path: "/tests/disc", label: "3-min ODAT test", cta: "Take the DISC test" }
-    },
-    {
-      key: "attachment",
-      label: "Attachment",
-      pillBg: "rgba(224,122,138,0.14)",
-      pillColor: "#914d59",
-      sub: "4 relational patterns",
-      desc: "How you want closeness, distance, reassurance.",
-      gridCols: 4,
-      test: { path: "/tests/attachment", label: "5-min ECR-R test", cta: "Take the Attachment test" }
-    },
-    {
-      key: "ocean",
-      label: "Big Five",
-      pillBg: "rgba(58,114,196,0.12)",
-      pillColor: "#3160a7",
-      sub: "10 trait dimensions",
-      desc: "Five everyday traits—like curiosity, organization, and warmth—you can mix and match.",
-      gridCols: 5,
-      test: { path: "/tests/big-five", label: "7-min IPIP-50 test", cta: "Take the Big Five test" }
-    }
-  ];
-
-  const strips = systemMeta.map((sys) => {
-    const cards = contacts.filter((c) => c.system === sys.key);
-    if (!cards.length) return "";
-    const cardsHtml = cards.map((c) => {
-      const slug = slugFor(c);
-      const url = `/library/${c.system}/${slug}`;
-      const accent = accentFor(c);
-      const tintBg = hexToRgba(accent, 0.10);
-      let meta = "";
-      if (c.system === "mbti") {
-        meta = `<div class="type-card-meta"><span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${c.group}</span></div>`;
-      } else if (c.system === "ocean") {
-        const isHigh = c.code.endsWith("high");
-        meta = `<div class="type-card-meta"><span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${isHigh ? "high" : "low"}</span></div>`;
-      } else if (c.system === "attachment") {
-        const map = {
-          Secure: { anxiety: "low", avoidance: "low" },
-          Anxious: { anxiety: "high", avoidance: "low" },
-          Avoidant: { anxiety: "low", avoidance: "high" },
-          Disorganized: { anxiety: "high", avoidance: "high" }
-        };
-        const m = map[c.code];
-        if (m) meta = `<div class="type-card-meta">anxiety <span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${m.anxiety}</span>&nbsp;&nbsp;avoidance <span style="color: ${TEXT_SAFE[accent.toLowerCase()] || accent}; font-weight: 600;">${m.avoidance}</span></div>`;
-      }
-      return `
-        <a class="type-card card-accent" href="${url}" style="border-top-color: ${accent};">
-          <span class="type-card-pill" style="background: ${tintBg}; color: ${TEXT_SAFE[accent.toLowerCase()] || accent};">${escHtml(c.code)}</span>
-          <div class="type-card-name">${escHtml(c.name)}</div>
-          ${meta}
-          <div class="type-card-blurb">${escHtml(c.blurb)}</div>
-        </a>`;
-    }).join("");
-    return `
-      <section class="type-strip" id="${sys.key}">
-        <div class="type-strip-header">
-          <span class="type-strip-pill" style="background: ${sys.pillBg}; color: ${sys.pillColor};">${sys.label} · ${cards.length}</span>
-          <h2 class="type-strip-title">${escHtml(sys.sub)}</h2>
-          <a class="type-strip-cta" href="${sys.test.path}" style="--cta-color: ${sys.pillColor};">
-            <span class="type-strip-cta-label">${escHtml(sys.test.cta)}</span>
-            <span class="type-strip-cta-meta">${escHtml(sys.test.label)}</span>
-            <span class="type-strip-cta-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="type-strip-desc">${escHtml(sys.desc)}</p>
-        <div class="type-grid type-grid-${sys.gridCols}">${cardsHtml}</div>
-      </section>`;
-  }).join("");
-
-  const roleCardsHtml = [...SPECIALIST_ROLES.ROLES]
-    .sort((a, b) => a.rank - b.rank)
-    .map((r) => {
-      const grp = SPECIALIST_ROLES.GROUP_MAP[r.group];
-      return `
-        <a class="type-card card-accent" href="/library/roles/${r.slug}" style="border-top-color: ${grp.accent};">
-          <span class="type-card-pill" style="background: ${grp.pillBg}; color: ${grp.accentText};">${escHtml(r.code)} · ${escHtml(grp.shortLabel)}</span>
-          <div class="type-card-name">${escHtml(r.name)}</div>
-          <div class="type-card-blurb">${escHtml(r.blurb)}</div>
-        </a>`;
-    }).join("");
-
-  const rolesStripHtml = `
-      <section class="type-strip" id="roles">
-        <div class="type-strip-header">
-          <span class="type-strip-pill" style="background: rgba(168,72,42,0.12); color: #9f4427;">Specialist Roles · ${SPECIALIST_ROLES.ROLES.length}</span>
-          <h2 class="type-strip-title">Choose a job for your assistant</h2>
-          <a class="type-strip-cta" href="/library/roles/" style="--cta-color: #9f4427;">
-            <span class="type-strip-cta-label">Compare all ${SPECIALIST_ROLES.ROLES.length} roles</span>
-            <span class="type-strip-cta-meta">See team setups and evaluation criteria</span>
-            <span class="type-strip-cta-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="type-strip-desc">Each role describes the work, the expected result and when to ask for a decision.</p>
-        <div class="type-grid type-grid-4">${roleCardsHtml}</div>
-      </section>`;
-
-  const itemList = [
-    ...SPECIALIST_ROLES.ROLES.map((r, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `https://agent-tune.com/library/roles/${r.slug}`,
-      name: `${r.name} — Specialist Role`
-    })),
-    ...contacts.map((c, i) => {
-      const slug = slugFor(c);
-      return {
-        "@type": "ListItem",
-        position: SPECIALIST_ROLES.ROLES.length + i + 1,
-        url: `https://agent-tune.com/library/${c.system}/${slug}`,
-        name: c.system === "attachment" ? `${c.code} attachment` : `${c.code} — ${c.name}`
-      };
-    })
-  ];
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "AgentTune Library",
-    description: "68 paste-ready MIT templates for AI agents: 25 roles and 43 reply styles across MBTI, Enneagram, DISC, Attachment & Big Five.",
-    url: "https://agent-tune.com/library/",
-    publisher: { "@type": "Organization", name: "AgentTune", url: "https://agent-tune.com" },
-    mainEntity: { "@type": "ItemList", numberOfItems: itemList.length, itemListElement: itemList }
-  };
-
-
-  // Reuse the published source blocks so the finder and each download stay in sync.
-  const starters = ["concise-assistant", "thinking-partner", "writing-editor", "task-coordinator"].map(name =>
-    fs.readFileSync(path.join(ROOT, "resources", "muse", name + ".md"), "utf8").trim()
-  );
-  const codeReview = SPECIALIST_ROLES.ROLES.find(r => r.slug === "code-reviewer").templateBody;
-  const factCheck = require("../guides/src/grok-personality-settings.json").sections
-    .map(s => s.html).join("").match(/News Fact-Checker<\/h3><div class="guide-snippet">([^<]+)<\/div>/);
-  if (!factCheck) throw new Error("Missing source for the library fact-checker starter");
-  starters.push(codeReview.split("## Operating rules\n")[1].split("\n").slice(0, 3).join("\n"), factCheck[1].trim());
-  const examples = [
-    "Should I send a quick update today or wait for Friday’s review?",
-    "Should we launch a small version now or wait a month? We haven’t tested demand.",
-    "Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”",
-    "Draft an update. The outline is ready, design needs my choice of layout, and the launch date is open. Do not send it.",
-    "Review this change. Report only the issues I need to fix before merging.",
-    "Which details in this news story are confirmed? What are we still waiting to learn?"
-  ];
-  const taskCards = starters.map((rules, i) => ({ rules, example: examples[i] }));
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types</title>
-  <meta name="description" content="68 free MIT copy-paste AI system prompts: 25 Specialist Roles (Backend Engineer, Project Manager & more) + 43 MBTI, Enneagram, DISC & Big Five tunings." />
-
-  <meta property="og:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
-  <meta property="og:description" content="25 roles and 43 reply styles. Copy-paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://agent-tune.com/library/" />
-  <meta property="og:site_name" content="AgentTune" />
-  <meta property="og:image" content="https://agent-tune.com/og/og-card.png" />
-  <meta property="og:image:secure_url" content="https://agent-tune.com/og/og-card.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="68 Free AI System Prompts: 25 Specialist Roles &amp; 43 Types" />
-  <meta name="twitter:description" content="25 roles and 43 reply styles. Paste into ChatGPT, Claude, Codex AGENTS.md, Cursor & Meta Muse Soul.md." />
-  <meta name="twitter:site" content="@bernardjhuang" />
-  <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
-
-  <link rel="canonical" href="https://agent-tune.com/library/" />
-  <link rel="alternate" type="text/markdown" title="LLM index" href="https://agent-tune.com/llms.txt" />
-  <link rel="alternate" type="application/json" title="Machine catalog" href="https://agent-tune.com/library/index.json" />
-
-  <script type="application/ld+json">${jsonInline(schema)}</script>
-  <script type="application/ld+json">${jsonInline({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://agent-tune.com/" },
-      { "@type": "ListItem", position: 2, name: "Library" }
-    ]
-  })}</script>
-
-  <script defer src="/consent.js"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <script defer src="/resources/tools/task-library.js"></script>
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/resources/tools/task-library.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23a8482a'/%3E%3C/svg%3E" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-
-    <nav class="nav" aria-label="Primary">
+// ---------- Shared page shell for the hub, /subagents/ and /output-styles/ ----------
+const NAV_HTML = `<nav class="nav" aria-label="Primary">
       <a class="brand" href="/">
         <svg class="brand-mark" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M19 10v20c0 7.2 5.6 12.5 13 12.5S45 37.2 45 30V10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><line x1="32" y1="42.5" x2="32" y2="55" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><circle cx="32" cy="20" r="6.5" fill="var(--accent, #9c3b1f)"/></svg>
         <span>AgentTune</span>
@@ -1390,8 +897,182 @@ function buildHub(contacts) {
         <a href="/tools/custom-instructions-generator">Generator</a>
         <a class="github" href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </nav>
+    </nav>`;
 
+const TUNING_FRAMEWORKS = {
+  mbti: "MBTI", enneagram: "Enneagram", disc: "DISC", attachment: "Attachment", ocean: "Big Five"
+};
+
+function tuningLabel(c) {
+  const digit = c.system === "enneagram" ? (c.code.match(/\d+/) || [""])[0] : null;
+  if (c.system === "mbti") return `${c.code} · ${c.name}`;
+  if (c.system === "enneagram") return `Type ${digit} · ${c.name}`;
+  if (c.system === "disc") return `DISC ${c.code} · ${c.name}`;
+  if (c.system === "attachment") return `${c.code} attachment`;
+  return c.name;
+}
+
+function pageShell({ title, description, route, schemas = [], styles = [], scripts = [], body, ogTitle, ogImage }) {
+  const t = ogTitle || title;
+  const image = ogImage || `${SITE}/og/og-card.png`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title}</title>
+  <meta name="description" content="${escAttr(description)}" />
+
+  <meta property="og:title" content="${escAttr(t)}" />
+  <meta property="og:description" content="${escAttr(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${SITE}${route}" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="${image}" />
+  <meta property="og:image:secure_url" content="${image}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune — paste-ready personality tunings for your AI agent." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escAttr(t)}" />
+  <meta name="twitter:description" content="${escAttr(description)}" />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="${image}" />
+
+  <link rel="canonical" href="${SITE}${route}" />
+${schemas.map((s) => `  <script type="application/ld+json">${jsonInline(s)}</script>`).join("\n")}
+
+  <script defer src="/consent.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+${styles.map((h) => `  <link rel="stylesheet" href="${h}" />`).join("\n")}
+${scripts.map((h) => `  <script defer src="${h}"></script>`).join("\n")}
+</head>
+<body class="lib-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+
+    ${NAV_HTML}
+
+${body}
+    <footer class="footer">
+      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      <span>${CTX.COUNTS.templates} templates: ${CTX.COUNTS.roles} roles + ${CTX.COUNTS.tunings} reply styles · pasteable everywhere</span>
+    </footer>
+
+  </div>
+</body>
+</html>
+`;
+}
+
+// ---------- Library hub page (/library) ----------
+const HUB_TASKS = [
+  { id: "concise", chip: "Get shorter answers", title: "Shorter answers", kind: "style", system: "disc", slug: "d-dominance",
+    example: "Should I send a quick update today or wait for Friday’s review?",
+    expect: "Look for a decision first and one reason next.", icon: "M4 6h16M4 12h11M4 18h6" },
+  { id: "critic", chip: "Challenge my assumptions", title: "A second opinion", kind: "role", slug: "red-team-critic",
+    example: "Should we launch a small version now or wait a month? We haven’t tested demand.",
+    expect: "Look for one assumption and a way to test it.", icon: "M12 3v18M6 21h12M4 7h16M5 7l-3 8h6L5 7m14 0-3 8h6L19 7" },
+  { id: "editor", chip: "Edit without losing my voice", title: "A lighter edit", kind: "role", slug: "content-editor",
+    example: "Tighten this without adding facts. “We’re incredibly excited to announce that our new planner will save every team hours each week.”",
+    expect: "Look for a tighter draft that flags the unsupported claim.", icon: "M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M12 20h9" },
+  { id: "planner", chip: "Plan the next step", title: "A clear plan", kind: "role", slug: "project-manager",
+    example: "Draft an update. The outline is ready, design needs my choice of layout, and the launch date is open. Do not send it.",
+    expect: "Check that the reply separates completed work from open decisions.", icon: "M3 6l2 2 4-5M12 6h9M3 13l2 2 4-5M12 13h9M3 20h5M12 20h9" },
+  { id: "code", chip: "Review a code change", title: "Code review", kind: "role", slug: "code-reviewer",
+    example: "Review this change. Report only the issues I need to fix before merging.",
+    expect: "Add your diff to the question. Look for a verdict, location and fix.", icon: "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18" },
+  { id: "sources", chip: "Check a news claim", title: "Check the facts", kind: "role", slug: "research-analyst",
+    example: "Which details in this news story are confirmed? What are we still waiting to learn?",
+    expect: "Attach the story. Check that each claim has a source and date.", icon: "M3 12l5 5L21 4M19 11v9H3V4h10" }
+];
+
+function buildHub(contacts) {
+  const { ROLES, GROUP_MAP, GROUPS, BLUEPRINTS } = SPECIALIST_ROLES;
+  const C = CTX.COUNTS;
+
+  // One item per row: 25 roles, 43 reply styles, then the 5 pods.
+  const items = [];
+  [...ROLES].sort((a, b) => GROUPS.findIndex((g) => g.id === a.group) - GROUPS.findIndex((g) => g.id === b.group) || a.rank - b.rank).forEach((r) => {
+    const grp = GROUP_MAP[r.group];
+    items.push({ kind: "role", group: r.group, groupLabel: grp.shortLabel, name: r.name, href: `/library/roles/${r.slug}`, effect: r.blurb,
+      copy: `/resources/roles/${r.slug}.md`, chars: r.templateBody.trim().length, words: `${r.name} ${r.code} ${r.slug.replace(/-/g, " ")} ${grp.label} role` });
+  });
+  contacts.forEach((c) => {
+    const slug = slugFor(c);
+    const label = tuningLabel(c);
+    items.push({ kind: "style", group: c.system, groupLabel: TUNING_FRAMEWORKS[c.system], name: label, href: `/library/${c.system}/${slug}`, effect: c.blurb,
+      copy: `/resources/tunings/${c.system}/${slug}.md`, chars: parseTuning(loadTuning(c)).body.trim().length,
+      words: `${label} ${c.code} ${c.name} ${TUNING_FRAMEWORKS[c.system]} style` });
+  });
+  BLUEPRINTS.forEach((bp) => {
+    items.push({ kind: "pod", group: "pods", groupLabel: "Claude Code pod", name: CTX.podName(bp), href: `/subagents/#${bp.id}`, effect: bp.useCase,
+      words: `${bp.name} ${bp.flow} pod team subagents claude code` });
+  });
+
+  const rowsHtml = items.map((it) => `
+        <li class="lb-row" data-kind="${it.kind}" data-group="${it.group}" data-chars="${it.chars || ""}" data-words="${escAttr(it.words.toLowerCase())}">
+          <a class="lb-row-main" href="${it.href}">
+            <span class="lb-row-kicker">${escHtml(it.groupLabel)} · ${it.kind === "role" ? "Role" : it.kind === "style" ? "Reply style" : "Pod"}</span>
+            <span class="lb-row-name">${escHtml(it.name)}</span>
+            <span class="lb-row-effect">${escHtml(it.effect)}</span>
+          </a>
+          <span class="lb-row-side">
+            <span class="lb-row-fit" data-lb-fit hidden></span>
+            ${it.copy ? `<button type="button" class="btn btn-secondary lb-row-copy" data-lb-row-copy="${it.copy}" aria-label="Copy the ${escAttr(it.name)} template" hidden>Copy</button>` : `<a class="btn btn-secondary lb-row-copy" href="${it.href}">Open pod</a>`}
+          </span>
+          <span class="lb-row-status" role="status" data-lb-status></span>
+        </li>`).join("");
+
+  const groupOptions = `<optgroup label="Roles" data-for="role">${GROUPS.map((g) => `<option value="${g.id}">${escHtml(g.shortLabel)}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Reply styles" data-for="style">${Object.entries(TUNING_FRAMEWORKS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</optgroup>`;
+
+  // Task starters are real templates: the text is the same text the page's Copy button copies.
+  const roleOf = (slug) => ROLES.find((r) => r.slug === slug);
+  const tasks = HUB_TASKS.map((t) => {
+    if (t.kind === "role") {
+      const r = roleOf(t.slug);
+      const text = r.templateBody.trim();
+      return { id: t.id, chip: t.chip, title: t.title, icon: t.icon, example: t.example, expect: t.expect, kind: "role", name: r.name, href: `/library/roles/${r.slug}`,
+        text, copy: `/resources/roles/${r.slug}.md`, cc: `.claude/agents/${r.slug}.md`, ccKind: "subagent" };
+    }
+    const c = contacts.find((x) => x.system === t.system && slugFor(x) === t.slug);
+    const text = parseTuning(loadTuning(c)).body.trim();
+    return { id: t.id, chip: t.chip, title: t.title, icon: t.icon, example: t.example, expect: t.expect, kind: "style", name: tuningLabel(c), href: `/library/${c.system}/${t.slug}`,
+      text, copy: `/resources/tunings/${c.system}/${t.slug}.md`, cc: `~/.claude/output-styles/agenttune-${c.system}-${t.slug}.md`, ccKind: "output style" };
+  });
+  const appTabs = CTX.installTabs({ kind: "style", slug: "x", text: "", ccFile: { path: "", url: "", cmd: "", name: "" } });
+  const apps = appTabs.map((t) => ({ id: t.id, label: t.label, path: t.path, limit: t.limit, cap: t.cap || 0,
+    note: rawTextOf(t.steps) }));
+
+  const itemList = [
+    ...ROLES.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/library/roles/${r.slug}`, name: `${r.name} — Specialist Role` })),
+    ...contacts.map((c, i) => ({
+      "@type": "ListItem", position: ROLES.length + i + 1, url: `${SITE}/library/${c.system}/${slugFor(c)}`,
+      name: c.system === "attachment" ? `${c.code} attachment` : `${c.code} — ${c.name}`
+    }))
+  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "AgentTune Library",
+    description: `${C.templates} paste-ready MIT templates for AI agents: ${C.roles} roles and ${C.tunings} reply styles across MBTI, Enneagram, DISC, Attachment & Big Five.`,
+    url: `${SITE}/library/`,
+    publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
+    mainEntity: { "@type": "ItemList", numberOfItems: itemList.length, itemListElement: itemList }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Library" }
+    ]
+  };
+
+  const body = `
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="crumb-sep" aria-hidden="true">›</span>
@@ -1400,91 +1081,359 @@ function buildHub(contacts) {
 
     <main id="main" tabindex="-1">
 
-    <script type="application/json" id="task-data">${jsonInline(taskCards)}</script>
-    <div id="find-task" class="task-finder">
+    <header class="hub-header lb-hub-header">
+      <p class="hub-kicker">Library · ${C.templates} templates</p>
+      <h1 class="hub-title">Pick a template and paste it into your app</h1>
+      <p class="hub-verdict">${C.roles} roles for a job and ${C.tunings} reply styles for how answers should sound. Open one, copy it, and try it in a new chat.</p>
+      <div class="hub-actions">
+        <a class="btn btn-primary" href="#find-task">Start from a task</a>
+        <a class="hub-link" href="#browse-templates">Browse all ${C.templates}</a>
+      </div>
+    </header>
+
+    <section class="lb-chooser" aria-label="Where to start">
+      <a class="lb-choice" id="roles" href="#browse-templates" data-lb-pick="role">
+        <span class="lb-kicker">I have a job</span>
+        <span class="lb-choice-head">${C.roles} roles</span>
+        <span class="lb-choice-body">Code reviewer, product manager, analyst. The assistant works one seat, with rules for what it checks and when it stops to ask.</span>
+      </a>
+      <a class="lb-choice" id="styles" href="#browse-templates" data-lb-pick="style">
+        <span class="lb-kicker">I want a reply style</span>
+        <span class="lb-choice-head">${C.tunings} reply styles</span>
+        <span class="lb-choice-body">MBTI, Enneagram, DISC, attachment and Big Five, written as how you want answers to sound.</span>
+      </a>
+      <div class="lb-choice" id="claude-code">
+        <span class="lb-kicker">I use Claude Code</span>
+        <span class="lb-choice-head">${C.pods} pods · ${C.roles} subagents · ${C.outputStyles} output styles</span>
+        <span class="lb-choice-body">Save team files into <code>.claude/agents/</code> or a style into <code>~/.claude/output-styles/</code>.</span>
+        <span class="lb-choice-links"><a href="/subagents/">Subagent pods →</a> <a href="/output-styles/">Output styles →</a></span>
+      </div>
+    </section>
+
+    <script type="application/json" id="task-data">${jsonInline(tasks)}</script>
+    <script type="application/json" id="app-data">${jsonInline(apps)}</script>
+    <section id="find-task" class="task-finder" aria-labelledby="find-task-h">
       <div>
-      <div class="row"><div class="eyebrow"><svg id="mark" aria-hidden="true"></svg>Template library</div><a class="catalog-link" href="#browse-templates">Browse all ${itemList.length} ↓</a></div>
-      <h1>What should AI <br>do <em>differently?</em></h1>
-      <p class="intro">Pick a task. Edit the rules and try them in your app.</p>
-      <div data-finder hidden>
-      <div class="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="task-query" aria-label="Find a task or app" placeholder="Try “no fluff”, “Muse” or “designer”" autocomplete="off" spellcheck="false"><button id="clear" aria-label="Clear search" hidden>×</button></div>
-      <a id="alt" hidden></a>
-      <p id="empty" role="status" hidden>Nothing matched these six starters. Try “editor” or “direct”, or <a href="#browse-templates">browse all templates</a>.</p>
-      <div id="tasks" role="group" aria-label="Choose a task"></div>
-      <select aria-label="Choose a task" id="pick" class="mobile"></select>
-      <div id="catalog-matches"></div></div>
-      <noscript><p><a href="/guides/muse-soul-md-templates">Choose a starter</a> or select the rules to copy them.</p></noscript>
+        <p class="lb-kicker">Start from a task</p>
+        <h2 id="find-task-h">What should AI do differently?</h2>
+        <p class="intro">Pick a task. Each one opens a real template from the library.</p>
+        <div data-finder hidden>
+          <div id="tasks" role="group" aria-label="Choose a task"></div>
+          <select aria-label="Choose a task" id="pick" class="mobile"></select>
+        </div>
+        <noscript><p><a href="#browse-templates">Browse the full list</a> and open any template to copy it.</p></noscript>
       </div>
       <div>
-      <aside aria-label="Your starter">
-      <div class="panel">
-      <div class="row"><small id="kind">Starter</small><svg id="wave" aria-hidden="true"></svg></div>
-      <h2 id="task-title" aria-live="polite">Shorter answers</h2><textarea id="task-rules" aria-label="Rules to copy" rows="6" readonly spellcheck="false">${escHtml(starters[0])}</textarea>
-      <div class="acts" data-finder hidden><button id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5Q15 3 13 3H5Q3 3 3 5V14Q3 16 5 16H8"/></svg><span>Copy rules</span></button><button id="edit">Edit rules</button><button id="reset" hidden>Reset</button></div><p role="status" id="status"></p></div>
-      <div class="install"><div class="row"><h3>Where to paste</h3><select id="task-app" data-finder hidden aria-label="Choose your app"></select></div>
-      <a id="path" href="/guides/muse-personality">Assistant icon → Identity → Soul ↗</a><p id="note">Back up Soul.md. Append one block and save. To undo, remove just that block.</p></div>
-      <div class="trial"><div class="row"><h3>Try a new chat</h3><button id="test" data-finder hidden>Copy question</button></div><p id="question">${escHtml(examples[0])}</p><p id="expect">Look for a decision first and one reason next.</p><p id="testStatus" role="status"></p></div>
-      </aside>
-      <div class="row extras"><a href="/tools/instruction-test-bench#compare">Compare real replies →</a><a id="source" href="/guides/muse-soul-md-templates">See all 20 Muse templates ↗</a></div>
+        <aside aria-label="Your starter">
+          <div class="panel">
+            <p class="lb-kicker" id="kind">Template</p>
+            <h3 id="task-title" aria-live="polite">${escHtml(tasks[0].title)}</h3>
+            <textarea id="task-rules" aria-label="Template text to copy" rows="7" readonly spellcheck="false">${escHtml(tasks[0].text)}</textarea>
+            <div class="acts" data-finder hidden><button id="copy" class="btn btn-primary"><span>Copy template</span></button><button id="edit" class="btn btn-secondary">Edit text</button><button id="reset" class="btn btn-secondary" hidden>Reset</button></div>
+            <p role="status" id="status"></p>
+            <p class="source"><a id="source" href="${tasks[0].href}">Open ${escHtml(tasks[0].name)} ↗</a></p>
+          </div>
+          <div class="install"><div class="row"><h3>Where to paste</h3><select id="task-app" data-finder hidden aria-label="Choose your app"></select></div>
+            <p id="path-line"><span id="path">${escHtml(apps[0].path)}</span></p><p id="note"></p></div>
+          <div class="trial"><div class="row"><h3>Try a new chat</h3><button id="test" class="btn btn-secondary" data-finder hidden>Copy question</button></div><p id="question">${escHtml(tasks[0].example)}</p><p id="expect">${escHtml(tasks[0].expect)}</p><p id="testStatus" role="status"></p></div>
+        </aside>
+        <p class="extras"><a href="/tools/instruction-test-bench#compare">Compare real replies →</a></p>
       </div>
-    </div>
-    <div class="task-evidence">
-      <div>
-        <span class="task-label">From the research · November 2026</span>
-        <h2>Does “be concise” always work?</h2>
+    </section>
+
+    <section class="task-catalog" id="browse-templates" tabindex="-1" aria-labelledby="browse-h">
+      <p class="lb-kicker">Browse</p>
+      <h2 id="browse-h">All ${C.templates} templates</h2>
+      <p class="lb-counts">${escHtml(CTX.COUNT_SENTENCE)} ${escHtml(CTX.TAXONOMY_SENTENCE)} The ${C.pods} Claude Code pods bundle roles into teams.</p>
+
+      <form class="lb-filter" role="search" data-lb-filter hidden>
+        <label>Search<input id="lb-q" type="search" placeholder="Try “code review”, “INTJ” or “Muse”" autocomplete="off" spellcheck="false"></label>
+        <label>Kind<select id="lb-kind"><option value="">All</option><option value="role">Role</option><option value="style">Reply style</option><option value="pod">Pod</option></select></label>
+        <label>Group<select id="lb-group"><option value="">All groups</option>${groupOptions}</select></label>
+        <label>App<select id="lb-app"><option value="">Any app</option>${apps.map((a) => `<option value="${a.id}">${escHtml(a.label)}</option>`).join("")}</select></label>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </form>
+      <p class="lb-count" id="lb-count" role="status" aria-live="polite">${C.templates} templates and ${C.pods} pods</p>
+      <p class="lb-app-note" id="lb-app-note" hidden></p>
+      <ul class="lb-list" id="all-templates">${rowsHtml}
+      </ul>
+      <p class="lb-empty" id="lb-empty" role="status" hidden>Nothing matches. Clear a filter, or search for a job (“editor”), a type (“INTJ”) or an app (“Muse”).</p>
+    </section>
+
+    <details class="lib-disclosure lb-fold" id="try-it">
+      <summary>Try a template on a real question</summary>
+      <div class="lb-fold-body">
+        <ol>
+          <li>Start with a single template. Keep the rules that matter for your task.</li>
+          <li>Ask a question you already know well. Check the facts and the style of the answer.</li>
+          <li>Put everyday preferences in your app settings. Keep project-specific rules with the project.</li>
+        </ol>
+        <p><a href="/tools/custom-instructions-generator">Build your own instructions</a> · <a href="/guides/">Find where to paste them</a> · <a href="/agents">Browse machine-readable formats</a></p>
       </div>
-      <div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="evidence">
+      <summary>Does “be concise” always work? From the research, November 2026</summary>
+      <div class="lb-fold-body">
         <p>With a set of rules that asked for brevity, DeepSeek V4 Pro went from 80.7 words per reply to 67.3. Claude Fable 5.2 went from 68.5 to 84.1.</p>
-        <p>We used a separate instruction block across 20 tasks, repeated three times per setting. Try the starter above on a task you know.</p>
-        <a href="/research/does-personality-tuning-change-ai-answers">Read the study ↗</a>
+        <p>We used a separate instruction block across 20 tasks, repeated three times per setting. Try a starter above on a task you know.</p>
+        <p><a href="/research/does-personality-tuning-change-ai-answers">Read the study ↗</a></p>
       </div>
-    </div>
-    <section class="task-catalog" id="browse-templates" tabindex="-1">
-      <h2>All ${itemList.length} templates</h2>
-      <p>Choose a role for the job you need done, or a reply style for how you want the answer.</p>
-    </section>
+    </details>
 
-    <!-- SYSTEM STRIPS -->
-    <div id="all-types-strips">
-      ${rolesStripHtml}
-      ${strips}
-    </div>
-
-    <div class="divider"></div>
-
-    <section class="library-notes" aria-labelledby="how-to-use-library-agents">
-      <h2 class="h-sub" id="how-to-use-library-agents">Try the template on a real question</h2>
-      <ol>
-        <li>Start with a single template. Keep the rules that matter for your task.</li>
-        <li>Ask a question you already know well. Check the facts and the style of the answer.</li>
-        <li>Put everyday preferences in your app settings. Keep project-specific rules with the project.</li>
-      </ol>
-      <p><a href="/tools/custom-instructions-generator">Build your own instructions</a> · <a href="/guides/">Find where to paste them</a> · <a href="/agents">Browse machine-readable formats</a></p>
-    </section>
-
-    <!-- CLOSING CTA -->
-    <section class="closer">
-      <span class="pill">Not sure of your type?</span>
-      <div class="closer-headline">
-        Take a 3–7 minute test.<br/>
-        <span class="closer-accent">Get the right tuning matched automatically.</span>
+    <details class="lib-disclosure lb-fold" id="not-sure">
+      <summary>Not sure of your type?</summary>
+      <div class="lb-fold-body">
+        <p>Take a 3–7 minute test and get the matching reply style. <a href="/tests/">Browse all 12 tests →</a> · <a href="/research">Read the research →</a></p>
       </div>
-      <div class="cta-row" style="justify-content: center; margin-top: 28px;">
-        <a class="btn btn-light closer-cta" href="/tests/">Browse all 12 tests →</a>
-        <a class="btn btn-ghost-on-dark closer-cta" href="/research">Read the research →</a>
-      </div>
-    </section>
+    </details>
 
     </main>
-    <footer class="footer">
-      <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>68 standalone templates (25 roles + 43 tunings) · pasteable everywhere</span>
-    </footer>
-
-  </div>
-</body>
-</html>
 `;
+  return pageShell({
+    title: `${C.templates} Free AI System Prompts: ${C.roles} Specialist Roles &amp; ${C.tunings} Types`,
+    ogTitle: `${C.templates} Free AI System Prompts: ${C.roles} Specialist Roles & ${C.tunings} Types`,
+    description: `${C.templates} free MIT copy-paste AI system prompts: ${C.roles} Specialist Roles (Backend Engineer, Project Manager & more) + ${C.tunings} MBTI, Enneagram, DISC & Big Five tunings.`,
+    route: "/library/",
+    schemas: [schema, breadcrumb],
+    styles: ["/resources/tools/task-library.css"],
+    scripts: ["/resources/tools/task-library.js", "/resources/tools/library-filter.js"],
+    body
+  }).replace('<link rel="canonical" href="https://agent-tune.com/library/" />', `<link rel="canonical" href="https://agent-tune.com/library/" />
+  <link rel="alternate" type="text/markdown" title="LLM index" href="${SITE}/llms.txt" />
+  <link rel="alternate" type="application/json" title="Machine catalog" href="${SITE}/library/index.json" />`);
+}
+
+function rawTextOf(html) {
+  return String(html).replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").replace(/\s+\./g, ".").trim();
+}
+
+// ---------- /subagents/ : the five pods and their seat files ----------
+function buildSubagentsPage() {
+  const { ROLES, ROLE_MAP, GROUP_MAP, BLUEPRINTS } = SPECIALIST_ROLES;
+  const C = CTX.COUNTS;
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "subagents", "index.json"), "utf8"));
+  const fileFor = new Map(pack.subagents.map((s) => [s.slug, s]));
+  const stripJargon = (s) => String(s || "")
+    .replace(/\bHybrid Anti-Slop\b/gi, "an anti-cliché rule").replace(/\bWarm Truth Anchoring\b/gi, "one-clause warm honesty")
+    .replace(/\bTurn-8 inline anchor hooks\b/gi, "a one-line reminder at turn eight").replace(/\bTurn-([0-9]+)\b/gi, "turn $1");
+
+  const podsHtml = BLUEPRINTS.map((bp) => {
+    const seats = bp.seats.map((slug) => ROLE_MAP[slug]);
+    const cmd = `mkdir -p .claude/agents && for s in ${seats.map((r) => r.slug).join(" ")}; do curl -fsSL ${SITE}/subagents/$s.md -o .claude/agents/$s.md; done`;
+    const seatsHtml = seats.map((r) => {
+      const f = fileFor.get(r.slug);
+      return `
+          <li class="lb-item lb-seat">
+            <div class="lb-item-main">
+              <span class="lb-row-kicker">${escHtml(GROUP_MAP[r.group].shortLabel)} · ${escHtml(r.code)}</span>
+              <a class="lb-row-name" href="/library/roles/${r.slug}">${escHtml(r.name)}</a>
+              <span class="lb-row-effect">${escHtml(r.blurb)}</span>
+              <code class="lb-path">${escHtml(f ? f.target_path : `.claude/agents/${r.slug}.md`)}</code>
+            </div>
+            <div class="lb-item-side">
+              <button type="button" class="btn btn-secondary" data-lb-copy data-lb-src="/subagents/${r.slug}.md" hidden>Copy file</button>
+              <a class="btn btn-secondary" href="/subagents/${r.slug}.md" download>Download</a>
+            </div>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>`;
+    }).join("");
+    return `
+    <section class="lb-pod" id="${bp.id}" aria-labelledby="${bp.id}-h">
+      <p class="lb-kicker">Pod · ${seats.length} seats</p>
+      <h2 id="${bp.id}-h" class="lb-h2">${escHtml(CTX.podName(bp))}</h2>
+      <p class="lb-lede">${escHtml(bp.useCase)}</p>
+
+      <h3 class="lb-h3">Install</h3>
+      <p class="lb-steps">From your project folder, save all ${seats.length} seat files into <code>.claude/agents/</code>. Then run <code>/agents</code> in Claude Code to see them listed. Save to <code>~/.claude/agents/</code> instead to use them in every project.</p>
+      <div class="lb-actions"><button type="button" class="btn btn-primary" data-lb-copy data-lb-text="${escAttr(cmd)}" hidden>Copy install command</button></div>
+      <pre class="lb-cmd-block" tabindex="0"><code>${escHtml(cmd)}</code></pre>
+      <p class="lb-status" role="status" data-lb-status></p>
+
+      <h3 class="lb-h3">Team</h3>
+      <p class="lb-flow"><span class="lb-label">Handoff order</span> ${escHtml(bp.flow.replace(/->/g, "→"))}</p>
+      <ol class="lb-items">${seatsHtml}
+      </ol>
+
+      <h3 class="lb-h3">Evidence</h3>
+      <p class="lb-lede">${escHtml(stripJargon(stripRoleJargonLite(bp.researchNote)))}</p>
+    </section>`;
+  }).join("\n");
+
+  const nav = BLUEPRINTS.map((bp) => `<a href="#${bp.id}">${escHtml(CTX.podName(bp).replace(/ Pod$/, ""))}</a>`).join("");
+  const body = `
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/library/">Library</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Subagent pods</span>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <header class="hub-header">
+      <p class="hub-kicker">Claude Code · ${C.pods} pods · ${C.roles} subagents</p>
+      <h1 class="hub-title">Subagent pods for Claude Code</h1>
+      <p class="hub-verdict">A pod is a small team of role files that hand work to each other. Builders write; reviewers only read. Pick a pod, save its files into <code>.claude/agents/</code>, and Claude Code lists them with <code>/agents</code>.</p>
+      <div class="hub-actions">
+        <a class="btn btn-primary" href="#${BLUEPRINTS[0].id}">Start with ${escHtml(CTX.podName(BLUEPRINTS[0]))}</a>
+        <a class="hub-link" href="/output-styles/">Output styles →</a>
+        <a class="hub-link" href="/library/roles/">All ${C.roles} roles →</a>
+      </div>
+    </header>
+
+    <nav class="lb-anchors lb-anchors-pods" aria-label="Pods">${nav}</nav>
+${podsHtml}
+
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <h3 class="lb-h3">Can I use one seat without the pod?</h3>
+        <p>Yes. Every seat is a normal Claude Code subagent file. Each role page has the same file and tabs for ChatGPT, Gemini, Codex and Cursor.</p>
+        <h3 class="lb-h3">Does saving the files change my settings?</h3>
+        <p>No. They are Markdown files in a folder Claude Code already reads. Delete the file to remove the seat. Review each file before you save it.</p>
+        <h3 class="lb-h3">Where does the same data live for agents?</h3>
+        <p>The machine catalog is <a href="/subagents/index.json">/subagents/index.json</a>. The MCP tool <code>get_pod</code> returns a pod with every seat prompt: <code>${SITE}/mcp</code>.</p>
+      </div>
+    </details>
+    </main>
+`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "AgentTune subagent pods for Claude Code",
+    description: `${C.pods} pods and ${C.roles} Claude Code subagent files, MIT licensed.`,
+    url: `${SITE}/subagents/`,
+    publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
+    mainEntity: { "@type": "ItemList", numberOfItems: BLUEPRINTS.length, itemListElement: BLUEPRINTS.map((bp, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/subagents/#${bp.id}`, name: bp.name })) }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Library", item: `${SITE}/library/` },
+      { "@type": "ListItem", position: 3, name: "Subagent pods" }
+    ]
+  };
+  return pageShell({
+    title: `Claude Code Subagent Pods: ${C.pods} Teams, ${C.roles} Agent Files`,
+    description: `Install a team of Claude Code subagents: ${C.pods} pods built from ${C.roles} MIT role files, with seats, handoffs and a one-line install for each.`,
+    route: "/subagents/", ogImage: `${SITE}/og/hubs/library.png`, schemas: [schema, breadcrumb],
+    scripts: ["/resources/tools/library-install.js"], body
+  }).replace("</head>", `  <link rel="alternate" type="application/json" title="Subagent catalog" href="${SITE}/subagents/index.json" />\n</head>`);
+}
+
+// ---------- /output-styles/ : the 43 Claude Code output styles ----------
+function buildOutputStylesPage(contacts) {
+  const C = CTX.COUNTS;
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, "output-styles", "index.json"), "utf8"));
+  const byKey = new Map(contacts.map((c) => [`${c.system}/${c.code}`, c]));
+  const rows = pack.styles.map((s) => {
+    const c = byKey.get(`${s.system}/${s.code}`);
+    const label = c ? tuningLabel(c) : s.name;
+    const effect = c ? c.blurb : "";
+    return `
+          <li class="lb-row lb-item" data-group="${s.system}" data-words="${escAttr(`${label} ${s.code} ${s.name} ${TUNING_FRAMEWORKS[s.system]} ${effect}`.toLowerCase())}">
+            <div class="lb-row-main">
+              <span class="lb-row-kicker">${escHtml(TUNING_FRAMEWORKS[s.system])} · Output style</span>
+              <a class="lb-row-name" href="${new URL(s.library).pathname}">${escHtml(label)}</a>
+              <span class="lb-row-effect">${escHtml(effect)}</span>
+              <code class="lb-path">~/.claude/output-styles/${escHtml(s.file)}</code>
+            </div>
+            <span class="lb-row-side">
+              <button type="button" class="btn btn-primary lb-row-copy" data-lb-copy data-lb-src="/output-styles/${s.file}" hidden>Copy file</button>
+              <a class="btn btn-secondary lb-row-copy" href="/output-styles/${s.file}" download>Download</a>
+            </span>
+            <span class="lb-row-status" role="status" data-lb-status></span>
+          </li>`;
+  }).join("");
+  const frameworks = Object.entries(TUNING_FRAMEWORKS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const body = `
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/library/">Library</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Output styles</span>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <header class="hub-header">
+      <p class="hub-kicker">Claude Code · ${C.outputStyles} output styles</p>
+      <h1 class="hub-title">Output styles for Claude Code</h1>
+      <p class="hub-verdict">An output style changes how Claude Code talks, not how it codes. Save one file in <code>~/.claude/output-styles/</code>, then choose it with <code>/output-style</code>. Each style keeps Claude Code’s coding instructions on.</p>
+      <div class="hub-actions">
+        <a class="btn btn-primary" href="#styles">Find a style</a>
+        <a class="hub-link" href="/subagents/">Subagent pods →</a>
+        <a class="hub-link" href="/guides/claude-code-personality">Claude Code guide →</a>
+      </div>
+    </header>
+
+    <section class="lb-install" id="install" aria-labelledby="install-h">
+      <p class="lb-kicker">Install</p>
+      <h2 id="install-h" class="lb-h2">Three steps</h2>
+      <ol class="lb-steps-list">
+        <li>Pick a style below and copy the file. Or download it.</li>
+        <li>Save it in <code>~/.claude/output-styles/</code> for every project, or <code>.claude/output-styles/</code> for one.</li>
+        <li>In Claude Code, run <code>/output-style</code> and choose it. Start a new session to be sure.</li>
+      </ol>
+    </section>
+
+    <section id="styles" class="lb-browse" aria-labelledby="styles-h">
+      <p class="lb-kicker">Browse</p>
+      <h2 id="styles-h" class="lb-h2">All ${C.outputStyles} styles</h2>
+      <form class="lb-filter lb-filter-slim" role="search" data-lb-filter hidden>
+        <label>Search<input id="lb-q" type="search" placeholder="Try “INTJ”, “direct” or “Type 8”" autocomplete="off" spellcheck="false"></label>
+        <label>Framework<select id="lb-group"><option value="">All</option>${frameworks}</select></label>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </form>
+      <p class="lb-count" id="lb-count" role="status" aria-live="polite">${C.outputStyles} styles</p>
+      <ul class="lb-list" id="all-templates">${rows}
+      </ul>
+      <p class="lb-empty" id="lb-empty" role="status" hidden>Nothing matches. Clear a filter or try a type code such as “INTJ”.</p>
+    </section>
+
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <h3 class="lb-h3">How is this different from a reply style on the library?</h3>
+        <p>Same rules, packaged as a Claude Code output style file with a header. Each library page also has a Claude Code tab with this file.</p>
+        <h3 class="lb-h3">Will it change how Claude Code writes code?</h3>
+        <p>No. The header sets <code>keep-coding-instructions: true</code>, so Claude Code keeps its coding behaviour and only the communication changes.</p>
+        <h3 class="lb-h3">Where is the machine catalog?</h3>
+        <p><a href="/output-styles/index.json">/output-styles/index.json</a> lists every file with its library page.</p>
+      </div>
+    </details>
+    </main>
+`;
+  const schema = {
+    "@context": "https://schema.org", "@type": "CollectionPage",
+    name: "AgentTune output styles for Claude Code",
+    description: `${C.outputStyles} MIT output style files for Claude Code, one per reply style.`,
+    url: `${SITE}/output-styles/`,
+    publisher: { "@type": "Organization", name: "AgentTune", url: SITE },
+    mainEntity: { "@type": "ItemList", numberOfItems: pack.styles.length, itemListElement: pack.styles.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: s.url, name: s.name })) }
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Library", item: `${SITE}/library/` },
+      { "@type": "ListItem", position: 3, name: "Output styles" }
+    ]
+  };
+  return pageShell({
+    title: `Claude Code Output Styles: ${C.outputStyles} Free Style Files`,
+    description: `${C.outputStyles} MIT output styles for Claude Code. Filter by MBTI, Enneagram, DISC, attachment or Big Five, copy the file, and select it with /output-style.`,
+    route: "/output-styles/", ogImage: `${SITE}/og/hubs/library.png`, schemas: [schema, breadcrumb],
+    scripts: ["/resources/tools/library-install.js", "/resources/tools/library-filter.js"], body
+  }).replace("</head>", `  <link rel="alternate" type="application/json" title="Output style catalog" href="${SITE}/output-styles/index.json" />\n</head>`);
+}
+
+function stripRoleJargonLite(s) {
+  return String(s || "")
+    .replace(/\bWarm Truth Anchoring\b/gi, "one-clause warm honesty")
+    .replace(/\bHybrid Anti-Slop\b/gi, "an anti-cliché rule");
 }
 
 // ---------- Sitemap / headers / machine catalog ----------
@@ -1630,13 +1579,15 @@ const STATIC_PAGES = [
   { route: "/tools/claude-md-generator", file: "tools/claude-md-generator.html", changefreq: "monthly", priority: "0.7", comment: "Free tools" },
   { route: "/tools/custom-instructions-generator", file: "tools/custom-instructions-generator.html", changefreq: "monthly", priority: "0.7" },
   { route: "/library/", file: "library/index.html", changefreq: "weekly", priority: "0.9", comment: "Library hub" },
-  { route: "/library/roles/", file: "library/roles/index.html", changefreq: "weekly", priority: "0.9", comment: "Specialist Roles (Top 25 from 72-role taxonomy)" },
+  { route: "/library/roles/", file: "library/roles/index.html", changefreq: "weekly", priority: "0.9", comment: "Specialist Roles (25 chosen from a 72-role map)" },
   ...SPECIALIST_ROLES.ROLES.map((r) => ({
     route: `/library/roles/${r.slug}`,
     file: `library/roles/${r.slug}.html`,
     changefreq: "monthly",
     priority: "0.8"
   })),
+  { route: "/subagents/", file: "subagents/index.html", changefreq: "monthly", priority: "0.8", comment: "Claude Code subagent pods" },
+  { route: "/output-styles/", file: "output-styles/index.html", changefreq: "monthly", priority: "0.8", comment: "Claude Code output styles" },
   { route: "/models/", file: "models/index.html", changefreq: "weekly", priority: "0.9", comment: "Model Personality Profiles" },
   ...require("./build-model-profiles").ROSTER_25.map(f => ({
     route: "/models/" + f.slug,
@@ -1724,11 +1675,18 @@ function writeHeaders(typePages) {
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "",
-    "# Claude Code output-style & subagent packs — downloads, not search results",
-    "/output-styles/*",
+    "# Claude Code output-style & subagent files are downloads, not search results.",
+    "# The human pages /output-styles/ and /subagents/ stay indexable, so only the files are matched.",
+    "/output-styles/*.md",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
-    "/subagents/*",
+    "/output-styles/index.json",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/subagents/*.md",
+    "  Access-Control-Allow-Origin: *",
+    "  X-Robots-Tag: noindex",
+    "/subagents/index.json",
     "  Access-Control-Allow-Origin: *",
     "  X-Robots-Tag: noindex",
     "",
@@ -1978,6 +1936,11 @@ function main() {
   const hubPath = path.join(OUT_DIR, "index.html");
   fs.writeFileSync(hubPath, hubHtml);
   console.log(`Hub → ${hubPath}`);
+
+  // Human pages for the Claude Code files that used to exist only for agents.
+  fs.writeFileSync(path.join(ROOT, "subagents", "index.html"), buildSubagentsPage());
+  fs.writeFileSync(path.join(ROOT, "output-styles", "index.html"), buildOutputStylesPage(contacts));
+  console.log("Human pages → subagents/index.html, output-styles/index.html");
 
   const redirectsPath = path.join(ROOT, "_redirects");
   const header = "# Agent-friendly raw markdown URLs — auto-generated by tools/generate-library.js\n# /library/<system>/<slug>.md → /tunings/<system>/<File>.md (200 = rewrite)\n";

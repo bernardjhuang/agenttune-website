@@ -85,10 +85,10 @@ test("all generated library shortcuts and guide controls use registered models",
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "library/index.json")));
   for (const t of catalog.tunings) {
     const html = fs.readFileSync(path.join(root, new URL(t.page).pathname + ".html"), "utf8");
-    const shortcuts = [...html.matchAll(/data-prompt-model="([^"]+)"/g)];
-    assert.equal(shortcuts.length, p.models.length - 1, t.page);
-    for (const [,id] of shortcuts) assert.ok(ids.has(id));
+    // Model presets now live in the picker's own "Optional model guidance" select, not in a shortcut grid.
+    assert.equal([...html.matchAll(/data-prompt-model="([^"]+)"/g)].length, 0, t.page);
     assert.ok(html.includes('id="integration-deep"'));
+    assert.ok(html.includes("window.renderIntegrations(TUNING"), t.page);
   }
   for (const name of fs.readdirSync(path.join(root, "guides/src"))) {
     const spec = JSON.parse(fs.readFileSync(path.join(root, "guides/src", name)));
