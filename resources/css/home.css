@@ -2,3 +2,47 @@
  * Loaded after styles.css on home, about, methods, agents, privacy, terms and 404 (tools/enhance-pages.js areaSheets).
  * Shared components (key findings, action row, try-this panel, section disclosure,
  * footer) live at the end of styles.css; override them here only for this area. */
+
+/* Assistant picker: one ruled row, five links, no cards. */
+.home-band.home-picker { padding: 22px 0 18px; }
+.home-band.home-start-band { padding-top: 28px; }
+.home-picker h2 { font-family: var(--font-serif, Georgia, serif); font-size: 22px; font-weight: 500; margin: 0 0 4px; letter-spacing: -0.01em; }
+.home-picker > p { margin: 0 0 10px; color: var(--muted, #6b665d); font-size: 15px; }
+.home-picker ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.home-picker li { margin: 0; }
+.home-picker a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent-text, #7a2d16); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Start here: three ruled columns, collapses to one at phone width. */
+.home-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 14px; border-top: 1px solid var(--ink, #2a2a26); }
+.home-start > div { padding: 14px 0 6px; min-width: 0; }
+.home-start h3 { font-family: var(--font-serif, Georgia, serif); font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+.home-start p { margin: 0 0 8px; font-size: 14px; color: var(--muted, #6b665d); }
+.home-start a { display: block; padding: 10px 0; min-height: 44px; border-top: 1px solid var(--border, #ddd6cb); color: var(--ink, #2a2a26); text-decoration: none; overflow-wrap: anywhere; }
+.home-start a:hover, .home-start a:focus-visible { text-decoration: underline; color: var(--accent-text, #7a2d16); }
+@media (max-width: 720px) {
+  .home-start { grid-template-columns: 1fr; }
+  .home-picker ul { gap: 0 18px; }
+}
+
+/* Methods: the one-screen summary and collapsed details. */
+.methods-brief { border-top: 2px solid var(--ink, #2a2a26); border-bottom: 1px solid var(--border, #ddd6cb); padding: 14px 0 6px; margin: 18px 0 8px; }
+.methods-brief h2 { margin-top: 0; }
+.methods-detail > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; list-style: none; }
+.methods-detail > summary::-webkit-details-marker { display: none; }
+.methods-detail > summary h2 { margin: 0; flex: 1; }
+.methods-detail > summary::after { content: "+"; font-size: 22px; padding-left: 12px; }
+.methods-detail[open] > summary::after { content: "–"; }
+
+/* 404 */
+.nf-search { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; max-width: 520px; }
+.nf-search button { min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; background: var(--ink, #2a2a26); color: var(--bg, #f6f3ef); border: 1px solid var(--ink, #2a2a26); border-radius: 2px; }
+.nf-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; text-align: left; margin-top: 22px; }
+.nf-lists h2 { font-size: 18px; margin: 0 0 6px; }
+.nf-lists ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink, #2a2a26); }
+.nf-lists li a { display: block; padding: 10px 0; min-height: 44px; border-bottom: 1px solid var(--border, #ddd6cb); }
+@media (max-width: 640px) { .nf-lists { grid-template-columns: 1fr; } }
+
+.home-sections { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--ink, #2a2a26); color: var(--muted, #6b665d); font-size: 14px; }
+.home-sections li { padding: 10px 0; min-height: 44px; border-bottom: 1px solid var(--border, #ddd6cb); }
+.home-sections a { font-weight: 600; margin-right: 8px; color: var(--accent-text, #7a2d16); }
+@media (max-width: 640px) { .home-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free AI Custom Instructions and Templates | AgentTune</title>
+  <title>Custom Instructions for ChatGPT, Claude, Gemini | AgentTune</title>
   <meta name="description" content="Compare three reply styles. Copy instructions for ChatGPT, Claude or Meta Muse, and explore setup guides, coding templates and AI behavior research." />
-  <meta property="og:title" content="Free AI Custom Instructions and Templates | AgentTune" />
+  <meta property="og:title" content="Custom Instructions for ChatGPT, Claude, Gemini | AgentTune" />
   <meta property="og:description" content="Compare reply styles on one question. Edit the rules and paste them into ChatGPT, Claude, Meta Muse or a coding assistant." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="AgentTune — Choose how AI answers. Compare concise, editor and critic replies." />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free AI Custom Instructions and Templates | AgentTune" />
+  <meta name="twitter:title" content="Custom Instructions for ChatGPT, Claude, Gemini | AgentTune" />
   <meta name="twitter:description" content="Compare reply styles on one question. Edit the rules and paste them into ChatGPT, Claude, Meta Muse or a coding assistant." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
@@ -131,9 +131,9 @@
           <p class="home-lead">Get to the point, tighten a draft or question a plan. Pick a style and copy the rules into your AI assistant.</p>
           <div class="home-actions">
             <a class="home-action" href="/tools/custom-instructions-generator">Build my instructions →</a>
-            <a class="home-link" href="/guides/muse-personality">Set up Muse</a>
+            <a class="home-link" href="#assistant">Find your assistant’s setup guide</a>
           </div>
-          <p class="home-meta">Works in ChatGPT, Claude, Muse and other chats.</p>
+          <p class="home-meta">Works in ChatGPT, Claude, Gemini, Muse and coding agents.</p>
         </div>
         <section class="reply-demo" data-hp-workbench aria-labelledby="workbench-h2">
           <div class="demo-question">
@@ -208,37 +208,48 @@
         </section>
       </section>
 
-      <section class="home-band proof-strip" aria-labelledby="blind-test-heading">
-        <div><p class="home-kicker">From the archive · 400 replies</p>
-          <h2 id="blind-test-heading">Can you spot the extra instructions?</h2>
-          <p>Read two answers to the same question. Pick the one you’d keep, then see the rule behind it and where it fell short.</p>
-        </div>
-        <a class="home-action" href="/tools/instruction-test-bench#compare">Compare real replies →</a>
+      <section class="home-band home-picker" id="assistant" aria-labelledby="assistant-h2">
+        <h2 id="assistant-h2">Which assistant do you use?</h2>
+        <p>Go straight to its setup guide.</p>
+        <ul>
+          <li><a href="/guides/chatgpt-personality-settings">ChatGPT</a></li>
+          <li><a href="/guides/claude-personality">Claude</a></li>
+          <li><a href="/guides/gemini-personality">Gemini</a></li>
+          <li><a href="/guides/muse-personality">Muse</a></li>
+          <li><a href="/tools/claude-md-generator">Coding agent</a></li>
+        </ul>
       </section>
 
-      <section class="home-band" id="start-with-app" aria-labelledby="home-tasks">
-        <div class="home-heading">
-          <h2 id="home-tasks">What would you like to change?</h2>
-          <div class="home-actions"><a class="home-link" href="/library/#find-task">Find a template</a><a class="home-link" href="/guides/">All setup guides →</a></div>
-        </div>
-        <div class="home-tasks">
-          <a href="/guides/muse-personality"><strong>How Meta Muse replies</strong> <span>Edit Soul.md and check that your changes stick.</span></a>
-          <a href="/guides/claude-voice-mode-voices"><strong>How Claude sounds</strong> <span>Choose a speaking voice on your phone or computer.</span></a>
-          <a href="/guides/chatgpt-personality-settings"><strong>How ChatGPT handles everyday chats</strong> <span>Save a preference you want to use again.</span></a>
-          <a href="/guides/gemini-personality"><strong>How Gemini helps with a specific task</strong> <span>Decide which instructions to reuse across conversations.</span></a>
-          <a href="/guides/grokbot-personality"><strong>How your Grok Bot talks</strong> <span>Choose a character and edit its description.</span></a>
-          <a href="/guides/muse-soul-md-templates"><strong>How Muse edits your writing</strong> <span>Try a template that keeps your voice.</span></a>
-          <a href="/guides/claude-personality"><strong>How Claude writes</strong> <span>Set the tone for everyday chats or one project.</span></a>
-          <a href="/library/roles/code-reviewer"><strong>How a coding assistant reviews your work</strong> <span>Set the scope of a review and ask for evidence.</span></a>
+      <section class="home-band home-start-band" id="start-here" aria-labelledby="start-here-h2">
+        <h2 id="start-here-h2">Start here</h2>
+        <div class="home-start">
+          <div><h3>Change how replies read</h3>
+            <a href="/tools/custom-instructions-generator">Build custom instructions</a>
+            <a href="/library/#find-task">Find a template for your task</a>
+            <a href="/guides/make-claude-more-direct">Make Claude more direct</a>
+            <a href="/guides/chatgpt-custom-instructions-examples">ChatGPT instruction examples</a>
+          </div>
+          <div><h3>Set up an agent or team</h3>
+            <a href="/library/roles/">Choose a specialist role</a>
+            <a href="/tools/claude-md-generator">Build a CLAUDE.md file</a>
+            <a href="/guides/ai-coding-agent-rules-files-matrix">Compare coding agent settings</a>
+            <a href="/guides/">All 39 setup guides</a>
+          </div>
+          <div><h3>Check the evidence</h3>
+            <a href="/models/">Compare 25 model families</a>
+            <a href="/tests/which-ai-matches-you">Quiz: which AI matches your style?</a>
+            <a href="/tools/instruction-test-bench#compare">Compare 400 real replies</a>
+            <a href="/research">Read all 34 studies</a>
+          </div>
         </div>
       </section>
 
       <section class="home-band home-study" aria-labelledby="ledger-h2">
         <div>
-          <p class="home-kicker">From the research · 540 replies</p>
+          <p class="home-kicker">The evidence · 540 replies</p>
           <h2 id="ledger-h2">Do written rules improve accuracy?</h2>
           <p>It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT started at 100% and missed one answer with the added rules.</p>
-          <a class="home-link" href="/research/does-personality-tuning-change-ai-answers">Read the study and see the data →</a>
+          <a class="home-link" href="/research/does-personality-tuning-change-ai-answers">Read the study and see the data →</a> <a class="home-link" href="/methods">How we test</a>
         </div>
         <div>
           <table>
@@ -255,25 +266,15 @@
       </section>
 
       <section class="home-band" aria-labelledby="hp2-tests-h2">
-        <h2 id="hp2-tests-h2">Explore by task</h2>
-        <div class="home-explore">
-          <div><h3>Find a starting point</h3>
-            <a href="/tests/which-ai-matches-you">Match your style to 24 AI models</a>
-            <a href="/tests/muse-soul-quiz">Create a Muse profile</a>
-            <a href="/tests/">Browse all 12 quizzes</a>
-          </div>
-          <div><h3>Set up a team</h3>
-            <a href="/library/roles/">Choose a specialist role</a>
-            <a href="/tools/claude-md-generator">Build a CLAUDE.md file</a>
-            <a href="/guides/ai-coding-agent-rules-files-matrix">Compare coding agent settings</a>
-          </div>
-          <div><h3>Understand the evidence</h3>
-            <a href="/research/ai-models-political-economic-views">Where 17 AI models stand on politics</a>
-            <a href="/research/ai-inherited-trauma-cross-model-transfer">How strict rules affected task completion</a>
-            <a href="/research/ai-trauma-detox-coaching-cures">How we tested five ways to recover</a>
-            <a href="/research">Explore all 34 studies</a>
-          </div>
-        </div>
+        <h2 id="hp2-tests-h2">Browse every section</h2>
+        <ul class="home-sections">
+          <li><a href="/guides/">Guides</a> 39 setup guides</li>
+          <li><a href="/library/">Templates</a> 68 MIT templates</li>
+          <li><a href="/models/">Models</a> 25 families</li>
+          <li><a href="/tests/">Quizzes</a> 12 quizzes</li>
+          <li><a href="/research">Research</a> 34 studies</li>
+          <li><a href="/tools/">Tools</a> 10 tools</li>
+        </ul>
       </section>
     </main>
 

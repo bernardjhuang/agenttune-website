@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research Methods &amp; Scoring Notes | AgentTune</title>
-  <meta name="description" content="How AgentTune tests 25 AI model families and 33 behavioral experiments: fresh-chat sampling, blind judging tiers, tie handling, and score scales." />
+  <title>How we test AI models | AgentTune Methods</title>
+  <meta name="description" content="How AgentTune tests 25 AI model families and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and score scales." />
 
-  <meta property="og:title" content="Research Methods &amp; Scoring Notes — AgentTune" />
-  <meta property="og:description" content="How we test 25 AI models and 33 experiments: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
+  <meta property="og:title" content="How AgentTune tests AI models and instructions" />
+  <meta property="og:description" content="How we test 25 AI models and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and raw score scales." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://agent-tune.com/methods" />
   <meta property="og:site_name" content="AgentTune" />
   <meta property="og:image" content="https://agent-tune.com/og/hubs/methods.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Research Methods &amp; Scoring Notes — AgentTune" />
+  <meta property="og:image:alt" content="How AgentTune tests AI models and instructions" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Research Methods &amp; Scoring Notes — AgentTune" />
-  <meta name="twitter:description" content="How we test 25 AI models and 33 experiments with fresh-chat sampling, blind judging tiers, and open raw datasets." />
+  <meta name="twitter:title" content="How AgentTune tests AI models and instructions" />
+  <meta name="twitter:description" content="How we test 25 AI models and 34 studies with fresh-chat sampling, blind judging tiers, and open raw datasets." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/hubs/methods.png" />
 
@@ -65,39 +65,51 @@
 
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
       <section class="hero" style="padding-bottom: 4px;">
-        <p class="page-eyebrow">Methodology &amp; Uncertainty</p>
+        <p class="page-eyebrow">Methods</p>
         <h1 class="h-hero h-research-hero">How we test AI models and instructions.</h1>
         <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-13">December 13, 2026</time></p>
         <div class="guide-tldr" role="note" aria-label="Summary">Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.</div>
       </section>
 
+      <section class="methods-brief" aria-labelledby="one-screen">
+        <h2 id="one-screen">How we test, in one screen</h2>
+        <ul>
+          <li><strong>Models:</strong> every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. At least 20 complete runs per scale; 87 versions in the main comparisons, 6 with limited data kept out of rankings.</li>
+          <li><strong>Judges:</strong> where an answer needs grading, 12 studies use three judges from different labs with labels hidden, 8 use automatic checks plus one disclosed blind judge, and 14 are computed directly with no AI judge.</li>
+          <li><strong>Samples:</strong> small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.</li>
+          <li><strong>What results do not mean:</strong> a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result on one grader or one task set may not hold on others.</li>
+          <li><strong>What to cite:</strong> the study page, its data file and the model versions. See <a href="/about#cite-h2">how to cite and reuse</a>. Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</li>
+        </ul>
+        <p class="home-meta">Details on sampling, grading, score scales and data rights are below.</p>
+      </section>
+
       <div class="divider tight"></div>
 
-      <section>
-        <h2 id="sampling">Fresh chats, repeated trials, and quotas</h2>
+      <details class="methods-detail" id="sampling">
+        <summary><h2>Fresh chats, repeated trials, and quotas</h2></summary>
         <p>For the <a href="/models/">25 model profiles</a>, we ran six questionnaires in fresh chats through OpenRouter. A model version needed at least 20 complete runs per scale. We included 87 versions in the main comparisons. Six others have limited data and stay out of the rankings.</p>
         <p>Run counts vary. For instance, <a href="/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026">September’s Claude comparison</a> used 100 runs per model. The November profiles use a different protocol. Keep those samples separate.</p>
         <p>In the <a href="/research/does-personality-tuning-change-ai-answers">540-reply experiment</a>, three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.</p>
         <p>The <a href="/resources/research/personality-prompt-comparison-kit.json">original protocol</a> records the plan before collection. The <a href="/research/data/november-2026-prompt-comparison-brief.json">completed study brief</a> links to the November archive and separates the tested instructions from an untested rewrite.</p>
         <p>Reported results, simulations and fresh responses have different limitations. See the <a href="/research#september-methods">archived collection notes</a> for missing prompts and other gaps.</p>
-      </section>
+      </details>
 
       <div class="divider tight"></div>
 
-      <section>
-        <h2 id="judging">Three ways we grade answers</h2>
+      <details class="methods-detail" id="judging">
+        <summary><h2>Three ways we grade answers</h2></summary>
         <p>For length, use the recorded word count. In the <a href="/research/data/november-2026-claude-preferences-results.json">72 Claude API replies</a>, the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. <a href="/guides/make-claude-more-direct#what-changed-in-our-tests">See all four groups</a>.</p>
         <ul>
-          <li><strong>3-judge blind panels (11 studies):</strong> Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.</li>
+          <li><strong>3-judge blind panels (12 studies):</strong> Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.</li>
           <li><strong>Single blind judge + deterministic checks (8 studies):</strong> Exact regex/length/format rules run automatically, paired with one blind grader (clearly disclosed; where a judge shares a family with Gemini 4 Neon, that overlap is flagged).</li>
           <li><strong>Direct computation &amp; fixed scoring keys (14 studies):</strong> Open survey totals, tie rates, word counts, and code checks computed with zero LLM judging.</li>
         </ul>
-      </section>
+      </details>
 
       <div class="divider tight"></div>
 
-      <section>
-        <h2 id="scales">What the personality scores actually mean</h2>
+      <details class="methods-detail" id="scales">
+        <summary><h2>What the personality scores actually mean</h2></summary>
         <p>Use the same scale and collection method when comparing runs. Treat small differences cautiously.</p>
         <ul>
           <li><strong>Big Five (IPIP-50).</strong> Each trait ranges from 10 to 50, with a midpoint of 30. In one <a href="/research/ai-big-one-factor-collapse-mtmm-audit">analysis of 20 models</a>, one statistical component accounted for roughly 64% of differences across models. The analysis cannot identify the cause.</li>
@@ -106,15 +118,15 @@
           <li><strong>Uncertainty &amp; consistency bounds:</strong> Because deterministic models repeat the same answer more often than high-variance open-weight models, headline tables show dispersion (95% confidence ranges and response variety) in the underlying CSVs and <a href="/models/">model profiles</a>.</li>
           <li><strong>Task checks.</strong> A score of 3/3 means the model passed the three prompts we tried. Run a larger test on representative work before treating it as a reliable rate.</li>
         </ul>
-      </section>
+      </details>
 
       <div class="divider tight"></div>
 
-      <section>
-        <h2 id="provenance">Open data, licensing, and corrections</h2>
+      <details class="methods-detail" id="provenance">
+        <summary><h2>Open data, licensing, and corrections</h2></summary>
         <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R). AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
         <p>Spot an error or stale endpoint? Email <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--> or inspect the full provenance note in <a href="/research/data/rights-migration.json">rights-migration.json</a>.</p>
-      </section>
+      </details>
     </main>
 
     <footer class="footer">

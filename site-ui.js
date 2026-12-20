@@ -514,6 +514,7 @@
  function loadDynamicRoutes(){
   if(dynamicRoutes)return Promise.resolve(dynamicRoutes);
   const kindLabel={lab:'Lab',role:'Role',model:'Model',research:'Study',guide:'Guide'};
+  // Built lazily on first open from /resources/catalog.json (the same list the hub filters use); CORE_ROUTES above is the offline fallback.
   return Promise.all([
    fetch('/resources/catalog.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{resources:[]}).catch(()=>({resources:[]})),
    fetch('/library/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{tunings:[]}).catch(()=>({tunings:[]}))
@@ -525,7 +526,7 @@
     let p=r.url||'';try{p=new URL(r.url,location.origin).pathname;}catch{}
     if(!p||seen.has(p))return;
     seen.add(p);
-    rows.push([kindLabel[r.kind]||'Page',r.title||r.id,p,r.id||'']);
+    rows.push([kindLabel[r.kind]||'Page',r.title||r.id,p,[r.id,r.summary,r.description].filter(Boolean).join(' ')]);
    });
    (lib.tunings||[]).forEach(t=>{
     let p=t.page||'';try{p=new URL(t.page,location.origin).pathname;}catch{}
@@ -533,9 +534,10 @@
     seen.add(p);
     rows.push(['Template',t.code+' · '+t.name+' ('+String(t.system||'').toUpperCase()+')',p,t.blurb||'']);
    });
-   dynamicRoutes=rows;
+   // An offline or failed fetch leaves the built-in list in place and is retried on the next open.
+   if(rows.length)dynamicRoutes=rows;
    return rows;
-  }).catch(()=>(dynamicRoutes=[]));
+  }).catch(()=>[]);
  }
  let dlg=null,input=null,list=null,items=[],active=0,lastFocus=null,navigated=false;
  function build(){
@@ -598,10 +600,18 @@
   if(!dlg)build();
   if(dlg.open)return;
   lastFocus=document.activeElement;input.value='';render();dlg.showModal();input.focus();list.scrollTop=0;
-  loadDynamicRoutes().then(()=>{if(dlg.open)render('catalog');});
+  loadDynamicRoutes().then(rows=>{if(dlg.open&&rows.length)render('catalog');});
   if(window.atTrack)window.atTrack('quick_jump_open');
  }
  window.ATQuickJump={open:openPalette};
+ // A link to a collapsed section (for example /methods#judging) opens it.
+ function openHashDetails(){
+  const id=decodeURIComponent((location.hash||'').slice(1));
+  const el=id&&document.getElementById(id);
+  if(el&&el.tagName==='DETAILS'&&!el.open)el.open=true;
+ }
+ openHashDetails();
+ window.addEventListener('hashchange',openHashDetails);
  document.addEventListener('click',e=>{
   const trigger=e.target&&e.target.closest?e.target.closest('[data-open-cmdk]'):null;
   if(trigger){e.preventDefault();openPalette();}
@@ -698,7 +708,7 @@
   try{
    navigator.modelContext.registerTool({
     name:'agenttune_search_catalog',
-    description:'Search AgentTune’s 25 specialist roles, 43 personality tunings, 25 model profiles, 28 AI psychology studies, and 43 setup guides.',
+    description:'Search AgentTune’s 25 specialist roles, 43 personality tunings, 25 model profiles, 34 AI psychology studies, and 39 setup guides.',
     inputSchema:{type:'object',properties:{query:{type:'string',description:'Search keyword (e.g., backend-engineer, claude-opus, sycophancy, INTJ).'}},required:['query']},
     annotations:{readOnlyHint:true},
     async execute(args){

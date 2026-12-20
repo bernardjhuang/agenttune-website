@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About AgentTune &amp; Bernard Huang | AI Psychology &amp; Tuning</title>
-  <meta name="description" content="Meet Bernard Huang, founder of AgentTune. Learn how we test 25 AI model families across 6 personality surveys, benchmark prompts, and publish open MIT rules." />
+  <title>About AgentTune and Bernard Huang | AgentTune</title>
+  <meta name="description" content="Who runs AgentTune, how it is funded, and how to cite its studies and templates. 25 model families, 34 studies, 68 MIT templates." />
 
   <meta property="og:title" content="About AgentTune &amp; Bernard Huang" />
   <meta property="og:description" content="Independent AI personality research, transparent empirical benchmarks, and free open-source custom instructions for ChatGPT, Claude, Muse, and coding agents." />
@@ -78,7 +78,11 @@
   <link rel="stylesheet" href="/styles.css" />
   <style>
     .about-body { max-width: 760px; margin: 0 auto; }
-    .about-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 18px 22px; margin: 6px 0 30px; font-size: 15.5px; line-height: 1.64; color: var(--ink); }
+    .about-summary { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border); padding: 16px 0; margin: 6px 0 30px; font-size: 15.5px; line-height: 1.64; color: var(--ink); }
+    .about-cite { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--border); padding: 14px 0 6px; margin: 0 0 30px; }
+    .about-cite h2 { margin-top: 0; font-size: 20px; }
+    .about-cite pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; margin: 0 0 14px; padding: 0; background: none; border: 0; }
+    .about-kicker { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--muted); margin: 0 0 12px; }
     .about-body h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 500; letter-spacing: -0.012em; color: var(--ink); margin: 38px 0 12px; }
     .about-body p, .about-body li { font-size: 16px; line-height: 1.68; color: var(--ink); }
     .about-body p { margin: 0 0 14px; }
@@ -118,38 +122,49 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" style="padding-bottom: 10px;">
-        <p class="page-eyebrow">About AgentTune · Open AI Psychology &amp; Preferences</p>
-        <h1 class="h-hero h-research-hero">Why we measure how AI models behave—and give away every rule block for free.</h1>
-        <p class="about-meta">Created by Bernard Huang · MIT-licensed library &amp; open datasets</p>
+        <p class="page-eyebrow">About AgentTune</p>
+        <h1 class="h-hero h-research-hero">Who runs AgentTune, and how to cite it.</h1>
+        <p class="about-kicker">Our aim: measure how AI models behave, and give away every rule block for free.</p>
       </section>
 
       <div class="about-body">
         <div class="about-summary">
-          <strong>In brief:</strong> AgentTune is an independent open-source project built by <a href="/about/bernard-huang">Bernard Huang</a>. We run reproducible personality benchmarks across 25 AI model families (93 checkpoints) and publish copy-paste custom instructions, browser scoring tools, and a stateless MCP server with zero paywalls, accounts, or tracking of your prompts.
+          <strong>Who:</strong> <a href="/about/bernard-huang">Bernard Huang</a> built AgentTune and runs it. It is independent and self-funded: no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab.
+          <strong>What:</strong> reproducible tests of 25 AI model families (93 checkpoints), 34 studies with open data, 68 MIT-licensed templates, 12 quizzes and 10 tools that run in your browser. Nothing you type is stored or tracked.
         </div>
 
-        <h2>Who builds AgentTune</h2>
-        <p>I started AgentTune because customizing how AI models talk—without triggering sycophancy, roleplay bloat, or forgotten system rules—relied almost entirely on vibes and viral prompt threads. Every claim on this site is backed by published JSON/CSV datasets and reproducible scripts so engineers, researchers, and everyday users can check the evidence for themselves.</p>
-        <p>Find the source repositories on GitHub (<a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> for templates and the Claude Code plugin, plus <a href="https://github.com/bernardjhuang/agenttune-benchmarks" target="_blank" rel="noopener">bernardjhuang/agenttune-benchmarks</a> for open psychometric CSV/JSON datasets), follow updates on <a href="https://x.com/bernardjhuang" target="_blank" rel="noopener">X (@bernardjhuang)</a>, or write to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</p>
+        <section class="about-cite" aria-labelledby="cite-h2">
+          <h2 id="cite-h2">How to cite and what you can reuse</h2>
+          <p><strong>Cite a study:</strong> use the study page address and its date, plus the data file linked from that page.</p>
+          <pre>Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug]</pre>
+          <p><strong>Cite the site:</strong> “AgentTune, agent-tune.com, accessed [date].” Say which model versions and how many replies the number came from; <a href="/methods">Methods</a> explains what each result does and does not show.</p>
+          <p><strong>Reuse:</strong> templates, scripts and original text are MIT-licensed, so copy, edit and ship them with the license notice. Survey items keep their own open licenses. Data and code: <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">agenttune</a> and <a href="https://github.com/bernardjhuang/agenttune-benchmarks" target="_blank" rel="noopener">agenttune-benchmarks</a>. Machine-readable index: <a href="/llms.txt">llms.txt</a>.</p>
+        </section>
+
+        <h2>Credentials and contact</h2>
+        <ul>
+          <li><a href="/about/bernard-huang">Bernard Huang</a>: creator and maintainer. Background, repositories and conflict-of-interest notes are on his page.</li>
+          <li>GitHub: <a href="https://github.com/bernardjhuang" target="_blank" rel="noopener">bernardjhuang</a> · X: <a href="https://x.com/bernardjhuang" target="_blank" rel="noopener">@bernardjhuang</a></li>
+          <li>Corrections and questions: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--></li>
+        </ul>
 
         <h2>How we run our experiments</h2>
         <ul>
           <li><strong>Fresh chats every time:</strong> All <a href="/models/">25 model profiles</a> and 34 studies in our <a href="/research">Research Hub</a> are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).</li>
-          <li><strong>Independent grading:</strong> Task studies use blind grading across separate AI models (11 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read <a href="/methods">How we tested</a>.</li>
+          <li><strong>Independent grading:</strong> Task studies use blind grading across separate AI models (12 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read <a href="/methods">How we test</a>.</li>
           <li><strong>Ties stay visible:</strong> When an MBTI letter would hide a near-tie on an axis (common across 16 of 25 model families), we report exact tie counts rather than silently rounding.</li>
-          <li><strong>Runs in your browser:</strong> All 12 <a href="/tests/">personality quizzes</a> and 10 <a href="/tools/">prompt tools</a> run inside your browser tab, and our free <a href="/agents">MCP endpoint</a> stores zero prompts.</li>
+          <li><strong>Runs in your browser:</strong> All 12 <a href="/tests/">quizzes</a> and 10 <a href="/tools/">tools</a> run inside your browser tab, and our free <a href="/agents">MCP endpoint</a> stores zero prompts.</li>
         </ul>
 
-        <h2>What personality templates are (and are not)</h2>
-        <p>Our 68 <a href="/library/">Library templates</a> (25 <a href="/library/roles/">specialist roles</a> and 43 personality tunings) are MIT-licensed starter rules for formatting, directness, pushback, and clarifying questions—not psychological diagnoses or guaranteed capability boosters. Short, plain-English behavioral rubrics consistently outperform vague trait adjectives in our controlled benchmarks, so we encourage users to inspect every rule and adapt it via the <a href="/tools/custom-instructions-generator">Custom Instructions Generator</a>.</p>
+        <h2>What the templates are, and are not</h2>
+        <p>Our 68 <a href="/library/">Library templates</a> (25 <a href="/library/roles/">specialist roles</a> and 43 personality tunings) are starter rules for formatting, directness, pushback and clarifying questions. They are not psychological diagnoses or guaranteed capability boosters. Short, plain-English rules did better than vague trait adjectives in our tests, so read every rule and adapt it in the <a href="/tools/custom-instructions-generator">custom instructions generator</a>.</p>
 
         <h2>Start exploring</h2>
         <ul>
-          <li><a href="/research">Research Hub (34 Studies)</a> — plain-language findings and open data.</li>
-          <li><a href="/models/">25 Model Profiles</a> — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.</li>
-          <li><a href="/guides/">39 Setup Guides</a> — copy-paste instructions and exact settings paths.</li>
-          <li><a href="/library/">Template Library (68 MIT Setups)</a> — 25 specialist roles and 43 style templates.</li>
-          <li><a href="/methods">How We Test</a> &amp; <a href="/agents">For Agents (MCP &amp; Datasets)</a>.</li>
+          <li><a href="/guides/">39 setup guides</a>: exact settings paths for each assistant.</li>
+          <li><a href="/library/">68 templates</a>: 25 specialist roles and 43 style templates.</li>
+          <li><a href="/models/">25 model profiles</a> and <a href="/research">34 studies</a>.</li>
+          <li><a href="/methods">How we test</a> and <a href="/agents">for agents (MCP and datasets)</a>.</li>
         </ul>
       </div>
     </main>

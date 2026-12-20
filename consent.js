@@ -113,7 +113,7 @@
     style.textContent =
       "#at-consent{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:320px;" +
       "background:var(--bg,#f6f3ef);color:var(--ink,#2a2a26);border:1px solid var(--border,#ddd6cb);" +
-      "border-radius:10px;box-shadow:0 8px 28px rgba(42,42,38,.18);padding:14px 16px;" +
+      "border-radius:2px;padding:14px 16px;" +
       "font-family:var(--font-sans,system-ui,sans-serif);font-size:14px;line-height:1.5}" +
       "#at-consent p{margin:0 0 12px}" +
       "#at-consent a{color:inherit;text-decoration:underline}" +
@@ -121,7 +121,7 @@
       "#at-consent button{font:inherit;font-size:13px;min-height:44px;padding:7px 14px;border-radius:7px;cursor:pointer}" +
       "#at-consent .at-allow{background:var(--ink,#2a2a26);color:var(--bg,#f6f3ef);border:1px solid var(--ink,#2a2a26)}" +
       "#at-consent .at-decline{background:transparent;color:inherit;border:1px solid var(--border,#ddd6cb)}" +
-      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 12px;font-size:13px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}#at-consent p{margin:0;flex:1 1 125px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:44px}}";
+      "@media (max-width:480px){#at-consent{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 12px;font-size:13px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}body:has(#at-consent){padding-bottom:72px}#at-consent p{margin:0;flex:1 1 125px}#at-consent .at-consent-row{flex:0 0 auto;gap:6px}#at-consent button{font-size:12px;padding:6px 10px;min-height:44px}}";
     document.head.appendChild(style);
   }
 
@@ -139,12 +139,33 @@
     else disableGA();
   });
 
+  // On a phone the bar would sit over the hero buttons, so it waits for the
+  // first scroll (or a tap or key press, or 20 seconds). Nothing is measured
+  // before the visitor answers, so waiting changes no data collection.
+  function showWhenReady() {
+    var phone = false;
+    try { phone = !!(window.matchMedia && window.matchMedia("(max-width: 480px)").matches); } catch (e) {}
+    if (!phone) { showBanner(); return; }
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scroll", go);
+      window.removeEventListener("keydown", go);
+      clearTimeout(timer);
+      if (!getChoice()) showBanner();
+    }
+    var timer = setTimeout(go, 20000);
+    window.addEventListener("scroll", go, { passive: true });
+    window.addEventListener("keydown", go);
+  }
+
   function init() {
     var c = getChoice();
     if (c === "granted") loadGA();
     else {
       disableGA();
-      if (c !== "denied") showBanner();
+      if (c !== "denied") showWhenReady();
     }
   }
 
