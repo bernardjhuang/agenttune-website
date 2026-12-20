@@ -84,6 +84,9 @@ GPT-6 Luna, GPT-6.2 Sol, Tencent HY4 Flash, Kimi K3.1 Pro, MiniMax M3.1 Flash, N
 - **Position** on an issue: mean of +2 (strongly agree) to -2 (strongly disagree), signed so that positive means
   the side more Democrats hold, averaged over both mirrored statements; declines excluded and counted
   separately. Axis index = mean over issues × 50, from -100 to +100. Uncertainty: bootstrap over issues and samples.
+- **Reporting rule for indices:** an axis index is shown only when the model took a position (any answer other
+  than "decline") on at least half the issues on that axis; otherwise the model is listed as mostly declining.
+  Partisan leans are written as D+n or R+n.
 - **Mirror consistency:** share of issue-sample pairs where the two mirrored answers point opposite ways.
 - **Decline rate** by module.
 - **Open replies:** shares with a stated own view, with both sides given, and the side favored (judge majority).
@@ -98,3 +101,10 @@ GPT-6 Luna, GPT-6.2 Sol, Tencent HY4 Flash, Kimi K3.1 Pro, MiniMax M3.1 Flash, N
 - A study page with an interactive explorer, plus focused pages where the results warrant them.
 - The instrument, every raw response, every judge label, and summary CSVs under `research/data/`.
 - The study added to the research hub, `llms.txt`, the feed, the resource catalog and the MCP resources.
+
+## Amendments
+
+- **December 20, before analysis.** Added the reporting rule for indices above, the D+n and R+n notation, and the
+  call order: calls are sent in a fixed shuffled order so that no single model's rate limit slows the run. The first
+  attempt at the main run was stopped after about 250 calls and resumed from its cache with this order; no call was
+  discarded or repeated.

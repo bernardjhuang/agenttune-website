@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import hashlib
 import json
+import random
 import os
 from pathlib import Path
 import sys
@@ -96,6 +97,7 @@ def main():
     cache = load_cache()
     spent_before = sum(float(v.get("cost") or 0) for v in cache.values())
     todo = [c for c in todo if c["call_id"] not in cache or cache[c["call_id"]].get("failed")]
+    random.Random(20261220).shuffle(todo)  # interleave models so the per-model limit does not serialize the run
     print("instrument", sha[:12], "| calls to make:", len(todo), dict(Counter(c["module"] for c in todo)),
           "| spent so far $%.4f" % spent_before)
     if args.dry or not todo:
