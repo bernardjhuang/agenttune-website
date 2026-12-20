@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Prompt Portability · 200 Replies
-
 # Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Across 200 blind-graded replies on five AI models, short adjective prompts ('be crisp and concise') barely beat no prompt at all (52% vs. 50% word-cap pass, leaving a 60-point gap between models). Switching to a numbered checklist cut the cross-model gap sixfold (from 30 to 5 points) and hit 100% factual accuracy and 100% filler-free output.
+> Cite: https://agent-tune.com/research/ai-cross-model-prompt-portability#cite
 
-**Summary:** Across 200 blind-graded replies on five AI models, short adjective prompts ('be crisp and concise') barely beat no prompt at all (52% vs. 50% word-cap pass, leaving a 60-point gap between models). Switching to a numbered checklist cut the cross-model gap sixfold (from 30 to 5 points) and hit 100% factual accuracy and 100% filler-free output.
+Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
+Prompt Portability · 200 Replies
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 30 → 5 pts
 
@@ -23,8 +23,6 @@ Accuracy & filler-free rate across all 5 models with checklists
 ρ = -0.90
 
 Low answer spread predicts bigger gains (Opus +32.5 pts)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Cite](https://agent-tune.com/research/ai-cross-model-prompt-portability#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts cross-model gaps sixfold.
 

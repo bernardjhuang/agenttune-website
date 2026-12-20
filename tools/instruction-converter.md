@@ -1,39 +1,25 @@
+# Instruction converter & merger
+
+> Answer: Move your communication rules between ChatGPT, Claude, Muse Soul.md, CLAUDE.md, AGENTS.md, and JSON APIs without overwriting existing project files.
+> MCP: `convert_instructions` formats or merges rules for a destination. Server: https://agent-tune.com/mcp
+
 Source: https://agent-tune.com/tools/instruction-converter
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction converter & merger
+Free · No signup · Browser only
 
-Free tool · Instruction converter & merger
-
-# Your instructions in the right format for the app
-
-Move your communication rules between ChatGPT, Claude, Muse Soul.md, CLAUDE.md, AGENTS.md, and JSON APIs without overwriting existing project files.
-
-Runs in your browser. Same logic for agents: MCP tool `convert_instructions`. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [How we tested](https://agent-tune.com/methods)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose a destination
 
-Instructions to reuse
-
-- State the result first.
-- Include the command you ran to verify the change.Where will you use it?
-
 Existing destination file (optional)
 
-# Repository rules
-
-Run npm test before handing off changes.Markdown only. Up to 100,000 characters. Existing content outside the AgentTune block is preserved.
+Markdown only. Up to 100,000 characters. Existing content outside the AgentTune block is preserved.
 
 Convert and preview
 
-Reset to example
+Try an example
 
-## Your converted file
-
-Paste into: **Choose where you will use it above.**
-
-Copy the text, paste it where you keep your instructions, and test it on a real task.
+## Review your output
 
 Editable output
 
@@ -41,9 +27,7 @@ Your output will appear here.
 
 Copy output
 
-Save file
-
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Download file
 
 Clear this tool’s text and history
 

@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research/grok-default-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Research](https://agent-tune.com/research) / Grok · Default personality
-
 # What does Grok sound like by default?
 
-Blunt in a critique, gracious in a refusal. Grok 4.7 changed tone with the task. Read ten API replies with no added persona, then try the same requests in your app.
+> Answer: Blunt in a critique, gracious in a refusal. Grok 4.7 changed tone with the task. Read ten API replies with no added persona, then try the same requests in your app.
+
+Source: https://agent-tune.com/research/grok-default-personality
+[Research](https://agent-tune.com/research) / Grok · Default personality
 
 Runs in your browser. OpenRouter archive · November 26, 2026.
 

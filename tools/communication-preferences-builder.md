@@ -1,42 +1,29 @@
+# Communication preferences builder
+
+> Answer: Pick how much detail, warmth, and pushback you want from your AI. Review the plain-English rules and copy them into ChatGPT, Claude, Muse, or your coding agent.
+> MCP: `build_preferences` compiles the same preference rules to Markdown (all fields optional, defaults applied). Server: https://agent-tune.com/mcp
+
 Source: https://agent-tune.com/tools/communication-preferences-builder
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Communication preferences builder
+Free · No signup · Browser only
 
-Free tool · Communication preferences builder
-
-# Your instructions, from your preferences
-
-Pick how much detail, warmth, and pushback you want from your AI. Review the plain-English rules and copy them into ChatGPT, Claude, Muse, or your coding agent.
-
-Runs in your browser. Same logic for agents: MCP tool `build_preferences`. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose your preferences
 
-How much detail?
+- **How much detail?** (choose one): Brief, with room to expand | Answer plus useful reasoning | Detailed explanations and examples (default: Brief, with room to expand)
 
-Brief, with room to expandAnswer plus useful reasoningDetailed explanations and examplesTone
+- **Tone** (choose one): Direct and plain | Warm and calm | Neutral and professional (default: Direct and plain)
 
-Direct and plainWarm and calmNeutral and professionalFormat
+- **Format** (choose one): Adapt to the task | Short paragraphs | Bullets and steps (default: Adapt to the task)
 
-Adapt to the taskShort paragraphsBullets and stepsFeedback
+- **Feedback** (choose one): Candid challenges with evidence | Gentle concerns and alternatives | Tradeoffs and a recommendation (default: Candid challenges with evidence)
 
-Candid challenges with evidenceGentle concerns and alternativesTradeoffs and a recommendationClarifying questions
-
-Ask when it changes the resultClarify the key ambiguity earlyAnything else? (optional)
-
-Include working preferences, not passwords or private account details.
-
-Where will you use it?
+- **Clarifying questions** (choose one): Ask when it changes the result | Clarify the key ambiguity early (default: Ask when it changes the result)
 
 Build my instructions
 
-## Your instructions
-
-Paste into: **Choose where you will use it above.**
-
-Copy the text, paste it where you keep your instructions, and test it on a real task.
+## Review your output
 
 Editable output
 
@@ -44,9 +31,7 @@ Your output will appear here.
 
 Copy output
 
-Save file
-
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to another app](https://agent-tune.com/tools/instruction-converter)
+Download file
 
 Clear this tool’s text and history
 

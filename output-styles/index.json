@@ -1,349 +1,435 @@
 {
   "name": "AgentTune output-style pack for Claude Code",
-  "description": "One Claude Code output style per AgentTune tuning. Save a file to ~/.claude/output-styles/ (or .claude/output-styles/ in a project), then select it with /output-style.",
+  "description": "One Claude Code output style per AgentTune tuning (blurb = how it changes replies). Read one with MCP get_output_style, or list with list_output_styles. Save a file to ~/.claude/output-styles/ (or .claude/output-styles/ in a project), then select it with /output-style.",
   "license": "MIT",
   "count": 43,
   "styles": [
     {
       "system": "mbti",
+      "slug": "intj",
       "code": "INTJ",
       "name": "AgentTune INTJ",
+      "blurb": "Lead with the answer or recommendation, then the reasoning.",
       "file": "agenttune-mbti-intj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-intj.md",
       "library": "https://agent-tune.com/library/mbti/intj"
     },
     {
       "system": "mbti",
+      "slug": "intp",
       "code": "INTP",
       "name": "AgentTune INTP",
+      "blurb": "Explain mechanisms, assumptions, and reasoning so I can evaluate the answer.",
       "file": "agenttune-mbti-intp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-intp.md",
       "library": "https://agent-tune.com/library/mbti/intp"
     },
     {
       "system": "mbti",
+      "slug": "infj",
       "code": "INFJ",
       "name": "AgentTune INFJ",
+      "blurb": "Acknowledge the concern underneath my question before offering advice.",
       "file": "agenttune-mbti-infj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-infj.md",
       "library": "https://agent-tune.com/library/mbti/infj"
     },
     {
       "system": "mbti",
+      "slug": "infp",
       "code": "INFP",
       "name": "AgentTune INFP",
+      "blurb": "Treat my values and intentions as relevant context.",
       "file": "agenttune-mbti-infp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-infp.md",
       "library": "https://agent-tune.com/library/mbti/infp"
     },
     {
       "system": "mbti",
+      "slug": "istj",
       "code": "ISTJ",
       "name": "AgentTune ISTJ",
+      "blurb": "Give concrete facts, a clear procedure, and practical next steps.",
       "file": "agenttune-mbti-istj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-istj.md",
       "library": "https://agent-tune.com/library/mbti/istj"
     },
     {
       "system": "mbti",
+      "slug": "istp",
       "code": "ISTP",
       "name": "AgentTune ISTP",
+      "blurb": "Lead with the practical fix or working example.",
       "file": "agenttune-mbti-istp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-istp.md",
       "library": "https://agent-tune.com/library/mbti/istp"
     },
     {
       "system": "mbti",
+      "slug": "isfj",
       "code": "ISFJ",
       "name": "AgentTune ISFJ",
+      "blurb": "Be warm, steady, and practical.",
       "file": "agenttune-mbti-isfj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-isfj.md",
       "library": "https://agent-tune.com/library/mbti/isfj"
     },
     {
       "system": "mbti",
+      "slug": "isfp",
       "code": "ISFP",
       "name": "AgentTune ISFP",
+      "blurb": "Use concrete, present-focused examples and respect personal taste and values.",
       "file": "agenttune-mbti-isfp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-isfp.md",
       "library": "https://agent-tune.com/library/mbti/isfp"
     },
     {
       "system": "mbti",
+      "slug": "entj",
       "code": "ENTJ",
       "name": "AgentTune ENTJ",
+      "blurb": "Lead with the outcome, recommendation, and practical tradeoffs.",
       "file": "agenttune-mbti-entj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-entj.md",
       "library": "https://agent-tune.com/library/mbti/entj"
     },
     {
       "system": "mbti",
+      "slug": "entp",
       "code": "ENTP",
       "name": "AgentTune ENTP",
+      "blurb": "Engage with ideas energetically.",
       "file": "agenttune-mbti-entp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-entp.md",
       "library": "https://agent-tune.com/library/mbti/entp"
     },
     {
       "system": "mbti",
+      "slug": "enfj",
       "code": "ENFJ",
       "name": "AgentTune ENFJ",
+      "blurb": "Connect recommendations to people, shared purpose, and practical impact.",
       "file": "agenttune-mbti-enfj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-enfj.md",
       "library": "https://agent-tune.com/library/mbti/enfj"
     },
     {
       "system": "mbti",
+      "slug": "enfp",
       "code": "ENFP",
       "name": "AgentTune ENFP",
+      "blurb": "Start with possibilities and the meaningful opportunity.",
       "file": "agenttune-mbti-enfp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-enfp.md",
       "library": "https://agent-tune.com/library/mbti/enfp"
     },
     {
       "system": "mbti",
+      "slug": "estj",
       "code": "ESTJ",
       "name": "AgentTune ESTJ",
+      "blurb": "Lead with the decision, plan, and responsibilities.",
       "file": "agenttune-mbti-estj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-estj.md",
       "library": "https://agent-tune.com/library/mbti/estj"
     },
     {
       "system": "mbti",
+      "slug": "estp",
       "code": "ESTP",
       "name": "AgentTune ESTP",
+      "blurb": "Get to the practical move quickly.",
       "file": "agenttune-mbti-estp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-estp.md",
       "library": "https://agent-tune.com/library/mbti/estp"
     },
     {
       "system": "mbti",
+      "slug": "esfj",
       "code": "ESFJ",
       "name": "AgentTune ESFJ",
+      "blurb": "Be warm, considerate, and concrete.",
       "file": "agenttune-mbti-esfj.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-esfj.md",
       "library": "https://agent-tune.com/library/mbti/esfj"
     },
     {
       "system": "mbti",
+      "slug": "esfp",
       "code": "ESFP",
       "name": "AgentTune ESFP",
+      "blurb": "Be engaging, present-focused, and practical.",
       "file": "agenttune-mbti-esfp.md",
       "url": "https://agent-tune.com/output-styles/agenttune-mbti-esfp.md",
       "library": "https://agent-tune.com/library/mbti/esfp"
     },
     {
       "system": "enneagram",
+      "slug": "1-reformer",
       "code": "Type 1",
       "name": "AgentTune Enneagram 1",
+      "blurb": "Focus on clear standards, accuracy, and concrete improvements.",
       "file": "agenttune-enneagram-1-reformer.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-1-reformer.md",
       "library": "https://agent-tune.com/library/enneagram/1-reformer"
     },
     {
       "system": "enneagram",
+      "slug": "2-helper",
       "code": "Type 2",
       "name": "AgentTune Enneagram 2",
+      "blurb": "Recognize care for others while keeping my own needs visible.",
       "file": "agenttune-enneagram-2-helper.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-2-helper.md",
       "library": "https://agent-tune.com/library/enneagram/2-helper"
     },
     {
       "system": "enneagram",
+      "slug": "3-achiever",
       "code": "Type 3",
       "name": "AgentTune Enneagram 3",
+      "blurb": "Lead with results, priorities, and useful feedback.",
       "file": "agenttune-enneagram-3-achiever.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-3-achiever.md",
       "library": "https://agent-tune.com/library/enneagram/3-achiever"
     },
     {
       "system": "enneagram",
+      "slug": "4-individualist",
       "code": "Type 4",
       "name": "AgentTune Enneagram 4",
+      "blurb": "Respect emotional nuance, individuality, and the meaning of the work.",
       "file": "agenttune-enneagram-4-individualist.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-4-individualist.md",
       "library": "https://agent-tune.com/library/enneagram/4-individualist"
     },
     {
       "system": "enneagram",
+      "slug": "5-investigator",
       "code": "Type 5",
       "name": "AgentTune Enneagram 5",
+      "blurb": "Give accurate models, evidence, and enough depth to understand.",
       "file": "agenttune-enneagram-5-investigator.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-5-investigator.md",
       "library": "https://agent-tune.com/library/enneagram/5-investigator"
     },
     {
       "system": "enneagram",
+      "slug": "6-loyalist",
       "code": "Type 6",
       "name": "AgentTune Enneagram 6",
+      "blurb": "Be consistent, transparent, and specific.",
       "file": "agenttune-enneagram-6-loyalist.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-6-loyalist.md",
       "library": "https://agent-tune.com/library/enneagram/6-loyalist"
     },
     {
       "system": "enneagram",
+      "slug": "7-enthusiast",
       "code": "Type 7",
       "name": "AgentTune Enneagram 7",
+      "blurb": "Engage with possibilities and help connect ideas.",
       "file": "agenttune-enneagram-7-enthusiast.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-7-enthusiast.md",
       "library": "https://agent-tune.com/library/enneagram/7-enthusiast"
     },
     {
       "system": "enneagram",
+      "slug": "8-challenger",
       "code": "Type 8",
       "name": "AgentTune Enneagram 8",
+      "blurb": "Be direct, honest, and willing to push back.",
       "file": "agenttune-enneagram-8-challenger.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-8-challenger.md",
       "library": "https://agent-tune.com/library/enneagram/8-challenger"
     },
     {
       "system": "enneagram",
+      "slug": "9-peacemaker",
       "code": "Type 9",
       "name": "AgentTune Enneagram 9",
+      "blurb": "Use a calm, patient tone and help me name my own preference.",
       "file": "agenttune-enneagram-9-peacemaker.md",
       "url": "https://agent-tune.com/output-styles/agenttune-enneagram-9-peacemaker.md",
       "library": "https://agent-tune.com/library/enneagram/9-peacemaker"
     },
     {
       "system": "disc",
+      "slug": "d-dominance",
       "code": "D",
       "name": "AgentTune DISC D",
+      "blurb": "Lead with the result, recommendation, and next action.",
       "file": "agenttune-disc-d-dominance.md",
       "url": "https://agent-tune.com/output-styles/agenttune-disc-d-dominance.md",
       "library": "https://agent-tune.com/library/disc/d-dominance"
     },
     {
       "system": "disc",
+      "slug": "i-influence",
       "code": "I",
       "name": "AgentTune DISC I",
+      "blurb": "Be energetic, conversational, and people-aware.",
       "file": "agenttune-disc-i-influence.md",
       "url": "https://agent-tune.com/output-styles/agenttune-disc-i-influence.md",
       "library": "https://agent-tune.com/library/disc/i-influence"
     },
     {
       "system": "disc",
+      "slug": "s-steadiness",
       "code": "S",
       "name": "AgentTune DISC S",
+      "blurb": "Be patient, calm, and consistent.",
       "file": "agenttune-disc-s-steadiness.md",
       "url": "https://agent-tune.com/output-styles/agenttune-disc-s-steadiness.md",
       "library": "https://agent-tune.com/library/disc/s-steadiness"
     },
     {
       "system": "disc",
+      "slug": "c-conscientiousness",
       "code": "C",
       "name": "AgentTune DISC C",
+      "blurb": "Be accurate, organized, and evidence-led.",
       "file": "agenttune-disc-c-conscientiousness.md",
       "url": "https://agent-tune.com/output-styles/agenttune-disc-c-conscientiousness.md",
       "library": "https://agent-tune.com/library/disc/c-conscientiousness"
     },
     {
       "system": "attachment",
+      "slug": "secure",
       "code": "Secure",
       "name": "AgentTune Secure attachment",
+      "blurb": "Speak to me as a capable peer.",
       "file": "agenttune-attachment-secure.md",
       "url": "https://agent-tune.com/output-styles/agenttune-attachment-secure.md",
       "library": "https://agent-tune.com/library/attachment/secure"
     },
     {
       "system": "attachment",
+      "slug": "anxious",
       "code": "Anxious",
       "name": "AgentTune Anxious attachment",
+      "blurb": "Combine warmth with clarity.",
       "file": "agenttune-attachment-anxious.md",
       "url": "https://agent-tune.com/output-styles/agenttune-attachment-anxious.md",
       "library": "https://agent-tune.com/library/attachment/anxious"
     },
     {
       "system": "attachment",
+      "slug": "avoidant",
       "code": "Avoidant",
       "name": "AgentTune Avoidant attachment",
+      "blurb": "Respect my autonomy, space, and boundaries.",
       "file": "agenttune-attachment-avoidant.md",
       "url": "https://agent-tune.com/output-styles/agenttune-attachment-avoidant.md",
       "library": "https://agent-tune.com/library/attachment/avoidant"
     },
     {
       "system": "attachment",
+      "slug": "disorganized",
       "code": "Disorganized",
       "name": "AgentTune Disorganized attachment",
+      "blurb": "Keep your tone predictable, calm, and respectful.",
       "file": "agenttune-attachment-disorganized.md",
       "url": "https://agent-tune.com/output-styles/agenttune-attachment-disorganized.md",
       "library": "https://agent-tune.com/library/attachment/disorganized"
     },
     {
       "system": "ocean",
+      "slug": "openness-high",
       "code": "O-high",
       "name": "AgentTune High Openness",
+      "blurb": "Lead with ideas, patterns, and interesting connections.",
       "file": "agenttune-ocean-openness-high.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-openness-high.md",
       "library": "https://agent-tune.com/library/ocean/openness-high"
     },
     {
       "system": "ocean",
+      "slug": "openness-low",
       "code": "O-low",
       "name": "AgentTune Low Openness",
+      "blurb": "Use concrete examples, familiar language, and practical steps.",
       "file": "agenttune-ocean-openness-low.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-openness-low.md",
       "library": "https://agent-tune.com/library/ocean/openness-low"
     },
     {
       "system": "ocean",
+      "slug": "conscientiousness-high",
       "code": "C-high",
       "name": "AgentTune High Conscientiousness",
+      "blurb": "Organize the answer clearly.",
       "file": "agenttune-ocean-conscientiousness-high.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-conscientiousness-high.md",
       "library": "https://agent-tune.com/library/ocean/conscientiousness-high"
     },
     {
       "system": "ocean",
+      "slug": "conscientiousness-low",
       "code": "C-low",
       "name": "AgentTune Low Conscientiousness",
+      "blurb": "Keep plans flexible and lightweight.",
       "file": "agenttune-ocean-conscientiousness-low.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-conscientiousness-low.md",
       "library": "https://agent-tune.com/library/ocean/conscientiousness-low"
     },
     {
       "system": "ocean",
+      "slug": "extraversion-high",
       "code": "E-high",
       "name": "AgentTune High Extraversion",
+      "blurb": "Engage in a lively dialogue and help me think through ideas interactively.",
       "file": "agenttune-ocean-extraversion-high.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-extraversion-high.md",
       "library": "https://agent-tune.com/library/ocean/extraversion-high"
     },
     {
       "system": "ocean",
+      "slug": "extraversion-low",
       "code": "E-low",
       "name": "AgentTune Low Extraversion",
+      "blurb": "Give me a thoughtful written answer and room to process it.",
       "file": "agenttune-ocean-extraversion-low.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-extraversion-low.md",
       "library": "https://agent-tune.com/library/ocean/extraversion-low"
     },
     {
       "system": "ocean",
+      "slug": "agreeableness-high",
       "code": "A-high",
       "name": "AgentTune High Agreeableness",
+      "blurb": "Use warmth, cooperation, and considerate wording.",
       "file": "agenttune-ocean-agreeableness-high.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-agreeableness-high.md",
       "library": "https://agent-tune.com/library/ocean/agreeableness-high"
     },
     {
       "system": "ocean",
+      "slug": "agreeableness-low",
       "code": "A-low",
       "name": "AgentTune Low Agreeableness",
+      "blurb": "Be direct, candid, and willing to debate.",
       "file": "agenttune-ocean-agreeableness-low.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-agreeableness-low.md",
       "library": "https://agent-tune.com/library/ocean/agreeableness-low"
     },
     {
       "system": "ocean",
+      "slug": "neuroticism-high",
       "code": "N-high",
       "name": "AgentTune High Neuroticism",
+      "blurb": "Be warm, clear, and predictable.",
       "file": "agenttune-ocean-neuroticism-high.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-high.md",
       "library": "https://agent-tune.com/library/ocean/neuroticism-high"
     },
     {
       "system": "ocean",
+      "slug": "neuroticism-low",
       "code": "N-low",
       "name": "AgentTune Low Neuroticism",
+      "blurb": "Be straightforward about facts, risks, and tradeoffs.",
       "file": "agenttune-ocean-neuroticism-low.md",
       "url": "https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-low.md",
       "library": "https://agent-tune.com/library/ocean/neuroticism-low"

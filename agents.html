@@ -61,9 +61,33 @@
       <section class="hero">
         <p class="page-eyebrow">AgentTune for AI agents</p>
         <h1 class="h-hero h-research-hero">Find a guide, template or dataset.</h1>
-        <p class="lede">Start with the <a href="/resources/catalog.json">resource catalog (JSON)</a>. Each entry lists a resource type, canonical URL, Markdown URL, revision and evidence status.</p>
-        <p><a href="#markdown">Choose a format</a> · <a href="#mcp">Connect via MCP</a> · <a href="#catalogs">Get the datasets</a></p>
+        <p class="lede">Most questions take one or two calls. Use the table below, or ask the MCP <code>find</code> tool in plain words. The <a href="/resources/catalog.json">resource catalog (JSON)</a> gives every page a one-line summary, canonical URL and Markdown URL.</p>
+        <p><a href="#quick-start">Quick start</a> · <a href="#markdown">Choose a format</a> · <a href="#mcp">Connect via MCP</a> · <a href="#catalogs">Get the datasets</a></p>
       </section>
+
+      <section>
+        <h2 id="quick-start">Ask, then fetch</h2>
+        <p>MCP needs no key: <code>https://agent-tune.com/mcp</code>. Without MCP, fetch the URL in the right column.</p>
+        <div class="guide-table-wrap" role="region" aria-label="Questions and the call that answers them" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">If you need</th><th scope="col">MCP call</th><th scope="col">Without MCP</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">The finding on a topic, with numbers</th><td><code>get_study {query}</code></td><td><a href="/research/findings.md">/research/findings.md</a> (one row per study)</td></tr>
+              <tr><th scope="row">A study to cite, with its data</th><td><code>get_study {id}</code></td><td>Study page <code>#cite</code> and <a href="/research/data/november-2026-agent-research-briefs.json">briefs JSON</a></td></tr>
+              <tr><th scope="row">Tune ChatGPT, Claude, Gemini or Muse</th><td><code>build_preferences</code> (all fields optional), then <code>convert_instructions</code></td><td><a href="/guides/chatgpt-personality-settings.md">ChatGPT</a> · <a href="/guides/claude-personality.md">Claude</a> · <a href="/guides/gemini-personality.md">Gemini</a> · <a href="/guides/muse-personality.md">Muse</a></td></tr>
+              <tr><th scope="row">A Claude Code output style</th><td><code>list_output_styles {query}</code>, then <code>get_output_style</code></td><td><a href="/output-styles/index.json">/output-styles/index.json</a> (a blurb for each)</td></tr>
+              <tr><th scope="row">A role prompt or CLAUDE.md for a job</th><td><code>get_role {slug, format}</code></td><td><a href="/library/roles/index.json">/library/roles/index.json</a></td></tr>
+              <tr><th scope="row">How models differ</th><td><code>compare_models</code>, <code>get_model_profile</code></td><td><a href="/research/data/model-profiles/index.json">Profile index (JSON)</a></td></tr>
+              <tr><th scope="row">Rules for a goal</th><td><code>recommend_rules {goal}</code></td><td><a href="/research.md">/research.md</a></td></tr>
+              <tr><th scope="row">Quiz items and scoring</th><td><code>get_test_spec {test}</code></td><td><a href="/tests/index.md">/tests/index.md</a></td></tr>
+              <tr><th scope="row">Anything else</th><td><code>find {intent}</code>, <code>list_resources {query}</code></td><td><a href="/resources/catalog.json">Catalog</a> · <a href="/llms.txt">llms.txt</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><code>get_resource {id, section}</code> reads a page: <code>summary</code> is about 1 KB, <code>data</code> adds tables and rules, <code>full</code> returns the whole page once.</p>
+      </section>
+
+      <div class="divider tight"></div>
 
       <section>
         <h2 id="markdown">Read a page as Markdown</h2>
@@ -76,7 +100,7 @@
               <tr><th scope="row">Guides and directories</th><td>Page text, links and tables</td><td><a href="/guides/muse-personality.md">Muse setup</a></td></tr>
               <tr><th scope="row">Templates</th><td>YAML front matter followed by editable rules</td><td><a href="/library/roles/code-reviewer.md">Code reviewer</a></td></tr>
               <tr><th scope="row">Model profiles</th><td>Scores and a fenced YAML block with the model version and data URL</td><td><a href="/models/claude-opus.md">Claude Opus</a></td></tr>
-              <tr><th scope="row">Interactive pages</th><td>For the 10 entries with <code>kind=lab</code>, check <code>scope</code> and <code>sources</code>. Reader tests provide instructions. Only archived data or recorded observations support measured results.</td><td><a href="/tools/ai-word-limit-test.md">Word limits</a></td></tr>
+              <tr><th scope="row">Interactive pages</th><td>For the <span data-agent-count="labs">11</span> entries with <code>kind=lab</code>, check <code>scope</code> and <code>sources</code>. Reader tests provide instructions. Only archived data or recorded observations support measured results.</td><td><a href="/tools/ai-word-limit-test.md">Word limits</a></td></tr>
               <tr><th scope="row">Studies</th><td>Article text and sources. Studies with a JSON brief also include fenced YAML.</td><td><a href="/research/ai-inherited-trauma-cross-model-transfer.md">Rule count experiment</a></td></tr>
             </tbody>
           </table>
@@ -90,7 +114,7 @@
 
       <section>
         <h2 id="mcp">Connect via MCP</h2>
-        <p>The <a href="/.well-known/mcp/server-card.json">MCP server</a> accepts Streamable HTTP at <code>https://agent-tune.com/mcp</code> without an API key. Its <span data-agent-count="tools">15</span> read-only tools can retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.</p>
+        <p>The <a href="/.well-known/mcp/server-card.json">MCP server</a> accepts Streamable HTTP at <code>https://agent-tune.com/mcp</code> without an API key. Its <span data-agent-count="tools">19</span> read-only tools can find a study, read a page by section, retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.</p>
         <pre class="guide-snippet" data-guide-kind="command">claude mcp add --transport http agenttune https://agent-tune.com/mcp</pre>
         <p><strong>What leaves your device?</strong> The <a href="/tools/instruction-checker">browser checker</a> processes text locally. When your client calls a hosted MCP tool, it sends the tool arguments to AgentTune for processing. Remove sensitive details before sending text. See <a href="/privacy">how data is handled</a>.</p>
         <p>Treat prompts as examples. Ask the user before applying a template and show the exact changes first. Follow the <a href="/resources/install-protocol.md">installation and undo steps</a> for existing files.</p>

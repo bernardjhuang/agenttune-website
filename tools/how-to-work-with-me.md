@@ -1,16 +1,13 @@
+# How to work with me card
+
+> Answer: Build a short “How to work with me” guide for teammates and AI assistants. Describe how you like to communicate, get feedback, and make decisions—no personality quiz required.
+> MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
+
 Source: https://agent-tune.com/tools/how-to-work-with-me
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / How to work with me card
+Free · No signup · Browser only
 
-Free tool · How to work with me card
-
-# Your “How to work with me” card
-
-Build a short “How to work with me” guide for teammates and AI assistants. Describe how you like to communicate, get feedback, and make decisions—no personality quiz required.
-
-Runs in your browser. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Write your working guide
 
@@ -18,27 +15,23 @@ Name or label (optional)
 
 Communication
 
-Start with the recommendation, then the context. Short messages are fine.For example: start with the recommendation, then context.
+For example: start with the recommendation, then context.
 
 Feedback
 
-Tell me directly and early. Bring one example.How should someone raise a concern or disagree?
+How should someone raise a concern or disagree?
 
 Decisions
 
-Two options, the cost of each and a deadline.What information helps you choose?
+What information helps you choose?
 
 When I am stuck
 
-Ask what I have tried, then suggest one next step.What kind of help is useful?
+What kind of help is useful?
 
 Build my card
 
-## Your card
-
-Paste into: **Your team README or an AI’s instructions**
-
-Copy the Markdown. Share only what you want others to read.
+## Review your output
 
 Editable output
 
@@ -46,9 +39,7 @@ Your output will appear here.
 
 Copy output
 
-Save file
-
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Download file
 
 ## Card preview and optional sharing
 

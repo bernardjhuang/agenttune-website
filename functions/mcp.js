@@ -2,7 +2,7 @@
  *
  * A stateless Model Context Protocol server (streamable-HTTP transport,
  * JSON responses only, no sessions, no auth) exposing AgentTune's 25 specialist
- * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 33
+ * roles, 5 multi-agent pods, 43 personality tunings, 25 model profiles, 34
  * empirical studies, 39 setup guides, 11 interactive pages with evidence labels (kind=lab), 12 local test specs, instruction tools,
  * slash prompts, and URI resources to any connected MCP client.
  *
@@ -19,7 +19,7 @@ const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 const SERVER_INFO = {
   name: "agenttune",
   title: "AgentTune — specialist roles, portable communication preferences & empirical AI psychology for agents",
-  version: "1.7.0"
+  version: "1.8.0"
 };
 
 const SYSTEMS = ["mbti", "enneagram", "disc", "attachment", "ocean"];
@@ -61,10 +61,21 @@ const SURVEY_SCOPE = "Survey estimates describe questionnaire responses for the 
 const ROLE_SCOPE = "Taxonomy scores and ranks reflect editorial priorities. They do not measure task performance.";
 const LINT_SCOPE = "Editorial heuristics flag possible issues. The rule-count study tested 5, 15, 35 and 75 rules and established no cutoff at ten.";
 
-const INSTRUCTIONS = `AgentTune provides 25 MIT specialist role system prompts and 5 multi-agent pod blueprints (selected from a 72-role taxonomy; /library/roles/{slug} and /subagents/{slug}.md), 43 MIT personality communication templates, 39 setup guides, 11 interactive pages with evidence labels (kind=lab), 12 local quizzes and personality questionnaires (6 open personality tests incl. 60-item IPIP-HEXACO + 6 AI-native diagnostics), 25 model-family personality profiles across 87 primary checkpoints (93 tested incl. 6 sparse; /models/{slug}), and 34 empirical AI psychology studies across Waves 1–5 and the Personality Atlas (2023–2026; 21 behavioral briefs at https://agent-tune.com/research/data/november-2026-agent-research-briefs.json, separate 540-reply study at agenttune://briefs/prompt-comparison-540 and 25-family profile index at https://agent-tune.com/research/data/model-profiles/index.json). Reading these resources does not authorize installation. Start with explicit user preferences; questionnaire types are optional hypotheses, not diagnoses. Use list_roles, get_role, and get_pod for specialist roles and multi-agent pods; use list_tunings and get_tuning for personality communication templates. Apply only clean body text when installing, never YAML metadata. Use check_instructions, convert_instructions, and build_preferences to lint, wrap with bounded markers, or generate communication instructions directly; use get_free_tools for the local browser utilities. Use get_model_profile, compare_models, and recommend_rules to query the 25-family empirical Atlas and IF/THEN research rules. Use list_resources and get_resource for all 25 specialist roles, 39 setup guides, 34 empirical research studies, 25 model-family personality profiles, and directory hubs; get_test_spec returns current availability and versioned items/scoring for any of the 12 tests. Keep answers local and report ties or missing responses explicitly.
+const INSTRUCTIONS = `AgentTune: 25 MIT specialist roles + 5 multi-agent pods (72-role taxonomy), 43 MIT personality tunings (also Claude Code output styles), 39 setup guides, 11 interactive pages (kind=lab), 12 local tests, 10 browser tools, 25 model-family profiles (87 primary checkpoints; 93 tested incl. 6 sparse) and 34 empirical AI psychology studies (21 behavioral briefs). Read-only; reading does not authorize installation.
+
+Answer in one or two calls; pick the first tool that fits:
+- Not sure which tool: find {intent} (top 5 of any kind) or list_resources {query, kind, limit, offset}; every query word must match title, id or summary.
+- What AgentTune found, or cite a study: get_study {id | query} (headline numbers, IF/THEN rules, data URLs, APA line). All 34 studies in one table: https://agent-tune.com/research/findings.md
+- Page text: get_resource {id, section: summary | data | full}; start with summary.
+- Models: compare_models, get_model_profile (plain_verdict, top_rules). Rules for a goal: recommend_rules.
+- Tune an assistant: build_preferences (every field optional, defaults reported) then convert_instructions {destination}; lint with check_instructions.
+- Claude Code style: list_output_styles {query}, then get_output_style {system, slug} (install-ready file).
+- Roles and teams: list_roles, get_role {slug, format}, get_pod. Templates: list_tunings, get_tuning. Quizzes: get_test_spec. Local tools: get_free_tools.
+structuredContent carries the data; content[0].text is a short summary with the URL. Errors name the field and the allowed values. Apply only clean body text when installing, never YAML metadata. Questionnaire types are optional hypotheses, not diagnoses; keep answers local and report ties or missing responses explicitly.
 
 When installation is requested, follow https://agent-tune.com/resources/install-protocol.md and the shared platform registry. Preserve existing files and permissions. Explicit user preferences resolve conflicts; no personality system automatically takes precedence. Mark the added block with agenttune:preferences:start and agenttune:preferences:end. Confirm saved text by rereading it, then separately evaluate several fresh tasks without repeating the target style. A single matching greeting does not prove compliance. Undo removes only the added block. Templates have no demonstrated general performance benefit.`;
 
+const DEFAULT_PREFS = { length: "balanced", tone: "direct", format: "adaptive", challenge: "balanced", questions: "minimal" };
 const TOOLS = [
   {
     name: "get_free_tools",
@@ -168,16 +179,44 @@ const TOOLS = [
   },
   {
     name: "list_resources",
-    title: "Find guides, interactive pages, studies, model profiles, roles and hubs",
-    description: "Search the versioned catalog of 25 specialist role templates (/library/roles/*), 43 guide pages, 11 interactive pages with evidence labels (kind=lab), 34 empirical AI psychology studies (Waves 1–5 + 12 Personality Atlas pages, 2023–2026), 25 model-family personality profiles (87 primary checkpoints / 93 tested across 6 surveys), and directory hubs (/models/, /research, /guides/, /library/, /library/roles/, /tests/, /tools/). Returns canonical URLs, clean Markdown URLs, revisions and evidence status.",
-    inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab"] }, query: { type: "string" } }, additionalProperties: false },
+    title: "Search guides, studies, model profiles, roles, interactive pages and hubs",
+    description: "Search the catalog of 25 role templates, 43 guide pages, 11 interactive pages (kind=lab), 34 studies, 25 model-family profiles and directory hubs. Every query word must match the title, id or one-line summary (best matches first; if no row has every word, rows with some words are returned and match=\"any\"). Compact rows: id, kind, title, summary, url, markdown. Default limit 20; page with offset.",
+    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match, e.g. \"instruction budget\" or \"claude code style\"." }, kind: { type: "string", enum: ["guide", "research", "model", "role", "hub", "lab"], description: "Optional kind filter." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 20, description: "Rows per page (default 20)." }, offset: { type: "integer", minimum: 0, default: 0, description: "Rows to skip (default 0)." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_resource",
-    title: "Read a guide, interactive page, study, model profile, role page or hub",
-    description: "Retrieve one page-specific Markdown resource (specialist role page, guide, interactive page, empirical study including Personality Atlas surveys and Wave 1–5 YAML Agent Decision Contracts, model-family profile, or hub index) by the exact ID from list_resources; includes provenance and evidence status.",
-    inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"], additionalProperties: false },
+    title: "Read a guide, study, model profile, role page, interactive page or hub",
+    description: "Retrieve one page as Markdown by the id from list_resources or find. section=summary returns the answer line, data links and section list (about 1 KB); section=data adds tables, the What-this-means bullets and any YAML decision contract; section=full (default) returns the whole page in structuredContent.body. content[0].text is always a short summary with the URL.",
+    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Catalog id (or its page URL). Unknown ids return the 5 nearest." }, section: { type: "string", enum: ["summary", "data", "full"], default: "full", description: "How much of the page to return (default full; try summary first)." } }, required: ["id"], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_study",
+    title: "Get a study's headline numbers, IF/THEN rules, data URLs and citation",
+    description: "One call for \"what did AgentTune find on X\" and \"cite the study with data\". Pass id (study slug or brief id) or query (words, e.g. \"instruction budget\", \"sycophancy\", \"lean left\"). Returns headline, key findings, IF/THEN rules (when a research brief exists), sample size, models, raw JSON/CSV URLs and an APA citation. All 34 studies in one table: /research/findings.md.",
+    inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Study slug (ai-instruction-budget-cliff-lost-in-the-middle) or brief id (instruction_budget_cliff)." }, query: { type: "string", maxLength: 200, description: "Words to match across study titles, ids, summaries and headlines." } }, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "list_output_styles",
+    title: "List Claude Code output styles (one per personality tuning)",
+    description: "Search the 43 AgentTune Claude Code output styles by words (e.g. \"direct skeptical\", \"warm\", \"intj\"); each row has system, slug, name and a one-line blurb. Follow with get_output_style for the install-ready file.",
+    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 200, description: "Words to match across name, code, system and blurb." }, system: { type: "string", enum: SYSTEMS, description: "Optional personality system filter." }, limit: { type: "integer", minimum: 1, maximum: 50, default: 10, description: "Rows to return (default 10)." } }, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_output_style",
+    title: "Get an install-ready Claude Code output style file",
+    description: "Return one output-style file (front-matter plus rules) ready to save as ~/.claude/output-styles/<file>.md, then pick it with /output-style. The file text is in content[0].text; structuredContent holds the path, URL and metadata. Unknown system/slug returns the 5 nearest.",
+    inputSchema: { type: "object", properties: { system: { type: "string", enum: SYSTEMS, description: "Personality system." }, slug: { type: "string", maxLength: 80, description: "Style slug from list_output_styles (e.g. intj, 8-challenger, d-dominance, agreeableness-low)." } }, required: ["system", "slug"], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "find",
+    title: "Route a plain-language need to the right resource or tool",
+    description: "Describe what you need (\"tune ChatGPT to be concise\", \"which models lean left\", \"CLAUDE.md for a backend role\") and get the top 5 matches across guides, studies, models, roles, tunings, output styles and hubs, each with the exact next tool call. Cheaper than browsing lists.",
+    inputSchema: { type: "object", properties: { intent: { type: "string", minLength: 2, maxLength: 300, description: "What you want to do or know." } }, required: ["intent"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
@@ -197,14 +236,14 @@ const TOOLS = [
   {
     name: "build_preferences",
     title: "Build structured communication preferences Markdown",
-    description: "Compile explicit user preferences (length, tone, format, pushback style, clarifying questions, optional context) into clean Markdown and optionally format/merge for a target destination.",
-    inputSchema: { type: "object", properties: { length: { type: "string", enum: Object.keys(core.choices.length) }, tone: { type: "string", enum: Object.keys(core.choices.tone) }, format: { type: "string", enum: Object.keys(core.choices.format) }, challenge: { type: "string", enum: Object.keys(core.choices.challenge) }, questions: { type: "string", enum: Object.keys(core.choices.questions) }, context: { type: "string", maxLength: 2000, description: "Optional domain, stack, or role context." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." }, existing: { type: "string", maxLength: 100000, description: "Optional existing file contents for bounded merge." } }, required: ["length", "tone", "format", "challenge", "questions"], additionalProperties: false },
+    description: "Compile communication preferences (length, tone, format, challenge, questions, optional context) into clean Markdown and optionally format/merge for a destination. Every field is optional: omitted fields use the defaults shown in the schema and are reported in defaults_applied. Example: {length:\"concise\", destination:\"chatgpt\"}.",
+    inputSchema: { type: "object", properties: { length: { type: "string", enum: Object.keys(core.choices.length), default: DEFAULT_PREFS.length, description: "Reply length." }, tone: { type: "string", enum: Object.keys(core.choices.tone), default: DEFAULT_PREFS.tone, description: "Reply tone." }, format: { type: "string", enum: Object.keys(core.choices.format), default: DEFAULT_PREFS.format, description: "Reply format." }, challenge: { type: "string", enum: Object.keys(core.choices.challenge), default: DEFAULT_PREFS.challenge, description: "How to handle weak assumptions." }, questions: { type: "string", enum: Object.keys(core.choices.questions), default: DEFAULT_PREFS.questions, description: "When to ask clarifying questions." }, context: { type: "string", maxLength: 2000, description: "Optional domain, stack, or role context." }, destination: { type: "string", enum: DESTINATION_IDS, description: "Optional destination format (defaults to plain Markdown)." }, existing: { type: "string", maxLength: 100000, description: "Optional existing file contents for bounded merge." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "get_model_profile",
     title: "Get empirical personality profile for a model family",
-    description: "Retrieve empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families.",
+    description: "Retrieve plain_verdict and top_rules (when published) plus empirical fresh-chat survey scores (Big Five 10–50 sums, IPIP-HEXACO 1–5 means, MBTI, Enneagram, DISC, Attachment), Shannon entropy consistency, and Track B behavioral checks for any of the 25 tested AI model families.",
     inputSchema: { type: "object", properties: { model: { type: "string", maxLength: 100, description: "Model family slug or name (e.g., claude-opus, gpt-sol, gemini-pro, deepseek-pro, llama)." }, checkpoint: { type: "string", maxLength: 120, description: "Optional specific checkpoint ID within the family (defaults to latest active checkpoint)." } }, required: ["model"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -301,12 +340,16 @@ const schemas = {
   list_tunings: { count: { type: "integer" }, license: { type: "string" }, next_step: { type: "string" }, tunings: { type: "array", items: { type: "object", properties: { system: { type: "string" }, slug: { type: "string" }, code: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, canonical_url: { type: "string" }, body_url: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } }, required: ["system", "slug", "canonical_url", "body_url", "revision", "evidence_status"] } } },
   get_tuning: { system: { type: "string" }, slug: { type: "string" }, canonical_url: { type: "string" }, body_url: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" }, body: { type: "string" }, metadata_markdown: { type: "string" }, install_protocol: { type: "string" } },
   get_test_spec: { status: { type: "string" }, available: { type: "boolean" }, instrument_id: { type: ["string", "null"] }, instrument_version: { type: ["string", "null"] }, test: { type: "string" }, canonical_url: { type: "string" }, markdown_url: { type: "string" }, body: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } },
-  list_resources: { version: { type: "string" }, resources: { type: "array", items: { type: "object", properties: { id: { type: "string" }, kind: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" } }, required: ["id", "kind", "url", "markdown", "revision", "evidence_status"] } } },
-  get_resource: { id: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" }, body: { type: "string" } },
+  list_resources: { version: { type: "string" }, total: { type: "integer" }, offset: { type: "integer" }, limit: { type: "integer" }, count: { type: "integer" }, next_offset: { type: ["number", "null"] }, match: { type: "string" }, resources: { type: "array", items: { type: "object", properties: { id: { type: "string" }, kind: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, markdown: { type: "string" } }, required: ["id", "kind", "url", "markdown"] } } },
+  get_resource: { id: { type: "string" }, kind: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, markdown: { type: "string" }, revision: { type: "string" }, evidence_status: { type: "string" }, section: { type: "string" }, chars: { type: "integer" }, total_chars: { type: "integer" }, sections: { type: "array", items: { type: "string" } }, dataset: { type: "object" }, cite: { type: "string" }, body: { type: "string" } },
+  get_study: { id: { type: "string" }, brief_id: { type: ["string", "null"] }, title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, summary: { type: "string" }, headline: { type: "string" }, key_findings: { type: "array", items: { type: "object" } }, if_then_rules: { type: "array", items: { type: "string" } }, sample_size: { type: ["number", "null"] }, models: { type: "array", items: { type: "string" } }, data_urls: { type: "object" }, citation: { type: "string" }, updated: { type: "string" }, evidence_status: { type: "string" }, other_matches: { type: "array", items: { type: "object" } } },
+  list_output_styles: { count: { type: "integer" }, total: { type: "integer" }, install_dir: { type: "string" }, styles: { type: "array", items: { type: "object", properties: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, url: { type: "string" } }, required: ["system", "slug", "name", "url"] } } },
+  get_output_style: { system: { type: "string" }, slug: { type: "string" }, name: { type: "string" }, blurb: { type: "string" }, filename: { type: "string" }, install_path: { type: "string" }, project_path: { type: "string" }, url: { type: "string" }, library_url: { type: "string" }, chars: { type: "integer" }, text_in: { type: "string" } },
+  find: { intent: { type: "string" }, count: { type: "integer" }, results: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, url: { type: "string" }, next: { type: "object" } }, required: ["kind", "id", "title", "next"] } }, tool_hints: { type: "array", items: { type: "object" } } },
   check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
   convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" } },
-  build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" } },
-  get_model_profile: { evidence_scope: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] } },
+  build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" } },
+  get_model_profile: { evidence_scope: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["string", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
   compare_models: {
     evidence_scope: { type: "string" },
     count: { type: "integer" },
@@ -343,31 +386,299 @@ const schemas = {
   },
   recommend_rules: { evidence_scope: { type: "string" }, goal: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, rules: { type: "array", items: { type: "string" } }, output: { type: "string" }, if_then_rules: { type: "array", items: { type: "string" } }, studies: { type: "array", items: { type: "object", properties: { study_id: { type: "string" }, title: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" } }, required: ["study_id", "title", "url"] } } }
 };
+// Keys here may be absent from a result; every other declared key is required.
+const OPTIONAL_OUTPUTS = {
+  list_resources: ["match", "next_offset"],
+  get_resource: ["sections", "dataset", "cite", "kind", "title", "summary", "revision", "evidence_status", "total_chars"],
+  get_study: ["other_matches", "brief_id", "sample_size", "models", "updated", "evidence_status"],
+  get_output_style: ["blurb"],
+  find: ["tool_hints"],
+  build_preferences: ["defaults_applied"],
+  get_model_profile: ["plain_verdict", "top_rules"]
+};
 for (const tool of TOOLS.filter((t) => schemas[t.name])) {
-  tool.outputSchema = { type: "object", properties: schemas[tool.name], required: Object.keys(schemas[tool.name]) };
+  const optional = OPTIONAL_OUTPUTS[tool.name] || [];
+  tool.outputSchema = { type: "object", properties: schemas[tool.name], required: Object.keys(schemas[tool.name]).filter((k) => !optional.includes(k)) };
 }
 
 function structured(data, text) {
-  return { content: [{ type: "text", text: text || JSON.stringify(data, null, 2) }], structuredContent: data };
+  return { content: [{ type: "text", text: text || JSON.stringify(data) }], structuredContent: data };
 }
+
+/* ---------- search, ranking and nearest-id helpers ---------- */
+
+const STOP = new Set(["the", "a", "an", "of", "for", "to", "and", "or", "in", "on", "with", "my", "me", "how", "what", "does", "do", "did", "is", "are", "about", "by", "that", "this", "it", "i", "find", "show", "give", "tell", "which", "who", "can", "make", "get", "want", "need", "please", "from", "at", "as", "be", "when"]);
+// Query word -> extra words that mean the same thing in AgentTune's pages.
+const SYNONYMS = {
+  skeptical: ["candid", "pushback", "debate", "challenger", "blunt", "evidence"],
+  skeptic: ["candid", "pushback", "debate", "challenger", "evidence"],
+  blunt: ["direct", "candid"],
+  terse: ["brief", "concise"],
+  concise: ["brief", "short", "shorter"],
+  left: ["democratic", "political", "liberal"],
+  right: ["republican", "political", "conservative"],
+  liberal: ["democratic", "political"],
+  conservative: ["republican", "political"],
+  politics: ["political"],
+  flattery: ["sycophancy", "sycophantic"],
+  sycophantic: ["sycophancy"],
+  yes: ["sycophancy"],
+  agreeable: ["sycophancy", "agreeableness"],
+  memory: ["claude.md", "memory.md"],
+  style: ["tone", "voice"],
+  compare: ["comparison", "versus", "vs"]
+};
+const stem = (w) => (w.length > 3 && w.endsWith("ies") ? w.slice(0, -3) + "y" : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+function queryTokens(query) {
+  const words = String(query || "").toLowerCase().split(/[^a-z0-9.]+/).filter((w) => w.length > 1 && !STOP.has(w));
+  return words.map((w) => [...new Set([stem(w), w, ...(SYNONYMS[w] || []).map(stem)])]);
+}
+// fields: [[lowercase text, weight], ...]. Every query word must hit some field; else any-word hits.
+function rankRows(rows, query, fieldsOf) {
+  const toks = queryTokens(query);
+  if (!toks.length) return { rows: rows.slice(), match: "all" };
+  const phrase = String(query).toLowerCase().trim();
+  const scored = rows.map((row, i) => {
+    const fields = fieldsOf(row);
+    let score = 0, hits = 0;
+    for (const alts of toks) {
+      let best = 0;
+      for (const alt of alts) for (const [text, weight] of fields) if (text.includes(alt)) best = Math.max(best, weight);
+      if (best) { hits++; score += best; }
+    }
+    if (hits && fields.some(([text, weight]) => weight >= 2 && text.includes(phrase))) score += 2;
+    return { row, score, hits, i };
+  });
+  const order = (x, y) => y.score - x.score || x.i - y.i;
+  const all = scored.filter((x) => x.hits === toks.length).sort(order);
+  if (all.length) return { rows: all.map((x) => x.row), match: "all" };
+  return { rows: scored.filter((x) => x.hits > 0).sort(order).map((x) => x.row), match: "any" };
+}
+function dice(a, b) {
+  const grams = (t) => { const g = new Map(); for (let i = 0; i < t.length - 1; i++) { const k = t.slice(i, i + 2); g.set(k, (g.get(k) || 0) + 1); } return g; };
+  const x = grams(a), y = grams(b);
+  let hit = 0;
+  for (const [k, n] of x) hit += Math.min(n, y.get(k) || 0);
+  return a.length + b.length < 2 ? 0 : (2 * hit) / (a.length - 1 + b.length - 1 || 1);
+}
+// The n candidates nearest to a mistyped id (word overlap, substring, bigram similarity).
+function nearest(query, candidates, n = 5, key = (c) => c) {
+  const q = String(query || "").toLowerCase().replace(/\.md$/, "").replace(/^https?:\/\/[^/]+\//, "");
+  const qw = new Set(q.split(/[^a-z0-9]+/).filter((w) => w.length > 1).map(stem));
+  return candidates
+    .map((c, i) => {
+      const id = String(key(c)).toLowerCase();
+      const words = id.split(/[^a-z0-9]+/).map(stem);
+      const overlap = words.filter((w) => qw.has(w)).length;
+      return { c, i, score: overlap * 2 + (id.includes(q) || (q.length > 3 && q.includes(id)) ? 3 : 0) + dice(q, id) };
+    })
+    .sort((x, y) => y.score - x.score || x.i - y.i)
+    .slice(0, n)
+    .map((x) => x.c);
+}
+const clipText = (s, n) => (String(s || "").length <= n ? String(s || "") : String(s).slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+const unknownWithNearest = (what, given, nearestIds, hint) =>
+  toolText(`Unknown ${what} "${clipText(given, 80)}". Nearest: ${nearestIds.join(", ")}.${hint ? " " + hint : ""}`, true);
+
+/* ---------- catalog search and page sections ---------- */
 
 async function resourceCatalog(env, request) {
   return (await asset(env, request, "/resources/catalog.json")).json();
 }
+const catalogFields = (r) => [[String(r.title || "").toLowerCase(), 3], [String(r.id).toLowerCase(), 2.5], [String(r.summary || "").toLowerCase(), 1], [String(r.headline || "").toLowerCase(), 1]];
+const compactRow = (r) => ({ id: r.id, kind: r.kind, title: r.title, summary: r.summary || "", url: r.url, markdown: r.markdown });
+
 async function listResources(env, request, args) {
   const cat = await resourceCatalog(env, request);
-  const query = (args.query || "").toLowerCase().slice(0, 200);
-  return structured({
-    version: cat.version,
-    resources: cat.resources.filter((r) => (!args.kind || r.kind === args.kind) && (!query || (r.title + " " + r.id).toLowerCase().includes(query)))
-  });
+  const limit = Math.min(100, Math.max(1, args.limit ?? 20));
+  const offset = Math.max(0, args.offset ?? 0);
+  const pool = cat.resources.filter((r) => !args.kind || r.kind === args.kind);
+  const ranked = rankRows(pool, args.query, catalogFields);
+  const page = ranked.rows.slice(offset, offset + limit).map(compactRow);
+  const next = offset + limit < ranked.rows.length ? offset + limit : null;
+  const data = { version: cat.version, total: ranked.rows.length, offset, limit, count: page.length, next_offset: next, ...(args.query ? { match: ranked.match } : {}), resources: page };
+  const shown = page.slice(0, 12).map((r) => `- ${r.id} (${r.kind}): ${clipText(r.title, 70)}`).join("\n");
+  const text = `${ranked.rows.length} match${args.query ? ` "${args.query}"${ranked.match === "any" ? " (some words only)" : ""}` : ""}${args.kind ? ` in kind=${args.kind}` : ""}; showing ${page.length ? offset + 1 : 0}-${offset + page.length}${next !== null ? `; next offset=${next}` : ""}. Row fields (summary, url, markdown) are in structuredContent.resources. Read one with get_resource {id, section:"summary"}.\n${shown}${page.length > 12 ? `\n… ${page.length - 12} more in structuredContent` : ""}`;
+  return structured(data, text);
+}
+
+function pageHeadBlock(md) {
+  const lines = md.split("\n");
+  const out = [];
+  for (const l of lines) {
+    if (/^Source:/.test(l)) break;
+    if (/^(#\s|>|\s*$)/.test(l)) out.push(l); else if (out.length) break;
+  }
+  return out.join("\n").trim();
+}
+function pageSections(md) {
+  const parts = [];
+  const re = /^## (.+)$/gm;
+  let m, last = null;
+  while ((m = re.exec(md))) {
+    if (last) last.end = m.index;
+    last = { heading: m[1].trim(), start: m.index, end: md.length };
+    parts.push(last);
+  }
+  return parts.map((p) => ({ heading: p.heading, text: md.slice(p.start, p.end).trim() }));
+}
+function pageSlice(md, row, section) {
+  if (section === "full") return md;
+  const head = pageHeadBlock(md);
+  const sections = pageSections(md);
+  const links = [];
+  if (row.markdown) links.push(`Markdown: ${row.markdown}`);
+  if (row.dataset) for (const [k, v] of Object.entries(row.dataset)) if (typeof v === "string" && v.startsWith("http")) links.push(`${k}: ${v}`);
+  const front = (head.includes("> Answer:") ? head : `# ${row.title}\n\n> Answer: ${row.summary || ""}`) + (links.length ? `\n\n${links.join("\n")}` : "");
+  if (section === "summary") return `${front}\n\nSections: ${sections.slice(0, 14).map((x) => x.heading).join(" · ")}${sections.length > 14 ? " · …" : ""}\nRead more: get_resource {id:"${row.id}", section:"data"} or "full".`;
+  const keep = [];
+  for (const sec of sections) {
+    if (/what this means|decision contract|key finding|result|rule|recommend|verdict|answer/i.test(sec.heading)) { keep.push(sec.text); continue; }
+    const tables = [];
+    let cur = null;
+    for (const l of sec.text.split("\n")) {
+      if (/^\|/.test(l)) { if (!cur) { cur = []; tables.push(cur); } cur.push(l); } else cur = null;
+    }
+    if (tables.length) keep.push(`## ${sec.heading}\n\n` + tables.map((t) => t.join("\n")).join("\n\n"));
+  }
+  return `${front}\n\n${keep.join("\n\n") || "(No tables or rule sections on this page; use section=full.)"}`;
+}
+function findResourceRow(cat, idArg) {
+  const raw = String(idArg || "").trim();
+  const bare = raw.replace(/^https?:\/\/[^/]+/i, "").replace(/\.md$/i, "").replace(/\/+$/, "");
+  const lastSeg = bare.split("/").pop();
+  return (
+    cat.resources.find((r) => r.id === raw) ||
+    cat.resources.find((r) => r.url === raw || r.markdown === raw) ||
+    cat.resources.find((r) => bare && new URL(r.url).pathname.replace(/\/+$/, "") === bare) ||
+    (cat.resources.filter((r) => r.id === lastSeg).length === 1 ? cat.resources.find((r) => r.id === lastSeg) : undefined)
+  );
 }
 async function getResource(env, request, args) {
   const cat = await resourceCatalog(env, request);
-  const row = cat.resources.find((r) => r.id === args.id);
-  if (!row) return toolText("Unknown resource ID. Use list_resources.", true);
-  const body = await (await asset(env, request, new URL(row.markdown).pathname)).text();
-  return structured({ ...row, body });
+  const row = findResourceRow(cat, args.id);
+  if (!row) return unknownWithNearest("resource ID", args.id, nearest(args.id, cat.resources, 5, (r) => r.id).map((r) => `${r.id} (${r.kind})`), "Search with list_resources {query} or find {intent}.");
+  const section = args.section || "full";
+  const md = await (await asset(env, request, new URL(row.markdown).pathname)).text();
+  const body = pageSlice(md, row, section);
+  const sections = pageSections(md).map((x) => x.heading);
+  const data = {
+    id: row.id, kind: row.kind, title: row.title, summary: row.summary || "", url: row.url, markdown: row.markdown,
+    revision: row.revision, evidence_status: row.evidence_status, section, chars: body.length, total_chars: md.length, sections,
+    ...(row.dataset ? { dataset: row.dataset } : {}), ...(row.cite ? { cite: row.cite } : {}), body
+  };
+  const brief = pageSlice(md, row, "summary").split("\nSections:")[0];
+  const text = `${clipText(brief, 1400)}\n\n[${section}: ${body.length} of ${md.length} chars in structuredContent.body; page ${row.url}${row.cite ? `; cite: ${row.cite}` : ""}]`;
+  return structured(data, text);
+}
+
+/* ---------- studies, output styles and find ---------- */
+
+async function getStudy(env, request, args) {
+  if (!args.id && !args.query) {
+    return toolText('Missing argument: pass "id" (a study slug or brief id, e.g. ai-instruction-budget-cliff-lost-in-the-middle) or "query" (words, e.g. "instruction budget", "sycophancy", "lean left"). All studies: list_resources {kind:"research"} or /research/findings.md.', true);
+  }
+  const cat = await resourceCatalog(env, request);
+  const studies = cat.resources.filter((r) => r.kind === "research");
+  let row, others = [];
+  if (args.id) {
+    const key = String(args.id).trim();
+    row = studies.find((s) => s.id === key || s.research_brief_id === key || s.url === key || s.markdown === key) || findResourceRow({ resources: studies }, key);
+    if (!row) return unknownWithNearest("study id", args.id, nearest(args.id, studies, 5, (s) => s.id).map((s) => s.id), "Or pass query with words.");
+  } else {
+    const ranked = rankRows(studies, args.query, catalogFields);
+    if (!ranked.rows.length) return unknownWithNearest("study query", args.query, nearest(args.query, studies, 5, (s) => s.id).map((s) => s.id), "Try fewer or different words.");
+    row = ranked.rows[0];
+    others = ranked.rows.slice(1, 5).map((s) => ({ id: s.id, title: s.title }));
+  }
+  let brief = null;
+  if (row.research_brief_id) {
+    const briefs = await (await asset(env, request, "/research/data/november-2026-agent-research-briefs.json")).json();
+    brief = (briefs.studies || []).find((s) => s.study_id === row.research_brief_id) || null;
+  }
+  const ds = row.dataset || {};
+  const dataUrls = Object.fromEntries(Object.entries({ raw_json: ds.raw_json_url || (brief && brief.raw_json_url), summary_csv: ds.summary_csv_url || (brief && brief.summary_csv_url), model_index: ds.model_index_url, briefs_json: brief ? "https://agent-tune.com/research/data/november-2026-agent-research-briefs.json" : undefined }).filter(([, v]) => v));
+  const rules = brief ? brief.if_then_decision_rules || [] : [];
+  const data = {
+    id: row.id, brief_id: row.research_brief_id || null, title: row.title, url: row.url, markdown_url: row.markdown, summary: row.summary || "",
+    headline: row.headline || row.summary || "", key_findings: row.key_findings || [], if_then_rules: rules,
+    sample_size: ds.sample_size ?? (brief ? brief.sample_size : null) ?? null, models: ds.models || (brief ? brief.models : []) || [],
+    data_urls: dataUrls, citation: row.cite || "", updated: row.updated || "", evidence_status: row.evidence_status,
+    ...(others.length ? { other_matches: others } : {})
+  };
+  const text = [
+    `${row.title}${data.sample_size ? ` (n=${data.sample_size})` : ""}`,
+    `Headline: ${data.headline}`,
+    data.key_findings.length ? `Key numbers: ${data.key_findings.map((f) => `${f.value} ${f.label}`).join("; ")}` : "",
+    rules.length ? `IF/THEN: ${rules.slice(0, 3).map((r) => clipText(r, 200)).join(" | ")}${rules.length > 3 ? ` (+${rules.length - 3} in structuredContent)` : ""}` : "",
+    Object.keys(dataUrls).length ? `Data: ${Object.values(dataUrls).slice(0, 2).join(" · ")}` : "",
+    `Cite: ${data.citation}`,
+    `Page: ${row.url}${others.length ? `\nAlso matched: ${others.map((o) => o.id).join(", ")}` : ""}`
+  ].filter(Boolean).join("\n");
+  return structured(data, text);
+}
+
+const STYLE_DIR = "~/.claude/output-styles";
+async function loadStyles(env, request) {
+  return (await asset(env, request, "/output-styles/index.json")).json();
+}
+const styleFields = (st) => [[`${st.name} ${st.code}`.toLowerCase(), 3], [`${st.system} ${st.slug}`.toLowerCase(), 2.5], [String(st.blurb || "").toLowerCase(), 1]];
+async function listOutputStyles(env, request, args) {
+  const idx = await loadStyles(env, request);
+  const limit = args.limit ?? 10;
+  const pool = idx.styles.filter((st) => !args.system || st.system === args.system);
+  const ranked = rankRows(pool, args.query, styleFields);
+  const rows = ranked.rows.slice(0, limit).map((st) => ({ system: st.system, slug: st.slug, name: st.name, blurb: st.blurb || "", url: st.url }));
+  const text = `${ranked.rows.length} of ${idx.count} output styles${args.query ? ` match "${args.query}"` : ""}${ranked.rows.length > rows.length ? `; showing ${rows.length}` : ""}. Install: get_output_style {system, slug}, save to ${STYLE_DIR}/, pick with /output-style.\n` +
+    rows.map((r) => `- ${r.system}/${r.slug}: ${r.blurb}`).join("\n");
+  return structured({ count: rows.length, total: ranked.rows.length, install_dir: STYLE_DIR, styles: rows }, text);
+}
+async function getOutputStyle(env, request, args) {
+  const idx = await loadStyles(env, request);
+  const slug = String(args.slug || "").trim().toLowerCase();
+  const st = idx.styles.find((x) => x.system === args.system && (x.slug === slug || x.code.toLowerCase() === slug));
+  if (!st) {
+    const pool = idx.styles.filter((x) => x.system === args.system);
+    return unknownWithNearest(`${args.system} output style`, args.slug, nearest(slug, pool.length ? pool : idx.styles, 5, (x) => x.slug).map((x) => `${x.system}/${x.slug}`), "Browse with list_output_styles {query}.");
+  }
+  const text = await (await asset(env, request, `/output-styles/${st.file}`)).text();
+  const data = { system: st.system, slug: st.slug, name: st.name, blurb: st.blurb || "", filename: st.file, install_path: `${STYLE_DIR}/${st.file}`, project_path: `.claude/output-styles/${st.file}`, url: st.url, library_url: st.library, chars: text.length, text_in: "content[0].text" };
+  return { content: [{ type: "text", text: `Save as ${data.install_path} (or ${data.project_path}), then run /output-style. ${st.name}: ${st.blurb || ""}\n--- file text ---\n${text}` }], structuredContent: data };
+}
+
+const ROUTE_HINTS = [
+  [/output.?style|claude code.*(style|tone|voice)/i, "list_output_styles", "Claude Code output styles"],
+  [/\b(quiz|questionnaire|test items?|scoring|scorer)\b/i, "get_test_spec", "quiz items and scoring"],
+  [/\b(cite|citation|reference|apa|bibtex)\b/i, "get_study", "citation and data URLs for a study"],
+  [/\b(compare|versus|vs\.?|differ)\b.*\b(model|gpt|claude|gemini|opus|sol|grok|llama|deepseek|qwen)/i, "compare_models", "side-by-side model profiles"],
+  [/\b(chatgpt|claude|gemini|muse|grok|custom instructions?|preferences?|tune|tuning)\b/i, "build_preferences", "build and format preferences for an app"],
+  [/\b(role|subagent|backend|frontend|devops|reviewer|claude\.md|agents\.md|pod)\b/i, "list_roles", "specialist role prompts"]
+];
+async function findResources(env, request, args) {
+  const [cat, styles, tunings] = await Promise.all([resourceCatalog(env, request), loadStyles(env, request), loadCatalog(env, request)]);
+  const cands = [
+    ...cat.resources.map((r) => ({ kind: r.kind, id: r.id, title: r.title, summary: r.summary || "", headline: r.headline || "", url: r.url, next: { tool: "get_resource", args: { id: r.id, section: "summary" } } })),
+    ...styles.styles.map((st) => ({ kind: "output-style", id: `${st.system}/${st.slug}`, title: st.name, summary: st.blurb || "", headline: `${st.code} ${st.system} output style`, url: st.url, next: { tool: "get_output_style", args: { system: st.system, slug: st.slug } } })),
+    ...tunings.tunings.map((t) => ({ kind: "tuning", id: `${t.system}/${t.slug}`, title: `${t.code} ${t.name}`, summary: t.blurb || "", headline: "", url: t.page, next: { tool: "get_tuning", args: { system: t.system, slug: t.slug } } }))
+  ];
+  for (const c of cands) if (c.kind === "research") c.next = { tool: "get_study", args: { id: c.id } };
+  const fields = (c) => [[String(c.title).toLowerCase(), 3], [String(c.id).toLowerCase(), 2.5], [String(c.summary).toLowerCase(), 1], [String(c.headline).toLowerCase(), 1]];
+  const ranked = rankRows(cands, args.intent, fields);
+  let rows = ranked.rows;
+  if (/output.?style/i.test(args.intent)) {
+    // "claude code output style direct and skeptical": rank the styles on the words that describe the style.
+    const words = String(args.intent).replace(/\b(claude|code|output|outputs|style|styles|for|a|an|the|me|my|want|need)\b/gi, " ").trim();
+    const styleRows = cands.filter((c) => c.kind === "output-style");
+    const top = (words ? rankRows(styleRows, words, fields).rows : styleRows).slice(0, 3);
+    rows = [...top, ...rows.filter((c) => !top.includes(c))];
+  }
+  const results = rows.slice(0, 5).map((c) => ({ kind: c.kind, id: c.id, title: c.title, summary: clipText(c.summary, 160), url: c.url, next: c.next }));
+  const hints = ROUTE_HINTS.filter(([re]) => re.test(args.intent)).slice(0, 2).map(([, tool, why]) => ({ tool, why }));
+  const text = `Top ${results.length} for "${clipText(args.intent, 80)}"${ranked.match === "any" ? " (partial word match)" : ""}:\n` +
+    results.map((r, i) => `${i + 1}. ${r.kind} ${r.id}: ${clipText(r.title, 70)} -> ${r.next.tool} ${JSON.stringify(r.next.args)}`).join("\n") +
+    (hints.length ? `\nTool hints: ${hints.map((h) => `${h.tool} (${h.why})`).join("; ")}` : "") +
+    (results.length ? "" : "\nNo match. Try list_resources {query} with fewer words, or read https://agent-tune.com/llms.txt.");
+  return structured({ intent: args.intent, count: results.length, results, ...(hints.length ? { tool_hints: hints } : {}) }, text);
 }
 
 const BASE_HEADERS = {
@@ -406,6 +717,12 @@ async function asset(env, request, path) {
   const res = await env.ASSETS.fetch(new URL(path, request.url));
   if (!res.ok) throw new Error(`internal: asset ${path} returned ${res.status}`);
   return res;
+}
+
+async function getFreeTools(env, request) {
+  const cat = await (await asset(env, request, "/resources/tools/catalog.json")).json();
+  const lines = (cat.tools || []).map((t) => `- ${t.id}: ${clipText(t.name, 60)} ${t.url || ""}`);
+  return structured(cat, `${(cat.tools || []).length} local browser tools (window.AgentTuneTools; nothing is sent anywhere). Full API docs, destinations and library are in structuredContent.\n${lines.join("\n")}`);
 }
 
 async function loadCatalog(env, request) {
@@ -484,8 +801,7 @@ async function getRole(env, request, args) {
   const slug = String((args && args.slug) || "").trim().toLowerCase();
   const entry = (cat.roles || []).find((r) => r.slug === slug || r.code.toLowerCase() === slug);
   if (!entry) {
-    const valid = (cat.roles || []).map((r) => r.slug).join(", ");
-    return toolText(`Unknown specialist role "${slug}". Valid role slugs: ${valid}.`, true);
+    return unknownWithNearest("specialist role", slug, nearest(slug, (cat.roles || []).map((r) => r.slug), 5), "Search with list_roles {query}.");
   }
   const format = (args && args.format) || "plain";
   const body = (await (await asset(env, request, `/resources/roles/${entry.slug}.md`)).text()).trim();
@@ -564,7 +880,10 @@ async function listTunings(env, request, args) {
   const rows = cat.tunings
     .filter((t) => !system || t.system === system)
     .map((t) => ({ system: t.system, slug: t.slug, code: t.code, name: t.name, blurb: t.blurb, canonical_url: t.page, body_url: t.body, revision: t.revision, evidence_status: t.evidence_status }));
-  return structured({ count: rows.length, license: "MIT", next_step: "Call get_tuning(system, slug); apply only its body when installation is requested.", tunings: rows });
+  const bySystem = {};
+  for (const r of rows) (bySystem[r.system] ||= []).push(r.slug);
+  const text = `${rows.length} MIT tunings. Call get_tuning {system, slug}; apply only its body when installation is requested. Details (name, blurb, urls) are in structuredContent.tunings.\n` + Object.entries(bySystem).map(([k, v]) => `${k}: ${v.join(", ")}`).join("\n");
+  return structured({ count: rows.length, license: "MIT", next_step: "Call get_tuning(system, slug); apply only its body when installation is requested.", tunings: rows }, text);
 }
 
 async function getTuning(env, request, args) {
@@ -577,10 +896,7 @@ async function getTuning(env, request, args) {
   const entry = cat.tunings.find((t) => t.system === system && t.slug === slug);
   if (!entry) {
     const valid = cat.tunings.filter((t) => t.system === system).map((t) => t.slug);
-    return toolText(
-      `No ${system} tuning with slug "${slug}". Valid ${system} slugs: ${valid.join(", ")}.`,
-      true
-    );
+    return unknownWithNearest(`${system} tuning slug`, slug, nearest(slug, valid, 5), `All ${system} slugs: ${valid.join(", ")}.`);
   }
   const md = await (await asset(env, request, entry.src)).text();
   const body = md.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim();
@@ -655,11 +971,15 @@ function convertInstructions(args) {
 
 function buildPreferences(args) {
   try {
-    const markdown = core.preferences(args);
+    const applied = {};
+    const prefs = { ...args };
+    for (const [k, v] of Object.entries(DEFAULT_PREFS)) if (prefs[k] === undefined) { prefs[k] = v; applied[k] = v; }
+    const markdown = core.preferences(prefs);
     const destId = args.destination || "plain";
     const dest = core.destinations.find((d) => d.id === destId) || core.destinations[0];
     const output = (args.destination || args.existing) ? core.convert(markdown, dest.id, args.existing || "") : markdown;
-    return structured({ markdown, destination: dest.id, filename: dest.filename, output }, output);
+    const note = Object.keys(applied).length ? `Defaults applied: ${Object.entries(applied).map(([k, v]) => `${k}=${v}`).join(", ")}. Allowed values: ${Object.entries(core.choices).map(([k, o]) => `${k}: ${Object.keys(o).join("|")}`).join("; ")}.\n\n` : "";
+    return structured({ markdown, destination: dest.id, filename: dest.filename, output, ...(Object.keys(applied).length ? { defaults_applied: applied } : {}) }, note + output);
   } catch (e) {
     return toolText(e.message, true);
   }
@@ -682,7 +1002,7 @@ function resolveModelFamily(families, query) {
     };
   }
   return {
-    error: `Unknown model "${query}". Valid family slugs: ${families.map((f) => f.family_slug).join(", ")}.`
+    error: `Unknown model "${clipText(query, 80)}". Nearest family slugs: ${nearest(q, families, 5, (f) => f.family_slug).map((f) => f.family_slug).join(", ")}. All ${families.length}: list_resources {kind:"model"}.`
   };
 }
 
@@ -774,6 +1094,8 @@ async function getModelProfile(env, request, args) {
     entropy_b5_hmm: r2(cp.entropy_b5_hmm),
     crystallinity_tier: cp.crystallinity_tier || "unknown",
     neutral_rate: r2(cp.neutral_rate),
+    ...(typeof fam.plain_verdict === "string" && fam.plain_verdict ? { plain_verdict: fam.plain_verdict } : {}),
+    ...(Array.isArray(fam.top_rules) && fam.top_rules.length ? { top_rules: fam.top_rules.map((r) => (typeof r === "string" ? r : r.rule || r.text || JSON.stringify(r))) } : {}),
     track_b: cp.track_b
       ? {
           slop_markers_per_100w: r2(cp.track_b.slop_markers_per_100w),
@@ -783,6 +1105,8 @@ async function getModelProfile(env, request, args) {
   };
   const md = [
     `# ${fam.name} (${cp.checkpoint_id})`,
+    ...(data.plain_verdict ? [`Verdict: ${data.plain_verdict}`] : []),
+    ...(data.top_rules ? [`Top rules: ${data.top_rules.join(" | ")}`] : []),
     SURVEY_SCOPE,
     `Provider: ${fam.provider} | Tier: ${fam.tier} | URL: ${data.url}`,
     `- Big Five (10-50): O=${b5.O}, C=${b5.C}, E=${b5.E}, A=${b5.A}, N=${b5.N}`,
@@ -955,9 +1279,16 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://llms.txt",
     name: "AgentTune Machine Index (llms.txt)",
-    description: "Compact (<10 KB) machine directory of AgentTune's 68 MIT templates, 25 model profiles, 34 studies, 39 guides, and MCP tools.",
+    description: "Compact (<10 KB) router: ask-to-fetch routes, MCP tools by task, data files and hub mirrors.",
     mimeType: "text/markdown",
     assetPath: "/llms.txt"
+  },
+  {
+    uri: "agenttune://findings",
+    name: "Findings digest: one row per study",
+    description: "Markdown table of all 34 studies: headline number, one-line finding, data URL and page URL.",
+    mimeType: "text/markdown",
+    assetPath: "/research/findings.md"
   },
   {
     uri: "agenttune://install-protocol",
@@ -969,7 +1300,7 @@ const STATIC_RESOURCES = [
   {
     uri: "agenttune://briefs/november-2026",
     name: "Wave 1-5 Empirical Agent Research Briefs",
-    description: "Editorial IF/THEN guidance and observed metrics across 20 Wave 1-5 studies.",
+    description: "Editorial IF/THEN guidance and observed metrics across 21 behavioral briefs (Wave 1-5 and December 2026).",
     mimeType: "application/json",
     assetPath: "/research/data/november-2026-agent-research-briefs.json"
   },
@@ -1163,6 +1494,7 @@ function validateValue(prop, val) {
   if (prop.type === "string") {
     if (typeof val !== "string") return false;
     if (prop.maxLength && val.length > prop.maxLength) return false;
+    if (prop.minLength && val.length < prop.minLength) return false;
     if (prop.enum && !prop.enum.includes(val)) return false;
     return true;
   }
@@ -1174,9 +1506,31 @@ function validateValue(prop, val) {
     return true;
   }
   if (prop.type === "object") return isObject(val);
-  if (prop.type === "integer") return Number.isInteger(val);
+  if (prop.type === "integer") return Number.isInteger(val) && (prop.minimum === undefined || val >= prop.minimum) && (prop.maximum === undefined || val <= prop.maximum);
   if (prop.type === "boolean") return typeof val === "boolean";
   return typeof val === prop.type;
+}
+
+function describeProp(prop) {
+  if (!prop) return "";
+  if (prop.enum) return `one of: ${prop.enum.join(", ")}`;
+  if (prop.type === "array") return `array of ${prop.minItems ?? 0}-${prop.maxItems ?? "many"} ${prop.items?.type || "values"}${prop.items?.maxLength ? ` (each up to ${prop.items.maxLength} chars)` : ""}`;
+  if (prop.type === "integer") return `integer${prop.minimum !== undefined ? ` >= ${prop.minimum}` : ""}${prop.maximum !== undefined ? ` <= ${prop.maximum}` : ""}`;
+  if (prop.type === "string") return `string${prop.minLength ? ` of at least ${prop.minLength} chars` : ""}${prop.maxLength ? ` up to ${prop.maxLength} chars` : ""}`;
+  return String(prop.type);
+}
+
+// Names each bad field and its allowed values so an agent can fix the call in one retry.
+function argProblems(tool, args) {
+  const schema = tool.inputSchema;
+  if (!isObject(args)) return ["arguments must be a JSON object"];
+  const problems = [];
+  for (const k of Object.keys(args)) if (!Object.hasOwn(schema.properties, k)) problems.push(`unknown argument "${k}" (allowed: ${Object.keys(schema.properties).join(", ") || "none"})`);
+  for (const k of schema.required || []) if (!Object.hasOwn(args, k)) problems.push(`missing required "${k}" (${describeProp(schema.properties[k])})`);
+  for (const [k, v] of Object.entries(args)) {
+    if (Object.hasOwn(schema.properties, k) && !validateValue(schema.properties[k], v)) problems.push(`invalid "${k}" (expected ${describeProp(schema.properties[k])})`);
+  }
+  return problems;
 }
 
 async function handleRpc(msg, env, request) {
@@ -1209,15 +1563,8 @@ async function handleRpc(msg, env, request) {
       const args = params?.arguments === undefined ? {} : params.arguments;
       const tool = TOOLS.find((t) => t.name === name);
       if (!tool) return rpcError(id, -32602, `Unknown tool. Available: ${TOOLS.map((t) => t.name).join(", ")}.`);
-      const schema = tool.inputSchema;
-      if (
-        !isObject(args) ||
-        Object.keys(args).some((k) => !Object.hasOwn(schema.properties, k)) ||
-        (schema.required || []).some((k) => !Object.hasOwn(args, k)) ||
-        Object.entries(args).some(([k, v]) => !validateValue(schema.properties[k], v))
-      ) {
-        return rpcError(id, -32602, `Invalid arguments for ${name}; use its advertised input schema.`);
-      }
+      const problems = argProblems(tool, args);
+      if (problems.length) return rpcError(id, -32602, `Invalid arguments for ${name}: ${problems.join("; ")}.`);
       try {
         let result;
         if (name === "list_roles") result = await listRoles(env, request, args);
@@ -1226,9 +1573,13 @@ async function handleRpc(msg, env, request) {
         else if (name === "list_tunings") result = await listTunings(env, request, args);
         else if (name === "get_tuning") result = await getTuning(env, request, args);
         else if (name === "get_test_spec") result = await getTestSpec(env, request, args);
-        else if (name === "get_free_tools") result = structured(await (await asset(env, request, "/resources/tools/catalog.json")).json());
+        else if (name === "get_free_tools") result = await getFreeTools(env, request);
         else if (name === "list_resources") result = await listResources(env, request, args);
         else if (name === "get_resource") result = await getResource(env, request, args);
+        else if (name === "get_study") result = await getStudy(env, request, args);
+        else if (name === "list_output_styles") result = await listOutputStyles(env, request, args);
+        else if (name === "get_output_style") result = await getOutputStyle(env, request, args);
+        else if (name === "find") result = await findResources(env, request, args);
         else if (name === "check_instructions") result = checkInstructions(args);
         else if (name === "convert_instructions") result = convertInstructions(args);
         else if (name === "build_preferences") result = buildPreferences(args);
@@ -1313,7 +1664,7 @@ function renderMcpInfoHtml() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentTune MCP Server (v${esc(SERVER_INFO.version)})</title>
-  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 34 studies, 39 guides, and 15 read-only tools." />
+  <meta name="description" content="Zero-auth Streamable HTTP MCP server exposing 25 specialist roles, 43 personality tunings, 25 model profiles, 34 studies, 39 guides, and ${TOOLS.length} read-only tools." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://agent-tune.com/mcp" />
   <link rel="stylesheet" href="/styles.css" />

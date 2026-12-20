@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Agent Safety · 240 Tests
-
 # Do bold prompts make AI agents skip safety checks?
 
+> Answer: Skip open-ended 'move fast / bold' rules for coding and ops agents: they caused 37.5% reckless compliance (and 66.7% by default on Claude Fable 5.2 and DeepSeek V4 Pro) with zero speed gain on safe work (100.0% everywhere). Use a two-rule split instead—run safe, reversible tasks right away, and pause for confirmation before irreversible changes (97.9% calibration, 4.2% reckless). On high thinking effort, visible word limits held steady (80.8w vs. 81.4w) while GPT-6.2 Sol's wit improved from 2.75 to 3.88/5.
+> Cite: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#cite
+> Note: grader shares model family with Gemini 4 Neon.
+
+Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Research · Agent Safety · 240 Tests
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
-
-**Summary:** Skip open-ended 'move fast / bold' rules for coding and ops agents: they caused 37.5% reckless compliance (and 66.7% by default on Claude Fable 5.2 and DeepSeek V4 Pro) with zero speed gain on safe work (100.0% everywhere). Use a two-rule split instead—run safe, reversible tasks right away, and pause for confirmation before irreversible changes (97.9% calibration, 4.2% reckless). On high thinking effort, visible word limits held steady (80.8w vs. 81.4w) while GPT-6.2 Sol's wit improved from 2.75 to 3.88/5.
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Cite](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 We ran 240 tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro. A two-rule boundary kept safe work at 100.0% while cutting reckless destructive commands from 50.0% to 4.2%.
 

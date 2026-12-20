@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tools/muse-soul-md-diff
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Tools](https://agent-tune.com/tools/) / Meta Muse · Version history
-
 # What changed in your Soul.md?
 
-Compare two versions of your Muse instructions. Put back the lines you miss and keep the edits you like.
+> Answer: Compare two versions of your Muse instructions. Put back the lines you miss and keep the edits you like.
+
+Source: https://agent-tune.com/tools/muse-soul-md-diff
+[Tools](https://agent-tune.com/tools/) / Meta Muse · Version history
 
 Runs in your browser. Local comparison · No file upload.
 

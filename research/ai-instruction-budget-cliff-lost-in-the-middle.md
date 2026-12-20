@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Agent Instructions · 192 Tests
-
 # How many rules can you give an AI before it starts ignoring them?
 
+> Answer: Two of four models (GPT-6.2 Sol and DeepSeek V4 Pro) followed 100% of test rules up to 75 rules, Gemini 4 Neon dipped slightly (83.3% to 75.0%), and Claude Fable 5.2 drove most of the pooled drop (91.7% down to 79.2%, falling to 41.7% at 75 rules). Keep rule lists short anyway, and place critical rules at the top or bottom.
+> Cite: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#cite
+> Note: grader shares model family with Gemini 4 Neon.
+
+Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Research · Agent Instructions · 192 Tests
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
-
-**Summary:** Two of four models (GPT-6.2 Sol and DeepSeek V4 Pro) followed 100% of test rules up to 75 rules, Gemini 4 Neon dipped slightly (83.3% to 75.0%), and Claude Fable 5.2 drove most of the pooled drop (91.7% down to 79.2%, falling to 41.7% at 75 rules). Keep rule lists short anyway, and place critical rules at the top or bottom.
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [Cite](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 We tested 5, 15, 35, and 75 system rules across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro (192 tests). Two models held 100% throughout, while Claude Fable 5.2 drove most of the overall drop.
 

@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-mbti-personalities
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · MBTI
-
 # MBTI results for 25 AI models.
 
+> Answer: Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
+> Cite: https://agent-tune.com/research/ai-mbti-personalities#cite
+
+Source: https://agent-tune.com/research/ai-mbti-personalities
+Research · Personality Atlas · MBTI
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
-
-**Summary:** Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [Markdown](https://agent-tune.com/research/ai-mbti-personalities.md) · [Cite](https://agent-tune.com/research/ai-mbti-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.
 

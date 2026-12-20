@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/about/bernard-huang
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Author & Maintainer · AgentTune
-
 # Bernard Huang
 
-Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Engineering
+> Answer: Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Engineering
+
+Source: https://agent-tune.com/about/bernard-huang
+Author & Maintainer · AgentTune
 
 **Overview:** I build [AgentTune](https://agent-tune.com/), an independent open-source project measuring how large language models respond under standardized psychometric questionnaires and controlled instruction benchmarks, and publishing MIT-licensed custom instructions, specialist agent role prompts, and browser-only scoring tools.
 

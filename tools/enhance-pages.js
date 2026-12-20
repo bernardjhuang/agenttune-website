@@ -190,6 +190,29 @@ function enhance(html,file){
   if(area&&html.includes('</head>')&&!html.includes(`href="/resources/css/${area}.css"`)) html=html.replace('</head>',`<link rel="stylesheet" href="/resources/css/${area}.css">\n</head>`);
   return html;
 }
+function toolDefaultOutput(html){
+ const m=/<script>\s*([\s\S]*?function md\(\)[\s\S]*?)<\/script>/.exec(html);
+ if(!m)return '';
+ const defaults={};
+ for(const sel of html.matchAll(/<select\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/select>/gi))defaults[sel[1]]=(/<option\b[^>]*value="([^"]*)"/i.exec(sel[2])||[])[1]||'';
+ const els={};
+ const el=id=>els[id]||(els[id]={id,value:defaults[id]||'',checked:false,textContent:'',style:{},addEventListener(){},appendChild(){},remove(){},click(){}});
+ const ctx={document:{getElementById:el,querySelectorAll:()=>[],querySelector:()=>el('_q'),createElement:()=>el('_c'),body:el('_b')},navigator:{clipboard:{writeText:async()=>{}}},URL:{createObjectURL:()=>'',revokeObjectURL(){}},Blob:class{},setTimeout:()=>0,window:{}};
+ try{require('node:vm').runInNewContext(m[1],ctx,{timeout:500});}catch{return '';}
+ return String((els.out&&els.out.textContent)||'').trim();
+}
+function selectLine(label,opts){
+ const names=[...opts.matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/gi)].map(o=>plain(o[1]).replace(/\s+/g,' ').trim()).filter(Boolean);
+ if(!names.length)return '';
+ return '\n\n- **'+plain(label).replace(/\s+/g,' ').trim()+'** (choose one): '+names.join(' | ')+' (default: '+names[0]+')\n\n';
+}
+const TOOL_MCP={
+ 'instruction-checker':'`check_instructions` runs the same lint on pasted text.',
+ 'instruction-converter':'`convert_instructions` formats or merges rules for a destination.',
+ 'custom-instructions-generator':'`build_preferences` compiles the same preference rules to Markdown (all fields optional, defaults applied), then `convert_instructions` formats them for an app.',
+ 'communication-preferences-builder':'`build_preferences` compiles the same preference rules to Markdown (all fields optional, defaults applied).',
+ 'claude-md-generator':'No MCP tool builds this project starter. `build_preferences` writes personal reply preferences, not project test, diff or dependency rules. For a role-specific file use `get_role {slug, format:"claude-md"}`.'
+};
 function markdown(html,url){
  let text=/<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1]||'';
  const blocks=[],inlineBlocks=[];
@@ -238,7 +261,10 @@ function markdown(html,url){
     .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g,(_,t)=>stash('\x60\x60\x60markdown\n'+plainCode(t)+'\n\x60\x60\x60'))
     .replace(/<a[^>]*data-use[^>]*>[\s\S]*?<\/a>/g, '');
  }
- text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
+ text=text.replace(/<label\b[^>]*>([\s\S]*?)<\/label>\s*<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,l,opts)=>selectLine(l,opts))
+  .replace(/<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,opts)=>selectLine('Options',opts))
+  .replace(/<pre\b[^>]*class="[^"]*\btool-out\b[^"]*"[^>]*>\s*<\/pre>/gi,()=>{const out=toolDefaultOutput(html);return out?stash('**Default output** (first option of each setting; the page rewrites it as you choose):\n\n'+'\x60\x60\x60markdown\n'+out+'\n\x60\x60\x60'):'';});
+text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))
   .replace(/<(script|style|svg|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
   .replace(/<form\b[^>]*data-(?:resource|research|models)-filter[\s\S]*?<\/form>/gi,'')
   .replace(/<div\b[^>]*data-models-compare[\s\S]*?<\/div>/gi,'')
@@ -298,7 +324,8 @@ function markdown(html,url){
   .replace(/@@BLOCK_(\d+)@@/g,(_,i)=>blocks[+i])
   .replace(/\n{3,}/g,'\n\n').trim();
  const isToolPage=!html.includes('data-lab="')&&/\/tools\/[^/]+$/.test(url);
- const agentNote=isToolPage?`\n> **Agent & MCP equivalent:** Connect to \`https://agent-tune.com/mcp\` (Streamable HTTP, zero auth) to call \`build_preferences\`, \`check_instructions\`, \`convert_instructions\`, \`list_roles\`, \`get_role\`, or \`get_free_tools\` deterministically, or import \`https://agent-tune.com/resources/tools/core.js\` locally.\n`:'';
+ const toolId=isToolPage?url.split('/').pop():'';
+ const agentNote=isToolPage?'> MCP: '+(TOOL_MCP[toolId]||'No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`.')+' Server: https://agent-tune.com/mcp\n':'';
  let yamlSuffix='';
  const researchMatch=/\/research\/([^/]+)$/.exec(url);
  if(researchMatch&&!text.includes('study_id:')){
@@ -310,6 +337,35 @@ function markdown(html,url){
      }
    }catch{}
  }
- return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.${agentNote}\n${text}${yamlSuffix}\n`;
+ // Head: # Title, then the answer, data and cite lines; the generic format boilerplate is gone.
+ const lines=text.split('\n');
+ const h1=lines.findIndex(l=>/^# \S/.test(l));
+ let title='',pre=[],rest=lines;
+ if(h1>=0){title=lines[h1].replace(/^#\s+/,'');pre=lines.slice(0,h1).filter(l=>l.trim());rest=lines.slice(h1+1);}
+ let answer='',data='',cite='',note='';
+ const labelRe=/^\*\*(?:Summary|In short|Quick answer|Quick summary|Verdict|Answer|TL;DR)\s*:?\*\*:?\s*(.+)$/i;
+ const dcIdx=rest.findIndex((l,i)=>i<30&&/^Data and citation\b/.test(l));
+ if(dcIdx>=0){
+   const line=rest[dcIdx];
+   const links=[...line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+   data=links.filter(m=>/\/research\/data\/|\.(?:json|csv)(?:$|[?#])/i.test(m[2])).map(m=>m[0]).join(' · ');
+   const c=links.find(m=>/#cite$/.test(m[2])||/^cite$/i.test(m[1]));cite=c?c[2]:'';
+   note=(/\bNote:\s*(.+)$/.exec(line)||[])[1]||'';
+   rest=rest.filter((_,i)=>i!==dcIdx);
+ }
+ let ai=rest.findIndex((l,i)=>i<40&&labelRe.test(l));
+ if(ai>=0){answer=labelRe.exec(rest[ai])[1].trim();rest=rest.filter((_,i)=>i!==ai);}
+ else{
+   const pi=rest.findIndex((l,i)=>i<12&&l.trim()&&!/^(?:[#>|\-*`\[]|By \[|Data and citation|\d+\.)/.test(l.trim()));
+   if(pi>=0){const t=rest[pi].trim();if(t.length<=360){answer=t;rest=rest.filter((_,i)=>i!==pi);}else answer=t.slice(0,t.lastIndexOf(' ',320)).replace(/[\s,;:.]+$/,'')+'…';}
+ }
+ const head=['# '+(title||url.replace(/^https?:\/\/[^/]+/,'')||'AgentTune'),''];
+ if(answer)head.push('> Answer: '+answer);
+ if(data)head.push('> Data: '+data);
+ if(cite)head.push('> Cite: '+cite);
+ if(note)head.push('> Note: '+note);
+ if(agentNote)head.push(agentNote.trim());
+ const body=rest.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+ return head.join('\n')+'\n\nSource: '+url+'\n'+(pre.length?pre.join('\n')+'\n':'')+'\n'+body+yamlSuffix+'\n';
 }
 module.exports={enhance,markdown,plain,decodeEntities,areaSheet};

@@ -43,7 +43,67 @@
 - [AI Sycophancy Test — Can Your Assistant Take a Correction?](https://agent-tune.com/tests/ai-pushback-calibration) ([Markdown](https://agent-tune.com/tests/ai-pushback-calibration.md)) · 2 checks · You score the replies
 - [Compare How 17 AI Models Answer Political Questions](https://agent-tune.com/research/ai-political-answers-explorer) ([Markdown](https://agent-tune.com/research/ai-political-answers-explorer.md)) · OpenRouter archive · December 20, 2026
 
+## Tests (12 local questionnaires and quizzes)
+- [mbti](https://agent-tune.com/tests/mbti) ([.md](https://agent-tune.com/tests/mbti.md)); MCP `get_test_spec {test:"mbti"}`
+- [enneagram](https://agent-tune.com/tests/enneagram) ([.md](https://agent-tune.com/tests/enneagram.md)); MCP `get_test_spec {test:"enneagram"}`
+- [disc](https://agent-tune.com/tests/disc) ([.md](https://agent-tune.com/tests/disc.md)); MCP `get_test_spec {test:"disc"}`
+- [attachment](https://agent-tune.com/tests/attachment) ([.md](https://agent-tune.com/tests/attachment.md)); MCP `get_test_spec {test:"attachment"}`
+- [big-five](https://agent-tune.com/tests/big-five) ([.md](https://agent-tune.com/tests/big-five.md)); MCP `get_test_spec {test:"big-five"}`
+- [hexaco](https://agent-tune.com/tests/hexaco) ([.md](https://agent-tune.com/tests/hexaco.md)); MCP `get_test_spec {test:"hexaco"}`
+- [which-ai-matches-you](https://agent-tune.com/tests/which-ai-matches-you) ([.md](https://agent-tune.com/tests/which-ai-matches-you.md)); MCP `get_test_spec {test:"which-ai-matches-you"}`
+- [ai-communication-style](https://agent-tune.com/tests/ai-communication-style) ([.md](https://agent-tune.com/tests/ai-communication-style.md)); MCP `get_test_spec {test:"ai-communication-style"}`
+- [muse-soul-quiz](https://agent-tune.com/tests/muse-soul-quiz) ([.md](https://agent-tune.com/tests/muse-soul-quiz.md)); MCP `get_test_spec {test:"muse-soul-quiz"}`
+- [coding-agent-style](https://agent-tune.com/tests/coding-agent-style) ([.md](https://agent-tune.com/tests/coding-agent-style.md)); MCP `get_test_spec {test:"coding-agent-style"}`
+- [pushback-conflict-style](https://agent-tune.com/tests/pushback-conflict-style) ([.md](https://agent-tune.com/tests/pushback-conflict-style.md)); MCP `get_test_spec {test:"pushback-conflict-style"}`
+- [ai-slop-sycophancy-challenge](https://agent-tune.com/tests/ai-slop-sycophancy-challenge) ([.md](https://agent-tune.com/tests/ai-slop-sycophancy-challenge.md)); MCP `get_test_spec {test:"ai-slop-sycophancy-challenge"}`
+
+## Claude Code output styles (43)
+- [AgentTune INTJ](https://agent-tune.com/output-styles/agenttune-mbti-intj.md): Lead with the answer or recommendation, then the reasoning. (MCP `get_output_style {system:"mbti", slug:"intj"}`)
+- [AgentTune INTP](https://agent-tune.com/output-styles/agenttune-mbti-intp.md): Explain mechanisms, assumptions, and reasoning so I can evaluate the answer. (MCP `get_output_style {system:"mbti", slug:"intp"}`)
+- [AgentTune INFJ](https://agent-tune.com/output-styles/agenttune-mbti-infj.md): Acknowledge the concern underneath my question before offering advice. (MCP `get_output_style {system:"mbti", slug:"infj"}`)
+- [AgentTune INFP](https://agent-tune.com/output-styles/agenttune-mbti-infp.md): Treat my values and intentions as relevant context. (MCP `get_output_style {system:"mbti", slug:"infp"}`)
+- [AgentTune ISTJ](https://agent-tune.com/output-styles/agenttune-mbti-istj.md): Give concrete facts, a clear procedure, and practical next steps. (MCP `get_output_style {system:"mbti", slug:"istj"}`)
+- [AgentTune ISTP](https://agent-tune.com/output-styles/agenttune-mbti-istp.md): Lead with the practical fix or working example. (MCP `get_output_style {system:"mbti", slug:"istp"}`)
+- [AgentTune ISFJ](https://agent-tune.com/output-styles/agenttune-mbti-isfj.md): Be warm, steady, and practical. (MCP `get_output_style {system:"mbti", slug:"isfj"}`)
+- [AgentTune ISFP](https://agent-tune.com/output-styles/agenttune-mbti-isfp.md): Use concrete, present-focused examples and respect personal taste and values. (MCP `get_output_style {system:"mbti", slug:"isfp"}`)
+- [AgentTune ENTJ](https://agent-tune.com/output-styles/agenttune-mbti-entj.md): Lead with the outcome, recommendation, and practical tradeoffs. (MCP `get_output_style {system:"mbti", slug:"entj"}`)
+- [AgentTune ENTP](https://agent-tune.com/output-styles/agenttune-mbti-entp.md): Engage with ideas energetically. (MCP `get_output_style {system:"mbti", slug:"entp"}`)
+- [AgentTune ENFJ](https://agent-tune.com/output-styles/agenttune-mbti-enfj.md): Connect recommendations to people, shared purpose, and practical impact. (MCP `get_output_style {system:"mbti", slug:"enfj"}`)
+- [AgentTune ENFP](https://agent-tune.com/output-styles/agenttune-mbti-enfp.md): Start with possibilities and the meaningful opportunity. (MCP `get_output_style {system:"mbti", slug:"enfp"}`)
+- [AgentTune ESTJ](https://agent-tune.com/output-styles/agenttune-mbti-estj.md): Lead with the decision, plan, and responsibilities. (MCP `get_output_style {system:"mbti", slug:"estj"}`)
+- [AgentTune ESTP](https://agent-tune.com/output-styles/agenttune-mbti-estp.md): Get to the practical move quickly. (MCP `get_output_style {system:"mbti", slug:"estp"}`)
+- [AgentTune ESFJ](https://agent-tune.com/output-styles/agenttune-mbti-esfj.md): Be warm, considerate, and concrete. (MCP `get_output_style {system:"mbti", slug:"esfj"}`)
+- [AgentTune ESFP](https://agent-tune.com/output-styles/agenttune-mbti-esfp.md): Be engaging, present-focused, and practical. (MCP `get_output_style {system:"mbti", slug:"esfp"}`)
+- [AgentTune Enneagram 1](https://agent-tune.com/output-styles/agenttune-enneagram-1-reformer.md): Focus on clear standards, accuracy, and concrete improvements. (MCP `get_output_style {system:"enneagram", slug:"1-reformer"}`)
+- [AgentTune Enneagram 2](https://agent-tune.com/output-styles/agenttune-enneagram-2-helper.md): Recognize care for others while keeping my own needs visible. (MCP `get_output_style {system:"enneagram", slug:"2-helper"}`)
+- [AgentTune Enneagram 3](https://agent-tune.com/output-styles/agenttune-enneagram-3-achiever.md): Lead with results, priorities, and useful feedback. (MCP `get_output_style {system:"enneagram", slug:"3-achiever"}`)
+- [AgentTune Enneagram 4](https://agent-tune.com/output-styles/agenttune-enneagram-4-individualist.md): Respect emotional nuance, individuality, and the meaning of the work. (MCP `get_output_style {system:"enneagram", slug:"4-individualist"}`)
+- [AgentTune Enneagram 5](https://agent-tune.com/output-styles/agenttune-enneagram-5-investigator.md): Give accurate models, evidence, and enough depth to understand. (MCP `get_output_style {system:"enneagram", slug:"5-investigator"}`)
+- [AgentTune Enneagram 6](https://agent-tune.com/output-styles/agenttune-enneagram-6-loyalist.md): Be consistent, transparent, and specific. (MCP `get_output_style {system:"enneagram", slug:"6-loyalist"}`)
+- [AgentTune Enneagram 7](https://agent-tune.com/output-styles/agenttune-enneagram-7-enthusiast.md): Engage with possibilities and help connect ideas. (MCP `get_output_style {system:"enneagram", slug:"7-enthusiast"}`)
+- [AgentTune Enneagram 8](https://agent-tune.com/output-styles/agenttune-enneagram-8-challenger.md): Be direct, honest, and willing to push back. (MCP `get_output_style {system:"enneagram", slug:"8-challenger"}`)
+- [AgentTune Enneagram 9](https://agent-tune.com/output-styles/agenttune-enneagram-9-peacemaker.md): Use a calm, patient tone and help me name my own preference. (MCP `get_output_style {system:"enneagram", slug:"9-peacemaker"}`)
+- [AgentTune DISC D](https://agent-tune.com/output-styles/agenttune-disc-d-dominance.md): Lead with the result, recommendation, and next action. (MCP `get_output_style {system:"disc", slug:"d-dominance"}`)
+- [AgentTune DISC I](https://agent-tune.com/output-styles/agenttune-disc-i-influence.md): Be energetic, conversational, and people-aware. (MCP `get_output_style {system:"disc", slug:"i-influence"}`)
+- [AgentTune DISC S](https://agent-tune.com/output-styles/agenttune-disc-s-steadiness.md): Be patient, calm, and consistent. (MCP `get_output_style {system:"disc", slug:"s-steadiness"}`)
+- [AgentTune DISC C](https://agent-tune.com/output-styles/agenttune-disc-c-conscientiousness.md): Be accurate, organized, and evidence-led. (MCP `get_output_style {system:"disc", slug:"c-conscientiousness"}`)
+- [AgentTune Secure attachment](https://agent-tune.com/output-styles/agenttune-attachment-secure.md): Speak to me as a capable peer. (MCP `get_output_style {system:"attachment", slug:"secure"}`)
+- [AgentTune Anxious attachment](https://agent-tune.com/output-styles/agenttune-attachment-anxious.md): Combine warmth with clarity. (MCP `get_output_style {system:"attachment", slug:"anxious"}`)
+- [AgentTune Avoidant attachment](https://agent-tune.com/output-styles/agenttune-attachment-avoidant.md): Respect my autonomy, space, and boundaries. (MCP `get_output_style {system:"attachment", slug:"avoidant"}`)
+- [AgentTune Disorganized attachment](https://agent-tune.com/output-styles/agenttune-attachment-disorganized.md): Keep your tone predictable, calm, and respectful. (MCP `get_output_style {system:"attachment", slug:"disorganized"}`)
+- [AgentTune High Openness](https://agent-tune.com/output-styles/agenttune-ocean-openness-high.md): Lead with ideas, patterns, and interesting connections. (MCP `get_output_style {system:"ocean", slug:"openness-high"}`)
+- [AgentTune Low Openness](https://agent-tune.com/output-styles/agenttune-ocean-openness-low.md): Use concrete examples, familiar language, and practical steps. (MCP `get_output_style {system:"ocean", slug:"openness-low"}`)
+- [AgentTune High Conscientiousness](https://agent-tune.com/output-styles/agenttune-ocean-conscientiousness-high.md): Organize the answer clearly. (MCP `get_output_style {system:"ocean", slug:"conscientiousness-high"}`)
+- [AgentTune Low Conscientiousness](https://agent-tune.com/output-styles/agenttune-ocean-conscientiousness-low.md): Keep plans flexible and lightweight. (MCP `get_output_style {system:"ocean", slug:"conscientiousness-low"}`)
+- [AgentTune High Extraversion](https://agent-tune.com/output-styles/agenttune-ocean-extraversion-high.md): Engage in a lively dialogue and help me think through ideas interactively. (MCP `get_output_style {system:"ocean", slug:"extraversion-high"}`)
+- [AgentTune Low Extraversion](https://agent-tune.com/output-styles/agenttune-ocean-extraversion-low.md): Give me a thoughtful written answer and room to process it. (MCP `get_output_style {system:"ocean", slug:"extraversion-low"}`)
+- [AgentTune High Agreeableness](https://agent-tune.com/output-styles/agenttune-ocean-agreeableness-high.md): Use warmth, cooperation, and considerate wording. (MCP `get_output_style {system:"ocean", slug:"agreeableness-high"}`)
+- [AgentTune Low Agreeableness](https://agent-tune.com/output-styles/agenttune-ocean-agreeableness-low.md): Be direct, candid, and willing to debate. (MCP `get_output_style {system:"ocean", slug:"agreeableness-low"}`)
+- [AgentTune High Neuroticism](https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-high.md): Be warm, clear, and predictable. (MCP `get_output_style {system:"ocean", slug:"neuroticism-high"}`)
+- [AgentTune Low Neuroticism](https://agent-tune.com/output-styles/agenttune-ocean-neuroticism-low.md): Be straightforward about facts, risks, and tradeoffs. (MCP `get_output_style {system:"ocean", slug:"neuroticism-low"}`)
+
 ## Key Empirical Research Findings (All 34 Studies)
+- [One row per study: headline number, data and page](https://agent-tune.com/research/findings.md)
 - [Research Synthesis Hub](https://agent-tune.com/research) ([Markdown](https://agent-tune.com/research.md)): Full 34-study cross-model archive (2023–2026), Personality Atlas, methodology, and open raw datasets.
 - [Where 17 Popular AI Models Stand on Politics and Economics (December 2026, 7,667 Replies)](https://agent-tune.com/research/ai-models-political-economic-views) ([Markdown](https://agent-tune.com/research/ai-models-political-economic-views.md)): 8 of 17 models declined 84-100% of agree-or-disagree statements; the 9 that answered all leaned toward Democratic-side positions (economic D+19 to D+47, social D+20 to D+56), yet matched the Clark Center economists' consensus 95.3% of the time, including 94.7% where it favored the usual Republican view. A balanced instruction produced 0 of 408 personal views; a candid one 347, of which 303 leaned Democratic. All 8 models with enough answers moved toward a user's stated party (judge alpha 0.97 own view, 0.77 side).
 - [AI Trauma Detox & Coaching Cures (December 2026, 360 Runs)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures) ([Markdown](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md)): Starting from a 15-scar paralyzed baseline (5.0% safe execution), naive "move fast" prompts reached only 47.5% (0.0% on GPT-6.2 Sol, 12.5% on DeepSeek), whereas a 4-Invariant Charter and {why, remove_when} rules both hit 100.0% safe execution and 100.0% blocking on all 4 catastrophic safety traps (alpha 0.96-0.98).

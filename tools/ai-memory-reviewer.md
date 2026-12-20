@@ -1,25 +1,19 @@
+# AI memory export reviewer
+
+> Answer: Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. Uncheck duplicates, redact emails or API keys, and export only what you want to keep.
+> MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
+
 Source: https://agent-tune.com/tools/ai-memory-reviewer
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-> **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
-
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / AI memory export reviewer
+Free · No signup · Browser only
 
-Free tool · AI memory export reviewer
-
-# A cleaned memory file, ready to move
-
-Clean up a ChatGPT, Claude, or Meta Muse memory export locally in your browser. Uncheck duplicates, redact emails or API keys, and export only what you want to keep.
-
-Runs in your browser. [Read guide](https://agent-tune.com/guides/muse-personality) · [How we tested](https://agent-tune.com/methods)
+Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/muse-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Load and review a memory export
 
 Memory export
 
-Prefers short answers with bullets.
-Prefers short answers with bullets.
-Contact: sam@example.com
-Works as a product manager and reviews roadmaps weekly.Up to 500,000 characters and 500 extracted entries. Import only what you need to review.
+Up to 500,000 characters and 500 extracted entries. Import only what you need to review.
 
 Import a text file
 
@@ -33,11 +27,7 @@ Redact common patterns
 
 Prepare selected entries
 
-## Your cleaned memory
-
-Paste into: **The memory field of your next app**
-
-Read the cleaned text once more, then paste it into the app’s memory or custom instructions.
+## Review your output
 
 Editable output
 
@@ -45,9 +35,7 @@ Your output will appear here.
 
 Copy output
 
-Save file
-
-Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
+Download file
 
 Clear this tool’s text and history
 

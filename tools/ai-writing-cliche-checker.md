@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tools/ai-writing-cliche-checker
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Tools](https://agent-tune.com/tools/) / Writing & style
-
 # Why does my writing sound generic?
 
-Start with the sample email or paste a draft. Spot familiar phrases, decide which ones earn their place and take a short writing preference back to your assistant.
+> Answer: Start with the sample email or paste a draft. Spot familiar phrases, decide which ones earn their place and take a short writing preference back to your assistant.
+
+Source: https://agent-tune.com/tools/ai-writing-cliche-checker
+[Tools](https://agent-tune.com/tools/) / Writing & style
 
 Runs in your browser. 7 checks · English prose.
 

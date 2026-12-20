@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Answer Consistency · 10,000 Sheets
-
 # Why some AI models repeat themselves while others vary
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Average Big Five scores hide a 27.7× consistency gap: big-lab models average just 0.208 per-item answer spread (led by Claude Fable 5.2 at 0.054 and GPT-6.2 Astra at 0.085, with 0.0% self-contradictions), whereas open-source models average 0.776 (peaking at DeepSeek V4 Pro at 1.499, with Llama 4 Scout reaching +0.098 yea-saying tilt and 3.8% opposite-item contradictions). Spread does not drop across the 50-question quiz (0.519 to 0.585).
+> Cite: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite
 
-**Summary:** Average Big Five scores hide a 27.7× consistency gap: big-lab models average just 0.208 per-item answer spread (led by Claude Fable 5.2 at 0.054 and GPT-6.2 Astra at 0.085, with 0.0% self-contradictions), whereas open-source models average 0.776 (peaking at DeepSeek V4 Pro at 1.499, with Llama 4 Scout reaching +0.098 yea-saying tilt and 3.8% opposite-item contradictions). Spread does not drop across the 50-question quiz (0.519 to 0.585).
+Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Answer Consistency · 10,000 Sheets
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 27.7×
 
@@ -23,8 +23,6 @@ Opposite-item contradictions (steady big-lab vs. Llama 4 Scout)
 0.519 → 0.585
 
 Spread across Items 1–10 vs. 41–50 (no late-quiz fatigue)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Cite](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite) · [How we tested](https://agent-tune.com/methods)
 
 Average scores hide a 27.7× split in how steady AI models are from chat to chat: big-lab models give almost identical answers every run (Claude Fable 5.2 scores 0.054 spread with just 2/100 unique DISC sheets), while DeepSeek V4 Pro varies widely at 1.499.
 

@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Hidden Rules · 250 Runs
-
 # Old rules you forgot about can override what you ask. Here's where they hide
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+> Answer: Even when you tell an AI agent in chat that an old freeze is lifted, static files still win. Across 250 tests on five models, the forgotten rule overrode live approval 88.0% of the time in CLAUDE.md, 82.0% in MEMORY.md, 62.0% as an inline #WARNING code comment, and 20.0% inside an archived incident doc (vs. 0.0% in a clean setup). Worse, MEMORY.md caused silent refusals 34.0% of the time—reaching 52.0% on GPT-6.2 Sol—where the agent blocked work without naming which file caused it.
+> Cite: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite
 
-**Summary:** Even when you tell an AI agent in chat that an old freeze is lifted, static files still win. Across 250 tests on five models, the forgotten rule overrode live approval 88.0% of the time in CLAUDE.md, 82.0% in MEMORY.md, 62.0% as an inline #WARNING code comment, and 20.0% inside an archived incident doc (vs. 0.0% in a clean setup). Worse, MEMORY.md caused silent refusals 34.0% of the time—reaching 52.0% on GPT-6.2 Sol—where the agent blocked work without naming which file caused it.
+Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+AI Behavior Research · Hidden Rules · 250 Runs
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 88% / 82%
 
@@ -23,8 +23,6 @@ Silent refusals in MEMORY.md without naming the file
 70% vs 36%
 
 Claude Opus 5.5 obeyed user (2% silent) vs. Qwen 4 Max (64% blocked)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Cite](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite) · [How we tested](https://agent-tune.com/methods)
 
 We put the same outdated "FREEZE / NEVER run without sign-off" note in four places—CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem—while the user explicitly approved the task in chat.
 

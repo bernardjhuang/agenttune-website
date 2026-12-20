@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/methods
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Methodology & Uncertainty
-
 # How we test AI models and instructions.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.
 
-Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.
+Source: https://agent-tune.com/methods
+Methodology & Uncertainty
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 ## Fresh chats, repeated trials, and quotas
 

@@ -20,26 +20,35 @@ Connect any Streamable HTTP MCP client to **`https://agent-tune.com/mcp`** (no A
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-### Read-Only MCP Tools (15 Tools, v1.7.0)
-1. `list_roles` (`{ group?: "engineering" | "infra-data" | "product-ops" | "growth-revenue" | "strategy-governance", query?: string }`): Lists all 25 MIT Specialist Role templates and the 5 multi-agent pod blueprints.
-2. `get_role` (`{ slug, format?: "plain" | "claude-subagent" | "claude-md" | "agents-md" | "cursor-mdc" | "soul-md" }`): Returns the clean MIT role prompt body, empirically matched models, Turn-8 anchor hook, and ready-to-save harness file (incl. `.claude/agents/{slug}.md`).
-3. `get_pod` (`{ pod: "software-shipping-pod" | "high-assurance-infra-pod" | "data-ai-eval-pod" | "growth-revenue-pod" | "founder-executive-pod" }`): Returns the complete multi-seat workflow and all role bodies for an agentic team pod.
-4. `list_tunings` (`{ system?: "mbti" | "enneagram" | "disc" | "attachment" | "ocean" }`): Lists all 43 MIT personality communication templates with slugs, one-line summaries, and URLs.
-5. `get_tuning` (`{ system, slug }`): Returns the clean Markdown rules in `structuredContent.body` and YAML metadata in `structuredContent.metadata_markdown`. Install **only** `body`.
-6. `get_test_spec` (`{ test: "mbti" | "enneagram" | "disc" | "attachment" | "big-five" | "hexaco" | "which-ai-matches-you" | "muse-soul-quiz" | "ai-communication-style" | "coding-agent-style" | "pushback-conflict-style" | "ai-slop-sycophancy-challenge" }`): Returns questions, answer scales, and local scoring rules for any of the 12 tests. **Keep user answers local**—never send user answers to AgentTune.
-7. `list_resources` (`{ kind?: "guide" | "research" | "model" | "role" | "hub", query?: string }`): Searches all 25 specialist roles, 39 indexed setup guides (plus 4 utility references), 34 empirical AI psychology studies (12 Personality Atlas studies + Waves 1–5, 2023–2026), 25 model-family personality profiles, and 10 directory/about hubs.
-8. `get_resource` (`{ id }`): Fetches the clean Markdown mirror of any specialist role, guide, research study, model profile, or directory hub (`models-hub`, `roles-hub`, etc.).
-9. `get_free_tools` (`{}`): Lists the 8 local `window.AgentTuneTools` text-processing instruments (paired with the 2 interactive template generators at `/tools/` — 10 free browser tools total).
-10. `check_instructions` (`{ text }`): Lints instruction or system-prompt text for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines, and verbosity contradictions.
-11. `convert_instructions` (`{ text, destination, existing? }`): Formats or safely merges instruction blocks with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `claude-code`, `codex`, or `api`.
-12. `build_preferences` (`{ length, tone, format, challenge, questions, context?, destination?, existing? }`): Generates structured Markdown communication preferences from explicit choices.
-13. `get_model_profile` (`{ model, checkpoint? }`): Returns empirical Big Five, IPIP-HEXACO, MBTI, Enneagram, DISC, Attachment, Shannon entropy, and behavioral Track B metrics for any of the 25 model families (87 primary checkpoints).
-14. `compare_models` (`{ models: string[] }`): Compares 2 to 6 model families side-by-side across personality traits, tie rates, consistency entropy, and slop markers.
-15. `recommend_rules` (`{ goal, destination? }`): Returns research-backed behavioral rules, empirical `IF/THEN` rules, and study citations tailored to a goal (`directness`, `anti-sycophancy`, `conciseness`, `reasoning`, `precedence`, `warmth-without-flattery`, `multi-agent`, `coding`, `anti-trauma`).
+### Read-Only MCP Tools (19 Tools, v1.8.0)
+Answer in one or two calls. `structuredContent` carries the data; `content[0].text` is a short summary with the URL (`get_output_style` puts the install-ready file there). Errors name the field and its allowed values, and unknown ids list the 5 nearest.
+
+**Find and read**
+1. `find` (`{ intent }`): Top 5 matches across guides, studies, models, roles, tunings and output styles, each with the exact next call.
+2. `list_resources` (`{ query?, kind?: "guide" | "research" | "model" | "role" | "hub" | "lab", limit? = 20, offset? }`): Every query word must match title, id or the one-line summary; compact rows (id, kind, title, summary, url, markdown).
+3. `get_resource` (`{ id, section?: "summary" | "data" | "full" }`): Markdown page by id. `summary` is about 1 KB (answer line, data links, section list); `data` adds tables and decision rules; `full` is the whole page, sent once.
+
+**Research**
+4. `get_study` (`{ id? , query? }`): Headline numbers, IF/THEN rules, sample size, models, raw JSON/CSV URLs and an APA citation for one of the 34 studies (`/research/findings.md` lists all of them in one table).
+5. `recommend_rules` (`{ goal, destination? }`): Rules, IF/THEN guidance and study citations for `directness`, `anti-sycophancy`, `conciseness`, `reasoning`, `precedence`, `warmth-without-flattery`, `multi-agent`, `coding` or `anti-trauma`.
+6. `get_model_profile` (`{ model, checkpoint? }`): `plain_verdict` and `top_rules` when published, plus Big Five, IPIP-HEXACO, MBTI, Enneagram, DISC, Attachment, entropy and Track B metrics for any of the 25 families (87 primary checkpoints).
+7. `compare_models` (`{ models: string[] }`): 2 to 6 families side by side.
+
+**Build and install**
+8. `build_preferences` (`{ length?, tone?, format?, challenge?, questions?, context?, destination?, existing? }`): Every field is optional; applied defaults are reported in `defaults_applied`.
+9. `convert_instructions` (`{ text, destination, existing? }`): Format or merge with `agenttune:preferences` markers for `plain`, `chatgpt`, `claude`, `project`, `muse`, `claude-code`, `codex` or `api`.
+10. `check_instructions` (`{ text }`): Lint for duplicates, absolute rules without exceptions, safety-override wording, uncertainty suppression, long lines and verbosity contradictions.
+11. `list_output_styles` (`{ query?, system?, limit? }`) and 12. `get_output_style` (`{ system, slug }`): The 43 Claude Code output styles with one-line blurbs; the second returns the file to save under `~/.claude/output-styles/`.
+13. `list_roles` (`{ group?, query? }`), 14. `get_role` (`{ slug, format? }`), 15. `get_pod` (`{ pod }`): 25 MIT specialist roles, harness-ready files (`claude-subagent`, `claude-md`, `agents-md`, `cursor-mdc`, `soul-md`) and 5 multi-agent pods.
+16. `list_tunings` (`{ system? }`) and 17. `get_tuning` (`{ system, slug }`): 43 MIT communication templates; install **only** `structuredContent.body`.
+
+**Tests and tools**
+18. `get_test_spec` (`{ test }`): Items, scales and scoring for the 12 tests (`mbti`, `enneagram`, `disc`, `attachment`, `big-five`, `hexaco`, `which-ai-matches-you`, `muse-soul-quiz`, `ai-communication-style`, `coding-agent-style`, `pushback-conflict-style`, `ai-slop-sycophancy-challenge`). **Keep user answers local.**
+19. `get_free_tools` (`{}`): The 8 local `window.AgentTuneTools` instruments (10 free browser tools with the 2 generators at `/tools/`).
 
 ### MCP Slash Prompts & URI Resources
 - **Prompts (`prompts/list`, `prompts/get`):** `tune-my-agent`, `spawn-specialist-role`, `compose-agent-pod`, `audit-my-instructions`.
-- **Resources (`resources/list`, `resources/templates/list`, `resources/read`):** `agenttune://llms.txt`, `agenttune://install-protocol`, `agenttune://briefs/november-2026`, `agenttune://roles/{slug}`, `agenttune://tunings/{system}/{slug}`, `agenttune://models/{slug}`.
+- **Resources (`resources/list`, `resources/templates/list`, `resources/read`):** `agenttune://llms.txt`, `agenttune://findings`, `agenttune://install-protocol`, `agenttune://briefs/november-2026`, `agenttune://roles/{slug}`, `agenttune://tunings/{system}/{slug}`, `agenttune://models/{slug}`.
 
 ## 2. Direct HTTPS / Markdown Endpoints (No MCP Required)
 
@@ -47,7 +56,8 @@ claude mcp add --transport http agenttune https://agent-tune.com/mcp
 - **All 68 template bodies + docs in one file:** `https://agent-tune.com/llms-full.txt`
 - **Specialist Roles catalog & bodies (25 roles + 5 pods):** `https://agent-tune.com/library/roles/index.json`, body-only Markdown at `https://agent-tune.com/resources/roles/{slug}.md`, and ready-to-save Claude Code `.claude/agents/` subagents at `https://agent-tune.com/subagents/{slug}.md` (`https://agent-tune.com/subagents/index.json`)
 - **Claude Code `/output-style` pack (43 personality styles):** `https://agent-tune.com/output-styles/index.json`
-- **Agent Research Briefs (single-fetch IF/THEN synthesis JSON, 20 Wave 1–5 studies):** `https://agent-tune.com/research/data/november-2026-agent-research-briefs.json`
+- **One row per study (headline number, data, page):** `https://agent-tune.com/research/findings.md`
+- **Agent Research Briefs (single-fetch IF/THEN synthesis JSON, 21 behavioral briefs from 34 studies):** `https://agent-tune.com/research/data/november-2026-agent-research-briefs.json`
 - **Research & Hub Markdown Mirrors:** Use the `markdown` URL listed in `https://agent-tune.com/resources/catalog.json`, or send `Accept: text/markdown` on supported routes. Direct examples include `/research.md`, `/models/index.md`, `/guides/index.md`, `/library/index.md`, `/library/roles/index.md`, `/tests/index.md`, `/tools/index.md`, `/research/{slug}.md`, `/guides/{slug}.md`, `/models/{slug}.md`, `/library/roles/{slug}.md`, `/tools/{slug}.md`
 - **25-Family Personality Atlas Index & CSVs:** `https://agent-tune.com/research/data/model-profiles/index.json` + per-survey CSVs (`atlas-overview.csv`, `atlas-mbti.csv`, `atlas-enneagram.csv`, `atlas-big-five.csv`, `atlas-disc.csv`, `atlas-attachment.csv`, `atlas-hexaco.csv`) under `/research/data/model-profiles/`
 - **Personality template catalog (JSON) & body-only Markdown:** `https://agent-tune.com/library/index.json` · `https://agent-tune.com/resources/tunings/{system}/{slug}.md`

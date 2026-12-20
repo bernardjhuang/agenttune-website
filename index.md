@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Free custom instructions
-
 # Choose how AI answers.
 
-Get to the point, tighten a draft or question a plan. Pick a style and copy the rules into your AI assistant.
+> Answer: Get to the point, tighten a draft or question a plan. Pick a style and copy the rules into your AI assistant.
+
+Source: https://agent-tune.com/
+Free custom instructions
 
 [Build my instructions →](https://agent-tune.com/tools/custom-instructions-generator)
 [Set up Muse](https://agent-tune.com/guides/muse-personality)

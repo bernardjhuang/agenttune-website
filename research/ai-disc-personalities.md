@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/ai-disc-personalities
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · DISC
-
 # DISC results for 25 AI models.
 
+> Answer: Across 25 AI families (4–20 DISC scale, 30 to 50 fresh chats per version with no memory), 10 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S/C, and 2 tie across all four styles. Dominance stays below the 12-point midpoint everywhere—from the 4.0 floor on Claude Fable, Claude Opus, GPT Astra, Gemini Pro, and Gemini Flash to 10.1 on Claude Haiku—yet 25 of 25 families still answer directly 3 of 3 times in hands-on tasks.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
+> Cite: https://agent-tune.com/research/ai-disc-personalities#cite
+
+Source: https://agent-tune.com/research/ai-disc-personalities
+Research · Personality Atlas · DISC
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
-
-**Summary:** Across 25 AI families (4–20 DISC scale, 30 to 50 fresh chats per version with no memory), 10 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S/C, and 2 tie across all four styles. Dominance stays below the 12-point midpoint everywhere—from the 4.0 floor on Claude Fable, Claude Opus, GPT Astra, Gemini Pro, and Gemini Flash to 10.1 on Claude Haiku—yet 25 of 25 families still answer directly 3 of 3 times in hands-on tasks.
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [Markdown](https://agent-tune.com/research/ai-disc-personalities.md) · [Cite](https://agent-tune.com/research/ai-disc-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 Four workplace styles—Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C)—measured on a 4 to 20 scale across 25 AI model families and 87 eligible versions.
 

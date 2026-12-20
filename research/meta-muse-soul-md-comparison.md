@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research/meta-muse-soul-md-comparison
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Research](https://agent-tune.com/research) / Meta Muse · Reply styles
-
 # Which Soul.md fits your work?
 
-Pick the answer you’d keep. Reveal the rules behind it, then check how those rules work in your own Muse account.
+> Answer: Pick the answer you’d keep. Reveal the rules behind it, then check how those rules work in your own Muse account.
+
+Source: https://agent-tune.com/research/meta-muse-soul-md-comparison
+[Research](https://agent-tune.com/research) / Meta Muse · Reply styles
 
 Runs in your browser. Illustrative replies · Test your own setup.
 

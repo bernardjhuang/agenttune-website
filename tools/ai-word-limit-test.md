@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tools/ai-word-limit-test
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Tools](https://agent-tune.com/tools/) / Word count & brevity
-
 # Can AI stick to 100 words?
 
-With a checklist, 47 of 50 replies stayed within 100 words. Two more came close. Check your answer and see how the scoring rule changes the result.
+> Answer: With a checklist, 47 of 50 replies stayed within 100 words. Two more came close. Check your answer and see how the scoring rule changes the result.
+
+Source: https://agent-tune.com/tools/ai-word-limit-test
+[Tools](https://agent-tune.com/tools/) / Word count & brevity
 
 Runs in your browser. 200 archived replies · 5 models.
 

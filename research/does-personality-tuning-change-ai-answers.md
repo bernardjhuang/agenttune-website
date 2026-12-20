@@ -1,14 +1,13 @@
-Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI behavior · November 2026 · 540 replies
-
 # Does personality tuning change AI answers?
 
+> Answer: Accuracy depended on the model. With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct and Claude Fable 5.2 went from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%, a difference of one reply.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json)
+> Cite: https://agent-tune.com/research/does-personality-tuning-change-ai-answers#cite
+
+Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+AI behavior · November 2026 · 540 replies
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
-
-**Summary:** Accuracy depended on the model. With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct and Claude Fable 5.2 went from 96.7% to 100%. GPT-6.2 Sol went from 100% to 98.3%, a difference of one reply.
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [Markdown](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [Cite](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tried the same 20 tasks with default settings, plain instructions and those instructions plus an INTJ label.
 

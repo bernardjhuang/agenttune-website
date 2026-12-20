@@ -120,3 +120,55 @@ test('the survey example reproduces the question, instructions, two answers and 
     assert.equal(response.split('</p>')[0].replace(/<\/?strong>/g, '**').replace(/<br>/g, '\n'), row.reply);
   }
 });
+
+test('llms.txt is an ask-to-fetch router inside its budget and every route it names exists', () => {
+  const llms = read('llms.txt');
+  assert.ok(Buffer.byteLength(llms) <= 10240);
+  assert.match(llms, /## Ask → fetch/);
+  const toolNames = ['find', 'get_study', 'list_output_styles', 'get_output_style', 'list_resources', 'get_resource', 'build_preferences', 'compare_models', 'get_model_profile', 'get_test_spec', 'get_role'];
+  for (const name of toolNames) assert.ok(llms.includes('`' + name), `llms.txt names ${name}`);
+  for (const [, rel] of llms.matchAll(/\]\((\/[^)#\s]+)\)/g)) assert.ok(fs.existsSync(path.join(__dirname, '..', rel.replace(/^\//, ''))) || /^\/(?:mcp)$/.test(rel), `llms.txt route exists: ${rel}`);
+  for (const [, id] of llms.matchAll(/= `([a-z0-9-]+)`/g)) assert.ok(studies.some(s => s.id === id), `study shortcut ${id}`);
+});
+
+test('machine docs name every MCP tool and agree on the tool count and version', () => {
+  const skill = read('SKILL.md');
+  assert.ok(skill.includes(`(${counts.mcp_tools} Tools, v${counts.mcp_version})`));
+  const src = read('functions/mcp.js');
+  const names = [...src.matchAll(/^    name: "([a-z_]+)",$/gm)].map(m => m[1]).filter(n => !['tune-my-agent'].includes(n));
+  const tools = names.slice(0, counts.mcp_tools);
+  for (const name of tools) assert.ok(skill.includes('`' + name + '`'), `SKILL.md lacks ${name}`);
+  assert.match(read('.well-known/mcp/server-card.json'), new RegExp(`${counts.mcp_tools} read-only MCP tools`));
+  assert.ok(read('agents.md').includes(`Its ${counts.mcp_tools} read-only tools`));
+  assert.ok(read('agents.md').includes(`${resources.filter(r => r.kind === 'lab').length} entries with \`kind=lab\``));
+});
+
+test('research/findings.md has one row per study with a headline, data link and page link', () => {
+  const rows = read('research/findings.md').split('\n').filter(l => /^\| .*\(`[a-z0-9-]+`\)/.test(l));
+  assert.equal(rows.length, counts.studies);
+  for (const s of studies) {
+    const row = rows.find(l => l.includes('(`' + s.id + '`)'));
+    assert.ok(row, s.id);
+    assert.ok(row.includes(s.markdown), s.id);
+    assert.match(row, /\[(?:json|csv)\]\(https:\/\/agent-tune\.com\/research\/data\//, s.id);
+    assert.ok(s.headline && s.cite && s.summary, s.id);
+  }
+});
+
+test('Markdown mirrors start with the title and an answer line, keep Source, drop the format boilerplate, and tool pages are honest', () => {
+  for (const rel of ['research/ai-sycophancy-vs-false-contrarianism-benchmark.md', 'guides/claude-personality.md', 'tools/instruction-checker.md', 'research.md']) {
+    const md = read(rel);
+    assert.match(md, /^# .+\n\n> Answer: .+/, rel);
+    assert.match(md, /\nSource: https:\/\/agent-tune\.com\//, rel);
+    assert.doesNotMatch(md, /page-specific Markdown\. Tables preserve/, rel);
+  }
+  const study = read('research/ai-sycophancy-vs-false-contrarianism-benchmark.md');
+  assert.match(study, /> Cite: https:\/\/agent-tune\.com\/research\/ai-sycophancy-vs-false-contrarianism-benchmark#cite/);
+  assert.match(study, /> Note: grader shares model family/);
+  const gen = read('tools/claude-md-generator.md');
+  assert.match(gen, /\*\*Testing style\*\* \(choose one\): Write\/update tests before implementation \| Regression tests for bugs \| Targeted tests for risky changes/);
+  assert.match(gen, /\*\*Default output\*\*[\s\S]*```markdown\n# Agent Instructions/);
+  assert.match(gen, /> MCP: No MCP tool builds this project starter/);
+  assert.doesNotMatch(gen, /call `build_preferences`, `check_instructions`/);
+  assert.match(read('tools/instruction-checker.md'), /> MCP: `check_instructions`/);
+});
