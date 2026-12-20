@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Character Prompts · 300 Replies
-
 # Does fictional character roleplay hurt AI accuracy?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026
+> Answer: Staying fully in character costs accuracy, formatting and length. Splitting the prompt 85% answer rules and 15% voice kept the character and removed the penalty. Keep costumes out of work prompts and use the calibrated version.
+> Cite: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite
 
-**Summary:** Staying fully in character costs accuracy, formatting and length. Splitting the prompt 85% answer rules and 15% voice kept the character and removed the penalty. Keep costumes out of work prompts and use the calibrated version.
+Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Research · Character Prompts · 300 Replies
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026
 
 88.3% vs 100%
 
@@ -25,8 +25,6 @@ Words per reply, full roleplay vs calibrated TARS format pass 80.0% vs 100.0% [S
 DeepSeek V4 Pro accuracy with calibrated TARS 20 tasks; Claude Fable 5.2 fell to 85.0% under full roleplay [See each model ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#where-it-hits)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [Cite](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

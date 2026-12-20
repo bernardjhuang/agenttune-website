@@ -1,7 +1,7 @@
 {
   "schema": "agenttune-quiz-catalogue-v1",
   "site": "https://agent-tune.com",
-  "generated_for": "2026-11-27",
+  "generated_for": "2026-12-20",
   "quiz_count": 12,
   "interactive_test_count": 1,
   "groups": [

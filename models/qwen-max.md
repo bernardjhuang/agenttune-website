@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/qwen-max
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Qwen
-
 # What Qwen Max is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Qwen4 Max held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/qwen-max#cite
 
-**In short:** Qwen4 Max held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
+Source: https://agent-tune.com/models/qwen-max
+Model profile · Qwen
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Checklist writers
 People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions. Who it suits
 
 [Tune Qwen Max](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=qwen-max#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/qwen-max.md) · [Cite](https://agent-tune.com/models/qwen-max#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five Qwen flagship releases (Qwen 2.5 72B, Qwen 3 235B, Qwen 3.7 Max, Qwen 3.8 Max, and Qwen 4 Max) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how quiz defaults hold up in live replies.
 

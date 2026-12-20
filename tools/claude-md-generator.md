@@ -1,12 +1,24 @@
-# Free CLAUDE.md generator.
+# Your project CLAUDE.md, ready to commit
 
-> Answer: Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions…
+> Answer: Add your stack and commands, choose three habits, and copy a short `CLAUDE.md` for Claude Code. The same text works as `AGENTS.md`.
 > MCP: No MCP tool builds this project starter. `build_preferences` writes personal reply preferences, not project test, diff or dependency rules. For a role-specific file use `get_role {slug, format:"claude-md"}`. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/claude-md-generator
-Free tool · no signup
+Free tool · CLAUDE.md & AGENTS.md generator
 
-Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
+Runs in your browser. [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality) · [Personal tone rules](https://agent-tune.com/tools/custom-instructions-generator)
+
+## Your project
+
+An example project is filled in; replace it with yours. Clear the example
+
+- **Stack** (your text): example "TypeScript, Node 22, Vitest"
+
+- **Build command** (your text): example "npm run build"
+
+- **Test command** (your text): example "npm test"
+
+- **Repo layout (one folder per line)** (your text): example "src/ - application code tests/ - unit tests docs/ - written guides"
 
 - **Testing style** (choose one): Write/update tests before implementation | Regression tests for bugs | Targeted tests for risky changes (default: Write/update tests before implementation)
 
@@ -14,11 +26,13 @@ Answer three quick questions to build a clean project `CLAUDE.md` starter for Cl
 
 - **Dependencies** (choose one): Ask before adding packages | Prefer native APIs/existing utilities | Common packages allowed with rationale (default: Ask before adding packages)
 
-Copy CLAUDE.md
+Add a “Generated with agent-tune.com” line
 
-Download CLAUDE.md
+## Your CLAUDE.md
 
-Merge this into `CLAUDE.md` in your repo root alongside your build and test commands. Keep what helps and [edit it like code](https://agent-tune.com/guides/claude-code-personality).
+Paste into: **CLAUDE.md in your repo root**
+
+Save it as `CLAUDE.md` at the repo root, or merge it into the file you already have. Keep your own build and test commands. Use `~/.claude/CLAUDE.md` for personal rules.
 
 **Default output** (first option of each setting; the page rewrites it as you choose):
 
@@ -35,9 +49,15 @@ You are working in a repository configured for Claude Code. Follow the requested
 - For long tasks, share brief updates at meaningful checkpoints.
 - Never claim tests passed unless you actually ran them.
 - End with files changed, commands run, and remaining risks.
-
-<!-- Generated with agent-tune.com/tools/claude-md-generator -->
 ```
+
+No published limit. Aim for well under 200 lines.
+
+Copy CLAUDE.md
+
+Save CLAUDE.md
+
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to AGENTS.md or another app](https://agent-tune.com/tools/instruction-converter)
 
 ## What CLAUDE.md does.
 

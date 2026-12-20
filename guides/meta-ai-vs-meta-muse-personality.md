@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Meta AI & Meta Muse
-
 # Meta AI vs. Meta Muse: how to move a style preference
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: Use a Meta AI chat prompt if you want one chat in WhatsApp, Instagram, Messenger or on the web to change. Use Meta Muse Soul.md if you want the preference saved in the Muse app. Test either one with the same question before and after.
 
-**Quick answer:** Use a Meta AI chat prompt if you want one chat in WhatsApp, Instagram, Messenger or on the web to change. Use Meta Muse Soul.md if you want the preference saved in the Muse app. Test either one with the same question before and after.
+Source: https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality
+Guide · Meta AI & Meta Muse
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 ## Meta AI vs. Meta Muse: which one are you using?
 

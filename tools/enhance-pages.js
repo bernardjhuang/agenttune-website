@@ -201,6 +201,12 @@ function toolDefaultOutput(html){
  try{require('node:vm').runInNewContext(m[1],ctx,{timeout:500});}catch{return '';}
  return String((els.out&&els.out.textContent)||'').trim();
 }
+function fieldLine(label,value){
+ const name=plain(label).replace(/\s+/g,' ').trim();
+ if(!name)return '';
+ const example=plain(value||'').replace(/\s+/g,' ').trim();
+ return '\n\n- **'+name+'** (your text)'+(example?': example "'+example+'"':'')+'\n\n';
+}
 function selectLine(label,opts){
  const names=[...opts.matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/gi)].map(o=>plain(o[1]).replace(/\s+/g,' ').trim()).filter(Boolean);
  if(!names.length)return '';
@@ -261,7 +267,9 @@ function markdown(html,url){
     .replace(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/g,(_,t)=>stash('\x60\x60\x60markdown\n'+plainCode(t)+'\n\x60\x60\x60'))
     .replace(/<a[^>]*data-use[^>]*>[\s\S]*?<\/a>/g, '');
  }
- text=text.replace(/<label\b[^>]*>([\s\S]*?)<\/label>\s*<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,l,opts)=>selectLine(l,opts))
+ text=text.replace(/<label\b[^>]*>((?:(?!<label\b)[\s\S])*?)<\/label>\s*<input\b(?=[^>]*\btype="(?:text|search|url|number)")(?=(?:[^>]*?\bvalue="([^"]*)")?)[^>]*>/gi,(_,l,v)=>fieldLine(l,v))
+  .replace(/<label\b[^>]*>((?:(?!<label\b)[\s\S])*?)<\/label>\s*<textarea\b[^>]*>([\s\S]*?)<\/textarea>/gi,(_,l,v)=>fieldLine(l,v))
+  .replace(/<label\b[^>]*>((?:(?!<label\b)[\s\S])*?)<\/label>\s*<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,l,opts)=>selectLine(l,opts))
   .replace(/<select\b[^>]*>([\s\S]*?)<\/select>/gi,(_,opts)=>selectLine('Options',opts))
   .replace(/<pre\b[^>]*class="[^"]*\btool-out\b[^"]*"[^>]*>\s*<\/pre>/gi,()=>{const out=toolDefaultOutput(html);return out?stash('**Default output** (first option of each setting; the page rewrites it as you choose):\n\n'+'\x60\x60\x60markdown\n'+out+'\n\x60\x60\x60'):'';});
 text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>\s*<desc[^>]*>([\s\S]*?)<\/desc>[\s\S]*?<\/svg>/g,(_,t,d)=>stash('> **Chart — '+plain(t)+':** '+plain(d)))

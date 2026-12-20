@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/cursor-rules-vs-agents-md-test
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Developer guide · Cursor rules
-
 # Which Cursor rules and AGENTS.md files show up?
 
-Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.
+> Answer: Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.
+
+Source: https://agent-tune.com/guides/cursor-rules-vs-agents-md-test
+[Guides](https://agent-tune.com/guides/) / Developer guide · Cursor rules
 
 Runs in your browser. 18 local inspections · Grok Build TUI 2.0.21.
 

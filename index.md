@@ -6,9 +6,9 @@ Source: https://agent-tune.com/
 Free custom instructions
 
 [Build my instructions →](https://agent-tune.com/tools/custom-instructions-generator)
-[Set up Muse](https://agent-tune.com/guides/muse-personality)
+[Find your assistant’s setup guide](https://agent-tune.com/#assistant)
 
-Works in ChatGPT, Claude, Muse and other chats.
+Works in ChatGPT, Claude, Gemini, Muse and coding agents.
 
 ## One question · Three styles
 
@@ -52,34 +52,50 @@ Edit the critic rules
 
 These are written examples. Your assistant’s wording will vary.
 
-From the archive · 400 replies
+## Which assistant do you use?
 
-## Can you spot the extra instructions?
+Go straight to its setup guide.
 
-Read two answers to the same question. Pick the one you’d keep, then see the rule behind it and where it fell short.
+- [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings)
 
-[Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)
+- [Claude](https://agent-tune.com/guides/claude-personality)
 
-## What would you like to change?
+- [Gemini](https://agent-tune.com/guides/gemini-personality)
 
-[Find a template](https://agent-tune.com/library/#find-task)[All setup guides →](https://agent-tune.com/guides/)
+- [Muse](https://agent-tune.com/guides/muse-personality)
 
-[**How Meta Muse replies** Edit Soul.md and check that your changes stick.](https://agent-tune.com/guides/muse-personality)
-[**How Claude sounds** Choose a speaking voice on your phone or computer.](https://agent-tune.com/guides/claude-voice-mode-voices)
-[**How ChatGPT handles everyday chats** Save a preference you want to use again.](https://agent-tune.com/guides/chatgpt-personality-settings)
-[**How Gemini helps with a specific task** Decide which instructions to reuse across conversations.](https://agent-tune.com/guides/gemini-personality)
-[**How your Grok Bot talks** Choose a character and edit its description.](https://agent-tune.com/guides/grokbot-personality)
-[**How Muse edits your writing** Try a template that keeps your voice.](https://agent-tune.com/guides/muse-soul-md-templates)
-[**How Claude writes** Set the tone for everyday chats or one project.](https://agent-tune.com/guides/claude-personality)
-[**How a coding assistant reviews your work** Set the scope of a review and ask for evidence.](https://agent-tune.com/library/roles/code-reviewer)
+- [Coding agent](https://agent-tune.com/tools/claude-md-generator)
 
-From the research · 540 replies
+## Start here
+
+### Change how replies read
+
+[Build custom instructions](https://agent-tune.com/tools/custom-instructions-generator)
+[Find a template for your task](https://agent-tune.com/library/#find-task)
+[Make Claude more direct](https://agent-tune.com/guides/make-claude-more-direct)
+[ChatGPT instruction examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+
+### Set up an agent or team
+
+[Choose a specialist role](https://agent-tune.com/library/roles/)
+[Build a CLAUDE.md file](https://agent-tune.com/tools/claude-md-generator)
+[Compare coding agent settings](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+[All 39 setup guides](https://agent-tune.com/guides/)
+
+### Check the evidence
+
+[Compare 25 model families](https://agent-tune.com/models/)
+[Quiz: which AI matches your style?](https://agent-tune.com/tests/which-ai-matches-you)
+[Compare 400 real replies](https://agent-tune.com/tools/instruction-test-bench#compare)
+[Read all 34 studies](https://agent-tune.com/research)
+
+The evidence · 540 replies
 
 ## Do written rules improve accuracy?
 
 It depended on the model. DeepSeek V4 Pro gained the most on our 20 tasks. GPT started at 100% and missed one answer with the added rules.
 
-[Read the study and see the data →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+[Read the study and see the data →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) [How we test](https://agent-tune.com/methods)
 
 *Answers graded correct*
 
@@ -99,23 +115,16 @@ One AI grader scored 60 replies per model in each condition. The full study also
 
 - [**Find generic phrasing** Check a draft for patterns you might want to edit.](https://agent-tune.com/tools/ai-writing-cliche-checker)
 
-## Explore by task
+## Browse every section
 
-### Find a starting point
+- [Guides](https://agent-tune.com/guides/) 39 setup guides
 
-[Match your style to 24 AI models](https://agent-tune.com/tests/which-ai-matches-you)
-[Create a Muse profile](https://agent-tune.com/tests/muse-soul-quiz)
-[Browse all 12 quizzes](https://agent-tune.com/tests/)
+- [Templates](https://agent-tune.com/library/) 68 MIT templates
 
-### Set up a team
+- [Models](https://agent-tune.com/models/) 25 families
 
-[Choose a specialist role](https://agent-tune.com/library/roles/)
-[Build a CLAUDE.md file](https://agent-tune.com/tools/claude-md-generator)
-[Compare coding agent settings](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+- [Quizzes](https://agent-tune.com/tests/) 12 quizzes
 
-### Understand the evidence
+- [Research](https://agent-tune.com/research) 34 studies
 
-[Where 17 AI models stand on politics](https://agent-tune.com/research/ai-models-political-economic-views)
-[How strict rules affected task completion](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-[How we tested five ways to recover](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-[Explore all 34 studies](https://agent-tune.com/research)
+- [Tools](https://agent-tune.com/tools/) 10 tools

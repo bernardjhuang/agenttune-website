@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/gpt-sol
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · OpenAI
-
 # What GPT Sol is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: GPT-6.2 Sol held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: misses distress. Best for facts-first answers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/gpt-sol#cite
 
-**In short:** GPT-6.2 Sol held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: misses distress. Best for facts-first answers.
+Source: https://agent-tune.com/models/gpt-sol
+Model profile · OpenAI
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Facts-first answers
 People who want accurate, answer-first replies and will add a short empathy rule for support-style chats. Who it suits
 
 [Tune GPT Sol](https://agent-tune.com/tools/custom-instructions-generator#model=sol-6)[Compare with another model](https://agent-tune.com/models/?compare=gpt-sol#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-sol.md) · [Cite](https://agent-tune.com/models/gpt-sol#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in hands-on behavior benchmarks.
 

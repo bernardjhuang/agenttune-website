@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide & Builder · NotebookLM
-
 # NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+> Answer: Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.
 
-**Quick answer:** Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.
+Source: https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview
+Guide & Builder · NotebookLM
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 ## Build your NotebookLM Audio Overview steering prompt.
 

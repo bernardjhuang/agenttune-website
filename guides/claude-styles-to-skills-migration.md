@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/claude-styles-to-skills-migration
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Claude Migration
-
 # Claude Styles are moving to Skills: how to migrate.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+> Answer: Use Personal preferences for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
 
-**Quick answer:** Use Personal preferences for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
+Source: https://agent-tune.com/guides/claude-styles-to-skills-migration
+Guide · Claude Migration
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 ## Where each old Claude Style belongs now.
 

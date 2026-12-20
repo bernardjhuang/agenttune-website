@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tests/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Tests · 12 quizzes and 1 interactive test
-
 # What would you like help choosing?
 
-Pick what you want, answer a few questions and leave with something to paste. Everything is scored in your browser, with no email.
+> Answer: Pick what you want, answer a few questions and leave with something to paste. Everything is scored in your browser, with no email.
+
+Source: https://agent-tune.com/tests/
+Tests · 12 quizzes and 1 interactive test
 
 [An AI model · Which model writes the way I like? · 2 min · 10 questions](https://agent-tune.com/tests/which-ai-matches-you)
 [A reply style · How should my assistant talk to me? · 3 min · 12 reply pairs](https://agent-tune.com/tests/ai-communication-style)

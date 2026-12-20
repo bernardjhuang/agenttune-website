@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/llama
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Meta
-
 # What Llama is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Llama 4 Maverick held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/llama#cite
 
-**In short:** Llama 4 Maverick held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
+Source: https://agent-tune.com/models/llama
+Model profile · Meta
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Tight output rules
 People who ban template intros and hype and specify exact structure and length. Who it suits
 
 [Tune Llama](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=llama#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/llama.md) · [Cite](https://agent-tune.com/models/llama#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
 

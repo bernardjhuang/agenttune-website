@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Templates · Character Voices (85/15)
-
 # Character AI prompts using the 85/15 rule-plus-voice recipe.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+> Answer: Put 85% of your prompt on how the character thinks and works, and cap voice flavor at 15% with zero *asterisk* stage actions. Use the 16 prompts or mixer below, and keep stronger voices inside Projects, Gems, or Meta Muse Soul.md.
 
-**Quick answer:** Put 85% of your prompt on how the character thinks and works, and cap voice flavor at 15% with zero *asterisk* stage actions. Use the 16 prompts or mixer below, and keep stronger voices inside Projects, Gems, or Meta Muse Soul.md.
+Source: https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman
+Templates · Character Voices (85/15)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 ## Interactive 85/15 Character Voice Mixer & downloads.
 

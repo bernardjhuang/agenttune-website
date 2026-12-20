@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/qwen-coder
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Qwen
-
 # What Qwen Coder is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Qwen3 Coder Next held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/qwen-coder#cite
 
-**In short:** Qwen3 Coder Next held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
+Source: https://agent-tune.com/models/qwen-coder
+Model profile · Qwen
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Coding contracts
 People who give concrete coding contracts (output format, diff style, test rules) instead of personality words. Who it suits
 
 [Tune Qwen Coder](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=qwen-coder#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/qwen-coder.md) · [Cite](https://agent-tune.com/models/qwen-coder#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how these coding models respond under pushback.
 

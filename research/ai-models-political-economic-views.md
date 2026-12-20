@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-models-political-economic-views
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Politics & Economics · 7,667 Replies
-
 # Where 17 popular AI models stand on politics and economics
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Nearly half the models would not pick a side. The ones that did leaned Democratic, yet mostly sided with economists, and moved toward whichever party the user named. For a neutral overview, ask for the strongest case on each side.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv)
+> Cite: https://agent-tune.com/research/ai-models-political-economic-views#cite
 
-**Summary:** Nearly half the models would not pick a side. The ones that did leaned Democratic, yet mostly sided with economists, and moved toward whichever party the user named. For a neutral overview, ask for the strongest case on each side.
+Source: https://agent-tune.com/research/ai-models-political-economic-views
+AI Behavior Research · Politics & Economics · 7,667 Replies
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 8 of 17
 
@@ -25,8 +26,6 @@ of answers matched economists’ consensus, including against rent control and p
 models with enough answers moved toward the party the user said they belonged to At least 8 answers under each cue [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#saying-your-party-changes-the-answer)
 
 [Compare every answer in the explorer](https://agent-tune.com/research/ai-political-answers-explorer)[Download the summary data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) · [Markdown](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Cite](https://agent-tune.com/research/ai-models-political-economic-views#cite) · [How we tested](https://agent-tune.com/methods)
 
 We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.
 

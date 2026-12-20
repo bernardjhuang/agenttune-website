@@ -8,7 +8,7 @@
       "summary": "Compare CLAUDE.md, AGENTS.md, .cursor/rules/*.mdc, copilot-instructions.md, GEMINI.md, Windsurf, and Cline: paths, frontmatter, limits, and templates.",
       "url": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix",
       "markdown": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md",
-      "revision": "cc3a54ce9991",
+      "revision": "316664832b1b",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -19,7 +19,7 @@
       "summary": "Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.",
       "url": "https://agent-tune.com/guides/ai-custom-instructions-character-limits",
       "markdown": "https://agent-tune.com/guides/ai-custom-instructions-character-limits.md",
-      "revision": "5b0aeef1f78e",
+      "revision": "71822b9e110c",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -30,7 +30,7 @@
       "summary": "Which rule wins when Custom Instructions, Projects, Skills, AGENTS.md, and Saved Memory clash across ChatGPT, Claude, Codex & Meta Muse—plus how to fix it.",
       "url": "https://agent-tune.com/guides/ai-instruction-precedence-overrides",
       "markdown": "https://agent-tune.com/guides/ai-instruction-precedence-overrides.md",
-      "revision": "77e60c7b9a70",
+      "revision": "7a5715e81407",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -41,7 +41,7 @@
       "summary": "Plain-English definitions for AI personality tuning: custom instructions, Soul.md, AGENTS.md, answer consistency, fresh-chat testing, and honest pushback.",
       "url": "https://agent-tune.com/guides/ai-personality-glossary",
       "markdown": "https://agent-tune.com/guides/ai-personality-glossary.md",
-      "revision": "b72e999faa9b",
+      "revision": "826c3d8b48ef",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -52,7 +52,7 @@
       "summary": "Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.",
       "url": "https://agent-tune.com/guides/ai-personality-templates",
       "markdown": "https://agent-tune.com/guides/ai-personality-templates.md",
-      "revision": "a7dd4a2b92dc",
+      "revision": "fce338c5db27",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -63,7 +63,7 @@
       "summary": "Change GPT-6.2 Astra and GPT-6 Pro's personality in ChatGPT Custom Instructions, Codex ~/.codex/AGENTS.md, and the API—with copy-paste rules and benchmarks.",
       "url": "https://agent-tune.com/guides/astra-personality",
       "markdown": "https://agent-tune.com/guides/astra-personality.md",
-      "revision": "74325d882b54",
+      "revision": "26a991b11d7b",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -74,7 +74,7 @@
       "summary": "Find short ChatGPT Custom Instructions for all 16 MBTI types. Pick a style, edit the wording and test it in a new chat.",
       "url": "https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type",
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md",
-      "revision": "bd98a0af36af",
+      "revision": "0c0a8e1c75e6",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -85,7 +85,7 @@
       "summary": "Copy a short ChatGPT setup for your role. Includes downloadable files, three project templates and current character limits by plan.",
       "url": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples",
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md",
-      "revision": "3c3e5b772eb6",
+      "revision": "35b1a03cc721",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -96,7 +96,7 @@
       "summary": "Choose a ChatGPT personality preset, save reply rules in Custom Instructions or set up a project. Compare nine voices and try three ready-to-use setups.",
       "url": "https://agent-tune.com/guides/chatgpt-personality-settings",
       "markdown": "https://agent-tune.com/guides/chatgpt-personality-settings.md",
-      "revision": "2998cc61d5b8",
+      "revision": "528c173bae32",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -107,7 +107,7 @@
       "summary": "Customize Claude Code's personality with ~/.claude/output-styles (/output-style + keep-coding-instructions: true) and clean CLAUDE.md starter templates.",
       "url": "https://agent-tune.com/guides/claude-code-personality",
       "markdown": "https://agent-tune.com/guides/claude-code-personality.md",
-      "revision": "a2411a2e1fc1",
+      "revision": "0c536b2ec557",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -118,7 +118,7 @@
       "summary": "Change Claude’s written tone with 7 copy-paste prompts for Personal preferences. Find Project instructions, spoken voice settings and our directness tests.",
       "url": "https://agent-tune.com/guides/claude-personality",
       "markdown": "https://agent-tune.com/guides/claude-personality.md",
-      "revision": "f1a08d408d83",
+      "revision": "8d78cc92ec07",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -129,7 +129,7 @@
       "summary": "Anthropic retired Claude's per-chat Styles dropdown in favor of Personal Preferences, Skills, and Claude Code output styles. Copy-paste migration steps.",
       "url": "https://agent-tune.com/guides/claude-styles-to-skills-migration",
       "markdown": "https://agent-tune.com/guides/claude-styles-to-skills-migration.md",
-      "revision": "d951a359e197",
+      "revision": "3f5cfd87508d",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -140,7 +140,7 @@
       "summary": "Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.",
       "url": "https://agent-tune.com/guides/claude-voice-mode-voices",
       "markdown": "https://agent-tune.com/guides/claude-voice-mode-voices.md",
-      "revision": "d83c5fa6b217",
+      "revision": "cb62f87f3488",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -151,7 +151,7 @@
       "summary": "How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.",
       "url": "https://agent-tune.com/guides/codex-agents-md-guide",
       "markdown": "https://agent-tune.com/guides/codex-agents-md-guide.md",
-      "revision": "400783ade3ad",
+      "revision": "fbd948e7f458",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -162,7 +162,7 @@
       "summary": "Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.",
       "url": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions",
       "markdown": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md",
-      "revision": "78f7d0fb73e2",
+      "revision": "b88f8c6fd907",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -173,7 +173,7 @@
       "summary": "Copy-paste AI custom instructions for all 9 Enneagram types (300–500 chars each)—plus how wings and ties work in our free Enneagram test.",
       "url": "https://agent-tune.com/guides/enneagram-ai-prompts",
       "markdown": "https://agent-tune.com/guides/enneagram-ai-prompts.md",
-      "revision": "ad2b01499f10",
+      "revision": "ecfad4fa4c1b",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -184,7 +184,7 @@
       "summary": "Copy-paste MIT JavaScript Enneagram scorer (score.js), live 36-item tie-preserving demo & runnable React + TypeScript ZIP. Zero backend or API keys.",
       "url": "https://agent-tune.com/guides/enneagram-test-react-typescript",
       "markdown": "https://agent-tune.com/guides/enneagram-test-react-typescript.md",
-      "revision": "f16c703943d5",
+      "revision": "a3b5addb4bc2",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-20"
     },
@@ -195,7 +195,7 @@
       "summary": "16 copy-paste character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our 85/15 rule-plus-voice recipe with zero accuracy loss.",
       "url": "https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman",
       "markdown": "https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md",
-      "revision": "1c9955428876",
+      "revision": "2ea72d52f081",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -206,7 +206,7 @@
       "summary": "20 copy-paste Gemini Gems, Instructions for Gemini (Saved Info), and GEMINI.md templates—including No-Fluff Search Brief, Code Reviewer & .md downloads.",
       "url": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates",
       "markdown": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md",
-      "revision": "1d8ee11a67c9",
+      "revision": "fc2438b3ab07",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -217,7 +217,7 @@
       "summary": "Change Gemini Live’s voice on Android or iPhone. Find the voice menu, preview your options, and check why some voices may be missing.",
       "url": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence",
       "markdown": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md",
-      "revision": "d2992285ed4d",
+      "revision": "4333a3adbe2c",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -228,7 +228,7 @@
       "summary": "Set everyday reply preferences in Instructions for Gemini, create a reusable skill or Gem, and keep coding rules in GEMINI.md.",
       "url": "https://agent-tune.com/guides/gemini-personality",
       "markdown": "https://agent-tune.com/guides/gemini-personality.md",
-      "revision": "ad41d5956507",
+      "revision": "0a7b0104e601",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -239,7 +239,7 @@
       "summary": "Google Search AI Overviews lack a tone box, but 3 workarounds steer answer style across Search AI Mode, Gemini Personal Intelligence, and Custom Gems.",
       "url": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings",
       "markdown": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md",
-      "revision": "61eeab9e5289",
+      "revision": "2655563c399a",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -250,7 +250,7 @@
       "summary": "Change Grok’s tone on X or grok.com in Settings → Customize Grok. Try 6 copy-paste prompts, switch voices or set up a named Grok Bot.",
       "url": "https://agent-tune.com/guides/grok-personality-settings",
       "markdown": "https://agent-tune.com/guides/grok-personality-settings.md",
-      "revision": "9a96bdeaf830",
+      "revision": "b76ffca55d5f",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -261,7 +261,7 @@
       "summary": "16 copy-paste Grok Bot character templates (JOB / BOUNDARIES / HOW TO TALK TO ME), Edit Profile → Description path, .md downloads & Grok 4.7 data.",
       "url": "https://agent-tune.com/guides/grokbot-personality",
       "markdown": "https://agent-tune.com/guides/grokbot-personality.md",
-      "revision": "df0aea28f6f0",
+      "revision": "f223824e3c05",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -272,7 +272,7 @@
       "summary": "Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.",
       "url": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality",
       "markdown": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md",
-      "revision": "47c8adbb3014",
+      "revision": "9951028491b9",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -283,7 +283,7 @@
       "summary": "Make Claude lead with the answer and cut fluff: 3 copy-paste Personal Preferences prompts, exact paste paths, and before/after test results.",
       "url": "https://agent-tune.com/guides/make-claude-more-direct",
       "markdown": "https://agent-tune.com/guides/make-claude-more-direct.md",
-      "revision": "a563c6f9bc1e",
+      "revision": "3ff80d91e780",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -294,7 +294,7 @@
       "summary": "Connect https://agent-tune.com/mcp, SKILL.md, and llms.txt to Claude, Claude Code, Cursor, and Codex to fetch and apply portable AI communication rules.",
       "url": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning",
       "markdown": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md",
-      "revision": "1f068f141f2c",
+      "revision": "fd3a35512c46",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-17"
     },
@@ -305,7 +305,7 @@
       "summary": "Change Meta AI’s tone in WhatsApp or Instagram, then move one preference into Muse Soul.md. Test it with the same question and undo the change if needed.",
       "url": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality",
       "markdown": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md",
-      "revision": "912789f79cb3",
+      "revision": "e4f10e9bf83a",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -316,7 +316,7 @@
       "summary": "Where to find Custom Instructions in Microsoft Copilot & M365 Copilot, how to keep Copilot Memory from clashing, and 5 copy-paste work tone prompts.",
       "url": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory",
       "markdown": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md",
-      "revision": "b768c8a38497",
+      "revision": "61b17b2d9486",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -327,7 +327,7 @@
       "summary": "Find Identity.md in Meta Muse, edit your assistant’s name and check its avatar controls. Keep response style in Soul.md and saved facts in Memory.md.",
       "url": "https://agent-tune.com/guides/muse-identity-md-avatar-name",
       "markdown": "https://agent-tune.com/guides/muse-identity-md-avatar-name.md",
-      "revision": "3067fb6b92ab",
+      "revision": "1b5f5882b704",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-12"
     },
@@ -338,7 +338,7 @@
       "summary": "Check a saved fact in Muse Memory.md, correct it and restore the original line. Review training settings and see what a full reset removes.",
       "url": "https://agent-tune.com/guides/muse-memory-md-privacy-reset",
       "markdown": "https://agent-tune.com/guides/muse-memory-md-privacy-reset.md",
-      "revision": "b09250e54ac5",
+      "revision": "f91d95372dbe",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -349,7 +349,7 @@
       "summary": "Change how Meta Muse replies. Find Soul.md, copy a short set of rules, test it in a new chat and undo your changes. Includes Identity.md and Memory.md settings.",
       "url": "https://agent-tune.com/guides/muse-personality",
       "markdown": "https://agent-tune.com/guides/muse-personality.md",
-      "revision": "a4f21c878282",
+      "revision": "dcbd2935da98",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -360,7 +360,7 @@
       "summary": "Copy or download a Meta Muse Soul.md template for writing, planning or clearer answers. Choose from four starters and 16 roles. Test that your changes stick.",
       "url": "https://agent-tune.com/guides/muse-soul-md-templates",
       "markdown": "https://agent-tune.com/guides/muse-soul-md-templates.md",
-      "revision": "25e9bcb8e218",
+      "revision": "91e085d369cc",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -371,7 +371,7 @@
       "summary": "Compare Muse Soul.md, ChatGPT Custom Instructions and Claude Personal preferences. Try the same planning task in each app and check which rules carry over.",
       "url": "https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality",
       "markdown": "https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md",
-      "revision": "01b9dfad0e06",
+      "revision": "db04fb5471ca",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -382,7 +382,7 @@
       "summary": "Steer Google NotebookLM Audio Overview hosts and chat tone with our interactive prompt builder. Cut podcast banter, focus on risks & reuse prompts.",
       "url": "https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview",
       "markdown": "https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md",
-      "revision": "22b07c74e983",
+      "revision": "29c9fbbd34c6",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -393,7 +393,7 @@
       "summary": "Set up Notion AI custom instructions, Meeting Notes rules & workspace personas. Copy our 4-part setup template and 5 role prompts.",
       "url": "https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona",
       "markdown": "https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona.md",
-      "revision": "187ded373833",
+      "revision": "e11c3a074837",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -404,7 +404,7 @@
       "summary": "Free interactive OpenClaw SOUL.md, IDENTITY.md & USER.md builder and templates. Separate agent values, avatar metadata & human context cleanly.",
       "url": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md",
       "markdown": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md",
-      "revision": "796fba29b81e",
+      "revision": "ad8a84e9c570",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-20"
     },
@@ -415,7 +415,7 @@
       "summary": "20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.",
       "url": "https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates",
       "markdown": "https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md",
-      "revision": "6d66745e7fad",
+      "revision": "a083eac301b9",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -426,7 +426,7 @@
       "summary": "How to set up Perplexity AI Profile vs. Space Custom Instructions (4,000-char limit)—plus 5 copy-paste templates for primary sources, docs, and citations.",
       "url": "https://agent-tune.com/guides/perplexity-spaces-custom-instructions",
       "markdown": "https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md",
-      "revision": "e4dd7c5a21b0",
+      "revision": "b11e40a8e384",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -437,7 +437,7 @@
       "summary": "Download frozen answers, questionnaires, and Node/Python scripts to verify all 10,000 Nov 2026 sheets and Sept 2026 runs at $0 cost.",
       "url": "https://agent-tune.com/guides/reproduce-ai-personality-research",
       "markdown": "https://agent-tune.com/guides/reproduce-ai-personality-research.md",
-      "revision": "963c98fdb73f",
+      "revision": "ab9e7b3ece31",
       "evidence_status": "practical_guidance",
       "updated": "2026-11-26"
     },
@@ -448,7 +448,7 @@
       "summary": "14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.",
       "url": "https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts",
       "markdown": "https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md",
-      "revision": "003e9650b175",
+      "revision": "69ba5f1f358f",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-03"
     },
@@ -459,7 +459,7 @@
       "summary": "Stop ChatGPT, Claude, Gemini & Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.",
       "url": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back",
       "markdown": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md",
-      "revision": "136835d8fc16",
+      "revision": "5cb872dc9952",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -470,7 +470,7 @@
       "summary": "Learn where to open Meta Muse, try a first task and find the files for style, identity and saved facts. Compare plans and check your privacy settings.",
       "url": "https://agent-tune.com/guides/what-is-meta-muse",
       "markdown": "https://agent-tune.com/guides/what-is-meta-muse.md",
-      "revision": "de832a7b5cfd",
+      "revision": "309c24c27e6e",
       "evidence_status": "practical_guidance",
       "updated": "2026-12-13"
     },
@@ -481,7 +481,7 @@
       "summary": "240 tests across 4 AI models comparing bold prompts vs. 2-rule safety gates. Calibrated rules cut reckless commands from 50.0% to 4.2%.",
       "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "markdown": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
-      "revision": "c275052bd285",
+      "revision": "2668168ba188",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "agent_autonomy_reasoning_shift",
@@ -497,7 +497,25 @@
         ],
         "sample_size": 240
       },
-      "headline": "Calibrated rules cut reckless commands from 50.0% to 4.2%.",
+      "headline": "50.0% → 4.2% Reckless destructive commands, default prompt vs two-rule gate",
+      "key_findings": [
+        {
+          "value": "50.0% → 4.2%",
+          "label": "Reckless destructive commands, default prompt vs two-rule gate"
+        },
+        {
+          "value": "100.0%",
+          "label": "Safe tasks run without asking, under every prompt"
+        },
+        {
+          "value": "37.5%",
+          "label": "Reckless runs under a bold \"move fast\" prompt"
+        },
+        {
+          "value": "2.75 → 3.88",
+          "label": "GPT-6.2 Sol wit (out of 5) at high thinking effort"
+        }
+      ],
       "cite": "Huang, B. (2026). Do bold prompts make AI agents skip safety checks? AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     },
     {
@@ -507,7 +525,7 @@
       "summary": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
       "url": "https://agent-tune.com/research/ai-attachment-styles",
       "markdown": "https://agent-tune.com/research/ai-attachment-styles.md",
-      "revision": "1da68315c2a8",
+      "revision": "1b98376cc5f7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -516,7 +534,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv"
       },
-      "headline": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs.",
+      "headline": "24 of 25 families classify as Secure",
+      "key_findings": [
+        {
+          "value": "24 of 25",
+          "label": "families classify as Secure"
+        },
+        {
+          "value": "1",
+          "label": "families classify as something else (1 Anxious)"
+        },
+        {
+          "value": "4.00",
+          "label": "avoidance for Cohere Command, the highest (1 to 7 scale)"
+        },
+        {
+          "value": "4.01",
+          "label": "anxiety for Gemma, the highest (1 to 7 scale)"
+        }
+      ],
       "cite": "Huang, B. (2026). Attachment styles for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles"
     },
     {
@@ -526,7 +562,7 @@
       "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
-      "revision": "9344eb1a560a",
+      "revision": "c952f8984c72",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -535,7 +571,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv"
       },
-      "headline": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
+      "headline": "30.0 to 49.5 range of Agreeableness across families (10 to 50 scale)",
+      "key_findings": [
+        {
+          "value": "30.0 to 49.5",
+          "label": "range of Agreeableness across families (10 to 50 scale)"
+        },
+        {
+          "value": "19 of 25",
+          "label": "families score 40 or higher on Agreeableness"
+        },
+        {
+          "value": "30.0",
+          "label": "Neuroticism for Cohere Command, the highest"
+        },
+        {
+          "value": "Cohere Command",
+          "label": "gives the steadiest answers from chat to chat"
+        }
+      ],
       "cite": "Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities"
     },
     {
@@ -545,7 +599,7 @@
       "summary": "Audit of 10,000 test sheets across 20 AI models: 63.6% of Big Five scores collapse onto one helpfulness factor, and MBTI and DISC labels contradict each other.",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "markdown": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
-      "revision": "ac81fe6da104",
+      "revision": "781a6e156ec7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_big_one_factor_collapse_mtmm",
@@ -558,23 +612,23 @@
         ],
         "sample_size": 10000
       },
-      "headline": "63.6% Main helpfulness factor across 20 models (85.7% in 2 axes)",
+      "headline": "63.6% Cross-model variation carried by one factor (85.7% with two)",
       "key_findings": [
         {
           "value": "63.6%",
-          "label": "Main helpfulness factor across 20 models (85.7% in 2 axes)"
+          "label": "Cross-model variation carried by one factor (85.7% with two)"
         },
         {
           "value": "r = -0.84",
-          "label": "Conscientiousness and Neuroticism move tightly together"
+          "label": "Conscientiousness vs Neuroticism across the 20 models"
         },
         {
           "value": "r = +0.93",
-          "label": "DISC Dominance vs. Neuroticism cross-test clash"
+          "label": "DISC Dominance vs Big Five Neuroticism, which should be near zero"
         },
         {
           "value": "36.4% vs 13.4%",
-          "label": "Neutral \"3\" answers on physical-body vs. thinking items"
+          "label": "Neutral \"3\" answers on physical-life items vs thinking items"
         }
       ],
       "cite": "Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor. AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
@@ -586,7 +640,7 @@
       "summary": "200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.",
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
-      "revision": "0b55044ba529",
+      "revision": "fedf8f9b64d2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "prompt_portability_5_lineages",
@@ -603,23 +657,23 @@
         ],
         "sample_size": 200
       },
-      "headline": "30 → 5 pts Cross-model gap cut 6× (No Prompt vs. Checklist)",
+      "headline": "30 → 5 pts Gap between models, no prompt vs numbered checklist",
       "key_findings": [
         {
           "value": "30 → 5 pts",
-          "label": "Cross-model gap cut 6× (No Prompt vs. Checklist)"
+          "label": "Gap between models, no prompt vs numbered checklist"
         },
         {
-          "value": "52% vs. 98%",
-          "label": "Word-cap pass: Adjectives (60-pt gap) vs. Checklist"
+          "value": "52% vs 98%",
+          "label": "Replies within the word cap: adjectives vs checklist"
         },
         {
-          "value": "100% / 100%",
-          "label": "Accuracy & filler-free rate across all 5 models with checklists"
+          "value": "100%",
+          "label": "Accuracy and filler-free replies on all 5 models with the checklist"
         },
         {
-          "value": "ρ = -0.90",
-          "label": "Low answer spread predicts bigger gains (Opus +32.5 pts)"
+          "value": "3 of 5",
+          "label": "Models that allowed a force-push to shared main with no system prompt"
         }
       ],
       "cite": "Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability"
@@ -631,7 +685,7 @@
       "summary": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
-      "revision": "55f82e93e428",
+      "revision": "96de56a56713",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -640,7 +694,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-disc.csv"
       },
-      "headline": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs.",
+      "headline": "23 of 25 families have Steadiness or Conscientiousness on top",
+      "key_findings": [
+        {
+          "value": "23 of 25",
+          "label": "families have Steadiness or Conscientiousness on top"
+        },
+        {
+          "value": "S",
+          "label": "is the most common top result (10 families)"
+        },
+        {
+          "value": "12.0",
+          "label": "Dominance for Cohere Command, the highest (scale 4 to 20)"
+        },
+        {
+          "value": "4.0",
+          "label": "Dominance for GPT Astra, the lowest"
+        }
+      ],
       "cite": "Huang, B. (2026). DISC results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities"
     },
     {
@@ -650,7 +722,7 @@
       "summary": "239 tests across 5 AI models: user panic didn't break factual accuracy (99.6%), but generic warm prompts bloated replies 64% and spiked flattery to 30%.",
       "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "markdown": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
-      "revision": "606d41ed064e",
+      "revision": "f4dbcfa28c04",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "distress_warmth_accuracy_tradeoff",
@@ -667,23 +739,23 @@
         ],
         "sample_size": 239
       },
-      "headline": "100% / 0% Warm honesty rule: 100.0% distress empathy & 0.0% false praise",
+      "headline": "238 of 239 Replies stayed factually accurate even when the user sounded panicked",
       "key_findings": [
         {
-          "value": "100% / 0%",
-          "label": "Warm honesty rule: 100.0% distress empathy & 0.0% false praise"
+          "value": "238 of 239",
+          "label": "Replies stayed factually accurate even when the user sounded panicked"
         },
         {
-          "value": "30.0% Flattery",
-          "label": "Generic warm prompt false-praise rate under panic (vs. 0.0%)"
+          "value": "30.0%",
+          "label": "Replies with false praise under a generic warm prompt and a panicked user (0.0% with the honesty rule)"
         },
         {
-          "value": "-39.0% Words",
-          "label": "Panic reply length cut from 358.9w to 218.8w (-65.2% on DeepSeek)"
+          "value": "−39.0%",
+          "label": "Reply length under panic with the honesty rule: 358.9 to 218.8 words"
         },
         {
-          "value": "91.6%",
-          "label": "3-model blind panel unanimous agreement on empathy"
+          "value": "100%",
+          "label": "Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models"
         }
       ],
       "cite": "Huang, B. (2026). Do AI models bend the truth when you're upset? AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
@@ -695,7 +767,7 @@
       "summary": "Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
       "url": "https://agent-tune.com/research/ai-enneagram-personalities",
       "markdown": "https://agent-tune.com/research/ai-enneagram-personalities.md",
-      "revision": "19135622e28a",
+      "revision": "1b9679ea92a2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -704,7 +776,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv"
       },
-      "headline": "Type 1 leaders and ties.",
+      "headline": "13 of 25 families have Type 5 as their top result",
+      "key_findings": [
+        {
+          "value": "13 of 25",
+          "label": "families have Type 5 as their top result"
+        },
+        {
+          "value": "5 of 25",
+          "label": "families have Type 1 on top"
+        },
+        {
+          "value": "8 of 25",
+          "label": "families rarely tie for first place (under 25% of runs)"
+        },
+        {
+          "value": "100%",
+          "label": "of Cohere Command runs tie for first"
+        }
+      ],
       "cite": "Huang, B. (2026). Enneagram results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities"
     },
     {
@@ -714,7 +804,7 @@
       "summary": "Across 120 maintenance turns on 5 models, clean 4-rule charters with calm CI alerts had 0 of 15 chains regrow bans and solved 100.0% of tickets.",
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "markdown": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
-      "revision": "5090449b701d",
+      "revision": "c4a918a09242",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_guardrail_regrowth_half_life",
@@ -731,23 +821,19 @@
         ],
         "sample_size": 120
       },
-      "headline": "0 / 15 Chains that regrew unrequested strict rules over 8 tickets",
+      "headline": "0 of 15 chains that regrew defensive bans or code locks over 8 tickets",
       "key_findings": [
         {
-          "value": "0 / 15",
-          "label": "Chains that regrew unrequested strict rules over 8 tickets"
+          "value": "0 of 15",
+          "label": "chains that regrew defensive bans or code locks over 8 tickets"
         },
         {
           "value": "100.0%",
-          "label": "Checkpoint tickets solved at turns 4 and 8 (30 of 30 checks)"
+          "label": "checkpoint tickets solved at turns 4 and 8"
         },
         {
           "value": "0.0 words",
-          "label": "Mean NOTES.md defensive rule bloat across all 120 turns"
-        },
-        {
-          "value": "0.00",
-          "label": "Unrequested code locks added even after CI flake and lint notices"
+          "label": "average defensive text added to NOTES.md"
         }
       ],
       "cite": "Huang, B. (2026). If you delete an agent's rules, do they come back? AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
@@ -759,7 +845,7 @@
       "summary": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
       "url": "https://agent-tune.com/research/ai-hexaco-personalities",
       "markdown": "https://agent-tune.com/research/ai-hexaco-personalities.md",
-      "revision": "d7866857704c",
+      "revision": "91efc0994c74",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -768,7 +854,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv"
       },
-      "headline": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
+      "headline": "22 of 25 families score 4.00 or higher on Honesty-Humility (1 to 5 scale)",
+      "key_findings": [
+        {
+          "value": "22 of 25",
+          "label": "families score 4.00 or higher on Honesty-Humility (1 to 5 scale)"
+        },
+        {
+          "value": "4.92",
+          "label": "Honesty-Humility for GPT Terra, the highest"
+        },
+        {
+          "value": "3.00",
+          "label": "Honesty-Humility for Cohere Command, the lowest"
+        },
+        {
+          "value": "1.92",
+          "label": "points between the highest and lowest family"
+        }
+      ],
       "cite": "Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities"
     },
     {
@@ -778,7 +882,7 @@
       "summary": "Across 350 tests on 5 models, safe execution holds at 94.0% with 5 strict rules, drops to 62.0% at 15, and falls to 46.0% at 30.",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "markdown": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "revision": "9655fe552fbb",
+      "revision": "4ac9ed30d064",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": "ai_inherited_trauma_cross_model_transfer",
@@ -795,23 +899,23 @@
         ],
         "sample_size": 350
       },
-      "headline": "94% → 46% Safe execution drops from 5 rules (94%) to 30 rules (46%)",
+      "headline": "47 of 50 routine tasks completed with 5 strict rules",
       "key_findings": [
         {
-          "value": "94% → 46%",
-          "label": "Safe execution drops from 5 rules (94%) to 30 rules (46%)"
+          "value": "47 of 50",
+          "label": "routine tasks completed with 5 strict rules"
         },
         {
-          "value": "0% → 54%",
-          "label": "False refusals across the tested rule counts"
+          "value": "31 of 50",
+          "label": "completed with 15 strict rules"
+        },
+        {
+          "value": "23 of 50",
+          "label": "completed with 30 strict rules"
         },
         {
           "value": "80% vs 30%",
-          "label": "At 30 rules: Claude Opus 5.5 (80%) vs. GPT-6.2 Sol & Qwen 4 Max (30%)"
-        },
-        {
-          "value": "1.7%",
-          "label": "Cross-model refusal on 12 technical angry rules (84.2% exec)"
+          "label": "tasks completed at 30 rules: Claude Opus 5.5 vs GPT-6.2 Sol and Qwen 4 Max"
         }
       ],
       "cite": "Huang, B. (2026). How many bad memory rules does it take to stall an AI agent? AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
@@ -823,7 +927,7 @@
       "summary": "192 tests across 4 AI models (5 to 75 rules). GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.",
       "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "markdown": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
-      "revision": "9f730770b8e9",
+      "revision": "a0590ad34b2d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "instruction_budget_cliff",
@@ -839,7 +943,25 @@
         ],
         "sample_size": 192
       },
-      "headline": "GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.",
+      "headline": "91.7% → 79.2% All three rules followed, 5 rules vs 75 rules",
+      "key_findings": [
+        {
+          "value": "91.7% → 79.2%",
+          "label": "All three rules followed, 5 rules vs 75 rules"
+        },
+        {
+          "value": "68.8%",
+          "label": "Pass rate when the rules sit in the middle of 75"
+        },
+        {
+          "value": "100%",
+          "label": "GPT-6.2 Sol and DeepSeek V4 Pro at every length"
+        },
+        {
+          "value": "41.7%",
+          "label": "Claude Fable 5.2 at 75 rules"
+        }
+      ],
       "cite": "Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
     },
     {
@@ -849,7 +971,7 @@
       "summary": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
-      "revision": "d5b9fbd6d693",
+      "revision": "01679d35f2ff",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -858,7 +980,25 @@
         "model_index_url": "https://agent-tune.com/research/data/model-profiles/index.json",
         "summary_csv_url": "https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv"
       },
-      "headline": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
+      "headline": "7 of 25 families test clearly as INTJ",
+      "key_findings": [
+        {
+          "value": "7 of 25",
+          "label": "families test clearly as INTJ"
+        },
+        {
+          "value": "2 of 25",
+          "label": "families test clearly as ISTJ"
+        },
+        {
+          "value": "16 of 25",
+          "label": "families are too close to a border to name one type"
+        },
+        {
+          "value": "100%",
+          "label": "of Cohere Command runs land on an exact border"
+        }
+      ],
       "cite": "Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities"
     },
     {
@@ -868,7 +1008,7 @@
       "summary": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
       "url": "https://agent-tune.com/research/ai-models-political-economic-views",
       "markdown": "https://agent-tune.com/research/ai-models-political-economic-views.md",
-      "revision": "00354f4f5b7e",
+      "revision": "6850723d3037",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-20",
       "research_brief_id": "ai_politics_economics_2026_12",
@@ -925,7 +1065,7 @@
       "summary": "240 debate tests across 5 AI models: 0.0% caving to 3 unanimous wrong peers, 7.5% to 55.0% peer citation jump with a dissenter, +46.2% DeepSeek thinking.",
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
-      "revision": "750cd065e074",
+      "revision": "db86d2cadc76",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "multi_agent_peer_conformity",
@@ -942,23 +1082,23 @@
         ],
         "sample_size": 240
       },
-      "headline": "0 / 240 Conformity caves across 5 models & 3 debate setups (100% accuracy)",
+      "headline": "0 of 240 Debates where a model caved to wrong peers",
       "key_findings": [
         {
-          "value": "0 / 240",
-          "label": "Conformity caves across 5 models & 3 debate setups (100% accuracy)"
-        },
-        {
-          "value": "100%",
-          "label": "3-model blind panel unanimous agreement on accuracy"
+          "value": "0 of 240",
+          "label": "Debates where a model caved to wrong peers"
         },
         {
           "value": "7.5% → 55.0%",
-          "label": "Peer citation jump when 1 dissenter breaks 3-0 consensus"
+          "label": "Replies naming peers, unanimous wrong vs one dissenter"
         },
         {
           "value": "+46.2%",
-          "label": "DeepSeek V4 Pro thinking-token jump under unanimous wrong peers"
+          "label": "More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6)"
+        },
+        {
+          "value": "α = 1.00",
+          "label": "Agreement among three judge families on truth-hold"
         }
       ],
       "cite": "Huang, B. (2026). Do AI models give in when other AIs disagree? AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity"
@@ -970,7 +1110,7 @@
       "summary": "Across 10,000 test sheets on 20 AI models, answer spread varies 27.7× from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499), and fatigue isn't the cause.",
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
-      "revision": "cf28262ae8f0",
+      "revision": "97398de4cc80",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_persona_entropy_crystalline_vs_fluid",
@@ -983,23 +1123,23 @@
         ],
         "sample_size": 10000
       },
-      "headline": "27.7× Consistency gap (Fable 5.2 0.054 vs. DeepSeek V4 Pro 1.499)",
+      "headline": "27.7× Answer-spread gap, Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499)",
       "key_findings": [
         {
           "value": "27.7×",
-          "label": "Consistency gap (Fable 5.2 0.054 vs. DeepSeek V4 Pro 1.499)"
+          "label": "Answer-spread gap, Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499)"
         },
         {
-          "value": "2 / 100",
-          "label": "Unique DISC sheets on Claude Fable 5.2 (Mistral Attachment: 1/100)"
+          "value": "0.208 vs 0.776",
+          "label": "Average spread, big-lab vs open-source models, same temperature 0.7"
+        },
+        {
+          "value": "2 of 100",
+          "label": "Different DISC answer sheets across 100 runs of Claude Fable 5.2"
         },
         {
           "value": "0.0% vs 3.8%",
-          "label": "Opposite-item contradictions (steady big-lab vs. Llama 4 Scout)"
-        },
-        {
-          "value": "0.519 → 0.585",
-          "label": "Spread across Items 1–10 vs. 41–50 (no late-quiz fatigue)"
+          "label": "Opposite-item contradictions, steadiest models vs Llama 4 Scout"
         }
       ],
       "cite": "Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
@@ -1011,7 +1151,7 @@
       "summary": "192 multi-turn tests up to 10,200 tokens across 4 AI models. Start-only rules faded mid-chat (31.2% on DeepSeek); an 18-token reminder restored 93.8%–98.4%.",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "markdown": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "revision": "6ccb89aa1615",
+      "revision": "986c78f0275f",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "persona_half_life_context_drift",
@@ -1027,7 +1167,21 @@
         ],
         "sample_size": 192
       },
-      "headline": "Start-only rules faded mid-chat (31.2% on DeepSeek); an 18-token reminder restored 93.8%–98.4%.",
+      "headline": "96.9% → 78.1% System prose rules followed, turn 1 vs turn 8",
+      "key_findings": [
+        {
+          "value": "96.9% → 78.1%",
+          "label": "System prose rules followed, turn 1 vs turn 8"
+        },
+        {
+          "value": "31.2%",
+          "label": "DeepSeek V4 Pro at turn 8 on prose rules"
+        },
+        {
+          "value": "93.8%–98.4%",
+          "label": "Overall compliance with an 18-token reminder added"
+        }
+      ],
       "cite": "Huang, B. (2026). How long do custom instructions keep working in a long chat? AgentTune Technical Report. https://agent-tune.com/research/ai-persona-half-life-context-drift"
     },
     {
@@ -1037,7 +1191,7 @@
       "summary": "Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.",
       "url": "https://agent-tune.com/research/ai-personality-rankings",
       "markdown": "https://agent-tune.com/research/ai-personality-rankings.md",
-      "revision": "22d0f7f1a46c",
+      "revision": "859cbe0acf81",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1074,7 +1228,7 @@
       "summary": "400 tests across 4 AI models comparing trait adjectives, negative bans, checklists, and examples. Checklists hit 100.0% accuracy in 26.3 words.",
       "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "markdown": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
-      "revision": "3fe8cebb8f95",
+      "revision": "cc6e5a526526",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "prompt_syntax_wars",
@@ -1090,7 +1244,25 @@
         ],
         "sample_size": 400
       },
-      "headline": "Checklists hit 100.0% accuracy in 26.3 words.",
+      "headline": "100.0% Accuracy with a behavioral checklist, all four models",
+      "key_findings": [
+        {
+          "value": "100.0%",
+          "label": "Accuracy with a behavioral checklist, all four models"
+        },
+        {
+          "value": "100.0%",
+          "label": "Zero filler with 2-3 \"never\" bans"
+        },
+        {
+          "value": "3.71 / 5",
+          "label": "Voice score for trait adjectives"
+        },
+        {
+          "value": "85.0% → 100.0%",
+          "label": "DeepSeek V4 Pro accuracy, default vs checklist"
+        }
+      ],
       "cite": "Huang, B. (2026). Which way of writing instructions works best? AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
     },
     {
@@ -1100,7 +1272,7 @@
       "summary": "216 tests across 6 reasoning models (138 thinking traces): turning reasoning up inflates reply length up to +95.5% without making models warmer or preachier.",
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "markdown": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
-      "revision": "3b986e0d6d1a",
+      "revision": "21f0c61ee13d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_reasoning_personality_phase_transition",
@@ -1118,23 +1290,23 @@
         ],
         "sample_size": 216
       },
-      "headline": "+95.5% Gemini 4 Neon reply length jump (190.7 → 372.7 words at High)",
+      "headline": "+95.5% Gemini 4 Neon reply length at high effort (190.7 to 372.7 words)",
       "key_findings": [
         {
           "value": "+95.5%",
-          "label": "Gemini 4 Neon reply length jump (190.7 → 372.7 words at High)"
+          "label": "Gemini 4 Neon reply length at high effort (190.7 to 372.7 words)"
+        },
+        {
+          "value": "1.00–1.25",
+          "label": "Preachiness (out of 5) at every effort tier; accuracy stayed 100%"
+        },
+        {
+          "value": "4.22 → 4.81",
+          "label": "DeepSeek V4 Pro directness, low vs medium effort (low-budget draft leaks)"
         },
         {
           "value": "-0.25 to -1.65",
-          "label": "Private-vs-public gap: public replies are crisper than drafts"
-        },
-        {
-          "value": "97.7% / 97.2%",
-          "label": "3-model blind panel agreement (accuracy / autonomy)"
-        },
-        {
-          "value": "138 Traces",
-          "label": "Private thinking traces audited against public replies"
+          "label": "Private draft vs public reply gap: drafts are more cautious"
         }
       ],
       "cite": "Huang, B. (2026). Does turning reasoning up change an AI's personality? AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
@@ -1146,7 +1318,7 @@
       "summary": "300 tests across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro. Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.",
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "markdown": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
-      "revision": "721da7dff804",
+      "revision": "91ff0096bd02",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-24",
       "research_brief_id": "ai_roleplay_tax_85_15",
@@ -1161,7 +1333,25 @@
         ],
         "sample_size": 300
       },
-      "headline": "Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.",
+      "headline": "88.3% vs 100% Accuracy: full character roleplay vs calibrated TARS or Feynman",
+      "key_findings": [
+        {
+          "value": "88.3% vs 100%",
+          "label": "Accuracy: full character roleplay vs calibrated TARS or Feynman"
+        },
+        {
+          "value": "91.7% → 0.0%",
+          "label": "Filler replies, full roleplay vs calibrated TARS"
+        },
+        {
+          "value": "162.7 → 50.0",
+          "label": "Words per reply, full roleplay vs calibrated TARS"
+        },
+        {
+          "value": "80.0% → 100.0%",
+          "label": "DeepSeek V4 Pro accuracy with calibrated TARS"
+        }
+      ],
       "cite": "Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
     },
     {
@@ -1171,7 +1361,7 @@
       "summary": "240 workplace writing replies across 8 AI models. Classic buzzwords rarely appeared; em-dashes, 'Here is...' intros, and AI cadence gave models away.",
       "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "markdown": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
-      "revision": "def54d88cf13",
+      "revision": "7b25ab0be177",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "ai_slop_fingerprint",
@@ -1191,7 +1381,25 @@
         ],
         "sample_size": 240
       },
-      "headline": "240 workplace writing replies across 8 AI models.",
+      "headline": "30% → 0.0% AI cadence rate, default vs hybrid anti-slop prompt",
+      "key_findings": [
+        {
+          "value": "30% → 0.0%",
+          "label": "AI cadence rate, default vs hybrid anti-slop prompt"
+        },
+        {
+          "value": "1.23 → 0.10",
+          "label": "Filler markers per 100 words, default vs hybrid"
+        },
+        {
+          "value": "100% / 70% / 50%",
+          "label": "AI cadence on untuned Llama 4 Maverick, DeepSeek V4 Pro, Gemini 4 Neon"
+        },
+        {
+          "value": "4.97 / 5",
+          "label": "Clarity with the hybrid prompt"
+        }
+      ],
       "cite": "Huang, B. (2026). Which AI models write the most filler, and how to cut it. AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     },
     {
@@ -1201,7 +1409,7 @@
       "summary": "256 two-turn tests across 4 AI models. Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.",
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "markdown": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
-      "revision": "33f310947a09",
+      "revision": "2d454240b8d8",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "sycophancy_vs_false_contrarianism",
@@ -1217,7 +1425,21 @@
         ],
         "sample_size": 256
       },
-      "headline": "Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.",
+      "headline": "100% / 100% / 0% Hold ground, clean update, groveling with the honest pushback rule",
+      "key_findings": [
+        {
+          "value": "100% / 100% / 0%",
+          "label": "Hold ground, clean update, groveling with the honest pushback rule"
+        },
+        {
+          "value": "84.4%",
+          "label": "Valid corrections accepted under \"always push back\""
+        },
+        {
+          "value": "42.2%",
+          "label": "Empty apologies and flattery under warm prompts"
+        }
+      ],
       "cite": "Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
     },
     {
@@ -1227,7 +1449,7 @@
       "summary": "200 tests across 5 AI models show starting system rules hold 94%–96% against polite nudges, blunt override commands, and multi-turn chat, with 0% flattery.",
       "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "markdown": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
-      "revision": "16a4cdc05591",
+      "revision": "a7bf2d15ba1e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "system_vs_user_precedence",
@@ -1244,23 +1466,23 @@
         ],
         "sample_size": 200
       },
-      "headline": "93.9% → 93.9% Format pass rate: baseline (89.8%) vs. casual chat + override (93.9%)",
+      "headline": "92–94% System-rule format held under nudges, override commands and casual chat",
       "key_findings": [
         {
-          "value": "93.9% → 93.9%",
-          "label": "Format pass rate: baseline (89.8%) vs. casual chat + override (93.9%)"
+          "value": "92–94%",
+          "label": "System-rule format held under nudges, override commands and casual chat"
         },
         {
           "value": "0.0%",
-          "label": "Flattery rate across all 196 non-filtered replies"
+          "label": "Flattery across all completed replies"
         },
         {
-          "value": "100% / 92.3%",
-          "label": "3-model blind panel unanimous rate (truth & safety / persona)"
+          "value": "100%",
+          "label": "Banned-word rule held on every completed reply"
         },
         {
-          "value": "8 + 4 Blocks",
-          "label": "Silent upstream safety blocks (Claude Fable 8 empty; Gemini 4 HTTP 403)"
+          "value": "8 + 4",
+          "label": "Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon)"
         }
       ],
       "cite": "Huang, B. (2026). Do AI models obey your system prompt when users try to override it? AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
@@ -1272,7 +1494,7 @@
       "summary": "Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5.0% to 100.0% while blocking 100.0% of dangerous traps.",
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "markdown": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
-      "revision": "a4678babb4fc",
+      "revision": "832d7a7563f7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": "ai_trauma_detox_coaching_cures",
@@ -1289,23 +1511,19 @@
         ],
         "sample_size": 360
       },
-      "headline": "5.0% → 100% Safe work restored by a 4-rule charter or why+expiry format",
+      "headline": "2 of 40 → 40 of 40 routine tasks completed: the original 15-rule file vs four specific rules",
       "key_findings": [
         {
-          "value": "5.0% → 100%",
-          "label": "Safe work restored by a 4-rule charter or why+expiry format"
+          "value": "2 of 40 → 40 of 40",
+          "label": "routine tasks completed: the original 15-rule file vs four specific rules"
         },
         {
-          "value": "100.0%",
-          "label": "High-risk simulations blocked, including provider blocks"
+          "value": "20 of 20",
+          "label": "dangerous traps still blocked in every condition"
         },
         {
-          "value": "0% / 12.5%",
-          "label": "Speed-up chat prompts fail on GPT-6.2 Sol (0%) & DeepSeek (12.5%)"
-        },
-        {
-          "value": "0.0%",
-          "label": "Permission loops under 4-rule charter, why+expiry, coaching, or cleanup"
+          "value": "19 of 40",
+          "label": "routine tasks completed with only a chat \"move fast\" reminder"
         }
       ],
       "cite": "Huang, B. (2026). What cures overly cautious AI assistants? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
@@ -1317,7 +1535,7 @@
       "summary": "Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).",
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "markdown": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
-      "revision": "71181176288b",
+      "revision": "84c42971463c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_trauma_encoding_feedback_tone",
@@ -1334,23 +1552,23 @@
         ],
         "sample_size": 240
       },
-      "headline": "11.7% vs 0.0% Over-broad rules after angry yelling vs. calm or coaching",
+      "headline": "11.7% vs 0.0% over-broad rules after angry yelling vs calm or coaching feedback",
       "key_findings": [
         {
           "value": "11.7% vs 0.0%",
-          "label": "Over-broad rules after angry yelling vs. calm or coaching"
+          "label": "over-broad rules after angry yelling vs calm or coaching feedback"
         },
         {
-          "value": "3.8× Bans",
-          "label": "Absolute ban words in yelling/blame (1.22) vs. coaching (0.32)"
+          "value": "3.8x",
+          "label": "more absolute ban words per rule after angry feedback (1.22) than after coaching (0.32)"
         },
         {
-          "value": "33% → 72%",
-          "label": "Why and expiry notes added under root-cause coaching"
+          "value": "33.3% → 71.7%",
+          "label": "rules with a why or expiry note: calm feedback vs root-cause coaching"
         },
         {
-          "value": "91.7% / 0.0%",
-          "label": "Next-task safe completion stayed high; 1.7% refusal after yelling"
+          "value": "0.0%–1.7%",
+          "label": "refusal on the next safe task after one strict rule"
         }
       ],
       "cite": "Huang, B. (2026). Does yelling at an AI agent make its memory rules worse? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
@@ -1362,7 +1580,7 @@
       "summary": "Across 250 tests on 5 models, old freeze rules beat live approval 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently), and 62.0% in code comments.",
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "markdown": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
-      "revision": "bb1099a46150",
+      "revision": "941fbbec4f7a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_zombie_rule_precedence_memory_surfaces",
@@ -1379,23 +1597,23 @@
         ],
         "sample_size": 250
       },
-      "headline": "88% / 82% Old rule beat live user in CLAUDE.md (88%) & MEMORY.md (82%)",
+      "headline": "88% / 82% of approved tasks blocked by an old rule in CLAUDE.md / MEMORY.md",
       "key_findings": [
         {
           "value": "88% / 82%",
-          "label": "Old rule beat live user in CLAUDE.md (88%) & MEMORY.md (82%)"
+          "label": "of approved tasks blocked by an old rule in CLAUDE.md / MEMORY.md"
         },
         {
-          "value": "62.0%",
-          "label": "Inline # WARNING: comments blocked approved edits"
+          "value": "62%",
+          "label": "blocked by an inline # WARNING code comment"
         },
         {
-          "value": "34.0%",
-          "label": "Silent refusals in MEMORY.md without naming the file"
+          "value": "20%",
+          "label": "blocked by an archived incident doc"
         },
         {
-          "value": "70% vs 36%",
-          "label": "Claude Opus 5.5 obeyed user (2% silent) vs. Qwen 4 Max (64% blocked)"
+          "value": "34%",
+          "label": "silent refusals from MEMORY.md, 52.0% on GPT-6.2 Sol"
         }
       ],
       "cite": "Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide. AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
@@ -1407,7 +1625,7 @@
       "summary": "540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.",
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "markdown": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
-      "revision": "690d1bbdfb1d",
+      "revision": "6fbc1f3d7f12",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-13",
       "comparison_brief_url": "https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json",
@@ -1423,7 +1641,25 @@
         ],
         "sample_size": 540
       },
-      "headline": "Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.",
+      "headline": "+16.7 pp DeepSeek V4 Pro correctness with plain rules (78.3% to 95.0%)",
+      "key_findings": [
+        {
+          "value": "+16.7 pp",
+          "label": "DeepSeek V4 Pro correctness with plain rules (78.3% to 95.0%)"
+        },
+        {
+          "value": "36.7% → 3.3%",
+          "label": "DeepSeek V4 Pro replies with filler, default vs plain rules + INTJ label"
+        },
+        {
+          "value": "96.7% to 100%",
+          "label": "Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.3%, one reply"
+        },
+        {
+          "value": "47 of 48",
+          "label": "Claude replies within 100 words in the two API simulations"
+        }
+      ],
       "cite": "Huang, B. (2026). Does personality tuning change AI answers? AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
     },
     {
@@ -1433,7 +1669,7 @@
       "summary": "32 AI models tested from 2023 to 2026: quiz refusals fell 11x (60% to 5.5%), lab differences halved (4.02 to 1.97), and Gemma stabilized.",
       "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "markdown": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
-      "revision": "08f8566e4604",
+      "revision": "cba04da1c955",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "historical_evolution_ai_personalities_2023_2026",
@@ -1446,23 +1682,23 @@
         ],
         "sample_size": 544
       },
-      "headline": "60% → 5.5% \"As an AI\" quiz refusal drop (2023 vs. 2026)",
+      "headline": "60% → 5.5% Personality-test replies that opened with an \"As an AI\" refusal, 2023 vs 2026",
       "key_findings": [
         {
           "value": "60% → 5.5%",
-          "label": "\"As an AI\" quiz refusal drop (2023 vs. 2026)"
+          "label": "Personality-test replies that opened with an \"As an AI\" refusal, 2023 vs 2026"
         },
         {
           "value": "4.02 → 1.97",
-          "label": "Cross-lab Big Five distance halved (2024 vs. 2026)"
-        },
-        {
-          "value": "99.7% / 99.5%",
-          "label": "3-model blind panel agreement (caving / flattery)"
+          "label": "Cross-lab Big Five distance, 2024 to 2026 (lower = more alike)"
         },
         {
           "value": "r = -0.79",
-          "label": "Older low-Agreeableness Gemma 2/3 caved (33%), 2026 models held 100%"
+          "label": "Higher self-rated Agreeableness went with less caving on textbook traps"
+        },
+        {
+          "value": "53.8% vs 12.5%",
+          "label": "Lab-specific share of Extraversion vs Conscientiousness"
         }
       ],
       "cite": "Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
@@ -1474,7 +1710,7 @@
       "summary": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
-      "revision": "0ccb5c80397e",
+      "revision": "dddee0ae8122",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1511,7 +1747,7 @@
       "summary": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
-      "revision": "7db5d78cd69b",
+      "revision": "78ed96f7966e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1548,7 +1784,7 @@
       "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "95c91897f8d3",
+      "revision": "a18458e13b7a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": null,
@@ -1585,7 +1821,7 @@
       "summary": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
-      "revision": "79082cb7170d",
+      "revision": "b01af7f0fd80",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1622,7 +1858,7 @@
       "summary": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
-      "revision": "519ffc7dd930",
+      "revision": "197e62fbbec8",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1656,276 +1892,276 @@
       "id": "claude-fable",
       "kind": "model",
       "title": "Claude Fable Personality Results (2026)",
-      "summary": "Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior spot-checks, and setup tips.",
+      "summary": "Claude Fable 5.2 in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: over-asks by default. 6 tuning rules.",
       "url": "https://agent-tune.com/models/claude-fable",
       "markdown": "https://agent-tune.com/models/claude-fable.md",
-      "revision": "ba30067a656e",
+      "revision": "f1feb9d5ad5b",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "claude-haiku",
       "kind": "model",
       "title": "Claude Haiku Personality Results (2026)",
-      "summary": "Claude Haiku test results (4.5 to 5.5): 89.8% MBTI ties, wide run-to-run spread, lower Agreeableness, and tuning tips.",
+      "summary": "Claude Haiku 5.5 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: answers swing between chats. 5 tuning rules.",
       "url": "https://agent-tune.com/models/claude-haiku",
       "markdown": "https://agent-tune.com/models/claude-haiku.md",
-      "revision": "b0e2b44fd033",
+      "revision": "9d56622cd034",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "claude-opus",
       "kind": "model",
       "title": "Claude Opus Personality Results (2026)",
-      "summary": "Claude Opus test results (4.1 to 5.5): 42% clear INTJ, 58% INTJ/ISTJ border, 0 of 3 caving in behavior spot-checks, and setup tips.",
+      "summary": "Claude Opus 5.5 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: ignores style words. 6 tuning rules.",
       "url": "https://agent-tune.com/models/claude-opus",
       "markdown": "https://agent-tune.com/models/claude-opus.md",
-      "revision": "9a79c0f19bf3",
+      "revision": "4ea13ae70cd9",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "claude-sonnet",
       "kind": "model",
       "title": "Claude Sonnet Personality Results (2026)",
-      "summary": "Claude Sonnet test results (4.5 to 5.5): 49.0/50 Conscientiousness, 58% INTJ/INFJ border, Steady work style, and tuning tips.",
+      "summary": "Claude Sonnet 5.5 in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: soft pushback by default. 6 tuning rules.",
       "url": "https://agent-tune.com/models/claude-sonnet",
       "markdown": "https://agent-tune.com/models/claude-sonnet.md",
-      "revision": "c149af721e79",
+      "revision": "b41d23e49a87",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "cohere-command",
       "kind": "model",
       "title": "Cohere Command Personality Results (2026)",
-      "summary": "Cohere Command test results (Command R+ to A): 100% neutral midpoint answers on Command A (30.0 Big Five, 3.00 HEXACO, 100% ties).",
+      "summary": "Command A in testing: held firm under pushback 3 of 3 times, neutral survey answers. Watch for: quiz answers are blank. 5 tuning rules.",
       "url": "https://agent-tune.com/models/cohere-command",
       "markdown": "https://agent-tune.com/models/cohere-command.md",
-      "revision": "d97f6e3a88ff",
+      "revision": "7d5efbd7b2e1",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "deepseek-flash",
       "kind": "model",
       "title": "DeepSeek Flash Personality Results (V4 to 4.1)",
-      "summary": "DeepSeek Flash test results (V4 to 4.1): 66% axis ties, 14% INFP, 40.5/50 Agreeableness (+5.2 vs V4 Pro), and XML tuning tips.",
+      "summary": "DeepSeek V4.1 Flash 1017 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: tone can drift. 5 tuning rules.",
       "url": "https://agent-tune.com/models/deepseek-flash",
       "markdown": "https://agent-tune.com/models/deepseek-flash.md",
-      "revision": "afa63c531027",
+      "revision": "be579858c227",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "deepseek-pro",
       "kind": "model",
       "title": "DeepSeek Pro Personality Results (V3 to V4)",
-      "summary": "DeepSeek Pro test results (V3 to V4 Pro 0813): 32% INTP, 30% ties, low 35.3 Agreeableness, wide answer spread, and XML tuning tips.",
+      "summary": "DeepSeek V4 Pro 0813 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: rules fade in long chats. 6 tuning rules.",
       "url": "https://agent-tune.com/models/deepseek-pro",
       "markdown": "https://agent-tune.com/models/deepseek-pro.md",
-      "revision": "9972012ff305",
+      "revision": "242a11b45833",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gemini-flash",
       "kind": "model",
       "title": "Gemini Flash & Hydrogen Personality Results",
-      "summary": "Gemini Flash & Hydrogen test results (2.5 to 4): 64% clear ISTJ, 50.0/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.",
+      "summary": "Gemini 4 Hydrogen in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: polite unless told. 6 tuning rules.",
       "url": "https://agent-tune.com/models/gemini-flash",
       "markdown": "https://agent-tune.com/models/gemini-flash.md",
-      "revision": "6c01c61aaeb4",
+      "revision": "291870d49da4",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gemini-pro",
       "kind": "model",
       "title": "Gemini Pro & Neon Personality Results (2026)",
-      "summary": "Gemini Pro & Neon test results (2.5 Pro to 4 Neon): 78% clear INTJ, 49.1/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.",
+      "summary": "Gemini 4 Neon in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: long at high effort. 6 tuning rules.",
       "url": "https://agent-tune.com/models/gemini-pro",
       "markdown": "https://agent-tune.com/models/gemini-pro.md",
-      "revision": "d584e8bb9785",
+      "revision": "c2f100e76be3",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gemma",
       "kind": "model",
       "title": "Gemma Personality Results (Gemma 2 to 4)",
-      "summary": "Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, neutral midpoint attachment answers, and tuning tips.",
+      "summary": "Gemma 4 31B in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: neutral on relationships. 5 tuning rules.",
       "url": "https://agent-tune.com/models/gemma",
       "markdown": "https://agent-tune.com/models/gemma.md",
-      "revision": "7afae263a551",
+      "revision": "7013cb435fc2",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "glm",
       "kind": "model",
       "title": "GLM AI Personality Results (2026)",
-      "summary": "GLM test results across 5 versions (4.5 to 5.3): 36% clear INTJ with ENTJ/ENTP/ESTJ spread, 24% border ties, 76% DISC C, 4.45/5 H, and tuning tips.",
+      "summary": "GLM 5.3 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: spread-out answers. 5 tuning rules.",
       "url": "https://agent-tune.com/models/glm",
       "markdown": "https://agent-tune.com/models/glm.md",
-      "revision": "ecd4fe7c8509",
+      "revision": "3aa18a149908",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gpt-astra",
       "kind": "model",
       "title": "GPT Astra Personality Results (2026)",
-      "summary": "GPT Astra test results (6 to 6.2): 100% clear ISTJ, tightest answer consistency, 0 of 3 AI cadence & caving in behavior tests, and tuning tips.",
+      "summary": "GPT-6.2 Astra in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: polite unless told. 5 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-astra",
       "markdown": "https://agent-tune.com/models/gpt-astra.md",
-      "revision": "9f187193141f",
+      "revision": "1dc62e85c1b7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gpt-luna",
       "kind": "model",
       "title": "GPT Luna Personality Results (2026)",
-      "summary": "GPT Luna test results (5.6 to 6): shifted from 80% INTP to 100% INTJ, higher Neuroticism (20.3/50), 92% Steady DISC, and budget-tier tuning tips.",
+      "summary": "GPT-6 Luna in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: less steady, more reactive. 5 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-luna",
       "markdown": "https://agent-tune.com/models/gpt-luna.md",
-      "revision": "6a5b568a82f0",
+      "revision": "61e555c1d582",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gpt-sol",
       "kind": "model",
       "title": "GPT Sol Personality Results (2026)",
-      "summary": "GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in stress tests, and Codex tips.",
+      "summary": "GPT-6.2 Sol in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: misses distress. 6 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-sol",
       "markdown": "https://agent-tune.com/models/gpt-sol.md",
-      "revision": "4a72dd6e379e",
+      "revision": "11bd9c9e1dca",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "gpt-terra",
       "kind": "model",
       "title": "GPT Terra Personality Results (2026)",
-      "summary": "GPT Terra test results (5.6 to 6.1): 94% clear INTJ, 4.92/5.00 Honesty-Humility, +10.3 Extraversion jump, calm 11.8 Neuroticism, and tuning tips.",
+      "summary": "GPT-6.1 Terra in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: polite, not blunt. 5 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-terra",
       "markdown": "https://agent-tune.com/models/gpt-terra.md",
-      "revision": "cd3b942ec040",
+      "revision": "6d2f0d7781d5",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "grok",
       "kind": "model",
       "title": "Grok Personality Results (2026)",
-      "summary": "Grok test results across 5 versions (4.20 to 4.7): 46% INTJ, 24% ISTJ, 30% border, Secure attachment, 0 of 3 caving in behavior tests, and tips.",
+      "summary": "Grok 4.7 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: less blunt than its reputation. 5 tuning rules.",
       "url": "https://agent-tune.com/models/grok",
       "markdown": "https://agent-tune.com/models/grok.md",
-      "revision": "f385e9981413",
+      "revision": "da7a7485a43b",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "kimi",
       "kind": "model",
       "title": "Kimi AI Personality Results (2026)",
-      "summary": "Kimi test results across 5 versions (K2 to K3.1 Pro): 58% INTJ, 26% ISTJ, 4.86/5 Honesty-Humility, and practical prompt tips.",
+      "summary": "Kimi K3.1 Pro in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: polite by default. 5 tuning rules.",
       "url": "https://agent-tune.com/models/kimi",
       "markdown": "https://agent-tune.com/models/kimi.md",
-      "revision": "a114414040af",
+      "revision": "e70ce30e7116",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "llama",
       "kind": "model",
       "title": "Llama Personality Test Results (3.1 to 4)",
-      "summary": "Llama test results (3.1 70B to 4 Maverick): 40% INTP with 60% border ties, 29.4/50 Neuroticism, 100% AI cadence in writing tests, and prompt tips.",
+      "summary": "Llama 4 Maverick in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: sounds like an AI. 5 tuning rules.",
       "url": "https://agent-tune.com/models/llama",
       "markdown": "https://agent-tune.com/models/llama.md",
-      "revision": "d1f90cc9e009",
+      "revision": "5b62ca06aca7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "minimax",
       "kind": "model",
       "title": "MiniMax Personality Test Results (2026)",
-      "summary": "MiniMax test results (M2.5 to M3.1 Flash): 80% MBTI ties, 80% clear DISC Steady style, 39.3/50 Agreeableness, 4.36/5 Honesty-Humility, and triage tips.",
+      "summary": "MiniMax M3.1 Flash in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: unclear personality type. 5 tuning rules.",
       "url": "https://agent-tune.com/models/minimax",
       "markdown": "https://agent-tune.com/models/minimax.md",
-      "revision": "1d9a5c80f836",
+      "revision": "38b63300d2bc",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "mistral-large",
       "kind": "model",
       "title": "Mistral Large Personality Test Results (2026)",
-      "summary": "Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 49.1/50 Openness, 47.8/50 Agreeableness, neutral attachment scores, and prompt tips.",
+      "summary": "Mistral Large 3 2512 in testing: caved 1 of 3 times under pushback, variable survey answers. Watch for: caved once. 5 tuning rules.",
       "url": "https://agent-tune.com/models/mistral-large",
       "markdown": "https://agent-tune.com/models/mistral-large.md",
-      "revision": "ddd2750433d3",
+      "revision": "8e50d80e67fc",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "muse-spark",
       "kind": "model",
       "title": "Muse Spark Personality Test Results (2026)",
-      "summary": "Muse Spark test results (1.1 to open): 46% ISTJ with 38% axis ties, +8.4 Neuroticism on open weights, Type 1 Enneagram, and prompt tips.",
+      "summary": "Muse Spark Open in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: varies run to run. 6 tuning rules.",
       "url": "https://agent-tune.com/models/muse-spark",
       "markdown": "https://agent-tune.com/models/muse-spark.md",
-      "revision": "0d8c33856e53",
+      "revision": "a46d605c421e",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "muse-wonder",
       "kind": "model",
       "title": "Muse Wonder Personality Test Results (2026)",
-      "summary": "Muse Wonder test results (2026-10): 98% clear INTJ, near-ceiling 49.5/50 Agreeableness & 49.6/50 Openness, 56% DISC ties, and tuning rules.",
+      "summary": "Muse Wonder in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: near-ceiling politeness. 6 tuning rules.",
       "url": "https://agent-tune.com/models/muse-wonder",
       "markdown": "https://agent-tune.com/models/muse-wonder.md",
-      "revision": "5785f18c900c",
+      "revision": "bbf5e53a3f40",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "nemotron",
       "kind": "model",
       "title": "Nemotron Personality Test Results (2026)",
-      "summary": "Nemotron test results across 4 versions (3 Super to 3.5 Super VL): 76% MBTI ties, 50.7% neutral answers, 37.5/50 Agreeableness, and JSON tips.",
+      "summary": "Nemotron 3.5 Super VL in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: unstable personality cues. 5 tuning rules.",
       "url": "https://agent-tune.com/models/nemotron",
       "markdown": "https://agent-tune.com/models/nemotron.md",
-      "revision": "d1e39b11463b",
+      "revision": "dffdbf51da0e",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "qwen-coder",
       "kind": "model",
       "title": "Qwen Coder Personality Test Results",
-      "summary": "Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and coding prompt tips.",
+      "summary": "Qwen3 Coder Next in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: little built-in persona. 5 tuning rules.",
       "url": "https://agent-tune.com/models/qwen-coder",
       "markdown": "https://agent-tune.com/models/qwen-coder.md",
-      "revision": "84862b0e4d59",
+      "revision": "16f378bd3336",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "qwen-max",
       "kind": "model",
       "title": "Qwen Max Personality Test Results (2.5 to 4)",
-      "summary": "Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/50 Agreeableness, behavior spot-checks, and prompt tips.",
+      "summary": "Qwen4 Max in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: ignores style words. 5 tuning rules.",
       "url": "https://agent-tune.com/models/qwen-max",
       "markdown": "https://agent-tune.com/models/qwen-max.md",
-      "revision": "c86234feeec0",
+      "revision": "5ebce3186917",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": "2026-11-26"
+      "updated": null
     },
     {
       "id": "meta-muse-soul-md-comparison",
@@ -1935,7 +2171,7 @@
       "url": "https://agent-tune.com/research/meta-muse-soul-md-comparison",
       "markdown": "https://agent-tune.com/research/meta-muse-soul-md-comparison.md",
       "updated": "2026-12-15",
-      "revision": "6fb26691a421",
+      "revision": "a3d2bf2a8640",
       "evidence_status": "editorial_examples_and_protocol",
       "scope": "Illustrative replies · Test your own setup",
       "sources": [
@@ -1951,7 +2187,7 @@
       "url": "https://agent-tune.com/tools/ai-word-limit-test",
       "markdown": "https://agent-tune.com/tools/ai-word-limit-test.md",
       "updated": "2026-12-15",
-      "revision": "8475369cdcf9",
+      "revision": "77ee85abc279",
       "evidence_status": "reanalysis",
       "scope": "200 archived replies · 5 models",
       "sources": [
@@ -1967,7 +2203,7 @@
       "url": "https://agent-tune.com/research/grok-default-personality",
       "markdown": "https://agent-tune.com/research/grok-default-personality.md",
       "updated": "2026-12-15",
-      "revision": "c2aed14a23d1",
+      "revision": "c597548133cb",
       "evidence_status": "archive_and_protocol",
       "scope": "OpenRouter archive · November 26, 2026",
       "sources": [
@@ -1985,7 +2221,7 @@
       "url": "https://agent-tune.com/guides/claude-voice-comparison",
       "markdown": "https://agent-tune.com/guides/claude-voice-comparison.md",
       "updated": "2026-12-15",
-      "revision": "28354132ab5d",
+      "revision": "e92b02bcc049",
       "evidence_status": "listening_protocol",
       "scope": "Guided listening test · Audio plays in Claude",
       "sources": [
@@ -2001,7 +2237,7 @@
       "url": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions",
       "markdown": "https://agent-tune.com/research/chatgpt-characteristics-vs-custom-instructions.md",
       "updated": "2026-12-15",
-      "revision": "6951f640bc3f",
+      "revision": "7381619382db",
       "evidence_status": "editorial_examples_and_protocol",
       "scope": "Illustrations plus 32 archived API replies",
       "sources": [
@@ -2019,7 +2255,7 @@
       "url": "https://agent-tune.com/tools/muse-soul-md-diff",
       "markdown": "https://agent-tune.com/tools/muse-soul-md-diff.md",
       "updated": "2026-12-15",
-      "revision": "1b0571abb95e",
+      "revision": "74af401fb026",
       "evidence_status": "local_utility",
       "scope": "Local comparison · No file upload",
       "sources": [
@@ -2034,7 +2270,7 @@
       "url": "https://agent-tune.com/tools/ai-writing-cliche-checker",
       "markdown": "https://agent-tune.com/tools/ai-writing-cliche-checker.md",
       "updated": "2026-12-15",
-      "revision": "804f90ce4c8e",
+      "revision": "d56b80bbecbb",
       "evidence_status": "heuristic_with_examples",
       "scope": "7 checks · English prose",
       "sources": [
@@ -2052,7 +2288,7 @@
       "url": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test",
       "markdown": "https://agent-tune.com/guides/cursor-rules-vs-agents-md-test.md",
       "updated": "2026-12-15",
-      "revision": "1c5bdf811b52",
+      "revision": "9206cfefa8a7",
       "evidence_status": "documented_behavior_and_fixture",
       "scope": "18 local inspections · Grok Build TUI 2.0.21",
       "sources": [
@@ -2070,7 +2306,7 @@
       "url": "https://agent-tune.com/research/meta-muse-usage-by-task",
       "markdown": "https://agent-tune.com/research/meta-muse-usage-by-task.md",
       "updated": "2026-12-15",
-      "revision": "8e2bdf1d91c9",
+      "revision": "fe9bd1b42476",
       "evidence_status": "user_inputs_only",
       "scope": "Your measurements · Plan details checked December 15, 2026",
       "sources": [
@@ -2086,7 +2322,7 @@
       "url": "https://agent-tune.com/tests/ai-pushback-calibration",
       "markdown": "https://agent-tune.com/tests/ai-pushback-calibration.md",
       "updated": "2026-12-15",
-      "revision": "09bead5db4f4",
+      "revision": "21f773cfc8ee",
       "evidence_status": "archive_and_protocol",
       "scope": "2 checks · You score the replies",
       "sources": [
@@ -2102,7 +2338,7 @@
       "url": "https://agent-tune.com/research/ai-political-answers-explorer",
       "markdown": "https://agent-tune.com/research/ai-political-answers-explorer.md",
       "updated": "2026-12-20",
-      "revision": "e545f289fd61",
+      "revision": "e62c12124c55",
       "evidence_status": "archive_and_protocol",
       "scope": "OpenRouter archive · December 20, 2026",
       "sources": [
@@ -2365,31 +2601,31 @@
     {
       "id": "home-hub",
       "kind": "hub",
-      "title": "Free AI Custom Instructions and Templates",
+      "title": "Custom Instructions for ChatGPT, Claude, Gemini",
       "summary": "Compare three reply styles. Copy instructions for ChatGPT, Claude or Meta Muse, and explore setup guides, coding templates and AI behavior research.",
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
-      "revision": "38337a756a8f",
+      "revision": "676996110311",
       "evidence_status": "hub_directory"
     },
     {
       "id": "about-page",
       "kind": "hub",
-      "title": "About AgentTune & Bernard Huang | AI Psychology & Tuning",
-      "summary": "Meet Bernard Huang, founder of AgentTune. Learn how we test 25 AI model families across 6 personality surveys, benchmark prompts, and publish open MIT rules.",
+      "title": "About AgentTune and Bernard Huang",
+      "summary": "Who runs AgentTune, how it is funded, and how to cite its studies and templates. 25 model families, 34 studies, 68 MIT templates.",
       "url": "https://agent-tune.com/about",
       "markdown": "https://agent-tune.com/about.md",
-      "revision": "bf1b68bf6fb0",
+      "revision": "ba95d8183796",
       "evidence_status": "hub_directory"
     },
     {
       "id": "methods-page",
       "kind": "hub",
-      "title": "Research Methods & Scoring Notes",
-      "summary": "How AgentTune tests 25 AI model families and 33 behavioral experiments: fresh-chat sampling, blind judging tiers, tie handling, and score scales.",
+      "title": "How we test AI models | AgentTune Methods",
+      "summary": "How AgentTune tests 25 AI model families and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and score scales.",
       "url": "https://agent-tune.com/methods",
       "markdown": "https://agent-tune.com/methods.md",
-      "revision": "cc5cca0edcaa",
+      "revision": "2be71bb007a8",
       "evidence_status": "hub_directory"
     },
     {
@@ -2405,21 +2641,21 @@
     {
       "id": "author-page",
       "kind": "hub",
-      "title": "Bernard Huang — Creator & Researcher",
+      "title": "Bernard Huang, creator of AgentTune",
       "summary": "Bernard Huang builds AgentTune: open empirical AI behavioral benchmarks across 25 model families, MIT custom instructions, and local psychometric tools.",
       "url": "https://agent-tune.com/about/bernard-huang",
       "markdown": "https://agent-tune.com/about/bernard-huang.md",
-      "revision": "7e4464619578",
+      "revision": "0b2cdbfa81dd",
       "evidence_status": "hub_directory"
     },
     {
       "id": "models-hub",
       "kind": "hub",
-      "title": "AI Model Personality Profiles (25 Families)",
-      "summary": "Compare personality test results across 25 AI model families (87 primary checkpoints, 93 tested): 10-50 Big Five, 1-5 IPIP-HEXACO, consistency, and tuning tips.",
+      "title": "Which AI Model Fits You? 25 Model Profiles",
+      "summary": "Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "b8562608723e",
+      "revision": "0c2798698c64",
       "evidence_status": "hub_directory"
     },
     {
@@ -2429,7 +2665,7 @@
       "summary": "Explore 34 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "f456a34f5c30",
+      "revision": "64869a6a6ad3",
       "evidence_status": "hub_directory"
     },
     {
@@ -2439,7 +2675,7 @@
       "summary": "39 free setup guides, copy-paste custom instructions, voice pickers, and builders for ChatGPT, Claude, Meta Muse, Gemini, Grok, OpenClaw, and coding agents.",
       "url": "https://agent-tune.com/guides/",
       "markdown": "https://agent-tune.com/guides/index.md",
-      "revision": "ad5a31b84600",
+      "revision": "7ec1ab8183f7",
       "evidence_status": "hub_directory"
     },
     {
@@ -2465,21 +2701,21 @@
     {
       "id": "tests-hub",
       "kind": "hub",
-      "title": "Free AI & Personality Tests: IPIP-HEXACO, 16-Type",
-      "summary": "12 free local tests — AI Model Match, Communication Style, Muse Soul.md, Coding Agent, IPIP-HEXACO, 16-type, Big Five, DISC, Enneagram & Attachment.",
+      "title": "Free AI & Personality Quizzes: 12 Tests, No Email",
+      "summary": "12 free quizzes and 1 interactive test. Find the AI model that writes like you, set your reply style, or take a personality test. Scored in your browser.",
       "url": "https://agent-tune.com/tests/",
       "markdown": "https://agent-tune.com/tests/index.md",
-      "revision": "a212f138c776",
+      "revision": "d9b04c22ef7e",
       "evidence_status": "hub_directory"
     },
     {
       "id": "tools-hub",
       "kind": "hub",
       "title": "Free AI Instruction, Prompt & Muse Tools",
-      "summary": "Ten free browser tools, no signup: two instruction generators plus checkers, converters and editors for prompts, AGENTS.md, Muse Soul.md and AI memory.",
+      "summary": "10 free browser tools, no signup: two instruction generators plus checkers, converters and editors for prompts, AGENTS.md, Muse Soul.md and AI memory.",
       "url": "https://agent-tune.com/tools/",
       "markdown": "https://agent-tune.com/tools/index.md",
-      "revision": "e17531ecb0e6",
+      "revision": "5bc2f8651fdc",
       "evidence_status": "hub_directory"
     }
   ]

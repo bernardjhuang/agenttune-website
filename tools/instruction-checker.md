@@ -1,35 +1,41 @@
-# Instruction checker
+# A conflict report for your instructions
 
 > Answer: Spot duplicate lines, contradictions, and rigid always/never rules in your prompt files. Every flag shows the exact line and rule that triggered it.
 > MCP: `check_instructions` runs the same lint on pasted text. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-checker
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction checker
-Free · No signup · Browser only
+Free tool · Instruction checker
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. Same logic for agents: MCP tool `check_instructions`. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Check your instructions
 
-Instructions to review
+- **Instructions to review** (your text): example "Always be concise. Explain every detail of every decision. Use plain language. Use plain language. Never mention uncertainty."
 
 Up to 20,000 characters. Text stays in this browser tab.
 
 Check instructions
 
-Load example
+Reset to example
 
 Remove selected duplicates
 
-## Review your output
+## Your reviewed text
 
-Editable output
+Paste into: **Wherever you keep these instructions**
+
+Remove the flagged lines you agree with, then paste the text back into your app or file. Test it on two or three real tasks.
+
+- **Editable output** (your text)
 
 Your output will appear here.
 
 Copy output
 
-Download file
+Save file
+
+Next: [convert to another app](https://agent-tune.com/tools/instruction-converter)
 
 Clear this tool’s text and history
 

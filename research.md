@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/research
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · 34 studies
-
 # What changes how AI answers?
 
-34 studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.
+> Answer: 34 studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.
+
+Source: https://agent-tune.com/research
+Research · 34 studies
 
 [Compare real replies](https://agent-tune.com/tools/instruction-test-bench#compare)[Model profiles](https://agent-tune.com/models/)[How we tested](https://agent-tune.com/methods)[Data for agents](https://agent-tune.com/agents)
 

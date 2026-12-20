@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI behavior · November 2026 · 540 replies
-
 # Does personality tuning change AI answers?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: A short set of plain rules made the weakest model we tested more accurate and far less padded, and changed little on the stronger two. Adding a personality label cut filler further but added no accuracy. Test any rule on a task you can grade before keeping it.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json)
+> Cite: https://agent-tune.com/research/does-personality-tuning-change-ai-answers#cite
 
-**Summary:** A short set of plain rules made the weakest model we tested more accurate and far less padded, and changed little on the stronger two. Adding a personality label cut filler further but added no accuracy. Test any rule on a task you can grade before keeping it.
+Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+AI behavior · November 2026 · 540 replies
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 +16.7 pp
 
@@ -25,8 +26,6 @@ Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.
 Claude replies within 100 words in the two API simulations Separate 72-reply check; 24/24 account, 23/24 project [See the evidence ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
 
 [Try the fix ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#try-this)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) · [Markdown](https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md) · [Cite](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/muse-spark
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Meta
-
 # What Muse Spark is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Muse Spark Open held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/muse-spark#cite
 
-**In short:** Muse Spark Open held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
+Source: https://agent-tune.com/models/muse-spark
+Model profile · Meta
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Persona rules up front
 People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats. Who it suits
 
 [Tune Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse)[Compare with another model](https://agent-tune.com/models/?compare=muse-spark#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/muse-spark.md) · [Cite](https://agent-tune.com/models/muse-spark#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 

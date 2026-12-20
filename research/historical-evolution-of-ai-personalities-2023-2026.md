@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-2023–2026 Timeline · 32 Releases
-
 # How AI personalities changed from 2023 to 2026
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: AI models from different labs now answer personality questions in much the same calm way, and almost none refuse to take on a persona. Social style still differs by lab, and filler did not fade on its own, so ban it explicitly.
+> Cite: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#cite
 
-**Summary:** AI models from different labs now answer personality questions in much the same calm way, and almost none refuse to take on a persona. Social style still differs by lab, and filler did not fade on its own, so ban it explicitly.
+Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+2023–2026 Timeline · 32 Releases
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 60% → 5.5%
 
@@ -23,8 +23,6 @@ Higher self-rated Agreeableness went with less caving on textbook traps 32 relea
 53.8% vs 12.5%
 
 Lab-specific share of Extraversion vs Conscientiousness Lineage variance across 8 model families [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
-
-Data and citation [Markdown](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md) · [Cite](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#cite) · [How we tested](https://agent-tune.com/methods)
 
 We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models—finding an 11× drop in "As an AI" quiz refusals and a 2.0× convergence across labs.
 

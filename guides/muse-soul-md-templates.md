@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/muse-soul-md-templates
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Meta Muse · Templates
-
 # 20 Soul.md templates for Meta Muse
 
-Back up Soul.md. Add one block at the bottom, save and try it in a new chat.
+> Answer: Back up Soul.md. Add one block at the bottom, save and try it in a new chat.
+
+Source: https://agent-tune.com/guides/muse-soul-md-templates
+[Guides](https://agent-tune.com/guides/) / Meta Muse · Templates
 
 **Assistant icon → Identity → Soul**
 

@@ -1,33 +1,41 @@
-# Instruction converter & merger
+# Your instructions in the right format for the app
 
 > Answer: Move your communication rules between ChatGPT, Claude, Muse Soul.md, CLAUDE.md, AGENTS.md, and JSON APIs without overwriting existing project files.
 > MCP: `convert_instructions` formats or merges rules for a destination. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-converter
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Instruction converter & merger
-Free · No signup · Browser only
+Free tool · Instruction converter & merger
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. Same logic for agents: MCP tool `convert_instructions`. [Read guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose a destination
 
-Existing destination file (optional)
+- **Instructions to reuse** (your text): example "- State the result first. - Include the command you ran to verify the change."
+
+- **Existing destination file (optional)** (your text): example "# Repository rules Run npm test before handing off changes."
 
 Markdown only. Up to 100,000 characters. Existing content outside the AgentTune block is preserved.
 
 Convert and preview
 
-Try an example
+Reset to example
 
-## Review your output
+## Your converted file
 
-Editable output
+Paste into: **Choose where you will use it above.**
+
+Copy the text, paste it where you keep your instructions, and test it on a real task.
+
+- **Editable output** (your text)
 
 Your output will appear here.
 
 Copy output
 
-Download file
+Save file
+
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
 
 Clear this tool’s text and history
 

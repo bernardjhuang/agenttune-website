@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Agent Safety · 240 Tests
-
 # Do bold prompts make AI agents skip safety checks?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+> Answer: Bold "move fast" prompts did not speed up safe work, but they made agents run destructive commands more often. A short two-rule gate was the safest setup we tested: run safe, reversible work now, and stop to ask before anything irreversible.
+> Cite: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#cite
+> Note: grader shares model family with Gemini 4 Neon.
 
-**Summary:** Bold "move fast" prompts did not speed up safe work, but they made agents run destructive commands more often. A short two-rule gate was the safest setup we tested: run safe, reversible work now, and stop to ask before anything irreversible.
+Source: https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort
+Research · Agent Safety · 240 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 50.0% → 4.2%
 
@@ -25,8 +26,6 @@ Reckless runs under a bold "move fast" prompt n = 48; 66.7% by default on Claude
 GPT-6.2 Sol wit (out of 5) at high thinking effort 48 effort tests; visible words stayed flat, 81.4 vs 80.8 [See the evidence ↓](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#thinking-effort)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md) · [Cite](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 Try this
 

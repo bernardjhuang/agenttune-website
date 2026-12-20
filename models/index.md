@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/models/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profiles · 25 families
-
 # Which AI model fits how you work?
 
-Compare 25 model families by how steady their survey answers are, how they act under pushback, and how to tune them. These are survey answers and behavior spot-checks, not a human diagnosis. [How we tested](https://agent-tune.com/methods) · [For agents](https://agent-tune.com/agents)
+> Answer: Compare 25 model families by how steady their survey answers are, how they act under pushback, and how to tune them. These are survey answers and behavior spot-checks, not a human diagnosis. [How we tested](https://agent-tune.com/methods) · [For agents](https://agent-tune.com/agents)
+
+Source: https://agent-tune.com/models/
+Model profiles · 25 families
 
 [Take the 2-minute quiz](https://agent-tune.com/tests/which-ai-matches-you)
 [Browse all 25](https://agent-tune.com/models/#model-grid)

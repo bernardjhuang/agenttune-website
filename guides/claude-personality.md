@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/claude-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Claude
-
 # How to change Claude’s personality.
 
-Open your initials → Settings → Profile → Personal preferences. Paste one rule, save it and start a new chat.
+> Answer: Open your initials → Settings → Profile → Personal preferences. Paste one rule, save it and start a new chat.
+
+Source: https://agent-tune.com/guides/claude-personality
+[Guides](https://agent-tune.com/guides/) / Claude
 
 Choose from [7 writing styles](https://agent-tune.com/guides/claude-personality#five-claude-personality-setups-to-try) or set [instructions for one Project](https://agent-tune.com/guides/claude-personality#claude-project-instructions-patterns).
 

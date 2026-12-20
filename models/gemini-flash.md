@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/gemini-flash
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Google
-
 # What Gemini Flash & Hydrogen are like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Gemini 4 Hydrogen held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: polite unless told. Best for steady, thorough work.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/gemini-flash#cite
 
-**In short:** Gemini 4 Hydrogen held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: polite unless told. Best for steady, thorough work.
+Source: https://agent-tune.com/models/gemini-flash
+Model profile · Google
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Steady, thorough work
 People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist. Who it suits
 
 [Tune Gemini Flash & Hydrogen](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gemini-flash#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gemini-flash.md) · [Cite](https://agent-tune.com/models/gemini-flash#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Flash releases (2.5 Flash, 3 Flash Preview, 3.5 Flash, 3.8 Flash, and Gemini 4 Hydrogen) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz defaults match live replies.
 

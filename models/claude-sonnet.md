@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/claude-sonnet
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Anthropic
-
 # What Claude Sonnet is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: soft pushback by default. Best for structured, calm work.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/claude-sonnet#cite
 
-**In short:** Claude Sonnet 5.5 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: soft pushback by default. Best for structured, calm work.
+Source: https://agent-tune.com/models/claude-sonnet
+Model profile · Anthropic
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Structured, calm work
 People who want very steady, structured replies and will add a plain rule to correct bad assumptions first. Who it suits
 
 [Tune Claude Sonnet](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=claude-sonnet#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-sonnet.md) · [Cite](https://agent-tune.com/models/claude-sonnet#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.
 

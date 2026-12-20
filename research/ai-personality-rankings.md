@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-personality-rankings
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas
-
 # AI personality rankings across 25 models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Most of the 25 families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/research/ai-personality-rankings#cite
 
-**Summary:** Most of the 25 families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.
+Source: https://agent-tune.com/research/ai-personality-rankings
+Research · Personality Atlas
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 25 / 87
 
@@ -25,8 +26,6 @@ Answer Spread Lower = steadier across fresh chats.
 Lab Rollups Proprietary and open-weight families side by side.
 
 [Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/ai-personality-rankings.md) · [Cite](https://agent-tune.com/research/ai-personality-rankings#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.
 

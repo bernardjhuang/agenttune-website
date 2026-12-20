@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Writing Style · 240 Replies
-
 # Which AI models write the most filler, and how to cut it
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+> Answer: Banned-word lists barely help, because the robotic feel comes from structure and rhythm. A prompt combining structural bans with plain-spoken rhythm removed the AI cadence on all four models. Open-weight and Gemini writers need it most.
+> Cite: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite
+> Note: grader shares model family with Gemini 4 Neon.
 
-**Summary:** Banned-word lists barely help, because the robotic feel comes from structure and rhythm. A prompt combining structural bans with plain-spoken rhythm removed the AI cadence on all four models. Open-weight and Gemini writers need it most.
+Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Research · Writing Style · 240 Replies
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 30% → 0.0%
 
@@ -25,8 +26,6 @@ AI cadence on untuned Llama 4 Maverick, DeepSeek V4 Pro, Gemini 4 Neon 10 replie
 Clarity with the hybrid prompt vs 4.75 default and 4.53 rhythm rubric alone [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [Cite](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 Try this
 

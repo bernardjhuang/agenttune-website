@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/muse-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Meta Muse
-
 # How to edit Soul.md in Meta Muse
 
-Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.
+> Answer: Tell Muse how to reply. Try shorter answers, tighter edits or a second opinion.
+
+Source: https://agent-tune.com/guides/muse-personality
+[Guides](https://agent-tune.com/guides/) / Meta Muse
 
 **Open Muse → Assistant icon → Identity → Soul**
 

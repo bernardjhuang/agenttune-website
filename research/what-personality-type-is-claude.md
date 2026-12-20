@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/what-personality-type-is-claude
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · Anthropic
-
 # What personality type does Claude test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/research/what-personality-type-is-claude#cite
 
-**Summary:** What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template.
+Source: https://agent-tune.com/research/what-personality-type-is-claude
+Research · Personality Atlas · Anthropic
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 4 Families
 
@@ -25,8 +26,6 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 Mean Answer Spread Lower = steadier across chats.
 
 [Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-claude.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-claude#cite) · [How we tested](https://agent-tune.com/methods)
 
 We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.
 

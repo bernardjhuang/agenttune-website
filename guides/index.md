@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guides · 39 guides and 4 utility pages
-
 # Find the right AI setting
 
-Each guide shows what to paste, where it goes, and a question to test it. Pick your app, or start with the six-prompt guide. The 4 utility pages (glossary, MCP preferences, research reproduction, Enneagram test code) are not listed below.
+> Answer: Each guide shows what to paste, where it goes, and a question to test it. Pick your app below, or start with the six-prompt guide.
+
+Source: https://agent-tune.com/guides/
+Guides · 39 guides and 4 utility pages
 
 [Start with six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)[Check a character limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits)[Change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices)[Get Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
 
@@ -74,5 +73,7 @@ Each guide shows what to paste, where it goes, and a question to test it. Pick y
 [Free Tool · CLAUDE.md & Coding Rules Generator. · Three questions → a working starter file for Claude Code, Codex & Cursor](https://agent-tune.com/tools/claude-md-generator)
 [Free Tool · Meta Muse Soul.md Merge Editor. · Preview non-destructive merges and keep a backup of your starter truths](https://agent-tune.com/tools/muse-soul-md-editor)
 [Personality Atlas · All 25 AI model personality profiles. · 93 checkpoints across 6 surveys & side-by-side baseline rankings](https://agent-tune.com/models/)
-[Research Hub · 33 AI personality & behavior studies. · Open datasets, pushback tests, character accuracy & memory rules](https://agent-tune.com/research)
+[Research Hub · 34 AI personality & behavior studies. · Open datasets, pushback tests, character accuracy & memory rules](https://agent-tune.com/research)
 [Role Contracts · 25 specialist roles for agentic teams. · MIT-licensed role specs matched to empirical model personality profiles](https://agent-tune.com/library/roles/)
+
+Reference pages: [Glossary](https://agent-tune.com/guides/ai-personality-glossary) · [MCP and portable preferences](https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning) · [Reproduce our studies](https://agent-tune.com/guides/reproduce-ai-personality-research) · [Enneagram test code](https://agent-tune.com/guides/enneagram-test-react-typescript)

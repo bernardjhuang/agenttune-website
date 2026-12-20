@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/gemini-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Google Gemini
-
 # How to change Gemini’s personality
 
-For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.
+> Answer: For everyday replies on the web, open Settings → Personal Intelligence → Instructions for Gemini. Choose Add, enter a preference and submit it.
+
+Source: https://agent-tune.com/guides/gemini-personality
+[Guides](https://agent-tune.com/guides/) / Google Gemini
 
 On Android, open the menu and tap your profile picture, then **Personal Intelligence → Instructions for Gemini**.
 

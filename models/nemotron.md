@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/nemotron
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · NVIDIA
-
 # What Nemotron is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/nemotron#cite
 
-**In short:** Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
+Source: https://agent-tune.com/models/nemotron
+Model profile · NVIDIA
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Forced-choice tasks
 People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats. Who it suits
 
 [Tune Nemotron](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=nemotron#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/nemotron.md) · [Cite](https://agent-tune.com/models/nemotron#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
 

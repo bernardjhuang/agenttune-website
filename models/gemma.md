@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/gemma
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Google
-
 # What Gemma is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Gemma 4 31B held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/gemma#cite
 
-**In short:** Gemma 4 31B held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
+Source: https://agent-tune.com/models/gemma
+Model profile · Google
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Local open-weight use
 People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget. Who it suits
 
 [Tune Gemma](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gemma#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gemma.md) · [Cite](https://agent-tune.com/models/gemma#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match real replies.
 

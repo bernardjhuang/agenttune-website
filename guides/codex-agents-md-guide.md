@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/codex-agents-md-guide
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Codex
-
 # Set up AGENTS.md in Codex
 
-Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.
+> Answer: Put a short AGENTS.md in your repository root to give Codex project instructions. Open a new session in the project and check what it picked up.
+
+Source: https://agent-tune.com/guides/codex-agents-md-guide
+[Guides](https://agent-tune.com/guides/) / Codex
 
 [Which file wins?](https://agent-tune.com/guides/codex-agents-md-guide#agents-md-discovery-merge-order) · [Count UTF-8 bytes](https://agent-tune.com/guides/ai-custom-instructions-character-limits#check-your-text)
 

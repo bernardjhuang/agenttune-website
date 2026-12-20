@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide & Builder · OpenClaw
-
 # OpenClaw SOUL.md, IDENTITY.md, and USER.md: templates and live 3-file builder.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026
+> Answer: Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace root so each session loads them automatically. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.
 
-**Quick answer:** Place SOUL.md, IDENTITY.md, and USER.md in your OpenClaw workspace root so each session loads them automatically. Put communication style and boundaries in SOUL.md, name and avatar in IDENTITY.md, and your timezone and stack in USER.md—with AGENTS.md for build and tool workflows.
+Source: https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md
+Guide & Builder · OpenClaw
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026
 
 ## Build and download your OpenClaw 3-file bundle.
 

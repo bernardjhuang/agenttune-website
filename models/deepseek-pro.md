@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/deepseek-pro
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · DeepSeek
-
 # What DeepSeek Pro is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/deepseek-pro#cite
 
-**In short:** DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
+Source: https://agent-tune.com/models/deepseek-pro
+Model profile · DeepSeek
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Reserved, blunt style
 People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions. Who it suits
 
 [Tune DeepSeek Pro](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-v4)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-pro#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/deepseek-pro.md) · [Cite](https://agent-tune.com/models/deepseek-pro#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 

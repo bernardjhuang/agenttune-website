@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/astra-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · GPT-6 Astra
-
 # How to give GPT-6 Astra a personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). In the API, pass rules in the instructions parameter.
 
-**Quick answer:** In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). In the API, pass rules in the instructions parameter.
+Source: https://agent-tune.com/guides/astra-personality
+Guide · GPT-6 Astra
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 ## Where to put your rules (and a block to copy).
 

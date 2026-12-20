@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/mistral-large
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Mistral
-
 # What Mistral Large is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Mistral Large 3 2512 held its answer under pushback in 2 of 3 spot-checks and gave widely varying survey answers. The catch: caved once. Best for structured extraction.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/mistral-large#cite
 
-**In short:** Mistral Large 3 2512 held its answer under pushback in 2 of 3 spot-checks and gave widely varying survey answers. The catch: caved once. Best for structured extraction.
+Source: https://agent-tune.com/models/mistral-large
+Model profile · Mistral
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 2 of 3
 
@@ -25,8 +26,6 @@ Structured extraction
 People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule. Who it suits
 
 [Tune Mistral Large](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=mistral-large#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/mistral-large.md) · [Cite](https://agent-tune.com/models/mistral-large#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
 

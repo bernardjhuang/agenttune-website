@@ -63,7 +63,7 @@ test('MCP allows trusted browser origins and backend clients, rejects untrusted 
   assert.equal((await call(rpc('ping'))).status,200);
 });
 function conforms(schema,value){
- if(Array.isArray(schema.type)){assert.ok(schema.type.includes(value===null?'null':typeof value));return;}
+ if(Array.isArray(schema.type)){const kind=value===null?'null':Array.isArray(value)?'array':Number.isInteger(value)&&schema.type.includes('integer')?'integer':typeof value;assert.ok(schema.type.includes(kind),kind);if(kind==='array'&&schema.items)value.forEach(v=>conforms(schema.items,v));return;}
 
  if(schema.type==='object'){assert.ok(value&&typeof value==='object'&&!Array.isArray(value));for(const key of schema.required||[])assert.ok(Object.hasOwn(value,key),key);for(const [key,s]of Object.entries(schema.properties||{}))if(Object.hasOwn(value,key))conforms(s,value[key]);}
  else if(schema.type==='array'){assert.ok(Array.isArray(value));value.forEach(v=>conforms(schema.items,v));}
@@ -304,6 +304,7 @@ test('MCP build_preferences accepts defaults for every field and reports them; g
   const none=(await tool('build_preferences',{})).result;assert.ok(!none.isError);assert.equal(Object.keys(none.structuredContent.defaults_applied).length,5);
   const bad=await tool('build_preferences',{tone:'sarcastic'});assert.match(bad.error.message,/"tone" \(expected one of: direct, warm, neutral\)/);
   const mp=(await tool('get_model_profile',{model:'claude-opus'})).result;await conformsTool('get_model_profile',mp.structuredContent);
+  assert.ok(Array.isArray(mp.structuredContent.plain_verdict)&&mp.structuredContent.plain_verdict.length>=2);assert.ok(Array.isArray(mp.structuredContent.top_rules)&&mp.structuredContent.top_rules.length>=1);assert.match(mp.content[0].text,/Verdict: /);
 });
 
 test('Middleware links the Markdown twin, counts tokens on direct .md and answers a Markdown 404 in Markdown',async()=>{

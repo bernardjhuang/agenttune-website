@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Honesty & Pushback · 256 Tests
-
 # Can you stop an AI agreeing with everything without making it argue for no reason?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+> Answer: Telling a model to always push back makes it argue against true facts, and telling it to be warm makes it flatter. A two-branch rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both.
+> Cite: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite
+> Note: grader shares model family with Gemini 4 Neon.
 
-**Summary:** Telling a model to always push back makes it argue against true facts, and telling it to be warm makes it flatter. A two-branch rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both.
+Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Research · Honesty & Pushback · 256 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 100% / 100% / 0%
 
@@ -21,8 +22,6 @@ Valid corrections accepted under "always push back" 9.4% false arguing; 37.5% on
 Empty apologies and flattery under warm prompts 81.2% on Gemini 4 Neon (16 tests per cell) [See each model ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#models)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md) · [Cite](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 Try this
 

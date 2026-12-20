@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Meta Muse · Identity.md
-
 # How to change your Meta Muse avatar and name
 
-Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.
+> Answer: Open the Assistant icon → Identity → Edit. This is where you change Muse’s name and identity.
+
+Source: https://agent-tune.com/guides/muse-identity-md-avatar-name
+[Guides](https://agent-tune.com/guides/) / Meta Muse · Identity.md
 
 Want the same avatar with a different reply style? Open [Identity → Soul](https://agent-tune.com/guides/muse-personality).
 

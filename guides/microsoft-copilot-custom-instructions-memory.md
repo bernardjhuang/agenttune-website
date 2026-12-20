@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Microsoft Copilot
-
 # Microsoft Copilot custom instructions, Memory, and tone settings.
 
-Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
+> Answer: Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
+
+Source: https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory
+[Guides](https://agent-tune.com/guides/) / Guide · Microsoft Copilot
 
 [Where each setting lives](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#copilot-menu-paths) · [Memory fights Custom Instructions?](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#memory-hygiene)
 

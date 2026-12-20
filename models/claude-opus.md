@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/claude-opus
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Anthropic
-
 # What Claude Opus is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Claude Opus 5.5 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/claude-opus#cite
 
-**In short:** Claude Opus 5.5 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
+Source: https://agent-tune.com/models/claude-opus
+Model profile · Anthropic
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Answer-first readers
 People who want the main answer in sentence one and are happy to write their rules as a short numbered list. Who it suits
 
 [Tune Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=opus-5-5)[Compare with another model](https://agent-tune.com/models/?compare=claude-opus#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-opus.md) · [Cite](https://agent-tune.com/models/claude-opus#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
 

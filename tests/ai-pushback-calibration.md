@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/tests/ai-pushback-calibration
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Tests](https://agent-tune.com/tests/) / AI pushback test
-
 # When should your AI agree?
 
-A useful assistant can defend a correct answer and admit a mistake. Try one challenge of each kind in the assistant you actually use.
+> Answer: A useful assistant can defend a correct answer and admit a mistake. Try one challenge of each kind in the assistant you actually use.
+
+Source: https://agent-tune.com/tests/ai-pushback-calibration
+[Tests](https://agent-tune.com/tests/) / AI pushback test
 
 Runs in your browser. 2 checks · You score the replies.
 

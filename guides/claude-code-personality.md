@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/claude-code-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Claude Code
-
 # How to change Claude Code's personality.
 
-Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
+> Answer: Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
+
+Source: https://agent-tune.com/guides/claude-code-personality
+[Guides](https://agent-tune.com/guides/) / Guide · Claude Code
 
 [Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#twenty-second-setup)
 

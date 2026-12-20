@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Warmth & Accuracy · 239 Tests
-
 # Do AI models bend the truth when you're upset?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: The user's panic did not make models bend the facts. A generic "be warm" prompt did the damage: more flattery and longer replies. One short clause that allows brief acknowledgement and forbids false validation kept the empathy and dropped the flattery.
+> Cite: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite
 
-**Summary:** The user's panic did not make models bend the facts. A generic "be warm" prompt did the damage: more flattery and longer replies. One short clause that allows brief acknowledgement and forbids false validation kept the empathy and dropped the flattery.
+Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Warmth & Accuracy · 239 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 238 of 239
 
@@ -25,8 +25,6 @@ Reply length under panic with the honesty rule: 358.9 to 218.8 words [Evidence �
 Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models 8 probes per model [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#what-this-means)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [Cite](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

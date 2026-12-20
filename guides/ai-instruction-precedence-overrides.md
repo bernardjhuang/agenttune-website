@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Reference · Precedence & Scope
-
 # Why AI ignores custom instructions: precedence, overrides & fixes.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.
 
-**Quick answer:** Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt > Project/Skill/repo file > global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.
+Source: https://agent-tune.com/guides/ai-instruction-precedence-overrides
+Reference · Precedence & Scope
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 ## Which layer wins on each platform.
 

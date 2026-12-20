@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/ai-personality-templates
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Directory · Templates
-
 # AI personality and system prompt templates.
 
-Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.
+> Answer: Start with one change. Pick a task for an editable prompt, or find the right place to paste your existing rules.
+
+Source: https://agent-tune.com/guides/ai-personality-templates
+[Guides](https://agent-tune.com/guides/) / Directory · Templates
 
 [Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
 

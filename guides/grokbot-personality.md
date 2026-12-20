@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/grokbot-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Grok Bot
-
 # Grok Bot characters: 16 copy-paste personality profiles.
 
-Open the Bot menu → Edit Profile → Description. Give this bot a job, say when it must ask you first and describe the reply you want.
+> Answer: Open the Bot menu → Edit Profile → Description. Give this bot a job, say when it must ask you first and describe the reply you want.
+
+Source: https://agent-tune.com/guides/grokbot-personality
+[Guides](https://agent-tune.com/guides/) / Grok Bot
 
 [Browse 16 character profiles ↓](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles)
 

@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/grok
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · xAI
-
 # What Grok is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Grok 4.7 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/grok#cite
 
-**In short:** Grok 4.7 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
+Source: https://agent-tune.com/models/grok
+Model profile · xAI
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Critique on request
 People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules. Who it suits
 
 [Tune Grok](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7)[Compare with another model](https://agent-tune.com/models/?compare=grok#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/grok.md) · [Cite](https://agent-tune.com/models/grok#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks across every release.
 

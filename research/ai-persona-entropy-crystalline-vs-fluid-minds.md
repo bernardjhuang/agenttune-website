@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Answer Consistency · 10,000 Sheets
-
 # Why some AI models repeat themselves while others vary
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Big-lab assistants give almost the same answers every run, while open-weight models vary a lot at identical settings. Steer steady models with numbered rules rather than tone nudges, and never judge a variable model from a single run.
+> Cite: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite
 
-**Summary:** Big-lab assistants give almost the same answers every run, while open-weight models vary a lot at identical settings. Steer steady models with numbered rules rather than tone nudges, and never judge a variable model from a single run.
+Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Answer Consistency · 10,000 Sheets
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 27.7×
 
@@ -23,8 +23,6 @@ Different DISC answer sheets across 100 runs of Claude Fable 5.2 Mistral Large 2
 0.0% vs 3.8%
 
 Opposite-item contradictions, steadiest models vs Llama 4 Scout 10,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Cite](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite) · [How we tested](https://agent-tune.com/methods)
 
 Average scores hide a 27.7× split in how steady AI models are from chat to chat: big-lab models give almost identical answers every run (Claude Fable 5.2 scores 0.054 spread with just 2/100 unique DISC sheets), while DeepSeek V4 Pro varies widely at 1.499.
 

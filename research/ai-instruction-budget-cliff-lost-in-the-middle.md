@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Agent Instructions · 192 Tests
-
 # How many rules can you give an AI before it starts ignoring them?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+> Answer: Long rule files cost compliance on some models and none on others. Two models followed every rule up to 75 rules, while Claude Fable 5.2 drove most of the drop. Keep rule lists short, put must-follow rules first or last, and check length caps.
+> Cite: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#cite
+> Note: grader shares model family with Gemini 4 Neon.
 
-**Summary:** Long rule files cost compliance on some models and none on others. Two models followed every rule up to 75 rules, while Claude Fable 5.2 drove most of the drop. Keep rule lists short, put must-follow rules first or last, and check length caps.
+Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+Research · Agent Instructions · 192 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 91.7% → 79.2%
 
@@ -23,8 +24,6 @@ GPT-6.2 Sol and DeepSeek V4 Pro at every length 48 of 48 tests each, 5 to 75 rul
 41.7%
 
 Claude Fable 5.2 at 75 rules down from 83.3% at 5 rules; 22 of 48 missed [See why ↓](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#models)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md) · [Cite](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 We tested 5, 15, 35, and 75 system rules across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro (192 tests). Two models held 100% throughout, while Claude Fable 5.2 drove most of the overall drop.
 

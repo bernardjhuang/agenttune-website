@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Perplexity Spaces
-
 # Perplexity Spaces custom instructions: setup, citation rules & 5 templates.
 
-Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
+> Answer: Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
+
+Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
+[Guides](https://agent-tune.com/guides/) / Guide · Perplexity Spaces
 
 [Profile or Space?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Space templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
 

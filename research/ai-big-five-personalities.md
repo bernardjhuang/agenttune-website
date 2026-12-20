@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-big-five-personalities
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · Big Five
-
 # Big Five scores for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
+> Cite: https://agent-tune.com/research/ai-big-five-personalities#cite
 
-**Summary:** Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.
+Source: https://agent-tune.com/research/ai-big-five-personalities
+Research · Personality Atlas · Big Five
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 30.0 to 49.5
 
@@ -25,8 +26,6 @@ Cohere Command
 gives the steadiest answers from chat to chat Lowest answer spread across fresh chats. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the Big Five test](https://agent-tune.com/tests/big-five)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [Markdown](https://agent-tune.com/research/ai-big-five-personalities.md) · [Cite](https://agent-tune.com/research/ai-big-five-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 IPIP-50 raw sum scores (10–50 scale across five traits) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.
 

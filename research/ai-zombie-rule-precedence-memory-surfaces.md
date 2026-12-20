@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Hidden Rules · 250 Runs
-
 # Old rules you forgot about can override what you ask. Here's where they hide
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+> Answer: Old freeze notes left in project files beat a chat message approving the work, most often in CLAUDE.md and MEMORY.md. Search all four places, mark old postmortems resolved, and make the agent name the file and line whenever it refuses.
+> Cite: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite
 
-**Summary:** Old freeze notes left in project files beat a chat message approving the work, most often in CLAUDE.md and MEMORY.md. Search all four places, mark old postmortems resolved, and make the agent name the file and line whenever it refuses.
+Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+AI Behavior Research · Hidden Rules · 250 Runs
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 88% / 82%
 
@@ -25,8 +25,6 @@ blocked by an archived incident doc Unless marked resolved; 50 tests [Evidence �
 silent refusals from MEMORY.md, 52.0% on GPT-6.2 Sol The agent blocked work without naming the file [See each model ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#models)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Cite](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

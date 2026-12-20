@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Notion AI
-
 # Notion AI custom instructions and workspace agent persona templates.
 
-Set up Notion AI custom instructions in your Notion AI agent or Meeting Notes settings with four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). Keep personal voice rules private so they never overwrite shared team templates.
+> Answer: Set up Notion AI custom instructions in your Notion AI agent or Meeting Notes settings with four short blocks: Role, What Comes First (workspace facts beat guessing), Voice & Tone, and Data Map (which @databases hold tasks, specs, and notes). Keep personal voice rules private so they never overwrite shared team templates.
+
+Source: https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona
+[Guides](https://agent-tune.com/guides/) / Guide · Notion AI
 
 [Five persona templates](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#five-notion-personas) · [Keep personal tone private](https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona#private-vs-team-scope)
 

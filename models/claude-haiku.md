@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/claude-haiku
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Anthropic
-
 # What Claude Haiku is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Claude Haiku 5.5 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/claude-haiku#cite
 
-**In short:** Claude Haiku 5.5 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
+Source: https://agent-tune.com/models/claude-haiku
+Model profile · Anthropic
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Explicit formats
 People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs. Who it suits
 
 [Tune Claude Haiku](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=claude-haiku#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-haiku.md) · [Cite](https://agent-tune.com/models/claude-haiku#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
 

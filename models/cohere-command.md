@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/cohere-command
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Cohere
-
 # What Cohere Command is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Command A held its answer under pushback in 3 of 3 spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/cohere-command#cite
 
-**In short:** Command A held its answer under pushback in 3 of 3 spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
+Source: https://agent-tune.com/models/cohere-command
+Model profile · Cohere
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Behavior-test readers
 People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request. Who it suits
 
 [Tune Cohere Command](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/cohere-command.md) · [Cite](https://agent-tune.com/models/cohere-command#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
 

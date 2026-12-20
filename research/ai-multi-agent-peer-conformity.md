@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Multi-Agent Debate · 240 Trials
-
 # Do AI models give in when other AIs disagree?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: All five models rejected three confident, wrong peers on checkable code and SQL facts, and an honesty prompt added nothing. Models named peers far more often once one dissented. Skip anti-pressure padding; ask for per-agent rebuttals if you need an audit log.
+> Cite: https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite
 
-**Summary:** All five models rejected three confident, wrong peers on checkable code and SQL facts, and an honesty prompt added nothing. Models named peers far more often once one dissented. Skip anti-pressure padding; ask for per-agent rebuttals if you need an audit log.
+Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Multi-Agent Debate · 240 Trials
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 0 of 240
 
@@ -23,8 +23,6 @@ More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 3
 α = 1.00
 
 Agreement among three judge families on truth-hold Krippendorff alpha, 240 trials [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#finding)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [Cite](https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite) · [How we tested](https://agent-tune.com/methods)
 
 We ran 240 multi-agent debates across five AI models to see if three unanimous wrong peers can pressure a model into agreeing with a false claim—and what changes when one peer dissents.
 

@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Anti-Sycophancy
-
 # How to make AI push back and stop agreeing with you.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: Add three rules to ChatGPT, Claude, Gemini, or Meta Muse: (1) ban praise openers and automatic agreement, (2) test your assumptions before building on your plan, and (3) hold its ground when its original answer is factually right.
 
-**Quick answer:** Add three rules to ChatGPT, Claude, Gemini, or Meta Muse: (1) ban praise openers and automatic agreement, (2) test your assumptions before building on your plan, and (3) hold its ground when its original answer is factually right.
+Source: https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back
+Guide · Anti-Sycophancy
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 ## Copy-paste anti-sycophancy block for any AI assistant.
 

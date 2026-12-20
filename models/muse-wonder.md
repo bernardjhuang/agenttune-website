@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/muse-wonder
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Meta
-
 # What Muse Wonder is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Muse Wonder held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/muse-wonder#cite
 
-**In short:** Muse Wonder held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
+Source: https://agent-tune.com/models/muse-wonder
+Model profile · Meta
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Verdict-first reviews
 People who require a one-sentence pass or fail verdict first and ban flattery openers. Who it suits
 
 [Tune Muse Wonder](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=muse-wonder#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/muse-wonder.md) · [Cite](https://agent-tune.com/models/muse-wonder#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 

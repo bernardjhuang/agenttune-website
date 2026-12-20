@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/claude-voice-comparison
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Claude · Voice comparison
-
 # Which Claude voice fits you?
 
-Choose the voice you can follow without looking at the screen. Compare two options from your Claude app with the same passage, then rate how they sound to you.
+> Answer: Choose the voice you can follow without looking at the screen. Compare two options from your Claude app with the same passage, then rate how they sound to you.
+
+Source: https://agent-tune.com/guides/claude-voice-comparison
+[Guides](https://agent-tune.com/guides/) / Claude · Voice comparison
 
 Runs in your browser. Guided listening test · Audio plays in Claude.
 

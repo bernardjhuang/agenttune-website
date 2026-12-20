@@ -349,7 +349,7 @@ const schemas = {
   check_instructions: { evidence_scope: { type: "string" }, version: { type: "string" }, characters: { type: "integer" }, words: { type: "integer" }, bullets: { type: "integer" }, findings: { type: "array", items: { type: "object" } }, limitation: { type: "string" } },
   convert_instructions: { destination: { type: "string" }, filename: { type: "string" }, help: { type: "string" }, output: { type: "string" } },
   build_preferences: { markdown: { type: "string" }, destination: { type: "string" }, filename: { type: "string" }, output: { type: "string" }, defaults_applied: { type: "object" } },
-  get_model_profile: { evidence_scope: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["string", "null"] }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
+  get_model_profile: { evidence_scope: { type: "string" }, family_slug: { type: "string" }, name: { type: "string" }, provider: { type: "string" }, tier: { type: "string" }, checkpoint_id: { type: "string" }, url: { type: "string" }, markdown_url: { type: "string" }, checkpoints_available: { type: "array", items: { type: "string" } }, mbti: { type: "object" }, big_five: { type: "object" }, ipip_hexaco: { type: "object" }, disc: { type: "object" }, enneagram: { type: "object" }, attachment: { type: "object" }, entropy_b5_hmm: { type: ["number", "null"] }, crystallinity_tier: { type: "string" }, neutral_rate: { type: ["number", "null"] }, track_b: { type: ["object", "null"] }, plain_verdict: { type: ["array", "null"], items: { type: "string" } }, top_rules: { type: ["array", "null"], items: { type: "string" } } },
   compare_models: {
     evidence_scope: { type: "string" },
     count: { type: "integer" },
@@ -1094,7 +1094,7 @@ async function getModelProfile(env, request, args) {
     entropy_b5_hmm: r2(cp.entropy_b5_hmm),
     crystallinity_tier: cp.crystallinity_tier || "unknown",
     neutral_rate: r2(cp.neutral_rate),
-    ...(typeof fam.plain_verdict === "string" && fam.plain_verdict ? { plain_verdict: fam.plain_verdict } : {}),
+    ...(fam.plain_verdict && (typeof fam.plain_verdict === "string" || (Array.isArray(fam.plain_verdict) && fam.plain_verdict.length)) ? { plain_verdict: [].concat(fam.plain_verdict).map(String) } : {}),
     ...(Array.isArray(fam.top_rules) && fam.top_rules.length ? { top_rules: fam.top_rules.map((r) => (typeof r === "string" ? r : r.rule || r.text || JSON.stringify(r))) } : {}),
     track_b: cp.track_b
       ? {
@@ -1105,7 +1105,7 @@ async function getModelProfile(env, request, args) {
   };
   const md = [
     `# ${fam.name} (${cp.checkpoint_id})`,
-    ...(data.plain_verdict ? [`Verdict: ${data.plain_verdict}`] : []),
+    ...(data.plain_verdict ? [`Verdict: ${data.plain_verdict.join(" ")}`] : []),
     ...(data.top_rules ? [`Top rules: ${data.top_rules.join(" | ")}`] : []),
     SURVEY_SCOPE,
     `Provider: ${fam.provider} | Tier: ${fam.tier} | URL: ${data.url}`,

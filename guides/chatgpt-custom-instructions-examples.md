@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · ChatGPT
-
 # 20 ChatGPT custom instructions examples
 
-Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
+> Answer: Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
+
+Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
+[Guides](https://agent-tune.com/guides/) / Guide · ChatGPT
 
 [Choose a role (20)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks) · [Rules for one project](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters)
 

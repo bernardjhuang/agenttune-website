@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/glm
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Zhipu
-
 # What GLM is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: GLM 5.3 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/glm.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/glm#cite
 
-**In short:** GLM 5.3 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
+Source: https://agent-tune.com/models/glm
+Model profile · Zhipu
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Explicit rule writers
 People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines. Who it suits
 
 [Tune GLM](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=glm#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/glm.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/glm.md) · [Cite](https://agent-tune.com/models/glm#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five versions of Zhipu AI's open-weight GLM lineup (4.5, 4.7, 5, 5.2, and 5.3) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 

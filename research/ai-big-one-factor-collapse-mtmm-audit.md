@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Personality Test Audit · 10,000 Sheets
-
 # Why AI personality scores collapse into one helpfulness factor
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Most of what Big Five scores separate across AI models is one general helpfulness-and-calm factor, so the five traits are not five independent signals. Do not count persona quiz results as separate evidence, or swap one test's labels for another's.
+> Cite: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite
 
-**Summary:** Most of what Big Five scores separate across AI models is one general helpfulness-and-calm factor, so the five traits are not five independent signals. Do not count persona quiz results as separate evidence, or swap one test's labels for another's.
+Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Personality Test Audit · 10,000 Sheets
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 63.6%
 
@@ -23,8 +23,6 @@ DISC Dominance vs Big Five Neuroticism, which should be near zero 20 models, cro
 36.4% vs 13.4%
 
 Neutral "3" answers on physical-life items vs thinking items 9 physical items among 50 questions [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [Cite](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite) · [How we tested](https://agent-tune.com/methods)
 
 In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
 

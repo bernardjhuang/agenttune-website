@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/what-personality-type-is-muse
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · Meta
-
 # What personality type do Meta Muse and Llama test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: What personality type do Meta Muse and Llama test as?: 3 families, Agreeableness from 40.9 to 49.5 out of 50, and the steadiest answers from Muse Wonder. Open a family profile for its tuning notes and the matching template.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/research/what-personality-type-is-muse#cite
 
-**Summary:** What personality type do Meta Muse and Llama test as?: 3 families, Agreeableness from 40.9 to 49.5 out of 50, and the steadiest answers from Muse Wonder. Open a family profile for its tuning notes and the matching template.
+Source: https://agent-tune.com/research/what-personality-type-is-muse
+Research · Personality Atlas · Meta
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 3 Families
 
@@ -25,8 +26,6 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 Mean Answer Spread Lower = steadier across chats.
 
 [Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-muse.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-muse#cite) · [How we tested](https://agent-tune.com/methods)
 
 Comparing 8 active versions across Muse Wonder, Muse Spark, and Llama (with deprecated Llama 4 Scout excluded) on 6 surveys in fresh chats with no memory.
 

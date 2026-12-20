@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/grok-personality-settings
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Grok
-
 # How to change Grok’s personality on X and grok.com.
 
-On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
+> Answer: On X or grok.com, open Settings → Customize Grok. Paste the rules you want in new chats, save them and try a question you’ve asked before.
+
+Source: https://agent-tune.com/guides/grok-personality-settings
+[Guides](https://agent-tune.com/guides/) / Grok
 
 [Browse 6 prompts ↓](https://agent-tune.com/guides/grok-personality-settings#6-copy-paste-grok-custom-personality-prompts) · [Switch voices](https://agent-tune.com/guides/grok-personality-settings#grok-voice-mode-and-starters)
 

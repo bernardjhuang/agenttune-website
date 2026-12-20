@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/claude-voice-mode-voices
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Claude · Voice Mode
-
 # How to change Claude’s voice
 
-Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.
+> Answer: Choose a speaking voice in Voice Mode. For shorter replies, change how you ask Claude to answer.
+
+Source: https://agent-tune.com/guides/claude-voice-mode-voices
+[Guides](https://agent-tune.com/guides/) / Claude · Voice Mode
 
 [Try shorter spoken replies ↓](https://agent-tune.com/guides/claude-voice-mode-voices#spoken-voice-vs-written-tone)
 

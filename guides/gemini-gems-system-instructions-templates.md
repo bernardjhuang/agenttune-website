@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/gemini-gems-system-instructions-templates
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Gemini
-
 # Gemini Gems, Saved Info, and GEMINI.md templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: On the web choose Settings → Personal Intelligence → Instructions for Gemini for everyday rules. For a specialist, check Customize → Skills or, where still available, Settings → Gems → New Gem.
 
-**Quick answer:** On the web choose Settings → Personal Intelligence → Instructions for Gemini for everyday rules. For a specialist, check Customize → Skills or, where still available, Settings → Gems → New Gem.
+Source: https://agent-tune.com/guides/gemini-gems-system-instructions-templates
+Guide · Gemini
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 ## Quick pick: Top Gemini Gems & Saved Info downloads.
 

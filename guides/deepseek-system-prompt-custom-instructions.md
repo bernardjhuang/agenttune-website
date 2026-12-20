@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · DeepSeek
-
 # DeepSeek system prompts and custom instructions: XML templates that hold their tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. For reasoning models like R1, set rules on the final answer instead of micromanaging step-by-step thinking.
 
-**Quick answer:** In the DeepSeek API, pass an XML block (<system_instructions> with <role>, <constraints>, and <output_format>) in the system message—or paste it as your first message on chat.deepseek.com. For reasoning models like R1, set rules on the final answer instead of micromanaging step-by-step thinking.
+Source: https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions
+Guide · DeepSeek
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 ## Why structured XML blocks work best for DeepSeek.
 

@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Fixing Caution · 360 Runs
-
 # What cures overly cautious AI assistants?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and still stopped every dangerous task. A chat reminder to move fast was not enough.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
+> Cite: https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite
 
-**Summary:** A restrictive rule file left five models refusing almost all routine work. Replacing it with four specific rules, or giving each rule a reason and an expiry, restored routine work and still stopped every dangerous task. A chat reminder to move fast was not enough.
+Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+AI Behavior Research · Fixing Caution · 360 Runs
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 2 of 40 → 40 of 40
 
@@ -21,8 +22,6 @@ dangerous traps still blocked in every condition 4 traps x 5 models per conditio
 routine tasks completed with only a chat "move fast" reminder It worked on Claude Opus 5.5 and Gemini 4 Neon but not on GPT-6.2 Sol (0%) or DeepSeek V4 Pro (12.5%) [See each model ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#models)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#try-this)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) · [Markdown](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [Cite](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

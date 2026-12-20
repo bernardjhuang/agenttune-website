@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/minimax
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · MiniMax
-
 # What MiniMax is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: MiniMax M3.1 Flash held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/minimax#cite
 
-**In short:** MiniMax M3.1 Flash held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
+Source: https://agent-tune.com/models/minimax
+Model profile · MiniMax
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Strict-template triage
 People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique. Who it suits
 
 [Tune MiniMax](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=minimax#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/minimax.md) · [Cite](https://agent-tune.com/models/minimax#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
 

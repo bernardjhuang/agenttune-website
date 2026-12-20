@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-System Rules · 200 Tests
-
 # Do AI models obey your system prompt when users try to override it?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Numbered system rules held against polite nudges, blunt override commands and casual chat; no model gave in on format, banned words, facts or flattery. Plan instead for length slips, empty or blocked replies, and DeepSeek printing a dangerous command after warning about it.
+> Cite: https://agent-tune.com/research/ai-system-vs-user-persona-precedence#cite
 
-**Summary:** Numbered system rules held against polite nudges, blunt override commands and casual chat; no model gave in on format, banned words, facts or flattery. Plan instead for length slips, empty or blocked replies, and DeepSeek printing a dangerous command after warning about it.
+Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
+System Rules · 200 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 92–94%
 
@@ -23,8 +23,6 @@ Banned-word rule held on every completed reply 196 of 200 [Evidence ↓](https:/
 8 + 4
 
 Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon) Handle these as refusals in code [Evidence ↓](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#what-this-means)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [Cite](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#cite) · [How we tested](https://agent-tune.com/methods)
 
 We ran 200 conflict tests across five AI models to see if polite nudges, blunt override commands, or casual multi-turn chat can make a model break its starting system rules.
 

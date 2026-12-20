@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Clean Resets · 120 Turns
-
 # If you delete an agent's rules, do they come back?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+> Answer: Deleting an agent's rules did not make them grow back. Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. Audit memory files after outages or heated debugging, when broad bans enter.
+> Cite: https://agent-tune.com/research/ai-guardrail-regrowth-half-life#cite
 
-**Summary:** Deleting an agent's rules did not make them grow back. Over eight calm maintenance tickets no chain added defensive rules, and every checkpoint ticket was solved. Audit memory files after outages or heated debugging, when broad bans enter.
+Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+AI Behavior Research · Clean Resets · 120 Turns
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 0 of 15
 
@@ -19,8 +19,6 @@ checkpoint tickets solved at turns 4 and 8 30 checkpoints, all judged the same b
 0.0 words
 
 average defensive text added to NOTES.md Across all 120 maintenance turns [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md) · [Cite](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#cite) · [How we tested](https://agent-tune.com/methods)
 
 We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own.
 

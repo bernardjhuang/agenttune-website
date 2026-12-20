@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Reference · Coding Agent Rules
-
 # CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+> Answer: Use AGENTS.md for rules every coding agent should read. Add CLAUDE.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .windsurf/rules/*.md or .clinerules/ only for behavior that one tool needs.
 
-**Quick answer:** Use AGENTS.md for rules every coding agent should read. Add CLAUDE.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .windsurf/rules/*.md or .clinerules/ only for behavior that one tool needs.
+Source: https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix
+Reference · Coding Agent Rules
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 ## Rules file cheat sheet across 7 coding agents.
 

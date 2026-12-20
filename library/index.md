@@ -1,12 +1,10 @@
-Source: https://agent-tune.com/library/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Template library
-
-[Browse all 68 ↓](https://agent-tune.com/library/#browse-templates)
-
 # What should AI do differently?
 
-Pick a task. Edit the rules and try them in your app.
+> Answer: Pick a task. Edit the rules and try them in your app.
+
+Source: https://agent-tune.com/library/
+Template library
+[Browse all 68 ↓](https://agent-tune.com/library/#browse-templates)
 
 ×
 

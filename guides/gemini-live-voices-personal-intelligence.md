@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Gemini · Live
-
 # How to change Gemini Live’s voice
 
-Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
+> Answer: Choose a voice in the Gemini mobile app. You’ll hear it in Gemini Live and when you tap Listen on a written reply.
+
+Source: https://agent-tune.com/guides/gemini-live-voices-personal-intelligence
+[Guides](https://agent-tune.com/guides/) / Gemini · Live
 
 [Compare voice examples ↓](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence#interactive-gemini-voice-picker)
 

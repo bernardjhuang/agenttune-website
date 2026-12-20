@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/gpt-luna
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · OpenAI
-
 # What GPT Luna is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: GPT-6 Luna held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/gpt-luna#cite
 
-**In short:** GPT-6 Luna held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
+Source: https://agent-tune.com/models/gpt-luna
+Model profile · OpenAI
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Spelled-out formats
 People who spell out format and length as numbered rules and test important prompts across 3 fresh runs. Who it suits
 
 [Tune GPT Luna](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gpt-luna#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-luna.md) · [Cite](https://agent-tune.com/models/gpt-luna#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 

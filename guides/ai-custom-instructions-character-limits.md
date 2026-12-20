@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/ai-custom-instructions-character-limits
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Character counter
-
 # Will your custom instructions fit?
 
-ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.
+> Answer: ChatGPT allows 1,500 characters on Free and Go, or 5,000 on Plus, Pro, Business, Enterprise and Education. Codex uses a combined 32 KiB budget by default.
+
+Source: https://agent-tune.com/guides/ai-custom-instructions-character-limits
+[Guides](https://agent-tune.com/guides/) / Character counter
 
 [Compare limits](https://agent-tune.com/guides/ai-custom-instructions-character-limits#platform-character-limits-table) · [Try a short template](https://agent-tune.com/guides/ai-custom-instructions-character-limits#universal-580-char-template)
 

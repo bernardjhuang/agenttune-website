@@ -1,13 +1,13 @@
-# Enneagram scoring playground
+# Nine type totals from synthetic answers
 
 > Answer: Test how our open-source 36-item Enneagram scorer calculates nine type totals and preserves exact ties. To take the actual quiz, visit /tests/enneagram.
 > MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/enneagram-scoring-playground
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Enneagram scoring playground
-Free · No signup · Browser only
+Free tool · Enneagram scoring playground
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · [How we tested](https://agent-tune.com/methods)
 
 ## Enter or import demo values
 
@@ -15,7 +15,7 @@ Loading item list…
 
 ### Import an answer array
 
-36 answers as JSON
+- **36 answers as JSON** (your text)
 
 Example format: [3, 4, 2, …] with exactly 36 integers from 1 to 5.
 
@@ -40,15 +40,19 @@ Score answers
 </script>
 ```
 
-## Review your output
+## JSON output
 
-Editable output
+Paste into: **Your code or a bug report**
+
+Copy the scores as JSON to use in your own tests.
+
+- **Editable output** (your text)
 
 Your output will appear here.
 
 Copy output
 
-Download file
+Save file
 
 Clear this tool’s text and history
 

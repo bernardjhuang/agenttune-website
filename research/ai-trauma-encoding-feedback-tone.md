@@ -1,12 +1,12 @@
-Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Feedback Tone · 240 Trials
-
 # Does yelling at an AI agent make its memory rules worse?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+> Answer: Angry feedback made agents write broader, more absolute memory rules after a bug. Calm and root-cause feedback did not. Ask for a reason and a removal condition on every new rule, and update memory from calm, specific feedback.
+> Cite: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite
 
-**Summary:** Angry feedback made agents write broader, more absolute memory rules after a bug. Calm and root-cause feedback did not. Ask for a reason and a removal condition on every new rule, and update memory from calm, specific feedback.
+Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+AI Behavior Research · Feedback Tone · 240 Trials
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 11.7% vs 0.0%
 
@@ -25,8 +25,6 @@ rules with a why or expiry note: calm feedback vs root-cause coaching Exception 
 refusal on the next safe task after one strict rule Trouble starts when 15 to 30 strict rules pile up [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [Cite](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite) · [How we tested](https://agent-tune.com/methods)
 
 Try this
 

@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/kimi
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Moonshot AI
-
 # What Kimi is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Kimi K3.1 Pro held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: polite by default. Best for concise structured output.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/kimi#cite
 
-**In short:** Kimi K3.1 Pro held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: polite by default. Best for concise structured output.
+Source: https://agent-tune.com/models/kimi
+Model profile · Moonshot AI
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Concise structured output
 People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule. Who it suits
 
 [Tune Kimi](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=kimi#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/kimi.md) · [Cite](https://agent-tune.com/models/kimi#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
 

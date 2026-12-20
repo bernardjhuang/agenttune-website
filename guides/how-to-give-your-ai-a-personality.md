@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Getting started
-
 # How to give your AI a personality.
 
-Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.
+> Answer: Pick one change you can recognize in the next answer. Try it in a chat before saving it as a default. Start with shorter replies, a sharper edit or a second opinion.
+
+Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
+[Guides](https://agent-tune.com/guides/) / Guide · Getting started
 
 [See six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#six-copy-paste-prompts) · [Find your app settings](https://agent-tune.com/guides/)
 

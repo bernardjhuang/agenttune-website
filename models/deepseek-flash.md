@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/deepseek-flash
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · DeepSeek
-
 # What DeepSeek Flash is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: DeepSeek V4.1 Flash 1017 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/deepseek-flash#cite
 
-**In short:** DeepSeek V4.1 Flash 1017 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
+Source: https://agent-tune.com/models/deepseek-flash
+Model profile · DeepSeek
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Concrete rule writers
 People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns. Who it suits
 
 [Tune DeepSeek Flash](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-flash#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/deepseek-flash.md) · [Cite](https://agent-tune.com/models/deepseek-flash#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave three DeepSeek Flash releases (V4 Flash 0423, V4.1 Flash, and V4.1 Flash 1017) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 

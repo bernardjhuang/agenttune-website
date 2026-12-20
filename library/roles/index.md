@@ -1,16 +1,16 @@
-Source: https://agent-tune.com/library/roles/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 # Choose a role for your assistant
 
-Find a template for the job you need done. Preview an example, copy the rules or adapt them for your app.
+> Answer: Find a template for the job you need done. Preview an example, copy the rules or adapt them for your app.
+
+Source: https://agent-tune.com/library/roles/
 
 [Five team setups ↓](https://agent-tune.com/library/roles/#blueprints) · [How we chose the roles ↓](https://agent-tune.com/library/roles/#taxonomy-72) · [Find a reply style →](https://agent-tune.com/library/#find-task)
 
 Search 25 specialist roles
 
 Team function
-All 5 team functions
-Engineering & ArchitectureInfrastructure, Data & AIProduct, Design & DeliveryWriting, Growth & RevenueResearch, Strategy & Governance
+
+- **Options** (choose one): All 5 team functions | Engineering & Architecture | Infrastructure, Data & AI | Product, Design & Delivery | Writing, Growth & Revenue | Research, Strategy & Governance (default: All 5 team functions)
 
 25 specialist role templates shown
 
@@ -151,13 +151,12 @@ Before building templates, we mapped 72 common specialist roles across 9 domains
 Filter 72 roles
 
 Selection
-All 72 mapped roles
-Top 25 built templates
-47 mapped runners-up
+
+- **Options** (choose one): All 72 mapped roles | Top 25 built templates | 47 mapped runners-up (default: All 72 mapped roles)
 
 Domain
-All 9 domains
-Software Engineering & ArchitectureInfrastructure, Cloud & SecurityData, Analytics & AI/MLProduct & DesignDelivery, Operations & OrchestrationWriting, Content & GrowthSales, Customer & People OpsLegal, Finance & Executive StrategyResearch, Verification & Red-Teaming
+
+- **Options** (choose one): All 9 domains | Software Engineering & Architecture | Infrastructure, Cloud & Security | Data, Analytics & AI/ML | Product & Design | Delivery, Operations & Orchestration | Writing, Content & Growth | Sales, Customer & People Ops | Legal, Finance & Executive Strategy | Research, Verification & Red-Teaming (default: All 9 domains)
 
 Showing all 72 mapped roles (25 Top-25 templates + 47 mapped runners-up).
 

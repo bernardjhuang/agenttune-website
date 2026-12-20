@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/make-claude-more-direct
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · Claude
-
 # How to make Claude more direct.
 
-In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+> Answer: In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+
+Source: https://agent-tune.com/guides/make-claude-more-direct
+[Guides](https://agent-tune.com/guides/) / Guide · Claude
 
 [Where else to paste](https://agent-tune.com/guides/make-claude-more-direct#where-to-paste-and-test) · [Why it wrote more](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more)
 

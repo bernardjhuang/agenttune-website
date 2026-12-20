@@ -1,34 +1,42 @@
 # Bernard Huang
 
-> Answer: Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Engineering
+> Answer: Creator of AgentTune · independent AI behavior research and open instructions
 
 Source: https://agent-tune.com/about/bernard-huang
-Author & Maintainer · AgentTune
+Author and maintainer
 
-**Overview:** I build [AgentTune](https://agent-tune.com/), an independent open-source project measuring how large language models respond under standardized psychometric questionnaires and controlled instruction benchmarks, and publishing MIT-licensed custom instructions, specialist agent role prompts, and browser-only scoring tools.
+**Credentials:** I build [AgentTune](https://agent-tune.com/), an independent open-source project that tests how language models answer standard personality questionnaires and controlled instruction tasks. The data, scripts and MIT-licensed rules are all public. The questionnaires describe how a model answers a survey, not a clinical profile.
+
+## What to cite
+
+```
+Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug]
+```
+
+Cite the study page and its data file, and name the model versions and sample size. See [About](https://agent-tune.com/about) for what you can reuse and [Methods](https://agent-tune.com/methods) for how results should be read.
 
 ## What I have built here
 
-- **bernardjhuang/agenttune:** 25 MIT Specialist Role prompts, 43 MIT communication style templates, Claude Code plugin bundles, and scoring helpers.
+- **bernardjhuang/agenttune:** 25 MIT specialist role prompts, 43 MIT communication style templates, Claude Code plugin bundles, and scoring helpers.
 
-- **bernardjhuang/agenttune-benchmarks:** Open CSV and JSON datasets covering 25 AI model families and 33 behavior studies.
+- **bernardjhuang/agenttune-benchmarks:** Open CSV and JSON datasets covering 25 AI model families and 34 studies.
 
-- **bernardjhuang/agenttune-website:** This site, 12 browser quizzes, 10 prompt tools, and the free MCP server at `https://agent-tune.com/mcp`.
+- **bernardjhuang/agenttune-website:** This site, 12 browser quizzes, 10 tools, and the free MCP server at `https://agent-tune.com/mcp`.
 
-## Research standards & disclosure
+## Research standards and disclosure
 
-- **Self-funded & independent:** AgentTune accepts zero sponsorships, paid placements, model-lab grants, or affiliate fees.
+- **Self-funded and independent:** AgentTune accepts no sponsorships, paid placements, model-lab grants or affiliate fees.
 
 - **No affiliation:** Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab evaluated here.
 
-- **Open grading:** Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Read full details in [How we tested](https://agent-tune.com/methods).
+- **Open grading:** Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Details are in [How we test](https://agent-tune.com/methods).
 
-## Links & contact
+## Links and contact
 
 - GitHub: [github.com/bernardjhuang](https://github.com/bernardjhuang)
 
-- X / Twitter: [@bernardjhuang](https://x.com/bernardjhuang)
+- X: [@bernardjhuang](https://x.com/bernardjhuang)
 
 - Email: [hello@agent-tune.com](mailto:hello@agent-tune.com)
 
-- Explore: [About →](https://agent-tune.com/about) · [34 Studies →](https://agent-tune.com/research) · [25 Model Profiles →](https://agent-tune.com/models/)
+- Explore: [About](https://agent-tune.com/about) · [34 studies](https://agent-tune.com/research) · [25 model profiles](https://agent-tune.com/models/)

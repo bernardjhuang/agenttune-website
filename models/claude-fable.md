@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/claude-fable
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Anthropic
-
 # What Claude Fable is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Claude Fable 5.2 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: over-asks by default. Best for predictable work.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/claude-fable#cite
 
-**In short:** Claude Fable 5.2 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: over-asks by default. Best for predictable work.
+Source: https://agent-tune.com/models/claude-fable
+Model profile · Anthropic
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Predictable work
 People who want near-identical answers every chat and will say up front when it should simply go ahead. Who it suits
 
 [Tune Claude Fable](https://agent-tune.com/tools/custom-instructions-generator#model=fable-5-1)[Compare with another model](https://agent-tune.com/models/?compare=claude-fable#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-fable.md) · [Cite](https://agent-tune.com/models/claude-fable#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks and safety stress tests to see how Fable acts under pressure.
 

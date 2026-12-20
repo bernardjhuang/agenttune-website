@@ -1,12 +1,11 @@
-Source: https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · ChatGPT
-
 # ChatGPT custom instructions for all 16 MBTI types
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+> Answer: Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.
 
-**Quick answer:** Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.
+Source: https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type
+Guide · ChatGPT
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 ## Jump to your MBTI type
 

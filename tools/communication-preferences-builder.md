@@ -1,13 +1,13 @@
-# Communication preferences builder
+# Your instructions, from your preferences
 
 > Answer: Pick how much detail, warmth, and pushback you want from your AI. Review the plain-English rules and copy them into ChatGPT, Claude, Muse, or your coding agent.
 > MCP: `build_preferences` compiles the same preference rules to Markdown (all fields optional, defaults applied). Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/communication-preferences-builder
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Communication preferences builder
-Free · No signup · Browser only
+Free tool · Communication preferences builder
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. Same logic for agents: MCP tool `build_preferences`. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose your preferences
 
@@ -21,17 +21,27 @@ Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/
 
 - **Clarifying questions** (choose one): Ask when it changes the result | Clarify the key ambiguity early (default: Ask when it changes the result)
 
+- **Anything else? (optional)** (your text)
+
+Include working preferences, not passwords or private account details.
+
 Build my instructions
 
-## Review your output
+## Your instructions
 
-Editable output
+Paste into: **Choose where you will use it above.**
+
+Copy the text, paste it where you keep your instructions, and test it on a real task.
+
+- **Editable output** (your text)
 
 Your output will appear here.
 
 Copy output
 
-Download file
+Save file
+
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to another app](https://agent-tune.com/tools/instruction-converter)
 
 Clear this tool’s text and history
 

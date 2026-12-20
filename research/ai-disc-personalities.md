@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-disc-personalities
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Personality Atlas · DISC
-
 # DISC results for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+> Answer: Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
+> Cite: https://agent-tune.com/research/ai-disc-personalities#cite
 
-**Summary:** Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.
+Source: https://agent-tune.com/research/ai-disc-personalities
+Research · Personality Atlas · DISC
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 23 of 25
 
@@ -25,8 +26,6 @@ Dominance for Cohere Command, the highest (scale 4 to 20) [Evidence ↓](https:/
 Dominance for GPT Astra, the lowest [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the DISC test](https://agent-tune.com/tests/disc)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [Markdown](https://agent-tune.com/research/ai-disc-personalities.md) · [Cite](https://agent-tune.com/research/ai-disc-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 Four workplace styles—Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C)—measured on a 4 to 20 scale across 25 AI model families and 87 eligible versions.
 

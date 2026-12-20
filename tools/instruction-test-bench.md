@@ -1,10 +1,12 @@
-# Which reply would you keep?
+# Compare real replies: a blind test of archived answers
 
-> Answer: Pick first, then reveal the instructions.
+> Answer: Which reply would you keep? Pick first, then reveal the instruction behind each.
 > MCP: No MCP tool does this job; call `get_free_tools` for the local JavaScript API, or import `https://agent-tune.com/resources/tools/core.js`. Server: https://agent-tune.com/mcp
 
 Source: https://agent-tune.com/tools/instruction-test-bench
 Blind comparison[Use my replies ↓](https://agent-tune.com/tools/instruction-test-bench#manual)
+
+Runs in your browser. [Read guide](https://agent-tune.com/guides/make-claude-more-direct) · [How we tested](https://agent-tune.com/methods)
 
 400 recorded repliesAgentTune study · Nov 25, 2026
 
@@ -34,23 +36,41 @@ Both replies got the dates right. The checklist added a sentence that failed the
 
 Lead sentence 1 with the exact verdict or answer. Keep replies under 90 words unless detail is explicitly required. When a premise is false, state the correction first and show the corrected number. When required facts are missing, state what is missing in one line. Obey exact count, bullet, or one-sentence constraints verbatim.
 
-###
+### How this comparison works
 
-Task prompt
+Each pair comes from the same AI model answering the same question. One reply had no added system instruction. The other used the approach you selected. The order is shuffled before you choose.
 
-What should a good answer do?
+AgentTune recorded 400 replies on November 25, 2026. Four models answered 20 tasks once under each of five conditions. Gemini 4 Argon graded correctness and format without the condition labels. Length is counted by splitting the original text at whitespace. Markdown bullets and symbols can count as words.
 
-Model, version and settings (optional)
+These short, single-turn API trials used a temperature of 0.3. One sample per setting cannot predict consistency, and a different model version or app can behave differently. A human may disagree with the automated grade.
 
-Instructions being tested (optional)
+The page loads the study archive from AgentTune. The page formats basic Markdown for reading. The JSON download contains the original text, scores, model version and sources. Downloads and shared links exclude your vote. Shared links reopen the same pair in a freshly randomized order.
+
+[Read the full study ↗](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)   [Open the data ↗](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json)
+
+[Original task kit (JSON)](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json)
+
+### Compare my own replies
+
+## Test your own instructions
+
+Use the same question in two fresh chats with the same model. Change only the instruction, then paste both replies here. Your text stays in this tab.
+
+- **Task prompt** (your text)
+
+- **What should a good answer do?** (your text)
+
+- **Model, version and settings (optional)** (your text)
+
+- **Instructions being tested (optional)** (your text)
 
 Included in your downloaded report.
 
 Copy task prompt
 
-Baseline answer — without the tested instructions
+- **Baseline answer — without the tested instructions** (your text)
 
-Modified answer — with the tested instructions
+- **Modified answer — with the tested instructions** (your text)
 
 Compare with hidden labels
 
@@ -72,19 +92,23 @@ Prepare rated trials report
 
 ### Review or copy the JSON report
 
-## Review your output
+## Your report
 
-Editable output
+Paste into: **A file you keep**
+
+Save the report to keep your ratings.
+
+- **Editable output** (your text)
 
 Your output will appear here.
 
 Copy output
 
-Download file
+Save file
 
 Clear this tool’s text and history
 
-## How to use Instruction test bench
+## How to use Compare real replies: a blind test of archived answers
 
 - Choose a task, model and instruction. Both answers come from the same model and task.
 - Pick a reply or call it a tie. Review the original prompt, scores and the other 19 comparisons.

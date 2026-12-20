@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/models/gemini-pro
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model profile · Google
-
 # What Gemini Pro & Neon are like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+> Answer: Gemini 4 Neon held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+> Cite: https://agent-tune.com/models/gemini-pro#cite
 
-**In short:** Gemini 4 Neon held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
+Source: https://agent-tune.com/models/gemini-pro
+Model profile · Google
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 3 of 3
 
@@ -25,8 +26,6 @@ Short, rule-based tasks
 People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%). Who it suits
 
 [Tune Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon)[Compare with another model](https://agent-tune.com/models/?compare=gemini-pro#comparison)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gemini-pro.md) · [Cite](https://agent-tune.com/models/gemini-pro#cite) · [How we tested](https://agent-tune.com/methods)
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
 

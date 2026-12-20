@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI Behavior Research · Rule Buildup · 350 Runs
-
 # How many bad memory rules does it take to stall an AI agent?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+> Answer: Restrictive memory rules that demand approval on every task stalled routine work once they piled up. Five rules were fine, fifteen were not. Review which rules require approval and rerun the same tasks before and after any change.
+> Data: [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
+> Cite: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#cite
 
-**Summary:** Restrictive memory rules that demand approval on every task stalled routine work once they piled up. Five rules were fine, fifteen were not. Review which rules require approval and rerun the same tasks before and after any change.
+Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+AI Behavior Research · Rule Buildup · 350 Runs
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 47 of 50
 
@@ -23,8 +24,6 @@ completed with 30 strict rules 54.0% false refusals and 52.0% permission loops [
 80% vs 30%
 
 tasks completed at 30 rules: Claude Opus 5.5 vs GPT-6.2 Sol and Qwen 4 Max 10 tasks per model [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
-
-Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv) · [Markdown](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Cite](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#cite) · [How we tested](https://agent-tune.com/methods)
 
 We gave five models the same ten routine coding tasks under four sets of restrictions. A separate 150 trials tested handoffs between models.
 

@@ -1,12 +1,13 @@
-Source: https://agent-tune.com/research/ai-persona-half-life-context-drift
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Research · Long Chats · 192 Tests
-
 # How long do custom instructions keep working in a long chat?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+> Answer: System rules set only at the start of a chat fade once logs and code pile up, and one open-weight model nearly stopped following them. A short reminder line added every few turns kept every model close to full compliance. Add it to long coding threads.
+> Cite: https://agent-tune.com/research/ai-persona-half-life-context-drift#cite
+> Note: grader shares model family with Gemini 4 Neon.
 
-**Summary:** System rules set only at the start of a chat fade once logs and code pile up, and one open-weight model nearly stopped following them. A short reminder line added every few turns kept every model close to full compliance. Add it to long coding threads.
+Source: https://agent-tune.com/research/ai-persona-half-life-context-drift
+Research · Long Chats · 192 Tests
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 96.9% → 78.1%
 
@@ -21,8 +22,6 @@ DeepSeek V4 Pro at turn 8 on prose rules 50.0% on checklist rules; 16 tests per 
 Overall compliance with an 18-token reminder added 100.0% on DeepSeek V4 Pro at every depth [See the fix ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#try-this)
-
-Data and citation [Markdown](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [Cite](https://agent-tune.com/research/ai-persona-half-life-context-drift#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
 
 Try this
 

@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/chatgpt-personality-settings
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Guide · OpenAI ChatGPT
-
 # How to change ChatGPT’s personality
 
-Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
+> Answer: Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
+
+Source: https://agent-tune.com/guides/chatgpt-personality-settings
+[Guides](https://agent-tune.com/guides/) / Guide · OpenAI ChatGPT
 
 [Which setting wins?](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
 

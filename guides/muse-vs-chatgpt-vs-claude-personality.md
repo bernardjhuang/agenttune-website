@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-[Guides](https://agent-tune.com/guides/) / Personality & memory
-
 # Meta Muse vs. ChatGPT vs. Claude
 
-Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Personal preferences. As of December 13, 2026, our real-app Muse trial is still pending. Here’s how to check whether a rule survives a new chat.
+> Answer: Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Personal preferences. As of December 13, 2026, our real-app Muse trial is still pending. Here’s how to check whether a rule survives a new chat.
+
+Source: https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality
+[Guides](https://agent-tune.com/guides/) / Personality & memory
 
 [Find each setting](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go) · [Compare memory](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#what-each-one-remembers)
 
