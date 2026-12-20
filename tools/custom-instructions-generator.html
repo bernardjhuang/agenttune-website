@@ -381,7 +381,7 @@
         const cap = (tiers.find(t => n <= t[1]) || tiers.at(-1))[1];
         $('quick-meter-fill').style.width = Math.min(100, 100 * n / cap) + '%';
         $('quick-meter').dataset.over = String(n > tiers.at(-1)[1]);
-        $('quick-limit').textContent = tiers.map(t => n.toLocaleString() + ' of ' + t[1].toLocaleString() + ' characters · ' + t[0]).join('. ');
+        $('quick-limit').textContent = 'Limit: ' + tiers.map((t, i) => t[1].toLocaleString() + (i ? '' : ' characters') + ' on ' + t[0]).join(' · ');
       } else $('quick-limit').textContent = 'No published limit for ' + destinations[app.value][0] + '. Check the field’s own counter if it shows one.';
       const carry = n > 2400 ? '' : '#draft=' + encodeURIComponent(value);
       document.querySelectorAll('[data-carry]').forEach(a => a.setAttribute('href', a.getAttribute('href').split('#')[0] + (empty ? '' : carry)));
