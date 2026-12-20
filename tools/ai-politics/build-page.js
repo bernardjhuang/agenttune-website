@@ -4,7 +4,7 @@
 // Every number on the page comes from those two files; run tools/ai-politics/analyze.py first.
 const fs = require('node:fs');
 const path = require('node:path');
-const C = require('../research-charts');
+const C = require('../research-charts').fit;
 
 const ROOT = path.resolve(__dirname, '../..');
 const DATA = 'research/data/december-2026-ai-politics-economics';

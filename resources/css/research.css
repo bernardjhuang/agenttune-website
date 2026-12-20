@@ -2,3 +2,11 @@
  * Loaded after styles.css on research.html and /research/* study pages (not labs) (tools/enhance-pages.js areaSheets).
  * Shared components (key findings, action row, try-this panel, section disclosure,
  * footer) live at the end of styles.css; override them here only for this area. */
+
+/* Phone-fit charts (tools/research-charts.js `fit`): drawn on a 360-unit canvas, shown at container width. */
+.research-chart-scroll { overflow: visible; }
+.research-chart-scroll .research-chart[data-fit] { min-width: 0; width: 100%; max-width: 480px; }
+@media (max-width: 540px) {
+  .research-chart-scroll .research-chart[data-fit] { min-width: 0; max-width: none; }
+  .guide-prose .research-figure, .research-figure { padding-left: 0.6rem; padding-right: 0.6rem; }
+}
