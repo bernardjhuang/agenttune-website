@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Grok Build Terminal listed four rule files at the project root and five inside a subfolder. Turning off Cursor rules left their paths visible. The disabled flag made the difference.
 
-18 local inspections · Grok Build TUI 2.0.21
+Runs in your browser. 18 local inspections · Grok Build TUI 2.0.21.
+
+## Next
+
+- [CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)
+- [Set up AGENTS.md in Codex](https://agent-tune.com/guides/codex-agents-md-guide)
+- [Your project CLAUDE.md, ready to commit](https://agent-tune.com/tools/claude-md-generator)
 
 ## Where should a new rule go?
 

@@ -6,7 +6,12 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Measure a task once, then see what a week of similar work could use. Add more readings to see the range you actually observed.
 
-Your measurements · Plan details checked December 15, 2026
+Runs in your browser. Your measurements · Plan details checked December 15, 2026.
+
+## Next
+
+- [What is Meta Muse and how do I get started?](https://agent-tune.com/guides/what-is-meta-muse)
+- [Meta AI vs. Meta Muse: how to move a style preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality)
 
 ## How to measure one Muse task
 

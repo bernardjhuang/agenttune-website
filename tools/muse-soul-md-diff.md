@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Compare two versions of your Muse instructions. Put back the lines you miss and keep the edits you like.
 
-Local comparison · No file upload
+Runs in your browser. Local comparison · No file upload.
+
+## Next
+
+- [Your updated Soul.md, previewed](https://agent-tune.com/tools/muse-soul-md-editor)
+- [How to check and restore a fact in Muse Memory.md](https://agent-tune.com/guides/muse-memory-md-privacy-reset)
+- [20 Soul.md templates for Meta Muse](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ## Where to find your current Soul.md
 

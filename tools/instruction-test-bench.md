@@ -4,9 +4,11 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Blind comparison[Use my replies ↓](https://agent-tune.com/tools/instruction-test-bench#manual)
 
-# Which reply would you keep?
+# Compare real replies: a blind test of archived answers
 
-Pick first, then reveal the instructions.
+Which reply would you keep? Pick first, then reveal the instruction behind each.
+
+Runs in your browser. [Read guide](https://agent-tune.com/guides/make-claude-more-direct) · [How we tested](https://agent-tune.com/methods)
 
 400 recorded repliesAgentTune study · Nov 25, 2026
 
@@ -94,7 +96,11 @@ Prepare rated trials report
 
 ### Review or copy the JSON report
 
-## Review your output
+## Your report
+
+Paste into: **A file you keep**
+
+Save the report to keep your ratings.
 
 Editable output
 
@@ -102,11 +108,11 @@ Your output will appear here.
 
 Copy output
 
-Download file
+Save file
 
 Clear this tool’s text and history
 
-## How to use Instruction test bench
+## How to use Compare real replies: a blind test of archived answers
 
 - Choose a task, model and instruction. Both answers come from the same model and task.
 - Pick a reply or call it a tie. Review the original prompt, scores and the other 19 comparisons.

@@ -33,9 +33,9 @@
     },
     {
       "id": "bench",
-      "name": "Instruction test bench",
+      "name": "Compare real replies: a blind test of archived answers",
       "url": "https://agent-tune.com/tools/instruction-test-bench",
-      "description": "Compare 400 recorded AI replies or test your own prompts. Choose a reply, reveal the exact instruction and see where it helped or missed the format.",
+      "description": "Pick the better of two archived AI replies without seeing the instruction, then reveal it with scores from 400 recorded replies. Or compare two of your own.",
       "guide": "https://agent-tune.com/guides/make-claude-more-direct"
     },
     {

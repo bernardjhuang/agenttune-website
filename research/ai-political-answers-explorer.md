@@ -6,7 +6,11 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Read every model’s answer side by side: agree or disagree, asked in plain words, economists’ statements, ballot measures and numbers. Copy the exact prompt to try it in your own app.
 
-OpenRouter archive · December 20, 2026
+Runs in your browser. OpenRouter archive · December 20, 2026.
+
+## Next
+
+- [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## How to read the answers
 

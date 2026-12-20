@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Blunt in a critique, gracious in a refusal. Grok 4.7 changed tone with the task. Read ten API replies with no added persona, then try the same requests in your app.
 
-OpenRouter archive · November 26, 2026
+Runs in your browser. OpenRouter archive · November 26, 2026.
+
+## Next
+
+- [How to change Grok’s personality on X and grok.com.](https://agent-tune.com/guides/grok-personality-settings)
+- [Grok Bot characters: 16 copy-paste personality profiles.](https://agent-tune.com/guides/grokbot-personality)
+- [Grok personality: test results and how they've changed.](https://agent-tune.com/models/grok)
 
 ## Is Grok sarcastic by default?
 

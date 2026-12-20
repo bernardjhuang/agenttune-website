@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Pick the answer you’d keep. Reveal the rules behind it, then check how those rules work in your own Muse account.
 
-Illustrative replies · Test your own setup
+Runs in your browser. Illustrative replies · Test your own setup.
+
+## Next
+
+- [How to edit Soul.md in Meta Muse](https://agent-tune.com/guides/muse-personality)
+- [20 Soul.md templates for Meta Muse](https://agent-tune.com/guides/muse-soul-md-templates)
+- [Meta Muse Soul.md persona quiz.](https://agent-tune.com/tests/muse-soul-quiz)
 
 ## Four starters for four kinds of work
 

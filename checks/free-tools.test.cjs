@@ -47,3 +47,16 @@ f.ids.get('download-output').click();assert.equal(await blob.text(),f.ids.get('t
 test('shared cards strip their fragment before deferred analytics and display only plain text',()=>{
 const html=fs.readFileSync(path.join(__dirname,'../tools/how-to-work-with-me.html'),'utf8');const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(x=>x[1].includes('AgentTuneSharedCard'))[1];const ctx={window:{},location:{hash:'#card=%3Cscript%3Etest%3C%2Fscript%3E',pathname:'/tools/how-to-work-with-me',search:''},history:{replaceState:(_,__,url)=>{ctx.replaced=url;}}};require('node:vm').runInNewContext(script,ctx);assert.equal(ctx.window.AgentTuneSharedCard,ctx.location.hash);assert.equal(ctx.replaced,'/tools/how-to-work-with-me');assert.ok(html.includes('defer src="/consent.js"'));assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../resources/tools/app.js'),'utf8'),/innerHTML|insertAdjacentHTML/);
 });
+
+test('per-app limits come from the sourced guide and say so when no limit is published',()=>{
+const guide=JSON.parse(fs.readFileSync(path.join(__dirname,'../guides/src/ai-custom-instructions-character-limits.json'),'utf8'));const text=JSON.stringify(guide);
+const g=C.destinationGuides;assert.deepEqual(g.chatgpt.limits.map(l=>l.max),[1500,5000]);assert.ok(text.includes('1,500')&&text.includes('5,000')&&text.includes('32,768'));assert.equal(g.codex.limits[0].max,32768);
+for(const id of ['claude','muse','gemini','grok','claude-code','api'])assert.equal(g[id].limits,null);
+assert.match(C.limitStatus('claude','x').text,/No published limit for Claude/);const over=C.limitStatus('chatgpt','a'.repeat(1600));assert.equal(over.rows[0].over,100);assert.equal(over.rows[1].over,0);assert.equal(C.limitStatus('codex','é'.repeat(20000)).used,40000);assert.throws(()=>C.limitStatus('nope','x'));
+});
+test('every generated tool opens on an example with one output panel and a next step',()=>{
+for(const s of specs.filter(x=>x.id!=='soul'&&x.id!=='bench'&&x.id!=='enneagram')){const html=fs.readFileSync(path.join(__dirname,'../tools',s.slug+'.html'),'utf8');assert.match(html,/class="tool-hero"/,s.slug);assert.match(html,/id="out-dest-name"/,s.slug);assert.match(html,/id="out-meter"/,s.slug);}
+const checker=fs.readFileSync(path.join(__dirname,'../tools/instruction-checker.html'),'utf8');assert.match(checker,/<textarea id="source"[^>]*>Always be concise\./);assert.match(checker,/MCP tool <code>check_instructions<\/code>/);
+const bench=fs.readFileSync(path.join(__dirname,'../tools/instruction-test-bench.html'),'utf8');assert.match(bench,/<h1>Compare real replies: a blind test of archived answers<\/h1>/);
+const claude=fs.readFileSync(path.join(__dirname,'../tools/claude-md-generator.html'),'utf8');assert.match(claude,/id="stack"/);assert.match(claude,/id="credit"/);assert.match(claude,/if\(\$\('credit'\)\.checked\) out\+='[^']*Generated with/);assert.doesNotMatch(claude,/<input type="checkbox" id="credit"[^>]*checked/);
+});

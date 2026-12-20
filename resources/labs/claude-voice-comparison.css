@@ -1,5 +1,5 @@
 .cv-test .cv-scenes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.cv-test .cv-scenes button,.cv-test .cv-picks label{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border:1px solid #b4ac9c;border-radius:7px;padding:8px 12px;background:var(--surface);font-size:14px}
+.cv-test .cv-scenes button,.cv-test .cv-picks label{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border:1px solid #b4ac9c;border-radius:2px;padding:8px 12px;background:var(--surface);font-size:14px}
 .cv-test .cv-scenes button:hover,.cv-test .cv-picks label:hover{background:#f5f1e8}
 .cv-test .cv-scenes button[aria-pressed=true],.cv-test .cv-picks label:has(:checked){border-color:#28705c;color:#184c3d;background:#e4f0e8}
 .cv-test .cv-kicker{color:#f7dfb7;font:500 12px/1.5 var(--font-mono);letter-spacing:.07em;text-transform:uppercase}
@@ -20,7 +20,7 @@
 .cv-test .cv-picks label{padding:6px}
 .cv-test .cv-picks input{width:17px;height:17px;margin:0}
 .cv-test .cv-picks label:has(:focus-visible){outline:2px solid #af381f;outline-offset:2px}
-.cv-test .cv-verdict{background:#f4f0e6;padding:15px 18px;border-radius:8px}
+.cv-test .cv-verdict{background:#f4f0e6;padding:15px 18px;border-radius:2px}
 .cv-test .cv-verdict strong{font:400 26px/1.2 var(--font-serif);color:#1c4c3f}
 .cv-test .cv-verdict p{font-size:15px;margin-top:4px}
 .cv-test .cv-reset{display:block;background:transparent;color:var(--accent-text);border:none;text-decoration:underline;text-underline-offset:3px;padding:13px 0}

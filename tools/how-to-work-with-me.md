@@ -4,13 +4,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / How to work with me card
 
-Free · No signup · Browser only
+Free tool · How to work with me card
 
-# How to work with me card
+# Your “How to work with me” card
 
 Build a short “How to work with me” guide for teammates and AI assistants. Describe how you like to communicate, get feedback, and make decisions—no personality quiz required.
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. [Read guide](https://agent-tune.com/guides/how-to-give-your-ai-a-personality) · [How we tested](https://agent-tune.com/methods)
 
 ## Write your working guide
 
@@ -18,23 +18,27 @@ Name or label (optional)
 
 Communication
 
-For example: start with the recommendation, then context.
+Start with the recommendation, then the context. Short messages are fine.For example: start with the recommendation, then context.
 
 Feedback
 
-How should someone raise a concern or disagree?
+Tell me directly and early. Bring one example.How should someone raise a concern or disagree?
 
 Decisions
 
-What information helps you choose?
+Two options, the cost of each and a deadline.What information helps you choose?
 
 When I am stuck
 
-What kind of help is useful?
+Ask what I have tried, then suggest one next step.What kind of help is useful?
 
 Build my card
 
-## Review your output
+## Your card
+
+Paste into: **Your team README or an AI’s instructions**
+
+Copy the Markdown. Share only what you want others to read.
 
 Editable output
 
@@ -42,7 +46,9 @@ Your output will appear here.
 
 Copy output
 
-Download file
+Save file
+
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker)
 
 ## Card preview and optional sharing
 

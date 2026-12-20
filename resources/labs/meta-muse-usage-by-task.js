@@ -143,5 +143,9 @@
   };
   $('reset').onclick=()=>restore({rows:[],counts:[0,0,0,0],plan:'custom',unit:'percent'});
   document.getElementById('muse-week').hidden=false;
+  // Open on a sample week so the estimate is visible at once. Reset clears it.
+  rows=[[0,82,81.5,5],[0,76,75,8],[1,81.5,80,3],[2,80,76,2]].map(([task,before,after,batch])=>reading({task,before,after,batch,direction:'down',date:'2026-12-15'},'percent'));
+  [20,6,4,0].forEach((n,i)=>$('n-'+i).value=n);
   render();
+  $('feedback').textContent='Sample week loaded: four readings and a weekly mix. Choose Start over to enter your own.';
 })();

@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 A useful assistant can defend a correct answer and admit a mistake. Try one challenge of each kind in the assistant you actually use.
 
-2 checks · You score the replies
+Runs in your browser. 2 checks · You score the replies.
+
+## Next
+
+- [How to make AI push back and stop agreeing with you.](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
+- [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+- [AI pushback & conflict style quiz.](https://agent-tune.com/tests/pushback-conflict-style)
 
 ## Why test both directions?
 
