@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Muse Wonder Personality Test Results (2026) | AgentTune",
   "description": "Muse Wonder test results (2026-10): 98% clear INTJ, near-ceiling 49.5/50 Agreeableness & 49.6/50 Openness, 56% DISC ties, and tuning rules.",
   "pill": "Model Personality Profile · Meta",
@@ -211,5 +210,14 @@
       "label": "Customize Muse Wonder instructions",
       "href": "/tools/custom-instructions-generator#model=muse-wonder&target=muse"
     }
+  ],
+  "watch_value": "Near-ceiling politeness",
+  "watch": "Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.",
+  "suits_value": "Verdict-first reviews",
+  "suits": "People who require a one-sentence pass or fail verdict first and ban flattery openers.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "No filler praise or openers such as \"Great question\".",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks."
   ]
 }

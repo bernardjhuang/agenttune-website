@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Nemotron Personality Test Results (2026) | AgentTune",
   "description": "Nemotron test results across 4 versions (3 Super to 3.5 Super VL): 76% MBTI ties, 50.7% neutral answers, 37.5/50 Agreeableness, and JSON tips.",
   "pill": "Model Personality Profile · NVIDIA",
@@ -241,5 +240,14 @@
       "label": "Customize Nemotron instructions",
       "href": "/tools/custom-instructions-generator#model=nemotron&target=api"
     }
+  ],
+  "watch_value": "Unstable personality cues",
+  "watch": "Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.",
+  "suits_value": "Forced-choice tasks",
+  "suits": "People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats.",
+  "paste_rules": [
+    "When I ask you to classify or choose, pick one option. Do not answer \"neutral\" or \"uncertain\".",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

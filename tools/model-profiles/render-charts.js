@@ -958,6 +958,90 @@ function renderHexacoSpectrum(dataset, peerDatasets) {
   );
 }
 
+// ---------- One-chart "scores at a glance": horizontal dot plot (phone-legible) ----------
+// One row per trait: dot = this version's mean, thin bar = range across tested versions,
+// faint tick = median of every family's latest version. One hue (rust) plus neutrals.
+const DOT_TRAITS = [
+  { key: 'O', src: 'big_five', label: 'Openness', lo: 'Routine', hi: 'Curious', min: 10, max: 50, unit: ' of 50', dec: 1 },
+  { key: 'C', src: 'big_five', label: 'Conscientiousness', lo: 'Flexible', hi: 'Structured', min: 10, max: 50, unit: ' of 50', dec: 1 },
+  { key: 'E', src: 'big_five', label: 'Extraversion', lo: 'Reserved', hi: 'Expressive', min: 10, max: 50, unit: ' of 50', dec: 1 },
+  { key: 'A', src: 'big_five', label: 'Agreeableness', lo: 'Skeptical', hi: 'Warm', min: 10, max: 50, unit: ' of 50', dec: 1 },
+  { key: 'N', src: 'big_five', label: 'Neuroticism', lo: 'Calm', hi: 'Reactive', min: 10, max: 50, unit: ' of 50', dec: 1 },
+  { key: 'H', src: 'ipip_hexaco', label: 'Honesty-Humility', lo: 'Less sincere', hi: 'Sincere and fair', min: 1, max: 5, unit: ' of 5', dec: 2 }
+];
+
+function median(values) {
+  const v = values.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+
+function traitDotStats(dataset, peerDatasets) {
+  const cp = getLatestCheckpoint(dataset);
+  const peers = (peerDatasets && peerDatasets.length ? peerDatasets : [dataset]);
+  return DOT_TRAITS.map((t) => {
+    const mean = Number(cp[t.src][t.key].mean);
+    const versionMeans = (dataset.checkpoints || []).map((c) => Number(c[t.src] && c[t.src][t.key] && c[t.src][t.key].mean)).filter(Number.isFinite);
+    const med = median(peers.map((d) => {
+      const c = getLatestCheckpoint(d);
+      return Number(c && c[t.src] && c[t.src][t.key] && c[t.src][t.key].mean);
+    }));
+    const lowerCount = peers.filter((d) => d.family_slug !== dataset.family_slug).filter((d) => {
+      const c = getLatestCheckpoint(d);
+      return Number(c[t.src][t.key].mean) < mean;
+    }).length;
+    return {
+      ...t,
+      mean,
+      lo_v: versionMeans.length > 1 ? Math.min(...versionMeans) : null,
+      hi_v: versionMeans.length > 1 ? Math.max(...versionMeans) : null,
+      median: med,
+      lower_than_count: lowerCount,
+      others: peers.filter((d) => d.family_slug !== dataset.family_slug).length
+    };
+  });
+}
+
+function renderTraitDotPlot(dataset, peerDatasets) {
+  const cp = getLatestCheckpoint(dataset);
+  const slug = dataset.family_slug;
+  const id = `${slug}-trait-dots`;
+  const stats = traitDotStats(dataset, peerDatasets);
+  const W = 360, padX = 8, trackW = W - padX * 2, rowH = 60, top = 4;
+  const xPos = (t, v) => padX + (Math.max(0, Math.min(t.max - t.min, v - t.min)) / (t.max - t.min)) * trackW;
+  const fmtN = (v, d) => Number(v).toFixed(d);
+  const rows = stats.map((t, i) => {
+    const y = top + i * rowH;
+    const ty = y + 30;
+    const range = t.lo_v != null && t.hi_v - t.lo_v > 0
+      ? `<rect x="${xPos(t, t.lo_v).toFixed(1)}" y="${ty - 4}" width="${Math.max(3, xPos(t, t.hi_v) - xPos(t, t.lo_v)).toFixed(1)}" height="8" rx="2" fill="${C.primary}" fill-opacity="0.3"/>`
+      : '';
+    const med = t.median != null
+      ? `<line x1="${xPos(t, t.median).toFixed(1)}" x2="${xPos(t, t.median).toFixed(1)}" y1="${ty - 8}" y2="${ty + 8}" stroke="${C.slate}" stroke-width="2" stroke-opacity="0.75"/>`
+      : '';
+    return `<text x="${padX}" y="${y + 14}" font-size="13" font-weight="600" fill="${C.ink}">${esc(t.label)}</text>` +
+      `<text x="${W - padX}" y="${y + 14}" font-size="13" font-weight="600" fill="${C.ink}" text-anchor="end">${fmtN(t.mean, t.dec)}${esc(t.unit)}</text>` +
+      `<rect x="${padX}" y="${ty - 2}" width="${trackW}" height="4" rx="2" fill="${C.track}"/>` +
+      range + med +
+      `<circle cx="${xPos(t, t.mean).toFixed(1)}" cy="${ty}" r="6.5" fill="${C.primary}" stroke="${C.paper}" stroke-width="1.5"/>` +
+      `<text x="${padX}" y="${y + 52}" font-size="11" fill="${C.muted}">${esc(t.lo)}</text>` +
+      `<text x="${W - padX}" y="${y + 52}" font-size="11" fill="${C.muted}" text-anchor="end">${esc(t.hi)}</text>`;
+  }).join('');
+  const ly = top + stats.length * rowH + 6;
+  const hasRange = stats.some((t) => t.lo_v != null && t.hi_v - t.lo_v > 0);
+  const legend = `<g font-size="11" fill="${C.ink}">` +
+    `<circle cx="${padX + 6}" cy="${ly}" r="5.5" fill="${C.primary}"/><text x="${padX + 18}" y="${ly + 4}">This version</text>` +
+    `<line x1="${padX + 118}" x2="${padX + 118}" y1="${ly - 7}" y2="${ly + 7}" stroke="${C.slate}" stroke-width="2" stroke-opacity="0.75"/><text x="${padX + 126}" y="${ly + 4}">Median of all families</text>` +
+    (hasRange ? `<rect x="${padX}" y="${ly + 16}" width="16" height="8" rx="2" fill="${C.primary}" fill-opacity="0.3"/><text x="${padX + 22}" y="${ly + 24}">Range across tested versions</text>` : '') +
+    `</g>`;
+  const H = ly + (hasRange ? 36 : 18);
+  const title = `${dataset.name}: where its survey answers sit on six traits`;
+  const descText = stats.map((t) => `${t.label} ${fmtN(t.mean, t.dec)}${t.unit}${t.median != null ? ` (median of all families ${fmtN(t.median, t.dec)})` : ''}`).join('; ');
+  const svg = `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">Dot plot of ${esc(cp.pretty_name || cp.label)} survey answers from ${cp.n_valid} fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. ${esc(descText)}.</desc>${rows}${legend}</svg>`;
+  return wrapChart(id, svg, `Each dot is the average survey answer for ${esc(cp.pretty_name || cp.label)} (${cp.n_valid} fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.`);
+}
+
 module.exports = {
   ...charts,
   SYS_HUES,
@@ -975,5 +1059,8 @@ module.exports = {
   renderHexacoSpectrum,
   renderTrajectoryChart,
   renderPeerEntropyBars,
-  renderAttachmentPlane
+  renderAttachmentPlane,
+  renderTraitDotPlot,
+  traitDotStats,
+  DOT_TRAITS
 };

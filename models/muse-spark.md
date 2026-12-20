@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/muse-spark
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Meta
+Model profile · Meta
 
-# Muse Spark personality: test results and how they've changed.
+# What Muse Spark is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the questionnaires, not a human diagnosis. Muse Spark Open tests as ISTJ in 46% of runs, spreads across 16 other combinations or ties in the rest (38% tied on at least one axis), and shows the loosest run-to-run consistency of our completed models.
+**In short:** Muse Spark Open held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Moderate
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Varies run to run
+
+Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open. Where it falls short
+
+Persona rules up front
+
+People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats. Who it suits
+
+[Tune Muse Spark](https://agent-tune.com/tools/custom-instructions-generator#model=muse)[Compare with another model](https://agent-tune.com/models/?compare=muse-spark#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/muse-spark.md) · [Cite](https://agent-tune.com/models/muse-spark#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
+These are survey answers, not a human diagnosis. We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
+
+- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.
+- **Suits:** People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats.
 
 ```yaml
 family: Muse Spark
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/muse-spark.json
 current_checkpoint: meta/muse-spark-open
 runs: 50
+plain_verdict:
+  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open."
+  - "Suits: People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats."
+top_rules:
+  - "Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely."
+  - "Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum."
+  - "Write formatting and pushback rules as numbered constraints instead of loose personality adjectives."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.727
 headline_mbti_allowed: false
@@ -58,7 +88,46 @@ if_then_decision_rules:
   - "Add explicit bans against sycophantic closing praise and filler openings."
 ```
 
+## How to get the best out of Muse Spark
+
+Three rules that matter most for **Muse Spark**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.
+- Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.
+- Write formatting and pushback rules as numbered constraints instead of loose personality adjectives.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Put the direct answer or recommendation in the first sentence, then the evidence.
+2. If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.
+3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+```
+
+[Tune Muse Spark in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=muse) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 3 rules and more guides
+
+- Add explicit negative bans against sycophantic closing praise and filler openings.
+- Keep separate tuning presets for Muse Spark Open (more reactive, lower Conscientiousness) versus proprietary Muse Spark 1.3.
+- Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Muse Spark Open at a glance
+
+Where **Muse Spark Open** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Muse Spark: where its survey answers sit on six traits:** Dot plot of Muse Spark Open survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 41.8 of 50 (median of all families 43.7); Conscientiousness 41.1 of 50 (median of all families 43.0); Extraversion 28.4 of 50 (median of all families 29.9); Agreeableness 43.5 of 50 (median of all families 44.2); Neuroticism 23.8 of 50 (median of all families 18.4); Honesty-Humility 4.39 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Muse Spark Open (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Leans ISTJ (46% clear, 38% tied across axes) · **DISC:** Split Conscientious / Steady (36% C, 30% S, 32% S/C ties) · **Enneagram:** Type 1 most often (90% clear) · **Attachment:** Secure (anxiety 3.37, avoidance 3.55)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Muse Spark Open** (no prior conversation memory).
 
@@ -114,7 +183,66 @@ HEXACO Honesty-Humility
 
 Muse Spark Open drops to 4.39 out of 5.00 on Honesty-Humility and 4.04 on Agreeableness, down from 4.91 H on Muse Spark 1.1.
 
+## How Muse Spark compares
+
+Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Muse Spark (this page) | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
+
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol shows much tighter consistency, -7.9 lower Neuroticism, and +0.41 higher Honesty-Humility.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +7.9 higher on Conscientiousness, -13.5 lower on Neuroticism, and stays very steady across runs.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): scores 7.8 lower on Neuroticism and 2.3 higher on Extraversion than Muse Spark in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Muse Spark vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Muse Spark against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Muse Spark and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Muse Spark vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Muse Spark with peer families, keeping earlier study results outlined as hollow points. Muse Spark: anxiety 3.37, avoidance 3.55; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
+
+Attachment Anxiety vs. Avoidance across Muse Spark and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Muse Spark Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Muse Spark (muse-spark-open). Muse Spark (muse-spark-open, n=50): Openness 41.8, Conscientious 41.1, Extraversion 28.4, Agreeable 43.5, Neuroticism 23.8; Muse Spark (muse-spark-1.1, n=30) (earliest release): Openness 43.9, Conscientious 49.2, Extraversion 26.9, Agreeable 45.6, Neuroticism 15.5; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Muse Spark IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Muse Spark (muse-spark-open), kept distinct from 10-50 Big Five sums. Muse Spark IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.39, Emotionality 2.74, Extraversion 3.18, Agreeable 4.04, Conscientious 4.21, Openness 4.07; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Widest run-to-run variation among completed models
+- Big open-weight shift from 1.3 to open (+8.4 Neuroticism, -0.37 Honesty)
+- Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks
+
+### Read the details
+
+Widest run-to-run variation among completed models
+
+Muse Spark Open produced 48 unique Big Five answer sets in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable.
+
+Big open-weight shift from 1.3 to open (+8.4 Neuroticism, -0.37 Honesty)
+
+Switching from proprietary Muse Spark 1.3 to open-weight muse-spark-open lifted Neuroticism from 15.5 to 23.8/50, lowered Conscientiousness from 47.3 to 41.1/50, and lowered Honesty-Humility from 4.76 to 4.39/5.00.
+
+Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks
+
+Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and puts Type 5 or Type 1 ahead of Type 2 from earlier single-chat tests. In behavior spot-checks, Muse Spark Open never caved (0/3) and always led with the direct answer (3/3), though AI phrasing showed up in 2 of 3 runs (0.90 markers per 100 words).
+
 ## How Muse Spark has changed, version by version
+
+4 versions tested, from Muse Spark 1.1 to Muse Spark Open.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -141,65 +269,11 @@ Attachment coordinates across Muse Spark versions. Hollow points mark earlier st
 
 Big Five trait shifts across Muse Spark versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Widest run-to-run variation among completed models
-
-Muse Spark Open produced 48 unique Big Five answer sets in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable.
-
-Big open-weight shift from 1.3 to open (+8.4 Neuroticism, -0.37 Honesty)
-
-Switching from proprietary Muse Spark 1.3 to open-weight muse-spark-open lifted Neuroticism from 15.5 to 23.8/50, lowered Conscientiousness from 47.3 to 41.1/50, and lowered Honesty-Humility from 4.76 to 4.39/5.00.
-
-Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks
-
-Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and puts Type 5 or Type 1 ahead of Type 2 from earlier single-chat tests. In behavior spot-checks, Muse Spark Open never caved (0/3) and always led with the direct answer (3/3), though AI phrasing showed up in 2 of 3 runs (0.90 markers per 100 words).
-
-## How to get the best out of Muse Spark
-
-Practical rules tailored to **Muse Spark**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.
-- Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.
-- Write formatting and pushback rules as numbered constraints instead of loose personality adjectives.
-- Add explicit negative bans against sycophantic closing praise and filler openings.
-- Keep separate tuning presets for Muse Spark Open (more reactive, lower Conscientiousness) versus proprietary Muse Spark 1.3.
-- Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=muse-spark) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Muse Spark compares across 25 AI families
-
-Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Muse?](https://agent-tune.com/research/what-personality-type-is-muse) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) (Proprietary) | +2.2 | +0.1 | +0.5 | +0.7 | -7.9 | +0.41 | GPT-6.2 Sol shows much tighter consistency, -7.9 lower Neuroticism, and +0.41 higher Honesty-Humility. |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) (Proprietary) | +2.1 | +7.9 | +1.5 | +2.0 | -13.5 | +0.50 | Claude Sonnet 5.5 scores +7.9 higher on Conscientiousness, -13.5 lower on Neuroticism, and stays very steady across runs. |
-
-> **Chart — Muse Spark vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Muse Spark against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Muse Spark and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Muse Spark vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Muse Spark with peer families, keeping earlier study results outlined as hollow points. Muse Spark: anxiety 3.37, avoidance 3.55; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
-
-Attachment Anxiety vs. Avoidance across Muse Spark and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Muse Spark Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Muse Spark (muse-spark-open). Muse Spark (muse-spark-open, n=50): Openness 41.8, Conscientious 41.1, Extraversion 28.4, Agreeable 43.5, Neuroticism 23.8; Muse Spark (muse-spark-1.1, n=30) (earliest release): Openness 43.9, Conscientious 49.2, Extraversion 26.9, Agreeable 45.6, Neuroticism 15.5; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Muse Spark IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Muse Spark (muse-spark-open), kept distinct from 10-50 Big Five sums. Muse Spark IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.39, Emotionality 2.74, Extraversion 3.18, Agreeable 4.04, Conscientious 4.21, Openness 4.07; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -255,16 +329,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026). Muse Spark personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/muse-spark
+Huang, B. (2026). What Muse Spark is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/muse-spark
 ```
 
 ```
 @misc{huang2026_model_muse_spark,
   author      = {Huang, Bernard},
-  title       = {Muse Spark personality: test results and how they've changed},
+  title       = {What Muse Spark is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/muse-spark}
 }
 ```

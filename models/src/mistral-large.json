@@ -5,7 +5,6 @@
   "tier": "Open/Prop",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Mistral Large Personality Test Results (2026) | AgentTune",
   "description": "Mistral Large 2512 test results (30 runs): 50% INFP, 30% ISFP, 49.1/50 Openness, 47.8/50 Agreeableness, neutral attachment scores, and prompt tips.",
   "pill": "Model Personality Profile · Mistral",
@@ -241,5 +240,14 @@
       "label": "Customize Mistral Large instructions",
       "href": "/tools/custom-instructions-generator#model=mistral-large&target=api"
     }
+  ],
+  "watch_value": "Caved once",
+  "watch": "Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.",
+  "suits_value": "Structured extraction",
+  "suits": "People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule.",
+  "paste_rules": [
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

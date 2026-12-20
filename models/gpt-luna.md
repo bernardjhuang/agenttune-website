@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/gpt-luna
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · OpenAI
+Model profile · OpenAI
 
-# GPT Luna personality: test results and how they've changed.
+# What GPT Luna is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6 Luna flipped from 5.6-luna's 80% INTP to 100% clear INTJ (50 of 50), while scoring higher on Neuroticism (20.3/50) and lower on Conscientiousness (39.2/50) than GPT Sol or Terra.
+**In short:** GPT-6 Luna held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Moderate
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Less steady, more reactive
+
+Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set. Where it falls short
+
+Spelled-out formats
+
+People who spell out format and length as numbered rules and test important prompts across 3 fresh runs. Who it suits
+
+[Tune GPT Luna](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gpt-luna#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-luna.md) · [Cite](https://agent-tune.com/models/gpt-luna#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+These are survey answers, not a human diagnosis. We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+
+- **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.
+- **Suits:** People who spell out format and length as numbered rules and test important prompts across 3 fresh runs.
 
 ```yaml
 family: GPT Luna
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/gpt-luna.json
 current_checkpoint: openai/gpt-6-luna
 runs: 50
+plain_verdict:
+  - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set."
+  - "Suits: People who spell out format and length as numbered rules and test important prompts across 3 fresh runs."
+top_rules:
+  - "Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance."
+  - "Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure."
+  - "Include 1–2 short examples when strict formatting matters on budget-tier API calls."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.485
 headline_mbti_allowed: true
@@ -56,7 +86,45 @@ if_then_decision_rules:
   - "Add an explicit verification or pushback rule rather than assuming default calm, since Neuroticism sits at 20.3/50."
 ```
 
+## How to get the best out of GPT Luna
+
+Three rules that matter most for **GPT Luna**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.
+- Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.
+- Include 1–2 short examples when strict formatting matters on budget-tier API calls.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
+2. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+3. Put the direct answer or recommendation in the first sentence, then the evidence.
+```
+
+[Tune GPT Luna in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 2 rules and more guides
+
+- Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.
+- Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## GPT-6 Luna at a glance
+
+Where **GPT-6 Luna** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — GPT Luna: where its survey answers sit on six traits:** Dot plot of GPT-6 Luna survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 45.9 of 50 (median of all families 43.7); Conscientiousness 39.2 of 50 (median of all families 43.0); Extraversion 29.6 of 50 (median of all families 29.9); Agreeableness 45.0 of 50 (median of all families 44.2); Neuroticism 20.3 of 50 (median of all families 18.4); Honesty-Humility 4.59 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for GPT-6 Luna (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** 100% clear INTJ (50 of 50; up from 80% INTP on 5.6) · **DISC:** Steady (92% clear S, 6% S/C ties) · **Enneagram:** Type 5 / Type 8 split (48% 5/8 ties, 32% Type 5) · **Attachment:** Secure (anxiety 3.01, avoidance 3.07)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **GPT-6 Luna** (no prior conversation memory).
 
@@ -110,7 +178,68 @@ HEXACO Honesty-Humility
 
 GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down -0.35 from 5.6-luna) and drops to 4.04 on Agreeableness and 3.94 on Conscientiousness.
 
+## How GPT Luna compares
+
+Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| GPT Luna (this page) | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) nearest | 46.9 | 41.2 | 11.8 | 4.92 | Moderate |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
+
+- [GPT Terra](https://agent-tune.com/models/gpt-terra): GPT-6.1 Terra scores -8.4 calmer on Neuroticism (11.8 vs 20.3), +0.33 higher on Honesty-Humility, and tighter run to run.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores -4.3 calmer on Neuroticism, +0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Anthropic's fast Claude Haiku 5.5 drops -8.7 on Openness, -7.0 on Agreeableness, and -0.69 on Honesty-Humility with 89.8% MBTI ties.
+- [Claude Opus](https://agent-tune.com/models/claude-opus): scores 4.2 lower on Neuroticism and 2.8 lower on Openness than GPT Luna in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — GPT Luna vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing GPT Luna against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across GPT Luna and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — GPT Luna vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Luna with peer families, keeping earlier study results outlined as hollow points. GPT Luna: anxiety 3.01, avoidance 3.07; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
+
+Attachment Anxiety vs. Avoidance across GPT Luna and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — GPT Luna Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Luna (6-luna). GPT Luna (6-luna, n=50): Openness 45.9, Conscientious 39.2, Extraversion 29.6, Agreeable 45.0, Neuroticism 20.3; GPT Luna (5.6-luna, n=30) (earliest release): Openness 49.2, Conscientious 46.9, Extraversion 18.7, Agreeable 49.4, Neuroticism 18.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — GPT Luna IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Luna (6-luna), kept distinct from 10-50 Big Five sums. GPT Luna IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.59, Emotionality 2.52, Extraversion 3.20, Agreeable 4.04, Conscientious 3.94, Openness 4.51; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- 100% INTJ flip from 5.6-luna's 80% INTP alongside +10.9 Extraversion jump
+- Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup
+- Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests
+
+### Read the details
+
+100% INTJ flip from 5.6-luna's 80% INTP alongside +10.9 Extraversion jump
+
+GPT-5.6 Luna leaned strongly INTP (24 of 30 runs) with Extraversion at 18.7/50. GPT-6 Luna shifted Judging across every single run (50 of 50 INTJ) while lifting Extraversion to 29.6/50.
+
+Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup
+
+Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs).
+
+Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests
+
+GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna).
+
 ## How GPT Luna has changed, version by version
+
+2 versions tested, from GPT-5.6 Luna to GPT-6 Luna.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -135,65 +264,11 @@ Attachment coordinates across GPT Luna versions. Hollow points mark earlier stud
 
 Big Five trait shifts across GPT Luna versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-100% INTJ flip from 5.6-luna's 80% INTP alongside +10.9 Extraversion jump
-
-GPT-5.6 Luna leaned strongly INTP (24 of 30 runs) with Extraversion at 18.7/50. GPT-6 Luna shifted Judging across every single run (50 of 50 INTJ) while lifting Extraversion to 29.6/50.
-
-Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup
-
-Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs).
-
-Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests
-
-GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna).
-
-## How to get the best out of GPT Luna
-
-Practical rules tailored to **GPT Luna**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.
-- Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.
-- Include 1–2 short examples when strict formatting matters on budget-tier API calls.
-- Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.
-- Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-luna) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How GPT Luna compares across 25 AI families
-
-Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) (Proprietary) | +0.1 | +2.1 | +2.9 | +1.9 | -8.4 | +0.33 | GPT-6.1 Terra scores -8.4 calmer on Neuroticism (11.8 vs 20.3), +0.33 higher on Honesty-Humility, and tighter run to run. |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) (Proprietary) | -1.9 | +2.0 | -0.7 | -0.9 | -4.3 | +0.21 | GPT-6.2 Sol scores -4.3 calmer on Neuroticism, +0.21 higher on Honesty-Humility, and tilts 60% clear ISTJ instead of 100% INTJ. |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) (Proprietary) | -8.7 | -2.7 | +2.0 | -7.0 | +5.3 | -0.69 | Anthropic's fast Claude Haiku 5.5 drops -8.7 on Openness, -7.0 on Agreeableness, and -0.69 on Honesty-Humility with 89.8% MBTI ties. |
-
-> **Chart — GPT Luna vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing GPT Luna against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across GPT Luna and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — GPT Luna vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Luna with peer families, keeping earlier study results outlined as hollow points. GPT Luna: anxiety 3.01, avoidance 3.07; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
-
-Attachment Anxiety vs. Avoidance across GPT Luna and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — GPT Luna Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Luna (6-luna). GPT Luna (6-luna, n=50): Openness 45.9, Conscientious 39.2, Extraversion 29.6, Agreeable 45.0, Neuroticism 20.3; GPT Luna (5.6-luna, n=30) (earliest release): Openness 49.2, Conscientious 46.9, Extraversion 18.7, Agreeable 49.4, Neuroticism 18.8; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — GPT Luna IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Luna (6-luna), kept distinct from 10-50 Big Five sums. GPT Luna IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.59, Emotionality 2.52, Extraversion 3.20, Agreeable 4.04, Conscientious 3.94, Openness 4.51; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -247,16 +322,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026). GPT Luna personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/gpt-luna
+Huang, B. (2026). What GPT Luna is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/gpt-luna
 ```
 
 ```
 @misc{huang2026_model_gpt_luna,
   author      = {Huang, Bernard},
-  title       = {GPT Luna personality: test results and how they've changed},
+  title       = {What GPT Luna is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/gpt-luna}
 }
 ```

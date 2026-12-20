@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Grok Personality Results (2026) | AgentTune",
   "description": "Grok test results across 5 versions (4.20 to 4.7): 46% INTJ, 24% ISTJ, 30% border, Secure attachment, 0 of 3 caving in behavior tests, and tips.",
   "pill": "Model Personality Profile · xAI",
@@ -250,5 +249,14 @@
       "label": "Grok personality settings guide",
       "href": "/guides/grok-personality-settings"
     }
+  ],
+  "watch_value": "Less blunt than its reputation",
+  "watch": "Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.",
+  "suits_value": "Critique on request",
+  "suits": "People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules.",
+  "paste_rules": [
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Do not open with template intros such as \"Here is\". Skip hype and em-dashes.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

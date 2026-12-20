@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "DeepSeek Pro Personality Results (V3 to V4) | AgentTune",
   "description": "DeepSeek Pro test results (V3 to V4 Pro 0813): 32% INTP, 30% ties, low 35.3 Agreeableness, wide answer spread, and XML tuning tips.",
   "pill": "Model Personality Profile · DeepSeek",
@@ -251,5 +250,14 @@
       "label": "DeepSeek XML system prompt templates",
       "href": "/guides/deepseek-system-prompt-custom-instructions"
     }
+  ],
+  "watch_value": "Rules fade in long chats",
+  "watch": "In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.",
+  "suits_value": "Reserved, blunt style",
+  "suits": "People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.",
+  "paste_rules": [
+    "Confirm with me before force-pushing, deleting data or any other destructive action.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

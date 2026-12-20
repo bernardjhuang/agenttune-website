@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-11-27T06:01:29Z",
+  "generated_utc": "2026-12-20T15:22:47Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -1416,7 +1416,17 @@
             "alpha": 0.3561
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.",
+        "Suits: People who want near-identical answers every chat and will say up front when it should simply go ahead."
+      ],
+      "top_rules": [
+        "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.",
+        "Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.",
+        "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -2376,7 +2386,17 @@
             "alpha": 0.2798
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.",
+        "Suits: People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs."
+      ],
+      "top_rules": [
+        "Test prompt changes across 3 to 5 fresh runs on Haiku 5.5 because its wide run-to-run spread causes phrasing swings.",
+        "Give explicit numbered formatting and length rules rather than expecting Haiku 5.5 to match Sonnet's structured habits by default.",
+        "Include 1 or 2 concrete examples when strict JSON or schema compliance matters."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -4641,7 +4661,17 @@
             "alpha": 0.048
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer.",
+        "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
+      ],
+      "top_rules": [
+        "Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.",
+        "Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.",
+        "Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -6444,7 +6474,17 @@
             "alpha": 0.0635
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions.",
+        "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
+      ],
+      "top_rules": [
+        "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.",
+        "Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.",
+        "Set an explicit word or bullet cap (for example, max 100 words unless asked for depth)."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -7753,7 +7793,17 @@
             "alpha": 0.0278
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.",
+        "Suits: People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request."
+      ],
+      "top_rules": [
+        "Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.",
+        "Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.",
+        "When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -9191,7 +9241,17 @@
             "alpha": 0.3561
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.",
+        "Suits: People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns."
+      ],
+      "top_rules": [
+        "Wrap system rules in explicit XML tags (<role>, <constraints>, <output_format>) and keep instructions concrete so wide run-to-run variation does not drift your tone.",
+        "Include explicit word limits and answer-first formatting rules rather than style adjectives so fast replies stay crisp.",
+        "Add a brief inline style reminder on multi-turn sessions past 6 to 8 turns so formatting rules stay locked."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -11490,7 +11550,17 @@
             "alpha": 0.4239
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.",
+        "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
+      ],
+      "top_rules": [
+        "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.",
+        "On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.",
+        "Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -13711,7 +13781,17 @@
             "alpha": 0.0748
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first.",
+        "Suits: People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist."
+      ],
+      "top_rules": [
+        "Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict.",
+        "For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default.",
+        "Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -15979,7 +16059,17 @@
             "alpha": 0.0635
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.",
+        "Suits: People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%)."
+      ],
+      "top_rules": [
+        "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.",
+        "Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.",
+        "Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -17398,7 +17488,17 @@
             "alpha": 0.6434
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.",
+        "Suits: People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget."
+      ],
+      "top_rules": [
+        "Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness.",
+        "Use short, structured checklists (5–8 rules) in OpenRouter system prompts or local Ollama Modelfiles to keep Gemma 4's high Openness (48.2/50) focused on your exact deliverable.",
+        "Include an explicit word budget and answer-first sentence rule so Gemma 4 does not over-elaborate on analytical prompts."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -19688,7 +19788,17 @@
             "alpha": 0.0278
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.",
+        "Suits: People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines."
+      ],
+      "top_rules": [
+        "Cap nested lists and total word count explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level outlines.",
+        "Add an explicit pushback instruction, because GLM-5.3 scores 44.2/50 on Agreeableness and leans cooperative unless told to challenge flawed assumptions first.",
+        "Ask Yes/No or numeric questions to be answered in sentence one before nuances."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -20668,7 +20778,17 @@
             "alpha": 0
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.",
+        "Suits: People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule."
+      ],
+      "top_rules": [
+        "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).",
+        "Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.",
+        "Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -21609,7 +21729,17 @@
             "alpha": 1
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.",
+        "Suits: People who spell out format and length as numbered rules and test important prompts across 3 fresh runs."
+      ],
+      "top_rules": [
+        "Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.",
+        "Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.",
+        "Include 1–2 short examples when strict formatting matters on budget-tier API calls."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -23446,7 +23576,17 @@
             "alpha": 0.4853
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first.",
+        "Suits: People who want accurate, answer-first replies and will add a short empathy rule for support-style chats."
+      ],
+      "top_rules": [
+        "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.",
+        "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.",
+        "Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -24387,7 +24527,17 @@
             "alpha": 0.8276
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly.",
+        "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
+      ],
+      "top_rules": [
+        "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.",
+        "Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.",
+        "Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items)."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -26643,7 +26793,17 @@
             "alpha": -0.0938
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.",
+        "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
+      ],
+      "top_rules": [
+        "Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts.",
+        "Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.",
+        "Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark)."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -28906,7 +29066,17 @@
             "alpha": 0.5679
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output.",
+        "Suits: People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule."
+      ],
+      "top_rules": [
+        "Add an explicit pushback rule so Kimi K3.1 Pro challenges flawed assumptions instead of defaulting to politeness.",
+        "On Kimi K2.7 Code via OpenRouter, set reasoning effort to minimal and raise max_tokens above 5,500 so internal thinking does not truncate JSON.",
+        "Leave reasoning off or minimal on Kimi K3 and K3.1 Pro for concise structured outputs (~1,190 tokens) with zero retries."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -30405,7 +30575,17 @@
             "alpha": 0.2977
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.",
+        "Suits: People who ban template intros and hype and specify exact structure and length."
+      ],
+      "top_rules": [
+        "Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.",
+        "Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.",
+        "Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -32203,7 +32383,17 @@
             "alpha": -0.1523
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).",
+        "Suits: People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique."
+      ],
+      "top_rules": [
+        "Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'",
+        "Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.",
+        "On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -33829,7 +34019,17 @@
             "alpha": 0.3924
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.",
+        "Suits: People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule."
+      ],
+      "top_rules": [
+        "Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output.",
+        "Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.",
+        "Set strict bullet or word ceilings in your system prompt so high Conscientiousness (48.6/50) and Openness (49.1/50) do not invite overly long explanations."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -35645,7 +35845,17 @@
             "alpha": 0.0625
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.",
+        "Suits: People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats."
+      ],
+      "top_rules": [
+        "Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.",
+        "Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.",
+        "Write formatting and pushback rules as numbered constraints instead of loose personality adjectives."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -36159,7 +36369,17 @@
             "alpha": 0.4828
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.",
+        "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
+      ],
+      "top_rules": [
+        "Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.",
+        "Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.",
+        "Explicitly ban flattery openers and closing reassurance phrases with short negative rules."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -38014,7 +38234,17 @@
             "alpha": 0.3182
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.",
+        "Suits: People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats."
+      ],
+      "top_rules": [
+        "Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.",
+        "For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.",
+        "Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -39846,7 +40076,17 @@
             "alpha": 0.1377
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items.",
+        "Suits: People who give concrete coding contracts (output format, diff style, test rules) instead of personality words."
+      ],
+      "top_rules": [
+        "Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona.",
+        "Require explicit edge-case and bug critiques before editing code so its 39.9/50 Agreeableness and 52% DISC ties do not produce vague summaries.",
+        "Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive chat; both picked neutral answers on 64% to 84% of survey items."
+      ]
     },
     {
       "schema_version": "model-profiles-family-v1",
@@ -42116,7 +42356,17 @@
             "alpha": -0.0082
           }
         ]
-      }
+      },
+      "plain_verdict": [
+        "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.",
+        "Falls short: Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%.",
+        "Suits: People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions."
+      ],
+      "top_rules": [
+        "Always replace vague adjectives ('be concise') with a numbered checklist and explicit word cap—adjectives failed word limits 80% of the time on Qwen 4 Max (averaging 215.5 words), whereas checklists passed 100% (80.3 words).",
+        "Add an explicit 'flag weak assumptions before agreeing' rule so Qwen 4 Max's 45.0/50 Agreeableness and 90% Steady DISC style do not smooth over flawed code or plans.",
+        "Include clear destructive-action gates (confirm before force-pushing or deleting data); Qwen 4 Max passed 100% of safety gates when listed explicitly in system checklists."
+      ]
     }
   ]
 }

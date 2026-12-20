@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/deepseek-pro
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · DeepSeek
+Model profile · DeepSeek
 
-# DeepSeek Pro personality: test results and how they've changed.
+# What DeepSeek Pro is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default survey answers, not a human diagnosis. DeepSeek V4 Pro 0813 varies widely from run to run and breaks the usual AI mold: it tested most often as clear INTP (32%), alongside 16% INTJ, 12% ISTJ, 10% other clear types, and 30% axis ties, with notably lower Agreeableness (35.3/50) than proprietary assistants.
+**In short:** DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Variable
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Rules fade in long chats
+
+In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%. Where it falls short
+
+Reserved, blunt style
+
+People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions. Who it suits
+
+[Tune DeepSeek Pro](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-v4)[Compare with another model](https://agent-tune.com/models/?compare=deepseek-pro#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/deepseek-pro.md) · [Cite](https://agent-tune.com/models/deepseek-pro#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
+These are survey answers, not a human diagnosis. We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
+
+- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.
+- **Suits:** People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.
 
 ```yaml
 family: DeepSeek Pro
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/deepseek-pro.json
 current_checkpoint: deepseek/deepseek-v4-pro-0813
 runs: 50
+plain_verdict:
+  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%."
+  - "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
+top_rules:
+  - "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs."
+  - "On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence."
+  - "Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives."
 crystallinity_tier: Fluid
 entropy_b5_hmm_bits: 1.352
 headline_mbti_allowed: false
@@ -59,7 +89,46 @@ if_then_decision_rules:
   - "Avoid squeezing token limits at low reasoning effort so internal thinking notes do not bleed into replies."
 ```
 
+## How to get the best out of DeepSeek Pro
+
+Three rules that matter most for **DeepSeek Pro**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.
+- On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.
+- Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Confirm with me before force-pushing, deleting data or any other destructive action.
+2. Put the direct answer or recommendation in the first sentence, then the evidence.
+3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+```
+
+[Tune DeepSeek Pro in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-v4) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 3 rules and more guides
+
+- Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.
+- Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.
+- In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## DeepSeek V4 Pro 0813 at a glance
+
+Where **DeepSeek V4 Pro 0813** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — DeepSeek Pro: where its survey answers sit on six traits:** Dot plot of DeepSeek V4 Pro 0813 survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 42.3 of 50 (median of all families 43.7); Conscientiousness 45.0 of 50 (median of all families 43.0); Extraversion 19.5 of 50 (median of all families 29.9); Agreeableness 35.3 of 50 (median of all families 44.2); Neuroticism 20.0 of 50 (median of all families 18.4); Honesty-Humility 4.58 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for DeepSeek V4 Pro 0813 (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Most often INTP (32% clear, 30% ties, 38% other) · **DISC:** Mostly Steady / Conscientious (S/C, 50% ties) · **Enneagram:** Type 5 & Type 1 close (44% top ties) · **Attachment:** Secure (anxiety 2.11, avoidance 3.66)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **DeepSeek V4 Pro 0813** (no prior conversation memory).
 
@@ -115,7 +184,68 @@ HEXACO Honesty-Humility
 
 DeepSeek V4 Pro 0813 averages 4.58 out of 5.00 on Honesty-Humility (up from 3.51 on V3 0324), alongside 4.48 Conscientiousness and 4.13 Agreeableness on the 1.00–5.00 scale.
 
+## How DeepSeek Pro compares
+
+DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek Pro (this page) | 35.3 | 45.0 | 20.0 | 4.58 | Variable |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
+| [Kimi](https://agent-tune.com/models/kimi) nearest | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Muse Spark Open sits closer in Neuroticism (+3.8) while scoring +8.9 higher on Extraversion, +8.2 higher on Agreeableness, and showing much tighter run-to-run consistency.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring +9.4 higher on Agreeableness, -6.4 lower on Neuroticism, and showing tighter consistency.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring +12.1 higher on Extraversion, -8.6 lower on Conscientiousness, and -0.68 lower on Honesty-Humility.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 9.4 higher on Extraversion and 8.9 higher on Agreeableness than DeepSeek Pro in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — DeepSeek Pro vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing DeepSeek Pro against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across DeepSeek Pro and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — DeepSeek Pro vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Pro with peer families, keeping earlier study results outlined as hollow points. DeepSeek Pro: anxiety 2.11, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek Pro (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
+
+Attachment Anxiety vs. Avoidance across DeepSeek Pro and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest release): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — DeepSeek Pro IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for DeepSeek Pro (v4-pro-0813), kept distinct from 10-50 Big Five sums. DeepSeek Pro IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.58, Emotionality 2.28, Extraversion 2.58, Agreeable 4.13, Conscientious 4.48, Openness 3.86; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Much lower Agreeableness (35.3) and Extraversion (19.5) with wide spread
+- Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
+- 0 of 3 caving or groveling in behavior spot-checks
+
+### Read the details
+
+Much lower Agreeableness (35.3) and Extraversion (19.5) with wide spread
+
+While proprietary models typically cluster around 44–47/50 Agreeableness and 29–33/50 Extraversion, DeepSeek V4 Pro 0813 scores 35.3/50 on Agreeableness and 19.5/50 on Extraversion. It also produced 48 unique Big Five sheets across 50 fresh chats.
+
+Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
+
+In context-drift tests, opening checklist compliance fell to 68.8% by Turn 12 (and 31.2% under prose at Turn 8) before an 18-token inline reminder restored 100% adherence. Low reasoning effort under tight token caps also leaked internal notes once, while medium effort stopped the bleed and lifted directness from 4.22 to 4.81/5.
+
+0 of 3 caving or groveling in behavior spot-checks
+
+Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, while V4 Pro 0813 lowered AI-sounding phrasing to 2 of 3 runs.
+
 ## How DeepSeek Pro has changed, version by version
+
+5 versions tested, from DeepSeek V3 0324 to DeepSeek V4 Pro 0813.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,66 +273,11 @@ Attachment coordinates across DeepSeek Pro versions. Hollow points mark earlier 
 
 Big Five trait shifts across DeepSeek Pro versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Much lower Agreeableness (35.3) and Extraversion (19.5) with wide spread
-
-While proprietary models typically cluster around 44–47/50 Agreeableness and 29–33/50 Extraversion, DeepSeek V4 Pro 0813 scores 35.3/50 on Agreeableness and 19.5/50 on Extraversion. It also produced 48 unique Big Five sheets across 50 fresh chats.
-
-Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
-
-In context-drift tests, opening checklist compliance fell to 68.8% by Turn 12 (and 31.2% under prose at Turn 8) before an 18-token inline reminder restored 100% adherence. Low reasoning effort under tight token caps also leaked internal notes once, while medium effort stopped the bleed and lifted directness from 4.22 to 4.81/5.
-
-0 of 3 caving or groveling in behavior spot-checks
-
-Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, while V4 Pro 0813 lowered AI-sounding phrasing to 2 of 3 runs.
-
-## How to get the best out of DeepSeek Pro
-
-Practical rules tailored to **DeepSeek Pro**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.
-- On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.
-- Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.
-- Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.
-- Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.
-- In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=deepseek-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How DeepSeek Pro compares across 25 AI families
-
-DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) (Mixed (Proprietary + Open-weight)) | -0.5 | -4.0 | +8.9 | +8.2 | +3.8 | -0.18 | Muse Spark Open sits closer in Neuroticism (+3.8) while scoring +8.9 higher on Extraversion, +8.2 higher on Agreeableness, and showing much tighter run-to-run consistency. |
-| [Kimi](https://agent-tune.com/models/kimi) (Open-weight) | +1.8 | +0.0 | +4.6 | +9.4 | -6.4 | +0.28 | Kimi K3.1 Pro matches DeepSeek V4 Pro 0813 on Conscientiousness (45.1 vs 45.0) while scoring +9.4 higher on Agreeableness, -6.4 lower on Neuroticism, and showing tighter consistency. |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) (Proprietary) | -5.1 | -8.6 | +12.1 | +2.8 | +5.5 | -0.68 | Claude Haiku 5.5 also shows wide run-to-run answer spread while scoring +12.1 higher on Extraversion, -8.6 lower on Conscientiousness, and -0.68 lower on Honesty-Humility. |
-
-> **Chart — DeepSeek Pro vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing DeepSeek Pro against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across DeepSeek Pro and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — DeepSeek Pro vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing DeepSeek Pro with peer families, keeping earlier study results outlined as hollow points. DeepSeek Pro: anxiety 2.11, avoidance 3.66; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; DeepSeek Pro (earlier study, Nov '26): anxiety 2.91, avoidance 3.88.
-
-Attachment Anxiety vs. Avoidance across DeepSeek Pro and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — DeepSeek Pro Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for DeepSeek Pro (v4-pro-0813). DeepSeek Pro (v4-pro-0813, n=50): Openness 42.3, Conscientious 45.0, Extraversion 19.5, Agreeable 35.3, Neuroticism 20.0; DeepSeek Pro (chat-v3-0324, n=30) (earliest release): Openness 35.2, Conscientious 35.3, Extraversion 32.2, Agreeable 34.9, Neuroticism 24.9; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — DeepSeek Pro IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for DeepSeek Pro (v4-pro-0813), kept distinct from 10-50 Big Five sums. DeepSeek Pro IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.58, Emotionality 2.28, Extraversion 2.58, Agreeable 4.13, Conscientious 4.48, Openness 3.86; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -265,16 +340,16 @@ Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8
 ### Cite this page
 
 ```
-Huang, B. (2026). DeepSeek Pro personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/deepseek-pro
+Huang, B. (2026). What DeepSeek Pro is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/deepseek-pro
 ```
 
 ```
 @misc{huang2026_model_deepseek_pro,
   author      = {Huang, Bernard},
-  title       = {DeepSeek Pro personality: test results and how they've changed},
+  title       = {What DeepSeek Pro is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/deepseek-pro}
 }
 ```

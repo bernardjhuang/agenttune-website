@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "DeepSeek Flash Personality Results (V4 to 4.1) | AgentTune",
   "description": "DeepSeek Flash test results (V4 to 4.1): 66% axis ties, 14% INFP, 40.5/50 Agreeableness (+5.2 vs V4 Pro), and XML tuning tips.",
   "pill": "Model Personality Profile · DeepSeek",
@@ -245,5 +244,14 @@
       "label": "DeepSeek XML system prompt templates",
       "href": "/guides/deepseek-system-prompt-custom-instructions"
     }
+  ],
+  "watch_value": "Tone can drift",
+  "watch": "Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.",
+  "suits_value": "Concrete rule writers",
+  "suits": "People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

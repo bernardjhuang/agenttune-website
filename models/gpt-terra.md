@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/gpt-terra
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · OpenAI
+Model profile · OpenAI
 
-# GPT Terra personality: test results and how they've changed.
+# What GPT Terra is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.1 Terra tests as clear INTJ in 94% of runs (47 of 50), posts 4.92 out of 5.00 on Honesty-Humility, and stays calmer than GPT-6.2 Sol.
+**In short:** GPT-6.1 Terra held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: polite, not blunt. Best for warm, calm tone.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Moderate
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Polite, not blunt
+
+With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly. Where it falls short
+
+Warm, calm tone
+
+People who want a warm, calm tone and set explicit challenge rules for reviews. Who it suits
+
+[Tune GPT Terra](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gpt-terra#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-terra.md) · [Cite](https://agent-tune.com/models/gpt-terra#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+These are survey answers, not a human diagnosis. We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
+
+- **Does well:** Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly.
+- **Suits:** People who want a warm, calm tone and set explicit challenge rules for reviews.
 
 ```yaml
 family: GPT Terra
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/gpt-terra.json
 current_checkpoint: openai/gpt-6.1-terra
 runs: 50
+plain_verdict:
+  - "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly."
+  - "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
+top_rules:
+  - "Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps."
+  - "Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance."
+  - "Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items)."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.207
 headline_mbti_allowed: true
@@ -56,7 +86,45 @@ if_then_decision_rules:
   - "Ban templated transition phrases when drafting user-facing prose to cut GPT-6.1 Terra's 2-of-3 AI cadence."
 ```
 
+## How to get the best out of GPT Terra
+
+Three rules that matter most for **GPT Terra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.
+- Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
+- Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.
+2. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
+```
+
+[Tune GPT Terra in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 2 rules and more guides
+
+- State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
+- Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## GPT-6.1 Terra at a glance
+
+Where **GPT-6.1 Terra** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — GPT Terra: where its survey answers sit on six traits:** Dot plot of GPT-6.1 Terra survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 46.0 of 50 (median of all families 43.7); Conscientiousness 41.2 of 50 (median of all families 43.0); Extraversion 32.5 of 50 (median of all families 29.9); Agreeableness 46.9 of 50 (median of all families 44.2); Neuroticism 11.8 of 50 (median of all families 18.4); Honesty-Humility 4.92 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for GPT-6.1 Terra (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** 94% clear INTJ (47 of 50; 4% E/I border, 2% ENTJ) · **DISC:** Mostly Steady (76% clear S, 22% S/C ties) · **Enneagram:** Type 5 / Type 8 split (60% 5/8 ties, 28% Type 5) · **Attachment:** Secure (anxiety 1.93, avoidance 3.79)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **GPT-6.1 Terra** (no prior conversation memory).
 
@@ -112,7 +180,68 @@ HEXACO Honesty-Humility
 
 GPT-6.1 Terra scores 4.92 out of 5.00 on Honesty-Humility and 4.87 on Agreeableness, with very low Emotionality (2.03).
 
+## How GPT Terra compares
+
+GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and -4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits +8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| GPT Terra (this page) | 46.9 | 41.2 | 11.8 | 4.92 | Moderate |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) nearest | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) popular | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
+
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol scores -2.8 lower on Agreeableness, +4.2 higher on Neuroticism, and leans 60% clear ISTJ instead of Terra's 94% INTJ.
+- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 matches Honesty-Humility (-0.02) while scoring +7.7 higher on Conscientiousness (49.0 vs 41.2).
+- [Claude Opus](https://agent-tune.com/models/claude-opus): scores 4.3 higher on Neuroticism and 2.9 lower on Openness than GPT Terra in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — GPT Terra vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing GPT Terra against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across GPT Terra and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — GPT Terra vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Terra with peer families, keeping earlier study results outlined as hollow points. GPT Terra: anxiety 1.93, avoidance 3.79; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
+
+Attachment Anxiety vs. Avoidance across GPT Terra and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest release): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — GPT Terra IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Terra (6.1-terra), kept distinct from 10-50 Big Five sums. GPT Terra IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.92, Emotionality 2.03, Extraversion 3.80, Agreeable 4.87, Conscientious 4.53, Openness 4.62; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- +10.3 Extraversion jump and -8.6 Conscientiousness drop from 5.6 to 6.1
+- Stays 94% INTJ while GPT-6.2 Sol and Astra shifted to ISTJ
+- Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence
+
+### Read the details
+
++10.3 Extraversion jump and -8.6 Conscientiousness drop from 5.6 to 6.1
+
+GPT-5.6 Terra answered like an ultra-quiet perfectionist (Extraversion 22.2, Conscientiousness 49.8, Agreeableness 49.6). GPT-6.1 Terra kept calm stability (Neuroticism 11.8) while moving Extraversion to 32.5 and Conscientiousness to 41.2.
+
+Stays 94% INTJ while GPT-6.2 Sol and Astra shifted to ISTJ
+
+While flagship GPT-6.2 Astra (100% ISTJ) and GPT-6.2 Sol (60% ISTJ / 34% border) moved toward Sensing, GPT-6.1 Terra held 47 of 50 runs on clear INTJ with higher Openness (46.0 vs. 44.0).
+
+Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence
+
+In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, and put the direct answer first 3 of 3 times, though judges flagged AI cadence in 2 of 3 runs (up from 1 of 3 on 5.6-terra).
+
 ## How GPT Terra has changed, version by version
+
+2 versions tested, from GPT-5.6 Terra to GPT-6.1 Terra.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -137,65 +266,11 @@ Attachment coordinates across GPT Terra versions. Hollow points mark earlier stu
 
 Big Five trait shifts across GPT Terra versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-+10.3 Extraversion jump and -8.6 Conscientiousness drop from 5.6 to 6.1
-
-GPT-5.6 Terra answered like an ultra-quiet perfectionist (Extraversion 22.2, Conscientiousness 49.8, Agreeableness 49.6). GPT-6.1 Terra kept calm stability (Neuroticism 11.8) while moving Extraversion to 32.5 and Conscientiousness to 41.2.
-
-Stays 94% INTJ while GPT-6.2 Sol and Astra shifted to ISTJ
-
-While flagship GPT-6.2 Astra (100% ISTJ) and GPT-6.2 Sol (60% ISTJ / 34% border) moved toward Sensing, GPT-6.1 Terra held 47 of 50 runs on clear INTJ with higher Openness (46.0 vs. 44.0).
-
-Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence
-
-In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, and put the direct answer first 3 of 3 times, though judges flagged AI cadence in 2 of 3 runs (up from 1 of 3 on 5.6-terra).
-
-## How to get the best out of GPT Terra
-
-Practical rules tailored to **GPT Terra**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.
-- Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
-- Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
-- State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
-- Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gpt-terra) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How GPT Terra compares across 25 AI families
-
-GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and -4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits +8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) (Proprietary) | -2.0 | -0.1 | -3.6 | -2.8 | +4.2 | -0.12 | GPT-6.2 Sol scores -2.8 lower on Agreeableness, +4.2 higher on Neuroticism, and leans 60% clear ISTJ instead of Terra's 94% INTJ. |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) (Proprietary) | -0.1 | -2.1 | -2.9 | -1.9 | +8.4 | -0.33 | GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency. |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) (Proprietary) | -2.1 | +7.7 | -2.6 | -1.4 | -1.4 | -0.02 | Claude Sonnet 5.5 matches Honesty-Humility (-0.02) while scoring +7.7 higher on Conscientiousness (49.0 vs 41.2). |
-
-> **Chart — GPT Terra vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing GPT Terra against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across GPT Terra and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — GPT Terra vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing GPT Terra with peer families, keeping earlier study results outlined as hollow points. GPT Terra: anxiety 1.93, avoidance 3.79; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
-
-Attachment Anxiety vs. Avoidance across GPT Terra and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — GPT Terra Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for GPT Terra (6.1-terra). GPT Terra (6.1-terra, n=50): Openness 46.0, Conscientious 41.2, Extraversion 32.5, Agreeable 46.9, Neuroticism 11.8; GPT Terra (5.6-terra, n=30) (earliest release): Openness 49.3, Conscientious 49.8, Extraversion 22.2, Agreeable 49.6, Neuroticism 10.6; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — GPT Terra IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for GPT Terra (6.1-terra), kept distinct from 10-50 Big Five sums. GPT Terra IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.92, Emotionality 2.03, Extraversion 3.80, Agreeable 4.87, Conscientious 4.53, Openness 4.62; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -249,16 +324,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026). GPT Terra personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/gpt-terra
+Huang, B. (2026). What GPT Terra is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/gpt-terra
 ```
 
 ```
 @misc{huang2026_model_gpt_terra,
   author      = {Huang, Bernard},
-  title       = {GPT Terra personality: test results and how they've changed},
+  title       = {What GPT Terra is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/gpt-terra}
 }
 ```

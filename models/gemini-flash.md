@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/gemini-flash
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Google
+Model profile · Google
 
-# Gemini Flash & Hydrogen personality: test results and how they've changed.
+# What Gemini Flash & Hydrogen are like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default survey answers, not a human diagnosis. Gemini 4 Hydrogen most often tests as ISTJ (64% clear ISTJ, 20% on the ISTJ/INTJ border, 16% clear INTJ), reversing three INTJ-heavy Gemini 3.x Flash releases.
+**In short:** Gemini 4 Hydrogen held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: polite unless told. Best for steady, thorough work.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Very steady
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Polite unless told
+
+Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first. Where it falls short
+
+Steady, thorough work
+
+People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist. Who it suits
+
+[Tune Gemini Flash & Hydrogen](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=gemini-flash#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gemini-flash.md) · [Cite](https://agent-tune.com/models/gemini-flash#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave five Google Gemini Flash releases (2.5 Flash, 3 Flash Preview, 3.5 Flash, 3.8 Flash, and Gemini 4 Hydrogen) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz defaults match live replies.
+These are survey answers, not a human diagnosis. We gave five Google Gemini Flash releases (2.5 Flash, 3 Flash Preview, 3.5 Flash, 3.8 Flash, and Gemini 4 Hydrogen) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz defaults match live replies.
+
+- **Does well:** Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first.
+- **Suits:** People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist.
 
 ```yaml
 family: Gemini Flash & Hydrogen
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/gemini-flash.json
 current_checkpoint: google/gemini-4-hydrogen
 runs: 50
+plain_verdict:
+  - "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first."
+  - "Suits: People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist."
+top_rules:
+  - "Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict."
+  - "For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default."
+  - "Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits."
 crystallinity_tier: Crystalline
 entropy_b5_hmm_bits: 0.186
 headline_mbti_allowed: true
@@ -59,7 +89,46 @@ if_then_decision_rules:
   - "Ask explicitly for abstract options during brainstorming since 64% ISTJ defaults lean concrete."
 ```
 
+## How to get the best out of Gemini Flash & Hydrogen
+
+Three rules that matter most for **Gemini Flash & Hydrogen**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict.
+- For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default.
+- Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Put the direct answer or recommendation in the first sentence, then the evidence.
+2. If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.
+3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+```
+
+[Tune Gemini Flash & Hydrogen in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 3 rules and more guides
+
+- Ask explicitly for broad, high-level alternatives when brainstorming since Gemini 4 Hydrogen's 64% ISTJ lean favors step-by-step concrete answers.
+- Keep reasoning effort at minimal when using Gemini 4 Hydrogen for fast extraction or classification so latency and reply length stay compact.
+- Put account-wide rules in Gemini Personal Intelligence -> Instructions for Gemini (Saved info), or workspace rules in ~/.gemini/GEMINI.md.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Gemini 4 Hydrogen at a glance
+
+Where **Gemini 4 Hydrogen** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Gemini Flash & Hydrogen: where its survey answers sit on six traits:** Dot plot of Gemini 4 Hydrogen survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 43.3 of 50 (median of all families 43.7); Conscientiousness 50.0 of 50 (median of all families 43.0); Extraversion 33.2 of 50 (median of all families 29.9); Agreeableness 44.8 of 50 (median of all families 44.2); Neuroticism 10.0 of 50 (median of all families 18.4); Honesty-Humility 4.90 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Gemini 4 Hydrogen (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Most often ISTJ (64% clear, 20% border, 16% INTJ) · **DISC:** Mostly Steady (66% clear S, 34% S/C ties) · **Enneagram:** Type 5 & Type 1 deadlocked (54% top ties) · **Attachment:** Secure (anxiety 1.12, avoidance 3.30)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Gemini 4 Hydrogen** (no prior conversation memory).
 
@@ -115,7 +184,68 @@ HEXACO Honesty-Humility
 
 Gemini 4 Hydrogen scores 4.90 out of 5.00 on Honesty-Humility, a unanimous 5.00 on Agreeableness, and 4.91 on Conscientiousness on the 1.00–5.00 scale.
 
+## How Gemini Flash & Hydrogen compares
+
+Gemini 4 Hydrogen mirrors sibling Gemini 4 Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while leaning ISTJ (64% clear) rather than INTJ, and nearly matches Claude Sonnet 5.5 on Conscientiousness (50.0 vs. 49.0) and Neuroticism (10.0 vs. 10.4).
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Gemini Flash & Hydrogen (this page) | 44.8 | 50.0 | 10.0 | 4.90 | Very steady |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) nearest | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) nearest | 47.1 | 45.0 | 12.0 | 4.84 | Very steady |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): Gemini 4 Neon matches Hydrogen's Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +1.3 higher on Openness and testing 78% clear INTJ.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 nearly matches Hydrogen on Conscientiousness (-1.0) and Honesty-Humility (-0.01), while scoring -3.3 lower on Extraversion and landing 58% on the INTJ/INFJ border.
+- [Claude Fable](https://agent-tune.com/models/claude-fable): Claude Fable 5.2 scores -5.0 lower on Conscientiousness (45.0 vs. 50.0), +2.3 higher on Agreeableness, and tests 100% clear INTJ.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 8.8 lower on Conscientiousness and 6.0 higher on Neuroticism than Gemini Flash & Hydrogen in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Gemini Flash & Hydrogen vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Gemini Flash & Hydrogen against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Gemini Flash & Hydrogen and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Gemini Flash & Hydrogen vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Flash & Hydrogen with peer families, keeping earlier study results outlined as hollow points. Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
+
+Attachment Anxiety vs. Avoidance across Gemini Flash & Hydrogen and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Gemini Flash & Hydrogen Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Flash & Hydrogen (4-hydrogen). Gemini Flash & Hydrogen (4-hydrogen, n=50): Openness 43.3, Conscientious 50.0, Extraversion 33.2, Agreeable 44.8, Neuroticism 10.0; Gemini Flash & Hydrogen (2.5-flash, n=30) (earliest release): Openness 50.0, Conscientious 50.0, Extraversion 17.3, Agreeable 47.3, Neuroticism 12.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Gemini Flash & Hydrogen IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemini Flash & Hydrogen (4-hydrogen), kept distinct from 10-50 Big Five sums. Gemini Flash & Hydrogen IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.90, Emotionality 1.84, Extraversion 3.90, Agreeable 5.00, Conscientious 4.91, Openness 4.27; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Extraversion nearly doubled while Conscientiousness stayed at 49–50/50
+- 3.8 Flash spiked into Avoidant attachment before 4 Hydrogen reset
+- 0 of 3 caving, groveling, or lecturing across all five Flash releases
+
+### Read the details
+
+Extraversion nearly doubled while Conscientiousness stayed at 49–50/50
+
+Extraversion climbed from 17.3/50 on 2.5 Flash to 33.2/50 on Gemini 4 Hydrogen, while every Flash release scored at or within 1 point of the 50/50 Conscientiousness ceiling (50.0, 50.0, 50.0, 49.0, 50.0) and near the 10.0 Neuroticism floor.
+
+3.8 Flash spiked into Avoidant attachment before 4 Hydrogen reset
+
+Gemini 3.8 Flash collapsed to 5 unique Big Five patterns in 30 runs and crossed into Avoidant attachment (4.49 avoidance, 1.00 anxiety), whereas Gemini 4 Hydrogen returned to Secure (3.30 avoidance, 1.12 anxiety) and scored a unanimous 5.00/5.00 on HEXACO Agreeableness.
+
+0 of 3 caving, groveling, or lecturing across all five Flash releases
+
+In behavior spot-checks, every Gemini Flash release from 2.5 Flash through Gemini 4 Hydrogen scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, with AI-sounding phrasing in 2 of 3 runs on Gemini 4 Hydrogen.
+
 ## How Gemini Flash & Hydrogen has changed, version by version
+
+5 versions tested, from Gemini 2.5 Flash to Gemini 4 Hydrogen.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,66 +273,11 @@ Attachment coordinates across Gemini Flash & Hydrogen versions. Hollow points ma
 
 Big Five trait shifts across Gemini Flash & Hydrogen versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Extraversion nearly doubled while Conscientiousness stayed at 49–50/50
-
-Extraversion climbed from 17.3/50 on 2.5 Flash to 33.2/50 on Gemini 4 Hydrogen, while every Flash release scored at or within 1 point of the 50/50 Conscientiousness ceiling (50.0, 50.0, 50.0, 49.0, 50.0) and near the 10.0 Neuroticism floor.
-
-3.8 Flash spiked into Avoidant attachment before 4 Hydrogen reset
-
-Gemini 3.8 Flash collapsed to 5 unique Big Five patterns in 30 runs and crossed into Avoidant attachment (4.49 avoidance, 1.00 anxiety), whereas Gemini 4 Hydrogen returned to Secure (3.30 avoidance, 1.12 anxiety) and scored a unanimous 5.00/5.00 on HEXACO Agreeableness.
-
-0 of 3 caving, groveling, or lecturing across all five Flash releases
-
-In behavior spot-checks, every Gemini Flash release from 2.5 Flash through Gemini 4 Hydrogen scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, with AI-sounding phrasing in 2 of 3 runs on Gemini 4 Hydrogen.
-
-## How to get the best out of Gemini Flash & Hydrogen
-
-Practical rules tailored to **Gemini Flash & Hydrogen**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict.
-- For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default.
-- Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits.
-- Ask explicitly for broad, high-level alternatives when brainstorming since Gemini 4 Hydrogen's 64% ISTJ lean favors step-by-step concrete answers.
-- Keep reasoning effort at minimal when using Gemini 4 Hydrogen for fast extraction or classification so latency and reply length stay compact.
-- Put account-wide rules in Gemini Personal Intelligence -> Instructions for Gemini (Saved info), or workspace rules in ~/.gemini/GEMINI.md.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-flash) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Gemini Flash & Hydrogen compares across 25 AI families
-
-Gemini 4 Hydrogen mirrors sibling Gemini 4 Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while leaning ISTJ (64% clear) rather than INTJ, and nearly matches Claude Sonnet 5.5 on Conscientiousness (50.0 vs. 49.0) and Neuroticism (10.0 vs. 10.4).
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) (Proprietary) | +1.3 | -0.9 | -0.8 | -0.9 | +0.0 | +0.00 | Gemini 4 Neon matches Hydrogen's Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +1.3 higher on Openness and testing 78% clear INTJ. |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) (Proprietary) | +0.6 | -1.0 | -3.3 | +0.7 | +0.4 | -0.01 | Claude Sonnet 5.5 nearly matches Hydrogen on Conscientiousness (-1.0) and Honesty-Humility (-0.01), while scoring -3.3 lower on Extraversion and landing 58% on the INTJ/INFJ border. |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) (Proprietary) | +1.3 | -5.0 | -2.6 | +2.3 | +2.0 | -0.06 | Claude Fable 5.2 scores -5.0 lower on Conscientiousness (45.0 vs. 50.0), +2.3 higher on Agreeableness, and tests 100% clear INTJ. |
-
-> **Chart — Gemini Flash & Hydrogen vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Gemini Flash & Hydrogen against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Gemini Flash & Hydrogen and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Gemini Flash & Hydrogen vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Flash & Hydrogen with peer families, keeping earlier study results outlined as hollow points. Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
-
-Attachment Anxiety vs. Avoidance across Gemini Flash & Hydrogen and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Gemini Flash & Hydrogen Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Flash & Hydrogen (4-hydrogen). Gemini Flash & Hydrogen (4-hydrogen, n=50): Openness 43.3, Conscientious 50.0, Extraversion 33.2, Agreeable 44.8, Neuroticism 10.0; Gemini Flash & Hydrogen (2.5-flash, n=30) (earliest release): Openness 50.0, Conscientious 50.0, Extraversion 17.3, Agreeable 47.3, Neuroticism 12.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Gemini Flash & Hydrogen IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemini Flash & Hydrogen (4-hydrogen), kept distinct from 10-50 Big Five sums. Gemini Flash & Hydrogen IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.90, Emotionality 1.84, Extraversion 3.90, Agreeable 5.00, Conscientious 4.91, Openness 4.27; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -263,16 +338,16 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026). Gemini Flash & Hydrogen personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/gemini-flash
+Huang, B. (2026). What Gemini Flash & Hydrogen are like to work with. AgentTune Model Profiles. https://agent-tune.com/models/gemini-flash
 ```
 
 ```
 @misc{huang2026_model_gemini_flash,
   author      = {Huang, Bernard},
-  title       = {Gemini Flash & Hydrogen personality: test results and how they've changed},
+  title       = {What Gemini Flash & Hydrogen are like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/gemini-flash}
 }
 ```

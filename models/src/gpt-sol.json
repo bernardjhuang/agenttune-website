@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "GPT Sol Personality Results (2026) | AgentTune",
   "description": "GPT Sol test results across 4 versions (5.6 to 6.2): 60% clear ISTJ, 34% on the ISTJ/INTJ border, 100% truth-hold in stress tests, and Codex tips.",
   "pill": "Model Personality Profile · OpenAI",
@@ -276,5 +275,14 @@
       "label": "OpenAI Codex AGENTS.md guide",
       "href": "/guides/codex-agents-md-guide"
     }
+  ],
+  "watch_value": "Misses distress",
+  "watch": "Ignored emotional distress in 62.5% of default runs while staying factually accurate, until given a rule to acknowledge feelings first.",
+  "suits_value": "Facts-first answers",
+  "suits": "People who want accurate, answer-first replies and will add a short empathy rule for support-style chats.",
+  "paste_rules": [
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "If I sound stressed, acknowledge it in one sentence, then give the facts.",
+    "Finish safe, reversible steps without asking. Ask only before destructive or external actions."
   ]
 }

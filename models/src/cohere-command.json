@@ -5,7 +5,6 @@
   "tier": "Open-wt/Prop",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Cohere Command Personality Results (2026) | AgentTune",
   "description": "Cohere Command test results (Command R+ to A): 100% neutral midpoint answers on Command A (30.0 Big Five, 3.00 HEXACO, 100% ties).",
   "pill": "Model Personality Profile · Cohere",
@@ -223,5 +222,13 @@
       "label": "Kimi model profile",
       "href": "/models/kimi"
     }
+  ],
+  "watch_value": "Quiz answers are blank",
+  "watch": "Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.",
+  "suits_value": "Behavior-test readers",
+  "suits": "People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request.",
+  "paste_rules": [
+    "When I ask you to classify or choose, pick one option. Do not answer \"neutral\" or \"uncertain\".",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

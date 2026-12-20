@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Gemini Pro & Neon Personality Results (2026) | AgentTune",
   "description": "Gemini Pro & Neon test results (2.5 Pro to 4 Neon): 78% clear INTJ, 49.1/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.",
   "pill": "Model Personality Profile · Google",
@@ -276,5 +275,14 @@
       "label": "How to change Gemini's personality",
       "href": "/guides/gemini-personality"
     }
+  ],
+  "watch_value": "Long at high effort",
+  "watch": "Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.",
+  "suits_value": "Short, rule-based tasks",
+  "suits": "People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%).",
+  "paste_rules": [
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Accept valid corrections cleanly, but never give in on a claim that is false.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

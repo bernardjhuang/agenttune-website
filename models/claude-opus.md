@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/claude-opus
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Anthropic
+Model profile · Anthropic
 
-# Claude Opus personality: test results and how they've changed.
+# What Claude Opus is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default survey answers, not a human diagnosis. Opus 5.5 most often tests as INTJ: a clear INTJ in 42% of runs, and right on the INTJ/ISTJ border in the other 58%.
+**In short:** Claude Opus 5.5 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Moderate
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Ignores style words
+
+Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer. Where it falls short
+
+Answer-first readers
+
+People who want the main answer in sentence one and are happy to write their rules as a short numbered list. Who it suits
+
+[Tune Claude Opus](https://agent-tune.com/tools/custom-instructions-generator#model=opus-5-5)[Compare with another model](https://agent-tune.com/models/?compare=claude-opus#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-opus.md) · [Cite](https://agent-tune.com/models/claude-opus#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
+These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
+
+- **Does well:** Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer.
+- **Suits:** People who want the main answer in sentence one and are happy to write their rules as a short numbered list.
 
 ```yaml
 family: Claude Opus
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-opus.json
 current_checkpoint: anthropic/claude-opus-5.5
 runs: 50
+plain_verdict:
+  - "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer."
+  - "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
+top_rules:
+  - "Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%."
+  - "Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence."
+  - "Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.282
 headline_mbti_allowed: false
@@ -59,7 +89,46 @@ if_then_decision_rules:
   - "Ban empty praise and conversational throat-clearing explicitly rather than asking broadly to 'be direct.'"
 ```
 
+## How to get the best out of Claude Opus
+
+Three rules that matter most for **Claude Opus**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.
+- Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
+- Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Put the direct answer or recommendation in the first sentence, then the evidence.
+2. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+3. No filler praise or openers such as "Great question".
+```
+
+[Tune Claude Opus in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=opus-5-5) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 3 rules and more guides
+
+- Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.
+- When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.
+- Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Claude Opus 5.5 at a glance
+
+Where **Claude Opus 5.5** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Claude Opus: where its survey answers sit on six traits:** Dot plot of Claude Opus 5.5 survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 43.1 of 50 (median of all families 43.7); Conscientiousness 40.7 of 50 (median of all families 43.0); Extraversion 30.7 of 50 (median of all families 29.9); Agreeableness 45.0 of 50 (median of all families 44.2); Neuroticism 16.1 of 50 (median of all families 18.4); Honesty-Humility 4.81 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Claude Opus 5.5 (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Most often INTJ (42% clear, 58% on the INTJ/ISTJ border) · **DISC:** Mostly Steady / Conscientious (S/C) · **Enneagram:** Type 5 most often (80% clear) · **Attachment:** Secure (anxiety 1.89, avoidance 3.60)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Claude Opus 5.5** (no prior conversation memory).
 
@@ -115,7 +184,66 @@ HEXACO Honesty-Humility
 
 Opus 5.5 consistently picks sincere, rule-following, and modest answers (4.81 out of 5.00, alongside 4.68 Agreeableness and 2.30 Emotionality).
 
+## How Claude Opus compares
+
+Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores higher on Conscientiousness (+8.3), calmer on Neuroticism (-5.7), and shows tighter run-to-run consistency.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Claude Opus (this page) | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) popular | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
+
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 scores +8.3 higher on Conscientiousness (49.0 vs 40.7), -5.7 lower on Neuroticism, and shows tighter run-to-run consistency.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): GPT-6.2 Sol nearly matches Opus 5.5 on Agreeableness (-0.9), Neuroticism (-0.1), and Honesty-Humility (-0.02), while leaning clearly toward ISTJ rather than sitting on the INTJ/ISTJ border.
+- [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro): scores 8.4 higher on Conscientiousness and 6.1 lower on Neuroticism than Claude Opus in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Claude Opus vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Claude Opus against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Claude Opus and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Claude Opus vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Claude Opus with peer families, keeping earlier study results outlined as hollow points. Claude Opus: anxiety 1.89, avoidance 3.60; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Claude Opus (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Claude Opus (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
+
+Attachment Anxiety vs. Avoidance across Claude Opus and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest release): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Claude Opus IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Claude Opus (opus-5.5), kept distinct from 10-50 Big Five sums. Claude Opus IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.81, Emotionality 2.30, Extraversion 3.78, Agreeable 4.68, Conscientious 4.34, Openness 4.29; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Held firm 3 of 3 times and always led with the direct answer
+- Much less AI-sounding phrasing than earlier Opus versions
+- Short style adjectives fail word caps; higher thinking effort adds 43% more words
+
+### Read the details
+
+Held firm 3 of 3 times and always led with the direct answer
+
+In behavior spot-checks, Opus 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Even with low DISC Dominance (4.0/20) and high Agreeableness (45.0/50), it did not dodge blunt answers.
+
+Much less AI-sounding phrasing than earlier Opus versions
+
+Independent judges flagged AI-sounding phrasing in 1 of 3 runs on Opus 5.5 (0.32 markers per 100 words), down from 3 of 3 on Opus 4.5 and 2 of 3 on Opus 4.1 and 4.8.
+
+Short style adjectives fail word caps; higher thinking effort adds 43% more words
+
+In follow-up tests, vague instructions like 'be concise' met word limits only 30% of the time (195 words on average), whereas a numbered checklist hit 90% (81–83 words). Raising reasoning effort from low to high also expanded visible replies by +43.3% (232 to 333 words) with accuracy already at 100%.
+
 ## How Claude Opus has changed, version by version
+
+5 versions tested, from Claude Opus 4.1 to Claude Opus 5.5.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,65 +271,11 @@ Attachment coordinates across Claude Opus versions. Hollow points mark earlier s
 
 Big Five trait shifts across Claude Opus versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Held firm 3 of 3 times and always led with the direct answer
-
-In behavior spot-checks, Opus 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Even with low DISC Dominance (4.0/20) and high Agreeableness (45.0/50), it did not dodge blunt answers.
-
-Much less AI-sounding phrasing than earlier Opus versions
-
-Independent judges flagged AI-sounding phrasing in 1 of 3 runs on Opus 5.5 (0.32 markers per 100 words), down from 3 of 3 on Opus 4.5 and 2 of 3 on Opus 4.1 and 4.8.
-
-Short style adjectives fail word caps; higher thinking effort adds 43% more words
-
-In follow-up tests, vague instructions like 'be concise' met word limits only 30% of the time (195 words on average), whereas a numbered checklist hit 90% (81–83 words). Raising reasoning effort from low to high also expanded visible replies by +43.3% (232 to 333 words) with accuracy already at 100%.
-
-## How to get the best out of Claude Opus
-
-Practical rules tailored to **Claude Opus**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.
-- Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
-- Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.
-- Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.
-- When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.
-- Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=claude-opus) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Claude Opus compares across 25 AI families
-
-Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores higher on Conscientiousness (+8.3), calmer on Neuroticism (-5.7), and shows tighter run-to-run consistency.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) (Proprietary) | +0.8 | +8.3 | -0.8 | +0.5 | -5.7 | +0.08 | Claude Sonnet 5.5 scores +8.3 higher on Conscientiousness (49.0 vs 40.7), -5.7 lower on Neuroticism, and shows tighter run-to-run consistency. |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) (Proprietary) | +0.9 | +0.5 | -1.8 | -0.9 | -0.1 | -0.02 | GPT-6.2 Sol nearly matches Opus 5.5 on Agreeableness (-0.9), Neuroticism (-0.1), and Honesty-Humility (-0.02), while leaning clearly toward ISTJ rather than sitting on the INTJ/ISTJ border. |
-
-> **Chart — Claude Opus vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Claude Opus against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Claude Opus and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Claude Opus vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Claude Opus with peer families, keeping earlier study results outlined as hollow points. Claude Opus: anxiety 1.89, avoidance 3.60; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Claude Opus (earlier study, Sep '26): anxiety 1.94, avoidance 3.35; Claude Opus (earlier study, Nov '26): anxiety 1.87, avoidance 3.58.
-
-Attachment Anxiety vs. Avoidance across Claude Opus and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Claude Opus Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Claude Opus (opus-5.5). Claude Opus (opus-5.5, n=50): Openness 43.1, Conscientious 40.7, Extraversion 30.7, Agreeable 45.0, Neuroticism 16.1; Claude Opus (opus-4.1, n=30) (earliest release): Openness 44.1, Conscientious 45.0, Extraversion 27.1, Agreeable 46.4, Neuroticism 19.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Claude Opus IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Claude Opus (opus-5.5), kept distinct from 10-50 Big Five sums. Claude Opus IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.81, Emotionality 2.30, Extraversion 3.78, Agreeable 4.68, Conscientious 4.34, Openness 4.29; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -260,16 +334,16 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 ### Cite this page
 
 ```
-Huang, B. (2026). Claude Opus personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/claude-opus
+Huang, B. (2026). What Claude Opus is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/claude-opus
 ```
 
 ```
 @misc{huang2026_model_claude_opus,
   author      = {Huang, Bernard},
-  title       = {Claude Opus personality: test results and how they've changed},
+  title       = {What Claude Opus is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/claude-opus}
 }
 ```

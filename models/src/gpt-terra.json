@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "GPT Terra Personality Results (2026) | AgentTune",
   "description": "GPT Terra test results (5.6 to 6.1): 94% clear INTJ, 4.92/5.00 Honesty-Humility, +10.3 Extraversion jump, calm 11.8 Neuroticism, and tuning tips.",
   "pill": "Model Personality Profile · OpenAI",
@@ -219,5 +218,14 @@
       "label": "ChatGPT personality settings guide",
       "href": "/guides/chatgpt-personality-settings"
     }
+  ],
+  "watch_value": "Polite, not blunt",
+  "watch": "With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly.",
+  "suits_value": "Warm, calm tone",
+  "suits": "People who want a warm, calm tone and set explicit challenge rules for reviews.",
+  "paste_rules": [
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

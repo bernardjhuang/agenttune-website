@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Llama Personality Test Results (3.1 to 4) | AgentTune",
   "description": "Llama test results (3.1 70B to 4 Maverick): 40% INTP with 60% border ties, 29.4/50 Neuroticism, 100% AI cadence in writing tests, and prompt tips.",
   "pill": "Model Personality Profile · Meta",
@@ -269,5 +268,14 @@
       "label": "Customize Llama instructions",
       "href": "/tools/custom-instructions-generator#model=llama&target=api"
     }
+  ],
+  "watch_value": "Sounds like an AI",
+  "watch": "Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.",
+  "suits_value": "Tight output rules",
+  "suits": "People who ban template intros and hype and specify exact structure and length.",
+  "paste_rules": [
+    "Do not open with template intros such as \"Here is\". Skip hype and em-dashes.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

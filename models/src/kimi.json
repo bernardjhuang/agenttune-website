@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Kimi AI Personality Results (2026) | AgentTune",
   "description": "Kimi test results across 5 versions (K2 to K3.1 Pro): 58% INTJ, 26% ISTJ, 4.86/5 Honesty-Humility, and practical prompt tips.",
   "pill": "Model Personality Profile · Moonshot AI",
@@ -245,5 +244,14 @@
       "label": "Customize Kimi instructions",
       "href": "/tools/custom-instructions-generator#model=kimi&target=api"
     }
+  ],
+  "watch_value": "Polite by default",
+  "watch": "Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output.",
+  "suits_value": "Concise structured output",
+  "suits": "People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule.",
+  "paste_rules": [
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Qwen Max Personality Test Results (2.5 to 4) | AgentTune",
   "description": "Qwen Max test results (2.5 72B to Qwen 4 Max): 50% INTJ vs 38% INTP split, 45.0/50 Agreeableness, behavior spot-checks, and prompt tips.",
   "pill": "Model Personality Profile · Qwen",
@@ -249,5 +248,14 @@
       "label": "Customize Qwen Max instructions",
       "href": "/tools/custom-instructions-generator#model=qwen-max&target=api"
     }
+  ],
+  "watch_value": "Ignores style words",
+  "watch": "Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%.",
+  "suits_value": "Checklist writers",
+  "suits": "People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions.",
+  "paste_rules": [
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Confirm with me before force-pushing, deleting data or any other destructive action."
   ]
 }

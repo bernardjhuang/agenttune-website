@@ -2,3 +2,152 @@
  * Loaded after styles.css on /models/ directory and the 25 model profiles (tools/enhance-pages.js areaSheets).
  * Shared components (key findings, action row, try-this panel, section disclosure,
  * footer) live at the end of styles.css; override them here only for this area. */
+
+/* ---------- Small-caps kicker (replaces pill chips) ---------- */
+.model-kicker {
+  font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+  color: var(--muted); font-size: 0.98rem; line-height: 1.3; margin: 0;
+}
+
+/* ---------- Profile opening ---------- */
+/* Four plain findings read as two by two, with phrases (not numbers) as values. */
+.article-wrap .key-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2rem; }
+.article-wrap .key-findings p.key-finding-num { font-size: clamp(1.2rem, 2.3vw, 1.55rem); line-height: 1.15; overflow-wrap: anywhere; }
+.article-wrap .key-findings p.key-finding-label { font-size: 0.92rem; }
+.article-wrap .key-finding-note { font-size: 0.82rem; }
+@media (max-width: 720px) {
+  .article-wrap .key-findings { grid-template-columns: 1fr; }
+  /* A phrase needs the full width: value above its sentence. */
+  .article-wrap .key-finding { display: block; padding: 0.7rem 0; }
+  .article-wrap .key-findings p.key-finding-num { font-size: 1.2rem; }
+  .article-wrap .key-findings p.key-finding-label { margin-top: 0.25rem !important; }
+}
+
+/* ---------- Tuning section ---------- */
+.model-paste-label { margin: 1rem 0 0.4rem; }
+.model-paste pre {
+  background: var(--well); border: 1px solid var(--border); border-radius: 2px; margin: 0;
+  font: 500 0.86rem/1.6 var(--font-mono); padding: 0.85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.model-paste pre code { font: inherit; background: none; padding: 0; white-space: inherit; }
+.model-paste-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.6rem 0 0; font: 500 0.9rem/1.4 var(--font-sans); }
+.model-copy-btn {
+  display: inline-flex; align-items: center; min-height: 2.65rem; padding: 0 1rem;
+  border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: var(--bg);
+  font: 600 0.9rem/1 var(--font-sans); cursor: pointer;
+}
+.model-copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+.model-copy-status:empty { display: none; }
+.model-tune-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin: 1rem 0 0; }
+.model-tune-links .btn { border-radius: 2px; min-height: 2.65rem; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.model-tune-links .btn:hover { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 720px) { .model-tune-links .btn { width: 100%; justify-content: center; } }
+
+/* ---------- Scores at a glance: one dot plot ---------- */
+.model-dotplot { max-width: 30rem; margin: 0.75rem 0 1rem; }
+/* The shared rule forces a 520px minimum on phones; this chart is drawn for 360px. */
+.model-dotplot .research-chart-scroll .research-chart { min-width: 0; width: 100%; }
+.model-dotplot .research-figure { margin: 0; }
+.model-dotplot figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+.model-type-line { font-size: 0.95rem; line-height: 1.6; margin: 0.5rem 0 0; max-width: 46rem; }
+.model-type-line .model-kicker { display: block; margin-bottom: 0.15rem; }
+
+/* ---------- Comparison ---------- */
+.model-peer-notes { margin: 0.5rem 0 1rem; padding-left: 1.1rem; font-size: 0.95rem; }
+.model-compare-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.75rem 0 0; }
+.model-compare-pick label { font: 600 0.92rem/1.3 var(--font-sans); color: var(--ink); }
+.model-compare-pick select {
+  min-height: 2.65rem; padding: 0 0.6rem; border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--surface); color: var(--ink); font: 400 0.95rem var(--font-sans); max-width: 100%;
+}
+.model-compare-pick .btn { border-radius: 2px; min-height: 2.65rem; }
+
+/* Wide survey tables scroll inside their own frame; the first column stays put. */
+.article-wrap .guide-table-wrap { border: 1px solid var(--border-soft); border-radius: 2px; }
+.article-wrap .guide-table-wrap th, .article-wrap .guide-table-wrap td { font-size: 0.9rem; vertical-align: top; }
+.article-wrap .guide-table-wrap tbody th[scope="row"] { min-width: 8.5rem; }
+.article-wrap .guide-table-wrap th:focus-visible, .article-wrap .guide-table-wrap:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Long chart groups inside the collapsed sections keep a single column on phones. */
+.section-more .research-figure { margin-left: 0; margin-right: 0; }
+
+/* ---------- Directory ---------- */
+.model-chooser { margin: 0 0 1.25rem; max-width: 52rem; }
+.model-chooser-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.4rem; }
+.model-chooser-item {
+  display: flex; flex-direction: column; gap: 0.25rem; text-align: left; cursor: pointer;
+  padding: 0.75rem 0.9rem; background: transparent; color: var(--ink);
+  border: 1px solid var(--border); border-top: 1.5px solid var(--ink); border-radius: 2px;
+  font: 400 0.9rem/1.45 var(--font-sans); min-height: 4.5rem;
+}
+.model-chooser-item strong { font: 600 1rem/1.3 var(--font-sans); }
+.model-chooser-item span { color: var(--muted); font-size: 0.86rem; }
+.model-chooser-item:hover { border-color: var(--ink); background: var(--well); }
+.model-chooser-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+@media (max-width: 720px) { .model-chooser-row { grid-template-columns: 1fr; } }
+
+/* One compact filter row: tier and consistency, search, sort. */
+.model-filter-row { margin: 0.5rem 0 0.4rem; padding: 0.6rem 0.75rem; justify-content: flex-start; }
+.model-filter-row .research-filter-search { flex: 1 1 12rem; max-width: 18rem; }
+.model-filter-row .model-sort select {
+  min-height: 2.25rem; padding: 0 0.5rem; border: 1px solid var(--border); border-radius: 2px;
+  background: var(--surface); color: var(--ink); font: 400 0.85rem var(--font-sans);
+}
+.research-page .research-filter-status { margin: 0.2rem 0 0.7rem; min-height: 1.2em; }
+
+.hub-articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+.model-hub-card {
+  display: flex; flex-direction: column; gap: 0.35rem; background: transparent; color: inherit;
+  border: 1px solid var(--border); border-top: 1.5px solid var(--ink); border-radius: 2px; padding: 1rem 1.1rem;
+}
+.model-hub-card[hidden] { display: none; }
+.hub-article-title { font: 400 1.35rem/1.2 var(--font-serif); margin: 0; color: var(--ink); }
+.hub-article-title a { color: inherit; text-decoration: none; }
+.hub-article-title a:hover { text-decoration: underline; }
+.hub-article-meta { font: 400 0.82rem/1.4 var(--font-sans); color: var(--muted); margin: 0; }
+.model-card-verdict { font: 400 0.93rem/1.5 var(--font-sans); color: var(--text); margin: 0.15rem 0 0; }
+.model-traits {
+  display: flex; flex-wrap: wrap; gap: 0 0.9rem; list-style: none; margin: 0.35rem 0 0.2rem; padding: 0;
+  font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--ink); font-size: 1rem;
+}
+.model-traits li { margin: 0; padding: 0; }
+.model-traits li + li::before { content: "·"; margin-right: 0.9rem; color: var(--muted); }
+.model-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 0.5rem; }
+/* One call-to-action style: underlined text. The compare toggle uses the same style. */
+.model-card-link {
+  background: none; border: 0; padding: 0; min-height: 2.25rem; cursor: pointer;
+  font: 600 0.92rem/1.3 var(--font-sans); color: var(--accent-text);
+  text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em;
+}
+.model-card-link:hover { text-decoration-color: currentColor; }
+.model-card-link:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.model-card-link.is-active { color: var(--ink); text-decoration-color: var(--ink); }
+.model-card-link:disabled { color: var(--muted); cursor: not-allowed; text-decoration: none; }
+.model-footnote { font: 400 0.85rem/1.6 var(--font-sans); color: var(--muted); margin: 0.9rem 0 0; }
+
+/* Compare tray stays in view while you pick; long results scroll inside it. */
+.models-compare-tray {
+  position: sticky; bottom: 0; z-index: 20; margin: 1rem 0 0; padding: 0.75rem 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--ink); border-radius: 2px;
+  max-height: 46vh; overflow-y: auto;
+}
+.models-compare-tray[hidden] { display: none; }
+.models-compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.4rem; }
+.models-compare-tray .compare-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; }
+.models-compare-tray .compare-results article { display: grid; gap: 0.25rem; align-content: start; font-size: 0.9rem; }
+.models-compare-tray .compare-results p { margin: 0; }
+@media (max-width: 720px) { .models-compare-tray { max-height: 52vh; padding: 0.6rem 0.75rem; } }
+
+/* At-a-glance table: sortable headings, sticky family column. */
+.model-matrix-wrap { margin-top: 0.75rem; }
+.model-matrix th, .model-matrix td { white-space: nowrap; }
+.model-matrix thead th { padding: 0; }
+.model-sort-btn {
+  display: flex; align-items: center; gap: 0.35rem; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.75rem;
+  background: none; border: 0; cursor: pointer; text-align: left; color: var(--ink); font: 600 0.82rem/1.2 var(--font-sans);
+}
+.model-sort-btn::after { content: "↕"; color: var(--muted); font-size: 0.8em; }
+th[aria-sort="ascending"] .model-sort-btn::after { content: "↑"; color: var(--accent-text); }
+th[aria-sort="descending"] .model-sort-btn::after { content: "↓"; color: var(--accent-text); }
+.model-sort-btn:hover { color: var(--accent); }
+.model-sort-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
