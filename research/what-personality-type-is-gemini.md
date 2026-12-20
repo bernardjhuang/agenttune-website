@@ -6,7 +6,7 @@ Research · Personality Atlas · Google
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** All three Google families clear statistical margins on MBTI—Gemini Pro & Neon tests as 78% INTJ (12% ties), Gemma 4 31B IT tests as 92% INTJ (4% ties), and Gemini Flash & Hydrogen tests as 64% ISTJ (20% ties). All three hold HEXACO Honesty-Humility between 4.71 and 4.90 on the 1.00–5.00 scale, yet Gemini Pro is the sole model family in all 25 tested to add unsolicited preachiness (1/3) in behavior checks.
+**Summary:** What personality type does Google Gemini test as across Pro, Flash, and Gemma?: 3 families, Agreeableness from 43.4 to 44.8 out of 50, and the steadiest answers from Gemini Flash & Hydrogen. Open a family profile for its tuning notes and the matching template.
 
 3 Families
 
@@ -23,6 +23,8 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 0.321
 
 Mean Answer Spread Lower = steadier across chats.
+
+[Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-gemini.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-gemini#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -73,6 +75,10 @@ Gemma 4 copies Gemini's INTJ profile except for a neutral Attachment clamp
 Gemma 4 31B IT reaches 92% clear INTJ, 48.2 Openness, 46.3 Conscientiousness, and Type 5 (6% ties)—nearly matching Gemini Pro—yet lands at 4.01/4.00 neutral-midpoint clamping on Attachment (vs. 1.07/3.76 on Gemini 4 Neon) and triggers 3/3 cliché AI cadence.
 
 ## Which Google model profiles and guides should I open next?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 Individual Google family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

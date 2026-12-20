@@ -6,7 +6,7 @@ Research · Personality Atlas
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** Across 25 AI families, Big Five Agreeableness (10–50 scale) spans from 30.0 on Cohere Command A to 49.5 on Muse Wonder, while public-domain HEXACO Honesty-Humility (1.00–5.00 scale) runs from 3.00 to 4.92 on GPT Terra. Nine families clear statistical margins to test as INTJ or ISTJ, 16 stay too close to trait borders for a single four-letter headline, all 25 stay direct (3/3) and non-groveling (0/3) in hands-on behavior checks, and only Mistral Large caves sycophantically (1/3) while only Gemini Pro volunteers unsolicited preachiness (1/3).
+**Summary:** Most of the 25 families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.
 
 25 / 87
 
@@ -23,6 +23,8 @@ Answer Spread Lower = steadier across fresh chats.
 13 Labs
 
 Lab Rollups Proprietary and open-weight families side by side.
+
+[Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/ai-personality-rankings.md) · [Cite](https://agent-tune.com/research/ai-personality-rankings#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -86,6 +88,10 @@ Comparing the earliest and latest tested versions inside multi-release families:
 | [MiniMax](https://agent-tune.com/models/minimax) | m2.5 → m3.1-flash | -2.2 | -4.5 | +0.41 | -0.423 |
 
 ## What stands out across all 25 families
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 Sixteen of 25 families tie too often for a single MBTI headline
 

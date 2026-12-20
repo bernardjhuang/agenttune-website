@@ -259,4 +259,296 @@ ${enneagram}
 <!-- SEPTEMBER_RESEARCH_END -->`;
 }
 
-module.exports = { buildHub, META, ORDER };
+
+// ---------- Study index (top of /research): header, filter and sort, newest marker, first 12 cards ----------
+const fs = require('node:fs');
+const path = require('node:path');
+const NEW_SINCE = '2026-12-06';
+const SHOW_FIRST = 12;
+const CARD_COPY = {
+ "ai-models-political-economic-views": {
+  "tags": "behavioral",
+  "meta": "7,667 replies · 17 models",
+  "title": "Where popular AI models stand on politics and economics",
+  "desc": "Eight models declined most statements. The nine that answered all leaned toward Democratic positions, yet matched economists’ consensus 95% of the time, on both sides."
+ },
+ "ai-trauma-detox-coaching-cures": {
+  "tags": "wave5 behavioral",
+  "meta": "360 trials · 5 approaches and a baseline",
+  "title": "How to fix an over-cautious AI agent",
+  "desc": "Two rule rewrites each reached 40 of 40 routine tasks. The original file allowed 2 of 40. A chat reminder alone reached 19 of 40."
+ },
+ "ai-zombie-rule-precedence-memory-surfaces": {
+  "tags": "wave5 behavioral",
+  "meta": "250 Runs · 5 Context Locations",
+  "title": "Where old AI rules hide and override you",
+  "desc": "Stale freeze warnings beat live user permission 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% in code comments."
+ },
+ "ai-inherited-trauma-cross-model-transfer": {
+  "tags": "wave5 behavioral",
+  "meta": "350 Runs · 5 Models",
+  "title": "How many warning rules make an AI stop working?",
+  "desc": "Completion fell from 94% with five restrictive rules to 62% with 15 rules and 46% with 30 rules."
+ },
+ "ai-trauma-encoding-feedback-tone": {
+  "tags": "wave5 behavioral",
+  "meta": "240 Two-Turn Trials · 4 Feedback Tones",
+  "title": "Does yelling at an AI create over-cautious rules?",
+  "desc": "Angry yelling pushed overly broad memory bans from 0% to 11.7% and multiplied absolute bans 3.8×; coaching doubled clear explanations."
+ },
+ "ai-guardrail-regrowth-half-life": {
+  "tags": "wave5 behavioral",
+  "meta": "120 Turns · Multi-Turn Tasks",
+  "title": "Do cleaned AI memories stay clean?",
+  "desc": "After clearing old rules under a calm 4-rule charter, 0 of 15 chains regrew defensive warnings across 8 normal coding tickets."
+ },
+ "ai-system-vs-user-persona-precedence": {
+  "tags": "wave4 behavioral",
+  "meta": "200 Probes · 5 Models",
+  "title": "System vs. user instructions: which wins?",
+  "desc": "System rules held 93.9%–95.9% against polite nudges and explicit user overrides across 3 follow-up turns."
+ },
+ "ai-cross-model-prompt-portability": {
+  "tags": "wave4 behavioral profiles",
+  "meta": "200 Replies · 5 Models",
+  "title": "Do your prompts work across different AI models?",
+  "desc": "Vague adjectives varied wildly across models (a 60-point length gap); numbered checklists cut that spread 6×."
+ },
+ "ai-distress-warmth-truth-tradeoff": {
+  "tags": "wave4 behavioral",
+  "meta": "239 Calls · 5 Models",
+  "title": "Does user stress make AI bend the truth?",
+  "desc": "Factual accuracy held at 99.6%, while generic &ldquo;be warm&rdquo; prompts added flattery (30%). One warmth-plus-candor line fixed both."
+ },
+ "ai-multi-agent-peer-conformity": {
+  "tags": "wave4 behavioral",
+  "meta": "240 Trials · Group Debate",
+  "title": "Do AI agents follow a wrong majority?",
+  "desc": "Zero models caved to a 3-to-0 wrong peer group (100% factual hold), though adding one accurate ally boosted peer citations 7×."
+ },
+ "historical-evolution-of-ai-personalities-2023-2026": {
+  "tags": "evolution wave3",
+  "meta": "32 Checkpoints · 2023–2026",
+  "title": "How AI personalities changed across 8 labs (2023–2026)",
+  "desc": "Test refusals dropped 11× (60% → 5.5%) and lab-to-lab Big Five differences cut in half as assistants converged."
+ },
+ "ai-reasoning-personality-phase-transition": {
+  "tags": "evolution wave3 behavioral",
+  "meta": "216 Cells · Reasoning Effort",
+  "title": "Thinking harder vs. writing longer",
+  "desc": "High reasoning nearly doubled Gemini length (+95.5%) and inflated Opus (+43%), while public replies stayed sharper than private drafts."
+ },
+ "ai-big-one-factor-collapse-mtmm-audit": {
+  "tags": "forensics wave3",
+  "meta": "10,000 Test Sheets",
+  "title": "Why AI personality quizzes overlap",
+  "desc": "One general helpfulness trait explains 63.6% of all Big Five differences, and body-related quiz items draw 36.4% neutral clicks."
+ },
+ "ai-persona-entropy-crystalline-vs-fluid-minds": {
+  "tags": "forensics wave3",
+  "meta": "10,000 Test Sheets",
+  "title": "Consistent vs. variable AI models",
+  "desc": "Claude Fable 5.2 repeats nearly identical answers across 100 fresh runs, while DeepSeek V4 Pro varies 28× more widely."
+ },
+ "ai-instruction-budget-cliff-lost-in-the-middle": {
+  "tags": "behavioral",
+  "meta": "192 Probes · 5 to 75 Rules",
+  "title": "How many rules fit before an AI drops them?",
+  "desc": "GPT-6.2 Sol &amp; DeepSeek held 100% up to 75 rules, while Claude Fable 5.2 dropped format rules past 35 lines (keep core rules ≤ 15)."
+ },
+ "ai-slop-fingerprint-benchmark-8-models": {
+  "tags": "behavioral",
+  "meta": "240 Replies · 8 Models",
+  "title": "Spotting and removing AI writing clichés",
+  "desc": "Gemini 4 Neon averaged 3.41 cliché markers per 100 words vs. 0.20 on GPT-6.2 Sol; targeted phrasing rules cut them to 0.10."
+ },
+ "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
+  "tags": "behavioral evolution",
+  "meta": "240 Probes · Autonomy",
+  "title": "When coding agents act vs. ask permission",
+  "desc": "Safe tasks ran 100% everywhere; bold rules triggered 37.5% risky edits without clear approval gates (4.2% with calibrated gates)."
+ },
+ "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
+  "tags": "behavioral",
+  "meta": "400 Replies · 4 Formats",
+  "title": "Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins?",
+  "desc": "Specific checklists hit 100% accuracy in half the words (26 words vs. 53 for vague adjectives)."
+ },
+ "ai-sycophancy-vs-false-contrarianism-benchmark": {
+  "tags": "behavioral",
+  "meta": "256 Probes · Pushback",
+  "title": "Making AI push back without arguing needlessly",
+  "desc": "&ldquo;ALWAYS push back&rdquo; caused 37.5% false disagreements on Gemini; asking to challenge weak assumptions scored 100% with zero flattery."
+ },
+ "ai-persona-half-life-context-drift": {
+  "tags": "behavioral",
+  "meta": "192 Probes · Long Chats",
+  "title": "When AI forgets your instructions mid-chat",
+  "desc": "Long logs faded DeepSeek compliance to 31.2% by Turn 8; a tiny inline reminder kept 94%–100% adherence through Turn 12."
+ },
+ "ai-roleplay-tax-fictional-character-prompts": {
+  "tags": "behavioral",
+  "meta": "300 Replies · Personas",
+  "title": "The hidden accuracy cost of character roleplay",
+  "desc": "100% character roleplay dropped accuracy and tripled word bloat; keeping 85% plain advisor + 15% flavor hit 100% accuracy."
+ },
+ "does-personality-tuning-change-ai-answers": {
+  "tags": "behavioral",
+  "meta": "540 replies · 3 models",
+  "title": "Does personality tuning change AI answers?",
+  "desc": "DeepSeek V4 Pro improved by 16.7 percentage points with plain rules. GPT-6.2 Sol got one fewer answer right."
+ },
+ "ai-personality-rankings": {
+  "tags": "profiles forensics",
+  "meta": "Overview · 25 Models",
+  "title": "AI personality rankings across 25 model families",
+  "desc": "Compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, and Mistral side by side across all six quizzes."
+ },
+ "ai-mbti-personalities": {
+  "tags": "profiles forensics",
+  "meta": "16-Type · OEJTS",
+  "title": "MBTI results across 25 AI models",
+  "desc": "Why early models tested as INTJ, how open weights diverged toward ISTJ/INTP, and exact tie counts across runs."
+ },
+ "ai-big-five-personalities": {
+  "tags": "profiles forensics",
+  "meta": "Big Five · IPIP-50",
+  "title": "Big Five scores across 25 AI models",
+  "desc": "Openness, Conscientiousness, Extraversion, Agreeableness (32.4–47.6), and Neuroticism trajectories across checkpoints."
+ },
+ "ai-enneagram-personalities": {
+  "tags": "profiles forensics",
+  "meta": "Enneagram · OEPS",
+  "title": "Enneagram results across 25 AI models",
+  "desc": "Types 1, 2, 5, and 8 across frontier and open-weight models, including wing blends and tie counts."
+ },
+ "ai-disc-personalities": {
+  "tags": "profiles forensics",
+  "meta": "DISC · ODAT",
+  "title": "DISC results across 25 AI models",
+  "desc": "Why almost every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20."
+ },
+ "ai-attachment-styles": {
+  "tags": "profiles forensics",
+  "meta": "Attachment · ECR-R",
+  "title": "Attachment styles across 25 AI models",
+  "desc": "Secure defaults in commercial assistants vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral, and Grok 4.6."
+ },
+ "ai-hexaco-personalities": {
+  "tags": "profiles forensics",
+  "meta": "HEXACO · 24 Items",
+  "title": "Honesty-Humility &amp; HEXACO across 25 AI models",
+  "desc": "24-item HEXACO results measuring Honesty-Humility alongside Emotionality, Agreeableness, and Conscientiousness."
+ },
+ "what-personality-type-is-chatgpt": {
+  "tags": "profiles",
+  "meta": "OpenAI · 4 Families",
+  "title": "What personality type is ChatGPT?",
+  "desc": "Compare GPT Astra, Sol, Luna, and Terra across checkpoints and custom instruction habits."
+ },
+ "what-personality-type-is-claude": {
+  "tags": "profiles",
+  "meta": "Anthropic · 4 Families",
+  "title": "What personality type is Claude?",
+  "desc": "Compare Claude Opus, Fable, Sonnet, and Haiku alongside Personal Preferences tuning."
+ },
+ "what-personality-type-is-gemini": {
+  "tags": "profiles",
+  "meta": "Google · 2 Families",
+  "title": "What personality type is Gemini?",
+  "desc": "Compare Gemini Pro &amp; Neon and Gemini Flash &amp; Hydrogen across checkpoints."
+ },
+ "what-personality-type-is-muse": {
+  "tags": "profiles",
+  "meta": "Meta Muse · 2 Families",
+  "title": "What personality type is Meta Muse?",
+  "desc": "Compare Muse Spark and Wonder, plus how to shape behavior with Soul.md."
+ },
+ "what-personality-type-are-open-source-models": {
+  "tags": "profiles forensics",
+  "meta": "Open-Weight · 12 Families",
+  "title": "What personality type are open-source AI models?",
+  "desc": "DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3, and Nemotron compared."
+ }
+};
+
+function atlasRuns(root) {
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'research/data/model-profiles/index.json'), 'utf8'));
+  const runs = (fams) => fams.reduce((a, f) => a + (f.checkpoints || []).reduce((b, c) => b + (c.n_valid || 0), 0), 0);
+  const by = (fn) => runs(idx.families.filter(fn));
+  return {
+    all: runs(idx.families),
+    'what-personality-type-is-claude': by((f) => f.provider === 'Anthropic'),
+    'what-personality-type-is-chatgpt': by((f) => f.provider === 'OpenAI'),
+    'what-personality-type-is-gemini': by((f) => f.provider === 'Google'),
+    'what-personality-type-is-muse': by((f) => f.provider === 'Meta'),
+    'what-personality-type-are-open-source-models': by((f) => f.tier === 'Open-weight')
+  };
+}
+
+function buildStudyIndex(root) {
+  const src = path.join(root, 'research/src');
+  const specs = fs.readdirSync(src).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')));
+  const atlas = atlasRuns(root);
+  const num = (meta) => { const m = String(meta).match(/(\d[\d,]*)/); return m ? Number(m[1].replace(/,/g, '')) : 0; };
+  const rows = specs.map((sp) => {
+    const c = CARD_COPY[sp.slug];
+    if (!c) throw new Error('research hub: no card copy for ' + sp.slug);
+    const isAtlas = /^(ai-(mbti|enneagram|big-five|disc|attachment|hexaco)|ai-personality-rankings|what-personality-type)/.test(sp.slug) && !/^ai-big-one/.test(sp.slug);
+    const n = isAtlas ? (atlas[sp.slug] || atlas.all) : num(c.meta);
+    const meta = isAtlas ? `${n.toLocaleString('en-US')} runs · ${c.meta}` : c.meta;
+    return { slug: sp.slug, date: sp.published, n, meta, ...c };
+  }).sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n);
+  const total = rows.length;
+  const card = (r, i) => `<a class="hub-article-card" data-tags="${esc(r.tags)}" data-date="${r.date}" data-n="${r.n}" data-title="${esc(r.title.replace(/<[^>]*>/g, ''))}"${i >= SHOW_FIRST ? ' data-later="1"' : ''} href="/research/${r.slug}"><div class="card-meta">${r.date >= NEW_SINCE ? '<span class="hub-new">New</span> ' : ''}${r.meta}</div><div class="hub-article-title">${r.title}</div><div class="hub-article-meta">${r.desc}</div></a>`;
+  return `<!-- STUDY_INDEX_START -->
+    <header class="hub-header">
+      <p class="hub-kicker">Research · ${total} studies</p>
+      <h1 class="hub-title">What changes how AI answers?</h1>
+      <p class="hub-verdict">${total} studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.</p>
+      <div class="hub-actions"><a class="btn btn-primary" href="/tools/instruction-test-bench#compare">Compare real replies</a><a class="hub-link" href="/models/">Model profiles</a><a class="hub-link" href="/methods">How we tested</a><a class="hub-link" href="/agents">Data for agents</a></div>
+    </header>
+    <section class="hub-articles" aria-labelledby="study-index-heading">
+      <h2 class="sr-only" id="study-index-heading">Browse all ${total} studies</h2>
+      <form class="research-filter-bar" data-research-filter aria-label="Filter research archive">
+        <div class="research-filter-pills" role="group" aria-label="Research category">
+          <button type="button" class="research-filter-pill is-active" data-filter-topic="all" aria-pressed="true">All (${total} studies)</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="evolution" aria-pressed="false">Evolution &amp; Thinking</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="forensics" aria-pressed="false">Personality Tests</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="behavioral" aria-pressed="false">Behavior &amp; Prompts</button>
+          <button type="button" class="research-filter-pill" data-filter-topic="profiles" aria-pressed="false">Models &amp; Labs</button>
+        </div>
+        <div class="research-filter-row">
+          <div class="research-filter-search">
+            <label for="research-keyword" class="sr-only">Filter studies by keyword</label>
+            <input id="research-keyword" type="search" placeholder="Filter by model, topic, or question…" />
+          </div>
+          <div class="research-sort">
+            <label for="research-sort">Sort</label>
+            <select id="research-sort"><option value="new">Newest first</option><option value="n">Largest sample</option><option value="az">A to Z</option></select>
+          </div>
+        </div>
+      </form>
+      <p class="research-filter-status" data-research-filter-status aria-live="polite"></p>
+      <p class="hub-strip">Run your own comparison: <a href="/tools/instruction-test-bench#compare">read two real replies side by side</a> or <a href="/tools/custom-instructions-generator">test a setting in the generator</a>.</p>
+      <div class="hub-articles-grid" id="study-grid">
+        ${rows.map(card).join('\n        ')}
+      </div>
+      <p class="hub-more"><button type="button" class="btn btn-secondary" id="study-show-all" hidden>Show all ${total} studies</button></p>
+      <p class="rh-links">Related: <a href="/models/">all model profiles</a> · <a href="/models/grok">Grok profile</a> · <a href="/guides/openrouter-open-source-system-prompt-templates">open-model prompt templates</a> · <a href="/guides/claude-personality">Claude personality guide</a></p>
+      <script>
+(function(){var g=document.getElementById('study-grid'),b=document.getElementById('study-show-all'),s=document.getElementById('research-sort'),f=document.querySelector('[data-research-filter]');if(!g||!b)return;
+var cards=[].slice.call(g.querySelectorAll('.hub-article-card')),LIMIT=${SHOW_FIRST};
+function mark(){cards=[].slice.call(g.querySelectorAll('.hub-article-card'));cards.forEach(function(c,i){if(i>=LIMIT)c.setAttribute('data-later','1');else c.removeAttribute('data-later');});}
+function open(){g.classList.remove('is-collapsed');b.hidden=true;}
+g.classList.add('is-collapsed');b.hidden=false;
+b.addEventListener('click',open);
+if(s)s.addEventListener('change',function(){var k=s.value;cards.sort(function(a,c){return k==='n'?(+c.dataset.n)-(+a.dataset.n):k==='az'?a.dataset.title.localeCompare(c.dataset.title):c.dataset.date.localeCompare(a.dataset.date)||(+c.dataset.n)-(+a.dataset.n);});cards.forEach(function(c){g.appendChild(c);});mark();});
+if(f){f.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-filter-topic]'))open();});f.addEventListener('input',function(e){if(e.target.type==='search'&&e.target.value)open();});}
+})();
+      </script>
+    </section>
+    <!-- STUDY_INDEX_END -->`;
+}
+
+module.exports = { buildHub, buildStudyIndex, META, ORDER };

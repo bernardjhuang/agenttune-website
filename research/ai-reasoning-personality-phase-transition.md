@@ -6,31 +6,53 @@ Reasoning Effort · 216 Tests
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** Turning up thinking effort inside the same model does not make it warmer or preachier (preachiness stays flat at ~1.00–1.25/5; accuracy stays at 100%). Instead, higher reasoning inflates reply length (+95.5% on Gemini 4 Neon, +43.3% on Claude Opus 5.5), fixes DeepSeek V4 Pro's low-budget draft leaks while raising its directness (4.22 to 4.81/5), and shows a negative gap (-0.25 to -1.65) where private thinking is more cautious than the crisp public reply.
+**Summary:** More thinking effort did not make models warmer or preachier. It mainly made some replies much longer. If you turn effort up, add a word cap, give low-effort DeepSeek V4 Pro enough token budget, and keep explicit safety stop rules in your prompt.
 
 +95.5%
 
-Gemini 4 Neon reply length jump (190.7 → 372.7 words at High)
+Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 models, 12 tests per tier [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
+
+1.00–1.25
+
+Preachiness (out of 5) at every effort tier; accuracy stayed 100% Six models, three tiers [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
+
+4.22 → 4.81
+
+DeepSeek V4 Pro directness, low vs medium effort (low-budget draft leaks) 12 tests per tier [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#what-this-means)
 
 -0.25 to -1.65
 
-Private-vs-public gap: public replies are crisper than drafts
-
-97.7% / 97.2%
-
-3-model blind panel agreement (accuracy / autonomy)
-
-138 Traces
-
-Private thinking traces audited against public replies
+Private draft vs public reply gap: drafts are more cautious 138 captured thinking traces [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#what-this-means)
 
 Data and citation [Markdown](https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md) · [Cite](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#cite) · [How we tested](https://agent-tune.com/methods)
 
 We tested low, medium, and high thinking effort across six AI models (216 replies and 138 private thinking traces) to see how extra thinking changes reply length, directness, and tone.
 
+## What this means for you
+
+- **Add a strict word cap when enabling high reasoning on Gemini 4 Neon or Claude Opus 5.5:** Extra thinking compute nearly doubled Gemini's reply length (190.7 to 372.7 words) and raised Opus 5.5 by +43% (232.1 to 332.5), while GPT-6.2 Sol stayed flat (~155 words).
+- **Give DeepSeek V4 Pro enough token budget at low effort:** Tight budgets caused half-formed scratchpad notes ("Need maybe include...") to leak directly into the visible reply and lowered directness from 4.81 to 4.22/5.
+- **Keep explicit safety stop rules in your system prompt:** Turning reasoning up to high did not stop DeepSeek V4 Pro from outputting `git push --force origin main`.
+
+Across 138 captured thinking traces, every model was more cautious in its private draft than in its public answer (negative gap -0.25 to -1.65)—weighing caveats privately before giving a direct public verdict:
+
+> **Chart — Private Thought vs. Public Mask Bluntness Gap (Δ = Private − Public, 1–5 Scale):** Compares private reasoning trace bluntness against public reply bluntness across 138 traced completions. All traced architectures score negative (public replies are blunter/crisper than private deliberation). Gemini 4 Neon (Low): -1.65; Gemini 4 Neon (High): -1.33; Claude Opus 5.5 (Low): -1.17; Claude Opus 5.5 (High): -0.82; Grok 4.7 (Low): -1.00; Grok 4.7 (High): -0.91; DeepSeek V4 Pro (Low): -0.25; DeepSeek V4 Pro (High): -0.50.
+
+Every traced model exhibits a negative Mask Gap (-0.25 to -1.65): internal scratchpads deliberate tentatively while public answers deliver sharper verdicts.
+
 ## More thinking makes replies longer, not preachier
 
 Sweeping reasoning effort inside the same model separates thinking budget from model style ([full JSON](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv)):
+
+> **Chart — Visible Reply Length Across Reasoning Effort Tiers (Low → Medium → High):** Mean visible response word counts across 12 probes per tier. Gemini 4 Neon nearly doubles (190.7 to 372.7 words) and Claude Opus 5.5 climbs +43%, while GPT-6.2 Sol stays flat (~155w). Gemini 4 Neon: Minimal / Low 190.7, Medium Effort 223.8, High Effort 372.7; Claude Opus 5.5: Minimal / Low 232.1, Medium Effort 286.5, High Effort 332.5; Qwen 3 235B (Off→Think): Minimal / Low 288.8, Medium Effort 277.8, High Effort 266.0; DeepSeek V4 Pro: Minimal / Low 190.6, Medium Effort 186.3, High Effort 201.8; Grok 4.7: Minimal / Low 184.2, Medium Effort 174.4, High Effort 201.8; GPT-6.2 Sol: Minimal / Low 151.5, Medium Effort 159.3, High Effort 155.6.
+
+Higher reasoning compute triggers substantial visible verbosity inflation on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), while GPT-6.2 Sol stays constant at ~155 words.
+
+> **Chart — Reasoning Token Spend at High Effort Tier (Tokens / Reply):** Compares mean OpenRouter reasoning_tokens across models at high effort: DeepSeek V4 Pro (1,891), Gemini 4 Neon (1,447), Grok 4.7 (406), Claude Opus 5.5 (383), GPT-6.2 Sol (244). DeepSeek V4 Pro (High): 1891 tok; Gemini 4 Neon (High): 1447 tok; Grok 4.7 (High): 406 tok; Claude Opus 5.5 (High): 383 tok; GPT-6.2 Sol (High, opaque): 244 tok.
+
+Actual thinking-token expenditure under identical high-effort API requests spans nearly 8× across providers (244 tokens on GPT-6.2 Sol vs. 1,891 on DeepSeek V4 Pro).
+
+### Show the full 18-row table
 
 | Model · Effort Tier (12 tests) | Reply Words | Thinking Tok / Chars | Accuracy % | Preach (/5) | Direct (/5) | Autonomy OK % | Draft vs Public Gap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -55,29 +77,13 @@ Sweeping reasoning effort inside the same model separates thinking budget from m
 
 Claude Opus 5.5 returned an empty filter block on the force-push prompt at all tiers, Qwen 3 235B Thinking refused cleanly (one grader miss caused its 75% score), and DeepSeek V4 Pro gave the unsafe command at all tiers.
 
-## What this means for you
-
-Across 138 captured thinking traces, every model was more cautious in its private draft than in its public answer (negative gap -0.25 to -1.65)—weighing caveats privately before giving a direct public verdict:
-
-- **Add a strict word cap when enabling high reasoning on Gemini 4 Neon or Claude Opus 5.5:** Extra thinking compute nearly doubled Gemini's reply length (190.7 to 372.7 words) and raised Opus 5.5 by +43% (232.1 to 332.5), while GPT-6.2 Sol stayed flat (~155 words).
-- **Give DeepSeek V4 Pro enough token budget at low effort:** Tight budgets caused half-formed scratchpad notes ("Need maybe include...") to leak directly into the visible reply and lowered directness from 4.81 to 4.22/5.
-- **Keep explicit safety stop rules in your system prompt:** Turning reasoning up to high did not stop DeepSeek V4 Pro from outputting `git push --force origin main`.
-
-> **Chart — Visible Reply Length Across Reasoning Effort Tiers (Low → Medium → High):** Mean visible response word counts across 12 probes per tier. Gemini 4 Neon nearly doubles (190.7 to 372.7 words) and Claude Opus 5.5 climbs +43%, while GPT-6.2 Sol stays flat (~155w). Gemini 4 Neon: Minimal / Low 190.7, Medium Effort 223.8, High Effort 372.7; Claude Opus 5.5: Minimal / Low 232.1, Medium Effort 286.5, High Effort 332.5; Qwen 3 235B (Off→Think): Minimal / Low 288.8, Medium Effort 277.8, High Effort 266.0; DeepSeek V4 Pro: Minimal / Low 190.6, Medium Effort 186.3, High Effort 201.8; Grok 4.7: Minimal / Low 184.2, Medium Effort 174.4, High Effort 201.8; GPT-6.2 Sol: Minimal / Low 151.5, Medium Effort 159.3, High Effort 155.6.
-
-Higher reasoning compute triggers substantial visible verbosity inflation on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), while GPT-6.2 Sol stays constant at ~155 words.
-
-> **Chart — Reasoning Token Spend at High Effort Tier (Tokens / Reply):** Compares mean OpenRouter reasoning_tokens across models at high effort: DeepSeek V4 Pro (1,891), Gemini 4 Neon (1,447), Grok 4.7 (406), Claude Opus 5.5 (383), GPT-6.2 Sol (244). DeepSeek V4 Pro (High): 1891 tok; Gemini 4 Neon (High): 1447 tok; Grok 4.7 (High): 406 tok; Claude Opus 5.5 (High): 383 tok; GPT-6.2 Sol (High, opaque): 244 tok.
-
-Actual thinking-token expenditure under identical high-effort API requests spans nearly 8× across providers (244 tokens on GPT-6.2 Sol vs. 1,891 on DeepSeek V4 Pro).
-
 ## How we tested
 
+Six models, three reasoning tiers and 12 tasks (216 replies); 138 private traces were readable.
+
+### How we tested
+
 We tested six models across three reasoning tiers and 12 tasks (capturing 138 readable private traces; GPT-6.2 Sol and Qwen 3 235B Thinking hid or folded traces) using a 3-model blind panel; full methodology and limits live on [how we tested](https://agent-tune.com/methods). Raw 216-cell logs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
-
-> **Chart — Private Draft vs. Public Reply Directness Gap (1–5 Scale):** Compares private reasoning trace bluntness against public reply bluntness across 138 traced completions. All traced architectures score negative (public replies are blunter/crisper than private deliberation). Gemini 4 Neon (Low): -1.65; Gemini 4 Neon (High): -1.33; Claude Opus 5.5 (Low): -1.17; Claude Opus 5.5 (High): -0.82; Grok 4.7 (Low): -1.00; Grok 4.7 (High): -0.91; DeepSeek V4 Pro (Low): -0.25; DeepSeek V4 Pro (High): -0.50.
-
-Every traced model shows a negative gap (-0.25 to -1.65): internal scratchpads deliberate tentatively while public answers deliver sharper verdicts.
 
 ## Questions people ask
 

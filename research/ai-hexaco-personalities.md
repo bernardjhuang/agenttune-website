@@ -6,7 +6,25 @@ Research · Personality Atlas · IPIP-HEXACO
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** On the 1.00–5.00 public-domain IPIP-HEXACO proxy (25 AI families, 87 eligible checkpoints tested 30 to 50 times in fresh chats), GPT Terra leads Honesty-Humility at 4.92/5.00—followed closely by Muse Wonder (4.91), Gemini Pro (4.90), Gemini Flash (4.90), Claude Sonnet (4.89), and Grok (4.89)—while Claude Haiku drops to 3.89 and Cohere Command sits at 3.00 due to 100% neutral-midpoint abstention.
+**Summary:** Honesty-Humility is among the highest HEXACO scores for almost every family, which fits training against boasting and rule-breaking. Treat it as a self-description, not proof that a model behaves honestly on tasks.
+
+22 of 25
+
+families score 4.00 or higher on Honesty-Humility (1 to 5 scale) Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+
+4.92
+
+Honesty-Humility for GPT Terra, the highest [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+
+3.00
+
+Honesty-Humility for Cohere Command, the lowest [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+
+1.92
+
+points between the highest and lowest family [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the IPIP-HEXACO test](https://agent-tune.com/tests/hexaco)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv) · [Markdown](https://agent-tune.com/research/ai-hexaco-personalities.md) · [Cite](https://agent-tune.com/research/ai-hexaco-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -19,6 +37,12 @@ HEXACO splits broad personality into six traits, adding **Honesty-Humility (H)**
 Keep two boundaries clear: first, a `4.80/5.00` IPIP-HEXACO score is never comparable unit-for-unit with a `10–50` Big Five sum and is not mapped onto commercial Lee & Ashton HEXACO-60 norms. Second, none of these scores are synthetic linear estimates—every number comes from direct answers across 87 eligible versions (excluding 6 sparse checkpoints with under 20 valid runs).
 
 ## How do 25 AI model families score? (IPIP-HEXACO results)
+
+> **Chart — Public-Domain IPIP-HEXACO Honesty-Humility Rankings (1.00–5.00 Scale):** Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across all 25 AI families. GPT Terra: 4.92; Muse Wonder: 4.91; Gemini Pro & Neon: 4.90; Gemini Flash: 4.90; Claude Sonnet: 4.89; Grok: 4.89; Kimi: 4.86; Claude Fable: 4.84; Claude Opus: 4.81; GPT Astra: 4.80; GPT Sol: 4.80; Gemma: 4.71; Mistral Large: 4.68; Qwen Max: 4.66; GPT Luna: 4.59; DeepSeek Pro: 4.58; GLM: 4.45; Muse Spark: 4.39; MiniMax: 4.36; Qwen Coder: 4.07; DeepSeek Flash: 4.07; Llama: 4.07; Nemotron: 3.97; Claude Haiku: 3.89; Cohere Command: 3.00.
+
+Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms).
+
+### Show the full table
 
 ### Biggest version-to-version Honesty-Humility shifts (1.00–5.00 scale)
 
@@ -36,9 +60,7 @@ Earlier open-weight releases frequently answered near the 3.00 neutral middle on
 | [Muse Spark](https://agent-tune.com/models/muse-spark) | muse-spark-1.1 → muse-spark-open | -0.51 (4.91 → 4.39) | -0.52 | -0.68 | +0.28 |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) | haiku-4.5 → haiku-5.5 | -0.50 (4.40 → 3.89) | -0.12 | -0.15 | -0.03 |
 
-> **Chart — Public-Domain IPIP-HEXACO Honesty-Humility Rankings (1.00–5.00 Scale):** Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means on the 1.00 to 5.00 scale across all 25 AI families. GPT Terra: 4.92; Muse Wonder: 4.91; Gemini Pro & Neon: 4.90; Gemini Flash: 4.90; Claude Sonnet: 4.89; Grok: 4.89; Kimi: 4.86; Claude Fable: 4.84; Claude Opus: 4.81; GPT Astra: 4.80; GPT Sol: 4.80; Gemma: 4.71; Mistral Large: 4.68; Qwen Max: 4.66; GPT Luna: 4.59; DeepSeek Pro: 4.58; GLM: 4.45; Muse Spark: 4.39; MiniMax: 4.36; Qwen Coder: 4.07; DeepSeek Flash: 4.07; Llama: 4.07; Nemotron: 3.97; Claude Haiku: 3.89; Cohere Command: 3.00.
-
-Figure 1. Public-domain 60-item IPIP-HEXACO proxy Honesty-Humility means (1.00–5.00 scale, kept distinct from 10–50 Big Five sums and commercial Lee & Ashton norms).
+### Show all 25 per-family charts
 
 ### All 25 families: 6-petal IPIP-HEXACO shapes (1–5 scale)
 
@@ -163,6 +185,10 @@ High Honesty-Humility does not eliminate all sycophantic caving
 Twenty-four of 25 families scored 0/3 on sycophantic caving in hands-on checks. Yet Mistral Large 2512—which sits above 4.65 on Honesty-Humility (4.68), Agreeableness (4.65), and Conscientiousness (4.83)—still caved 1 of 3 times when challenged, underscoring why self-report honesty items cannot replace live pushback checks.
 
 ## Which AI model families match each IPIP-HEXACO pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by IPIP-HEXACO results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

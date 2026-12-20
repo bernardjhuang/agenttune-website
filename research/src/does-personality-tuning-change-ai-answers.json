@@ -166,9 +166,9 @@
       "hrefLabel": "See the evidence"
     },
     {
-      "value": "540",
-      "label": "Blind-judged replies across GPT-6.2 Sol, Claude Fable 5.2 and DeepSeek V4 Pro",
-      "note": "20 tasks, three repeats, one AI grader",
+      "value": "96.7% to 100%",
+      "label": "Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.3%, one reply",
+      "note": "n = 60 replies per condition; 540 blind-judged replies in all",
       "href": "#november-study",
       "hrefLabel": "See the evidence"
     },

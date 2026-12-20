@@ -6,7 +6,7 @@ Research · Personality Atlas · Open-Weight Cohort
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).
+**Summary:** What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Cohere Command. Open a family profile for its tuning notes and the matching template.
 
 12 Families
 
@@ -24,6 +24,8 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 
 Mean Answer Spread Lower = steadier across chats.
 
+[Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-are-open-source-models.md) · [Cite](https://agent-tune.com/research/what-personality-type-are-open-source-models#cite) · [How we tested](https://agent-tune.com/methods)
 
 Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.
@@ -39,6 +41,8 @@ In an earlier 2026 snapshot, open-weight models already defied the proprietary I
 > **Chart — Open-Weight Cohort (12 Families): Big Five Agreeableness (10–50 Scale):** IPIP-50 Agreeableness means across all 12 open-weight families. Mistral Large: 47.8; Qwen Max: 45.0; Kimi: 44.7; GLM: 44.2; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Nemotron: 37.5; DeepSeek Pro: 35.3; Cohere Command: 30.0.
 
 Figure 1. Ranked Big Five Agreeableness across all 12 open-weight families.
+
+### Show all 12 per-family charts
 
 5-petal Big Five shapes across all 12 open-weight families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 
@@ -109,6 +113,10 @@ AI cadence clichés remain common across open-weight chat defaults
 No open-weight family achieves 0/3 AI cadence on our behavior checks: Qwen 4 Max, DeepSeek V4.1 Flash, and MiniMax M3.1 Flash hold clichés to 1/3, seven families score 2/3, and Gemma 4 31B IT, Llama 4 Maverick, and Cohere Command A hit 3/3.
 
 ## Which Open-Weight Cohort (12 Families) model profiles and guides should I open next?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 Individual Open-Weight Cohort (12 Families) family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

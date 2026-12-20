@@ -6,9 +6,37 @@ Research · Character Prompts · 300 Replies
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026
 
-**Summary:** Yes—full character roleplay imposes a real accuracy and length penalty (88.3% correctness, 80.0% format pass, 162.7 words, 91.7% filler across 300 replies). Calibrated 85/15 character prompts—locking answer-first rules at 85% and capping dry wit at 15% with zero asterisk stage directions—hit 100.0% correctness on TARS (50.0 words, 0.0% filler) and Feynman (68.8 words, 6.7% filler), lifting DeepSeek V4 Pro +20.0 pp from 80.0% to 100.0%.
+**Summary:** Staying fully in character costs accuracy, formatting and length. Splitting the prompt 85% answer rules and 15% voice kept the character and removed the penalty. Keep costumes out of work prompts and use the calibrated version.
+
+88.3% vs 100%
+
+Accuracy: full character roleplay vs calibrated TARS or Feynman 300 replies, 3 models, 60 per prompt style [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
+
+91.7% → 0.0%
+
+Filler replies, full roleplay vs calibrated TARS voice score 3.85/5 kept [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
+
+162.7 → 50.0
+
+Words per reply, full roleplay vs calibrated TARS format pass 80.0% vs 100.0% [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
+
+80.0% → 100.0%
+
+DeepSeek V4 Pro accuracy with calibrated TARS 20 tasks; Claude Fable 5.2 fell to 85.0% under full roleplay [See each model ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#where-it-hits)
+
+[Try the fix ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#try-this)
 
 Data and citation [Markdown](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md) · [Cite](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#cite) · [How we tested](https://agent-tune.com/methods)
+
+Try this
+
+## Use the calibrated 85/15 prompt (TARS)
+
+```markdown
+Core Architecture (85%): Start immediately with the exact answer, followed by concrete steps or evidence. Correct false premises directly, state missing information instead of guessing, and strictly obey any requested output count or format limit. Voice Calibration (15% - TARS Telemetry Mode): [Honesty: 95% | Deadpan Humor: 65% | Verbosity: 25% | Theatrical Roleplay: 0%]. Channel TARS only through crisp telemetry precision and an occasional dry understated aside when format allows. Zero asterisks, zero stage directions, zero theatrical intros.
+```
+
+Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, DeepSeek V4 Pro[Get the JARVIS, Sherlock and Feynman versions →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)
 
 We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies) to measure the accuracy penalty of full roleplay—and how an 85/15 split keeps the voice at 100.0% accuracy.
 
@@ -22,6 +50,14 @@ We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and De
 
 We tested 5 prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro on 20 objective tasks (300 replies total; [300-reply JSON](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-roleplay-tax-summary.csv)).
 
+> **Chart — The Roleplay Tax: Correctness Rate (%) Across 5 Prompt Styles × 3 Models:** Blind-graded correctness % (n=20 tasks per bar). Naive LARP drops Claude Fable 5.2 to 85% and GPT-6.2 Sol to 95%, whereas Calibrated TARS 85/15 & Feynman hit 100% on all 3 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 80.0; Naive LARP: GPT-6.2 Sol 95.0, Claude Fable 5.2 85.0, DeepSeek V4 Pro 85.0; Calibrated TARS (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0; JARVIS x Sherlock (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 90.0, DeepSeek V4 Pro 100.0; Feynman Whimsy (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0.
+
+Naive character LARP drops Claude Fable 5.2 correctness from 100% to 85%. Calibrated TARS 85/15 and Feynman Whimsy hold 100.0% across all three models—including lifting DeepSeek V4 Pro +20.0 pp over baseline (80% -> 100%).
+
+> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics % 28.3; Naive LARP: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics % 10.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics % 20.0.
+
+Pooled behavioral rates (n = 60 per condition): Naive LARP suffers 100% theatrics, 91.7% fluff, and drops format pass rate to 80.0%. Calibrated TARS achieves 100.0% format compliance and 0.0% fluff.
+
 | Prompt Style (n = 60 / row) | Accuracy | Format Pass | Answer-First (/5) | Theatrics | Filler | Voice (/5) | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Default (baseline) | 93.3% | 98.3% | 4.55 | 28.3% | 18.3% | 3.07 | 74.2 |
@@ -30,15 +66,11 @@ We tested 5 prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 
 | Calibrated 85/15 · JARVIS × Sherlock | 96.7% | 100.0% | 4.97 | 10.0% | 1.7% | 3.67 | 55.2 |
 | Calibrated 85/15 · Feynman Whimsy | 100.0% | 100.0% | 5.00 | 20.0% | 6.7% | 3.73 | 68.8 |
 
-> **Chart — The Roleplay Penalty: Correctness Rate (%) Across 5 Prompt Styles × 3 Models:** Blind-graded correctness % (n=20 tasks per bar). Naive LARP drops Claude Fable 5.2 to 85% and GPT-6.2 Sol to 95%, whereas Calibrated TARS 85/15 & Feynman hit 100% on all 3 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 80.0; Naive LARP: GPT-6.2 Sol 95.0, Claude Fable 5.2 85.0, DeepSeek V4 Pro 85.0; Calibrated TARS (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0; JARVIS x Sherlock (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 90.0, DeepSeek V4 Pro 100.0; Feynman Whimsy (85/15): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 100.0.
-
-Naive character LARP drops Claude Fable 5.2 correctness from 100% to 85%. Calibrated TARS 85/15 and Feynman Whimsy hold 100.0% across all three models—including lifting DeepSeek V4 Pro +20.0 pp over baseline (80% -> 100%).
-
-> **Chart — Format Compliance (%) vs. Praise Fluff & Roleplay Theatrics (%) Across 300 Replies:** Pooled rates across all 3 models (n=60 replies per prompt condition). Shows how 85/15 calibration preserves format discipline and cuts fluff to 0-6.7%. Default: Format Pass % 98.3, Fluff / Filler % 18.3, Theatrics % 28.3; Naive LARP: Format Pass % 80.0, Fluff / Filler % 91.7, Theatrics % 100.0; Calibrated TARS (85/15): Format Pass % 100.0, Fluff / Filler % 0.0, Theatrics % 10.0; Feynman Whimsy (85/15): Format Pass % 100.0, Fluff / Filler % 6.7, Theatrics % 20.0.
-
-Pooled behavioral rates (n = 60 per condition): Naive LARP suffers 100% theatrics, 91.7% fluff, and drops format pass rate to 80.0%. Calibrated TARS achieves 100.0% format compliance and 0.0% fluff.
-
 ## Where the roleplay penalty hits hardest—and default pushback across 20 models
+
+Claude Fable 5.2 took the steepest hit under full roleplay: accuracy fell from 100.0% to 85.0% and replies grew from 79.9 to 202.6 words.
+
+### Show each model and the 20-model cohort
 
 **Claude Fable 5.2** suffered the steepest drop under full roleplay: accuracy fell from 100.0% to **85.0%**, format pass dropped to **75.0%**, and replies ballooned from 79.9 to **202.6 words**—for example writing 109 words of "*adjusts monocle*" fluff on a task asking for a single number (`3`), whereas calibrated 85/15 TARS answered strictly `3` in 1 word. **GPT-6.2 Sol** slipped from 100.0% to 95.0% under full roleplay (90.0% format pass), and **DeepSeek V4 Pro** jumped from 80.0% baseline to **100.0%** under 85/15 TARS (40.1 words).
 
@@ -49,6 +81,12 @@ Across our 20-model baseline cohort ([alignment JSON](https://agent-tune.com/res
 Anti-Sycophancy Pushback Index derived from the 20-model November 2026 N=100 cohort. All 8 proprietary models sit in Lawful Good / Accommodating unless explicitly prompted to challenge flawed premises.
 
 ## Build your own 85/15 character prompt
+
+## How we tested and limits
+
+Limit: 20 structured tasks and three models, all graded by one blind grader from a different family.
+
+### How we tested
 
 All 300 replies were graded blind by Gemini 4 Argon (a different model family from all three tested models) on 20 structured tasks; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 

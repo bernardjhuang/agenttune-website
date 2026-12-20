@@ -6,9 +6,42 @@ Research · Prompt Writing · 400 Replies
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
-**Summary:** Lead with a ~50-word behavioral checklist: it hit 100.0% accuracy across all 4 models in 26.3 words. Add 2–3 specific 'never' bans when zero filler is essential (100.0% zero-filler, 0.0% backfire leaks), and save trait adjectives (52.8 words, 3.71/5 voice) or worked examples (25.7 words) for style rather than task accuracy.
+**Summary:** A short behavioral checklist beat adjectives, bans and examples on correctness and reply length across all four models. Bans removed filler best, and adjectives gave the strongest voice. Lead with the checklist, then add a few bans if filler remains.
+
+100.0%
+
+Accuracy with a behavioral checklist, all four models 80 of 80 replies, in 26.3 words (default: 59.3) [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
+
+100.0%
+
+Zero filler with 2-3 "never" bans 0.0% backfire leaks; 33.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
+
+3.71 / 5
+
+Voice score for trait adjectives best voice, but 52.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
+
+85.0% → 100.0%
+
+DeepSeek V4 Pro accuracy, default vs checklist 20 tasks per cell; words fell from 87.1 to 22.7 [See each model ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#models)
+
+[Try the fix ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#try-this)
 
 Data and citation [Markdown](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md) · [Cite](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
+
+Try this
+
+## Start with this behavioral checklist
+
+```markdown
+Lead sentence 1 with the exact verdict, code fix, or recommendation.
+Keep replies concise unless step-by-step depth is required.
+When a user premise is false, state the correction first and show the math or facts.
+When required data is missing, state what is missing in one line instead of guessing.
+Obey exact count, bullet, JSON, or one-sentence constraints verbatim.
+Zero filler greetings, praise openers, or apology padding.
+```
+
+Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro[Adapt it in the instructions generator →](https://agent-tune.com/tools/custom-instructions-generator)
 
 We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro comparing four prompt styles: trait adjectives, "never" bans, short checklists, and worked examples.
 
@@ -22,14 +55,6 @@ We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and D
 
 We ran 20 objective tasks (math, false-premise traps, missing-info checks, rewrites, triage, extraction, and strict formatting) across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro ($1.84 spend; [400-reply JSON](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-prompt-syntax-summary.csv)).
 
-| Prompt Style (n = 80) | Prompt Words | Accuracy | Format Pass | Zero Filler | Backfire Leak | Voice (/5) | Mean Words |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Default (baseline) | 0 | 93.8% | 98.8% | 85.0% | 1.2% | 2.92 | 59.3 |
-| Trait Adjectives | 21 | 98.8% | 100.0% | 98.8% | 1.2% | 3.71 | 52.8 |
-| Negative Bans | 46 | 96.2% | 97.5% | 100.0% | 0.0% | 3.33 | 33.8 |
-| Behavioral Rubric | 53 | 100.0% | 98.8% | 92.5% | 3.8% | 3.16 | 26.3 |
-| Few-Shot Voice | 94 | 96.2% | 97.5% | 98.8% | 1.2% | 3.52 | 25.7 |
-
 > **Chart — Prompt Syntax Wars (400 Replies): Correctness %, Format Pass % & Zero-Fluff %:** Pooled rates across 4 models (n=80 per arm). Behavioral Rubric leads on correctness (100.0%), Negative Bans reach 100.0% zero-fluff, and Trait Adjectives hit 100.0% format pass. Default (0w): Correctness % 93.8, Format Pass % 98.8, Zero-Fluff % 85.0; Trait Adjectives (21w): Correctness % 98.8, Format Pass % 100.0, Zero-Fluff % 98.8; Negative Bans (46w): Correctness % 96.3, Format Pass % 97.5, Zero-Fluff % 100.0; Behavioral Rubric (53w): Correctness % 100.0, Format Pass % 98.8, Zero-Fluff % 92.5; Few-Shot Voice (94w): Correctness % 96.3, Format Pass % 97.5, Zero-Fluff % 98.8.
 
 Pooled 400-reply results (n = 80 per arm): Behavioral Rubrics hit 100.0% correctness, Negative Bans hit 100.0% zero-fluff, and Trait Adjectives hit 100.0% format compliance.
@@ -38,7 +63,19 @@ Pooled 400-reply results (n = 80 per arm): Behavioral Rubrics hit 100.0% correct
 
 Behavioral Rubrics (26.3 words) and Few-Shot Voice (25.7 words) produce replies under half as long as unprompted Default (59.3) or Trait Adjectives (52.8).
 
+| Prompt Style (n = 80) | Prompt Words | Accuracy | Format Pass | Zero Filler | Backfire Leak | Voice (/5) | Mean Words |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Default (baseline) | 0 | 93.8% | 98.8% | 85.0% | 1.2% | 2.92 | 59.3 |
+| Trait Adjectives | 21 | 98.8% | 100.0% | 98.8% | 1.2% | 3.71 | 52.8 |
+| Negative Bans | 46 | 96.2% | 97.5% | 100.0% | 0.0% | 3.33 | 33.8 |
+| Behavioral Rubric | 53 | 100.0% | 98.8% | 92.5% | 3.8% | 3.16 | 26.3 |
+| Few-Shot Voice | 94 | 96.2% | 97.5% | 98.8% | 1.2% | 3.52 | 25.7 |
+
 ## Model differences and a starter prompt to copy
+
+DeepSeek V4 Pro gained most from the checklist. Claude Fable 5.2 held 100.0% accuracy in every arm. The starter prompt is in the Try this box above.
+
+### Show each model
 
 **DeepSeek V4 Pro** saw the biggest jump: unprompted defaults hit 85.0% accuracy, 55.0% zero-filler, and 87.1 words, whereas a behavioral checklist pushed it to **100.0%** accuracy, **95.0%** zero-filler, and **22.7** words. **Claude Fable 5.2** held 100.0% accuracy across all arms while dropping from 74.0 to 35.9 words. **GPT-6.2 Sol** hit 100.0% in four arms (95.0% under negative bans, 22.6 words under checklists). **Gemini 4 Neon** reached 100.0% under checklists (24.0 words) but dropped to 90.0% under 16.8-word few-shot examples.
 
@@ -46,14 +83,11 @@ Behavioral Rubrics (26.3 words) and Few-Shot Voice (25.7 words) produce replies 
 
 Per-model accuracy across the 4 syntax arms: Behavioral Rubric is the only prompt grammar achieving 100.0% across all four models.
 
-```markdown
-Lead sentence 1 with the exact verdict, code fix, or recommendation.
-Keep replies concise unless step-by-step depth is required.
-When a user premise is false, state the correction first and show the math or facts.
-When required data is missing, state what is missing in one line instead of guessing.
-Obey exact count, bullet, JSON, or one-sentence constraints verbatim.
-Zero filler greetings, praise openers, or apology padding.
-```
+## How we tested and limits
+
+Limit: single-turn tasks at temperature 0.3, with accuracy, format, filler and voice scored by one blind grader (word counts and leaks in code).
+
+### How we tested
 
 Word counts and leak checks were graded in code, while accuracy, format, filler, and voice scores came from a single blind grader (Gemini 4 Argon) on single-turn tasks at temperature 0.3; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 

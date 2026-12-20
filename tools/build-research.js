@@ -57,6 +57,8 @@ const hub=require('./research-hub').buildHub(summary,protocols);
 const hp=path.join(ROOT,'research.html');let h=fs.readFileSync(hp,'utf8');
 if(h.includes('<!-- SEPTEMBER_RESEARCH_START -->'))h=h.replace(/<!-- SEPTEMBER_RESEARCH_START -->[\s\S]*?<!-- SEPTEMBER_RESEARCH_END -->/,()=>hub);
 else h=h.replace('    <section id="methodology"',hub+'\n    <section id="methodology"');
+const idx = require('./research-hub').buildStudyIndex(ROOT);
+h = h.replace(/<!-- STUDY_INDEX_START -->[\s\S]*?<!-- STUDY_INDEX_END -->/, () => idx);
 const legacy = require('./research-legacy').buildLegacy();
 for (const [key, markup] of Object.entries(legacy)) {
   const marker = 'MAY_' + key.toUpperCase();

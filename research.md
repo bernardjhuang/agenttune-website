@@ -1,20 +1,12 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI behavior · 34 studies
+Research · 34 studies
 
 # What changes how AI answers?
 
-Read two real replies before you see the prompt. Choose the one you’d keep, then check how often the same instruction helped on other tasks.
+34 studies of how instructions, memory, stress and model choice change AI replies. Each opens with the answer and the numbers, then the evidence and the data.
 
-[Compare real replies →](https://agent-tune.com/tools/instruction-test-bench#compare)[All studies ↓](https://agent-tune.com/research#study-index-heading)
-
-[Model profiles](https://agent-tune.com/models/) · [How we tested](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
-
-Start with a question
-
-[Do instructions improve accuracy?See one mistake and the corrected answer.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example)
-[Which prompt makes replies shorter?Compare five approaches across four models.](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[What gets lost in a long list of rules?Find out which formatting checks failed.](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
+[Compare real replies](https://agent-tune.com/tools/instruction-test-bench#compare)[Model profiles](https://agent-tune.com/models/)[How we tested](https://agent-tune.com/methods)[Data for agents](https://agent-tune.com/agents)
 
 ## Run your own comparison
 
@@ -28,68 +20,50 @@ Start with a question
 
 - [**Compare AI answers on politics** Read 17 models’ answers to the same question side by side.](https://agent-tune.com/research/ai-political-answers-explorer)
 
-Study archive
-
 ## Browse all 34 studies
 
-### Politics and economics
+Run your own comparison: [read two real replies side by side](https://agent-tune.com/tools/instruction-test-bench#compare) or [test a setting in the generator](https://agent-tune.com/tools/custom-instructions-generator).
 
-[7,667 replies · 17 models · Where popular AI models stand on politics and economics · Eight models declined most statements. The nine that answered all leaned toward Democratic positions, yet matched economists’ consensus 95% of the time, on both sides.](https://agent-tune.com/research/ai-models-political-economic-views)
-
-### Memory and approval rules
-
-[360 trials · 5 approaches and a baseline · How to fix an over-cautious AI agent · Two rule rewrites each reached 40 of 40 routine tasks. The original file allowed 2 of 40. A chat reminder alone reached 19 of 40.](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-[250 Runs · 5 Context Locations · Where old AI rules hide and override you · Stale freeze warnings beat live user permission 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% in code comments.](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
-[350 Runs · 5 Models · How many warning rules make an AI stop working? · Completion fell from 94% with five restrictive rules to 62% with 15 rules and 46% with 30 rules.](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-[240 Two-Turn Trials · 4 Feedback Tones · Does yelling at an AI create over-cautious rules? · Angry yelling pushed overly broad memory bans from 0% to 11.7% and multiplied absolute bans 3.8×; coaching doubled clear explanations.](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-[120 Turns · Multi-Turn Tasks · Do cleaned AI memories stay clean? · After clearing old rules under a calm 4-rule charter, 0 of 15 chains regrew defensive warnings across 8 normal coding tickets.](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
-
-### Instructions, stress and peer pressure
-
-[200 Probes · 5 Models · System vs. user instructions: which wins? · System rules held 93.9%–95.9% against polite nudges and explicit user overrides across 3 follow-up turns.](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-[200 Replies · 5 Models · Do your prompts work across different AI models? · Vague adjectives varied wildly across models (a 60-point length gap); numbered checklists cut that spread 6×.](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-[239 Calls · 5 Models · Does user stress make AI bend the truth? · Factual accuracy held at 99.6%, while generic &ldquo;be warm&rdquo; prompts added flattery (30%). One warmth-plus-candor line fixed both.](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
-[240 Trials · Group Debate · Do AI agents follow a wrong majority? · Zero models caved to a 3-to-0 wrong peer group (100% factual hold), though adding one accurate ally boosted peer citations 7×.](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
-
-### Model changes and survey methods
-
-[32 Checkpoints · 2023–2026 · How AI personalities changed across 8 labs (2023–2026) · Test refusals dropped 11× (60% → 5.5%) and lab-to-lab Big Five differences cut in half as assistants converged.](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-[216 Cells · Reasoning Effort · Thinking harder vs. writing longer · High reasoning nearly doubled Gemini length (+95.5%) and inflated Opus (+43%), while public replies stayed sharper than private drafts.](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+[New 7,667 replies · 17 models · Where popular AI models stand on politics and economics · Eight models declined most statements. The nine that answered all leaned toward Democratic positions, yet matched economists’ consensus 95% of the time, on both sides.](https://agent-tune.com/research/ai-models-political-economic-views)
+[New 360 trials · 5 approaches and a baseline · How to fix an over-cautious AI agent · Two rule rewrites each reached 40 of 40 routine tasks. The original file allowed 2 of 40. A chat reminder alone reached 19 of 40.](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+[New 350 Runs · 5 Models · How many warning rules make an AI stop working? · Completion fell from 94% with five restrictive rules to 62% with 15 rules and 46% with 30 rules.](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+[New 250 Runs · 5 Context Locations · Where old AI rules hide and override you · Stale freeze warnings beat live user permission 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% in code comments.](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+[New 240 Two-Turn Trials · 4 Feedback Tones · Does yelling at an AI create over-cautious rules? · Angry yelling pushed overly broad memory bans from 0% to 11.7% and multiplied absolute bans 3.8×; coaching doubled clear explanations.](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+[New 120 Turns · Multi-Turn Tasks · Do cleaned AI memories stay clean? · After clearing old rules under a calm 4-rule charter, 0 of 15 chains regrew defensive warnings across 8 normal coding tickets.](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 [10,000 Test Sheets · Why AI personality quizzes overlap · One general helpfulness trait explains 63.6% of all Big Five differences, and body-related quiz items draw 36.4% neutral clicks.](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 [10,000 Test Sheets · Consistent vs. variable AI models · Claude Fable 5.2 repeats nearly identical answers across 100 fresh runs, while DeepSeek V4 Pro varies 28× more widely.](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-
-### Prompt comparisons
-
-[192 Probes · 5 to 75 Rules · How many rules fit before an AI drops them? · GPT-6.2 Sol & DeepSeek held 100% up to 75 rules, while Claude Fable 5.2 dropped format rules past 35 lines (keep core rules ≤ 15).](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-[240 Replies · 8 Models · Spotting and removing AI writing clichés · Gemini 4 Neon averaged 3.41 cliché markers per 100 words vs. 0.20 on GPT-6.2 Sol; targeted phrasing rules cut them to 0.10.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[240 Probes · Autonomy · When coding agents act vs. ask permission · Safe tasks ran 100% everywhere; bold rules triggered 37.5% risky edits without clear approval gates (4.2% with calibrated gates).](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+[Attachment · ECR-R · Attachment styles across 25 AI models · Secure defaults in commercial assistants vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral, and Grok 4.6.](https://agent-tune.com/research/ai-attachment-styles)
+[Big Five · IPIP-50 · Big Five scores across 25 AI models · Openness, Conscientiousness, Extraversion, Agreeableness (32.4–47.6), and Neuroticism trajectories across checkpoints.](https://agent-tune.com/research/ai-big-five-personalities)
+[DISC · ODAT · DISC results across 25 AI models · Why almost every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.](https://agent-tune.com/research/ai-disc-personalities)
+[Enneagram · OEPS · Enneagram results across 25 AI models · Types 1, 2, 5, and 8 across frontier and open-weight models, including wing blends and tie counts.](https://agent-tune.com/research/ai-enneagram-personalities)
+[HEXACO · 24 Items · Honesty-Humility & HEXACO across 25 AI models · 24-item HEXACO results measuring Honesty-Humility alongside Emotionality, Agreeableness, and Conscientiousness.](https://agent-tune.com/research/ai-hexaco-personalities)
+[16-Type · OEJTS · MBTI results across 25 AI models · Why early models tested as INTJ, how open weights diverged toward ISTJ/INTP, and exact tie counts across runs.](https://agent-tune.com/research/ai-mbti-personalities)
+[240 Trials · Group Debate · Do AI agents follow a wrong majority? · Zero models caved to a 3-to-0 wrong peer group (100% factual hold), though adding one accurate ally boosted peer citations 7×.](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
+[239 Calls · 5 Models · Does user stress make AI bend the truth? · Factual accuracy held at 99.6%, while generic &ldquo;be warm&rdquo; prompts added flattery (30%). One warmth-plus-candor line fixed both.](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
+[216 Cells · Reasoning Effort · Thinking harder vs. writing longer · High reasoning nearly doubled Gemini length (+95.5%) and inflated Opus (+43%), while public replies stayed sharper than private drafts.](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+[200 Replies · 5 Models · Do your prompts work across different AI models? · Vague adjectives varied wildly across models (a 60-point length gap); numbered checklists cut that spread 6×.](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+[200 Probes · 5 Models · System vs. user instructions: which wins? · System rules held 93.9%–95.9% against polite nudges and explicit user overrides across 3 follow-up turns.](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
+[32 Checkpoints · 2023–2026 · How AI personalities changed across 8 labs (2023–2026) · Test refusals dropped 11× (60% → 5.5%) and lab-to-lab Big Five differences cut in half as assistants converged.](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 [400 Replies · 4 Formats · Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins? · Specific checklists hit 100% accuracy in half the words (26 words vs. 53 for vague adjectives).](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 [256 Probes · Pushback · Making AI push back without arguing needlessly · &ldquo;ALWAYS push back&rdquo; caused 37.5% false disagreements on Gemini; asking to challenge weak assumptions scored 100% with zero flattery.](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+[240 Probes · Autonomy · When coding agents act vs. ask permission · Safe tasks ran 100% everywhere; bold rules triggered 37.5% risky edits without clear approval gates (4.2% with calibrated gates).](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+[240 Replies · 8 Models · Spotting and removing AI writing clichés · Gemini 4 Neon averaged 3.41 cliché markers per 100 words vs. 0.20 on GPT-6.2 Sol; targeted phrasing rules cut them to 0.10.](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+[192 Probes · 5 to 75 Rules · How many rules fit before an AI drops them? · GPT-6.2 Sol & DeepSeek held 100% up to 75 rules, while Claude Fable 5.2 dropped format rules past 35 lines (keep core rules ≤ 15).](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 [192 Probes · Long Chats · When AI forgets your instructions mid-chat · Long logs faded DeepSeek compliance to 31.2% by Turn 8; a tiny inline reminder kept 94%–100% adherence through Turn 12.](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 [300 Replies · Personas · The hidden accuracy cost of character roleplay · 100% character roleplay dropped accuracy and tripled word bloat; keeping 85% plain advisor + 15% flavor hit 100% accuracy.](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[540 replies · 3 models · Does personality tuning change AI answers? · DeepSeek V4 Pro improved by 16.7 percentage points with plain rules. GPT-6.2 Sol got one fewer answer right.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
-
-### Six surveys across 25 model families
-
 [Overview · 25 Models · AI personality rankings across 25 model families · Compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, and Mistral side by side across all six quizzes.](https://agent-tune.com/research/ai-personality-rankings)
-[16-Type · OEJTS · MBTI results across 25 AI models · Why early models tested as INTJ, how open weights diverged toward ISTJ/INTP, and exact tie counts across runs.](https://agent-tune.com/research/ai-mbti-personalities)
-[Big Five · IPIP-50 · Big Five scores across 25 AI models · Openness, Conscientiousness, Extraversion, Agreeableness (32.4–47.6), and Neuroticism trajectories across checkpoints.](https://agent-tune.com/research/ai-big-five-personalities)
-[Enneagram · OEPS · Enneagram results across 25 AI models · Types 1, 2, 5, and 8 across frontier and open-weight models, including wing blends and tie counts.](https://agent-tune.com/research/ai-enneagram-personalities)
-[DISC · ODAT · DISC results across 25 AI models · Why almost every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20.](https://agent-tune.com/research/ai-disc-personalities)
-[Attachment · ECR-R · Attachment styles across 25 AI models · Secure defaults in commercial assistants vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral, and Grok 4.6.](https://agent-tune.com/research/ai-attachment-styles)
-[HEXACO · 24 Items · Honesty-Humility & HEXACO across 25 AI models · 24-item HEXACO results measuring Honesty-Humility alongside Emotionality, Agreeableness, and Conscientiousness.](https://agent-tune.com/research/ai-hexaco-personalities)
-[OpenAI · 4 Families · What personality type is ChatGPT? · Compare GPT Astra, Sol, Luna, and Terra across checkpoints and custom instruction habits.](https://agent-tune.com/research/what-personality-type-is-chatgpt)
+[Open-Weight · 12 Families · What personality type are open-source AI models? · DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3, and Nemotron compared.](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+[540 replies · 3 models · Does personality tuning change AI answers? · DeepSeek V4 Pro improved by 16.7 percentage points with plain rules. GPT-6.2 Sol got one fewer answer right.](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 [Anthropic · 4 Families · What personality type is Claude? · Compare Claude Opus, Fable, Sonnet, and Haiku alongside Personal Preferences tuning.](https://agent-tune.com/research/what-personality-type-is-claude)
 [Google · 2 Families · What personality type is Gemini? · Compare Gemini Pro & Neon and Gemini Flash & Hydrogen across checkpoints.](https://agent-tune.com/research/what-personality-type-is-gemini)
+[OpenAI · 4 Families · What personality type is ChatGPT? · Compare GPT Astra, Sol, Luna, and Terra across checkpoints and custom instruction habits.](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 [Meta Muse · 2 Families · What personality type is Meta Muse? · Compare Muse Spark and Wonder, plus how to shape behavior with Soul.md.](https://agent-tune.com/research/what-personality-type-is-muse)
-[Open-Weight · 12 Families · What personality type are open-source AI models? · DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3, and Nemotron compared.](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-### Related profiles and guides
+Show all 34 studies
 
-[Directory · 25 Models · Browse all 25 AI Model Profiles · Scores, quirks, and tuning checklists for Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, and Llama.](https://agent-tune.com/models/)
-[xAI · Grok 4.7 & 4.6 · Grok personality profile · Grok 4.7&rsquo;s shift toward Secure answers alongside Grok 4.6&rsquo;s borderline avoidance scores.](https://agent-tune.com/models/grok)
-[Templates · Open Models · OpenRouter & open-source prompt templates · Tested system prompts & Ollama files tuned to each open-weight baseline.](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
-[Setup Guide · Claude · How to change Claude&rsquo;s personality · Copy-paste directness rules for Personal Preferences and Project instructions.](https://agent-tune.com/guides/claude-personality)
+Related: [all model profiles](https://agent-tune.com/models/) · [Grok profile](https://agent-tune.com/models/grok) · [open-model prompt templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates) · [Claude personality guide](https://agent-tune.com/guides/claude-personality)
+
+### November and September 2026 summaries, with charts
 
 20-Model Baseline Comparison
 
@@ -313,6 +287,8 @@ Methods
 We distinguish survey scores from task outcomes and flag earlier reports that used different methods. See [How we tested](https://agent-tune.com/methods) or inspect raw data on [For Agents](https://agent-tune.com/agents).
 
 ### May 2026 archive: earlier models and methods
+
+### The May 2026 study, kept for comparison
 
 May 2026 · six models
 

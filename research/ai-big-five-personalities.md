@@ -6,7 +6,25 @@ Research · Personality Atlas · Big Five
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** On the 10–50 Big Five scale across 25 AI families (87 eligible checkpoints), Muse Wonder peaks in Openness (49.6) and Agreeableness (49.5), Gemini 4 Hydrogen leads Conscientiousness (50.0) while sharing the 10.0 Neuroticism floor with Gemini 4 Neon, and Mistral Large reaches the highest Extraversion (36.5). Excluding midpoint-locked Cohere Command (30.0 on all five traits), DeepSeek V4 Pro scores lowest on Agreeableness (35.3) and Extraversion (19.5), while Llama 4 Maverick scores highest on Neuroticism (29.4).
+**Summary:** Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.
+
+30.0 to 49.5
+
+range of Agreeableness across families (10 to 50 scale) Muse Wonder highest, Cohere Command lowest. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+19 of 25
+
+families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+30.0
+
+Neuroticism for Cohere Command, the highest Lowest: Gemini Pro & Neon at 10.0. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+Cohere Command
+
+gives the steadiest answers from chat to chat Lowest answer spread across fresh chats. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the Big Five test](https://agent-tune.com/tests/big-five)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [Markdown](https://agent-tune.com/research/ai-big-five-personalities.md) · [Cite](https://agent-tune.com/research/ai-big-five-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -39,6 +57,8 @@ Ranked Extraversion (Expressive vs. Reserved) means (10–50 raw sum scale, midp
 > **Chart — Big Five Neuroticism (Reactive vs. Calm) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Neuroticism (Reactive vs. Calm) means (10 to 50 sum scale) across all 25 AI families. Cohere Command: 30.0; Llama: 29.4; Claude Haiku: 25.5; DeepSeek Flash: 24.9; Muse Spark: 23.8; Qwen Coder: 23.8; MiniMax: 21.7; GPT Luna: 20.3; Muse Wonder: 20.0; DeepSeek Pro: 20.0; GLM: 19.3; Nemotron: 19.2; Gemma: 18.4; Qwen Max: 16.4; Claude Opus: 16.1; Mistral Large: 16.0; GPT Sol: 16.0; Grok: 14.7; Kimi: 13.6; Claude Fable: 12.0; GPT Terra: 11.8; GPT Astra: 11.0; Claude Sonnet: 10.4; Gemini Flash: 10.0; Gemini Pro & Neon: 10.0.
 
 Ranked Neuroticism (Reactive vs. Calm) means (10–50 raw sum scale, midpoint 30).
+
+### Show all 25 per-family charts
 
 ### All 25 families: 5-petal Big Five shapes
 
@@ -163,6 +183,10 @@ Multi-version swings reshape families by more than 10 points on single traits
 From Gemma 2 to Gemma 4, Openness rose +14.2, Conscientiousness +11.4, and Agreeableness +10.2 while Neuroticism fell -8.8. Kimi dropped -13.5 Neuroticism (k2 to k3.1-pro), Claude Sonnet dropped -9.4 Neuroticism while gaining +7.6 Conscientiousness (4.5 to 5.5), and Muse Spark swung the other way (-8.1 Conscientiousness, +8.3 Neuroticism).
 
 ## Which AI model families match each Big Five pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by Big Five results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

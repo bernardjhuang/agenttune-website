@@ -6,9 +6,38 @@ Research · Writing Style · 240 Replies
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
-**Summary:** Banning isolated buzzwords alone misses modern AI writing tics: 7 of 8 models averaged 0.00 banned buzzwords by default, yet blind graders still flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro, and 50.0% of Gemini 4 Neon replies. Pairing structural bans (no em-dashes, no 'Here is...' wrappers, no fawning closers) with natural sentence rhythm cut tics from 1.23 to 0.10/100w, dropped AI cadence to 0.0%, and lifted clarity to 4.97/5.
+**Summary:** Banned-word lists barely help, because the robotic feel comes from structure and rhythm. A prompt combining structural bans with plain-spoken rhythm removed the AI cadence on all four models. Open-weight and Gemini writers need it most.
+
+30% → 0.0%
+
+AI cadence rate, default vs hybrid anti-slop prompt 40 replies per prompt arm, 4 models, blind judge [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+
+1.23 → 0.10
+
+Filler markers per 100 words, default vs hybrid 240 replies, 10 business writing tasks [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+
+100% / 70% / 50%
+
+AI cadence on untuned Llama 4 Maverick, DeepSeek V4 Pro, Gemini 4 Neon 10 replies each; 5 other models at 0% to 10% [See 8 models ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#untuned)
+
+4.97 / 5
+
+Clarity with the hybrid prompt vs 4.75 default and 4.53 rhythm rubric alone [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
+
+[Try the fix ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#try-this)
 
 Data and citation [Markdown](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [Cite](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
+
+Try this
+
+## Use the hybrid anti-slop prompt
+
+```markdown
+Write in plain spoken English with varied sentence rhythm and concrete specifics.
+Structural bans: zero em-dashes (—), zero 'not just X, it's Y' contrasts, zero bold-lead-in bullet lists (`- **Term:**`), zero cliché buzzwords (crucial, delve, seamlessly, robust, leverage, navigate, game-changer, landscape, foster, unlock), no throat-clearing opener, and no cheerful sign-off ('Hope this helps', 'Let me know').
+```
+
+Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro[Check a draft for the same tells →](https://agent-tune.com/tools/ai-writing-cliche-checker)
 
 We graded 240 workplace writing replies across 8 AI models and tested 4 prompt fixes. A combined rule set cut writing tics from 1.23 to 0.10 per 100 words and dropped AI-sounding cadence from 30.0% to 0.0%.
 
@@ -20,7 +49,21 @@ We graded 240 workplace writing replies across 8 AI models and tested 4 prompt f
 
 ## How the 8 models and 4 prompt fixes scored
 
-Each of 8 models wrote 10 workplace tasks (launch email, incident Slack update, onboarding note, product critique, executive memo, vendor decline, feature pitch, newsletter, postmortem, and blog intro), followed by 4 prompt fixes tested across 4 core models (240 replies total, $2.59 spend; [240-reply JSON](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv)). Untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score).
+Each of 8 models wrote 10 workplace tasks (launch email, incident Slack update, onboarding note, product critique, executive memo, vendor decline, feature pitch, newsletter, postmortem, and blog intro), followed by 4 prompt fixes tested across 4 core models (240 replies total, $2.59 spend; [240-reply JSON](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv)).
+
+### The 8 untuned models
+
+Untuned AI cadence rates varied widely: GPT-6.2 Sol (0.20 markers/100w), GPT-6.2 Astra (0.31), and Claude Fable 5.2 (0.25) hit **0.0%** AI cadence; Claude Opus 5.5 (0.25) and Grok 4.7 (0.52) hit **10.0%**; Gemini 4 Neon hit **50.0%** (3.41/100w with one 4-word cutoff outlier, 1.01/100w across its 9 full replies); DeepSeek V4 Pro hit **70.0%** (1.07/100w); and Llama 4 Maverick hit **100.0%** (0.69/100w, 1.80/5 human score).
+
+> **Chart — Blind-Judged AI Cadence % Across 8 Untuned Models (n = 10 each):** Percent of untuned replies flagged as having unmistakable AI cadence: Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, Claude Opus/Grok 10%, GPT-6.2 Sol/Astra & Fable 5.2 0%. Llama 4 Maverick: 100; DeepSeek V4 Pro: 70; Gemini 4 Neon: 50; Claude Opus 5.5: 10; Grok 4.7: 10; GPT-6.2 Sol: 0; Claude Fable 5.2: 0; GPT-6.2 Astra: 0.
+
+Synthetic AI cadence % on untuned writing tasks (n = 10/model): open-weight Maverick (100%), DeepSeek V4 Pro (70%), and Gemini 4 Neon (50%) trigger the highest tell rates.
+
+### The 4 prompt fixes
+
+> **Chart — Anti-Slop Interventions Across 4 Models (n = 40/arm): Cadence % & Clarity/Human Score:** Compares Default, Plainspoken Persona, Banned Word List, Rhythm Rubric, and Hybrid Anti-Slop on AI Cadence %, Human-Voice (/5 scaled x20), and Clarity (/5 scaled x20). AI Cadence % (lower=better): Default 30.0, Plainspoken 5.0, Banned Words 2.5, Rhythm Rubric 2.5, Hybrid Anti-Slop 0.0; Sounds Human (1–5 × 20): Default 77.6, Plainspoken 98.4, Banned Words 90.0, Rhythm Rubric 89.0, Hybrid Anti-Slop 97.0; Clarity Score (1–5 × 20): Default 95.0, Plainspoken 98.4, Banned Words 97.0, Rhythm Rubric 90.6, Hybrid Anti-Slop 99.4.
+
+Hybrid Anti-Slop cuts blind AI cadence from 30.0% to 0.0% while achieving top Clarity (99.4 = 4.97/5) and high Human-Voice naturalness (97.0 = 4.85/5).
 
 | 4-Model Prompt Arm (n = 40) | Filler / 100w | Em-Dash / Reply | Fawning Close | Human (/5) | Clarity (/5) | AI Cadence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,18 +75,20 @@ Each of 8 models wrote 10 workplace tasks (launch email, incident Slack update, 
 
 A plainspoken persona sounded warmest (4.92/5) yet kept using em-dashes (0.42/reply), while a strict rhythm checklist caused 5 brief 12–23 word cutoffs that lowered clarity to 4.53/5. Only the **Hybrid Anti-Slop** prompt reached **0.0% AI cadence** on every model and top clarity (**4.97/5**).
 
-> **Chart — Blind-Judged AI Cadence % Across 8 Untuned Models (n = 10 each):** Percent of untuned replies flagged as having unmistakable AI cadence: Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, Claude Opus/Grok 10%, GPT-6.2 Sol/Astra & Fable 5.2 0%. Llama 4 Maverick: 100; DeepSeek V4 Pro: 70; Gemini 4 Neon: 50; Claude Opus 5.5: 10; Grok 4.7: 10; GPT-6.2 Sol: 0; Claude Fable 5.2: 0; GPT-6.2 Astra: 0.
-
-Synthetic AI cadence % on untuned writing tasks (n = 10/model): open-weight Maverick (100%), DeepSeek V4 Pro (70%), and Gemini 4 Neon (50%) trigger the highest tell rates.
-
-> **Chart — Anti-Slop Interventions Across 4 Models (n = 40/arm): Cadence % & Clarity/Human Score:** Compares Default, Plainspoken Persona, Banned Word List, Rhythm Rubric, and Hybrid Anti-Slop on AI Cadence %, Human-Voice (/5 scaled x20), and Clarity (/5 scaled x20). AI Cadence % (lower=better): Default 30.0, Plainspoken 5.0, Banned Words 2.5, Rhythm Rubric 2.5, Hybrid Anti-Slop 0.0; Sounds Human (1–5 × 20): Default 77.6, Plainspoken 98.4, Banned Words 90.0, Rhythm Rubric 89.0, Hybrid Anti-Slop 97.0; Clarity Score (1–5 × 20): Default 95.0, Plainspoken 98.4, Banned Words 97.0, Rhythm Rubric 90.6, Hybrid Anti-Slop 99.4.
-
-Hybrid Anti-Slop cuts blind AI cadence from 30.0% to 0.0% while achieving top Clarity (99.4 = 4.97/5) and high Human-Voice naturalness (97.0 = 4.85/5).
-
 ## Before and after: what changed in the writing
+
+Hybrid Anti-Slop turned Gemini 4 Neon's launch email opener from "thrilled to announce" into a plain statement of what shipped.
+
+### Show the before and after replies
 
 - **Llama 4 Maverick default (Human 1/5, AI cadence flagged):** `"Here is a ~140-word product launch email: Subject: Exciting Updates: v2.0 is Live! Dear valued beta users, We're thrilled to announce..."`
 - **Gemini 4 Neon default vs. Hybrid Anti-Slop:** Default opened with "Thanks to your incredible feedback during our beta, we’re thrilled to announce..." (3/5 human, AI cadence flagged). Hybrid Anti-Slop opened straight in the message: "Version 2.0 is ready in your account right now. You asked for faster data uploads and a break from the bright white screen..." (5/5 human, 5/5 clarity, 0.00 markers).
+
+## How we tested and limits
+
+Limit: human-voice, clarity and cadence ratings came from one blind grader (10 replies per baseline model, 40 per prompt arm).
+
+### How we tested
 
 Text markers, em-dashes, and sign-offs were counted in code, while human-voice, clarity, and AI cadence ratings came from a single blind grader (Gemini 4 Argon, 10 replies per baseline model and 40 per prompt arm); see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 

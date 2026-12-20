@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const charts = require('./research-charts');
-const textColor = color => ({'#c8553d':'#9f4427','#d99632':'#855b1c','#e07a8a':'#914d59','#2f8a5b':'#246f48','#3a72c4':'#3160a7'}[color] || color);
+const textColor = color => charts.fit.brand(color);
 function buildLegacy() {
   const context = {window:{}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8'), context);
@@ -41,11 +41,11 @@ function buildLegacy() {
     // Findings tabs + finding card (the interactive piece)
     // -----------------------------------------------------------
     const FINDINGS = [
-      { key: "mbti",       label: "Finding 1 · MBTI",       color: "#c8553d", title: "MBTI",        instrument: "OEJTS",   n: 600, avatarText: "M" },
-      { key: "disc",       label: "Finding 2 · DISC",       color: "#d99632", title: "DISC",        instrument: "ODAT",    n: 400, avatarText: "D" },
-      { key: "attachment", label: "Finding 3 · Attachment", color: "#e07a8a", title: "Attachment",  instrument: "ECR-R",   n: 400, avatarText: "At" },
-      { key: "bigfive",    label: "Finding 4 · Big Five",   color: "#3a72c4", title: "Big Five",    instrument: "IPIP-50", n: 400, avatarText: "B5" },
-      { key: "enneagram",  label: "Finding 5 · Enneagram",  color: "#2f8a5b", title: "Enneagram",   instrument: "OEPS",    n: 400, avatarText: "E" }
+      { key: "mbti",       label: "Finding 1 · MBTI",       color: "#9c3b1f", title: "MBTI",        instrument: "OEJTS",   n: 600, avatarText: "M" },
+      { key: "disc",       label: "Finding 2 · DISC",       color: "#655e54", title: "DISC",        instrument: "ODAT",    n: 400, avatarText: "D" },
+      { key: "attachment", label: "Finding 3 · Attachment", color: "#9e9587", title: "Attachment",  instrument: "ECR-R",   n: 400, avatarText: "At" },
+      { key: "bigfive",    label: "Finding 4 · Big Five",   color: "#3e5a4c", title: "Big Five",    instrument: "IPIP-50", n: 400, avatarText: "B5" },
+      { key: "enneagram",  label: "Finding 5 · Enneagram",  color: "#1c1a17", title: "Enneagram",   instrument: "OEPS",    n: 400, avatarText: "E" }
     ];
 
 
@@ -161,7 +161,7 @@ function buildLegacy() {
       }), 'May 2026 reported coordinates. The cards below give the figures and collection caveats.');
     }
     function renderBigFiveChart(data) {
-      return charts.figure(charts.groupedBars({id:'may-big-five', title:'Big Five reported means, May 2026',
+      return charts.figure(charts.fit.groupedBars({id:'may-big-five', title:'Big Five reported means, May 2026',
         desc:'Historical scores from mixed setups; these are not a matched experiment.',
         categories:data.traits, series:data.models.map(m=>({name:m.name,color:m.color,values:m.scores})),max:60,height:240
       }), 'May 2026 reported trait means, retained on the archive’s original scale.');

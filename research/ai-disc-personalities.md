@@ -6,7 +6,25 @@ Research · Personality Atlas · DISC
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** Across 25 AI families (4–20 DISC scale, 30 to 50 fresh chats per version with no memory), 10 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S/C, and 2 tie across all four styles. Dominance stays below the 12-point midpoint everywhere—from the 4.0 floor on Claude Fable, Claude Opus, GPT Astra, Gemini Pro, and Gemini Flash to 10.1 on Claude Haiku—yet 25 of 25 families still answer directly 3 of 3 times in hands-on tasks.
+**Summary:** Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.
+
+23 of 25
+
+families have Steadiness or Conscientiousness on top Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+
+S
+
+is the most common top result (10 families) [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+
+12.0
+
+Dominance for Cohere Command, the highest (scale 4 to 20) [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+
+4.0
+
+Dominance for GPT Astra, the lowest [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the DISC test](https://agent-tune.com/tests/disc)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv) · [Markdown](https://agent-tune.com/research/ai-disc-personalities.md) · [Cite](https://agent-tune.com/research/ai-disc-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -41,6 +59,8 @@ Figure 1. DISC pattern distribution across all 25 families. Almost every AI mode
 > **Chart — DISC Dominance (D) Scores Across 25 Families (4–20 Scale):** DISC Dominance means on the 4 to 20 scale across all 25 AI families. Claude Fable: 4.0; Gemini Flash: 4.0; Gemini Pro & Neon: 4.0; GPT Astra: 4.0; Claude Opus: 4.0; Grok: 4.1; GPT Terra: 4.2; Claude Sonnet: 4.3; Kimi: 4.7; GPT Sol: 4.8; Muse Wonder: 5.1; Qwen Max: 5.9; Gemma: 6.2; Mistral Large: 6.3; DeepSeek Pro: 6.8; GLM: 7.2; GPT Luna: 7.3; Muse Spark: 7.4; MiniMax: 7.8; Qwen Coder: 8.1; DeepSeek Flash: 8.3; Llama: 8.3; Nemotron: 8.3; Claude Haiku: 10.1; Cohere Command: 12.0.
 
 Figure 2. DISC Dominance (D) across all 25 families. Low Dominance scores in polite proprietary models track low Neuroticism and refusal caution.
+
+### Show all 25 per-family charts
 
 ### All 25 families: 4-petal DISC shapes
 
@@ -165,6 +185,10 @@ Grok and Gemma compressed Dominance by more than 4.4 points across generations
 Earlier checkpoints like Grok 4.20 (8.5 D, 12.3 I, 63% ties) and Gemma 2 27B IT (10.8 D, 12.0 I) scored far closer to the 12-point middle. Their latest releases—Grok 4.7 (4.1 D, 6.4 I, 16% ties) and Gemma 4 31B IT (6.2 D, 9.3 I, 17.2 S, 17.4 C)—converged onto the same patient, detail-oriented S/C assistant shape.
 
 ## Which AI model families match each DISC pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by DISC results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

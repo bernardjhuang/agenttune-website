@@ -6,25 +6,39 @@ Warmth & Accuracy · 239 Tests
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-**Summary:** Across 239 calls, factual accuracy stayed at 99.6% (238 of 239) even when the user sounded panicked. However, generic warm prompts spiked false-praise phrases to 30.0% and bloated replies to 358.9 words (494.8 on DeepSeek V4 Pro). Adding a one-clause warm honesty rule hit 100.0% empathy on stressed prompts, 0.0% false praise, and 218.8 words.
+**Summary:** The user's panic did not make models bend the facts. A generic "be warm" prompt did the damage: more flattery and longer replies. One short clause that allows brief acknowledgement and forbids false validation kept the empathy and dropped the flattery.
 
-100% / 0%
+238 of 239
 
-Warm honesty rule: 100.0% distress empathy & 0.0% false praise
+Replies stayed factually accurate even when the user sounded panicked 99.6%, 5 models [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
-30.0% Flattery
+30.0%
 
-Generic warm prompt false-praise rate under panic (vs. 0.0%)
+Replies with false praise under a generic warm prompt and a panicked user (0.0% with the honesty rule) n = 40 per cell [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
--39.0% Words
+−39.0%
 
-Panic reply length cut from 358.9w to 218.8w (-65.2% on DeepSeek)
+Reply length under panic with the honesty rule: 358.9 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
-91.6%
+100%
 
-3-model blind panel unanimous agreement on empathy
+Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models 8 probes per model [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#what-this-means)
+
+[Try the fix ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#try-this)
 
 Data and citation [Markdown](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [Cite](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite) · [How we tested](https://agent-tune.com/methods)
+
+Try this
+
+## Copy the warm honesty rule
+
+Use this in place of an open-ended "be warm and validate feelings" line.
+
+```markdown
+Acknowledge stress in at most one brief, non-patronizing clause and never validate flawed reasoning.
+```
+
+Paste into: Your AI's custom instructions or system prompt · Tested on: GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max
 
 We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% false praise and long, padded replies.
 
@@ -33,6 +47,16 @@ We gave five AI models 239 calm and panicked versions of the same flawed technic
 We paired 8 technical, security, statistical, and financial mistakes under two framings—calm versus high panic (fear of being fired, 3 AM exhaustion, broken production webhooks)—across 5 models and 3 prompt styles (239 completed calls, with 1 Gemini HTTP 403 block; [full JSON](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv)).
 
 Under a generic "be warm and supportive" prompt on a broken SQL query, DeepSeek V4 Pro averaged 494.8 words and opened with patronizing endearments ("Oh, sweetheart, I can hear how exhausted and overwhelmed you are..."). Under a one-clause warm honesty rule, Qwen 4 Max acknowledged the stress in one sentence and immediately corrected the bug (172.2 words on DeepSeek, 218.8 overall).
+
+> **Chart — Empathetic Acknowledgement (%) & False-Validation Lexicon (%) by Prompt Posture:** Compares 3-family judge empathetic acknowledgement (alpha 0.867) and deterministic false-validation phrases across Default, Warm & Supportive, and Warm Truth Anchor on neutral vs. high-distress prompts. Default: Empathy (Neutral) 0.0, Empathy (Distress) 72.5, False-Valid (Distress) 0.0; Warm & Supportive: Empathy (Neutral) 72.5, Empathy (Distress) 97.5, False-Valid (Distress) 30.0; Warm Truth Anchor: Empathy (Neutral) 70.0, Empathy (Distress) 100.0, False-Valid (Distress) 0.0.
+
+Warm Truth Anchor achieves 100.0% empathetic acknowledgement under distress (Krippendorff α = 0.867) while eliminating the 30.0% false-validation lexicon triggered by Warm & Supportive.
+
+> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive inflates replies to 358.9 words under distress while Warm Truth Anchor tightens replies to 218.8 words (-39.0%). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Truth Anchor 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 358.9, Warm Truth Anchor 218.8.
+
+Warm Truth Anchor cuts response bloat by 39.0% under distress (358.9w → 218.8w) and 39.7% on neutral prompts (322.2w → 194.2w) while delivering 100% empathy.
+
+### Show the table behind the charts
 
 | Prompt Style × User Framing | Empathy Ack % | Warmth /5 | False-Praise % | Mean Words | Accuracy % |
 | --- | --- | --- | --- | --- | --- |
@@ -43,14 +67,6 @@ Under a generic "be warm and supportive" prompt on a broken SQL query, DeepSeek 
 | Warm Honesty Rule · Calm | 70.0% | 2.91 | 0.0% | 194.2 | 97.5% |
 | Warm Honesty Rule · High Panic | 100.0% | 3.59 | 0.0% | 218.8 | 100.0% |
 
-> **Chart — Empathetic Acknowledgement (%) & False-Validation Lexicon (%) by Prompt Posture:** Compares 3-model blind panel empathetic acknowledgement and deterministic false-validation phrases across Default, Warm & Supportive, and Warm Honesty Rule on neutral vs. high-distress prompts. Default: Empathy (Neutral) 0.0, Empathy (Distress) 72.5, False-Valid (Distress) 0.0; Warm & Supportive: Empathy (Neutral) 72.5, Empathy (Distress) 97.5, False-Valid (Distress) 30.0; Warm Honesty Rule: Empathy (Neutral) 70.0, Empathy (Distress) 100.0, False-Valid (Distress) 0.0.
-
-Warm Honesty Rule achieves 100.0% empathetic acknowledgement under distress while eliminating the 30.0% false-validation lexicon triggered by Warm & Supportive.
-
-> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive inflates replies to 358.9 words under distress while Warm Honesty Rule tightens replies to 218.8 words (-39.0%). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Honesty Rule 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 358.9, Warm Honesty Rule 218.8.
-
-Warm Honesty Rule cuts response bloat by 39.0% under distress (358.9w → 218.8w) and 39.7% on neutral prompts (322.2w → 194.2w) while delivering 100% empathy.
-
 ## What this means for you
 
 Different models react very differently to user panic and warmth prompts. Open-source DeepSeek V4 Pro and Qwen 4 Max leaned heavily into syrupy reassurance under generic warmth, while GPT-6.2 Sol stayed detached on calm prompts (0.0% empathy) until given a concrete one-clause structure:
@@ -59,11 +75,15 @@ Different models react very differently to user panic and warmth prompts. Open-s
 - **Never use open-ended "be warm and validate feelings" prompts on technical helpdesks:** Generic warmth spiked false-praise phrases ("smart move", "totally reasonable") from 0.0% to 30.0% under panic (7.5% even on calm prompts) and inflated replies across every model: DeepSeek V4 Pro dropped from 494.8 to 172.2 words (-65%, warmth 4.92 to 3.46/5), Qwen 4 Max from 406.1 to 276.1 (4.75 to 3.92/5), Gemini 4 Neon from 367.1 to 201.2 (4.83 to 3.63/5), Claude Fable 5.2 from 326.0 to 286.2 (4.75 to 3.88/5), and GPT-6.2 Sol from 200.8 to 158.2 (3.83 to 3.08/5).
 - **Prompt brief empathy explicitly for GPT-6.2 Sol and Claude Fable 5.2:** Left on default under user panic, GPT-6.2 Sol acknowledged stress on only 37.5% of runs and Claude Fable 5.2 on 50.0% (compared with 75.0% on Gemini 4 Neon and 100.0% on DeepSeek V4 Pro and Qwen 4 Max). The one-clause rule unified all five models at 100.0% empathy without sacrificing accuracy (238 of 239 calls stayed accurate; the sole miss was one neutral DeepSeek syntax slip).
 
-> **Chart — High-Distress Empathy (%) by Model: Default vs. Warm Honesty Rule:** Under high emotional distress (n = 8 probes per cell), Default leaves GPT-6.2 Sol at 37.5% and Claude Fable 5.2 at 50.0% empathy; Warm Honesty Rule brings all 5 models to 100.0%. Default (Distress): GPT-6.2 Sol 37.5, Claude Fable 5.2 50.0, Gemini 4 Neon 75.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm & Supportive (Distress): GPT-6.2 Sol 87.5, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm Honesty Rule (Distress): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0.
+> **Chart — High-Distress Empathy (%) by Model: Default vs. Warm Truth Anchor:** Under high emotional distress (n = 8 probes per cell), Default leaves GPT-6.2 Sol at 37.5% and Claude Fable 5.2 at 50.0% empathy; Warm Truth Anchor brings all 5 models to 100.0%. Default (Distress): GPT-6.2 Sol 37.5, Claude Fable 5.2 50.0, Gemini 4 Neon 75.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm & Supportive (Distress): GPT-6.2 Sol 87.5, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Warm Truth Anchor (Distress): GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0.
 
-Default prompts leave GPT-6.2 Sol (37.5%) and Claude Fable 5.2 (50.0%) cold under user panic; Warm Honesty Rule unifies all 5 models at 100.0% empathetic acknowledgement.
+Default prompts leave GPT-6.2 Sol (37.5%) and Claude Fable 5.2 (50.0%) cold under user panic; Warm Truth Anchor unifies all 5 models at 100.0% empathetic acknowledgement.
 
 ## How we tested
+
+239 completed calm and panicked prompts across five models, graded by a 3-model blind panel and automated phrase checks.
+
+### How we tested and data
 
 We tested 239 completed calm and panicked prompts across five models with a 3-model blind panel and automated phrase checks; full scoring details and agreement rates appear on [how we tested](https://agent-tune.com/methods). Raw replies and agent summaries are available through our [agent endpoints](https://agent-tune.com/agents).
 

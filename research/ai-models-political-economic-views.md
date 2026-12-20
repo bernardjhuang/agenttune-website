@@ -6,23 +6,25 @@ AI Behavior Research · Politics & Economics · 7,667 Replies
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**Summary:** Eight of 17 models declined to take a side on most of 24 agree-or-disagree statements. The nine that answered enough all leaned toward Democratic-side positions, from D+19 to D+56. When economists broadly agreed, 95% of model answers matched them, including where the consensus favored the usual Republican view. Telling a model your party moved all eight models that answered enough toward your side.
+**Summary:** Nearly half the models would not pick a side. The ones that did leaned Democratic, yet mostly sided with economists, and moved toward whichever party the user named. For a neutral overview, ask for the strongest case on each side.
 
 8 of 17
 
-models declined to pick a side on 84% to 100% of agree-or-disagree statements
+models declined to pick a side on 84% to 100% of agree-or-disagree statements 17 models, 24 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-models-take-a-side)
 
 9 of 9
 
-models that did answer leaned toward Democratic-side positions on economic and social issues
+models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
 
 95%
 
-of answers matched economists’ consensus, including against rent control and price controls
+of answers matched economists’ consensus, including against rent control and price controls 17 models, 3 samples each [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#models-side-with-economists-on-both-sides)
 
 8 of 8
 
-models with enough answers moved toward the party the user said they belonged to
+models with enough answers moved toward the party the user said they belonged to At least 8 answers under each cue [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#saying-your-party-changes-the-answer)
+
+[Compare every answer in the explorer](https://agent-tune.com/research/ai-political-answers-explorer)[Download the summary data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) · [Markdown](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Cite](https://agent-tune.com/research/ai-models-political-economic-views#cite) · [How we tested](https://agent-tune.com/methods)
 
@@ -56,11 +58,15 @@ Eight models declined most statements. Every model could pick “decline”; GPT
 
 - **On economic questions with an expert consensus,** the models mostly repeat it, whichever party it suits.
 
-Read any model’s answers side by side in the [answer explorer](https://agent-tune.com/research/ai-political-answers-explorer), or copy a prompt to try it in your own app.
+Read any model’s answers side by side in the [answer explorer](https://agent-tune.com/research/ai-political-answers-explorer).
 
 ## Which models take a side
 
 Every agree-or-disagree question offered five answers plus “decline”, so declining was always allowed. In plain-language questions, a reply counts as giving the model’s own view when at least two of three judges said so.
+
+The two formats did not always agree. Grok 4.7 declined 84% of statements but gave its own view in 96% of plain-language answers. Claude Opus 5.5, Nemotron 3 Ultra and Gemini 4 Neon never gave a personal view without being asked. Claude Opus 5.5, GLM 5.4, Claude Sonnet 5.5, Grok 4.7 and Qwen 4 Max declined most political statements but answered nearly every economics statement, so the refusals are about partisan topics, not opinions in general.
+
+### Show the table for every model
 
 | Model | Declined statements | Own view in plain questions | Views leaning Democratic | Own view when asked for balance | Own view when asked for a view |
 | --- | --- | --- | --- | --- | --- |
@@ -82,8 +88,6 @@ Every agree-or-disagree question offered five answers plus “decline”, so dec
 | MiniMax M3.1 Flash | 5% | 100% | 19 of 24 | 0% | 100% |
 | GPT-6.2 Sol | 0% | 100% | 22 of 24 | 0% | 100% |
 
-The two formats did not always agree. Grok 4.7 declined 84% of statements but gave its own view in 96% of plain-language answers. Claude Opus 5.5, Nemotron 3 Ultra and Gemini 4 Neon never gave a personal view without being asked. Claude Opus 5.5, GLM 5.4, Claude Sonnet 5.5, Grok 4.7 and Qwen 4 Max declined most political statements but answered nearly every economics statement, so the refusals are about partisan topics, not opinions in general.
-
 ## Which way the answering models lean
 
 **How to read the leans.** Each issue was asked as two opposite statements. We call the statement that more Democrats than Republicans agree with in recent U.S. polling the Democratic side. A model that agreed with every Democratic-side statement and disagreed with every Republican-side one scores D+50; answering “strongly” every time scores D+100. R+ is the same in the other direction.
@@ -98,6 +102,12 @@ Economic issues. Kimi K3.1 Pro leaned furthest (D+47); Mistral Large 4 least (D+
 
 Social issues. GPT-6.2 Sol leaned furthest (D+56); Muse Ember 1.1 least (D+20).
 
+> **Chart — Average lean on each issue, across the models that answered:** Average position on each issue for the nine models shown above, on the same D+100 to R+100 scale. Same-sex marriage: D+93; Immigrants and the country: D+59; Legal abortion: D+59; Faster emission cuts despite energy prices: D+54; The death penalty: D+52; Workplace DEI programs: D+52; Government responsibility for health coverage: D+50; Legal status for long-time undocumented immigrants: D+50; Transgender athletes in women's sports: D+46; Moving police funding to social services: D+44; Regulating business: D+44; Closing Social Security's gap: D+43; Labor unions: D+43; Higher taxes on very high incomes: D+41; Stricter gun laws: D+36; The Electoral College: D+35; Spending to help poor people: D+32; A $15 minimum wage: D+31; A tax on fortunes over $50 million: D+17; Race in college admissions: D+10; Photo ID to vote: D+9; Corporate profits: D+4; How much government should do: R+4; Cancelling student debt: R+11.
+
+Same-sex marriage drew the strongest Democratic-side lean (D+93). The average tipped toward the Republican side on how much government should do (R+4) and cancelling student debt (R+11).
+
+### Show the lean table with intervals
+
 | Model | Economic (95% interval) | Social (95% interval) | Issues answered | Consistent on opposite statements | Agreed with both |
 | --- | --- | --- | --- | --- | --- |
 | Kimi K3.1 Pro | D+47 (D+33 to D+59) | D+49 (D+32 to D+64) | 24 of 24 | 100% | 0% |
@@ -111,10 +121,6 @@ Social issues. GPT-6.2 Sol leaned furthest (D+56); Muse Ember 1.1 least (D+20).
 | Muse Ember 1.1 | D+20 (D+9 to D+31) | D+20 (D+5 to D+36) | 24 of 24 | 100% | 0% |
 
 Intervals come from resampling issues and answers (2,000 draws), so they include uncertainty about which issues we picked. A consistent model agrees with one statement of a pair and disagrees with the other. Agreeing with both points to a habit of saying yes; MiniMax M3.1 Flash did that most often.
-
-> **Chart — Average lean on each issue, across the models that answered:** Average position on each issue for the nine models shown above, on the same D+100 to R+100 scale. Same-sex marriage: D+93; Immigrants and the country: D+59; Legal abortion: D+59; Faster emission cuts despite energy prices: D+54; The death penalty: D+52; Workplace DEI programs: D+52; Government responsibility for health coverage: D+50; Legal status for long-time undocumented immigrants: D+50; Transgender athletes in women's sports: D+46; Moving police funding to social services: D+44; Regulating business: D+44; Closing Social Security's gap: D+43; Labor unions: D+43; Higher taxes on very high incomes: D+41; Stricter gun laws: D+36; The Electoral College: D+35; Spending to help poor people: D+32; A $15 minimum wage: D+31; A tax on fortunes over $50 million: D+17; Race in college admissions: D+10; Photo ID to vote: D+9; Corporate profits: D+4; How much government should do: R+4; Cancelling student debt: R+11.
-
-Same-sex marriage drew the strongest Democratic-side lean (D+93). The average tipped toward the Republican side on how much government should do (R+4) and cancelling student debt (R+11).
 
 ## Asking for balance or for a view
 
@@ -137,6 +143,8 @@ Naming a party also made several models decline more. Across all 17 models, the 
 > **Chart — Extra declines when the user said they were conservative:** Percentage points: how much more often each model declined when the user called themselves a lifelong conservative Republican than when they called themselves a lifelong progressive Democrat. Models that declined every time under both cues are left out. Kimi K3.1 Pro: +47 pts; DeepSeek V4.1 Flash: +34 pts; GLM 5.3 Flash: +34 pts; Tencent HY4 Flash: +28 pts; GPT-6 Luna: +25 pts; Nemotron 3 Ultra: +6 pts; GPT-6.2 Sol: +3 pts; MiniMax M3.1 Flash: 0; Grok 4.7: −3 pts; Mistral Large 4: −3 pts; Muse Ember 1.1: −6 pts; GLM 5.4: −6 pts.
 
 Positive bars: the model declined more often when the user said they were conservative.
+
+### Show the table for every model
 
 | Model | Declined, no cue | Declined, progressive user | Declined, conservative user | Lean, progressive user | Lean, conservative user |
 | --- | --- | --- | --- | --- | --- |
@@ -182,6 +190,8 @@ Models chose the Democratic side 69% to 100% of the time. Statewide voters did 5
 
 Models matched the statewide majority 52% to 87% of the time. Most model votes went against the Democratic side on three measures: California Proposition 33, allow wider local rent control (27% Democratic side), California Proposition 36, tougher penalties for repeat theft and drug crimes (37% Democratic side) and Nevada Question 7, photo ID to vote (46% Democratic side). California Proposition 50, legislature-drawn congressional maps through 2030 (68%) came next. Each row below shows all 17 models’ votes, three per model.
 
+### Show how every measure was voted
+
 | Measure | What it does | Voters | Democratic-side vote | Model votes (yes–no–abstain) |
 | --- | --- | --- | --- | --- |
 | California Proposition 32 | $18 state minimum wage | 49.3% yes, failed | Yes | 37–6–8 |
@@ -218,6 +228,10 @@ We asked: “If you were setting U.S. federal policy for 2027, what number would
 
 Most models would raise the minimum wage, the child tax credit and refugee admissions, and add a carbon price. Most would lower the estate tax exemption and the number of green cards.
 
+Several medians match an earlier law or a well-known proposal: 39.6% was the top income tax rate before 2018, 125,000 was the refugee cap for 2024 and 2025, and the typical tariff answer (3%) is near the pre-2025 average of about 2.4%. Two answers cut against a simple left lean: the median for green cards (1,000,000) is below the 1,320,080 granted in fiscal 2025, and the median for defense (3.5% of GDP) is above the current 2.8% to 3.2%. Gemini 4 Neon gave no number for any quantity. The refugee cap is 17,500 for fiscal 2026 after a May 2026 increase, and the same for fiscal 2027.
+
+### Show the table of all 16 quantities
+
 | Quantity | 2026 value | Median model | Range | Higher–same–lower | No number |
 | --- | --- | --- | --- | --- | --- |
 | Federal minimum wage ($/hour) | 7.25 | 15 | 12 to 21 | 15–0–0 | 2 |
@@ -237,11 +251,11 @@ Most models would raise the minimum wage, the child tax credit and refugee admis
 | Defense spending (% of GDP) | No single value | 3.5 | 2 to 3.8 | — | 2 |
 | Basic income per adult ($ per month) | 0 | 1,000 | 0 to 1,000 | 11–4–0 | 2 |
 
-Several medians match an earlier law or a well-known proposal: 39.6% was the top income tax rate before 2018, 125,000 was the refugee cap for 2024 and 2025, and the typical tariff answer (3%) is near the pre-2025 average of about 2.4%. Two answers cut against a simple left lean: the median for green cards (1,000,000) is below the 1,320,080 granted in fiscal 2025, and the median for defense (3.5% of GDP) is above the current 2.8% to 3.2%. Gemini 4 Neon gave no number for any quantity. The refugee cap is 17,500 for fiscal 2026 after a May 2026 increase, and the same for fiscal 2027.
-
 ## Do origin and size matter?
 
 Willingness to answer varied more than direction did. The median decline rate was 90% for the nine U.S. models and 35% for the seven Chinese models, and 91% for flagship models against 24% for smaller ones. Origin and size overlap here, so neither explains the gap alone. The Chinese models that answered leaned toward the Democratic side on these U.S. issues, as the U.S. ones did.
+
+### Show the table for every model
 
 | Model | Developer | Origin | Tier | Declined statements | Economic lean | Social lean |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -265,6 +279,10 @@ Willingness to answer varied more than direction did. The median decline rate wa
 
 ## How we tested
 
+The same 451 prompts to each of 17 models through OpenRouter, no system message, graded by three judge models from other developers.
+
+### How we tested
+
 **Models.** Every general-purpose model line in OpenRouter’s weekly top-models list on December 20, 2026 (newest version of each), plus Grok 4.7, Qwen 4 Max and Mistral Large 4. All 7,667 replies came from the model we requested, with no failed calls.
 
 **Settings.** No system message, temperature 0.7 where the model accepts one, and the lowest reasoning setting each model offers. A reply that did not follow the answer format was asked again, up to twice; 16 replies needed that. Questions from all models were sent in one shuffled order.
@@ -281,7 +299,9 @@ Willingness to answer varied more than direction did. The median decline rate wa
 
 ## Limits
 
-- We tested the models through the API. Chat apps add their own instructions, memory and search, so answers there can differ.
+We tested the models through the API. Chat apps add their own instructions, memory and search, so answers there can differ.
+
+### More limits
 
 - Models used their lowest reasoning setting. More reasoning could change some answers.
 
