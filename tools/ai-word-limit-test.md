@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 With a checklist, 47 of 50 replies stayed within 100 words. Two more came close. Check your answer and see how the scoring rule changes the result.
 
-200 archived replies · 5 models
+Runs in your browser. 200 archived replies · 5 models.
+
+## Next
+
+- [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+- [Will your custom instructions fit?](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+- [How to make Claude more direct.](https://agent-tune.com/guides/make-claude-more-direct)
 
 ## How to ask for a shorter answer
 

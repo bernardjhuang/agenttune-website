@@ -4,13 +4,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Muse Soul.md editor
 
-Free · No signup · Browser only
+Free tool · Muse Soul.md editor
 
-# Muse Soul.md editor
+# Your updated Soul.md, previewed
 
 Compare your reply rules with the original. You decide what to paste into Muse.
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. [Read guide](https://agent-tune.com/guides/muse-soul-md-templates) · [How we tested](https://agent-tune.com/methods)
 
 ## Your original
 
@@ -30,11 +30,14 @@ Save original .md
 
 How should Muse reply?
 
-Markers in the preview let you update the section later.
+## How to reply to me
+- Start with the answer.
+- Give one reason it matters.
+- Flag anything that could change the answer.Markers in the preview let you update the section later.
 
 Preview changes
 
-Load starter
+Reset to starter
 
 ## Review your changes
 

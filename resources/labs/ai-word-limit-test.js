@@ -91,5 +91,7 @@
       $('copied').textContent='Rule selected. Use your device’s Copy command.';
     }
   });
+  // Open on the archived example so the count and the benchmark are visible at once.
+  editor.value=sample;showingExample=true;$('sample').textContent='Back to my draft';
   measure();compare();
 })();

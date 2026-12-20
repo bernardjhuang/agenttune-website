@@ -7,7 +7,7 @@
 #soul-diff .sd-change span{min-width:0}
 #soul-diff .sd-change:has(input:checked){background:#e4efe7}
 #soul-diff .sd-change:has(input:focus-visible){outline:2px solid var(--accent-text);outline-offset:-3px}
-#soul-diff #sd-list{margin:14px 0 26px;border:1px solid var(--border);border-bottom:none;border-radius:6px;overflow:hidden}
+#soul-diff #sd-list{margin:14px 0 26px;border:1px solid var(--border);border-bottom:none;border-radius:2px;overflow:hidden}
 #soul-diff input[type=checkbox]{width:20px;height:20px;min-height:20px;flex-shrink:0;accent-color:#205143;margin:1px 0}
 #soul-diff .sd-line{display:grid;grid-template-columns:88px 1fr;gap:4px;margin-top:6px;font-size:14px;color:#4b4f49}
 #soul-diff .sd-line code{background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.5 var(--font-mono,monospace);color:var(--ink);tab-size:2}

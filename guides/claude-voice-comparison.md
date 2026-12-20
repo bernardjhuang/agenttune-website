@@ -6,7 +6,12 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Choose the voice you can follow without looking at the screen. Compare two options from your Claude app with the same passage, then rate how they sound to you.
 
-Guided listening test · Audio plays in Claude
+Runs in your browser. Guided listening test · Audio plays in Claude.
+
+## Next
+
+- [How to change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices)
+- [How to change Claude’s personality.](https://agent-tune.com/guides/claude-personality)
 
 ## Where can I hear the real voices?
 

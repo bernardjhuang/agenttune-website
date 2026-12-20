@@ -4,13 +4,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Enneagram scoring playground
 
-Free · No signup · Browser only
+Free tool · Enneagram scoring playground
 
-# Enneagram scoring playground
+# Nine type totals from synthetic answers
 
 Test how our open-source 36-item Enneagram scorer calculates nine type totals and preserves exact ties. To take the actual quiz, visit /tests/enneagram.
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. [Read guide](https://agent-tune.com/guides/enneagram-test-react-typescript) · [How we tested](https://agent-tune.com/methods)
 
 ## Enter or import demo values
 
@@ -43,7 +43,11 @@ Score answers
 </script>
 ```
 
-## Review your output
+## JSON output
+
+Paste into: **Your code or a bug report**
+
+Copy the scores as JSON to use in your own tests.
 
 Editable output
 
@@ -51,7 +55,7 @@ Your output will appear here.
 
 Copy output
 
-Download file
+Save file
 
 Clear this tool’s text and history
 

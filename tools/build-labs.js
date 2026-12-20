@@ -10,6 +10,17 @@ const esc=text=>String(text).replaceAll('&','&amp;').replaceAll('"','&quot;').re
 const sectionLinks={research:['Research','/research'],guides:['Guides','/guides/'],tools:['Tools','/tools/'],tests:['Tests','/tests/']};
 const DEFAULT_DATE='2026-12-15';
 const shortDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+// Titles of the pages that lead on from a lab, read from the built page so the next steps never go stale.
+function pageTitle(route){
+ const file=path.join(ROOT,route+'.html');
+ if(fs.existsSync(file)){
+  const html=fs.readFileSync(file,'utf8');
+  const h1=/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html),title=/<title>([\s\S]*?)<\/title>/i.exec(html);
+  const text=plain(((h1&&h1[1])||(title&&title[1])||'').replace(/\s*\|\s*AgentTune\s*$/,''));
+  if(text)return text;
+ }
+ return route.split('/').pop().replace(/-/g,' ');
+}
 function render(entry,spec) {
  const {slug,section,key}=entry;
  if(spec.route!=='/'+key||!spec.widget||!spec.body||!spec.sources.length||!spec.related.length)throw Error('Incomplete activity '+slug);
@@ -25,10 +36,6 @@ function render(entry,spec) {
  const links=rows=>rows.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('\n');
  const css='resources/labs/'+slug+'.css';
  const script='resources/labs/'+slug+'.js';
- const signal=Array.from({length:17},(_,i)=>{
-   const h=Math.round(4+Math.sin((i+1)*Math.PI/18)*(10+9*Math.sin((i+entry.number)*1.6)));
-   return `M${2+i*4} ${12-h/2}v${h}`;
- }).join('');
  return `<!doctype html>
 <html lang="en">
 <head>
@@ -63,15 +70,11 @@ function render(entry,spec) {
   <div class="page">
     ${navigation(spec.route)}
     <main id="main" class="lab-page" data-lab="${slug}" tabindex="-1">
-      <header class="lab-lead">
-        <div>
-          <div class="lab-eyebrow"><a href="${href}">${label}</a><span aria-hidden="true"> / </span>${esc(spec.eyebrow)}</div>
-          <h1>${spec.h1}</h1>
-        </div>
-        <div class="lab-deck">
-          <p>${esc(spec.intro)}</p>
-          <div class="lab-meta"><svg aria-hidden="true" width="54" height="22" viewBox="0 0 68 24"><path d="${signal}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>${esc(spec.status)}</span></div>
-        </div>
+      <header class="tool-hero lab-lead">
+        <p class="tool-eyebrow lab-eyebrow"><a href="${href}">${label}</a><span aria-hidden="true"> / </span>${esc(spec.eyebrow)}</p>
+        <h1>${spec.h1}</h1>
+        <p class="tool-line lab-deck">${esc(spec.intro)}</p>
+        <p class="tool-runs lab-meta">Runs in your browser. ${esc(spec.status)}.</p>
       </header>
       <!--widget-begin-->
       <section class="lab-panel" id="workbench" aria-labelledby="workbench-title">
@@ -80,6 +83,10 @@ function render(entry,spec) {
         ${spec.widget}
       </section>
       <!--widget-end-->
+      <nav class="lab-next" aria-labelledby="lab-next-title">
+        <h2 id="lab-next-title">Next</h2>
+        <ul>${entry.parents.map(r=>`<li><a href="/${r}">${esc(pageTitle(r))}</a></li>`).join('')}</ul>
+      </nav>
       <div id="lab-consent"></div>
       <div class="lab-reading" id="explanation">
         <article class="lab-copy">

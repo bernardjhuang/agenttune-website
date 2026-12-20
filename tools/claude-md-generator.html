@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free CLAUDE.md Generator — No Signup · AgentTune</title>
-  <meta name="description" content="Generate a focused CLAUDE.md for Claude Code (Opus, Sonnet, and Fable). Three questions, one editable starter. Free, local, no signup." />
+  <title>CLAUDE.md Generator: Stack, Commands and Rules | AgentTune</title>
+  <meta name="description" content="Generate a focused CLAUDE.md for Claude Code with your stack, build and test commands, repo layout and three working habits. Free, local, no signup." />
 
   <meta property="og:title" content="Free CLAUDE.md generator" />
-  <meta property="og:description" content="Three questions → a working CLAUDE.md starter for Claude Code. Free, in your browser, no signup." />
+  <meta property="og:description" content="Your stack, commands and three habits → a working CLAUDE.md for Claude Code. Free, in your browser, no signup." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agent-tune.com/tools/claude-md-generator" />
   <meta property="og:site_name" content="AgentTune" />
@@ -18,7 +18,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free CLAUDE.md generator" />
-  <meta name="twitter:description" content="Three questions → a working CLAUDE.md starter. Free, no signup." />
+  <meta name="twitter:description" content="Your stack, commands and three habits → a working CLAUDE.md. Free, no signup." />
   <meta name="twitter:site" content="@bernardjhuang" />
   <meta name="twitter:image" content="https://agent-tune.com/og/og-card.png" />
 
@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/resources/tools/tools.css" />
   <style>
     .tool-wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 80px; }
     .tool-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; margin-top: 28px; }
@@ -79,27 +80,43 @@
       <span class="crumb-current" aria-current="page">CLAUDE.md generator</span>
     </nav>
 
-    <main class="tool-wrap" id="main" tabindex="-1">
-      <section class="hero" style="padding-bottom: 4px;">
-        <span class="pill" style="background: rgba(200,85,61,0.12); color: var(--accent-text, #a8482a);">Free tool · no signup</span>
-        <h1 class="h-hero h-research-hero">Free CLAUDE.md generator.</h1>
-        <p class="lede" style="margin-top: 16px; max-width: 720px;">
-          Answer three quick questions to build a clean project <code>CLAUDE.md</code> starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our <a href="/guides/claude-code-personality">CLAUDE.md &amp; output styles guide</a>, or build personal tone rules in the <a href="/tools/custom-instructions-generator">custom instructions generator</a>.
-        </p>
-      </section>
+    <main class="tools-main" id="main" tabindex="-1">
+      <header class="tool-hero">
+        <p class="tool-eyebrow">Free tool · CLAUDE.md &amp; AGENTS.md generator</p>
+        <h1>Your project CLAUDE.md, ready to commit</h1>
+        <p class="tool-line">Add your stack and commands, choose three habits, and copy a short <code>CLAUDE.md</code> for Claude Code. The same text works as <code>AGENTS.md</code>.</p>
+        <p class="tool-runs">Runs in your browser. <a href="/guides/claude-code-personality">CLAUDE.md &amp; output styles guide</a> · <a href="/tools/custom-instructions-generator">Personal tone rules</a></p>
+      </header>
 
-      <div class="tool-grid">
-        <section class="tool-card" aria-label="Generator controls">
-          <div class="tool-field"><label for="tests">Testing style</label><select id="tests"><option value="strict">Write/update tests before implementation</option><option value="regression">Regression tests for bugs</option><option value="pragmatic">Targeted tests for risky changes</option></select></div>
-          <div class="tool-field"><label for="scope">Diff scope</label><select id="scope"><option value="minimal">Minimal diffs</option><option value="current">Current file only unless asked</option><option value="cleanup">Adjacent cleanup allowed</option></select></div>
-          <div class="tool-field"><label for="deps">Dependencies</label><select id="deps"><option value="ask">Ask before adding packages</option><option value="native">Prefer native APIs/existing utilities</option><option value="common">Common packages allowed with rationale</option></select></div>
-          <div class="tool-copy-row"><button class="tool-copy" id="copy" type="button">Copy CLAUDE.md</button><button class="tool-copy is-secondary" id="download" type="button">Download CLAUDE.md</button></div>
-          <p class="tool-note">Merge this into <code>CLAUDE.md</code> in your repo root alongside your build and test commands. Keep what helps and <a href="/guides/claude-code-personality">edit it like code</a>.</p>
+      <div class="tools-layout">
+        <section class="tools-panel" aria-label="Generator controls">
+          <h2>Your project</h2>
+          <p class="tools-help">An example project is filled in. Replace it or <button type="button" class="ci-text-link" id="clear-project">clear it</button>.</p>
+          <label for="stack">Stack</label><input type="text" id="stack" maxlength="160" autocomplete="off" value="TypeScript, Node 22, Vitest">
+          <label for="build">Build command</label><input type="text" id="build" maxlength="160" autocomplete="off" spellcheck="false" value="npm run build">
+          <label for="test">Test command</label><input type="text" id="test" maxlength="160" autocomplete="off" spellcheck="false" value="npm test">
+          <label for="layout">Repo layout (one folder per line)</label><textarea id="layout" rows="3" maxlength="800" spellcheck="false">src/ - application code
+tests/ - unit tests
+docs/ - written guides</textarea>
+          <label for="tests">Testing style</label><select id="tests"><option value="strict">Write/update tests before implementation</option><option value="regression">Regression tests for bugs</option><option value="pragmatic">Targeted tests for risky changes</option></select>
+          <label for="scope">Diff scope</label><select id="scope"><option value="minimal">Minimal diffs</option><option value="current">Current file only unless asked</option><option value="cleanup">Adjacent cleanup allowed</option></select>
+          <label for="deps">Dependencies</label><select id="deps"><option value="ask">Ask before adding packages</option><option value="native">Prefer native APIs/existing utilities</option><option value="common">Common packages allowed with rationale</option></select>
+          <label class="tools-check"><input type="checkbox" id="credit"> Add a “Generated with agent-tune.com” line</label>
         </section>
-        <section aria-label="Generated output"><pre class="tool-out" id="out" tabindex="0"></pre><p id="copy-status" role="status" aria-live="polite"></p></section>
+        <section class="tools-panel tools-output-panel" aria-label="Generated output" id="review-output">
+          <h2>Your CLAUDE.md</h2>
+          <p class="out-dest"><span>Paste into:</span> <strong>CLAUDE.md in your repo root</strong></p>
+          <p class="out-steps tools-help">Save it as <code>CLAUDE.md</code> at the repo root, or merge it into the file you already have. Keep your own build and test commands. Use <code>~/.claude/CLAUDE.md</code> for personal rules.</p>
+          <pre class="tool-out" id="out" tabindex="0"></pre>
+          <p class="tools-help out-limit" id="out-limit">No published limit. Aim for well under 200 lines.</p>
+          <p class="tools-help" id="out-count"></p>
+          <div class="tools-actions out-bar"><button class="tool-copy" id="copy" type="button">Copy CLAUDE.md</button><button class="tool-copy is-secondary" id="download" type="button">Save CLAUDE.md</button></div>
+          <p id="copy-status" role="status" aria-live="polite" class="tools-help"></p>
+          <p class="out-next">Next: <a href="/tools/instruction-checker" data-carry id="next-check">check for conflicts</a> · <a href="/tools/instruction-converter" data-carry>convert to AGENTS.md or another app</a></p>
+        </section>
       </div>
 
-      <section class="guide-prose" style="margin-top: 56px;">
+      <section class="guide-prose tools-prose">
         <h2>What CLAUDE.md does.</h2>
         <p>Claude Code reads <code>CLAUDE.md</code> at the start of every session. Use it for project facts: how to run tests, code conventions, and files to leave alone. The three controls above cover the habits that cause the most daily friction: when to run tests, how many files a diff can touch, and whether the agent can install new packages.</p>
         <p>Keep it short—under 200 lines works best. Claude Code loads <code>CLAUDE.md</code> as context rather than a hard guardrail, so short, specific rules beat long essays.</p>
@@ -141,18 +158,35 @@
   </div>
 
 <script>
+const $ = id => document.getElementById(id);
+const clean = (v, n) => String(v || '').replace(/[`\r\n]+/g, ' ').trim().slice(0, n);
 function md(){
- const tests=document.getElementById('tests').value, scope=document.getElementById('scope').value, deps=document.getElementById('deps').value;
+ const tests=$('tests').value, scope=$('scope').value, deps=$('deps').value;
  const testRule=tests==='strict'?'Write or update tests before implementation for bugs and non-trivial features. Verify the failing test before changing production code.':tests==='regression'?'For bugs, add a regression test that fails before implementation. For features, add targeted tests around changed behavior.':'Run the smallest useful verification for the risk level and report exactly what ran.';
  const scopeRule=scope==='minimal'?'Make the smallest correct change. Do not rewrite unrelated code, rename broadly, or reformat files unless asked.':scope==='current'?'Keep changes in the current file unless the user explicitly approves wider edits.':'Adjacent cleanup is allowed only when it directly reduces complexity and does not distract from the requested task.';
  const depRule=deps==='ask'?'Do not add npm, pip, brew, or system dependencies without asking first.':deps==='native'?'Prefer native APIs and existing project utilities before proposing third-party packages.':'Common dependencies are acceptable when they clearly reduce risk or complexity; explain the tradeoff first.';
- return `# Agent Instructions\n\nYou are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.\n\n## Rules\n- ${testRule}\n- ${scopeRule}\n- ${depRule}\n- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.\n- For long tasks, share brief updates at meaningful checkpoints.\n- Never claim tests passed unless you actually ran them.\n- End with files changed, commands run, and remaining risks.\n\n<!-- Generated with agent-tune.com/tools/claude-md-generator -->`;
+ const stack=clean($('stack').value,160), build=clean($('build').value,160), test=clean($('test').value,160);
+ const layout=String($('layout').value||'').split(/\r?\n/).map(x=>clean(x,160).replace(/^[-*]\s*/,'')).filter(Boolean).slice(0,12);
+ const project=[stack&&'- Stack: '+stack, build&&'- Build: `'+build+'`', test&&'- Test: `'+test+'`'].filter(Boolean);
+ let out='# Agent Instructions\n\nYou are working in a repository configured for Claude Code. Follow the requested scope and output format, alongside these project rules.\n';
+ if(project.length) out+='\n## Project\n'+project.join('\n')+'\n';
+ if(layout.length) out+='\n## Repo layout\n'+layout.map(x=>'- '+x).join('\n')+'\n';
+ out+='\n## Rules\n- '+testRule+'\n- '+scopeRule+'\n- '+depRule+'\n- Inspect enough context to avoid guessing. Ask about gaps that materially change the result.\n- For long tasks, share brief updates at meaningful checkpoints.\n- Never claim tests passed unless you actually ran them'+(test?'. Run `'+test+'` before handing off.':'.')+'\n- End with files changed, commands run, and remaining risks.';
+ if($('credit').checked) out+='\n\n<!-- Generated with agent-tune.com/tools/claude-md-generator -->';
+ return out;
 }
-function render(){document.getElementById('out').textContent=md();}
-document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
-const copyBtn=document.getElementById('copy'),statusEl=document.getElementById('copy-status');
-copyBtn.addEventListener('click',async()=>{try {await navigator.clipboard.writeText(md()); statusEl.textContent='Copied CLAUDE.md to clipboard.'; if(window.ATFlashCopied)window.ATFlashCopied(copyBtn);} catch (_) {statusEl.textContent='Clipboard unavailable. Select and copy the text in the preview.'; document.getElementById('out').focus();}});
-document.getElementById('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([md()+'\n'],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='CLAUDE.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);statusEl.textContent='Downloaded CLAUDE.md. Merge it into your repo root next to your build and test commands.';});
+function render(){
+ const text=md(), lines=text.split('\n').length;
+ $('out').textContent=text;
+ $('out-count').textContent=text.length.toLocaleString()+' characters · '+lines+' lines';
+ $('out-limit').textContent='No published limit. '+(lines>200?'This is over 200 lines. Cut it down so the rules get followed.':'Aim for well under 200 lines.');
+ document.querySelectorAll('[data-carry]').forEach(a=>{const base=a.getAttribute('href').split('#')[0];a.setAttribute('href',text.length<=2400?base+'#draft='+encodeURIComponent(text):base);});
+}
+document.querySelectorAll('select,input,textarea').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',render));
+$('clear-project').addEventListener('click',()=>{['stack','build','test','layout'].forEach(id=>{$(id).value='';});render();$('stack').focus();});
+const copyBtn=$('copy'),statusEl=$('copy-status');
+copyBtn.addEventListener('click',async()=>{try {await navigator.clipboard.writeText(md()); statusEl.textContent='Copied CLAUDE.md to clipboard.'; if(window.ATFlashCopied)window.ATFlashCopied(copyBtn);} catch (_) {statusEl.textContent='Clipboard unavailable. Select and copy the text in the preview.'; $('out').focus();}});
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([md()+'\n'],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='CLAUDE.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);statusEl.textContent='Saved CLAUDE.md. Merge it into your repo root next to your own build and test commands.';});
 render();
 </script>
 </body>

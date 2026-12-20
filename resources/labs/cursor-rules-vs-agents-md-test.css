@@ -1,7 +1,7 @@
 .cr-demo .cr-options,.cr-demo .cr-frame{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
 .cr-demo .cr-options label,.cr-demo .cr-frame>*{min-width:0}
 .cr-demo .cr-list{display:grid;align-content:start;gap:5px}
-.cr-demo .cr-list button{display:flex;gap:4px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;min-height:52px;border:1px solid transparent;border-radius:6px;color:#29362e;background:#f5f1e8;padding:10px 12px;font:500 14px/1.4 var(--font-mono);overflow-wrap:anywhere;cursor:pointer}
+.cr-demo .cr-list button{display:flex;gap:4px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;min-height:52px;border:1px solid transparent;border-radius:2px;color:#29362e;background:#f5f1e8;padding:10px 12px;font:500 14px/1.4 var(--font-mono);overflow-wrap:anywhere;cursor:pointer}
 .cr-demo .cr-list button[aria-pressed=true],.cr-demo .cr-list button:hover{background:#f5e3d6;border-color:#b04420}
 .cr-demo .cr-flag{font:500 13px/1.35 var(--font-sans);color:#666259}
 .cr-demo .cr-flag[data-state=Listed]{color:#1f5746}

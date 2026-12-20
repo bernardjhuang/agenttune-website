@@ -1,5 +1,5 @@
 (function(){'use strict';
-const C=window.AgentTuneTools,root=document.querySelector('[data-free-tool]');if(!root||!C)return;const kind=root.dataset.freeTool,$=id=>document.getElementById(id);let fileName='agenttune-preferences.md',memory=[],trials=[],activeTrial=null,lastCheck='';
+const C=window.AgentTuneTools,root=document.querySelector('[data-free-tool]');if(!root||!C)return;const kind=root.dataset.freeTool,$=id=>document.getElementById(id);let cardShared=false,fileName='agenttune-preferences.md',memory=[],trials=[],activeTrial=null,lastCheck='';
 const node=(tag,txt,attrs={})=>{const el=document.createElement(tag);if(txt!==null)el.textContent=txt;for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;};
 function status(message,error=false){
   const fromOutput = ['copy-output','download-output'].includes(document.activeElement?.id);
@@ -8,7 +8,20 @@ function status(message,error=false){
   field.dataset.error = String(error);
 }
 function run(fn){try{fn();}catch(e){status(e.message,true);}}
-function output(value,name){$('tool-output').value=value;$('copy-output').disabled = $('download-output').disabled = !value.trim();window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=value.length.toLocaleString()+' characters · edit before copying';}
+function output(value,name){$('tool-output').value=value;$('copy-output').disabled = $('download-output').disabled = !value.trim();window.ATTextareas?.resize($('tool-output'));if(name)fileName=name;$('output-count').textContent=value.length.toLocaleString()+' characters · edit before copying';refreshPanel();}
+// The shared output panel: destination and steps, limit meter, and links that carry the text to the next tool in the URL hash.
+const MAX_CARRY=2400;
+function refreshPanel(){
+  const el=$('tool-output');if(!el||!$('out-limit'))return;
+  const text=el.value,sel=$('destination'),id=sel?sel.value:'',g=id&&C.destinationGuides?C.destinationGuides[id]:null;
+  if(g&&$('out-dest-name')){$('out-dest-name').textContent=(C.destinations.find(d=>d.id===id)||{}).name||g.app;$('out-steps').textContent=g.steps;}
+  const ls=g&&text.trim()&&C.limitStatus?C.limitStatus(id,text):null;
+  $('out-limit').textContent=ls?ls.text:'';
+  if($('out-meter')){$('out-meter').hidden=!ls||!ls.limited;if(ls&&ls.limited){$('out-meter-fill').style.width=Math.min(100,100*ls.used/ls.max)+'%';$('out-meter').dataset.over=String(ls.used>ls.max);}}
+  carry(text);
+}
+function carry(text){root.querySelectorAll?.('[data-carry]').forEach(a=>{const base=a.getAttribute('href').split('#')[0];a.setAttribute('href',text.trim()&&text.length<=MAX_CARRY?base+'#draft='+encodeURIComponent(text):base);});}
+function incomingDraft(){const h=(typeof location!=='undefined'&&location.hash)||'';if(!h.startsWith('#draft=')||h.length>30000)return null;try{const t=decodeURIComponent(h.slice(7));return t.trim()&&t.length<=MAX_CARRY?t:null;}catch{return null;}}
 function download(value,name,type='text/plain'){const url=URL.createObjectURL(new Blob([value],{type})),a=node('a',null,{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function copy(value,field=$('tool-output')){
   if(!value.trim())return status('Create or enter some output first.',true);
@@ -29,20 +42,21 @@ function bind(id,fn){if($(id))$(id).addEventListener('click',()=>run(fn));}
 function required(id,max=20000){const s=$(id).value;if(!s.trim())throw Error('Fill in '+($(id).labels?.[0]?.textContent||'the required text')+'.');if(s.length>max)throw Error('Use at most '+max.toLocaleString()+' characters.');return s;}
 function values(){return Object.fromEntries(['length','tone','format','challenge','questions','context'].map(k=>[k,$('pref-'+k).value]));}
 function destination(){return C.destinations.find(d=>d.id===$('destination').value);}
-if($('destination')){C.destinations.forEach(d=>$('destination').append(node('option',d.name,{value:d.id})));$('destination').addEventListener('change',()=>{$('destination-help').textContent=destination().help;status('Destination changed. Build again to update the output.');});$('destination-help').textContent=destination().help;}
+if($('destination')){C.destinations.forEach(d=>$('destination').append(node('option',d.name,{value:d.id})));$('destination').addEventListener('change',()=>{$('destination-help').textContent=destination().help;refreshPanel();status('Destination changed. Build again to update the output.');});$('destination-help').textContent=destination().help;}
 bind('copy-output',()=>copy($('tool-output').value));bind('download-output',()=>{if(!$('tool-output').value.trim())throw Error('Create or enter some output first.');download($('tool-output').value,fileName,fileName.endsWith('.json')?'application/json':'text/markdown');if (kind==='soul' || kind==='preferences') window.atTrack?.('template_download');status('Download prepared.');});
 if($('tool-output'))$('tool-output').addEventListener('input',()=>{
   const field = $('tool-output');
   $('output-count').textContent = field.value.length.toLocaleString()+' characters · edited';
+  refreshPanel();
   if (kind !== 'soul') $('copy-output').disabled = $('download-output').disabled = !field.value.trim();
 });
-bind('clear-tool',()=>{root.querySelectorAll('textarea,input[type=text],input[type=url],input[type=file]').forEach(el=>el.value='');if($('memory-rows'))$('memory-rows').replaceChildren();if($('findings'))$('findings').replaceChildren();if($('bench-review'))$('bench-review').hidden=true;if($('response-a'))$('response-a').textContent='';if($('response-b'))$('response-b').textContent='';if($('bench-verdict'))$('bench-verdict').textContent='';if($('report-preview'))$('report-preview').open=false;if($('bench-inputs'))$('bench-inputs').hidden=false;if($('soul-preview'))$('soul-preview').textContent='';if($('soul-backup'))$('soul-backup').disabled=true;if($('soul-undo'))$('soul-undo').disabled=true;if($('share-result'))$('share-result').hidden=true;if($('card-preview'))$('card-preview').textContent='Your card preview will appear here.';if($('share-confirm'))$('share-confirm').checked=false;root.querySelectorAll('[data-answer]').forEach(el=>el.value='');if($('score-bars'))$('score-bars').replaceChildren();if(kind==='card')history.replaceState(null,'',location.pathname);lockBench(false);memory=[];trials=[];activeTrial=null;lastCheck='';if($('output-count')){$('output-count').textContent='';$('copy-output').disabled=$('download-output').disabled=true;}status('Cleared this tool’s text and in-page history. Downloaded files and your clipboard are unchanged.');});
+bind('clear-tool',()=>{root.querySelectorAll('textarea,input[type=text],input[type=url],input[type=file]').forEach(el=>el.value='');if($('memory-rows'))$('memory-rows').replaceChildren();if($('findings'))$('findings').replaceChildren();if($('bench-review'))$('bench-review').hidden=true;if($('response-a'))$('response-a').textContent='';if($('response-b'))$('response-b').textContent='';if($('bench-verdict'))$('bench-verdict').textContent='';if($('report-preview'))$('report-preview').open=false;if($('bench-inputs'))$('bench-inputs').hidden=false;if($('soul-preview'))$('soul-preview').textContent='';if($('soul-backup'))$('soul-backup').disabled=true;if($('soul-undo'))$('soul-undo').disabled=true;if($('share-result'))$('share-result').hidden=true;if($('card-preview'))$('card-preview').textContent='Your card preview will appear here.';if($('share-confirm'))$('share-confirm').checked=false;root.querySelectorAll('[data-answer]').forEach(el=>el.value='');if($('score-bars'))$('score-bars').replaceChildren();if(kind==='card')history.replaceState(null,'',location.pathname);lockBench(false);memory=[];trials=[];activeTrial=null;lastCheck='';if($('output-count')){$('output-count').textContent='';$('copy-output').disabled=$('download-output').disabled=true;}refreshPanel();status('Cleared this tool’s text and in-page history. Downloaded files and your clipboard are unchanged.');});
 root.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',async()=>{try{const file=input.files[0];if(!file)return;if(file.size>500000)throw Error('Choose a text, Markdown, or JSON file smaller than 500 KB.');if(!/\.(txt|md|json)$/i.test(file.name))throw Error('Supported files: .txt, .md and .json.');const target=$(input.dataset.target),content=await file.text();if(content.includes('\u0000'))throw Error('This file appears to be binary. Export it as text first.');if(content.length>target.maxLength)throw Error('The file exceeds this field’s '+target.maxLength.toLocaleString()+' character limit.');if (target.value && !confirm('Replace the current text with this file?')) return;target.value=content;target.dispatchEvent(new Event('input',{bubbles:true}));window.ATTextareas?.resize(target);status('File loaded locally. Review it, then use the action below.');}catch(e){status(e.message,true);}finally{input.value='';}}));
 if(kind==='preferences'){bind('build-preferences',()=>{const d=destination();output(C.convert(C.preferences(values()),d.id),d.filename);status('Built from your selected preferences. Edit any wording that does not fit.');});}
 if(kind==='checker'){
 bind('check-instructions',()=>{lastCheck=required('source');const report=C.check(lastCheck);output(lastCheck,'reviewed-instructions.md');$('findings').replaceChildren();for(const f of report.findings){const li=node('li',null);if(f.code==='duplicate'){const label=node('label',null,{class:'tools-check'}),cb=node('input',null,{type:'checkbox','data-remove-line':String(f.line)});label.append(cb,document.createTextNode('Remove line '+f.line+': '+f.message));li.append(label);}else li.textContent=(f.line?'Line '+f.line+': ':'Across the text: ')+f.message;$('findings').append(li);}status(report.findings.length+' suggestion'+(report.findings.length===1?'':'s')+'. '+report.limitation);$('checker-summary').textContent=report.words+' words · '+report.characters+' characters';});
 bind('apply-fixes',()=>{if(!lastCheck)throw Error('Check your instructions first.');if($('source').value!==lastCheck)throw Error('The source changed. Check it again before applying removals.');if($('tool-output').value!==lastCheck)throw Error('Your output has manual edits. Copy it into the source and check again to preserve those changes.');const lines=[...root.querySelectorAll('[data-remove-line]:checked')].map(x=>Number(x.dataset.removeLine));if(!lines.length)throw Error('Select duplicate lines to remove. Other suggestions need a manual edit.');output(C.removeDuplicates(lastCheck,lines));status('Selected duplicate lines removed from the output. Your source is unchanged.');});
-bind('checker-example',()=>{$('source').value='Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.';status('Example loaded. Check it to see the specific rules.');});}
+bind('checker-example',()=>{$('source').value='Always be concise.\nExplain every detail of every decision.\nUse plain language.\nUse plain language.\nNever mention uncertainty.';$('check-instructions').click();status('Example loaded with its findings. Clear this tool to start with your own text.');});}
 if(kind==='soul'){
   const presets = {
     '1-concise-assistant': '## How to reply to me\n- Start with the answer.\n- Give one reason it matters.\n- Flag anything that could change the answer.',
@@ -55,7 +69,8 @@ if(kind==='soul'){
   };
   const source = $('source'), addition = $('addition'), result = $('soul-result'), draft = $('tool-output');
   const start = '<!-- agenttune:preferences:start -->', end = '<!-- agenttune:preferences:end -->';
-  let preview = null;
+  let preview = null, booting = false;
+  window.__soulBoot = () => { if(!addition.value.trim() || location.hash || location.search) return; booting = true; $('soul-merge').click(); booting = false; };
   const exportReady = ready => { $('copy-output').disabled = $('download-output').disabled = !ready; };
   function compare() {
     const changed = draft.value !== preview.merged;
@@ -107,7 +122,7 @@ if(kind==='soul'){
     $('soul-export-status').textContent = '';
   });
   bind('soul-template', () => {
-    if(addition.value.trim() && !confirm('Replace the new rules with a starter?')) return;
+    if(addition.value.trim() && addition.value !== presets['1-concise-assistant'] && !confirm('Replace the new rules with a starter?')) return;
     addition.value = presets['1-concise-assistant'];
     window.ATTextareas?.resize(addition);
     inputsChanged();
@@ -158,8 +173,7 @@ if(kind==='soul'){
     $('soul-review').open = Boolean(preview.previous);
     $('soul-export-status').textContent = $('soul-action-status').textContent = '';
     status('');
-    $('soul-title').focus();
-    result.scrollIntoView?.({block:'start'});
+    if(!booting){$('soul-title').focus();result.scrollIntoView?.({block:'start'});}
   });
   bind('soul-backup', () => {
     if (!source.value) throw Error('Paste or import your original text first.');
@@ -219,7 +233,7 @@ root.querySelectorAll('[data-vote]').forEach(button=>button.addEventListener('cl
 bind('next-trial',()=>{lockBench(false);$('bench-inputs').hidden=false;$('bench-review').hidden=true;activeTrial=null;$('baseline').value='';$('modified').value='';$('baseline').focus();status('Run another comparison with the same model and settings. Previous rated trials remain in this page until you clear or leave.');});
 bind('export-trials',()=>{if(!trials.length)throw Error('Rate at least one comparison first.');output(JSON.stringify({version:C.version,method:'manual imported answers; randomized A/B labels; user-rated; no model inference',trials},null,2),'instruction-test-results.json');$('report-preview').open=true;status('Report prepared below. It includes your pasted answers, tested instructions, and judgments. Review before copying or downloading.');});}
 if(kind==='enneagram'){
-fetch('/resources/enneagram/questions.json').then(r=>{if(!r.ok)throw Error('Could not load the item list. Reload to try again.');return r.json();}).then(data=>{data.items.forEach(item=>{const wrap=node('div',null,{class:'tools-question'}),id='answer-'+item.id,label=node('label',item.id+'. '+item.text,{for:id}),sel=node('select',null,{id,'data-answer':item.id});sel.append(node('option','Choose an answer',{value:''}));Object.entries(data.responseScale).forEach(([v,t])=>sel.append(node('option',v+' — '+t,{value:v})));wrap.append(label,sel);$('enneagram-questions').append(wrap);});$('score-enneagram').disabled=false;$('enneagram-load').textContent='36 synthetic controls · software demo only.';}).catch(e=>{$('enneagram-load').textContent=e.message;});
+fetch('/resources/enneagram/questions.json').then(r=>{if(!r.ok)throw Error('Could not load the item list. Reload to try again.');return r.json();}).then(data=>{data.items.forEach(item=>{const wrap=node('div',null,{class:'tools-question'}),id='answer-'+item.id,label=node('label',item.id+'. '+item.text,{for:id}),sel=node('select',null,{id,'data-answer':item.id});sel.append(node('option','Choose an answer',{value:''}));Object.entries(data.responseScale).forEach(([v,t])=>sel.append(node('option',v+' — '+t,{value:v})));wrap.append(label,sel);$('enneagram-questions').append(wrap);});$('score-enneagram').disabled=false;$('enneagram-load').textContent='36 synthetic controls · software demo only.';if(!location.hash){root.querySelectorAll('[data-answer]').forEach(el=>el.value='3');$('score-enneagram').click();}}).catch(e=>{$('enneagram-load').textContent=e.message;});
 bind('enneagram-neutral',()=>{root.querySelectorAll('[data-answer]').forEach(el=>el.value='3');status('All-neutral test fixture loaded. This is sample data, not your assessment.');});
 bind('enneagram-import',()=>{let answers;try{answers=JSON.parse(required('answer-json'));}catch{throw Error('Use a JSON array of 36 integers, each from 1 to 5.');}window.AgentTuneEnneagram.score(answers);if(root.querySelectorAll('[data-answer]').length!==36)throw Error('Wait for the item list to load.');root.querySelectorAll('[data-answer]').forEach((el,i)=>el.value=answers[i]);status('Answers imported locally. Score them below.');});
 bind('score-enneagram',()=>{const answers=[...root.querySelectorAll('[data-answer]')].map(el=>el.value===''?null:Number(el.value)),result=window.AgentTuneEnneagram.score(answers);result.answers=answers;result.contributions=Array.from({length:9},(_,i)=>({type:i+1,items:answers.slice(i*4,i*4+4)}));output(JSON.stringify(result,null,2),'enneagram-scores.json');$('score-bars').replaceChildren();for(const [type,value]of Object.entries(result.scores)){const row=node('div',null,{class:'tools-score-row'});row.append(node('span','Group '+type),node('progress',null,{value,max:20,'aria-label':'Group '+type+' total: '+value+' out of 20'}),node('span',value+'/20'));$('score-bars').append(row);}status(result.tied?'Tie: groups '+result.leaders.join(', ')+'. No single dominant type is assigned.':'Highest total: group '+result.dominantType+'. Synthetic demo result; this measures no personality trait.');});}
@@ -235,6 +249,20 @@ bind('build-card',()=>{const v=cardValues();if(!v.communication.trim()&&!v.feedb
 $('tool-output').addEventListener('input',()=>{$('card-preview').textContent=$('tool-output').value;$('share-result').hidden=true;});
 bind('share-card',()=>{const content=required('tool-output',2400);if(!$('share-confirm').checked)throw Error('Confirm that the card contains only information you want to share.');const url=new URL(location.href);url.search='';url.hash='card='+encodeURIComponent(content);$('share-url').value=url.href;$('share-result').hidden=false;status('Share link created. Anyone with it can read the card. The content is in the URL fragment and is not saved by AgentTune.');});
 bind('copy-share',()=>copy($('share-url').value));
-const sharedCard=window.AgentTuneSharedCard||location.hash;delete window.AgentTuneSharedCard;if(sharedCard.startsWith('#card=')){run(()=>{if(sharedCard.length>30000)throw Error('This shared card is too large.');const content=decodeURIComponent(sharedCard.slice(6));if(content.length>2400)throw Error('This shared card is too large.');output(content,'how-to-work-with-me.md');$('card-preview').textContent=content;status('Shared card loaded as plain text. Review it before using it as instructions.');});}
+const sharedCard=window.AgentTuneSharedCard||location.hash;delete window.AgentTuneSharedCard;cardShared=sharedCard.startsWith('#card=');if(sharedCard.startsWith('#card=')){run(()=>{if(sharedCard.length>30000)throw Error('This shared card is too large.');const content=decodeURIComponent(sharedCard.slice(6));if(content.length>2400)throw Error('This shared card is too large.');output(content,'how-to-work-with-me.md');$('card-preview').textContent=content;status('Shared card loaded as plain text. Review it before using it as instructions.');});}
 }
+
+// Every tool opens on a working example. A draft carried in the hash replaces it.
+(function boot(){
+  const carried=incomingDraft();
+  if(carried&&$('source')&&(kind==='checker'||kind==='converter')){$('source').value=carried;window.ATTextareas?.resize($('source'));}
+  if(carried&&kind==='converter')$('existing').value='';
+  if(kind==='preferences')$('build-preferences').click();
+  else if(kind==='checker')$('check-instructions').click();
+  else if(kind==='converter'){if(!carried&&$('destination')){$('destination').value='claude-code';$('destination-help').textContent=destination().help;}$('convert-instructions').click();}
+  else if(kind==='soul')window.__soulBoot?.();
+  else if(kind==='memory')$('review-memory').click();
+  else if(kind==='card'&&!cardShared)$('build-card').click();
+  if(carried){window.history?.replaceState?.(null,'',location.pathname+location.search);status('Your draft from the previous tool is loaded. Review it, then continue.');}
+})();
 })();

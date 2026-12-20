@@ -13,9 +13,9 @@
 .lab-eyebrow a {text-decoration:none}
 .lab-eyebrow span {margin:0 5px}
 .lab-deck p {font-size:clamp(17px,1.53vw,20px);line-height:1.5;max-width:51ch;margin:0}
-.lab-meta {display:flex;align-items:center;gap:12px;color:var(--green);font-size:15px;font-weight:500;line-height:1.35;margin-top:17px}
+.lab-meta {display:flex;align-items:center;gap:12px;color:var(--muted);font-size:15px;font-weight:500;line-height:1.35;margin-top:17px}
 .lab-meta svg{flex-shrink:0}
-.lab-panel {background:var(--surface);border:1px solid #d4ccbc;border-radius:15px;padding:clamp(20px,2.6vw,34px);min-width:0;box-shadow:0 2px 3px #39270d04,0 16px 26px -18px #39270d24}
+.lab-panel {background:var(--surface);border:1px solid #d4ccbc;border-radius:2px;padding:clamp(20px,2.6vw,34px);min-width:0}
 .lab-panel>h2#workbench-title {font:400 clamp(28px,2.5vw,37px)/1.08 var(--font-serif);letter-spacing:-.032em;margin:0 0 20px}
 .lab-page :where(h3){font:550 18px/1.32 var(--font-sans);letter-spacing:-.01em}
 .lab-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
@@ -24,20 +24,20 @@
 .lab-page :where(label,legend) {font-weight:550;line-height:1.4;font-size:15px;color:inherit}
 .lab-page :where(label){display:block}
 .lab-page :where(label,legend)+:where(input,textarea,select){margin-top:7px}
-.lab-page :where(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) {display:block;max-width:100%;width:100%;font:400 16px/1.45 var(--font-sans);border:1px solid #9e988b;border-radius:6px;background:#fffefa;color:var(--ink);min-height:44px;padding:9px 12px}
+.lab-page :where(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) {display:block;max-width:100%;width:100%;font:400 16px/1.45 var(--font-sans);border:1px solid #9e988b;border-radius:2px;background:var(--well);color:var(--ink);min-height:44px;padding:9px 12px}
 .lab-page :where(textarea){resize:vertical;min-height:112px;max-height:65vh;overflow-y:auto;white-space:pre-wrap}
-.lab-page :where(input[type=checkbox],input[type=radio],input[type=range]) {accent-color:var(--green)}
+.lab-page :where(input[type=checkbox],input[type=radio],input[type=range]) {accent-color:var(--ink)}
 .lab-page :where(button,select,summary,label:has(input[type=radio]),label:has(input[type=checkbox])) {cursor:pointer}
 .lab-page :where(button){font:500 15px/1.3 var(--font-sans);color:inherit}
 .lab-page :where(button:disabled){cursor:default;opacity:.55}
 .lab-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.lab-page .lab-btn {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font:550 15px/1.36 var(--font-sans);padding:10px 16px;border:1px solid #1d5144;background:#1d5144;border-radius:7px;color:white;text-decoration:none;max-width:100%;white-space:normal;text-align:center}
+.lab-page .lab-btn {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font:550 15px/1.36 var(--font-sans);padding:10px 16px;border:1px solid var(--ink);background:var(--ink);border-radius:2px;color:var(--bg);text-decoration:none;max-width:100%;white-space:normal;text-align:center}
 .lab-page .lab-btn.secondary{background:var(--surface);border-color:#b5ad9e;color:var(--ink)}
-.lab-page .lab-btn:hover:not(:disabled){background:#133d33;color:white;border-color:#133d33}
-.lab-page .lab-btn.secondary:hover:not(:disabled){background:var(--green-wash);color:#143d35}
+.lab-page .lab-btn:hover:not(:disabled){background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.lab-page .lab-btn.secondary:hover:not(:disabled){background:var(--well);color:var(--ink);border-color:var(--ink)}
 .lab-page .lab-note{font-size:14px;color:var(--muted);line-height:1.5}
-.lab-box,.lab-result{padding:clamp(16px,2vw,25px);background:#f4f1e9;border-radius:10px;min-width:0}
-.lab-result{background:#1d4037;color:#fffdf5}
+.lab-box,.lab-result{padding:clamp(16px,2vw,25px);background:#f4f1e9;border-radius:2px;min-width:0}
+.lab-result{background:var(--ink);color:#fffdf5}
 .lab-page .lab-result :where(h2,h3,h4,p,label,legend,li,strong,a){color:inherit}
 .lab-page .lab-result .lab-note {color:#dcebe4}
 .lab-page :is(.lab-btn,.lab-result a,.lab-result button):focus-visible{outline:3px solid #b34017;outline-offset:3px;box-shadow:0 0 0 3px white}
@@ -46,8 +46,8 @@
 .lab-page :where(td,th){text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--border)}
 .lab-page thead th{background:#eeeae1;color:var(--ink);font-weight:550}
 .lab-page :where(code,pre){font:400 .89em/1.55 var(--font-mono)}
-.lab-page pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--border);background:var(--well);border-radius:6px}
-.lab-page summary {color:var(--green);font-weight:550;padding:10px 0;min-height:44px}
+.lab-page pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--border);background:var(--well);border-radius:2px}
+.lab-page summary {color:var(--ink);font-weight:550;padding:10px 0;min-height:44px}
 .lab-reading {display:grid;grid-template-columns:minmax(0,44rem) minmax(0,1fr);gap:clamp(36px,6vw,90px);border-top:1px solid var(--border);margin:52px 0 54px;padding-top:42px}
 .lab-copy,.lab-aside{min-width:0}
 .lab-copy {font:400 18px/1.62 var(--font-sans)}
@@ -57,7 +57,7 @@
 .lab-copy h2,.lab-aside h2{font:400 clamp(30px,3.1vw,41px)/1.09 var(--font-serif);color:var(--ink);letter-spacing:-.035em;margin:44px 0 15px}
 .lab-copy h2:first-child{margin-top:0}
 .lab-copy h3{font:550 20px/1.3 var(--font-sans);margin:26px 0 10px}
-.lab-copy blockquote{border-left:3px solid #427c69;padding:4px 0 4px 20px;color:#204b40}
+.lab-copy blockquote{border-left:2px solid var(--border);padding:4px 0 4px 20px;color:var(--text)}
 .lab-copy blockquote p:last-child{margin-bottom:0}
 .lab-aside h2{margin:0 0 10px;font-size:27px}
 .lab-aside ul {list-style:none;padding:0}
@@ -76,7 +76,7 @@
  .lab-meta{font-size:14px;margin-top:11px;gap:8px}
  .lab-meta svg{width:40px}
  .lab-deck p,.lab-copy{font-size:16px}
- .lab-panel{padding:18px 15px;border-radius:12px}
+ .lab-panel{padding:18px 15px;border-radius:2px}
  .lab-panel>h2#workbench-title{margin-bottom:15px}
  .lab-page .lab-btn{padding:9px 12px}
  .lab-reading{margin-top:32px;padding-top:30px}
@@ -86,7 +86,7 @@
 @media(max-width:420px){.lab-panel{margin-inline:-4px}}
 @media print{.lab-page .lab-actions,.lab-page button,#at-consent{display:none!important}.lab-reading{display:block}.lab-panel{box-shadow:none}.lab-page .lab-result{background:transparent;color:var(--ink)}}
 /* Leave the work area unobstructed while visitors decide about analytics. */
-#lab-consent #at-consent {position:static;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;padding:12px 0;max-width:none;border:none;box-shadow:none;margin:14px auto 0}
+#lab-consent #at-consent {position:static;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;padding:12px 0;max-width:none;border:none;margin:14px auto 0}
 #lab-consent #at-consent p {margin:0}
 /* Use the longest word in each column when distributing narrow table widths. */
 .lab-page .lab-table :is(td,th){overflow-wrap:normal}

@@ -58,10 +58,11 @@
     </nav>
 
     <main class="ci-wrap" id="main" tabindex="-1">
-      <header class="ci-intro">
-        <p class="ci-eyebrow">AI custom instructions generator</p>
-        <h1>Write your <em>reply rules.</em></h1>
-        <p id="quick-local">Each style keeps its own edits on this device for seven days.</p>
+      <header class="tool-hero">
+        <p class="tool-eyebrow">Free tool · Custom instructions generator</p>
+        <h1>Your reply rules, ready to paste</h1>
+        <p class="tool-line">Pick a style, edit the rules and copy them into ChatGPT, Claude, Muse, Gemini or Grok.</p>
+        <p class="tool-runs">Runs in your browser. <span id="quick-local">Each style keeps its own edits on this device for seven days.</span></p>
       </header>
 
       <noscript><p>Enable JavaScript to edit and save drafts. You can also select and copy the example below.</p></noscript>
@@ -104,8 +105,10 @@
               <span id="quick-count"></span>
               <button type="button" id="quick-reset" class="ci-text-link" disabled>Reset this style</button>
             </div>
+            <div class="out-meter" id="quick-meter" hidden><span id="quick-meter-fill"></span></div>
+            <p class="ci-note ci-limit" id="quick-limit"></p>
             <p class="ci-note" id="quick-advice" aria-live="polite"></p>
-            <div class="ci-quick-actions">
+            <div class="ci-quick-actions out-bar">
               <button type="button" class="ci-copy" id="quick-copy">
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
                 Copy instructions
@@ -113,6 +116,7 @@
               <button type="button" id="quick-save" class="ci-text-link">Save .md</button>
             </div>
             <p id="quick-status" role="status" class="ci-note" aria-live="polite" aria-atomic="true"></p>
+            <p class="out-next">Next: <a href="/tools/instruction-checker" data-carry>check for conflicts</a> · <a href="/tools/instruction-converter" data-carry>convert to another app</a></p>
             <fieldset id="quick-feedback" hidden>
               <legend>Did the replies improve?</legend>
               <button type="button" data-feedback="setup_useful" aria-pressed="false">Yes</button>
@@ -120,7 +124,7 @@
               <button type="button" data-feedback="setup_untried" aria-pressed="false">Haven’t tried</button>
             </fieldset>
           </div>
-          <p class="ci-install"><span id="quick-steps"></span> <a id="quick-guide" href="/guides/chatgpt-personality-settings">Setup guide ↗</a></p>
+          <p class="ci-install"><span class="out-dest">Paste into: <strong id="quick-dest">ChatGPT</strong></span> <span id="quick-steps"></span> <a id="quick-guide" href="/guides/chatgpt-personality-settings">Setup guide ↗</a></p>
         </div>
       </section>
 
@@ -242,11 +246,10 @@
 
       </details>
       <div class="ci-after-tools">
-        <a href="/tools/instruction-checker">Check for conflicting rules ↗</a>
         <button class="ci-text-link" id="clear-drafts" type="button">Clear drafts</button>
       </div>
       <section style="max-width: 760px; margin-top: 48px;" class="guide-prose">
-        <h2>Where to paste your instructions</h2>
+        <h2>Where to paste, and the limit for each app</h2>
         <div class="guide-table-wrap" role="region" tabindex="0" aria-label="Setup instructions by app">
           <table>
             <thead>
@@ -254,16 +257,15 @@
             </thead>
             <tbody>
               <tr><th scope="row">ChatGPT</th><td>Web and desktop · Settings → Personalization → Custom instructions → ChatGPT. Mobile · Settings → Customize ChatGPT.</td><td><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI lists</a> 1,500 characters for Free and Go, and 5,000 for Plus, Pro, Business, Enterprise and Education. <a href="/guides/chatgpt-personality-settings">Project instructions</a> override conflicting lines inside that Project.</td></tr>
-              <tr><th scope="row">Claude</th><td>Initials → <strong>Settings → Profile</strong> → <em>What personal preferences should Claude consider in responses?</em></td><td>Account-wide across web, iOS, and Android. See <a href="/guides/claude-personality">Claude personality guide</a>.</td></tr>
-              <tr><th scope="row">Meta Muse &amp; OpenClaw</th><td><code>muse.ai</code> / app → <strong><code>Soul.md</code></strong> (voice), <code>Identity.md</code> (avatar/name), <code>Memory.md</code> (facts)</td><td>Keep voice rules in <code>Soul.md</code> (<a href="/guides/muse-personality">Muse guide</a> · <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw 3-file builder</a>).</td></tr>
-              <tr><th scope="row">Grok, Gemini &amp; Copilot</th><td>Grok: <strong>Customize Grok</strong>. Gemini: <strong>Personal Intelligence → Instructions for Gemini</strong>. Copilot: <strong>Chat settings → Custom instructions</strong>.</td><td>See the setup guides (<a href="/guides/grok-personality-settings">Grok</a> · <a href="/guides/gemini-personality">Gemini</a> · <a href="/guides/microsoft-copilot-custom-instructions-memory">Copilot</a>).</td></tr>
-              <tr><th scope="row">Coding agents</th><td><code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.windsurf/rules/</code>, or <code>.clinerules/</code></td><td>Use the <a href="/tools/claude-md-generator">CLAUDE.md generator</a> or <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Rules Matrix</a>.</td></tr>
+              <tr><th scope="row">Claude</th><td>Initials → <strong>Settings → Profile</strong> → <em>What personal preferences should Claude consider in responses?</em></td><td>No published limit. Account-wide across web, iOS, and Android. See <a href="/guides/claude-personality">Claude personality guide</a>.</td></tr>
+              <tr><th scope="row">Meta Muse &amp; OpenClaw</th><td><code>muse.ai</code> / app → <strong><code>Soul.md</code></strong> (voice), <code>Identity.md</code> (avatar/name), <code>Memory.md</code> (facts)</td><td>No published limit. Keep voice rules in <code>Soul.md</code> (<a href="/guides/muse-personality">Muse guide</a> · <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw 3-file builder</a>).</td></tr>
+              <tr><th scope="row">Grok, Gemini &amp; Copilot</th><td>Grok: <strong>Customize Grok</strong>. Gemini: <strong>Personal Intelligence → Instructions for Gemini</strong>. Copilot: <strong>Chat settings → Custom instructions</strong>.</td><td>No published limit for Grok or Gemini; Copilot is not covered here. See the setup guides (<a href="/guides/grok-personality-settings">Grok</a> · <a href="/guides/gemini-personality">Gemini</a> · <a href="/guides/microsoft-copilot-custom-instructions-memory">Copilot</a>).</td></tr>
+              <tr><th scope="row">Coding agents</th><td><code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.windsurf/rules/</code>, or <code>.clinerules/</code></td><td>Codex reads up to 32,768 bytes of combined <code>AGENTS.md</code> files by default (<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex guide</a>). Other agents: no published limit. Use the <a href="/tools/claude-md-generator">CLAUDE.md generator</a> or <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Rules Matrix</a>.</td></tr>
             </tbody>
           </table>
         </div>
-        <h2>How the generator works</h2>
-        <p>Try a typical question before and after adding a rule. Compare the replies or paste your prompt into the <a href="/tools/instruction-checker">Instruction Checker</a> to spot conflicts.</p>
-        <details class="lib-disclosure" open>
+        <h2>Questions</h2>
+        <details class="lib-disclosure">
           <summary>Where do I paste ChatGPT custom instructions on web and mobile?</summary>
           <p>On web or desktop, go to Settings → Personalization → Custom instructions → ChatGPT. On mobile, open Settings → Customize ChatGPT. Enable customization if prompted, add the rules and save.</p>
         </details>
@@ -279,34 +281,6 @@
           <summary>Are my generated instructions or edits sent to a server?</summary>
           <p>No. Drafts stay in this browser. They expire seven days after your last edit and are removed when you next open the generator. Use Clear drafts to remove them sooner. Imported quick drafts stay on this page. Selection links exclude edits and personal context.</p>
         </details>
-        <h2 style="margin-top:24px">Character limits and examples</h2>
-        <h3>How do app formats affect my text?</h3>
-        <p>Quick drafts copy exactly as shown. More options can add headings, model guidance and file markers. The advanced ChatGPT format uses a conservative 1,500-character budget so the result can fit Free and Go accounts. Review the final text before pasting.</p>
-        <div class="guide-table-wrap" role="region" tabindex="0" aria-label="Rule examples and what to check">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Instruction style</th>
-                <th scope="col">Example phrase</th>
-                <th scope="col">What you can check</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Vague adjective</th>
-                <td>“Be helpful, concise, and smart.”</td>
-                <td>What would a helpful answer look like on this task?</td>
-              </tr>
-              <tr>
-                <th scope="row">Behavioral constraint</th>
-                <td>“Lead with a recommendation. Give one reason. Flag uncertainty that could change my decision.”</td>
-                <td>Check the first sentence for a decision and the next for supporting evidence.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Prefer a quick side-by-side comparison to find your preferences first? Take the 2-minute <a href="/tests/ai-communication-style">AI Communication Style quiz</a>. See exact field limits and paste paths in <a href="/guides/chatgpt-personality-settings">ChatGPT Personality Settings</a>, <a href="/guides/ai-custom-instructions-character-limits">Custom Instructions Character Limits</a>, <a href="/guides/claude-personality">Claude Personality &amp; Projects</a>, or compare all 5 frameworks in <a href="/guides/how-to-give-your-ai-a-personality">How to Give Your AI a Personality</a>.</p>
-        <p>Calibrate rules against measured baselines across <a href="/models/">all 25 AI model profiles</a> and the <a href="/research/ai-personality-rankings">Personality Atlas</a>: <a href="/models/gpt-astra">GPT Astra</a> · <a href="/models/gpt-sol">GPT Sol</a> · <a href="/models/gpt-luna">GPT Luna</a> · <a href="/models/gpt-terra">GPT Terra</a> · <a href="/models/claude-opus">Claude Opus</a> · <a href="/models/claude-fable">Claude Fable</a> · <a href="/models/claude-sonnet">Claude Sonnet</a> · <a href="/models/claude-haiku">Claude Haiku</a> · <a href="/models/gemini-pro">Gemini Pro</a> · <a href="/models/gemini-flash">Gemini Flash</a> · <a href="/models/grok">Grok</a> · <a href="/models/muse-spark">Muse Spark</a> · <a href="/models/muse-wonder">Muse Wonder</a> · <a href="/models/deepseek-pro">DeepSeek Pro</a>.</p>
       </section>
     </main>
 
@@ -339,6 +313,8 @@
       grok: ['Grok', 'Open Customize Grok and add your preferences.', 'grok-personality-settings'],
       other: ['your app', 'Keep a backup. Add these rules to a prompt, custom instructions or a Markdown file.', 'how-to-give-your-ai-a-personality']
     };
+    // Limits come from guides/src/ai-custom-instructions-character-limits.json (OpenAI help). Other apps publish none.
+    const limits = {chatgpt: [['Free or Go', 1500], ['Plus, Pro, Business, Enterprise or Education', 5000]]};
     const key = 'at:quick-generator:v1', expiry = 7 * 86400000;
     const drafts = new Map();
     let selected = 'concise', revision = 0, storageOK = true;
@@ -399,6 +375,16 @@
       $('quick-count').textContent = n.toLocaleString() + (n === 1 ? ' character' : ' characters');
       $('quick-reset').disabled = value === starters[selected];
       $('quick-copy').disabled = $('quick-save').disabled = empty;
+      const tiers = limits[app.value];
+      $('quick-meter').hidden = !tiers;
+      if (tiers) {
+        const cap = (tiers.find(t => n <= t[1]) || tiers.at(-1))[1];
+        $('quick-meter-fill').style.width = Math.min(100, 100 * n / cap) + '%';
+        $('quick-meter').dataset.over = String(n > tiers.at(-1)[1]);
+        $('quick-limit').textContent = tiers.map(t => n.toLocaleString() + ' of ' + t[1].toLocaleString() + ' characters · ' + t[0]).join('. ');
+      } else $('quick-limit').textContent = 'No published limit for ' + destinations[app.value][0] + '. Check the field’s own counter if it shows one.';
+      const carry = n > 2400 ? '' : '#draft=' + encodeURIComponent(value);
+      document.querySelectorAll('[data-carry]').forEach(a => a.setAttribute('href', a.getAttribute('href').split('#')[0] + (empty ? '' : carry)));
       const advice = [];
       if (app.value === 'chatgpt' && n > 1500) {
         advice.push(n > 5000
@@ -417,6 +403,7 @@
     function updateApp() {
       const [,steps,guide] = destinations[app.value];
       $('quick-steps').textContent = steps;
+      $('quick-dest').textContent = destinations[app.value][0];
       $('quick-guide').href = '/guides/' + guide;
       measure();
     }

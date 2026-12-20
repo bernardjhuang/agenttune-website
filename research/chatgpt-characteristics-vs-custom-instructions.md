@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Try warmth for a more personal reply, enthusiasm for more energy, or a written rule for a specific behavior. Compare the difference on the same request.
 
-Illustrations plus 32 archived API replies
+Runs in your browser. Illustrations plus 32 archived API replies.
+
+## Next
+
+- [How to change ChatGPT’s personality](https://agent-tune.com/guides/chatgpt-personality-settings)
+- [20 ChatGPT custom instructions examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples)
+- [Your reply rules, ready to paste](https://agent-tune.com/tools/custom-instructions-generator)
 
 ## Choose the control for the problem
 

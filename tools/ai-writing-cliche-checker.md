@@ -6,7 +6,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 Start with the sample email or paste a draft. Spot familiar phrases, decide which ones earn their place and take a short writing preference back to your assistant.
 
-7 checks · English prose
+Runs in your browser. 7 checks · English prose.
+
+## Next
+
+- [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+- [A conflict report for your instructions](https://agent-tune.com/tools/instruction-checker)
+- [Can you beat our AI slop & sycophancy benchmark?](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
 ## Try cutting the first sentence
 

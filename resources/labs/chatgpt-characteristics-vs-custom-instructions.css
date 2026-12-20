@@ -1,11 +1,11 @@
 .tone-controls,.tone-compare{display:grid;grid-template-columns:1fr 2fr;gap:20px}
 .tone-controls select{margin-top:7px}
-.tone-switch{display:flex;gap:4px;background:var(--well);padding:4px;border-radius:7px;margin:6px 0}
-.tone-switch button{flex:1 1 auto;border-radius:5px;font-size:14px;line-height:1.3;min-height:38px;padding:6px}
-.tone-switch button[aria-pressed=true]{background:#fffefa;color:var(--accent-text);box-shadow:0 0 0 1px var(--border),0 2px 5px #493f3112;font-weight:600}
+.tone-switch{display:flex;gap:4px;background:var(--well);padding:4px;border-radius:2px;margin:6px 0}
+.tone-switch button{flex:1 1 auto;border-radius:2px;font-size:14px;line-height:1.3;min-height:38px;padding:6px}
+.tone-switch button[aria-pressed=true]{background:#fffefa;color:var(--accent-text);font-weight:600}
 .tone-lab .lab-note{margin:10px 0 16px}
 .tone-compare{grid-template-columns:1fr 1fr;gap:10px}
-.tone-paper{padding:22px;background:var(--well);border-radius:10px}
+.tone-paper{padding:22px;background:var(--well);border-radius:2px}
 .tone-paper.lab-result{background:#1c4036}
 .tone-paper>span{font:500 12px/1.35 var(--font-mono);text-transform:uppercase;letter-spacing:.07em}
 .tone-paper p{font:400 clamp(21px,2vw,27px)/1.28 var(--font-serif);margin:12px 0 0}

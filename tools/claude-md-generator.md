@@ -2,33 +2,59 @@ Source: https://agent-tune.com/tools/claude-md-generator
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 > **Agent & MCP equivalent:** Connect to `https://agent-tune.com/mcp` (Streamable HTTP, zero auth) to call `build_preferences`, `check_instructions`, `convert_instructions`, `list_roles`, `get_role`, or `get_free_tools` deterministically, or import `https://agent-tune.com/resources/tools/core.js` locally.
 
-Free tool · no signup
+Free tool · CLAUDE.md & AGENTS.md generator
 
-# Free CLAUDE.md generator.
+# Your project CLAUDE.md, ready to commit
 
-Answer three quick questions to build a clean project `CLAUDE.md` starter for Claude Code (Opus, Sonnet, and Fable). Want real repo examples? Read our [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality), or build personal tone rules in the [custom instructions generator](https://agent-tune.com/tools/custom-instructions-generator).
+Add your stack and commands, choose three habits, and copy a short `CLAUDE.md` for Claude Code. The same text works as `AGENTS.md`.
 
+Runs in your browser. [CLAUDE.md & output styles guide](https://agent-tune.com/guides/claude-code-personality) · [Personal tone rules](https://agent-tune.com/tools/custom-instructions-generator)
+
+## Your project
+
+An example project is filled in. Replace it or clear it
+
+.
+
+Stack
+
+Build command
+
+Test command
+
+Repo layout (one folder per line)
+
+src/ - application code
+tests/ - unit tests
+docs/ - written guides
 Testing style
 
 Write/update tests before implementationRegression tests for bugsTargeted tests for risky changes
-
 Diff scope
 
 Minimal diffsCurrent file only unless askedAdjacent cleanup allowed
-
 Dependencies
 
 Ask before adding packagesPrefer native APIs/existing utilitiesCommon packages allowed with rationale
+Add a “Generated with agent-tune.com” line
+
+## Your CLAUDE.md
+
+Paste into: **CLAUDE.md in your repo root**
+
+Save it as `CLAUDE.md` at the repo root, or merge it into the file you already have. Keep your own build and test commands. Use `~/.claude/CLAUDE.md` for personal rules.
+
+```
+
+```
+
+No published limit. Aim for well under 200 lines.
 
 Copy CLAUDE.md
 
-Download CLAUDE.md
+Save CLAUDE.md
 
-Merge this into `CLAUDE.md` in your repo root alongside your build and test commands. Keep what helps and [edit it like code](https://agent-tune.com/guides/claude-code-personality).
-
-```
-
-```
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to AGENTS.md or another app](https://agent-tune.com/tools/instruction-converter)
 
 ## What CLAUDE.md does.
 

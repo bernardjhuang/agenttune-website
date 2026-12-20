@@ -1,4 +1,4 @@
-.gk-samples .gk-label{margin:22px 0 12px;font:500 13px/1.45 var(--font-mono);color:var(--green);text-transform:uppercase;letter-spacing:.045em}
+.gk-samples .gk-label{margin:22px 0 12px;font:500 13px/1.45 var(--font-mono);color:var(--ink);text-transform:uppercase;letter-spacing:.045em}
 .gk-samples .gk-prompt{font:400 clamp(22px,2vw,28px)/1.27 var(--font-serif);letter-spacing:-.015em;margin-bottom:20px}
 .gk-samples .lab-box{padding:15px 18px;font-size:15px}
 .gk-samples .lab-box strong{color:#245546}

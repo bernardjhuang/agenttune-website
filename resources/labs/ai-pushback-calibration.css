@@ -7,7 +7,7 @@
 #push-lab details{margin-top:14px;border-top:1px solid #c9c3b8}
 #push-lab fieldset{margin-top:14px}
 #push-lab .push-options{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
-#push-lab .push-options label{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;background:#fffdf7;border:1px solid #bab6a8;border-radius:6px;font-size:15px}
+#push-lab .push-options label{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;background:#fffdf7;border:1px solid #bab6a8;border-radius:2px;font-size:15px}
 #push-lab .push-options label:has(:checked){border-color:#1c4637;background:#e4eee8;color:#1c4637}
 #push-lab input[type=radio]{width:17px;height:17px;margin:0;flex-shrink:0}
 #push-next{border-top:1px solid #ffffff66;margin-top:16px;padding-top:16px}

@@ -4,13 +4,13 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 [Home](https://agent-tune.com/) / [Free tools](https://agent-tune.com/tools/) / Communication preferences builder
 
-Free · No signup · Browser only
+Free tool · Communication preferences builder
 
-# Communication preferences builder
+# Your instructions, from your preferences
 
 Pick how much detail, warmth, and pushback you want from your AI. Review the plain-English rules and copy them into ChatGPT, Claude, Muse, or your coding agent.
 
-Everything runs in your browser tab. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
+Runs in your browser. Same logic for agents: MCP tool `build_preferences`. [Read guide](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) · [How we tested](https://agent-tune.com/methods)
 
 ## Choose your preferences
 
@@ -32,7 +32,11 @@ Where will you use it?
 
 Build my instructions
 
-## Review your output
+## Your instructions
+
+Paste into: **Choose where you will use it above.**
+
+Copy the text, paste it where you keep your instructions, and test it on a real task.
 
 Editable output
 
@@ -40,7 +44,9 @@ Your output will appear here.
 
 Copy output
 
-Download file
+Save file
+
+Next: [check for conflicts](https://agent-tune.com/tools/instruction-checker) · [convert to another app](https://agent-tune.com/tools/instruction-converter)
 
 Clear this tool’s text and history
 

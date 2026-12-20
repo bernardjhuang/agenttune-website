@@ -1,4 +1,105 @@
-/* Area stylesheet: tools.
+/* Area stylesheet: tools and labs.
  * Loaded after styles.css on /tools/* pages and every interactive lab (data-lab pages) (tools/enhance-pages.js areaSheets).
- * Shared components (key findings, action row, try-this panel, section disclosure,
- * footer) live at the end of styles.css; override them here only for this area. */
+ * Brand: 2px radius, recessed --well inputs, no shadows, ink primary buttons that warm to accent on hover.
+ * Green means verified or revised only. One hero, one output panel, one sticky Copy bar on phones. */
+
+/* One hero: eyebrow, H1 naming the output, one line, a muted "Runs in your browser" line. */
+.tool-hero { padding: 1.25rem 0 1.1rem; margin: 0 0 1.25rem; border-bottom: 1px solid var(--border); max-width: 52rem; }
+.tool-hero .tool-eyebrow { margin: 0 0 .5rem; font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--muted); font-size: 1rem; text-transform: none; }
+.tool-hero .tool-eyebrow a { color: inherit; text-decoration: none; }
+.tool-hero .tool-eyebrow a:hover { color: var(--accent-text); text-decoration: underline; }
+.tool-hero h1, .lab-page .tool-hero h1, .tools-main .tool-hero h1 { font: 400 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-serif); letter-spacing: -.015em; margin: 0; text-wrap: balance; color: var(--ink); }
+.tool-hero h1 em, .lab-page h1 em { font-style: normal; color: inherit; }
+.tool-hero .tool-line { margin: .75rem 0 0; font: 400 1.08rem/1.55 var(--font-serif); color: var(--text); max-width: 44rem; text-wrap: pretty; }
+.tool-hero .tool-runs, .comparison-top .tool-runs { margin: .6rem 0 0; font: 400 .86rem/1.5 var(--font-sans); color: var(--muted); }
+.tool-hero .tool-runs a, .comparison-top .tool-runs a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.tool-hero .tool-runs code { font: .95em var(--font-mono); }
+.lab-page .lab-lead { display: block; max-width: 52rem; padding: 1.25rem 0 1.1rem; gap: 0; }
+.lab-page .lab-lead .lab-deck { max-width: 44rem; font-size: 1.08rem; }
+.lab-page .lab-lead .lab-meta { display: block; margin: .6rem 0 0; font-size: .86rem; font-weight: 400; color: var(--muted); }
+.tools-main .tools-breadcrumb { font: 400 .85rem/1.4 var(--font-sans); color: var(--muted); margin: 0 0 .25rem; }
+.tools-main .tools-breadcrumb a { color: inherit; }
+
+/* Panels and wells: recessed inputs, matte surfaces, 2px corners, no shadows. */
+.tools-panel, .tools-card, .ci-sheet, .lab-panel, .lab-box { background: transparent; border: 1px solid var(--border); border-radius: 2px; box-shadow: none; }
+.ci-sheet { background: var(--bg); }
+.tools-panel textarea, .tools-panel select, .tools-panel input:not([type=checkbox]):not([type=radio]), .ci-quick textarea, .ci-quick select,
+.tools-main textarea, .tools-main select, .tools-main input[type=text], .tool-hero ~ * input[type=text],
+.lab-page :where(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) { background: var(--well); border: 1px solid var(--border); border-radius: 2px; }
+.tools-panel textarea.tools-output, .tool-out { background: var(--well); border: 1px solid var(--border); border-radius: 2px; }
+.tool-out { font: 400 .92rem/1.55 var(--font-mono); padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 50vh; overflow: auto; margin: 0 0 .5rem; color: var(--ink); }
+.tools-main [data-free-tool] .tools-layout > .tools-panel:not(.tools-output-panel), .tools-main .tools-layout > .tools-panel:first-child { background: transparent; }
+.tools-output-panel { background: var(--well); }
+.tools-output-panel textarea.tools-output, .tools-output-panel .tool-out { background: var(--bg); }
+.tools-main .tools-prose table { border-radius: 2px; }
+:is(.tools-main, .lab-page, .ci-wrap) button, :is(.tools-main, .lab-page, .ci-wrap) select, :is(.tools-main, .lab-page, .ci-wrap) input { border-radius: 2px; }
+
+/* Buttons: ink primary warms to accent; secondary is an outline; green is never a button colour. */
+.tools-main .tools-actions button, .tool-copy, .ci-quick .ci-copy, .lab-page .lab-btn { border-radius: 2px; min-height: 2.75rem; font-weight: 600; }
+.tools-main .tools-actions button:first-child:not(#clear-tool):not(#soul-backup), .tool-copy:not(.is-secondary), .ci-quick .ci-copy, .lab-page .lab-btn:not(.secondary) { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.tools-main .tools-actions button:first-child:not(:disabled):hover, .tool-copy:not(.is-secondary):hover, .ci-quick .ci-copy:hover:not(:disabled), .lab-page .lab-btn:not(.secondary):hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tools-main .tools-actions button:disabled, .ci-quick .ci-copy:disabled { opacity: .5; }
+.tool-copy.is-secondary, .lab-page .lab-btn.secondary, .tools-main .tools-actions button:not(:first-child) { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.tool-copy.is-secondary:hover, .tools-main .tools-actions button:not(:first-child):not(:disabled):hover { background: var(--well); color: var(--ink); }
+.tools-main .tools-actions { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+.tool-copy { padding: 10px 16px; cursor: pointer; font: 600 .97rem/1.3 var(--font-sans); }
+.lab-page [aria-pressed=true], .tools-main [aria-pressed=true], .ci-wrap [aria-pressed=true] { border-color: var(--ink); }
+.lab-page button[aria-pressed=true]:not(.lab-btn) { outline: 1px solid var(--ink); outline-offset: -2px; }
+.lab-page :where(input[type=checkbox], input[type=radio], input[type=range]), .tools-main input[type=checkbox] { accent-color: var(--ink); }
+.ci-choices button[aria-pressed=true] { box-shadow: none; border-color: var(--ink); background: var(--well); color: var(--ink); }
+.lab-page .lab-result { background: var(--ink); border-radius: 2px; }
+.lab-page summary, .lab-page a { color: var(--ink); }
+.lab-page .lab-copy a, .lab-page .lab-aside a, .lab-page .lab-next a { color: var(--accent-text); }
+.lab-links li a::after, .lab-links li strong { color: var(--ink) !important; }
+
+/* The output panel: Paste into, steps, text, limit meter, Copy and Save, then Next. */
+.out-dest { margin: 0 0 .25rem; font: 500 .95rem/1.45 var(--font-sans); color: var(--ink); }
+.out-dest span { color: var(--muted); font-weight: 400; }
+.out-steps { margin: 0 0 .75rem; }
+.out-meter { height: 6px; background: var(--border-soft); border-radius: 2px; overflow: hidden; margin: .5rem 0 .25rem; }
+.out-meter > span { display: block; height: 100%; width: 0; background: var(--ink); }
+.out-meter[data-over=true] > span { background: var(--accent); }
+.out-limit { margin: .25rem 0; white-space: pre-line; font-variant-numeric: tabular-nums; }
+.out-bar { margin-top: .5rem; }
+.out-next { margin: .75rem 0 0; font: 400 .95rem/1.5 var(--font-sans); color: var(--muted); }
+.out-next a { color: var(--accent-text); text-underline-offset: .2em; }
+.ci-install .out-dest { display: block; margin-bottom: .25rem; }
+.ci-quick #quick-meter { margin-top: 10px; }
+.ci-quick .ci-limit { white-space: normal; }
+
+/* Hub and cards. */
+.tools-main .hub-header { max-width: 52rem; }
+.tools-group { font: 400 1.4rem/1.2 var(--font-serif); margin: 2rem 0 .75rem; color: var(--ink); }
+.tools-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tools-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.1rem; }
+.tools-card h2 { font: 400 1.3rem/1.2 var(--font-serif); margin: .25rem 0 .5rem; letter-spacing: -.01em; }
+.tools-card h2 a { color: var(--ink); text-decoration: none; }
+.tools-card p { margin: 0 0 1rem; flex: 1; }
+.tools-card:hover { border-color: var(--ink); background: transparent; }
+.tools-open { font: 600 .92rem/1.3 var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--border); }
+.tools-open::after { content: " →"; }
+.tools-open:hover { color: var(--accent); text-decoration-color: currentColor; }
+.tools-kicker { font: 400 .98rem/1.3 var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: .08em; text-transform: none; color: var(--muted); }
+.tools-main #soul-preview strong, .tools-main .soul-compare #soul-after { color: var(--green); }
+
+/* Lab next steps, shown under the result. */
+.lab-next { margin: 1.25rem 0 0; padding: .9rem 0 0; border-top: 1px solid var(--border); }
+.lab-next h2 { font: 400 1rem/1.3 var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--muted); margin: 0 0 .4rem; }
+.lab-next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
+.lab-next li { font: 500 .95rem/1.4 var(--font-sans); }
+
+@media (max-width: 880px) {
+  .tools-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tools-cards { grid-template-columns: minmax(0, 1fr); }
+  .tool-hero { padding-top: .75rem; }
+  .tool-hero .tool-line { font-size: 1rem; }
+  /* Copy and Save stay in reach while the output scrolls. */
+  .out-bar { position: sticky; bottom: 0; z-index: 4; display: grid !important; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: .5rem; padding: .6rem 0; margin-inline: 0; background: var(--bg); border-top: 1px solid var(--border); }
+  .tools-output-panel .out-bar { background: var(--well); }
+  .out-bar button { width: 100%; justify-content: center; }
+  .ci-quick-actions.out-bar .ci-text-link { text-align: center; border: 1px solid var(--ink); border-radius: 2px; text-decoration: none; }
+  .lab-next ul { display: block; }
+  .lab-next li + li { margin-top: .4rem; }
+}
