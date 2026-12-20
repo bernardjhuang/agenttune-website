@@ -29,22 +29,17 @@
     if (pre) pre.textContent = text || '';
   }
 
-  function ensureShareSummaryButton(getSummaryText) {
-    const copyBtn = $('quiz-copy-tuning');
-    if (!copyBtn || !copyBtn.parentElement) return;
-    let shareBtn = $('quiz-share-summary');
-    if (!shareBtn) {
-      shareBtn = el('button', 'btn btn-secondary', 'Copy shareable result');
-      shareBtn.type = 'button';
-      shareBtn.id = 'quiz-share-summary';
-      copyBtn.parentElement.appendChild(shareBtn);
-    }
-    shareBtn.onclick = function () {
-      const txt = typeof getSummaryText === 'function' ? getSummaryText() : '';
-      if (!txt || !window.ATQuiz) return;
-      window.ATQuiz.copyTuning(txt, shareBtn);
-      if (window.atTrack) window.atTrack('quiz_share');
-    };
+  /* HEXACO has no library templates of its own: its extraversion, agreeableness, conscientiousness and
+     openness domains map to the matching high/low Big Five template. Honesty-Humility and Emotionality
+     have no counterpart, and an exact tie in distance from the midpoint leaves the result unmapped. */
+  function hexacoKey(means) {
+    let best = null, tied = false;
+    ['X', 'A', 'C', 'O'].forEach(function (k) {
+      const dev = Math.abs(means[k] - 3);
+      if (best === null || dev > best.dev) { best = { k: k, dev: dev, high: means[k] > 3 }; tied = false; }
+      else if (dev === best.dev) tied = true;
+    });
+    return !best || tied || best.dev === 0 ? null : best.k + '-' + (best.high ? 'high' : 'low');
   }
 
   function bindCopyDownload(getText, filenameFn, copyId, dlId, mime) {
@@ -221,6 +216,10 @@
       window.ATQuiz.focusScreen(document);
     }
 
+    window.ATQuiz.share({
+      state: state, codec: window.ATQuiz.codec.digits(total, 5), show: showResult,
+      key: function () { const r = Q.scoreHexaco60(state.answers, ITEMS); return r.status === 'complete' ? hexacoKey(r.means) : null; }
+    });
     bindCopyDownload(function () { return state.currentTuning; }, 'agenttune-hexaco-preferences.md');
     bindCopyDownload(function () { return state.currentJson; }, 'agenttune-hexaco60-result.json', 'quiz-copy-json', 'quiz-download-json', 'application/json');
 
@@ -395,6 +394,8 @@
     if (destSel) destSel.addEventListener('change', function () { renderResult(state.models); });
 
     bindCopyDownload(function () { return state.currentTuning; }, 'agenttune-ai-match-rules.md');
+    // This quiz keeps its own #m= link (read above); the shared block adds only the next step.
+    window.ATQuiz.share({ state: state, share: false, codec: window.ATQuiz.codec.digits(total, 5), show: showResult, key: function () { return null; } });
     const shareBtn = $('quiz-copy-share');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
@@ -404,11 +405,6 @@
         if (window.atTrack) window.atTrack('quiz_share');
       });
     }
-    ensureShareSummaryButton(function () {
-      const headline = ($('quiz-result-code') && $('quiz-result-code').textContent) || 'My AI style match';
-      const url = window.location.origin + window.location.pathname + (state.shareCode ? '#m=' + state.shareCode : '');
-      return headline + ' — tested across 25 AI model families on AgentTune: ' + url;
-    });
 
     $('quiz-restart').addEventListener('click', function () {
       advance.cancel();
@@ -549,9 +545,9 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, config.filename);
-    ensureShareSummaryButton(function () {
-      const headline = ($('quiz-result-code') && $('quiz-result-code').textContent) || document.title;
-      return headline + ' — free local AI tuning quiz on AgentTune: ' + window.location.origin + window.location.pathname;
+    window.ATQuiz.share({
+      state: state, show: showResult, key: function () { return null; },
+      codec: window.ATQuiz.codec.choices(ITEMS.map(function (item) { return item.options.map(function (o) { return o.id; }); }))
     });
 
     $('quiz-restart').addEventListener('click', function () {
@@ -682,9 +678,9 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, 'agenttune-communication-style.md');
-    ensureShareSummaryButton(function () {
-      const axes = Array.from(document.querySelectorAll('#quiz-result-scores .nq-score-top strong')).slice(0, 3).map(function (n) { return n.textContent; }).join(' · ');
-      return 'My AI Communication Style (' + axes + ') — 12 A/B pair diagnostic on AgentTune: ' + window.location.origin + window.location.pathname;
+    window.ATQuiz.share({
+      state: state, show: showResult, key: function () { return null; },
+      codec: window.ATQuiz.codec.choices(ITEMS.map(function () { return ['A', 'B']; }))
     });
     $('quiz-restart').addEventListener('click', function () {
       advance.cancel();
@@ -827,9 +823,9 @@
     }
 
     bindCopyDownload(function () { return state.currentOutput; }, 'agenttune-anti-slop-rules.md');
-    ensureShareSummaryButton(function () {
-      const tier = ($('quiz-result-code') && $('quiz-result-code').textContent) || 'Completed';
-      return 'AI Slop & Sycophancy Challenge: ' + tier + ' — try the 8-round benchmark quiz: ' + window.location.origin + window.location.pathname;
+    window.ATQuiz.share({
+      state: state, show: showResult, key: function () { return null; },
+      codec: window.ATQuiz.codec.choices(ROUNDS.map(function (r) { return r.options.map(function (o) { return o.id; }); }))
     });
     $('quiz-restart').addEventListener('click', function () {
       state.currentIndex = 0;

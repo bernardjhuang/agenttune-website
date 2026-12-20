@@ -78,3 +78,12 @@ You use the same instruction file across Claude, GPT, Gemini, Qwen, and DeepSeek
 - **Source:** https://agent-tune.com/research/ai-cross-model-prompt-portability
 - **Fix rule:** Write portable cross-model instructions as a short numbered checklist of observable rules rather than personality adjectives or 4-letter labels.
 
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Stop sycophancy: the guide](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) | https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md |
+
+Result link: `https://agent-tune.com/tests/ai-slop-sycophancy-challenge#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/ai-slop-sycophancy-challenge.json

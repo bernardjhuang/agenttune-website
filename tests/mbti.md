@@ -58,3 +58,29 @@ Scores do not authorize installation or override explicit communication preferen
 
 - Preserves the previous AgentTune website wording, display order, keys and response anchors. This is a versioned AgentTune adaptation, not an unmodified publisher edition.
 - Item 1 retains the historical substituted second pole. Tied axes remain unresolved unless the user explicitly supplies a preference; preferences are not scored evidence.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| INTJ | [INTJ Architect template](https://agent-tune.com/library/mbti/intj) | https://agent-tune.com/library/mbti/intj.md |
+| INTP | [INTP Logician template](https://agent-tune.com/library/mbti/intp) | https://agent-tune.com/library/mbti/intp.md |
+| INFJ | [INFJ Advocate template](https://agent-tune.com/library/mbti/infj) | https://agent-tune.com/library/mbti/infj.md |
+| INFP | [INFP Mediator template](https://agent-tune.com/library/mbti/infp) | https://agent-tune.com/library/mbti/infp.md |
+| ISTJ | [ISTJ Inspector template](https://agent-tune.com/library/mbti/istj) | https://agent-tune.com/library/mbti/istj.md |
+| ISTP | [ISTP Virtuoso template](https://agent-tune.com/library/mbti/istp) | https://agent-tune.com/library/mbti/istp.md |
+| ISFJ | [ISFJ Defender template](https://agent-tune.com/library/mbti/isfj) | https://agent-tune.com/library/mbti/isfj.md |
+| ISFP | [ISFP Adventurer template](https://agent-tune.com/library/mbti/isfp) | https://agent-tune.com/library/mbti/isfp.md |
+| ENTJ | [ENTJ Commander template](https://agent-tune.com/library/mbti/entj) | https://agent-tune.com/library/mbti/entj.md |
+| ENTP | [ENTP Debater template](https://agent-tune.com/library/mbti/entp) | https://agent-tune.com/library/mbti/entp.md |
+| ENFJ | [ENFJ Protagonist template](https://agent-tune.com/library/mbti/enfj) | https://agent-tune.com/library/mbti/enfj.md |
+| ENFP | [ENFP Campaigner template](https://agent-tune.com/library/mbti/enfp) | https://agent-tune.com/library/mbti/enfp.md |
+| ESTJ | [ESTJ Executive template](https://agent-tune.com/library/mbti/estj) | https://agent-tune.com/library/mbti/estj.md |
+| ESTP | [ESTP Entrepreneur template](https://agent-tune.com/library/mbti/estp) | https://agent-tune.com/library/mbti/estp.md |
+| ESFJ | [ESFJ Consul template](https://agent-tune.com/library/mbti/esfj) | https://agent-tune.com/library/mbti/esfj.md |
+| ESFP | [ESFP Entertainer template](https://agent-tune.com/library/mbti/esfp) | https://agent-tune.com/library/mbti/esfp.md |
+| other or tied | [Browse the 16-Type templates](https://agent-tune.com/library/#mbti) | https://agent-tune.com/library/#mbti |
+
+Result link: `https://agent-tune.com/tests/mbti#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/mbti.json

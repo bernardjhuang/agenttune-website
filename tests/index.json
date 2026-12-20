@@ -1,0 +1,180 @@
+{
+  "schema": "agenttune-quiz-catalogue-v1",
+  "site": "https://agent-tune.com",
+  "generated_for": "2026-11-27",
+  "quiz_count": 12,
+  "interactive_test_count": 1,
+  "groups": [
+    {
+      "id": "quick",
+      "title": "Quick quizzes"
+    },
+    {
+      "id": "personality",
+      "title": "Personality tests"
+    },
+    {
+      "id": "assistant",
+      "title": "Test your assistant"
+    }
+  ],
+  "quizzes": [
+    {
+      "slug": "which-ai-matches-you",
+      "title": "Which AI Model Matches You?",
+      "group": "quick",
+      "time": "2 min",
+      "item_count": 10,
+      "item_unit": "questions",
+      "you_get": "Your three closest AI models, plus rules to copy into the assistant you already use.",
+      "page": "https://agent-tune.com/tests/which-ai-matches-you",
+      "markdown": "https://agent-tune.com/tests/which-ai-matches-you.md",
+      "data": "https://agent-tune.com/tests/which-ai-matches-you.json"
+    },
+    {
+      "slug": "ai-communication-style",
+      "title": "AI Communication Style",
+      "group": "quick",
+      "time": "3 min",
+      "item_count": 12,
+      "item_unit": "reply pairs",
+      "you_get": "Six reply habits, with rules to paste into ChatGPT, Claude or Muse.",
+      "page": "https://agent-tune.com/tests/ai-communication-style",
+      "markdown": "https://agent-tune.com/tests/ai-communication-style.md",
+      "data": "https://agent-tune.com/tests/ai-communication-style.json"
+    },
+    {
+      "slug": "muse-soul-quiz",
+      "title": "Meta Muse Soul.md Quiz",
+      "group": "quick",
+      "time": "2 min",
+      "item_count": 8,
+      "item_unit": "questions",
+      "you_get": "A Soul.md draft for Meta Muse or OpenClaw.",
+      "page": "https://agent-tune.com/tests/muse-soul-quiz",
+      "markdown": "https://agent-tune.com/tests/muse-soul-quiz.md",
+      "data": "https://agent-tune.com/tests/muse-soul-quiz.json"
+    },
+    {
+      "slug": "coding-agent-style",
+      "title": "Coding Agent Style Quiz",
+      "group": "quick",
+      "time": "2 min",
+      "item_count": 10,
+      "item_unit": "scenarios",
+      "you_get": "A short CLAUDE.md, AGENTS.md or Cursor rules block.",
+      "page": "https://agent-tune.com/tests/coding-agent-style",
+      "markdown": "https://agent-tune.com/tests/coding-agent-style.md",
+      "data": "https://agent-tune.com/tests/coding-agent-style.json"
+    },
+    {
+      "slug": "pushback-conflict-style",
+      "title": "Pushback & Conflict Style",
+      "group": "quick",
+      "time": "1 min",
+      "item_count": 5,
+      "item_unit": "questions",
+      "you_get": "Rules for how directly your AI should disagree with you.",
+      "page": "https://agent-tune.com/tests/pushback-conflict-style",
+      "markdown": "https://agent-tune.com/tests/pushback-conflict-style.md",
+      "data": "https://agent-tune.com/tests/pushback-conflict-style.json"
+    },
+    {
+      "slug": "ai-slop-sycophancy-challenge",
+      "title": "AI Slop & Sycophancy Challenge",
+      "group": "quick",
+      "time": "3 min",
+      "item_count": 8,
+      "item_unit": "rounds",
+      "you_get": "A score out of 8, the study behind each answer, and fixes for the ones you missed.",
+      "page": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge",
+      "markdown": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge.md",
+      "data": "https://agent-tune.com/tests/ai-slop-sycophancy-challenge.json"
+    },
+    {
+      "slug": "hexaco",
+      "title": "IPIP-HEXACO (60 items)",
+      "group": "personality",
+      "time": "7 min",
+      "item_count": 60,
+      "item_unit": "statements",
+      "you_get": "Six trait scores and a side-by-side with 25 AI models.",
+      "page": "https://agent-tune.com/tests/hexaco",
+      "markdown": "https://agent-tune.com/tests/hexaco.md",
+      "data": "https://agent-tune.com/tests/hexaco.json"
+    },
+    {
+      "slug": "big-five",
+      "title": "Big Five (IPIP-50)",
+      "group": "personality",
+      "time": "7 min",
+      "item_count": 50,
+      "item_unit": "statements",
+      "you_get": "Five trait totals and the closest template for your strongest trait.",
+      "page": "https://agent-tune.com/tests/big-five",
+      "markdown": "https://agent-tune.com/tests/big-five.md",
+      "data": "https://agent-tune.com/tests/big-five.json"
+    },
+    {
+      "slug": "mbti",
+      "title": "16-Type (MBTI-style)",
+      "group": "personality",
+      "time": "5 min",
+      "item_count": 32,
+      "item_unit": "word pairs",
+      "you_get": "A four-letter type, with ties left open, and its template.",
+      "page": "https://agent-tune.com/tests/mbti",
+      "markdown": "https://agent-tune.com/tests/mbti.md",
+      "data": "https://agent-tune.com/tests/mbti.json"
+    },
+    {
+      "slug": "enneagram",
+      "title": "Enneagram (OEPS)",
+      "group": "personality",
+      "time": "5 min",
+      "item_count": 36,
+      "item_unit": "statements",
+      "you_get": "A type from 1 to 9, a wing, and its template.",
+      "page": "https://agent-tune.com/tests/enneagram",
+      "markdown": "https://agent-tune.com/tests/enneagram.md",
+      "data": "https://agent-tune.com/tests/enneagram.json"
+    },
+    {
+      "slug": "disc",
+      "title": "DISC (ODAT)",
+      "group": "personality",
+      "time": "3 min",
+      "item_count": 16,
+      "item_unit": "statements",
+      "you_get": "Your work style (D, I, S or C) and its template.",
+      "page": "https://agent-tune.com/tests/disc",
+      "markdown": "https://agent-tune.com/tests/disc.md",
+      "data": "https://agent-tune.com/tests/disc.json"
+    },
+    {
+      "slug": "attachment",
+      "title": "Attachment (ECR-R)",
+      "group": "personality",
+      "time": "5 min",
+      "item_count": 36,
+      "item_unit": "statements",
+      "you_get": "Two scores (anxiety and avoidance), a style, and its template.",
+      "page": "https://agent-tune.com/tests/attachment",
+      "markdown": "https://agent-tune.com/tests/attachment.md",
+      "data": "https://agent-tune.com/tests/attachment.json"
+    }
+  ],
+  "interactive_tests": [
+    {
+      "slug": "ai-pushback-calibration",
+      "title": "AI Pushback Test",
+      "group": "assistant",
+      "time": "5 min",
+      "item_count": 2,
+      "item_unit": "checks",
+      "you_get": "Whether your assistant holds a correct answer and accepts a valid correction.",
+      "page": "https://agent-tune.com/tests/ai-pushback-calibration",
+      "markdown": "https://agent-tune.com/tests/ai-pushback-calibration.md"
+    }
+  ]
+}

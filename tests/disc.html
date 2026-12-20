@@ -69,6 +69,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
+    <div id="at-quiz-data" hidden data-json="{&quot;slug&quot;:&quot;disc&quot;,&quot;template_map&quot;:{&quot;D&quot;:{&quot;label&quot;:&quot;D Dominance template&quot;,&quot;url&quot;:&quot;/library/disc/d-dominance&quot;,&quot;note&quot;:&quot;Lead with the result, recommendation, and next action.&quot;},&quot;I&quot;:{&quot;label&quot;:&quot;I Influence template&quot;,&quot;url&quot;:&quot;/library/disc/i-influence&quot;,&quot;note&quot;:&quot;Be energetic, conversational, and people-aware.&quot;},&quot;S&quot;:{&quot;label&quot;:&quot;S Steadiness template&quot;,&quot;url&quot;:&quot;/library/disc/s-steadiness&quot;,&quot;note&quot;:&quot;Be patient, calm, and consistent.&quot;},&quot;C&quot;:{&quot;label&quot;:&quot;C Conscientiousness template&quot;,&quot;url&quot;:&quot;/library/disc/c-conscientiousness&quot;,&quot;note&quot;:&quot;Be accurate, organized, and evidence-led.&quot;}},&quot;fallback_template&quot;:{&quot;label&quot;:&quot;Browse the DISC templates&quot;,&quot;url&quot;:&quot;/library/#disc&quot;,&quot;note&quot;:&quot;This result does not point to a single template, so pick the one that fits you.&quot;},&quot;generator&quot;:{&quot;label&quot;:&quot;Custom instructions generator&quot;,&quot;url&quot;:&quot;/tools/custom-instructions-generator&quot;,&quot;note&quot;:&quot;Write your own rules, or edit these.&quot;},&quot;related&quot;:{&quot;label&quot;:&quot;Take the 16-Type (MBTI-style)&quot;,&quot;url&quot;:&quot;/tests/mbti&quot;,&quot;note&quot;:&quot;5 min · 32 word pairs&quot;}}"></div>
     <h1 class="sr-only">Free DISC personality test.</h1>
 
     <section class="quiz-intro" id="quiz-intro">
@@ -77,18 +78,18 @@
       <div class="h-hero h-research-hero h-hero-italic" style="color: #855b1c;">Instant results, then your tuning file.</div>
       <p class="lede">Answer 16 quick questions—our fastest test (~3 minutes). Your score runs locally in your browser and gives you a copy-paste AI tuning file matched to your DISC work style.</p>
 
-      <div class="quiz-intro-meta">
-        <div><strong>Instrument:</strong> ODAT (Open DISC Assessment Test)</div>
-        <div><strong>Format:</strong> 16 statements · 1 to 5 scale (Disagree → Agree)</div>
-        <div><strong>Time:</strong> ~3 minutes</div>
-        <div><strong>Returns:</strong> D / I / S / C + optional blend</div>
-      </div>
+      
 
       <div class="cta-row">
         <button type="button" class="btn btn-primary" id="quiz-start" style="background: #855b1c; border-color: #d99632;">Start the test →</button>
       </div>
 
-      <p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> keys for fast input. No email or signup required — <a href="/research/ai-disc-personalities">compare 25 AI model families on DISC</a> (e.g., <a href="/models/gpt-astra">GPT Astra</a>, <a href="/models/gpt-sol">GPT Sol</a>, and <a href="/models/grok">Grok</a>), or browse <a href="/library/#disc">all 4 DISC templates</a> directly.</p>
+      <div class="quiz-notes"><div class="quiz-intro-meta">
+        <div><strong>Instrument:</strong> ODAT (Open DISC Assessment Test)</div>
+        <div><strong>Format:</strong> 16 statements · 1 to 5 scale (Disagree → Agree)</div>
+        <div><strong>Time:</strong> ~3 minutes</div>
+        <div><strong>Returns:</strong> D / I / S / C + optional blend</div>
+      </div><p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> keys for fast input. No email or signup required — <a href="/research/ai-disc-personalities">compare 25 AI model families on DISC</a> (e.g., <a href="/models/gpt-astra">GPT Astra</a>, <a href="/models/gpt-sol">GPT Sol</a>, and <a href="/models/grok">Grok</a>), or browse <a href="/library/#disc">all 4 DISC templates</a> directly.</p>
 
       <!-- WHAT DISC MEASURES -->
       <div class="quiz-intro-chart">
@@ -118,7 +119,7 @@
           <line x1="50" y1="250" x2="450" y2="250" stroke="#7a7468" stroke-width="1" stroke-dasharray="4 4"/>
           <line x1="250" y1="50" x2="250" y2="450" stroke="#7a7468" stroke-width="1" stroke-dasharray="4 4"/>
         </svg>
-      </div>
+      </div></div>
     </section>
 
     <section class="quiz-runner" id="quiz-runner" hidden>
@@ -166,37 +167,17 @@
         <div id="quiz-tie-links" class="quiz-tie-links" hidden></div>
         <div id="quiz-export-panel">
         <h2 class="quiz-result-section-h">Your tuning file</h2>
-        <article class="c-editor" id="quiz-result-editor">
-          <div class="c-titlebar">
-            <div class="c-dots"><span></span><span></span><span></span></div>
-            <div class="c-titlebar-label" id="quiz-editor-titlebar">~/.agenttune/tuning.md</div>
-            <div style="width: 50px;"></div>
+        <div class="nq-output-well" id="quiz-result-editor">
+          <div class="nq-output-head"><span class="nq-output-filename" id="quiz-editor-tab">tuning.md</span><span class="nq-char-count" id="quiz-editor-status"></span></div>
+          <span id="quiz-editor-titlebar" hidden></span><div id="quiz-editor-gutter" hidden></div>
+          <pre class="nq-output-pre" id="quiz-editor-code" tabindex="0" role="region" aria-label="Your tuning file"></pre>
+          <div class="questionnaire-actions">
+            <button class="btn btn-primary" id="quiz-copy-tuning" type="button">Copy rules</button>
+            <button class="btn btn-secondary" id="quiz-download-tuning" type="button">Download file</button>
+            <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
           </div>
-          <div class="c-tabs">
-            <div class="c-tab is-active">
-              <span class="c-tab-dot"></span>
-              <span id="quiz-editor-tab">tuning.md</span>
-              <span class="c-tab-close">×</span>
-            </div>
-          </div>
-          <div class="c-editor-body" tabindex="0" role="region" aria-label="Your tuning file">
-            <div class="c-gutter" id="quiz-editor-gutter" aria-hidden="true"></div>
-            <pre class="c-code" id="quiz-editor-code"></pre>
-          </div>
-          <div class="c-statusbar">
-            <div class="c-statusbar-left">
-              <span id="quiz-editor-status">● tuning.md</span>
-              <span>Markdown · UTF-8 · MIT</span>
-            </div>
-            <div class="c-statusbar-actions">
-              <button class="c-status-btn" id="quiz-download-tuning" type="button">↓ Download</button>
-              <button class="c-status-btn is-strong" id="quiz-copy-tuning" type="button">⌘C · Copy</button>
-            </div>
-          </div>
-        </article>
-        <div class="quiz-result-actions" style="margin-top: 14px;">
-          <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
         </div>
+        
 
         <h2 class="quiz-result-section-h" style="margin-top: 32px;">Add it to your agent</h2>
         <p class="quiz-result-integration-lede">Choose ChatGPT, Claude, Meta Muse, Grok, Gemini, or a coding agent. Pick a destination and copy your personalized prompt.</p>
@@ -207,16 +188,7 @@
 
       <div id="ai-model-match-slot" hidden></div>
 
-      <div class="quiz-result-next">
-        <h3>Stack another system</h3>
-        <p class="muted">Compare your DISC style with <a href="/research/ai-disc-personalities">25 AI model families on DISC</a> and <a href="/models/">all 25 model profiles</a>, or take another test:</p>
-        <div class="quiz-result-next-grid">
-          <a class="quiz-next-card" href="/tests/mbti" style="border-top-color: #5b4dc0;"><span class="pill" style="background: rgba(91,77,192,0.12); color: #5b4dc0;">MBTI</span><div class="quiz-next-card-name">Get your MBTI tuning</div><div class="quiz-next-card-meta">5-minute questionnaire →</div></a>
-          <a class="quiz-next-card" href="/tests/enneagram" style="border-top-color: #2f8a5b;"><span class="pill" style="background: rgba(47,138,91,0.12); color: #246f48;">Enneagram</span><div class="quiz-next-card-name">Get your Enneagram tuning</div><div class="quiz-next-card-meta">5-minute questionnaire →</div></a>
-          <a class="quiz-next-card" href="/tests/attachment" style="border-top-color: #e07a8a;"><span class="pill" style="background: rgba(224,122,138,0.14); color: #914d59;">Attachment</span><div class="quiz-next-card-name">Get your Attachment tuning</div><div class="quiz-next-card-meta">5-min ECR-R test →</div></a>
-          <a class="quiz-next-card" href="/tests/big-five" style="border-top-color: #3a72c4;"><span class="pill" style="background: rgba(58,114,196,0.12); color: #3160a7;">OCEAN</span><div class="quiz-next-card-name">Get your OCEAN tuning</div><div class="quiz-next-card-meta">7-min IPIP-50 test →</div></a>
-        </div>
-      </div>
+      
 
       <div class="cta-row" style="justify-content: center; margin-top: 32px;">
         <button type="button" class="btn btn-secondary" id="quiz-restart">Retake DISC test</button>
@@ -311,7 +283,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all 12 tests</a></span>
+      <span><a href="/tests/">← All 12 quizzes</a></span>
     </footer>
 
   </div>
@@ -340,6 +312,7 @@
     const $ = id => document.getElementById(id);
     const advance = window.ATQuiz.transition();
     const draft = window.ATQuiz.draft(document, state, 16, 5, instrumentId+'@'+instrumentVersion);
+    window.ATQuiz.share({state,codec:window.ATQuiz.codec.digits(16,5),show:()=>showResult(),key:()=>{const r=computeResult(state.answers);const v=Object.values(r.scores||{}),mx=Math.max(...v);return v.filter(x=>x===mx).length===1?r.dominant:null;}});
     draft.bind(() => { $("quiz-intro").hidden = true; $("quiz-runner").hidden = false; renderQuestion(); window.ATQuiz.focusScreen(document); });
 
     $("quiz-start").addEventListener("click", () => {

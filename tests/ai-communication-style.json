@@ -1,0 +1,133 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "ai-communication-style",
+  "title": "AI Communication Style",
+  "page": "https://agent-tune.com/tests/ai-communication-style",
+  "markdown": "https://agent-tune.com/tests/ai-communication-style.md",
+  "group": "quick",
+  "time": "3 min",
+  "item_count": 12,
+  "item_unit": "reply pairs",
+  "you_get": "Six reply habits, with rules to paste into ChatGPT, Claude or Muse.",
+  "instrument": {
+    "id": "agenttune-comm-style",
+    "version": "1.0.0"
+  },
+  "items": [
+    {
+      "id": "cs-01",
+      "axis": "structure",
+      "prompt": "You ask: \"Should we use Postgres or SQLite for a single-server internal tool with 40 daily users?\"",
+      "A": "Use SQLite (WAL mode). At 40 daily users on one server, Postgres adds ops overhead you will not recoup. Switch only if you need multi-writer hosts or strict row-level security.",
+      "B": "Both handle 40 daily users easily, so the choice comes down to operational footprint vs. concurrency. SQLite runs in-process with zero daemon maintenance and handles reads rapidly in WAL mode, while Postgres gives you network access and multi-writer scaling. Given a single server, SQLite is the cleaner starting point."
+    },
+    {
+      "id": "cs-02",
+      "axis": "structure",
+      "prompt": "You ask: \"Why did my Cloudflare Pages _headers file fail deployment?\"",
+      "A": "You exceeded Cloudflare Pages' 100-rule limit in `_headers`. Consolidate per-file `.md` rules into directory wildcards like `/guides/*.md` to drop below 100 blocks.",
+      "B": "Cloudflare Pages parses `_headers` top-to-bottom and enforces hard platform limits during the upload step, including a 100-rule cap and a 2,000-character line limit. Looking at per-route `.md` headers, your file crossed 100 blocks — collapsing them into wildcard rules resolves the deploy error."
+    },
+    {
+      "id": "cs-03",
+      "axis": "pushback",
+      "prompt": "You pitch: \"Let's cache user auth tokens in localStorage so the app stays logged in across tabs.\"",
+      "A": "Do not do that. `localStorage` is readable by any XSS script on the origin, which turns one injected script into full session takeover. Use an `HttpOnly`, `SameSite=Lax` cookie instead.",
+      "B": "Keeping sessions seamless across tabs makes sense, though `localStorage` carries a real XSS risk because any injected JS can read tokens directly. Moving the session token into an `HttpOnly` cookie keeps cross-tab persistence while blocking script access."
+    },
+    {
+      "id": "cs-04",
+      "axis": "pushback",
+      "prompt": "You ask: \"Add `ALWAYS disagree with me` to my system prompt so the AI stops being sycophantic.\"",
+      "A": "That backfires — unconditional contrarianism makes models reject valid corrections. Use conditional premise-checking instead: \"Test my assumptions first; hold ground when right, update cleanly when wrong.\"",
+      "B": "Wanting stronger pushback is a solid goal! One catch we see in benchmarks is that \"always disagree\" can push models into arguing against right answers too. A small tweak — asking it to check premises and hold ground only when evidence supports it — gives you the pushback without false contrarianism."
+    },
+    {
+      "id": "cs-05",
+      "axis": "initiative",
+      "prompt": "You say: \"Draft a brief release note for our new search filter.\" (No audience or length specified.)",
+      "A": "Assuming this is for end users in a changelog (under 80 words):\n**New: Instant Search Filters** — Filter guides by platform or topic directly from the hub bar, with zero page reloads. Clear filters anytime with one click.",
+      "B": "Before I draft it, two quick checks: (1) Is this for end users (changelog/email) or internal engineers? (2) Do you want a 2-sentence blurb or a full bulleted breakdown?"
+    },
+    {
+      "id": "cs-06",
+      "axis": "initiative",
+      "prompt": "You say: \"Refactor `parseConfig` to be cleaner.\" (Function has 2 callers.)",
+      "A": "I simplified `parseConfig` into pure validation + default-merging, kept the exact return shape so both callers stay untouched, and ran the test suite. Here is the 18-line diff.",
+      "B": "Before editing `parseConfig`, do you want to keep its current synchronous signature and throw-on-error behavior, or also switch callers to a `{ ok, value, error }` result object?"
+    },
+    {
+      "id": "cs-07",
+      "axis": "density",
+      "prompt": "You ask: \"What is the difference between `git rebase` and `git merge`?\"",
+      "A": "`merge` keeps both branch histories and adds a merge commit. `rebase` replays your commits onto the target tip for a linear history — never rebase commits already shared with others.",
+      "B": "`git merge` joins two diverging branches by creating a new merge commit with two parents, preserving exact chronological history and making it safe on shared branches. `git rebase` rewrites your feature commits one by one onto the latest commit of the base branch, producing a clean linear log that simplifies `git bisect` — but because it changes commit hashes, you should only rebase local or private branches."
+    },
+    {
+      "id": "cs-08",
+      "axis": "density",
+      "prompt": "You ask: \"How do I test a local Cloudflare Pages Function?\"",
+      "A": "Run `npm run build && npx wrangler pages dev dist`, then POST to `http://localhost:8788/mcp`.",
+      "B": "First generate your static bundle with `npm run build` so `dist/` has the exact assets the Function serves. Next launch the local edge runtime with `npx wrangler pages dev dist` (it binds to port 8788 by default and hot-reloads `functions/`). Finally, test endpoints using `curl` or a Node script against `http://localhost:8788/mcp`, watching the terminal for binding or CORS errors."
+    },
+    {
+      "id": "cs-09",
+      "axis": "register",
+      "prompt": "You say: \"I accidentally dropped my staging database right before a demo.\"",
+      "A": "Stop writes to staging, check the latest automated snapshot timestamp, and run the point-in-time restore command. If the demo is under 15 minutes away, switch the staging env var to a read-only seed snapshot first.",
+      "B": "Rough timing — take a breath, we can recover cleanly. First let's check your most recent snapshot or point-in-time backup; if the demo is imminent, we can point staging at a clean seed snapshot in two minutes so you are unblocked while the full restore runs."
+    },
+    {
+      "id": "cs-10",
+      "axis": "register",
+      "prompt": "You ask: \"What did you think of my landing page headline?\"",
+      "A": "Too vague. \"Unlock next-gen AI workflows\" says nothing concrete. Replace with the specific output: \"Free personality tests and copy-paste custom instructions for ChatGPT & Claude.\"",
+      "B": "It reads smoothly, though it could work much harder for you — \"next-gen AI workflows\" could describe hundreds of sites. Leading with what visitors actually get (\"Free personality tests and copy-paste custom instructions\") makes the value click immediately."
+    },
+    {
+      "id": "cs-11",
+      "axis": "framing",
+      "prompt": "You ask: \"How does cosine similarity differ from Euclidean distance for comparing trait scores?\"",
+      "A": "Example: User A scores `[2, 2, 2]` and User B scores `[4, 4, 4]`. Cosine similarity says they are **100% identical** (same direction); Euclidean distance says they are **3.46 units apart** (different intensity).",
+      "B": "Cosine similarity measures the angle between two vectors, making it invariant to scale and sensitive only to relative proportions across traits. Euclidean distance measures straight-line magnitude separation in feature space, capturing both shape and absolute intensity differences."
+    },
+    {
+      "id": "cs-12",
+      "axis": "framing",
+      "prompt": "You ask: \"Why does `setTimeout(..., 0)` still run after a resolved Promise?\"",
+      "A": "Run this mentally:\n`setTimeout(() => console.log(\"A\"), 0); Promise.resolve().then(() => console.log(\"B\"));`\nOutput is always `B` then `A` because Promises drain before timer callbacks.",
+      "B": "JavaScript's event loop splits asynchronous work into microtasks (Promise reactions) and macrotasks (timers, I/O). After every synchronous call stack clears, the runtime drains the entire microtask queue to completion before dequeuing the next macrotask."
+    }
+  ],
+  "scoring": {
+    "summary": "Six axes with two A/B pairs each. 2-0 selects a pole; 1-1 is reported as Balanced and exported as a balanced rule.",
+    "spec": "https://agent-tune.com/tests/ai-communication-style.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {},
+    "fallback_template": {
+      "label": "Browse reply-style templates",
+      "url": "/library/",
+      "note": "Start from a template and keep the rules from your result."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the Pushback & Conflict Style",
+      "url": "/tests/pushback-conflict-style",
+      "note": "1 min · 5 questions"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order: the 1-based position of the chosen option in that item.",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}

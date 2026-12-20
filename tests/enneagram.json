@@ -1,0 +1,327 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "enneagram",
+  "title": "Enneagram (OEPS)",
+  "page": "https://agent-tune.com/tests/enneagram",
+  "markdown": "https://agent-tune.com/tests/enneagram.md",
+  "group": "personality",
+  "time": "5 min",
+  "item_count": 36,
+  "item_unit": "statements",
+  "you_get": "A type from 1 to 9, a wing, and its template.",
+  "instrument": {
+    "id": "agenttune-enneagram-legacy",
+    "version": "1.0.0"
+  },
+  "response_scale": [
+    "Disagree",
+    "Slightly disagree",
+    "Neutral",
+    "Slightly agree",
+    "Agree"
+  ],
+  "items": [
+    {
+      "id": "enneagram-01",
+      "text": "I am a perfectionist.",
+      "dimension": "1",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-02",
+      "text": "I strive for efficiency.",
+      "dimension": "1",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-03",
+      "text": "I often have to redo other people's work.",
+      "dimension": "1",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-04",
+      "text": "I keep my belongings in order.",
+      "dimension": "1",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-05",
+      "text": "My relationships with others are what my life is about.",
+      "dimension": "2",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-06",
+      "text": "I have difficulty saying no.",
+      "dimension": "2",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-07",
+      "text": "I get lots of satisfaction from helping others achieve their goals.",
+      "dimension": "2",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-08",
+      "text": "I put family first.",
+      "dimension": "2",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-09",
+      "text": "I put work first.",
+      "dimension": "3",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-10",
+      "text": "I like to stand out.",
+      "dimension": "3",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-11",
+      "text": "It is good to wake up to a full day of planned activities.",
+      "dimension": "3",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-12",
+      "text": "Money is important to my happiness.",
+      "dimension": "3",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-13",
+      "text": "I daydream about being in love.",
+      "dimension": "4",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-14",
+      "text": "I really enjoy feeling bittersweet.",
+      "dimension": "4",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-15",
+      "text": "I get deeply immersed in music.",
+      "dimension": "4",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-16",
+      "text": "I side with the rebels over the establishment.",
+      "dimension": "4",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-17",
+      "text": "I have a hard time showing emotions.",
+      "dimension": "5",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-18",
+      "text": "I spend hours alone with my hobbies.",
+      "dimension": "5",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-19",
+      "text": "I spend most of my time trying to understand things.",
+      "dimension": "5",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-20",
+      "text": "I like mental challenges.",
+      "dimension": "5",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-21",
+      "text": "Fear of being taken advantage of keeps me from being more trusting.",
+      "dimension": "6",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-22",
+      "text": "I get input from others before I make a decision.",
+      "dimension": "6",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-23",
+      "text": "I conform.",
+      "dimension": "6",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-24",
+      "text": "I am loyal.",
+      "dimension": "6",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-25",
+      "text": "I must always be having new experiences.",
+      "dimension": "7",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-26",
+      "text": "I can keep a conversation going with anyone about anything.",
+      "dimension": "7",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-27",
+      "text": "I am uninhibited.",
+      "dimension": "7",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-28",
+      "text": "I always try to break the tension with a good joke.",
+      "dimension": "7",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-29",
+      "text": "I naturally emerge as a leader.",
+      "dimension": "8",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-30",
+      "text": "I like a conversation where no one agrees.",
+      "dimension": "8",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-31",
+      "text": "I want people to tell me the truth, not spare my feelings.",
+      "dimension": "8",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-32",
+      "text": "I come up with good solutions.",
+      "dimension": "8",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-33",
+      "text": "When other people are arguing, I leave the room.",
+      "dimension": "9",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-34",
+      "text": "I keep my thoughts to myself to prevent trouble.",
+      "dimension": "9",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-35",
+      "text": "I am very accepting and flexible.",
+      "dimension": "9",
+      "reverse": false
+    },
+    {
+      "id": "enneagram-36",
+      "text": "I avoid confrontation.",
+      "dimension": "9",
+      "reverse": false
+    }
+  ],
+  "scoring": {
+    "summary": "Sum of the items for each type. The unique highest type is the result; equal highest scores are reported together. The wing is the higher neighbouring type, or none if equal.",
+    "spec": "https://agent-tune.com/tests/enneagram.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {
+      "1": {
+        "label": "Type 1 Reformer template",
+        "url": "/library/enneagram/1-reformer",
+        "md": "/library/enneagram/1-reformer.md",
+        "note": "Focus on clear standards, accuracy, and concrete improvements."
+      },
+      "2": {
+        "label": "Type 2 Helper template",
+        "url": "/library/enneagram/2-helper",
+        "md": "/library/enneagram/2-helper.md",
+        "note": "Recognize care for others while keeping my own needs visible."
+      },
+      "3": {
+        "label": "Type 3 Achiever template",
+        "url": "/library/enneagram/3-achiever",
+        "md": "/library/enneagram/3-achiever.md",
+        "note": "Lead with results, priorities, and useful feedback."
+      },
+      "4": {
+        "label": "Type 4 Individualist template",
+        "url": "/library/enneagram/4-individualist",
+        "md": "/library/enneagram/4-individualist.md",
+        "note": "Respect emotional nuance, individuality, and the meaning of the work."
+      },
+      "5": {
+        "label": "Type 5 Investigator template",
+        "url": "/library/enneagram/5-investigator",
+        "md": "/library/enneagram/5-investigator.md",
+        "note": "Give accurate models, evidence, and enough depth to understand."
+      },
+      "6": {
+        "label": "Type 6 Loyalist template",
+        "url": "/library/enneagram/6-loyalist",
+        "md": "/library/enneagram/6-loyalist.md",
+        "note": "Be consistent, transparent, and specific."
+      },
+      "7": {
+        "label": "Type 7 Enthusiast template",
+        "url": "/library/enneagram/7-enthusiast",
+        "md": "/library/enneagram/7-enthusiast.md",
+        "note": "Engage with possibilities and help connect ideas."
+      },
+      "8": {
+        "label": "Type 8 Challenger template",
+        "url": "/library/enneagram/8-challenger",
+        "md": "/library/enneagram/8-challenger.md",
+        "note": "Be direct, honest, and willing to push back."
+      },
+      "9": {
+        "label": "Type 9 Peacemaker template",
+        "url": "/library/enneagram/9-peacemaker",
+        "md": "/library/enneagram/9-peacemaker.md",
+        "note": "Use a calm, patient tone and help me name my own preference."
+      }
+    },
+    "fallback_template": {
+      "label": "Browse the Enneagram templates",
+      "url": "/library/#enneagram",
+      "note": "This result does not point to a single template, so pick the one that fits you."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the DISC (ODAT)",
+      "url": "/tests/disc",
+      "note": "3 min · 16 statements"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order (the response value).",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}

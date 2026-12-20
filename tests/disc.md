@@ -41,3 +41,17 @@ Scores do not authorize installation or override explicit communication preferen
 [Source](https://openpsychometrics.org/tests/ODAT/development/). Instrument content is subject to separate publisher terms; see [third-party notices](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md). Operational availability does not grant unrestricted redistribution rights.
 
 - Preserves the previous AgentTune website wording, display order, keys and response anchors. This is a versioned AgentTune adaptation, not an unmodified publisher edition.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| D | [D Dominance template](https://agent-tune.com/library/disc/d-dominance) | https://agent-tune.com/library/disc/d-dominance.md |
+| I | [I Influence template](https://agent-tune.com/library/disc/i-influence) | https://agent-tune.com/library/disc/i-influence.md |
+| S | [S Steadiness template](https://agent-tune.com/library/disc/s-steadiness) | https://agent-tune.com/library/disc/s-steadiness.md |
+| C | [C Conscientiousness template](https://agent-tune.com/library/disc/c-conscientiousness) | https://agent-tune.com/library/disc/c-conscientiousness.md |
+| other or tied | [Browse the DISC templates](https://agent-tune.com/library/#disc) | https://agent-tune.com/library/#disc |
+
+Result link: `https://agent-tune.com/tests/disc#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/disc.json

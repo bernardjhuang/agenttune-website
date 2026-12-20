@@ -21,3 +21,13 @@ Administer all 10 items on a 1–5 scale (1 = Strongly disagree, 3 = Neutral, 5 
 
 ## Scoring & Output
 Normalize each answer as `(v - 1) / 4` (flipping negative-weight axes via `1 - norm`), average weighted contributions per axis (`warmth`, `structure`, `candor`, `curiosity`, `energy`, `fluidity`, `pushback`), and rank the 24 non-abstaining model families by normalized Euclidean distance. Pair recommendations with editable delta instructions following https://agent-tune.com/resources/install-protocol.md.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Browse reply-style templates](https://agent-tune.com/library/) | https://agent-tune.com/library/ |
+
+Result link: `https://agent-tune.com/tests/which-ai-matches-you#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/which-ai-matches-you.json

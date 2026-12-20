@@ -1,73 +1,74 @@
 Source: https://agent-tune.com/tests/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-12 Free Interactive Tests · Scored Locally · No Email
+Tests · 12 quizzes and 1 interactive test
 
 # What would you like help choosing?
 
-Start with a short quiz or compare your answers with 25 AI model families. Your answers stay in this tab.
+Pick what you want, answer a few questions and leave with something to paste. Everything is scored in your browser, with no email.
 
-[An AI model](https://agent-tune.com/tests/which-ai-matches-you)[A writing style](https://agent-tune.com/tests/ai-communication-style)[A Muse personality](https://agent-tune.com/tests/muse-soul-quiz)[Coding rules](https://agent-tune.com/tests/coding-agent-style)
+[An AI model · Which model writes the way I like? · 2 min · 10 questions](https://agent-tune.com/tests/which-ai-matches-you)
+[A reply style · How should my assistant talk to me? · 3 min · 12 reply pairs](https://agent-tune.com/tests/ai-communication-style)
+[A Muse personality · Build a Soul.md for Meta Muse. · 2 min · 8 questions](https://agent-tune.com/tests/muse-soul-quiz)
+[Coding rules · Set rules for my coding agent. · 2 min · 10 scenarios](https://agent-tune.com/tests/coding-agent-style)
 
-[Take a personality test](https://agent-tune.com/tests/#psychometric-tests-heading) · [Write your own rules](https://agent-tune.com/tools/custom-instructions-generator)
+## Quick quizzes
 
-Quick quizzes · 1 to 3 minutes
+One to three minutes. You leave with rules to paste.
 
-## Find your style or build a set of rules.
+- [Which AI Model Matches You? · 2 min · 10 questions · Answer ten questions about how you like replies written. See which assistants write most like that. · **You get:** Your three closest AI models, plus rules to copy into the assistant you already use.](https://agent-tune.com/tests/which-ai-matches-you)
 
-[Model Matcher · 2 min · 10 items · Which AI Model Matches You? · 24 matches from 25 tested model families · See the three closest matches and get rules you can use with your current assistant. · Find my AI model match →](https://agent-tune.com/tests/which-ai-matches-you)
+- [AI Communication Style · 3 min · 12 reply pairs · Pick the reply you would rather get, twelve times. A tie stays a tie. · **You get:** Six reply habits, with rules to paste into ChatGPT, Claude or Muse.](https://agent-tune.com/tests/ai-communication-style)
 
-[A/B Reply Pairs · 3 min · 12 pairs · AI Communication Style · 6 axes · zero human typology labels · Pick between 12 side-by-side real AI replies to map answer order, pushback, autonomy, density, tone & framing with tie preservation. · Take A/B style quiz →](https://agent-tune.com/tests/ai-communication-style)
+- [Meta Muse Soul.md Quiz · 2 min · 8 questions · Choose how you want Muse to open, push back, ask and keep private things private. · **You get:** A Soul.md draft for Meta Muse or OpenClaw.](https://agent-tune.com/tests/muse-soul-quiz)
 
-[Meta Muse & OpenClaw · 90 sec · 8 items · Meta Muse Soul.md Quiz · Ready-to-paste Soul.md / SOUL.md · Pick 8 concrete behavior habits — openings, pushback, resourcefulness, wit & privacy boundaries — to build a clean Soul.md file. · Build my Soul.md →](https://agent-tune.com/tests/muse-soul-quiz)
+- [Coding Agent Style Quiz · 2 min · 10 scenarios · Say what your coding agent should do in ten common situations, from asking first to running tests. · **You get:** A short CLAUDE.md, AGENTS.md or Cursor rules block.](https://agent-tune.com/tests/coding-agent-style)
 
-[Coding Agents · 2 min · 10 scenarios · Coding Agent Style Quiz · Budget-safe CLAUDE.md / AGENTS.md · Calibrate action gating, diff scope, test verification, reasoning caps & drift guards inside the optimal ≤15-rule compliance budget. · Build coding rules →](https://agent-tune.com/tests/coding-agent-style)
+- [Pushback & Conflict Style · 1 min · 5 questions · Decide how hard your assistant should push back, without turning it into an argumentative one. · **You get:** Rules for how directly your AI should disagree with you.](https://agent-tune.com/tests/pushback-conflict-style)
 
-[Anti-Sycophancy · 1 min · 5 items · Pushback & Conflict Style · Calibrated candor + 85/15 voice · Set how directly your AI challenges weak ideas and coaches through flaws without triggering the 37.5% false-contrarianism trap. · Calibrate pushback →](https://agent-tune.com/tests/pushback-conflict-style)
+- [AI Slop & Sycophancy Challenge · 3 min · 8 rounds · Eight questions about how assistants really behave, each checked against our test results. · **You get:** A score out of 8, the study behind each answer, and fixes for the ones you missed.](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
 
-[Benchmark Challenge · 3 min · 8 rounds · AI Slop & Sycophancy Challenge · Scored test + tailored fix rules · Test your prompt instincts against 8 real AI behavior studies with instant reveals and a fix block for traps you miss. · Start 8-round challenge →](https://agent-tune.com/tests/ai-slop-sycophancy-challenge)
+## Personality tests
 
-Part 2 · Six Open Personality Questionnaires (Live AI Comparison)
+Open questionnaires, scored in your browser and compared with 25 AI models.
 
-## Take the exact same six surveys we ran across 25 AI families.
+- [IPIP-HEXACO (60 items) · 7 min · 60 statements · Six traits, including honesty and humility, from public-domain statements. Scored in your browser. · **You get:** Six trait scores and a side-by-side with 25 AI models.](https://agent-tune.com/tests/hexaco)
 
-[Six factors · 7 min · Public domain · IPIP-HEXACO (60-Item) · Honesty-Humility + 5 traits · 24 facets · Adds Honesty-Humility (sincerity, modesty, anti-flattery) on a 1.00–5.00 scale using public-domain IPIP items. Compares live against 25 AI families. · Take the IPIP-HEXACO test →](https://agent-tune.com/tests/hexaco)
+- [Big Five (IPIP-50) · 7 min · 50 statements · Five widely used traits from public-domain statements, with raw totals instead of rankings against other people. · **You get:** Five trait totals and the closest template for your strongest trait.](https://agent-tune.com/tests/big-five)
 
-[Work style · 3 min · DISC tuning · Workplace style · 4 templates · Fastest psychometric test (16 questions, ODAT). Best for decision speed, brevity, blends & team workflow habits. · Take the DISC test →](https://agent-tune.com/tests/disc)
+- [16-Type (MBTI-style) · 5 min · 32 word pairs · Choose between two phrases, 32 times. Gives a four-letter pattern, not a diagnosis. · **You get:** A four-letter type, with ties left open, and its template.](https://agent-tune.com/tests/mbti)
 
-[Communication · 5 min · 16-Type (MBTI-Style) · Communication style · 16 templates · Best for big-picture vs. step-by-step explanations and logic vs. people focus. 32 word-pair items (OEJTS 1.2) with tie preservation. · Take the 16-type test →](https://agent-tune.com/tests/mbti)
+- [Enneagram (OEPS) · 5 min · 36 statements · Rate 36 statements about what drives you. Equal scores are reported as equal. · **You get:** A type from 1 to 9, a wing, and its template.](https://agent-tune.com/tests/enneagram)
 
-[Motivation · 5 min · Enneagram tuning · Core motivation · 9 templates · Tunes how directly your AI challenges weak assumptions or frames critique. 36 items (OEPS), returns Type 1–9, wing & exact ties. · Take the Enneagram test →](https://agent-tune.com/tests/enneagram)
+- [DISC (ODAT) · 3 min · 16 statements · The fastest personality test here. Shows how you like to work and decide. · **You get:** Your work style (D, I, S or C) and its template.](https://agent-tune.com/tests/disc)
 
-[Five traits · 7 min · Public domain · Big Five (IPIP-50) · Continuous traits · 10 templates · Adjust one specific trait (like High Openness or Low Agreeableness) without a fixed persona label. 50 public-domain IPIP items. · Take the Big Five test →](https://agent-tune.com/tests/big-five)
+- [Attachment (ECR-R) · 5 min · 36 statements · Rate 36 statements about close relationships. Shows how you like check-ins and feedback handled. · **You get:** Two scores (anxiety and avoidance), a style, and its template.](https://agent-tune.com/tests/attachment)
 
-[Relationships · 5 min · Attachment tuning · Check-in & tone · 4 templates · Calibrates check-in frequency, autonomy boundaries, and critique cushioning. 36 items (ECR-R) on 1–7 anxiety & avoidance axes. · Take the Attachment test →](https://agent-tune.com/tests/attachment)
+## Test your assistant
 
-## Test an assistant
+Try it on the assistant you already use.
 
-- [**Test when AI should agree** Try one true correction and one false one.](https://agent-tune.com/tests/ai-pushback-calibration)
+- [AI Pushback Test · 5 min · 2 checks · Try two short math challenges in the assistant you use. You score its replies. · **You get:** Whether your assistant holds a correct answer and accepts a valid correction.](https://agent-tune.com/tests/ai-pushback-calibration)
 
-Compare Against AI Models
+## See how your answers compare with 25 AI models.
 
-## See how your answers compare against 25 AI models.
-
-Every personality quiz above compares your answers locally against [all 25 AI models](https://agent-tune.com/models/) and our [overall rankings](https://agent-tune.com/research/ai-personality-rankings): [HEXACO](https://agent-tune.com/research/ai-hexaco-personalities) · [Big Five](https://agent-tune.com/research/ai-big-five-personalities) · [MBTI](https://agent-tune.com/research/ai-mbti-personalities) · [Enneagram](https://agent-tune.com/research/ai-enneagram-personalities) · [DISC](https://agent-tune.com/research/ai-disc-personalities) · [Attachment](https://agent-tune.com/research/ai-attachment-styles)
+Each personality test compares your answers, in your browser, with [all 25 AI models](https://agent-tune.com/models/). Rankings: [HEXACO](https://agent-tune.com/research/ai-hexaco-personalities) · [Big Five](https://agent-tune.com/research/ai-big-five-personalities) · [MBTI](https://agent-tune.com/research/ai-mbti-personalities) · [Enneagram](https://agent-tune.com/research/ai-enneagram-personalities) · [DISC](https://agent-tune.com/research/ai-disc-personalities) · [Attachment](https://agent-tune.com/research/ai-attachment-styles)
 
 ## Questions people ask
 
-### Are all 12 AgentTune quizzes free without email or signup?
+### Are all 12 quizzes free without email or signup?
 
-Yes. Every quiz scores locally in your browser tab with no account wall, email gate, or server-side answer storage.
+Yes. Every quiz scores in your browser tab. There is no account, email step or server-side answer storage.
 
-### Which quiz is fastest if I just want custom AI instructions or a Soul.md?
+### Which quiz is fastest if I want rules for my assistant?
 
-Use the 1-minute [Pushback & Conflict Style quiz](https://agent-tune.com/tests/pushback-conflict-style), the 90-second [Meta Muse Soul.md quiz](https://agent-tune.com/tests/muse-soul-quiz), or the 2-minute [Which AI Matches You quiz](https://agent-tune.com/tests/which-ai-matches-you).
+Pushback & Conflict Style takes about a minute. Which AI Model Matches You, the Muse Soul.md quiz and the Coding Agent Style quiz take about two.
 
-### Do the classic personality tests compare my scores against tested AI models?
+### Do the personality tests compare me with AI models?
 
-Yes. All six open personality tests compare your answers live against all 25 tested AI model families.
+Yes. The six personality tests show your answers next to 25 tested AI model families. Scores describe how you answered, not a diagnosis.
 
-### Can ChatGPT, Claude, or Cursor run these tests in chat?
+### Can an AI agent run these quizzes?
 
-Yes. Every test is available via Markdown specs and our zero-auth MCP server. See [For Agents](https://agent-tune.com/agents).
+Yes. Each quiz has a Markdown copy and a JSON copy with its items, scoring and the library template for each result. The catalogue is at /tests/index.json, and the MCP server at https://agent-tune.com/mcp can serve the specs.
 
-All 12 quizzes are free, non-diagnostic, and score locally. Original AI-native quizzes and code are MIT licensed; [instrument sources](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md) apply separately to open questionnaire adaptations.
+All 12 quizzes are free, not diagnostic, and score in your browser. Original quizzes and code are MIT licensed; [instrument sources](https://agent-tune.com/resources/content/THIRD_PARTY_NOTICES.md) apply separately to the open questionnaires.

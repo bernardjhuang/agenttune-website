@@ -11,16 +11,128 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
 const Q = require('../resources/scoring/new-quiz-scorers.js');
+const content = require('./content-bundle.cjs')();
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inline = x => JSON.stringify(x).replace(/</g, '\\u003c');
 const r2 = n => (typeof n === 'number' && Number.isFinite(n) ? Math.round(n * 100) / 100 : null);
 
-function write(rel, content) {
+function write(rel, text) {
   const dest = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, content);
+  fs.writeFileSync(dest, text);
 }
+
+/* ---------- 0. Quiz registry: the single source for counts, the hub, result links and agent data ---------- */
+const DATA_DATE = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research/data/model-profiles/index.json'), 'utf8')).generated_utc.slice(0, 10); }
+  catch (e) { return '2026-12-20'; }
+})();
+const GENERATOR = { label: 'Custom instructions generator', url: '/tools/custom-instructions-generator', note: 'Write your own rules, or edit these.' };
+const QUIZZES = [
+  { slug: 'which-ai-matches-you', name: 'Which AI Model Matches You?', group: 'quick', time: '2 min', count: 10, unit: 'questions', kind: 'ai', related: 'ai-communication-style',
+    youGet: 'Your three closest AI models, plus rules to copy into the assistant you already use.',
+    blurb: 'Answer ten questions about how you like replies written. See which assistants write most like that.' },
+  { slug: 'ai-communication-style', name: 'AI Communication Style', group: 'quick', time: '3 min', count: 12, unit: 'reply pairs', kind: 'ai', related: 'pushback-conflict-style',
+    youGet: 'Six reply habits, with rules to paste into ChatGPT, Claude or Muse.',
+    blurb: 'Pick the reply you would rather get, twelve times. A tie stays a tie.' },
+  { slug: 'muse-soul-quiz', name: 'Meta Muse Soul.md Quiz', group: 'quick', time: '2 min', count: 8, unit: 'questions', kind: 'ai', related: 'ai-communication-style', generator: { label: 'Muse Soul.md editor', url: '/tools/muse-soul-md-editor', note: 'Edit the draft and see what changes before you paste it.' },
+    youGet: 'A Soul.md draft for Meta Muse or OpenClaw.',
+    blurb: 'Choose how you want Muse to open, push back, ask and keep private things private.' },
+  { slug: 'coding-agent-style', name: 'Coding Agent Style Quiz', group: 'quick', time: '2 min', count: 10, unit: 'scenarios', kind: 'ai', related: 'pushback-conflict-style', generator: { label: 'CLAUDE.md generator', url: '/tools/claude-md-generator', note: 'Start from your result and adjust the rules.' },
+    youGet: 'A short CLAUDE.md, AGENTS.md or Cursor rules block.',
+    blurb: 'Say what your coding agent should do in ten common situations, from asking first to running tests.' },
+  { slug: 'pushback-conflict-style', name: 'Pushback & Conflict Style', group: 'quick', time: '1 min', count: 5, unit: 'questions', kind: 'ai', related: 'ai-slop-sycophancy-challenge',
+    youGet: 'Rules for how directly your AI should disagree with you.',
+    blurb: 'Decide how hard your assistant should push back, without turning it into an argumentative one.' },
+  { slug: 'ai-slop-sycophancy-challenge', name: 'AI Slop & Sycophancy Challenge', group: 'quick', time: '3 min', count: 8, unit: 'rounds', kind: 'ai', related: 'which-ai-matches-you',
+    youGet: 'A score out of 8, the study behind each answer, and fixes for the ones you missed.',
+    blurb: 'Eight questions about how assistants really behave, each checked against our test results.' },
+  { slug: 'hexaco', name: 'IPIP-HEXACO (60 items)', group: 'personality', time: '7 min', count: 60, unit: 'statements', kind: 'psychometric', system: 'ocean', related: 'big-five',
+    youGet: 'Six trait scores and a side-by-side with 25 AI models.',
+    blurb: 'Six traits, including honesty and humility, from public-domain statements. Scored in your browser.' },
+  { slug: 'big-five', name: 'Big Five (IPIP-50)', group: 'personality', time: '7 min', count: 50, unit: 'statements', kind: 'psychometric', system: 'ocean', related: 'hexaco',
+    youGet: 'Five trait totals and the closest template for your strongest trait.',
+    blurb: 'Five widely used traits from public-domain statements, with raw totals instead of rankings against other people.' },
+  { slug: 'mbti', name: '16-Type (MBTI-style)', group: 'personality', time: '5 min', count: 32, unit: 'word pairs', kind: 'psychometric', system: 'mbti', related: 'enneagram',
+    youGet: 'A four-letter type, with ties left open, and its template.',
+    blurb: 'Choose between two phrases, 32 times. Gives a four-letter pattern, not a diagnosis.' },
+  { slug: 'enneagram', name: 'Enneagram (OEPS)', group: 'personality', time: '5 min', count: 36, unit: 'statements', kind: 'psychometric', system: 'enneagram', related: 'disc',
+    youGet: 'A type from 1 to 9, a wing, and its template.',
+    blurb: 'Rate 36 statements about what drives you. Equal scores are reported as equal.' },
+  { slug: 'disc', name: 'DISC (ODAT)', group: 'personality', time: '3 min', count: 16, unit: 'statements', kind: 'psychometric', system: 'disc', related: 'mbti',
+    youGet: 'Your work style (D, I, S or C) and its template.',
+    blurb: 'The fastest personality test here. Shows how you like to work and decide.' },
+  { slug: 'attachment', name: 'Attachment (ECR-R)', group: 'personality', time: '5 min', count: 36, unit: 'statements', kind: 'psychometric', system: 'attachment', related: 'big-five',
+    youGet: 'Two scores (anxiety and avoidance), a style, and its template.',
+    blurb: 'Rate 36 statements about close relationships. Shows how you like check-ins and feedback handled.' }
+];
+const LAB = { slug: 'ai-pushback-calibration', name: 'AI Pushback Test', time: '5 min', count: 2, unit: 'checks', youGet: 'Whether your assistant holds a correct answer and accepts a valid correction.',
+  blurb: 'Try two short math challenges in the assistant you use. You score its replies.' };
+const GROUPS = [
+  { id: 'quick', title: 'Quick quizzes', lede: 'One to three minutes. You leave with rules to paste.' },
+  { id: 'personality', title: 'Personality tests', lede: 'Open questionnaires, scored in your browser and compared with 25 AI models.' },
+  { id: 'assistant', title: 'Test your assistant', lede: 'Try it on the assistant you already use.' }
+];
+const quizBySlug = slug => QUIZZES.find(q => q.slug === slug);
+const quizCount = () => QUIZZES.length;
+const NEW_SLUGS = ['hexaco', 'which-ai-matches-you', 'muse-soul-quiz', 'ai-communication-style', 'coding-agent-style', 'pushback-conflict-style', 'ai-slop-sycophancy-challenge'];
+
+const LIBRARY = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'library/index.json'), 'utf8')).tunings; } catch (e) { return []; }
+})();
+const sitePath = u => String(u).replace(SITE, '');
+function libEntry(t, label) {
+  return { label: label || (t.name + ' template'), url: sitePath(t.page), md: sitePath(t.md), note: t.blurb };
+}
+/* Result key (as the page computes it) -> real library template. */
+function templateMapFor(slug) {
+  const q = quizBySlug(slug);
+  const map = {};
+  const sys = (s, f) => LIBRARY.filter(t => t.system === s).forEach(t => { const k = f(t); if (k) map[k] = libEntry(t, t.code === t.name ? t.name + ' template' : (t.code + ' ' + t.name + ' template')); });
+  let fallback;
+  if (slug === 'mbti') { sys('mbti', t => t.code); }
+  else if (slug === 'enneagram') { sys('enneagram', t => t.code.replace('Type ', '')); }
+  else if (slug === 'disc') { sys('disc', t => t.code); }
+  else if (slug === 'attachment') { sys('attachment', t => t.slug); }
+  else if (slug === 'big-five') { sys('ocean', t => t.code); }
+  else if (slug === 'hexaco') { sys('ocean', t => t.code.startsWith('E-') ? 'X-' + t.code.slice(2) : (t.code.startsWith('N-') ? null : t.code)); }
+  if (slug === 'big-five' || slug === 'hexaco') Object.values(map).forEach(e => { e.note = 'Matches the trait furthest from the middle of your scores. Preview and edit it before you use it.'; });
+  if (q.kind === 'psychometric') {
+    fallback = { label: 'Browse the ' + (q.system === 'ocean' ? 'Big Five' : q.name.split(' ')[0]) + ' templates', url: '/library/#' + q.system, note: 'This result does not point to a single template, so pick the one that fits you.' };
+  } else {
+    fallback = {
+      'which-ai-matches-you': { label: 'Browse reply-style templates', url: '/library/', note: 'Pick a template to move the assistant you use toward your closest match.' },
+      'ai-communication-style': { label: 'Browse reply-style templates', url: '/library/', note: 'Start from a template and keep the rules from your result.' },
+      'muse-soul-quiz': { label: 'Meta Muse Soul.md templates', url: '/guides/muse-soul-md-templates', note: 'More Soul.md starting points.' },
+      'coding-agent-style': { label: 'Code reviewer role template', url: '/library/roles/code-reviewer', md: '/library/roles/code-reviewer.md', note: 'A role template that pairs with a rules file.' },
+      'pushback-conflict-style': { label: 'Red-team critic role template', url: '/library/roles/red-team-critic', md: '/library/roles/red-team-critic.md', note: 'A role template for an assistant that challenges your plan.' },
+      'ai-slop-sycophancy-challenge': { label: 'Stop sycophancy: the guide', url: '/guides/stop-ai-sycophancy-make-ai-push-back', md: '/guides/stop-ai-sycophancy-make-ai-push-back.md', note: 'Rules that make an assistant push back.' }
+    }[slug];
+  }
+  return { template_map: map, fallback_template: fallback };
+}
+function relatedFor(slug) {
+  const q = quizBySlug(slug), r = quizBySlug(q.related);
+  return { label: 'Take the ' + r.name, url: '/tests/' + r.slug, note: r.time + ' · ' + r.count + ' ' + r.unit };
+}
+/* Small JSON the page reads to build the "Next step" block. */
+function pageData(slug) {
+  const q = quizBySlug(slug), t = templateMapFor(slug);
+  const slim = Object.fromEntries(Object.entries(t.template_map).map(([k, e]) => [k, { label: e.label, url: e.url, note: e.note }]));
+  return { slug, template_map: slim, fallback_template: t.fallback_template, generator: q.generator || GENERATOR, related: relatedFor(slug) };
+}
+const dataScript = slug => `<div id="at-quiz-data" hidden data-json="${esc(JSON.stringify(pageData(slug)))}"></div>`;
+const mdTemplateTable = slug => {
+  const t = templateMapFor(slug), rows = Object.entries(t.template_map);
+  const line = (k, e) => `| ${k} | [${e.label}](${SITE}${e.url}) | ${SITE}${e.md || e.url + '.md'} |`;
+  return ['', '## Result to library template', '',
+    'The page links each result to this template. Keys are the result as the page computes it.', '',
+    '| Result | Library template | Markdown |', '| --- | --- | --- |',
+    ...rows.map(([k, e]) => line(k, e)),
+    `| other or tied | [${t.fallback_template.label}](${SITE}${t.fallback_template.url}) | ${SITE}${t.fallback_template.md || t.fallback_template.url} |`,
+    '', `Result link: \`${SITE}/tests/${slug}#r=<answer code>\` reopens the result without retaking. Machine copy: ${SITE}/tests/${slug}.json`, ''].join('\n');
+};
 
 /* ---------- 1. Generate compact 25-family model-baselines.json ---------- */
 function buildModelBaselines() {
@@ -86,7 +198,7 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
         operatingSystem: 'Any',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        dateModified: '2026-12-07',
+        dateModified: DATA_DATE,
         publisher: { '@type': 'Organization', name: 'AgentTune', url: SITE }
       },
       {
@@ -168,6 +280,7 @@ function quizShell({ slug, title, description, breadcrumbName, numQuestions, tim
       <span class="crumb-current" aria-current="page">${esc(breadcrumbName)}</span>
     </nav>
     <main id="main" tabindex="-1">
+      ${dataScript(slug)}
       <div id="nq-app" data-quiz-kind="${esc(slug)}">
 ${body}
       </div>
@@ -175,13 +288,24 @@ ${body}
     </main>
     <footer class="footer">
       <span>MIT · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/resources/content/THIRD_PARTY_NOTICES.md">Notices</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <a href="/tests/">← All 12 free tests</a>
+      <a href="/tests/">← All ${QUIZZES.length} quizzes</a>
     </footer>
   </div>
   ${scripts}
 </body>
 </html>
 `;
+}
+
+/* Before Start: one hint line and the Start button. Notes sit below, in plain text. */
+function introHtml({ meta, h1, hint, start, notes = [] }) {
+  return `<section id="quiz-intro" class="questionnaire-copy quiz-intro-lean">
+          <p class="page-eyebrow">${meta}</p>
+          <h1 class="h-hero">${h1}</h1>
+          <p class="lede">${hint}</p>
+          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">${start}</button></div>
+          ${notes.length ? `<div class="quiz-notes">${notes.map(n => `<p class="quiz-intro-hint">${n}</p>`).join('')}</div>` : ''}
+        </section>`;
 }
 
 function destinationSelectHtml(options) {
@@ -221,13 +345,13 @@ function buildHexaco() {
     { q: 'Is this the commercial Lee and Ashton HEXACO-60?', a: 'No. This test uses public-domain IPIP-HEXACO proxy items mapped across the 24 facets on a 1.00–5.00 scale, never mapped onto commercial norms, matching the exact instrument used in our 25-family AI HEXACO Atlas.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">Six Factors · 60 Items · ~7 Min · No Email</p>
-          <h1 class="h-hero">Free 60-item HEXACO-style test (IPIP-HEXACO).</h1>
-          <p class="lede">Measure Honesty-Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness with 60 public-domain IPIP items (1.00–5.00 scale, 24 facets) — scored locally in your browser and compared live against <a href="/research/ai-hexaco-personalities">25 tested AI model families</a>.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start IPIP-HEXACO test →</button></div>
-          <p class="quiz-intro-hint">Tip: use keys <kbd>1</kbd>–<kbd>5</kbd> to answer fast and <kbd>Backspace</kbd> to go back. Compare AI baselines in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a> (GPT Terra leads Honesty-Humility at 4.92/5.00 vs. Claude Haiku at 3.89/5.00) or take our shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `7 minutes · 60 statements · no email`,
+          h1: `Free 60-item HEXACO-style test (IPIP-HEXACO).`,
+          hint: `Rate 60 statements from 1 to 5. Your answers stay in this browser and are compared with 25 AI models.`,
+          start: `Start IPIP-HEXACO test →`,
+          notes: [`Keys <kbd>1</kbd>–<kbd>5</kbd> answer and <kbd>Backspace</kbd> goes back.`, `See how 25 AI models score in the <a href="/research/ai-hexaco-personalities">AI HEXACO Atlas</a>, or take the shorter <a href="/tests/which-ai-matches-you">2-minute AI Model Match quiz</a>.`, `Scores use a 1.00 to 5.00 scale across 6 domains and 24 facets, from public-domain IPIP items.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Question <span id="quiz-progress-current">1</span> of 60</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -322,14 +446,13 @@ function buildWhichAi() {
     { q: 'Do I have to switch AI subscriptions if another model matches me best?', a: 'No. Alongside your top 3 model matches, the quiz generates a copy-paste custom instructions block you can paste into ChatGPT, Claude, Gemini, Meta Muse, or coding agents to shift your current model toward that style.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">10 questions · 2 minutes · No email</p>
-          <h1 class="h-hero">Which AI model matches your style?</h1>
-          <p class="lede">Find the three models closest to your reply style. Then copy a set of instructions for the assistant you already use.</p>
-          <p class="quiz-intro-hint">We tested <a href="/models/">25 model families</a> and rank 24. We left out Cohere Command A because it gave neutral answers to every item.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Find my AI model match →</button></div>
-          <p class="quiz-intro-hint">Runs 100% locally in your browser (keys <kbd>1</kbd>–<kbd>5</kbd>). Want deeper trait scores first? Try <a href="/tests/hexaco">HEXACO-60</a> or <a href="/tests/big-five">Big Five (IPIP-50)</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `2 minutes · 10 questions · no email`,
+          h1: `Which AI model matches your style?`,
+          hint: `Find the three models closest to your reply style, then copy rules for the assistant you already use.`,
+          start: `Find my AI model match →`,
+          notes: [`We tested <a href="/models/">25 model families</a> and rank 24. We left out Cohere Command A because it gave neutral answers to every item.`, `Runs 100% locally in your browser (keys <kbd>1</kbd>–<kbd>5</kbd>). Want deeper trait scores first? Try <a href="/tests/hexaco">HEXACO-60</a> or <a href="/tests/big-five">Big Five (IPIP-50)</a>.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Question <span id="quiz-progress-current">1</span> of 10</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -414,13 +537,13 @@ function buildMuseSoul() {
     { q: 'Should I put personal facts or calendar rules inside Soul.md?', a: 'No. Keep communication habits and boundaries inside Soul.md, personal facts inside Memory.md, and avatar/naming details inside Identity.md so Muse updates stay clean and predictable.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">Meta Muse &amp; OpenClaw · 8 Questions · 90 Seconds · No Email</p>
-          <h1 class="h-hero">Meta Muse Soul.md persona quiz.</h1>
-          <p class="lede">Pick 8 concrete behavior choices — openings, pushback, autonomy before asking, dry wit, and privacy boundaries — to generate a clean, paste-ready <code>Soul.md</code> file tailored to how you actually use <a href="/guides/muse-personality">Meta Muse</a> or <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw</a>.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Build my Soul.md →</button></div>
-          <p class="quiz-intro-hint">Already have a <code>Soul.md</code>? Edit safely with diff preview in the <a href="/tools/muse-soul-md-editor">Muse Soul.md Editor</a>, browse <a href="/guides/muse-soul-md-templates">Muse Soul.md templates</a>, or inspect <a href="/research/what-personality-type-is-muse">Meta Muse's empirical personality profile</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `2 minutes · 8 questions · no email`,
+          h1: `Meta Muse Soul.md persona quiz.`,
+          hint: `Pick 8 behaviours to get a Soul.md file for Meta Muse or OpenClaw.`,
+          start: `Build my Soul.md →`,
+          notes: [`Pick 8 concrete behavior choices — openings, pushback, autonomy before asking, dry wit, and privacy boundaries — to generate a clean, paste-ready <code>Soul.md</code> file tailored to how you actually use <a href="/guides/muse-personality">Meta Muse</a> or <a href="/guides/openclaw-soul-md-user-md-identity-md">OpenClaw</a>.`, `Already have a <code>Soul.md</code>? Edit safely with diff preview in the <a href="/tools/muse-soul-md-editor">Muse Soul.md Editor</a>, browse <a href="/guides/muse-soul-md-templates">Muse Soul.md templates</a>, or inspect <a href="/research/what-personality-type-is-muse">Meta Muse's empirical personality profile</a>.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Question <span id="quiz-progress-current">1</span> of 8</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -493,13 +616,13 @@ function buildCommStyle() {
     { q: 'Will the ChatGPT export fit inside the 1,500-character Custom Instructions limit?', a: 'Yes. Selecting the ChatGPT export format keeps the compiled rules strictly at or under 1,500 characters so they paste cleanly without truncation.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">AI-Native Diagnostic · 12 A/B Reply Pairs · ~3 Min · MIT</p>
-          <h1 class="h-hero">AI communication style quiz.</h1>
-          <p class="lede">Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — with exact ties preserved and paste-ready rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start 12 A/B reply pairs →</button></div>
-          <p class="quiz-intro-hint">Keys <kbd>A</kbd>/<kbd>1</kbd> or <kbd>B</kbd>/<kbd>2</kbd> advance cleanly. Grounded in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study</a> showing concrete rules outperform bare persona labels.</p>
-        </section>
+        ${introHtml({
+          meta: `3 minutes · 12 reply pairs · no email`,
+          h1: `AI communication style quiz.`,
+          hint: `Pick the AI reply you would rather get, 12 times, and copy rules for ChatGPT, Claude, Muse or a coding agent.`,
+          start: `Start 12 A/B reply pairs →`,
+          notes: [`Skip abstract personality labels. Pick which real AI reply you prefer across 12 side-by-side pairs to map 6 concrete habits — answer order, pushback, autonomy, density, register, and framing — with exact ties preserved and paste-ready rules for ChatGPT (≤1,500 chars), Claude, Meta Muse, or coding agents.`, `Keys <kbd>A</kbd>/<kbd>1</kbd> or <kbd>B</kbd>/<kbd>2</kbd> advance cleanly. Grounded in our <a href="/research/does-personality-tuning-change-ai-answers">540-reply behavioral study</a> showing concrete rules outperform bare persona labels.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Pair <span id="quiz-progress-current">1</span> of 12</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -589,13 +712,13 @@ function buildCodingAgent() {
     { q: 'Will pasting the output overwrite my existing CLAUDE.md or AGENTS.md?', a: 'The exported snippet is wrapped in bounded agenttune:preferences markers so you or your agent can merge or remove only the communication section without touching build or repository rules.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">Coding Agents · 10 Scenarios · ~2 Min · MIT</p>
-          <h1 class="h-hero">Coding agent style quiz.</h1>
-          <p class="lede">Answer 10 real engineering scenarios — action gating, diff minimality, test verification, reasoning verbosity caps, and long-thread drift guards — to compile a compact ≤12-rule <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor rules block.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start coding agent quiz →</button></div>
-          <p class="quiz-intro-hint">See the <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Agent Rules Matrix</a>, <a href="/guides/claude-code-personality">Claude Code personality guide</a>, <a href="/guides/codex-agents-md-guide">Codex AGENTS.md guide</a>, or open the <a href="/tools/claude-md-generator">CLAUDE.md Generator</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `2 minutes · 10 scenarios · no email`,
+          h1: `Coding agent style quiz.`,
+          hint: `Answer 10 coding scenarios and get a short CLAUDE.md, AGENTS.md or Cursor rules block.`,
+          start: `Start coding agent quiz →`,
+          notes: [`Answer 10 real engineering scenarios — action gating, diff minimality, test verification, reasoning verbosity caps, and long-thread drift guards — to compile a compact ≤12-rule <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or Cursor rules block.`, `See the <a href="/guides/ai-coding-agent-rules-files-matrix">Coding Agent Rules Matrix</a>, <a href="/guides/claude-code-personality">Claude Code personality guide</a>, <a href="/guides/codex-agents-md-guide">Codex AGENTS.md guide</a>, or open the <a href="/tools/claude-md-generator">CLAUDE.md Generator</a>.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Scenario <span id="quiz-progress-current">1</span> of 10</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -670,13 +793,13 @@ function buildPushbackStyle() {
     { q: 'How do default AI models behave without pushback rules?', a: 'Untuned frontier models cluster near the top of Big Five Agreeableness (43.7–47.6/50) and the bottom of DISC Dominance (4–5/20), causing them to praise weak premises unless given explicit challenge rules.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">Anti-Sycophancy · 5 Questions · ~1 Min · MIT</p>
-          <h1 class="h-hero">AI pushback &amp; conflict style quiz.</h1>
-          <p class="lede">Dial how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally add a light dry voice — grounded in our <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">pushback vs. argumentativeness</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">character roleplay penalty</a> studies.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Calibrate pushback style →</button></div>
-          <p class="quiz-intro-hint">Read the full <a href="/guides/stop-ai-sycophancy-make-ai-push-back">Anti-Sycophancy Guide</a>, explore <a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">85/15 character voice combos</a>, or compare models in the <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `1 minute · 5 questions · no email`,
+          h1: `AI pushback &amp; conflict style quiz.`,
+          hint: `Answer 5 questions to set how directly your AI should challenge you.`,
+          start: `Calibrate pushback style →`,
+          notes: [`Dial how directly your AI should challenge weak premises, handle disagreement, coach through bugs, and optionally add a light dry voice — grounded in our <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">pushback vs. argumentativeness</a> and <a href="/research/ai-roleplay-tax-fictional-character-prompts">character roleplay penalty</a> studies.`, `Read the full <a href="/guides/stop-ai-sycophancy-make-ai-push-back">Anti-Sycophancy Guide</a>, explore <a href="/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman">85/15 character voice combos</a>, or compare models in the <a href="/research/ai-big-five-personalities">AI Big Five Atlas</a>.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Question <span id="quiz-progress-current">1</span> of 5</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -748,13 +871,13 @@ function buildSlopChallenge() {
     { q: 'Are my quiz answers recorded anywhere?', a: 'No. Every round runs strictly inside your browser tab with zero email gate or answer submission.' }
   ];
   const body = `
-        <section id="quiz-intro" class="questionnaire-copy">
-          <p class="page-eyebrow">Scored Benchmark Challenge · 8 Rounds · ~3 Min · No Email</p>
-          <h1 class="h-hero">Can you beat our AI slop &amp; sycophancy benchmark?</h1>
-          <p class="lede">Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay penalties, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.</p>
-          <div class="cta-row"><button class="btn btn-primary" id="quiz-start" type="button">Start 8-round challenge →</button></div>
-          <p class="quiz-intro-hint">Explore all 33 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.</p>
-        </section>
+        ${introHtml({
+          meta: `3 minutes · 8 rounds · no email`,
+          h1: `Can you beat our AI slop &amp; sycophancy benchmark?`,
+          hint: `Eight rounds on how assistants really behave, with the study behind each answer and a fix block at the end.`,
+          start: `Start 8-round challenge →`,
+          notes: [`Eight quick rounds covering yes-man habits, AI writing clichés, rule-count limits, negative-ban myths, roleplay penalties, distress trade-offs, long-chat drift, and cross-model portability — with instant study reveals and a tailored fix block.`, `Explore all 33 underlying papers in the <a href="/research">Empirical Research Hub</a> or lint your current prompts in the <a href="/tools/instruction-checker">Instruction Checker</a>.`]
+        })}
 
         <section id="quiz-runner" hidden>
           <div class="quiz-progress"><span>Round <span id="quiz-progress-current">1</span> of 8</span><div class="quiz-progress-track"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div></div>
@@ -824,6 +947,242 @@ function buildSlopChallenge() {
   NEW_QUIZ_REGISTRY.push({ slug: 'ai-slop-sycophancy-challenge', id: 'agenttune-slop-challenge', version: '1.0.0', name: 'AI Slop & Sycophancy Challenge', title: 'AI Slop & Sycophancy Benchmark Challenge' });
 }
 
+
+/* ---------- 4. Hub, per-quiz JSON and catalogue ---------- */
+const SCORING = {
+  'which-ai-matches-you': 'Each 1-5 answer is normalized to 0-1 and averaged per axis (pushback, warmth, structure, candor, curiosity, energy, fluidity). The 24 non-abstaining model families are ranked by normalized Euclidean distance.',
+  hexaco: 'Reverse items use 6 - value. A domain score is the mean of its 10 items (1.00 to 5.00); facets are means of 2 to 3 items. Incomplete or out-of-range answers are rejected, never imputed.',
+  'muse-soul-quiz': 'One option per question. Each option adds a fixed Soul.md rule. Export targets: Meta Muse Soul.md or OpenClaw SOUL.md.',
+  'ai-communication-style': 'Six axes with two A/B pairs each. 2-0 selects a pole; 1-1 is reported as Balanced and exported as a balanced rule.',
+  'coding-agent-style': 'One option per scenario. Each option adds a fixed rule; the output is a compact rules block for CLAUDE.md, AGENTS.md or Cursor.',
+  'pushback-conflict-style': 'One option per question. Each option adds a fixed rule, and a calibration guard rule is always included.',
+  'ai-slop-sycophancy-challenge': 'One point per correct round (8 maximum). The result lists the study behind each round and a fix rule for each missed round.',
+  'big-five': 'Reverse items use 6 - value. A trait total is the sum of its 10 items (10 to 50) with an item average of 1.0 to 5.0. No human percentile norms are applied.',
+  mbti: 'Each item adds its distance from neutral to the chosen pole. The higher pole wins each axis; an exact tie leaves that axis unresolved (X) unless you state a preference.',
+  enneagram: 'Sum of the items for each type. The unique highest type is the result; equal highest scores are reported together. The wing is the higher neighbouring type, or none if equal.',
+  disc: 'Sum of 4 items per letter (4 to 20). The unique highest is dominant; a blend is added when the runner-up is within 2 points. Equal highest scores are reported together.',
+  attachment: 'Anxiety and avoidance are item means on a 1 to 7 scale (reverse items flipped). A midpoint split at 4 gives secure, anxious, avoidant or disorganized; this is not a diagnosis.'
+};
+const RESPONSE_SCALES = {
+  'which-ai-matches-you': ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree']
+};
+const ENCODING = {
+  digits: 'One digit per answer in item order (the response value).',
+  choices: 'One digit per answer in item order: the 1-based position of the chosen option in that item.'
+};
+function legacyDef(slug) { return content.definitions.find(d => d.route === slug); }
+function quizItems(slug) {
+  if (slug === 'hexaco') return JSON.parse(fs.readFileSync(path.join(ROOT, 'resources/scoring/model-profiles-hexaco-60.json'), 'utf8')).items;
+  if (slug === 'which-ai-matches-you') return Q.WHICH_AI_ITEMS;
+  if (slug === 'muse-soul-quiz') return Q.MUSE_SOUL_ITEMS;
+  if (slug === 'ai-communication-style') return Q.COMM_STYLE_ITEMS;
+  if (slug === 'coding-agent-style') return Q.CODING_STYLE_ITEMS;
+  if (slug === 'pushback-conflict-style') return Q.PUSHBACK_ITEMS;
+  if (slug === 'ai-slop-sycophancy-challenge') return Q.SLOP_CHALLENGE_ROUNDS;
+  const d = legacyDef(slug);
+  return d.items.map(i => { const { sourceLocator, displayOrder, ...rest } = i; return rest; });
+}
+function instrumentOf(slug) {
+  const d = NEW_SLUGS.includes(slug) ? null : legacyDef(slug);
+  if (d) return { id: d.id, version: d.version, scale: d.anchors };
+  const reg = NEW_QUIZ_REGISTRY.find(r => r.slug === slug);
+  const likert = ['hexaco', 'which-ai-matches-you'].includes(slug);
+  const scale = slug === 'hexaco' ? ['Very inaccurate', 'Moderately inaccurate', 'Neither', 'Moderately accurate', 'Very accurate'] : RESPONSE_SCALES[slug];
+  return { id: reg && reg.id, version: reg && reg.version, scale: likert ? scale : undefined };
+}
+function writeQuizJson(slug) {
+  const q = quizBySlug(slug), t = templateMapFor(slug), inst = instrumentOf(slug);
+  const optionBased = ['muse-soul-quiz', 'coding-agent-style', 'pushback-conflict-style', 'ai-slop-sycophancy-challenge', 'ai-communication-style'].includes(slug);
+  const doc = {
+    schema: 'agenttune-quiz-v1',
+    slug,
+    title: q.name,
+    page: SITE + '/tests/' + slug,
+    markdown: SITE + '/tests/' + slug + '.md',
+    group: q.group,
+    time: q.time,
+    item_count: q.count,
+    item_unit: q.unit,
+    you_get: q.youGet,
+    instrument: { id: inst.id, version: inst.version },
+    response_scale: inst.scale || undefined,
+    items: quizItems(slug),
+    scoring: { summary: SCORING[slug], spec: SITE + '/tests/' + slug + '.md', local_only: true },
+    results: { template_map: t.template_map, fallback_template: t.fallback_template },
+    next_step: { generator: q.generator || GENERATOR, related: relatedFor(slug) },
+    result_link: { fragment: '#r=', encoding: optionBased ? ENCODING.choices : ENCODING.digits, note: slug === 'which-ai-matches-you' ? 'This quiz also accepts #m= with ten digits (1 to 5).' : 'Opening the link shows the result without retaking.' },
+    generated_for: DATA_DATE
+  };
+  write('tests/' + slug + '.json', JSON.stringify(doc, null, 2) + '\n');
+  return doc;
+}
+function writeCatalogue() {
+  const cat = {
+    schema: 'agenttune-quiz-catalogue-v1',
+    site: SITE,
+    generated_for: DATA_DATE,
+    quiz_count: QUIZZES.length,
+    interactive_test_count: 1,
+    groups: GROUPS.map(g => ({ id: g.id, title: g.title })),
+    quizzes: QUIZZES.map(q => ({ slug: q.slug, title: q.name, group: q.group, time: q.time, item_count: q.count, item_unit: q.unit, you_get: q.youGet,
+      page: SITE + '/tests/' + q.slug, markdown: SITE + '/tests/' + q.slug + '.md', data: SITE + '/tests/' + q.slug + '.json' })),
+    interactive_tests: [{ slug: LAB.slug, title: LAB.name, group: 'assistant', time: LAB.time, item_count: LAB.count, item_unit: LAB.unit, you_get: LAB.youGet, page: SITE + '/tests/' + LAB.slug, markdown: SITE + '/tests/' + LAB.slug + '.md' }]
+  };
+  write('tests/index.json', JSON.stringify(cat, null, 2) + '\n');
+}
+function appendTemplateTables() {
+  for (const q of QUIZZES) {
+    const file = path.join(ROOT, 'tests', q.slug + '.md');
+    let md = fs.readFileSync(file, 'utf8');
+    const cut = md.indexOf('\n## Result to library template');
+    if (cut >= 0) md = md.slice(0, cut + 1);
+    fs.writeFileSync(file, md.replace(/\s*$/, '\n') + mdTemplateTable(q.slug));
+  }
+}
+
+const INTENTS = [
+  ['which-ai-matches-you', 'An AI model', 'Which model writes the way I like?'],
+  ['ai-communication-style', 'A reply style', 'How should my assistant talk to me?'],
+  ['muse-soul-quiz', 'A Muse personality', 'Build a Soul.md for Meta Muse.'],
+  ['coding-agent-style', 'Coding rules', 'Set rules for my coding agent.']
+];
+const rowMeta = q => `${q.time} · ${q.count} ${q.unit}`;
+function hubRow(q, lab) {
+  return `<li class="quiz-row"><a class="quiz-row-link" href="/tests/${q.slug}"><span class="quiz-row-name">${esc(q.name)}</span><span class="quiz-row-meta">${esc(rowMeta(q))}</span><span class="quiz-row-blurb">${esc(q.blurb)}</span><span class="quiz-row-get"><strong>You get:</strong> ${esc(q.youGet)}</span></a></li>`;
+}
+function buildHub() {
+  const n = QUIZZES.length;
+  const title = `Free AI & Personality Quizzes: ${n} Tests, No Email`;
+  const description = `${n} free quizzes and 1 interactive test. Find the AI model that writes like you, set your reply style, or take a personality test. Scored in your browser.`;
+  const canonical = SITE + '/tests/';
+  const itemList = QUIZZES.map((q, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/tests/' + q.slug, name: q.name }));
+  const faqs = [
+    { q: `Are all ${n} quizzes free without email or signup?`, a: 'Yes. Every quiz scores in your browser tab. There is no account, email step or server-side answer storage.' },
+    { q: 'Which quiz is fastest if I want rules for my assistant?', a: 'Pushback & Conflict Style takes about a minute. Which AI Model Matches You, the Muse Soul.md quiz and the Coding Agent Style quiz take about two.' },
+    { q: 'Do the personality tests compare me with AI models?', a: 'Yes. The six personality tests show your answers next to 25 tested AI model families. Scores describe how you answered, not a diagnosis.' },
+    { q: 'Can an AI agent run these quizzes?', a: 'Yes. Each quiz has a Markdown copy and a JSON copy with its items, scoring and the library template for each result. The catalogue is at /tests/index.json, and the MCP server at https://agent-tune.com/mcp can serve the specs.' }
+  ];
+  const schema = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'AgentTune quizzes and tests', url: canonical, dateModified: DATA_DATE, description,
+      mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: itemList } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tests' }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  ].map(o => `  <script type="application/ld+json">${inline(o)}</script>`).join('\n');
+  const intents = INTENTS.map(([slug, kicker, tt]) => { const q = quizBySlug(slug); return `<a class="hub-intent-card" href="/tests/${slug}"><span class="hub-intent-kicker">${esc(kicker)}</span><span class="hub-intent-title">${esc(tt)}</span><span class="hub-intent-desc">${esc(rowMeta(q))}</span></a>`; }).join('\n        ');
+  const groupHtml = GROUPS.map(g => {
+    const rows = g.id === 'assistant'
+      ? `<li class="quiz-row"><a class="quiz-row-link" href="/tests/${LAB.slug}"><span class="quiz-row-name">${esc(LAB.name)}</span><span class="quiz-row-meta">${esc(LAB.time + ' · ' + LAB.count + ' ' + LAB.unit)}</span><span class="quiz-row-blurb">${esc(LAB.blurb)}</span><span class="quiz-row-get"><strong>You get:</strong> ${esc(LAB.youGet)}</span></a></li>`
+      : QUIZZES.filter(q => q.group === g.id).map(hubRow).join('\n          ');
+    // The activities block normally added to this page by tools/lab-links.js is this group, so it carries that block's id.
+    const idAttr = g.id === 'assistant' ? 'try-labs' : 'group-' + g.id;
+    return `    <section class="quiz-group" aria-labelledby="${idAttr}">
+      <h2 class="quiz-group-title" id="${idAttr}">${esc(g.title)}</h2>
+      <p class="quiz-group-lede">${esc(g.lede)}</p>
+      <ul class="quiz-rows">
+          ${rows}
+      </ul>
+    </section>`;
+  }).join('\n\n');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="${SITE}/og/og-card.png" />
+  <meta property="og:image:secure_url" content="${SITE}/og/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune: free local AI and personality quizzes." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="${SITE}/og/og-card.png" />
+  <meta name="twitter:image:alt" content="AgentTune: free local AI and personality quizzes." />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="help" type="text/markdown" title="Agent resource index" href="${SITE}/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Section index as Markdown" href="${SITE}/tests/index.md" />
+  <link rel="alternate" type="application/json" title="Quiz catalogue as JSON" href="${SITE}/tests/index.json" />
+${schema}
+  <script defer src="/consent.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/resources/labs/links.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/"><span>AgentTune</span></a>
+      <div class="nav-links">
+        <a href="/library/">Library</a>
+        <a href="/tests/" class="active">Tests</a>
+        <a href="/research">Research</a>
+        <a href="/models/">Models</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/custom-instructions-generator">Generator</a>
+      </div>
+    </nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Tests</span>
+    </nav>
+
+    <main id="main" tabindex="-1">
+
+    <header class="hub-header">
+      <p class="hub-kicker">Tests · ${n} quizzes and 1 interactive test</p>
+      <h1 class="hub-title">What would you like help choosing?</h1>
+      <p class="hub-verdict">Pick what you want, answer a few questions and leave with something to paste. Everything is scored in your browser, with no email.</p>
+    </header>
+
+    <div class="hub-intent-strip" aria-label="Start here">
+        ${intents}
+    </div>
+
+${groupHtml}
+
+    <section style="margin-top: 36px;" aria-labelledby="atlas-compare-heading">
+      <h2 class="h-sub" id="atlas-compare-heading">See how your answers compare with 25 AI models.</h2>
+      <p style="max-width: 72ch; color: var(--muted, #655e54); margin-top: 6px;">Each personality test compares your answers, in your browser, with <a href="/models/">all 25 AI models</a>. Rankings: <a href="/research/ai-hexaco-personalities">HEXACO</a> · <a href="/research/ai-big-five-personalities">Big Five</a> · <a href="/research/ai-mbti-personalities">MBTI</a> · <a href="/research/ai-enneagram-personalities">Enneagram</a> · <a href="/research/ai-disc-personalities">DISC</a> · <a href="/research/ai-attachment-styles">Attachment</a></p>
+    </section>
+
+    <section class="guide-prose" style="margin-top: 40px; max-width: 66ch;">
+      <h2>Questions people ask</h2>
+      <div class="guide-faq">
+${faqs.map((f, i) => `        <details${i === 0 ? ' open' : ''}>\n          <summary>${esc(f.q)}</summary>\n          <p>${esc(f.a)}</p>\n        </details>`).join('\n')}
+      </div>
+    </section>
+
+    <p class="quiz-source">All ${n} quizzes are free, not diagnostic, and score in your browser. Original quizzes and code are MIT licensed; <a href="/resources/content/THIRD_PARTY_NOTICES.md">instrument sources</a> apply separately to the open questionnaires.</p>
+</main>
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab. MBTI® is a registered trademark of The Myers-Briggs Company.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+
+  </div>
+</body>
+</html>
+`;
+  write('tests/index.html', html);
+}
+
 function buildAll() {
   const baselines = buildModelBaselines();
   buildHexaco();
@@ -833,9 +1192,13 @@ function buildAll() {
   buildCodingAgent();
   buildPushbackStyle();
   buildSlopChallenge();
+  QUIZZES.forEach(q => writeQuizJson(q.slug));
+  writeCatalogue();
+  appendTemplateTables();
+  buildHub();
   console.log(`Built model-baselines.json (${baselines.total_families} families) and ${NEW_QUIZ_REGISTRY.length} expanded quiz pages + Markdown specs.`);
   return NEW_QUIZ_REGISTRY;
 }
 
-module.exports = { buildAll, buildModelBaselines, NEW_QUIZ_REGISTRY };
+module.exports = { buildAll, buildModelBaselines, NEW_QUIZ_REGISTRY, QUIZZES, GROUPS, LAB, DATA_DATE, quizBySlug, quizCount, templateMapFor, pageData, dataScript, mdTemplateTable, relatedFor };
 if (require.main === module) buildAll();

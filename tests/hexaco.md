@@ -81,3 +81,21 @@ Rate how accurately each statement describes you (1–5). Keep responses local. 
 Require all 60 integer responses in 1–5. Reverse-scored items use `6 - value`. Compute the mean (1.00–5.00) of the 10 items per domain (`H`, `E`, `X`, `A`, `C`, `O`) and each 2–3 item facet. Compare against 25 AI model families at https://agent-tune.com/research/ai-hexaco-personalities or https://agent-tune.com/resources/scoring/model-baselines.json.
 
 Not a clinical diagnosis or commercial Lee & Ashton HEXACO-60 norm. Follow https://agent-tune.com/resources/install-protocol.md before saving preferences.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| O-high | [O-high High Openness template](https://agent-tune.com/library/ocean/openness-high) | https://agent-tune.com/library/ocean/openness-high.md |
+| O-low | [O-low Low Openness template](https://agent-tune.com/library/ocean/openness-low) | https://agent-tune.com/library/ocean/openness-low.md |
+| C-high | [C-high High Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-high) | https://agent-tune.com/library/ocean/conscientiousness-high.md |
+| C-low | [C-low Low Conscientiousness template](https://agent-tune.com/library/ocean/conscientiousness-low) | https://agent-tune.com/library/ocean/conscientiousness-low.md |
+| X-high | [E-high High Extraversion template](https://agent-tune.com/library/ocean/extraversion-high) | https://agent-tune.com/library/ocean/extraversion-high.md |
+| X-low | [E-low Low Extraversion template](https://agent-tune.com/library/ocean/extraversion-low) | https://agent-tune.com/library/ocean/extraversion-low.md |
+| A-high | [A-high High Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-high) | https://agent-tune.com/library/ocean/agreeableness-high.md |
+| A-low | [A-low Low Agreeableness template](https://agent-tune.com/library/ocean/agreeableness-low) | https://agent-tune.com/library/ocean/agreeableness-low.md |
+| other or tied | [Browse the Big Five templates](https://agent-tune.com/library/#ocean) | https://agent-tune.com/library/#ocean |
+
+Result link: `https://agent-tune.com/tests/hexaco#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/hexaco.json

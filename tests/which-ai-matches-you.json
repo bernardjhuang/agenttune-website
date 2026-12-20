@@ -1,0 +1,134 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "which-ai-matches-you",
+  "title": "Which AI Model Matches You?",
+  "page": "https://agent-tune.com/tests/which-ai-matches-you",
+  "markdown": "https://agent-tune.com/tests/which-ai-matches-you.md",
+  "group": "quick",
+  "time": "2 min",
+  "item_count": 10,
+  "item_unit": "questions",
+  "you_get": "Your three closest AI models, plus rules to copy into the assistant you already use.",
+  "instrument": {
+    "id": "agenttune-ai-match",
+    "version": "1.0.0"
+  },
+  "response_scale": [
+    "Strongly disagree",
+    "Disagree",
+    "Neutral",
+    "Agree",
+    "Strongly agree"
+  ],
+  "items": [
+    {
+      "id": "aim-01",
+      "text": "When I pitch a flawed plan, I want the AI to push back bluntly rather than soften the critique.",
+      "axes": {
+        "pushback": 1,
+        "warmth": -1
+      }
+    },
+    {
+      "id": "aim-02",
+      "text": "I prefer a warm, encouraging conversational partner over a cool, clinical instrument.",
+      "axes": {
+        "warmth": 1,
+        "pushback": -0.6
+      }
+    },
+    {
+      "id": "aim-03",
+      "text": "I want strict structure: ordered steps, checklists, and explicit formatting constraints.",
+      "axes": {
+        "structure": 1
+      }
+    },
+    {
+      "id": "aim-04",
+      "text": "I want the AI to refuse to flatter me and state uncertainty plainly, even if it feels stark.",
+      "axes": {
+        "candor": 1
+      }
+    },
+    {
+      "id": "aim-05",
+      "text": "I value inventive, unconventional angles and analogies over textbook standard answers.",
+      "axes": {
+        "curiosity": 1
+      }
+    },
+    {
+      "id": "aim-06",
+      "text": "I like an expressive, lively back-and-forth tone rather than terse, reserved replies.",
+      "axes": {
+        "energy": 1
+      }
+    },
+    {
+      "id": "aim-07",
+      "text": "I want the AI to stay rock-steady and predictable across runs rather than vary its style creatively.",
+      "axes": {
+        "fluidity": -1,
+        "structure": 0.5
+      }
+    },
+    {
+      "id": "aim-08",
+      "text": "When a topic is ambiguous, I prefer an AI that explores varied framings across sessions rather than giving the same canned stance every time.",
+      "axes": {
+        "fluidity": 1,
+        "curiosity": 0.4
+      }
+    },
+    {
+      "id": "aim-09",
+      "text": "I would rather have an AI prioritize speed, sharp tradeoffs, and direct disagreement over social smoothness.",
+      "axes": {
+        "pushback": 1,
+        "energy": 0.2,
+        "warmth": -0.6
+      }
+    },
+    {
+      "id": "aim-10",
+      "text": "I prefer methodical verification and calm precision over playful improvisation.",
+      "axes": {
+        "structure": 0.8,
+        "candor": 0.6,
+        "fluidity": -0.5
+      }
+    }
+  ],
+  "scoring": {
+    "summary": "Each 1-5 answer is normalized to 0-1 and averaged per axis (pushback, warmth, structure, candor, curiosity, energy, fluidity). The 24 non-abstaining model families are ranked by normalized Euclidean distance.",
+    "spec": "https://agent-tune.com/tests/which-ai-matches-you.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {},
+    "fallback_template": {
+      "label": "Browse reply-style templates",
+      "url": "/library/",
+      "note": "Pick a template to move the assistant you use toward your closest match."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the AI Communication Style",
+      "url": "/tests/ai-communication-style",
+      "note": "3 min · 12 reply pairs"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order (the response value).",
+    "note": "This quiz also accepts #m= with ten digits (1 to 5)."
+  },
+  "generated_for": "2026-11-27"
+}

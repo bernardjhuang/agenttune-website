@@ -1,0 +1,417 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "big-five",
+  "title": "Big Five (IPIP-50)",
+  "page": "https://agent-tune.com/tests/big-five",
+  "markdown": "https://agent-tune.com/tests/big-five.md",
+  "group": "personality",
+  "time": "7 min",
+  "item_count": 50,
+  "item_unit": "statements",
+  "you_get": "Five trait totals and the closest template for your strongest trait.",
+  "instrument": {
+    "id": "agenttune-ipip50",
+    "version": "1.0.0"
+  },
+  "response_scale": [
+    "Very inaccurate",
+    "Moderately inaccurate",
+    "Neither accurate nor inaccurate",
+    "Moderately accurate",
+    "Very accurate"
+  ],
+  "items": [
+    {
+      "id": "ipip50-01",
+      "text": "Am the life of the party.",
+      "dimension": "E",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-02",
+      "text": "Feel little concern for others.",
+      "dimension": "A",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-03",
+      "text": "Am always prepared.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-04",
+      "text": "Get stressed out easily.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-05",
+      "text": "Have a rich vocabulary.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-06",
+      "text": "Don't talk a lot.",
+      "dimension": "E",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-07",
+      "text": "Am interested in people.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-08",
+      "text": "Leave my belongings around.",
+      "dimension": "C",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-09",
+      "text": "Am relaxed most of the time.",
+      "dimension": "N",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-10",
+      "text": "Have difficulty understanding abstract ideas.",
+      "dimension": "O",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-11",
+      "text": "Feel comfortable around people.",
+      "dimension": "E",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-12",
+      "text": "Insult people.",
+      "dimension": "A",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-13",
+      "text": "Pay attention to details.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-14",
+      "text": "Worry about things.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-15",
+      "text": "Have a vivid imagination.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-16",
+      "text": "Keep in the background.",
+      "dimension": "E",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-17",
+      "text": "Sympathize with others' feelings.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-18",
+      "text": "Make a mess of things.",
+      "dimension": "C",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-19",
+      "text": "Seldom feel blue.",
+      "dimension": "N",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-20",
+      "text": "Am not interested in abstract ideas.",
+      "dimension": "O",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-21",
+      "text": "Start conversations.",
+      "dimension": "E",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-22",
+      "text": "Am not interested in other people's problems.",
+      "dimension": "A",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-23",
+      "text": "Get chores done right away.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-24",
+      "text": "Am easily disturbed.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-25",
+      "text": "Have excellent ideas.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-26",
+      "text": "Have little to say.",
+      "dimension": "E",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-27",
+      "text": "Have a soft heart.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-28",
+      "text": "Often forget to put things back in their proper place.",
+      "dimension": "C",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-29",
+      "text": "Get upset easily.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-30",
+      "text": "Do not have a good imagination.",
+      "dimension": "O",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-31",
+      "text": "Talk to a lot of different people at parties.",
+      "dimension": "E",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-32",
+      "text": "Am not really interested in others.",
+      "dimension": "A",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-33",
+      "text": "Like order.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-34",
+      "text": "Change my mood a lot.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-35",
+      "text": "Am quick to understand things.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-36",
+      "text": "Don't like to draw attention to myself.",
+      "dimension": "E",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-37",
+      "text": "Take time out for others.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-38",
+      "text": "Shirk my duties.",
+      "dimension": "C",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-39",
+      "text": "Have frequent mood swings.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-40",
+      "text": "Use difficult words.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-41",
+      "text": "Don't mind being the center of attention.",
+      "dimension": "E",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-42",
+      "text": "Feel others' emotions.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-43",
+      "text": "Follow a schedule.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-44",
+      "text": "Get irritated easily.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-45",
+      "text": "Spend time reflecting on things.",
+      "dimension": "O",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-46",
+      "text": "Am quiet around strangers.",
+      "dimension": "E",
+      "reverse": true
+    },
+    {
+      "id": "ipip50-47",
+      "text": "Make people feel at ease.",
+      "dimension": "A",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-48",
+      "text": "Am exacting in my work.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-49",
+      "text": "Often feel blue.",
+      "dimension": "N",
+      "reverse": false
+    },
+    {
+      "id": "ipip50-50",
+      "text": "Am full of ideas.",
+      "dimension": "O",
+      "reverse": false
+    }
+  ],
+  "scoring": {
+    "summary": "Reverse items use 6 - value. A trait total is the sum of its 10 items (10 to 50) with an item average of 1.0 to 5.0. No human percentile norms are applied.",
+    "spec": "https://agent-tune.com/tests/big-five.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {
+      "O-high": {
+        "label": "O-high High Openness template",
+        "url": "/library/ocean/openness-high",
+        "md": "/library/ocean/openness-high.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "O-low": {
+        "label": "O-low Low Openness template",
+        "url": "/library/ocean/openness-low",
+        "md": "/library/ocean/openness-low.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "C-high": {
+        "label": "C-high High Conscientiousness template",
+        "url": "/library/ocean/conscientiousness-high",
+        "md": "/library/ocean/conscientiousness-high.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "C-low": {
+        "label": "C-low Low Conscientiousness template",
+        "url": "/library/ocean/conscientiousness-low",
+        "md": "/library/ocean/conscientiousness-low.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "E-high": {
+        "label": "E-high High Extraversion template",
+        "url": "/library/ocean/extraversion-high",
+        "md": "/library/ocean/extraversion-high.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "E-low": {
+        "label": "E-low Low Extraversion template",
+        "url": "/library/ocean/extraversion-low",
+        "md": "/library/ocean/extraversion-low.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "A-high": {
+        "label": "A-high High Agreeableness template",
+        "url": "/library/ocean/agreeableness-high",
+        "md": "/library/ocean/agreeableness-high.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "A-low": {
+        "label": "A-low Low Agreeableness template",
+        "url": "/library/ocean/agreeableness-low",
+        "md": "/library/ocean/agreeableness-low.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "N-high": {
+        "label": "N-high High Neuroticism template",
+        "url": "/library/ocean/neuroticism-high",
+        "md": "/library/ocean/neuroticism-high.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      },
+      "N-low": {
+        "label": "N-low Low Neuroticism template",
+        "url": "/library/ocean/neuroticism-low",
+        "md": "/library/ocean/neuroticism-low.md",
+        "note": "Matches the trait furthest from the middle of your scores. Preview and edit it before you use it."
+      }
+    },
+    "fallback_template": {
+      "label": "Browse the Big Five templates",
+      "url": "/library/#ocean",
+      "note": "This result does not point to a single template, so pick the one that fits you."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the IPIP-HEXACO (60 items)",
+      "url": "/tests/hexaco",
+      "note": "7 min · 60 statements"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order (the response value).",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}

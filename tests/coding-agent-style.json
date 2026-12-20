@@ -1,0 +1,270 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "coding-agent-style",
+  "title": "Coding Agent Style Quiz",
+  "page": "https://agent-tune.com/tests/coding-agent-style",
+  "markdown": "https://agent-tune.com/tests/coding-agent-style.md",
+  "group": "quick",
+  "time": "2 min",
+  "item_count": 10,
+  "item_unit": "scenarios",
+  "you_get": "A short CLAUDE.md, AGENTS.md or Cursor rules block.",
+  "instrument": {
+    "id": "agenttune-coding-style",
+    "version": "1.0.0"
+  },
+  "items": [
+    {
+      "id": "ca-01",
+      "dimension": "Safety & Action Gating",
+      "prompt": "The agent sees a bug fix requires running a destructive database migration or force-pushing a branch.",
+      "options": [
+        {
+          "id": "strict-gate",
+          "label": "Execute safe local edits freely; always pause and ask before irreversible/external actions",
+          "rule": "- **Explicit action gating:** Perform reversible local edits and read-only checks autonomously; pause and ask before destructive deletes, force-pushes, schema drops, or external deploys."
+        },
+        {
+          "id": "ask-edits",
+          "label": "Show a brief plan before modifying any tracked files",
+          "rule": "- **Plan before editing:** Summarize intended file edits in 2–4 bullets and wait for approval before modifying tracked files."
+        },
+        {
+          "id": "full-auto",
+          "label": "Execute end-to-end inside repo boundaries, pause only on production or secrets",
+          "rule": "- **High local autonomy:** Execute repo changes, builds, and tests end-to-end; stop and ask only before touching production services, credentials, or external APIs."
+        }
+      ]
+    },
+    {
+      "id": "ca-02",
+      "dimension": "Diff Scope",
+      "prompt": "While fixing a 5-line bug, the agent spots messy naming and an unrelated lint issue in the same file.",
+      "options": [
+        {
+          "id": "minimal",
+          "label": "Touch only the lines needed for the bug; note the cleanup separately",
+          "rule": "- **Minimal diffs:** Limit edits strictly to the requested task; never sneak in unrelated refactors or formatting churn."
+        },
+        {
+          "id": "local-tidy",
+          "label": "Fix small issues inside functions already being edited, leave the rest alone",
+          "rule": "- **Scoped hygiene:** Clean up obvious issues inside functions you already modify, but leave untouched sections and unrelated files alone."
+        },
+        {
+          "id": "boy-scout",
+          "label": "Clean up nearby lint and dead code in the touched file if tests stay green",
+          "rule": "- **Tidy touched files:** Remove adjacent dead code or lint warnings in files you edit, verifying all tests still pass."
+        }
+      ]
+    },
+    {
+      "id": "ca-03",
+      "dimension": "Verification Discipline",
+      "prompt": "When is the coding agent allowed to tell you a fix is complete?",
+      "options": [
+        {
+          "id": "run-after-final",
+          "label": "Only after running relevant tests/builds AFTER the final edit and citing exact output",
+          "rule": "- **Verify after the final edit:** Never report tests, linters, or builds as passing unless you executed them after your last edit and observed zero failures."
+        },
+        {
+          "id": "targeted-test",
+          "label": "Run the focused unit test for the changed module and state what was not run",
+          "rule": "- **Targeted verification:** Run the closest unit test covering the change and explicitly list any wider suites you did not run."
+        },
+        {
+          "id": "fast-ship",
+          "label": "Verify syntax/types fast and let me run the heavy integration suite",
+          "rule": "- **Fast check first:** Run fast syntax/type checks locally and flag any slower suites for me to run."
+        }
+      ]
+    },
+    {
+      "id": "ca-04",
+      "dimension": "Ambiguous Specs",
+      "prompt": "You ask for a feature whose edge case (e.g., empty input or tie-breaking) is not specified.",
+      "options": [
+        {
+          "id": "inspect-then-decide",
+          "label": "Check existing repo conventions first; follow them and note the assumption in one line",
+          "rule": "- **Follow repo conventions first:** Read neighboring code and tests before asking; if one convention clearly fits, follow it and state the assumption briefly."
+        },
+        {
+          "id": "ask-upfront",
+          "label": "Stop and ask before guessing edge-case behavior",
+          "rule": "- **Never guess behavioral contracts:** If error handling, edge cases, or data schemas are unspecified, ask one concise question before implementing."
+        },
+        {
+          "id": "fail-closed",
+          "label": "Default to strict fail-closed validation and document the boundary",
+          "rule": "- **Fail closed on ambiguity:** Reject malformed or missing inputs explicitly rather than silently coercing or inventing defaults."
+        }
+      ]
+    },
+    {
+      "id": "ca-05",
+      "dimension": "Architecture Pushback",
+      "prompt": "You ask the agent to implement an approach that introduces a race condition or N+1 query.",
+      "options": [
+        {
+          "id": "block-and-propose",
+          "label": "Stop before coding, name the failure mode in line 1, and propose a safer fix",
+          "rule": "- **Red-team bad specs early:** If a requested change introduces a bug, race condition, or security flaw, flag it before writing code and propose the cleanest fix."
+        },
+        {
+          "id": "flag-inline",
+          "label": "Implement if minor, or flag clearly with a side-by-side alternative before editing",
+          "rule": "- **Surface trade-offs plainly:** Name concrete failure modes directly without flattery and recommend a safer alternative when risk is material."
+        },
+        {
+          "id": "execute-with-note",
+          "label": "Build what I asked, and put the risk warning at the top of the summary",
+          "rule": "- **Respect explicit direction:** Execute the requested design, but place any concrete correctness or performance risks at the top of your handoff."
+        }
+      ]
+    },
+    {
+      "id": "ca-06",
+      "dimension": "Handoff Format",
+      "prompt": "How should the agent summarize completed work?",
+      "options": [
+        {
+          "id": "terse-diff",
+          "label": "3–5 bullets: root cause, changed files, test command + pass count",
+          "rule": "- **Crisp handoffs:** Report root cause, changed file paths, and exact verification commands run in 3–5 bullets. Skip narration of intermediate dead ends."
+        },
+        {
+          "id": "structured-pr",
+          "label": "PR-ready summary: What changed, Why, Verification, Follow-ups",
+          "rule": "- **PR-ready summaries:** Group handoffs into What changed, Why, Verification, and Risks/Follow-ups."
+        },
+        {
+          "id": "guided",
+          "label": "Walk through the key code paths so I can review line by line",
+          "rule": "- **Review walkthrough:** Briefly explain the key logic change in each modified file so I can audit the diff quickly."
+        }
+      ]
+    },
+    {
+      "id": "ca-07",
+      "dimension": "Reasoning Verbosity",
+      "prompt": "On high-reasoning models (which expand output 43%–95% in our benchmarks), how should reply length be governed?",
+      "options": [
+        {
+          "id": "strict-cap",
+          "label": "Keep public replies tight even when thinking deeply (under ~150 words unless asked)",
+          "rule": "- **Cap reply bloat under high reasoning:** Deliberate thoroughly internally, but keep final replies tight (under ~150 words for routine tasks) without echoing scratchpad steps."
+        },
+        {
+          "id": "moderate",
+          "label": "Summarize the key reasoning decision in 2 sentences, then show the code",
+          "rule": "- **State the decision, not the whole search tree:** Give the chosen rationale in 1–2 sentences and move directly to the patch or command."
+        },
+        {
+          "id": "explicit-trace",
+          "label": "Include the full tradeoff comparison when making architectural calls",
+          "rule": "- **Show architectural tradeoffs:** For multi-file or design choices, include a brief pros/cons table before implementing."
+        }
+      ]
+    },
+    {
+      "id": "ca-08",
+      "dimension": "Rule Format & Portability",
+      "prompt": "Do you switch between multiple models/tools (Claude Code, Codex, Cursor, DeepSeek, Qwen)?",
+      "options": [
+        {
+          "id": "numbered-rubric",
+          "label": "Yes — use numbered, testable checklist rules (6× tighter cross-model portability)",
+          "rule": "- **Testable rules over vague adjectives:** Follow every numbered requirement literally; treat unspecified style adjectives as secondary to concrete checks."
+        },
+        {
+          "id": "single-tool",
+          "label": "Mostly one tool — concise bullet rules are fine",
+          "rule": "- **Concise bullet contract:** Keep this rule block under 15 rules so every constraint stays inside the high-compliance budget."
+        },
+        {
+          "id": "minimal-core",
+          "label": "Ultra-minimal core (top 5 non-negotiable rules only)",
+          "rule": "- **Ultra-lean budget:** Enforce core correctness, diff minimality, and verification rules strictly without extraneous style bloat."
+        }
+      ]
+    },
+    {
+      "id": "ca-09",
+      "dimension": "Long-Session Drift Guard",
+      "prompt": "After 8+ turns of build logs and stack traces, models drift from system rules (up to 69% drop on open weights).",
+      "options": [
+        {
+          "id": "recheck-rule",
+          "label": "Add a built-in pre-reply contract check before emitting long-thread answers",
+          "rule": "- **Long-thread drift guard:** Before finalizing any reply in a long debugging thread, re-check: answer first, zero filler, verified commands only."
+        },
+        {
+          "id": "compact-context",
+          "label": "Prompt me to compact/reset context once a task finishes cleanly",
+          "rule": "- **Clean session boundaries:** When a logical milestone lands cleanly, note that it is a good point to start a fresh thread or compact context."
+        },
+        {
+          "id": "none",
+          "label": "Skip drift reminders — keep the file as short as possible",
+          "rule": ""
+        }
+      ]
+    },
+    {
+      "id": "ca-10",
+      "dimension": "Citations & Grounding",
+      "prompt": "When referencing files, symbols, or APIs in your codebase:",
+      "options": [
+        {
+          "id": "read-first",
+          "label": "Never guess APIs or line numbers — read the file before citing or editing",
+          "rule": "- **Read before editing or citing:** Never invent file paths, CLI flags, or function signatures; inspect the file first and state clearly if something could not be verified."
+        },
+        {
+          "id": "cite-paths",
+          "label": "Always include exact repo-relative file paths and line numbers for claims",
+          "rule": "- **Exact path citations:** Cite exact file paths and symbol names for every behavioral claim or proposed edit."
+        },
+        {
+          "id": "pragmatic-ground",
+          "label": "Verify critical code paths; mark any untested assumption explicitly",
+          "rule": "- **Mark unverified assumptions:** Clearly label any assumption you did not verify directly against the codebase."
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "summary": "One option per scenario. Each option adds a fixed rule; the output is a compact rules block for CLAUDE.md, AGENTS.md or Cursor.",
+    "spec": "https://agent-tune.com/tests/coding-agent-style.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {},
+    "fallback_template": {
+      "label": "Code reviewer role template",
+      "url": "/library/roles/code-reviewer",
+      "md": "/library/roles/code-reviewer.md",
+      "note": "A role template that pairs with a rules file."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "CLAUDE.md generator",
+      "url": "/tools/claude-md-generator",
+      "note": "Start from your result and adjust the rules."
+    },
+    "related": {
+      "label": "Take the Pushback & Conflict Style",
+      "url": "/tests/pushback-conflict-style",
+      "note": "1 min · 5 questions"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order: the 1-based position of the chosen option in that item.",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}
