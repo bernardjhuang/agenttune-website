@@ -139,5 +139,5 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technica
 ```
 
 [← The Hidden Accuracy Cost of Roleplay](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
-[Study 33 of 33](https://agent-tune.com/research)
+[Study 34 of 34](https://agent-tune.com/research)
 [All Studies →](https://agent-tune.com/research)

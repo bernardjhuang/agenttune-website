@@ -1,6 +1,6 @@
 Source: https://agent-tune.com/research
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-AI behavior · 33 studies
+AI behavior · 34 studies
 
 # What changes how AI answers?
 
@@ -26,9 +26,15 @@ Start with a question
 
 - [**Plan a week of Muse usage** Estimate a workload from your own meter readings.](https://agent-tune.com/research/meta-muse-usage-by-task)
 
+- [**Compare AI answers on politics** Read 17 models’ answers to the same question side by side.](https://agent-tune.com/research/ai-political-answers-explorer)
+
 Study archive
 
-## Browse all 33 studies
+## Browse all 34 studies
+
+### Politics and economics
+
+[7,667 replies · 17 models · Where popular AI models stand on politics and economics · Eight models declined most statements. The nine that answered all leaned toward Democratic positions, yet matched economists’ consensus 95% of the time, on both sides.](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ### Memory and approval rules
 
@@ -114,7 +120,7 @@ Blind-judged correctness pass rates (%) across 540 replies (n = 60 per bar). Dee
 
 September 2026 · six models
 
-## September 2026 results by model
+## The newest models, five tests each.
 
 GPT-6 Astra, GPT-6 Sol, Claude Opus 5.5, and Claude Fable 5.1 each took all five tests 100 times in fresh sessions (2,000 scored tests with every raw answer published). Grok 4.6 supplied one self-report per test plus 100 simulated draws, and Muse Spark 1.3 supplied summary totals without raw answers. Non-reproducible reports are marked reported.
 

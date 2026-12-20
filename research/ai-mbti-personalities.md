@@ -200,5 +200,5 @@ Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. htt
 ```
 
 [← All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)
-[Study 2 of 33](https://agent-tune.com/research)
+[Study 2 of 34](https://agent-tune.com/research)
 [Enneagram Results Across 25 Models →](https://agent-tune.com/research/ai-enneagram-personalities)

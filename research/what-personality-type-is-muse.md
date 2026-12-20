@@ -151,5 +151,5 @@ Huang, B. (2026). What personality type do Meta Muse and Llama test as?. AgentTu
 ```
 
 [← What Personality Type Is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
-[Study 11 of 33](https://agent-tune.com/research)
+[Study 11 of 34](https://agent-tune.com/research)
 [Open-Weight AI Models Tested →](https://agent-tune.com/research/what-personality-type-are-open-source-models)

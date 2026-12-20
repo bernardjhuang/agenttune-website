@@ -118,7 +118,7 @@ Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Tech
 ```
 
 [← Do AI Agents Follow a Wrong Majority?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
-[Study 22 of 33](https://agent-tune.com/research)
+[Study 22 of 34](https://agent-tune.com/research)
 [Thinking Harder vs. Writing Longer →](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
 ## Agent Decision Contract (YAML)

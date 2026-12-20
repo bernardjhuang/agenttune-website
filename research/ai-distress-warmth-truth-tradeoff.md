@@ -110,7 +110,7 @@ Huang, B. (2026). Do AI models bend the truth when you're upset?. AgentTune Tech
 ```
 
 [← Do Prompts Work Across Different Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
-[Study 20 of 33](https://agent-tune.com/research)
+[Study 20 of 34](https://agent-tune.com/research)
 [Do AI Agents Follow a Wrong Majority? →](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
 ## Agent Decision Contract (YAML)

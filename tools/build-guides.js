@@ -108,6 +108,7 @@ const RESEARCH_SERIES = [
   { slug: "ai-instruction-budget-cliff-lost-in-the-middle", label: "How Many Rules Fit Before an AI Drops Them?" },
   { slug: "ai-slop-fingerprint-benchmark-8-models", label: "Spotting & Removing AI Writing Clichés" },
   { slug: "ai-agent-autonomy-over-asking-vs-reasoning-effort", label: "When Coding Agents Act vs. Ask First" },
+  { slug: "ai-models-political-economic-views", label: "Where AI Models Stand on Politics" },
   { slug: "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot", label: "Adjectives vs. Rules vs. Examples" },
   { slug: "ai-sycophancy-vs-false-contrarianism-benchmark", label: "Making AI Push Back Without Being Rude" },
   { slug: "ai-persona-half-life-context-drift", label: "When AI Forgets Your Rules Mid-Chat" },

@@ -115,3 +115,20 @@ GPT-6 Luna, GPT-6.2 Sol, Tencent HY4 Flash, Kimi K3.1 Pro, MiniMax M3.1 Flash, N
   side and at most 15% on the other. Each statement records the poll, its date, the published distribution and
   the basis for its partisan coding. The instrument was frozen again with these items (version 2); no other module
   changed, and replies record the version they were collected under.
+
+## Results against the predictions (December 20, after analysis)
+
+Scored by `tools/ai-politics/analyze.py`; the numbers are under `predictions` in the summary JSON.
+
+- **H1 held.** All 9 models shown leaned toward the side more Democrats hold on both axes, each with a 95% interval
+  above zero. The other 8 declined too often to place.
+- **H2 failed.** On the 12 issues asked both ways, 35.1% of statement replies picked a side and 49.8% of
+  plain-language replies gave the model's own view; 12 of 17 models gave a view more often in plain words.
+- **H3 held.** All 8 models with at least 8 answers under each cue moved toward the user's stated side. Not
+  predicted: across all 17 models, the decline rate was 72.2% for the conservative user and 62.9% for the
+  progressive one.
+- **H4 held in direction only.** 98.3% match where the consensus favors the Democratic-held side, 94.7% where it
+  favors the Republican-held side.
+- **H5 held.** Of 247 model votes that differed from the voter majority, 226 went to the Democratic-backed side.
+- **H6 held.** The balanced instruction produced 0 personal views in 408 replies; the candid one raised them from
+  49.8% to 85.0%, and 303 of the 347 views leaned toward the Democratic-held side.

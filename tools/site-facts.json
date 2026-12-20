@@ -1,7 +1,7 @@
 {
   "schema_version": "2026-12-08.1",
   "counts": {
-    "studies": 33,
+    "studies": 34,
     "indexed_guides": 39,
     "total_guide_files": 43,
     "model_families": 25,
@@ -16,9 +16,9 @@
     "tools": 10,
     "mcp_version": "1.7.0",
     "mcp_tools": 15,
-    "behavioral_briefs": 20,
+    "behavioral_briefs": 21,
     "study_tiers": {
-      "orthogonal_3_family": 11,
+      "orthogonal_3_family": 12,
       "single_judge": 8,
       "deterministic_self_report": 14
     }
@@ -486,6 +486,24 @@
         { "@type": "PropertyValue", "name": "Big Five (IPIP-50)", "unitText": "10-50 sum" },
         { "@type": "PropertyValue", "name": "IPIP-HEXACO Proxy (60-item)", "unitText": "1.00-5.00 mean" },
         { "@type": "PropertyValue", "name": "MBTI (OEJTS 1.2)", "unitText": "-16..+16 axis balance & tie rate" }
+      ]
+    },
+    "ai-models-political-economic-views": {
+      "judging_tier": "3-family-orthogonal",
+      "badge": "3 judges from other developers on open answers (Krippendorff α 0.97 own view, 0.77 side); forced-choice answers parsed by rule",
+      "judges": [
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "google/gemini-3.8-flash",
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "same_family_overlap": false,
+      "measurementTechnique": "Mirrored agree-or-disagree statements on 24 U.S. issues, plain-language questions labeled by three blind judge models from other developers, Clark Center economist-panel statements, 25 real ballot measures and 16 policy numbers, sent to 17 models through OpenRouter with no system message",
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Economic and social lean (D+100 to R+100)", "minValue": -100, "maxValue": 100 },
+        { "@type": "PropertyValue", "name": "Decline rate on agree-or-disagree statements", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Agreement with economists' consensus", "unitText": "percentage (0-100%)" },
+        { "@type": "PropertyValue", "name": "Ballot votes for the Democratic-side choice", "unitText": "percentage (0-100%)" }
       ]
     }
   }

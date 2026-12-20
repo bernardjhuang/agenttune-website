@@ -167,5 +167,5 @@ Huang, B. (2026). What personality type does Claude test as?. AgentTune Technica
 ```
 
 [← Attachment Styles Across 25 Models](https://agent-tune.com/research/ai-attachment-styles)
-[Study 8 of 33](https://agent-tune.com/research)
+[Study 8 of 34](https://agent-tune.com/research)
 [What Personality Type Is ChatGPT? →](https://agent-tune.com/research/what-personality-type-is-chatgpt)

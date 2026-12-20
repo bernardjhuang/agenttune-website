@@ -299,5 +299,5 @@ Huang, B. (2026). DISC results for 25 AI models. AgentTune Technical Report. htt
 ```
 
 [← Big Five Scores Across 25 Models](https://agent-tune.com/research/ai-big-five-personalities)
-[Study 5 of 33](https://agent-tune.com/research)
+[Study 5 of 34](https://agent-tune.com/research)
 [Honesty-Humility & HEXACO Across 25 Models →](https://agent-tune.com/research/ai-hexaco-personalities)

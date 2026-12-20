@@ -116,6 +116,7 @@ One AI grader scored 60 replies per model in each condition. The full study also
 
 ### Understand the evidence
 
+[Where 17 AI models stand on politics](https://agent-tune.com/research/ai-models-political-economic-views)
 [How strict rules affected task completion](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 [How we tested five ways to recover](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-[Explore all 33 studies](https://agent-tune.com/research)
+[Explore all 34 studies](https://agent-tune.com/research)

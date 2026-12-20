@@ -114,7 +114,7 @@ Huang, B. (2026). Do AI models give in when other AIs disagree?. AgentTune Techn
 ```
 
 [← Stressed Users vs. Warmth & Accuracy](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
-[Study 21 of 33](https://agent-tune.com/research)
+[Study 21 of 34](https://agent-tune.com/research)
 [How AI Personalities Changed (2023–2026) →](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
 ## Agent Decision Contract (YAML)

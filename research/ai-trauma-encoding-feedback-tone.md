@@ -116,7 +116,7 @@ Huang, B. (2026). Does yelling at an AI agent make its memory rules worse?. Agen
 ```
 
 [← System vs. User Instructions](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
-[Study 14 of 33](https://agent-tune.com/research)
+[Study 14 of 34](https://agent-tune.com/research)
 [When Old Caution Rules Pile Up →](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
 ## Agent Decision Contract (YAML)

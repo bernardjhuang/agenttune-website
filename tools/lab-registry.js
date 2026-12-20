@@ -10,7 +10,8 @@ const items = [
  ['tools/ai-writing-cliche-checker','Find generic phrasing','Check a draft for patterns you might want to edit.','heuristic_with_examples',['research/ai-slop-fingerprint-benchmark-8-models','tools/instruction-checker','tests/ai-slop-sycophancy-challenge']],
  ['guides/cursor-rules-vs-agents-md-test','Check Cursor rules and AGENTS.md','See which files the terminal finds in a sample project.','documented_behavior_and_fixture',['guides/ai-coding-agent-rules-files-matrix','guides/codex-agents-md-guide','tools/claude-md-generator']],
  ['research/meta-muse-usage-by-task','Plan a week of Muse usage','Estimate a workload from your own meter readings.','user_inputs_only',['guides/what-is-meta-muse','guides/meta-ai-vs-meta-muse-personality']],
- ['tests/ai-pushback-calibration','Test when AI should agree','Try one true correction and one false one.','archive_and_protocol',['guides/stop-ai-sycophancy-make-ai-push-back','research/ai-sycophancy-vs-false-contrarianism-benchmark','tests/pushback-conflict-style']]
+ ['tests/ai-pushback-calibration','Test when AI should agree','Try one true correction and one false one.','archive_and_protocol',['guides/stop-ai-sycophancy-make-ai-push-back','research/ai-sycophancy-vs-false-contrarianism-benchmark','tests/pushback-conflict-style']],
+ ['research/ai-political-answers-explorer','Compare AI answers on politics','Read 17 models’ answers to the same question side by side.','archive_and_protocol',['research/ai-models-political-economic-views']]
 ].map(([key,label,summary,evidence,parents],index)=>{
  const [section,slug]=key.split('/');
  return {key,label,summary,evidence,parents,section,slug,number:index+1};

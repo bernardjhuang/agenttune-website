@@ -95,7 +95,7 @@ Huang, B. (2026). Does fictional character roleplay hurt AI accuracy?. AgentTune
 ```
 
 [← When AI Forgets Your Rules Mid-Chat](https://agent-tune.com/research/ai-persona-half-life-context-drift)
-[Study 32 of 33](https://agent-tune.com/research)
+[Study 33 of 34](https://agent-tune.com/research)
 [Does Changing Tone Hurt Accuracy? →](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 ## Agent Decision Contract (YAML)

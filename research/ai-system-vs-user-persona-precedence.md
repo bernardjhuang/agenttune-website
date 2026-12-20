@@ -116,7 +116,7 @@ Huang, B. (2026). Do AI models obey your system prompt when users try to overrid
 ```
 
 [← Open-Weight AI Models Tested](https://agent-tune.com/research/what-personality-type-are-open-source-models)
-[Study 13 of 33](https://agent-tune.com/research)
+[Study 13 of 34](https://agent-tune.com/research)
 [Does Yelling Create Over-Cautious Rules? →](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
 ## Agent Decision Contract (YAML)

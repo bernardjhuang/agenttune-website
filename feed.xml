@@ -5,11 +5,31 @@
   <link href="https://agent-tune.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://agent-tune.com/" rel="alternate" type="text/html"/>
   <id>https://agent-tune.com/</id>
-  <updated>2026-12-15T12:00:00Z</updated>
+  <updated>2026-12-20T12:00:00Z</updated>
   <author>
     <name>Bernard Huang</name>
     <uri>https://agent-tune.com/about</uri>
   </author>
+  <entry>
+    <title>Where AI Models Stand on Politics and Economics</title>
+    <link href="https://agent-tune.com/research/ai-models-political-economic-views" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-models-political-economic-views.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-models-political-economic-views</id>
+    <published>2026-12-20T12:00:00Z</published>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <category term="research"/>
+    <summary>17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</summary>
+  </entry>
+  <entry>
+    <title>Compare How 17 AI Models Answer Political Questions</title>
+    <link href="https://agent-tune.com/research/ai-political-answers-explorer" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/research/ai-political-answers-explorer.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/research/ai-political-answers-explorer</id>
+    <published>2026-12-20T12:00:00Z</published>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <category term="lab"/>
+    <summary>Pick a political or economic question and read how 17 popular AI models answered it, side by side, with the exact prompt to try in your own chat app.</summary>
+  </entry>
   <entry>
     <title>Which Claude Voice Should I Choose? A Listening Test</title>
     <link href="https://agent-tune.com/guides/claude-voice-comparison" rel="alternate" type="text/html"/>

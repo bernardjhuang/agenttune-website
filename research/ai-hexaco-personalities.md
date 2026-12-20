@@ -297,5 +297,5 @@ Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models. AgentTune Techn
 ```
 
 [← DISC Results Across 25 Models](https://agent-tune.com/research/ai-disc-personalities)
-[Study 6 of 33](https://agent-tune.com/research)
+[Study 6 of 34](https://agent-tune.com/research)
 [Attachment Styles Across 25 Models →](https://agent-tune.com/research/ai-attachment-styles)

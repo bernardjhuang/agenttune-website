@@ -151,5 +151,5 @@ Huang, B. (2026). What personality type does Google Gemini test as across Pro, F
 ```
 
 [← What Personality Type Is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
-[Study 10 of 33](https://agent-tune.com/research)
+[Study 10 of 34](https://agent-tune.com/research)
 [What Personality Type Is Meta Muse? →](https://agent-tune.com/research/what-personality-type-is-muse)

@@ -102,7 +102,7 @@ Huang, B. (2026). How long do custom instructions keep working in a long chat?. 
 ```
 
 [← Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
-[Study 31 of 33](https://agent-tune.com/research)
+[Study 32 of 34](https://agent-tune.com/research)
 [The Hidden Accuracy Cost of Roleplay →](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
 ## Agent Decision Contract (YAML)

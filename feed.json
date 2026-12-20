@@ -15,6 +15,30 @@
   "language": "en-US",
   "items": [
     {
+      "id": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "url": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "external_url": "https://agent-tune.com/research/ai-models-political-economic-views.md",
+      "title": "Where AI Models Stand on Politics and Economics",
+      "summary": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
+      "date_published": "2026-12-20T12:00:00Z",
+      "date_modified": "2026-12-20T12:00:00Z",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "id": "https://agent-tune.com/research/ai-political-answers-explorer",
+      "url": "https://agent-tune.com/research/ai-political-answers-explorer",
+      "external_url": "https://agent-tune.com/research/ai-political-answers-explorer.md",
+      "title": "Compare How 17 AI Models Answer Political Questions",
+      "summary": "Pick a political or economic question and read how 17 popular AI models answered it, side by side, with the exact prompt to try in your own chat app.",
+      "date_published": "2026-12-20T12:00:00Z",
+      "date_modified": "2026-12-20T12:00:00Z",
+      "tags": [
+        "lab"
+      ]
+    },
+    {
       "id": "https://agent-tune.com/guides/claude-voice-comparison",
       "url": "https://agent-tune.com/guides/claude-voice-comparison",
       "external_url": "https://agent-tune.com/guides/claude-voice-comparison.md",

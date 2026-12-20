@@ -91,7 +91,7 @@ Huang, B. (2026). How many rules can you give an AI before it starts ignoring th
 ```
 
 [← Consistent vs. Variable AI Models](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
-[Study 26 of 33](https://agent-tune.com/research)
+[Study 26 of 34](https://agent-tune.com/research)
 [Spotting & Removing AI Writing Clichés →](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 ## Agent Decision Contract (YAML)

@@ -299,5 +299,5 @@ Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. 
 ```
 
 [← Enneagram Results Across 25 Models](https://agent-tune.com/research/ai-enneagram-personalities)
-[Study 4 of 33](https://agent-tune.com/research)
+[Study 4 of 34](https://agent-tune.com/research)
 [DISC Results Across 25 Models →](https://agent-tune.com/research/ai-disc-personalities)

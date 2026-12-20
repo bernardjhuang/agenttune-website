@@ -199,5 +199,5 @@ Huang, B. (2026). Attachment styles for 25 AI models. AgentTune Technical Report
 ```
 
 [← Honesty-Humility & HEXACO Across 25 Models](https://agent-tune.com/research/ai-hexaco-personalities)
-[Study 7 of 33](https://agent-tune.com/research)
+[Study 7 of 34](https://agent-tune.com/research)
 [What Personality Type Is Claude? →](https://agent-tune.com/research/what-personality-type-is-claude)

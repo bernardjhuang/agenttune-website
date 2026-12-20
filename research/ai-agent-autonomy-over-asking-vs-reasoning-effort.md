@@ -88,8 +88,8 @@ Huang, B. (2026). Do bold prompts make AI agents skip safety checks?. AgentTune 
 ```
 
 [← Spotting & Removing AI Writing Clichés](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
-[Study 28 of 33](https://agent-tune.com/research)
-[Adjectives vs. Rules vs. Examples →](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
+[Study 28 of 34](https://agent-tune.com/research)
+[Where AI Models Stand on Politics →](https://agent-tune.com/research/ai-models-political-economic-views)
 
 ## Agent Decision Contract (YAML)
 

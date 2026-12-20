@@ -16,7 +16,7 @@ Find the source repositories on GitHub ([bernardjhuang/agenttune](https://github
 
 ## How we run our experiments
 
-- **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 33 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
+- **Fresh chats every time:** All [25 model profiles](https://agent-tune.com/models/) and 34 studies in our [Research Hub](https://agent-tune.com/research) are tested in clean, isolated sessions so earlier answers never carry over (87 primary checkpoints plus 6 limited-data checkpoints).
 
 - **Independent grading:** Task studies use blind grading across separate AI models (11 with 3-model panels; 8 with automatic checks plus a disclosed single grader) alongside 14 direct survey and word-count studies. Read [How we tested](https://agent-tune.com/methods).
 

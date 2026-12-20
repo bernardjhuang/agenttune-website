@@ -58,7 +58,7 @@ test('model task comparisons use matching checkpoints and both means from the 20
 
 test('all studies link their own data and retain separate survey and task evidence',()=>{
   const studies=json('resources/catalog.json').resources.filter(r=>r.kind==='research');
-  assert.equal(studies.length,33);
+  assert.equal(studies.length,34);
   for(const {dataset:d} of studies){
     const raw=d.raw_json_url||d.model_index_url;
     assert.ok(json(new URL(raw).pathname.slice(1)));

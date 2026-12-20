@@ -283,5 +283,5 @@ Huang, B. (2026). Enneagram results for 25 AI models. AgentTune Technical Report
 ```
 
 [← MBTI Results Across 25 Models](https://agent-tune.com/research/ai-mbti-personalities)
-[Study 3 of 33](https://agent-tune.com/research)
+[Study 3 of 34](https://agent-tune.com/research)
 [Big Five Scores Across 25 Models →](https://agent-tune.com/research/ai-big-five-personalities)

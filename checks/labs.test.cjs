@@ -9,11 +9,11 @@ const catalog=JSON.parse(read('resources/catalog.json')).resources;
 const feed=JSON.parse(read('feed.json')).items;
 const origin='https://agent-tune.com/';
 
-test('ten labs have separate identities and leave the measured study set unchanged',()=>{
-  assert.equal(labs.length,10);
-  assert.equal(new Set(labs.map(l=>l.key)).size,10);
-  assert.equal(catalog.filter(r=>r.kind==='lab').length,10);
-  assert.equal(labs.filter(l=>l.section==='research').length,4);
+test('eleven labs have separate identities and leave the measured study set unchanged',()=>{
+  assert.equal(labs.length,11);
+  assert.equal(new Set(labs.map(l=>l.key)).size,11);
+  assert.equal(catalog.filter(r=>r.kind==='lab').length,11);
+  assert.equal(labs.filter(l=>l.section==='research').length,5);
   assert.deepEqual(catalog.filter(r=>r.kind==='research').map(r=>r.id).sort(),Object.keys(require('../tools/site-facts.json').study_methods).sort());
 });
 for(const {slug,key,section,parents,evidence} of labs){

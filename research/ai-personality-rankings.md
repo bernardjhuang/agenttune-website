@@ -232,5 +232,5 @@ Huang, B. (2026). AI personality rankings across 25 models. AgentTune Technical 
 ```
 
 [← All Studies](https://agent-tune.com/research)
-[Study 1 of 33](https://agent-tune.com/research)
+[Study 1 of 34](https://agent-tune.com/research)
 [MBTI Results Across 25 Models →](https://agent-tune.com/research/ai-mbti-personalities)

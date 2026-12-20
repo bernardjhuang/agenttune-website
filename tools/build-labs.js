@@ -8,11 +8,13 @@ const ROOT=path.join(__dirname,'..');
 const base='https://agent-tune.com';
 const esc=text=>String(text).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const sectionLinks={research:['Research','/research'],guides:['Guides','/guides/'],tools:['Tools','/tools/'],tests:['Tests','/tests/']};
-const date='2026-12-15';
+const DEFAULT_DATE='2026-12-15';
+const shortDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 function render(entry,spec) {
  const {slug,section,key}=entry;
  if(spec.route!=='/'+key||!spec.widget||!spec.body||!spec.sources.length||!spec.related.length)throw Error('Incomplete activity '+slug);
  const url=base+spec.route;
+ const date=spec.date||DEFAULT_DATE;
  const title=plain(spec.h1);
  const [label,href]=sectionLinks[section];
  const image=base+'/og/'+key+'.png';
@@ -95,7 +97,7 @@ function render(entry,spec) {
             <h2>Try next</h2>
             <ul>${links(spec.related)}</ul>
           </section>
-          <p>By <a href="/about">AgentTune</a> · <time datetime="${date}">Dec 15, 2026</time></p>
+          <p>By <a href="/about">AgentTune</a> · <time datetime="${date}">${shortDate(date)}</time></p>
           <p><a href="${spec.route}.md">Read in Markdown</a></p>
         </aside>
       </div>

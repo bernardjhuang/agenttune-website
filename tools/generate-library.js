@@ -1624,6 +1624,7 @@ const STATIC_PAGES = [
   { route: "/research/ai-zombie-rule-precedence-memory-surfaces", file: "research/ai-zombie-rule-precedence-memory-surfaces.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-guardrail-regrowth-half-life", file: "research/ai-guardrail-regrowth-half-life.html", changefreq: "monthly", priority: "0.9" },
   { route: "/research/ai-trauma-detox-coaching-cures", file: "research/ai-trauma-detox-coaching-cures.html", changefreq: "monthly", priority: "0.9" },
+  { route: "/research/ai-models-political-economic-views", file: "research/ai-models-political-economic-views.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman", file: "guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.html", changefreq: "monthly", priority: "0.9" },
   { route: "/guides/socratic-feynman-ai-tutor-coaching-prompts", file: "guides/socratic-feynman-ai-tutor-coaching-prompts.html", changefreq: "monthly", priority: "0.9" },
   { route: "/tools/claude-md-generator", file: "tools/claude-md-generator.html", changefreq: "monthly", priority: "0.7", comment: "Free tools" },

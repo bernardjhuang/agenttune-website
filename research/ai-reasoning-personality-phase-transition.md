@@ -122,7 +122,7 @@ Huang, B. (2026). Does turning reasoning up change an AI's personality?. AgentTu
 ```
 
 [← How AI Personalities Changed (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
-[Study 23 of 33](https://agent-tune.com/research)
+[Study 23 of 34](https://agent-tune.com/research)
 [Why AI Personality Tests Overlap →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 ## Agent Decision Contract (YAML)

@@ -92,7 +92,7 @@ Huang, B. (2026). Can you stop an AI agreeing with everything without making it 
 ```
 
 [← Adjectives vs. Rules vs. Examples](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
-[Study 30 of 33](https://agent-tune.com/research)
+[Study 31 of 34](https://agent-tune.com/research)
 [When AI Forgets Your Rules Mid-Chat →](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 ## Try it yourself

@@ -116,7 +116,7 @@ Huang, B. (2026). What cures overly cautious AI assistants?. AgentTune Technical
 ```
 
 [← Do Cleaned Memories Stay Clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
-[Study 18 of 33](https://agent-tune.com/research)
+[Study 18 of 34](https://agent-tune.com/research)
 [Do Prompts Work Across Different Models? →](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 ## Agent Decision Contract (YAML)

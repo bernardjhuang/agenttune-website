@@ -118,7 +118,7 @@ Huang, B. (2026). How many bad memory rules does it take to stall an AI agent?. 
 ```
 
 [← Does Yelling Create Over-Cautious Rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
-[Study 15 of 33](https://agent-tune.com/research)
+[Study 15 of 34](https://agent-tune.com/research)
 [Where Old Rules Hide →](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
 ## Agent Decision Contract (YAML)

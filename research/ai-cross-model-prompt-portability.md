@@ -130,7 +130,7 @@ Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Clau
 ```
 
 [← How to Fix Over-Cautious AI Agents](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
-[Study 19 of 33](https://agent-tune.com/research)
+[Study 19 of 34](https://agent-tune.com/research)
 [Stressed Users vs. Warmth & Accuracy →](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 ## Try it yourself

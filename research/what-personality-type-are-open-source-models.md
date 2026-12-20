@@ -205,5 +205,5 @@ Huang, B. (2026). What personality types do open-weight AI models test as across
 ```
 
 [← What Personality Type Is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
-[Study 12 of 33](https://agent-tune.com/research)
+[Study 12 of 34](https://agent-tune.com/research)
 [System vs. User Instructions →](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)

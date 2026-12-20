@@ -107,7 +107,7 @@ Huang, B. (2026). If you delete an agent's rules, do they come back?. AgentTune 
 ```
 
 [← Where Old Rules Hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
-[Study 17 of 33](https://agent-tune.com/research)
+[Study 17 of 34](https://agent-tune.com/research)
 [How to Fix Over-Cautious AI Agents →](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
 ## Agent Decision Contract (YAML)

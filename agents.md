@@ -24,9 +24,9 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 | Interactive pages | For the 10 entries with `kind=lab`, check `scope` and `sources`. Reader tests provide instructions. Only archived data or recorded observations support measured results. | [Word limits](https://agent-tune.com/tools/ai-word-limit-test.md) |
 | Studies | Article text and sources. Studies with a JSON brief also include fenced YAML. | [Rule count experiment](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) |
 
-[Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 20 of the 33 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
+[Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 21 of the 34 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
 
-For all 33 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
+For all 34 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
 
 For a shorter list of starting points, use the [curated index](https://agent-tune.com/llms.txt). The [extended index](https://agent-tune.com/llms-full.txt) includes template text.
 

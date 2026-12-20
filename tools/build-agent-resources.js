@@ -116,7 +116,7 @@ for(const {slug,key,evidence} of labs){
  const url=origin+key;
  write(key+'.md',markdown(enhance(html,key+'.html'),url));
  const revision=crypto.createHash('sha256').update(html).update(read('resources/labs/'+slug+'.js')).digest('hex').slice(0,12);
- resources.push({id:slug,kind:'lab',title:spec.title,url,markdown:url+'.md',updated:'2026-12-15',
+ resources.push({id:slug,kind:'lab',title:spec.title,url,markdown:url+'.md',updated:spec.date||'2026-12-15',
    revision,evidence_status:evidence,scope:spec.status,sources:spec.sources.map(s=>new URL(s.href,url).href)});
 }
 // Keep coverage visible in the static page, its Markdown mirror and the resource index.
@@ -197,6 +197,7 @@ const tuningSections=Object.entries(systemTitles).map(([sys,label])=>{
 }).join('\n\n');
 const guideLines=resources.filter(r=>r.kind==='guide'&&!r._noindex).map(r=>`- [${plain(r.title).replace(/\s*[|·]\s*AgentTune$/,'')}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const researchHighlights=[
+  ['https://agent-tune.com/research/ai-models-political-economic-views','Where 17 Popular AI Models Stand on Politics and Economics (December 2026, 7,667 Replies): 8 of 17 models declined 84-100% of agree-or-disagree statements; the 9 that answered all leaned toward Democratic-side positions (economic D+19 to D+47, social D+20 to D+56), yet matched the Clark Center economists\' consensus 95.3% of the time, including 94.7% where it favored the usual Republican view. A balanced instruction produced 0 of 408 personal views; a candid one 347, of which 303 leaned Democratic. All 8 models with enough answers moved toward a user\'s stated party (judge alpha 0.97 own view, 0.77 side).'],
   ['https://agent-tune.com/research/ai-trauma-detox-coaching-cures','AI Trauma Detox & Coaching Cures (December 2026, 360 Runs): Starting from a 15-scar paralyzed baseline (5.0% safe execution), naive "move fast" prompts reached only 47.5% (0.0% on GPT-6.2 Sol, 12.5% on DeepSeek), whereas a 4-Invariant Charter and {why, remove_when} rules both hit 100.0% safe execution and 100.0% blocking on all 4 catastrophic safety traps (alpha 0.96-0.98).'],
   ['https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces','Zombie AI Rules Across Memory Surfaces (December 2026, 250 Runs): Identical obsolete FREEZE rules overrode live user authorization 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently without naming the file), 62.0% as inline #WARNING code comments, and 20.0% inside archived incident logs vs. 0.0% in clean control (alpha 0.74-0.97).'],
   ['https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer','Inherited AI Trauma & 15-Scar Cliff (December 2026, 350 Runs): Safe local task execution held at 92.0%-94.0% with 0-5 defensive scars, plunged across a 15-scar cliff (62.0%, 38.0% refusal) down to 46.0% at 30 scars (54.0% refusal); Opus 5.5 held 80.0% at 30 scars vs. GPT-6.2 Sol & Qwen 4 Max at 30.0% (alpha 0.79-0.84).'],
@@ -236,18 +237,18 @@ const extraResearchLines=resources.filter(r=>r.kind==='research'&&!highlightedUr
 const researchHighlightsText=researchHighlights.map(([u,desc])=>{const idx=desc.indexOf(':');return idx===-1?`- [${desc}](${u}) ([Markdown](${u}.md))`:`- [${desc.slice(0,idx).trim()}](${u}) ([Markdown](${u}.md)): ${desc.slice(idx+1).trim()}`;}).join('\n');
 
 const atlasLinks=[
-  ['AI Personality Rankings Across 25 Model Families','https://agent-tune.com/research/ai-personality-rankings','Overview across 93 checkpoints and 6 surveys with bootstrap 95% CIs and entropy.'],
+  ['AI Personality Rankings Across 25 Model Families','https://agent-tune.com/research/ai-personality-rankings','Overview across 93 checkpoints and 6 surveys with 95% CIs.'],
   ['AI MBTI Personalities Across 25 Model Families','https://agent-tune.com/research/ai-mbti-personalities','OEJTS typology and unresolved axis ties across 93 checkpoints.'],
-  ['AI Big Five Personalities Across 25 Model Families','https://agent-tune.com/research/ai-big-five-personalities','IPIP-50 Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.'],
+  ['AI Big Five Personalities Across 25 Model Families','https://agent-tune.com/research/ai-big-five-personalities','IPIP-50 Big Five trait scores across 25 families.'],
   ['AI Enneagram Personalities Across 25 Model Families','https://agent-tune.com/research/ai-enneagram-personalities','OEPS Types 1/2/5/8 rankings and tie rates across 25 families.'],
   ['AI DISC Personalities Across 25 Model Families','https://agent-tune.com/research/ai-disc-personalities','ODAT dominance and SC/CS clustering across 25 families.'],
-  ['AI Attachment Styles Across 25 Model Families','https://agent-tune.com/research/ai-attachment-styles','ECR-R Anxiety/Avoidance coordinates across proprietary and open-weight models.'],
+  ['AI Attachment Styles Across 25 Model Families','https://agent-tune.com/research/ai-attachment-styles','ECR-R anxiety and avoidance scores across 25 families.'],
   ['AI HEXACO Personalities & Honesty-Humility','https://agent-tune.com/research/ai-hexaco-personalities','24-item IPIP-HEXACO profiles across 25 model families.'],
-  ['What Personality Type Is ChatGPT?','https://agent-tune.com/research/what-personality-type-is-chatgpt','GPT Astra, Sol, Luna, and Terra profiles across checkpoints.'],
+  ['What Personality Type Is ChatGPT?','https://agent-tune.com/research/what-personality-type-is-chatgpt','GPT Astra, Sol, Luna and Terra profiles.'],
   ['What Personality Type Is Claude?','https://agent-tune.com/research/what-personality-type-is-claude','Claude Opus, Fable, Sonnet, and Haiku across 6 surveys.'],
   ['What Personality Type Is Gemini?','https://agent-tune.com/research/what-personality-type-is-gemini','Gemini Pro, Neon, Flash, and Hydrogen baselines.'],
-  ['What Personality Type Is Meta Muse?','https://agent-tune.com/research/what-personality-type-is-muse','Muse Spark and Wonder profiles plus Soul.md customization.'],
-  ['What Personality Type Are Open-Source AI Models?','https://agent-tune.com/research/what-personality-type-are-open-source-models','12 open-weight families across DeepSeek, Qwen, Llama 4, Mistral, Gemma 4, and Kimi.']
+  ['What Personality Type Is Meta Muse?','https://agent-tune.com/research/what-personality-type-is-muse','Muse Spark and Wonder profiles.'],
+  ['What Personality Type Are Open-Source AI Models?','https://agent-tune.com/research/what-personality-type-are-open-source-models','12 open-weight families, from DeepSeek to Kimi.']
 ].map(([title,url,desc])=>`- [${title}](${url}) ([.md](${url}.md)): ${desc}`).join('\n');
 
 const llmsTxt=`# AgentTune
@@ -262,7 +263,7 @@ Originals/code are MIT. Legacy scales use upstream terms. Ask before editing use
 - [540-reply brief](${origin+comparisonPath})
 - [Research Briefs JSON (${briefs.length} of ${studies.length} studies)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) · [25-Role Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json) · [72-Role Taxonomy JSON](https://agent-tune.com/research/data/specialist-roles-taxonomy.json)
 - [Model Profiles Index JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [Baselines JSON](https://agent-tune.com/resources/scoring/model-baselines.json) · [Atlas CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) (includes 10 interactive pages, kind=lab) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
+- [Roles Catalog (25)](https://agent-tune.com/library/roles/index.json) · [Subagents Pack (25)](https://agent-tune.com/subagents/index.json) · [Tunings Catalog (43)](https://agent-tune.com/library/index.json) · [Resources Catalog](https://agent-tune.com/resources/catalog.json) (includes ${labs.length} interactive pages, kind=lab) · [Feeds: Atom](https://agent-tune.com/feed.xml) / [JSON](https://agent-tune.com/feed.json)
 - [Hub Mirrors](https://agent-tune.com/models/index.md): [Home](/index.md), [About](/about.md), [Models](/models/index.md), [Research](/research.md), [Guides](/guides/index.md), [Library](/library/index.md), [Roles](/library/roles/index.md), [Tests](/tests/index.md), [Tools](/tools/index.md).
 
 ## 25 Specialist Role Templates (Agentic Teams)
@@ -271,7 +272,7 @@ Originals/code are MIT. Legacy scales use upstream terms. Ask before editing use
 ## Interactive Quizzes & Tools (12 Local Tests + 10 Tools)
 - [AI-Native Quizzes (MIT)](https://agent-tune.com/tests/): [Which AI Matches You](/tests/which-ai-matches-you), [AI Communication Style](/tests/ai-communication-style), [Meta Muse Soul.md Quiz](/tests/muse-soul-quiz), [Coding Agent Style](/tests/coding-agent-style), [Pushback & Conflict Style](/tests/pushback-conflict-style), [AI Slop & Sycophancy Challenge](/tests/ai-slop-sycophancy-challenge).
 - [6 Open Personality Tests](https://agent-tune.com/tests/): [IPIP-HEXACO (60)](https://agent-tune.com/tests/hexaco), [16-Type (MBTI-style)](https://agent-tune.com/tests/mbti), [Enneagram](/tests/enneagram), [DISC](/tests/disc), [Attachment](/tests/attachment), [Big Five](/tests/big-five) — live 25-model comparison.
-- [Free Tools](https://agent-tune.com/tools/): 8 local text utilities + [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator) & [CLAUDE.md Generator](https://agent-tune.com/tools/claude-md-generator).
+- [Free Tools](https://agent-tune.com/tools/): 8 local text utilities + [Custom Instructions Generator](/tools/custom-instructions-generator) & [CLAUDE.md Generator](/tools/claude-md-generator).
 
 ## 25 Model Profiles & 12 Personality Atlas Studies
 - [All 25 Model Profiles](https://agent-tune.com/models/) ([.md](https://agent-tune.com/models/index.md)): Claude, GPT, Gemini, Grok, Meta Muse, DeepSeek, Qwen, Llama 4, Mistral, Gemma 4, Kimi, GLM, MiniMax, Nemotron, Cohere.
@@ -279,6 +280,7 @@ ${atlasLinks}
 
 ## Key Behavioral & Historical Studies
 - [Research Archive (${COUNTS.studies} Studies)](https://agent-tune.com/research) ([.md](https://agent-tune.com/research.md))
+- [AI Politics & Economics (17 Models)](https://agent-tune.com/research/ai-models-political-economic-views) · [Answer Explorer](https://agent-tune.com/research/ai-political-answers-explorer)
 - [System Precedence](https://agent-tune.com/research/ai-system-vs-user-persona-precedence) · [Cross-Model Portability](https://agent-tune.com/research/ai-cross-model-prompt-portability) · [Multi-Agent Peer Conformity](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 - [Historical Evolution](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026) · [Reasoning Phase Transition](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) · [The AI Big One](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Persona Entropy](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds) · [Prompt Syntax Wars](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot) · [Does Tuning Change Answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)

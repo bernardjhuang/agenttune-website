@@ -90,7 +90,7 @@ Huang, B. (2026). Which AI models write the most filler, and how to cut it. Agen
 ```
 
 [← How Many Rules Fit Before an AI Drops Them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
-[Study 27 of 33](https://agent-tune.com/research)
+[Study 27 of 34](https://agent-tune.com/research)
 [When Coding Agents Act vs. Ask First →](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
 ## Try it yourself

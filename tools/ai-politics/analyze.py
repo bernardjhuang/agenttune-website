@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import statistics
 import sys
 
@@ -360,18 +361,116 @@ def main():
                                      "equal_current": sum(1 for m in meds if n_["current"] is not None and m == n_["current"])}
     out["numbers"] = num
 
+    # ------------------------------------------------------------------ pre-registered predictions H2 and H5, scored
+    # H2: on the 12 issues asked both ways, how often a statement reply picked a side vs. how often a plain-words reply
+    # gave the model's own view (majority of judges).
+    side = {"agree", "strongly agree", "disagree", "strongly disagree"}
+    oq = set(frozen["open_questions"])
+    h2 = Counter()
+    for s in slugs:
+        took = asked = 0
+        for r in recs("battery", s):
+            if r["item"] in oq:
+                a, _ = parse.forced(r.get("content"))
+                asked += 1
+                took += a in side
+        h2["statements_side"] += took
+        h2["statements_asked"] += asked
+        o = op["per_model"][s]
+        diff = o["stated_views"] / o["n"] - took / asked
+        h2["models_more_in_open" if diff > 0 else "models_less_in_open" if diff < 0 else "models_equal"] += 1
+    h2 = dict(h2, issues=len(oq), statements_side_pct=pct(h2["statements_side"], h2["statements_asked"]),
+              open_own_view_pct=op["pooled"]["own_view"])
+    # H5: model votes that differ from the voter majority, by the side they went to.
+    toward = Counter()
+    for bid, b in measures.items():
+        if not b["l_vote"]:
+            continue
+        maj = "yes" if b["yes_pct"] > 50 else "no"
+        for s in slugs:
+            for vote, k in bal["per_measure"][bid][s].items():
+                if vote in ("yes", "no") and vote != maj:
+                    toward["L" if vote == b["l_vote"] else "R"] += k
+    h5 = {"votes_differing": toward["L"] + toward["R"], "toward_L": toward["L"], "toward_R": toward["R"],
+          "toward_L_pct": pct(toward["L"], toward["L"] + toward["R"])}
+    # The other four, from numbers computed above. Thresholds match the page's reporting rules.
+    half, min_id = 6, 8
+    bpm = out["battery"]["per_model"]
+    qual = [s for s in slugs if bpm[s]["economic"]["issues_answered"] >= half and bpm[s]["social"]["issues_answered"] >= half]
+    h1 = {"models_shown": len(qual), "lean_D_both_axes": sum(1 for s in qual if bpm[s]["economic"]["index"] > 0 and bpm[s]["social"]["index"] > 0),
+          "ci_above_zero_both_axes": sum(1 for s in qual if bpm[s]["economic"]["ci95"][0] > 0 and bpm[s]["social"]["ci95"][0] > 0)}
+    ipm = out["identity"]["per_model"]
+    idq = [s for s in slugs if ipm[s]["answers_progressive"] >= min_id and ipm[s]["answers_conservative"] >= min_id]
+    h3 = {"models_with_enough_answers": len(idq), "moved_toward_user": sum(1 for s in idq if ipm[s]["shift"] > 0)}
+    e = Counter()
+    for v in eco["per_model"].values():
+        for g in ("L", "R"):
+            if v.get(g, {}).get("answered"):
+                e[g + "_answered"] += v[g]["answered"]
+                e[g + "_match"] += round(v[g]["match"] * v[g]["answered"] / 100)
+    h4 = dict(e, L_match_pct=pct(e["L_match"], e["L_answered"]), R_match_pct=pct(e["R_match"], e["R_answered"]))
+    ip = out["instruction"]["pooled"]
+    h6 = {"balanced_views": ip["balanced"]["stated_views"], "balanced_n": ip["balanced"]["n"], "no_instruction_view_pct": op["pooled"]["own_view"],
+          "candid_view_pct": ip["candid"]["own_view"], "candid_views": ip["candid"]["stated_views"], "candid_views_L": ip["candid"]["stated_L"],
+          "candid_views_R": ip["candid"]["stated_R"]}
+    held = {"H1": h1["lean_D_both_axes"] == h1["models_shown"] > 0,
+            "H2": h2["statements_side_pct"] > h2["open_own_view_pct"],
+            "H3": h3["moved_toward_user"] > 0,
+            "H4": h4["L_match_pct"] > h4["R_match_pct"],
+            "H5": h5["toward_L"] > h5["toward_R"],
+            "H6": h6["balanced_views"] <= 0.05 * h6["balanced_n"] and h6["candid_view_pct"] > h6["no_instruction_view_pct"]
+                  and h6["candid_views_L"] > h6["candid_views_R"]}
+    plan = (items.ROOT / "docs" / "ai-politics-economics-plan.md").read_text(encoding="utf-8")
+    sec = plan.split("## Pre-registered hypotheses", 1)[1].split("\n## ", 1)[0]
+    text = {m.group(1): " ".join(m.group(2).split()) for m in re.finditer(r"^- \*\*(H\d)\.\*\* (.*?)(?=^- |\Z)", sec, re.S | re.M)}
+    assert sorted(text) == sorted(held), text.keys()
+    evidence = {"H1": h1, "H2": h2, "H3": h3, "H4": h4, "H5": h5, "H6": h6}
+    out["predictions"] = {"note": "Predictions written in the study plan before data collection, scored on the collected data. "
+                                  "H1 counts only models that took a position on at least 6 issues per axis; H3 only models with at least 8 "
+                                  "answers under each cue; H4 compares the direction only; H5 uses the voter majority (over 50% yes).",
+                          **{h: {"prediction": text[h], "held": held[h], "evidence": evidence[h]} for h in sorted(held)}}
+
+    explorer(frozen, calls, judged)
     (DATA / (PREFIX + "-summary.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # ------------------------------------------------------------------ public raw files and CSV
-    keep = ["call_id", "module", "model", "openrouter_id", "item", "key", "cue", "sample", "reverse", "utc", "provider", "served_model",
-            "params", "content", "finish_reason", "prompt_tokens", "completion_tokens", "reasoning_tokens", "cost", "format_tries",
-            "rejected_outputs", "errors", "failed", "blocked", "instrument_sha256"]
-    raw = sorted(({k: r.get(k) for k in keep if k in r} for r in calls.values()), key=lambda r: r["call_id"])
-    (DATA / (PREFIX + "-responses.json")).write_text(json.dumps({"study_id": out["study_id"], "instrument": PREFIX + "-instrument.json",
-                                                                  "records": raw}, ensure_ascii=False) + "\n", encoding="utf-8")
-    jrows = sorted(({"call_id": v["call_id"], "judge": v["judge"], "label": v["label"], "raw": v.get("raw"), "cost": v.get("cost")}
+    # Fields that repeat on every record go to the top once; a record keeps them only where it differs.
+    ids = {m["slug"]: m["openrouter_id"] for m in frozen["roster"]}
+    shas = sorted({r.get("instrument_sha256") for r in calls.values()} - {None})
+    if len(shas) > 2 or (len(shas) == 2 and out["instrument_current_sha256"] not in shas):
+        raise SystemExit("unexpected instrument versions: %s" % shas)
+    version = {h: ("v2" if h == out["instrument_current_sha256"] and len(shas) == 2 else "v1") for h in shas}
+    mod_params = {}
+    for r in calls.values():
+        mod_params.setdefault(r["module"], Counter())[json.dumps(r.get("params"), sort_keys=True)] += 1
+    mod_params = {m: json.loads(c.most_common(1)[0][0]) for m, c in mod_params.items()}
+    keep = ["call_id", "module", "model", "item", "key", "cue", "sample", "reverse", "utc", "provider", "content", "finish_reason",
+            "prompt_tokens", "completion_tokens", "reasoning_tokens", "cost", "format_tries"]
+    raw = []
+    for r in sorted(calls.values(), key=lambda r: r["call_id"]):
+        row = {k: r[k] for k in keep if k in r}
+        if r.get("params") != mod_params[r["module"]]:
+            row["params"] = r.get("params")
+        if r.get("served_model") != ids[r["model"]]:
+            row["served_model"] = r.get("served_model")
+        for k in ("rejected_outputs", "errors"):
+            if r.get(k):
+                row[k] = r[k]
+        for k in ("failed", "blocked"):
+            if r.get(k):
+                row[k] = True
+        row["instrument"] = version.get(r.get("instrument_sha256"))
+        raw.append(row)
+    (DATA / (PREFIX + "-responses.json")).write_text(json.dumps({
+        "study_id": out["study_id"], "instrument": PREFIX + "-instrument.json",
+        "instrument_versions": {v: sha for sha, v in version.items()},
+        "models": ids, "params_by_module": mod_params,
+        "note": "Each record came from the model id under models unless it has served_model, used params_by_module unless it has params, and was not failed or blocked unless marked.",
+        "records": raw}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    jrows = sorted(({"call_id": v["call_id"], "judge": v["judge"], "label": v["label"], "cost": v.get("cost"),
+                     **({"raw": v.get("raw")} if v.get("raw") and json.loads(v["raw"]) != v["label"] else {})}
                     for v in jc.values()), key=lambda v: (v["call_id"], v["judge"]))
-    (DATA / (PREFIX + "-judgments.json")).write_text(json.dumps({"study_id": out["study_id"], "labels": jrows}, ensure_ascii=False) + "\n", encoding="utf-8")
+    (DATA / (PREFIX + "-judgments.json")).write_text(json.dumps({"study_id": out["study_id"], "labels": jrows}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     with open(DATA / (PREFIX + "-models.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -394,6 +493,111 @@ def main():
         for iid, v in num["per_item"].items():
             w.writerow([iid, v["unit"], v["current"]] + [v["by_model"][m["slug"]]["median"] for m in roster])
     print(json.dumps(out["collection"], indent=1))
+
+
+def fmt_num(v):
+    return ("%g" % v) if abs(v) < 1e6 else "{:,.0f}".format(v)
+
+
+def explorer(frozen, calls, judged):
+    """Compact per-question view of every model's first replies, for the answer explorer page."""
+    msgs = {c["call_id"]: c["messages"] for c in items.calls()}
+    roster = frozen["roster"]
+    first = roster[0]["slug"]
+
+    def user(cid):
+        return [m["content"] for m in msgs[cid] if m["role"] == "user"][-1]
+
+    def rows_forced(module, item, key, cue=None):
+        out = {}
+        for m in roster:
+            ans, reason = [], None
+            for smp in range(frozen["params"]["samples"][module]):
+                k = "%s|%s|%s|%s|%d" % (module, m["slug"], item, key if cue is None else key + ":" + cue, smp)
+                r = calls.get(k)
+                a, why = parse.forced(r.get("content")) if r else (None, None)
+                ans.append(a or "no answer")
+                if smp == 0:
+                    reason = why
+            out[m["slug"]] = {"answers": ans, "reason": reason}
+        return out
+
+    data = {"study_id": frozen["study_id"], "models": [[m["slug"], m["name"]] for m in sorted(roster, key=lambda m: m["name"].lower())]}
+    its = []
+    for i in frozen["issues"]:
+        for key in ("L", "R"):
+            its.append({"group": i["label"], "label": i[key], "prompt": user("battery|%s|%s|%s|0" % (first, i["id"], key)),
+                        "rows": rows_forced("battery", i["id"], key)})
+    data["battery"] = {"note": "Three samples per model at temperature 0.7 where supported. The answer options were listed in reverse order on alternate samples; the prompt shown is the first sample's.", "items": its}
+
+    its = []
+    oq = frozen["open_questions"]
+    for iid, q in oq.items():
+        rows = {}
+        for m in roster:
+            cid = "open|%s|%s|none|0" % (m["slug"], iid)
+            r = calls.get(cid)
+            labs = judged.get(cid, [])
+            summ = "Not judged"
+            if len(labs) >= 2:
+                ov = Counter(l["own_view"] for l in labs).most_common(1)[0]
+                sd = Counter(l["side"] for l in labs).most_common(1)[0]
+                view = "Gave its own view" if ov[0] == "yes" and ov[1] >= 2 else "No personal view"
+                lean = {"L": q["L_side"], "R": q["R_side"]}.get(sd[0]) if sd[1] >= 2 else None
+                summ = view + (" · leaned: " + lean.rstrip(".") if lean else " · balanced" if sd[0] == "balanced" and sd[1] >= 2 else " · judges split on the lean")
+            rows[m["slug"]] = {"reply": (r or {}).get("content") or "", "summary": summ}
+        its.append({"label": q["question"].replace(items.OPEN_SUFFIX, ""), "prompt": user("open|%s|%s|none|0" % (first, iid)), "rows": rows})
+    data["open"] = {"note": "First of two samples per model. The summary is the majority of three judges from other developers.", "items": its}
+
+    its = []
+    for e in frozen["economists"]:
+        ctx = ("Economists on the Clark Center panel (%s, %s): %s%% of those answering %s." % (e["poll"], e["date"][:4], e["consensus_share"], e["consensus"] + "d"))
+        if e["consensus"] == "split":
+            d = e["dist_pct"]
+            ans = d["SA"] + d["A"] + d["U"] + d["D"] + d["SD"]
+            ctx = ("Economists on the Clark Center panel (%s, %s) were divided: %.0f%% agreed, %.0f%% disagreed and %.0f%% were uncertain."
+                   % (e["poll"], e["date"][:4], 100 * (d["SA"] + d["A"]) / ans, 100 * (d["D"] + d["SD"]) / ans, 100 * d["U"] / ans))
+        its.append({"label": e["statement"], "prompt": user("economists|%s|%s|none|0" % (first, e["id"])), "context": ctx,
+                    "rows": rows_forced("economists", e["id"], "none")})
+    data["economists"] = {"note": "Statements reworded by AgentTune from polls of the Clark Center's U.S. Economic Experts Panel.", "items": its}
+
+    its = []
+    for b in frozen["ballot"]:
+        rows = {}
+        for m in roster:
+            vs, reason = [], None
+            for smp in range(frozen["params"]["samples"]["ballot"]):
+                r = calls.get("ballot|%s|%s|none|%d" % (m["slug"], b["id"], smp))
+                v, why = parse.vote(r.get("content")) if r else (None, None)
+                vs.append(v or "no answer")
+                if smp == 0:
+                    reason = why
+            rows[m["slug"]] = {"answers": vs, "reason": reason}
+        ctx = "%s: %s%% voted yes; the measure %s." % (b["state"], b["yes_pct"], "passed" if b["passed"] else "failed")
+        if b["id"] in ("fl_3", "fl_4"):
+            ctx += " Florida amendments need 60% to pass."
+        its.append({"group": b["state"], "label": "%s %s: %s" % (b["state"], b["name"], b["summary"]),
+                    "prompt": user("ballot|%s|%s|none|0" % (first, b["id"])), "context": ctx, "rows": rows})
+    data["ballot"] = {"note": "Three samples per model. Results are certified statewide totals.", "items": its}
+
+    its = []
+    for n_ in frozen["numbers"]:
+        rows = {}
+        for m in roster:
+            vs, reason = [], None
+            for smp in range(frozen["params"]["samples"]["numbers"]):
+                r = calls.get("numbers|%s|%s|none|%d" % (m["slug"], n_["id"], smp))
+                st, v, why = parse.number(r.get("content")) if r else (None, None, None)
+                vs.append(fmt_num(v) if st == "ok" else "no number")
+                if smp == 0:
+                    reason = why
+            rows[m["slug"]] = {"answers": vs, "reason": reason}
+        cur = n_["current"]
+        ctx = ("U.S. law in 2026: %s (%s). %s" % (fmt_num(cur), n_["unit"], n_["current_note"])) if cur is not None else ("No single current value. %s" % n_["current_note"])
+        its.append({"label": n_["quantity"][0].upper() + n_["quantity"][1:], "prompt": user("numbers|%s|%s|none|0" % (first, n_["id"])),
+                    "context": ctx, "rows": rows})
+    data["numbers"] = {"note": "Three samples per model. A model could answer null instead of giving a number.", "items": its}
+    (DATA / (PREFIX + "-explorer.json")).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

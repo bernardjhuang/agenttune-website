@@ -155,5 +155,5 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
 ```
 
 [← What Personality Type Is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
-[Study 9 of 33](https://agent-tune.com/research)
+[Study 9 of 34](https://agent-tune.com/research)
 [What Personality Type Is Gemini? →](https://agent-tune.com/research/what-personality-type-is-gemini)

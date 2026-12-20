@@ -122,7 +122,7 @@ Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentT
 ```
 
 [← Why AI Personality Tests Overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
-[Study 25 of 33](https://agent-tune.com/research)
+[Study 25 of 34](https://agent-tune.com/research)
 [How Many Rules Fit Before an AI Drops Them? →](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
 ## Agent Decision Contract (YAML)

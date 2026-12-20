@@ -113,7 +113,7 @@ Huang, B. (2026). Old rules you forgot about can override what you ask. Here's w
 ```
 
 [← When Old Caution Rules Pile Up](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
-[Study 16 of 33](https://agent-tune.com/research)
+[Study 16 of 34](https://agent-tune.com/research)
 [Do Cleaned Memories Stay Clean? →](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 
 ## Agent Decision Contract (YAML)

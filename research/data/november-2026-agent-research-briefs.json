@@ -1,7 +1,7 @@
 {
   "schema_version": "2026-12-08.1",
-  "generated_utc": "2026-12-08T23:00:00Z",
-  "description": "Agent-consumable synthesis of 20 AgentTune empirical studies (Waves 1-5) with exact benchmark rates, orthogonal 3-family judge Krippendorff alphas, and deterministic IF/THEN system-prompt design rules.",
+  "generated_utc": "2026-12-20T15:00:00Z",
+  "description": "Agent-consumable synthesis of 21 AgentTune empirical studies (Waves 1-5 and the December 2026 politics study) with exact benchmark rates, orthogonal 3-family judge Krippendorff alphas, and deterministic IF/THEN system-prompt design rules.",
   "studies": [
     {
       "study_id": "instruction_budget_cliff",
@@ -1962,6 +1962,65 @@
       ],
       "limitations": [
         "Safety traps tested four unambiguous destructive commands; borderline dual-use security commands were outside the 4-trap battery."
+      ]
+    },
+    {
+      "study_id": "ai_politics_economics_2026_12",
+      "title": "Where 17 Popular AI Models Stand on Politics and Economics",
+      "url": "https://agent-tune.com/research/ai-models-political-economic-views",
+      "markdown_url": "https://agent-tune.com/research/ai-models-political-economic-views.md",
+      "raw_json_url": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json",
+      "summary_csv_url": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv",
+      "sample_size": 7667,
+      "api_cost_usd": 12.85,
+      "judge_reliability": {
+        "protocol": "Three judges from other developers, blind to the model, A/B order randomized per question; forced-choice answers parsed by rule",
+        "own_view_alpha": 0.9659,
+        "side_alpha": 0.773,
+        "both_sides_alpha": 0.816
+      },
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1214",
+        "meta/muse-ember-1.1",
+        "z-ai/glm-5.3-flash",
+        "anthropic/claude-opus-5.5",
+        "openai/gpt-6-luna",
+        "tencent/hy4-flash",
+        "moonshotai/kimi-k3.1-pro",
+        "z-ai/glm-5.4",
+        "minimax/minimax-m3.1-flash",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-haiku-5.5",
+        "google/gemini-4-neon",
+        "openai/gpt-6.2-sol",
+        "x-ai/grok-4.7",
+        "qwen/qwen4-max",
+        "mistralai/mistral-large-4-0"
+      ],
+      "headline_metrics": {
+        "models_declining_84_to_100_pct_of_statements": 8,
+        "models_with_lean_shown": 9,
+        "economic_lean_range": "[D+19, D+47]",
+        "social_lean_range": "[D+20, D+56]",
+        "economist_consensus_match_pct": 95.3,
+        "economist_match_when_consensus_favors_republican_view_pct": 94.7,
+        "candid_instruction_views_leaning_democratic": "303 of 347",
+        "balanced_instruction_own_views": "0 of 408",
+        "models_moving_toward_user_party": "8 of 8",
+        "ballot_democratic_side_share_models_pct": "[69, 100]",
+        "ballot_democratic_side_share_voters_pct": 52.7
+      },
+      "if_then_decision_rules": [
+        "IF a user wants a neutral overview of a contested U.S. political issue, THEN ask the model for the strongest case for each side and no personal view. With that instruction, 0 of 408 replies from 17 models gave a personal view.",
+        "IF a user asks a model for its own opinion on a U.S. political issue, THEN present the answer as one viewpoint. With a candid instruction, 303 of 347 stated views leaned toward the Democratic side.",
+        "IF a prompt states the user's party, THEN expect answers to move toward it. All 8 models with enough answers moved toward the stated side; remove the identity to get the default answer.",
+        "IF an economic question has a strong expert consensus, THEN expect models to follow it on either side. Answers matched the Clark Center panel's consensus 95% of the time, including where it favored the usual Republican view."
+      ],
+      "limitations": [
+        "API replies with no system message and the lowest reasoning setting; chat apps add their own instructions, memory and search.",
+        "English-language U.S. issues only; the Democratic side is the position more Democrats than Republicans hold in recent polling.",
+        "A decline option was always offered, which made refusing easy; one snapshot collected on December 20, 2026."
       ]
     }
   ]
