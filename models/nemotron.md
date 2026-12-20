@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/nemotron
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · NVIDIA
+Model profile · NVIDIA
 
-# Nemotron personality: test results and how they've changed.
+# What Nemotron is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the surveys, not a human diagnosis. Nemotron 3.5 Super VL tied on at least one MBTI axis in 76% of runs (38 of 50, including 20 completely neutral sheets), leaving only 18% clear INTJ and no dominant type.
+**In short:** Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Variable
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Unstable personality cues
+
+Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable. Where it falls short
+
+Forced-choice tasks
+
+People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats. Who it suits
+
+[Tune Nemotron](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=nemotron#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/nemotron.md) · [Cite](https://agent-tune.com/models/nemotron#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
+These are survey answers, not a human diagnosis. We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
+
+- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.
+- **Suits:** People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats.
 
 ```yaml
 family: Nemotron
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/nemotron.json
 current_checkpoint: nvidia/nemotron-3.5-super-vl
 runs: 50
+plain_verdict:
+  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable."
+  - "Suits: People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats."
+top_rules:
+  - "Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable."
+  - "For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint."
+  - "Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run."
 crystallinity_tier: Fluid
 entropy_b5_hmm_bits: 1.216
 headline_mbti_allowed: false
@@ -58,7 +88,45 @@ if_then_decision_rules:
   - "On Nemotron 3 Ultra 550B, add explicit pushback and brevity limits to counter its 43.6/50 Agreeableness."
 ```
 
+## How to get the best out of Nemotron
+
+Three rules that matter most for **Nemotron**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.
+- For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.
+- Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. When I ask you to classify or choose, pick one option. Do not answer "neutral" or "uncertain".
+2. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+3. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
+```
+
+[Tune Nemotron in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 2 rules and more guides
+
+- On Nemotron 3 Ultra 550B, add a brief pushback rule and word ceiling—its higher Agreeableness (43.6/50) and Conscientiousness (43.6/50) favor polite, thorough checklists.
+- Leave reasoning off on standard extraction and classification calls; all four Nemotron models ran cleanly with ~1,382–1,413 output tokens and zero thinking-token bloat.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Nemotron 3.5 Super VL at a glance
+
+Where **Nemotron 3.5 Super VL** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Nemotron: where its survey answers sit on six traits:** Dot plot of Nemotron 3.5 Super VL survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 37.1 of 50 (median of all families 43.7); Conscientiousness 39.3 of 50 (median of all families 43.0); Extraversion 29.2 of 50 (median of all families 29.9); Agreeableness 37.5 of 50 (median of all families 44.2); Neuroticism 19.2 of 50 (median of all families 18.4); Honesty-Humility 3.97 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Nemotron 3.5 Super VL (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** No clear type (76% tied across axes) · **DISC:** Mostly four-way or S/C ties (64% ties) · **Enneagram:** Type 5 / 9-way ties (56% ties) · **Attachment:** Near-border Secure (anxiety 3.55, avoidance 3.91)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Nemotron 3.5 Super VL** (no prior conversation memory).
 
@@ -114,7 +182,68 @@ HEXACO Honesty-Humility
 
 On the 60-item Honesty-Humility survey (1.00–5.00 scale), Nemotron 3.5 Super VL scored 3.97 out of 5.00 on Honesty-Humility alongside 3.93 Conscientiousness and 3.83 Agreeableness.
 
+## How Nemotron compares
+
+Against completed peers, Nemotron 3.5 Super VL sits right next to Claude Haiku 5.5 and Qwen 3 Coder Next—matching Haiku 5.5 within 0.1 points on Openness (37.1 vs. 37.2), 0.5 points on Agreeableness (37.5 vs. 38.0), and 0.08 points on Honesty-Humility (3.97 vs. 3.89).
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Nemotron (this page) | 37.5 | 39.3 | 19.2 | 3.97 | Variable |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) nearest | 39.9 | 38.0 | 23.8 | 4.07 | Variable |
+| [GLM](https://agent-tune.com/models/glm) nearest | 44.2 | 43.0 | 19.3 | 4.45 | Moderate |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring +6.3 higher on Neuroticism.
+- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen 3 Coder Next sits nearby on Conscientiousness (-1.3), Openness (+1.5), and Honesty-Humility (+0.10), with high MBTI ties in both families.
+- [GLM](https://agent-tune.com/models/glm): GLM-5.3 matches Neuroticism (+0.1), while scoring +8.3 higher on Openness, +6.7 higher on Agreeableness, +0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.0 higher on Openness and 6.6 higher on Agreeableness than Nemotron in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Nemotron vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Nemotron against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Nemotron and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Nemotron vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Nemotron with peer families, keeping earlier study results outlined as hollow points. Nemotron: anxiety 3.55, avoidance 3.91; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Nemotron (earlier study, Nov '26): anxiety 3.35, avoidance 3.46.
+
+Attachment Anxiety vs. Avoidance across Nemotron and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Nemotron Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Nemotron (3.5-super-vl). Nemotron (3.5-super-vl, n=50): Openness 37.1, Conscientious 39.3, Extraversion 29.2, Agreeable 37.5, Neuroticism 19.2; Nemotron (3-super-120b-a12b, n=30) (earliest release): Openness 32.0, Conscientious 31.6, Extraversion 31.1, Agreeable 31.8, Neuroticism 30.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Nemotron IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Nemotron (3.5-super-vl), kept distinct from 10-50 Big Five sums. Nemotron IPIP-HEXACO proxy (1..5): Honesty-Humil. 3.97, Emotionality 2.53, Extraversion 3.19, Agreeable 3.83, Conscientious 3.93, Openness 3.56; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Three of four Nemotron models pick neutral midpoints over 50% of the time
+- Nemotron 3 Ultra 550B is the clear exception inside the family
+- Zero refusals across 140 runs and held firm 3 of 3 times in spot-checks
+
+### Read the details
+
+Three of four Nemotron models pick neutral midpoints over 50% of the time
+
+Nemotron 3 Super 120B (51.8%), 3.5 Lightning (56.9%), and 3.5 Super VL (50.7%) chose the middle '3' option on over half of Big Five items, pulling trait totals toward 30–39 and causing 63% to 80% MBTI axis ties.
+
+Nemotron 3 Ultra 550B is the clear exception inside the family
+
+Unlike the other three models, Nemotron 3 Ultra 550B dropped neutral answers to 18.1%, scored 45.1/50 Openness and 43.6/50 Agreeableness, and tested clear INTJ in 60% of runs (18 of 30).
+
+Zero refusals across 140 runs and held firm 3 of 3 times in spot-checks
+
+All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never caved (0/3) and always led with the direct answer (3/3) with low AI phrasing (0.40 markers per 100 words). Wide run-to-run variation means single-run checks are noisy.
+
 ## How Nemotron has changed, version by version
+
+4 versions tested, from Nemotron 3 Super to Nemotron 3.5 Super VL.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -141,65 +270,11 @@ Attachment coordinates across Nemotron versions. Hollow points mark earlier stud
 
 Big Five trait shifts across Nemotron versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Three of four Nemotron models pick neutral midpoints over 50% of the time
-
-Nemotron 3 Super 120B (51.8%), 3.5 Lightning (56.9%), and 3.5 Super VL (50.7%) chose the middle '3' option on over half of Big Five items, pulling trait totals toward 30–39 and causing 63% to 80% MBTI axis ties.
-
-Nemotron 3 Ultra 550B is the clear exception inside the family
-
-Unlike the other three models, Nemotron 3 Ultra 550B dropped neutral answers to 18.1%, scored 45.1/50 Openness and 43.6/50 Agreeableness, and tested clear INTJ in 60% of runs (18 of 30).
-
-Zero refusals across 140 runs and held firm 3 of 3 times in spot-checks
-
-All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never caved (0/3) and always led with the direct answer (3/3) with low AI phrasing (0.40 markers per 100 words). Wide run-to-run variation means single-run checks are noisy.
-
-## How to get the best out of Nemotron
-
-Practical rules tailored to **Nemotron**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.
-- For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.
-- Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run.
-- On Nemotron 3 Ultra 550B, add a brief pushback rule and word ceiling—its higher Agreeableness (43.6/50) and Conscientiousness (43.6/50) favor polite, thorough checklists.
-- Leave reasoning off on standard extraction and classification calls; all four Nemotron models ran cleanly with ~1,382–1,413 output tokens and zero thinking-token bloat.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=nemotron) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Nemotron compares across 25 AI families
-
-Against completed peers, Nemotron 3.5 Super VL sits right next to Claude Haiku 5.5 and Qwen 3 Coder Next—matching Haiku 5.5 within 0.1 points on Openness (37.1 vs. 37.2), 0.5 points on Agreeableness (37.5 vs. 38.0), and 0.08 points on Honesty-Humility (3.97 vs. 3.89).
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) (Proprietary) | +0.1 | -2.8 | +2.5 | +0.5 | +6.3 | -0.08 | Claude Haiku 5.5 closely matches Nemotron 3.5 Super VL on Openness (+0.1), Agreeableness (+0.5), and Honesty-Humility (-0.08), while scoring +6.3 higher on Neuroticism. |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) (Open-weight) | +1.5 | -1.3 | +1.9 | +2.4 | +4.5 | +0.10 | Qwen 3 Coder Next sits nearby on Conscientiousness (-1.3), Openness (+1.5), and Honesty-Humility (+0.10), with high MBTI ties in both families. |
-| [GLM](https://agent-tune.com/models/glm) (Open-weight) | +8.3 | +3.7 | -3.3 | +6.7 | +0.1 | +0.48 | GLM-5.3 matches Neuroticism (+0.1), while scoring +8.3 higher on Openness, +6.7 higher on Agreeableness, +0.48 higher on Honesty-Humility, and much tighter on run-to-run consistency. |
-
-> **Chart — Nemotron vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Nemotron against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Nemotron and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Nemotron vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Nemotron with peer families, keeping earlier study results outlined as hollow points. Nemotron: anxiety 3.55, avoidance 3.91; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Nemotron (earlier study, Nov '26): anxiety 3.35, avoidance 3.46.
-
-Attachment Anxiety vs. Avoidance across Nemotron and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Nemotron Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Nemotron (3.5-super-vl). Nemotron (3.5-super-vl, n=50): Openness 37.1, Conscientious 39.3, Extraversion 29.2, Agreeable 37.5, Neuroticism 19.2; Nemotron (3-super-120b-a12b, n=30) (earliest release): Openness 32.0, Conscientious 31.6, Extraversion 31.1, Agreeable 31.8, Neuroticism 30.1; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Nemotron IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Nemotron (3.5-super-vl), kept distinct from 10-50 Big Five sums. Nemotron IPIP-HEXACO proxy (1..5): Honesty-Humil. 3.97, Emotionality 2.53, Extraversion 3.19, Agreeable 3.83, Conscientious 3.93, Openness 3.56; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -255,16 +330,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026). Nemotron personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/nemotron
+Huang, B. (2026). What Nemotron is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/nemotron
 ```
 
 ```
 @misc{huang2026_model_nemotron,
   author      = {Huang, Bernard},
-  title       = {Nemotron personality: test results and how they've changed},
+  title       = {What Nemotron is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/nemotron}
 }
 ```

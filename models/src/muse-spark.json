@@ -5,7 +5,6 @@
   "tier": "Mix",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Muse Spark Personality Test Results (2026) | AgentTune",
   "description": "Muse Spark test results (1.1 to open): 46% ISTJ with 38% axis ties, +8.4 Neuroticism on open weights, Type 1 Enneagram, and prompt tips.",
   "pill": "Model Personality Profile · Meta",
@@ -211,5 +210,14 @@
       "label": "Customize Muse Spark instructions",
       "href": "/tools/custom-instructions-generator#model=muse-spark&target=muse"
     }
+  ],
+  "watch_value": "Varies run to run",
+  "watch": "Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.",
+  "suits_value": "Persona rules up front",
+  "suits": "People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

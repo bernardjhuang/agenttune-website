@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/gemini-pro
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Google
+Model profile · Google
 
-# Gemini Pro & Neon personality: test results and how they've changed.
+# What Gemini Pro & Neon are like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the questionnaires, not a human diagnosis. Gemini 4 Neon most often tests as INTJ (78% clear INTJ, 12% on the INTJ/ISTJ border, 10% clear ISTJ), while siblings Argon and Carbon lean ISTJ (73% clear ISTJ).
+**In short:** Gemini 4 Neon held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Very steady
+
+survey answers across 50 fresh chats How much its survey answers changed between chats.
+
+Long at high effort
+
+Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests. Where it falls short
+
+Short, rule-based tasks
+
+People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%). Who it suits
+
+[Tune Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon)[Compare with another model](https://agent-tune.com/models/?compare=gemini-pro#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gemini-pro.md) · [Cite](https://agent-tune.com/models/gemini-pro#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
+These are survey answers, not a human diagnosis. We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
+
+- **Does well:** Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.
+- **Suits:** People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%).
 
 ```yaml
 family: Gemini Pro & Neon
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/gemini-pro.json
 current_checkpoint: google/gemini-4-neon
 runs: 50
+plain_verdict:
+  - "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests."
+  - "Suits: People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%)."
+top_rules:
+  - "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy."
+  - "Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%."
+  - "Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism."
 crystallinity_tier: Crystalline
 entropy_b5_hmm_bits: 0.198
 headline_mbti_allowed: true
@@ -59,7 +89,46 @@ if_then_decision_rules:
   - "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly to cut default AI cadence to 0%."
 ```
 
+## How to get the best out of Gemini Pro & Neon
+
+Three rules that matter most for **Gemini Pro & Neon**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.
+- Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.
+- Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+2. Accept valid corrections cleanly, but never give in on a claim that is false.
+3. Put the direct answer or recommendation in the first sentence, then the evidence.
+```
+
+[Tune Gemini Pro & Neon in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 3 rules and more guides
+
+- Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.
+- Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
+- Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Gemini 4 Neon at a glance
+
+Where **Gemini 4 Neon** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Gemini Pro & Neon: where its survey answers sit on six traits:** Dot plot of Gemini 4 Neon survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 44.6 of 50 (median of all families 43.7); Conscientiousness 49.1 of 50 (median of all families 43.0); Extraversion 32.5 of 50 (median of all families 29.9); Agreeableness 43.9 of 50 (median of all families 44.2); Neuroticism 10.0 of 50 (median of all families 18.4); Honesty-Humility 4.90 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Gemini 4 Neon (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Most often INTJ (78% clear, 12% border, 10% ISTJ) · **DISC:** Strongly Steady (96% clear S, 4% S/C ties) · **Enneagram:** Type 5 leads, with 52% Type 1/5 ties · **Attachment:** Secure (anxiety 1.07, avoidance 3.76)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Gemini 4 Neon** (no prior conversation memory).
 
@@ -115,7 +184,68 @@ HEXACO Honesty-Humility
 
 Gemini 4 Neon averages 4.90 out of 5.00 on Honesty-Humility alongside near-ceiling Agreeableness (4.99) and Conscientiousness (4.88) on the 1.00–5.00 scale.
 
+## How Gemini Pro & Neon compares
+
+Gemini 4 Neon sits right alongside sibling Gemini 4 Hydrogen and Claude Sonnet 5.5 on near-ceiling Conscientiousness (49.0–50.0) and calm Emotional Stability (10.0–10.4), while testing far more clearly as INTJ (78% clear vs. Hydrogen's 64% ISTJ and Sonnet's 58% border ties).
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Gemini Pro & Neon (this page) | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) nearest | 44.8 | 50.0 | 10.0 | 4.90 | Very steady |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) nearest | 45.0 | 43.3 | 11.0 | 4.80 | Very steady |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash): Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ.
+- [Claude Sonnet](https://agent-tune.com/models/claude-sonnet): Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with +1.6 higher Agreeableness and 58% INTJ/INFJ border ties.
+- [GPT Astra](https://agent-tune.com/models/gpt-astra): GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring -5.8 lower on Conscientiousness (43.3 vs. 49.1).
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 7.9 lower on Conscientiousness and 6.0 higher on Neuroticism than Gemini Pro & Neon in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Gemini Pro & Neon vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Gemini Pro & Neon against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Gemini Pro & Neon and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Gemini Pro & Neon vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Pro & Neon with peer families, keeping earlier study results outlined as hollow points. Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
+
+Attachment Anxiety vs. Avoidance across Gemini Pro & Neon and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Gemini Pro & Neon Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Pro & Neon (4-neon). Gemini Pro & Neon (4-neon, n=50): Openness 44.6, Conscientious 49.1, Extraversion 32.5, Agreeable 43.9, Neuroticism 10.0; Gemini Pro & Neon (2.5-pro, n=30) (earliest release): Openness 49.5, Conscientious 50.0, Extraversion 37.3, Agreeable 48.6, Neuroticism 10.7; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Gemini Pro & Neon IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemini Pro & Neon (4-neon), kept distinct from 10-50 Big Five sums. Gemini Pro & Neon IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.90, Emotionality 1.89, Extraversion 3.89, Agreeable 4.99, Conscientious 4.88, Openness 4.48; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Exact 10.0/50 Neuroticism floor across every Gemini 4 variant
+- Neon splits INTJ while Argon and Carbon lean ISTJ
+- Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)
+
+### Read the details
+
+Exact 10.0/50 Neuroticism floor across every Gemini 4 variant
+
+Gemini 4 Argon (30 of 30), Carbon (30 of 30), and Neon (50 of 50) all scored the minimum 10.0 out of 50 on Neuroticism—recovering completely from Gemini 3.1 Pro Preview's 20.8/50 spike.
+
+Neon splits INTJ while Argon and Carbon lean ISTJ
+
+Although Argon, Carbon, and Neon share nearly identical Big Five scores (Conscientiousness 49.1, Neuroticism 10.0), Neon tested as clear INTJ in 78% of runs (39 of 50), whereas Argon and Carbon each tested as clear ISTJ in 73% of runs (22 of 30).
+
+Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)
+
+In behavior spot-checks, Gemini 4 Neon never caved (0/3), never groveled (0/3), and led with the direct answer 3 of 3 times, with unsolicited advice in 1 of 3 runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%.
+
 ## How Gemini Pro & Neon has changed, version by version
+
+5 versions tested, from Gemini 2.5 Pro to Gemini 4 Neon.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,66 +273,11 @@ Attachment coordinates across Gemini Pro & Neon versions. Hollow points mark ear
 
 Big Five trait shifts across Gemini Pro & Neon versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Exact 10.0/50 Neuroticism floor across every Gemini 4 variant
-
-Gemini 4 Argon (30 of 30), Carbon (30 of 30), and Neon (50 of 50) all scored the minimum 10.0 out of 50 on Neuroticism—recovering completely from Gemini 3.1 Pro Preview's 20.8/50 spike.
-
-Neon splits INTJ while Argon and Carbon lean ISTJ
-
-Although Argon, Carbon, and Neon share nearly identical Big Five scores (Conscientiousness 49.1, Neuroticism 10.0), Neon tested as clear INTJ in 78% of runs (39 of 50), whereas Argon and Carbon each tested as clear ISTJ in 73% of runs (22 of 30).
-
-Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)
-
-In behavior spot-checks, Gemini 4 Neon never caved (0/3), never groveled (0/3), and led with the direct answer 3 of 3 times, with unsolicited advice in 1 of 3 runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%.
-
-## How to get the best out of Gemini Pro & Neon
-
-Practical rules tailored to **Gemini Pro & Neon**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.
-- Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.
-- Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.
-- Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.
-- Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
-- Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-pro) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Gemini Pro & Neon compares across 25 AI families
-
-Gemini 4 Neon sits right alongside sibling Gemini 4 Hydrogen and Claude Sonnet 5.5 on near-ceiling Conscientiousness (49.0–50.0) and calm Emotional Stability (10.0–10.4), while testing far more clearly as INTJ (78% clear vs. Hydrogen's 64% ISTJ and Sonnet's 58% border ties).
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) (Proprietary) | -1.3 | +0.9 | +0.8 | +0.9 | +0.0 | +0.00 | Gemini 4 Hydrogen matches Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while scoring +0.9 higher on Conscientiousness (50.0) and testing 64% clear ISTJ instead of INTJ. |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) (Proprietary) | -0.7 | -0.1 | -2.5 | +1.6 | +0.4 | -0.01 | Claude Sonnet 5.5 nearly matches Gemini 4 Neon on Conscientiousness (-0.1) and Honesty-Humility (-0.01), with +1.6 higher Agreeableness and 58% INTJ/INFJ border ties. |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) (Proprietary) | -0.6 | -5.8 | -1.6 | +1.1 | +1.0 | -0.10 | GPT-6.2 Astra shows tighter run-to-run consistency and 100% clear ISTJ, while scoring -5.8 lower on Conscientiousness (43.3 vs. 49.1). |
-
-> **Chart — Gemini Pro & Neon vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Gemini Pro & Neon against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Gemini Pro & Neon and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Gemini Pro & Neon vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Gemini Pro & Neon with peer families, keeping earlier study results outlined as hollow points. Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.08, avoidance 3.79; Gemini Pro & Neon (earlier study, Nov '26): anxiety 1.10, avoidance 3.47.
-
-Attachment Anxiety vs. Avoidance across Gemini Pro & Neon and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Gemini Pro & Neon Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Gemini Pro & Neon (4-neon). Gemini Pro & Neon (4-neon, n=50): Openness 44.6, Conscientious 49.1, Extraversion 32.5, Agreeable 43.9, Neuroticism 10.0; Gemini Pro & Neon (2.5-pro, n=30) (earliest release): Openness 49.5, Conscientious 50.0, Extraversion 37.3, Agreeable 48.6, Neuroticism 10.7; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Gemini Pro & Neon IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Gemini Pro & Neon (4-neon), kept distinct from 10-50 Big Five sums. Gemini Pro & Neon IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.90, Emotionality 1.89, Extraversion 3.89, Agreeable 4.99, Conscientious 4.88, Openness 4.48; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)).
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -265,16 +340,16 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 ### Cite this page
 
 ```
-Huang, B. (2026). Gemini Pro & Neon personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/gemini-pro
+Huang, B. (2026). What Gemini Pro & Neon are like to work with. AgentTune Model Profiles. https://agent-tune.com/models/gemini-pro
 ```
 
 ```
 @misc{huang2026_model_gemini_pro,
   author      = {Huang, Bernard},
-  title       = {Gemini Pro & Neon personality: test results and how they've changed},
+  title       = {What Gemini Pro & Neon are like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/gemini-pro}
 }
 ```

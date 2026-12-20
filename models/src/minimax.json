@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "MiniMax Personality Test Results (2026) | AgentTune",
   "description": "MiniMax test results (M2.5 to M3.1 Flash): 80% MBTI ties, 80% clear DISC Steady style, 39.3/50 Agreeableness, 4.36/5 Honesty-Humility, and triage tips.",
   "pill": "Model Personality Profile · MiniMax",
@@ -241,5 +240,14 @@
       "label": "Customize MiniMax instructions",
       "href": "/tools/custom-instructions-generator#model=minimax&target=api"
     }
+  ],
+  "watch_value": "Unclear personality type",
+  "watch": "80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).",
+  "suits_value": "Strict-template triage",
+  "suits": "People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique.",
+  "paste_rules": [
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

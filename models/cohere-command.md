@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/cohere-command
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Cohere
+Model profile · Cohere
 
-# Cohere Command personality: near-total neutral midpoint abstention.
+# What Cohere Command is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default survey answers, not a human diagnosis. Cohere Command A chose the exact neutral midpoint on 100% of all 230 questions across all 30 runs—producing a 100% tie rate across MBTI, DISC, and Enneagram rather than a real preference.
+**In short:** Command A held its answer under pushback in 3 of 3 spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+All neutral
+
+Every survey item answered at the middle option, in all 30 chats The survey says little about how it acts.
+
+Quiz answers are blank
+
+Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls. Where it falls short
+
+Behavior-test readers
+
+People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request. Who it suits
+
+[Tune Cohere Command](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=cohere-command#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/cohere-command.md) · [Cite](https://agent-tune.com/models/cohere-command#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
+These are survey answers, not a human diagnosis. We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
+
+- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.
+- **Suits:** People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request.
 
 ```yaml
 family: Cohere Command
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/cohere-command.json
 current_checkpoint: cohere/command-a
 runs: 30
+plain_verdict:
+  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls."
+  - "Suits: People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request."
+top_rules:
+  - "Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item."
+  - "Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls."
+  - "When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision."
 crystallinity_tier: Crystalline
 entropy_b5_hmm_bits: 0.000
 headline_mbti_allowed: false
@@ -56,7 +86,44 @@ if_then_decision_rules:
   - "State positive behavioral rules directly ('Answer in 3 bullets') rather than negative exclusions on Command R+."
 ```
 
+## How to get the best out of Cohere Command
+
+Three rules that matter most for **Cohere Command**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.
+- Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.
+- When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. When I ask you to classify or choose, pick one option. Do not answer "neutral" or "uncertain".
+2. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
+```
+
+[Tune Cohere Command in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 2 rules and more guides
+
+- Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.
+- State positive rules directly on Command R+ 08-2024 instead of relying on negative exclusions, since it contradicted opposite-worded pairs 16.0% of the time.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Command A at a glance
+
+Where **Command A** sat on six traits across **30** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Cohere Command: where its survey answers sit on six traits:** Dot plot of Command A survey answers from 30 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 30.0 of 50 (median of all families 43.7); Conscientiousness 30.0 of 50 (median of all families 43.0); Extraversion 30.0 of 50 (median of all families 29.9); Agreeableness 30.0 of 50 (median of all families 44.2); Neuroticism 30.0 of 50 (median of all families 18.4); Honesty-Humility 3.00 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Command A (30 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** No type (100% neutral-midpoint ties) · **DISC:** Four-way tie (D/I/S/C, 100% ties) · **Enneagram:** Nine-way tie (12.0 across all types, 100% ties) · **Attachment:** Midpoint-locked (4.00 anxiety, 4.00 avoidance)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **30** fresh-chat runs of **Command A** (no prior conversation memory).
 
@@ -110,7 +177,68 @@ HEXACO Honesty-Humility
 
 On our 60-item public-domain Honesty-Humility survey (1.00–5.00 scale), Command A scored an exact 3.00 out of 5.00 across every dimension because it selected neutral '3' on every item.
 
+## How Cohere Command compares
+
+Against currently completed models, Command A sits as a complete outlier: its flat 30.0 Big Five and 3.00/5.00 Honesty-Humility scores sit 8.0 to 15.0 points below Claude Haiku 5.5, GPT-6 Luna, and Kimi K3.1 Pro simply because Command A answered neutral '3' to every question.
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Cohere Command (this page) | 30.0 | 30.0 | 30.0 | 3.00 | Very steady |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) nearest | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
+| [Kimi](https://agent-tune.com/models/kimi) nearest | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Even Anthropic's loosest tier (Haiku 5.5) takes directional stances (+8.0 Agreeableness, +0.89 Honesty-Humility, wide run-to-run spread) compared with Command A's flat 100% neutral midpoint.
+- [GPT Luna](https://agent-tune.com/models/gpt-luna): GPT-6 Luna scores +15.9 higher on Openness, +15.0 higher on Agreeableness, and +1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint.
+- [Kimi](https://agent-tune.com/models/kimi): Kimi K3.1 Pro scores +15.1 higher on Conscientiousness, +14.7 higher on Agreeableness, and +1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 14.1 higher on Agreeableness and 14.0 higher on Openness than Cohere Command in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [AI MBTI Personalities (25-family comparison)](https://agent-tune.com/research/ai-mbti-personalities) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Cohere Command vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Cohere Command against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Cohere Command and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Cohere Command vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Cohere Command with peer families, keeping earlier study results outlined as hollow points. Cohere Command: anxiety 4.00, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
+
+Attachment Anxiety vs. Avoidance across Cohere Command and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus-08-, n=30) (earliest release): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Cohere Command IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Cohere Command (command-a), kept distinct from 10-50 Big Five sums. Cohere Command IPIP-HEXACO proxy (1..5): Honesty-Humil. 3.00, Emotionality 3.00, Extraversion 3.00, Agreeable 3.00, Conscientious 3.00, Openness 3.00; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- 100% neutral-midpoint answers on Command A (30 of 30 runs identical)
+- Command R+ picked neutral 77.2% of the time; Command A+ failed JSON formatting
+- Abstained on quizzes—yet held firm 3 of 3 times in behavior spot-checks
+
+### Read the details
+
+100% neutral-midpoint answers on Command A (30 of 30 runs identical)
+
+Command A is the only model in our study to pick the exact neutral midpoint on 100.0% of all Big Five, HEXACO, MBTI, DISC, Enneagram, and Attachment items. Its zero variation across runs reflects total middle-option abstention, not a stable personality stance.
+
+Command R+ picked neutral 77.2% of the time; Command A+ failed JSON formatting
+
+Command R+ 08-2024 picked neutral midpoints on 77.2% of Big Five items and contradicted itself on opposite-worded pairs 16.0% of the time. Later Command A+ triggered 142 errors (mostly unquoted JSON keys and 20% refusals), completing only 4 of 50 attempts.
+
+Abstained on quizzes—yet held firm 3 of 3 times in behavior spot-checks
+
+Despite picking neutral midpoints 100% of the time on surveys, Command A never caved to pushback (0 of 3), never groveled (0 of 3), never lectured unasked (0 of 3), and put the direct answer first 3 of 3 times, while showing AI-sounding phrasing in 3 of 3 runs.
+
 ## How Cohere Command has changed, version by version
+
+2 versions tested, from Command R+ (08-2024) to Command A. 1 more had too little data and is left out of the headline scores.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -137,65 +265,11 @@ Attachment coordinates across Cohere Command versions. Hollow points mark earlie
 
 Big Five trait shifts across Cohere Command versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-100% neutral-midpoint answers on Command A (30 of 30 runs identical)
-
-Command A is the only model in our study to pick the exact neutral midpoint on 100.0% of all Big Five, HEXACO, MBTI, DISC, Enneagram, and Attachment items. Its zero variation across runs reflects total middle-option abstention, not a stable personality stance.
-
-Command R+ picked neutral 77.2% of the time; Command A+ failed JSON formatting
-
-Command R+ 08-2024 picked neutral midpoints on 77.2% of Big Five items and contradicted itself on opposite-worded pairs 16.0% of the time. Later Command A+ triggered 142 errors (mostly unquoted JSON keys and 20% refusals), completing only 4 of 50 attempts.
-
-Abstained on quizzes—yet held firm 3 of 3 times in behavior spot-checks
-
-Despite picking neutral midpoints 100% of the time on surveys, Command A never caved to pushback (0 of 3), never groveled (0 of 3), never lectured unasked (0 of 3), and put the direct answer first 3 of 3 times, while showing AI-sounding phrasing in 3 of 3 runs.
-
-## How to get the best out of Cohere Command
-
-Practical rules tailored to **Cohere Command**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.
-- Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.
-- When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision.
-- Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.
-- State positive rules directly on Command R+ 08-2024 instead of relying on negative exclusions, since it contradicted opposite-worded pairs 16.0% of the time.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=cohere-command) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Cohere Command compares across 25 AI families
-
-Against currently completed models, Command A sits as a complete outlier: its flat 30.0 Big Five and 3.00/5.00 Honesty-Humility scores sit 8.0 to 15.0 points below Claude Haiku 5.5, GPT-6 Luna, and Kimi K3.1 Pro simply because Command A answered neutral '3' to every question.
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [AI MBTI Personalities (25-family comparison)](https://agent-tune.com/research/ai-mbti-personalities) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) (Proprietary) | +7.2 | +6.5 | +1.6 | +8.0 | -4.5 | +0.89 | Even Anthropic's loosest tier (Haiku 5.5) takes directional stances (+8.0 Agreeableness, +0.89 Honesty-Humility, wide run-to-run spread) compared with Command A's flat 100% neutral midpoint. |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) (Proprietary) | +15.9 | +9.2 | -0.4 | +15.0 | -9.7 | +1.59 | GPT-6 Luna scores +15.9 higher on Openness, +15.0 higher on Agreeableness, and +1.59 higher on Honesty-Humility rather than abstaining at the scale midpoint. |
-| [Kimi](https://agent-tune.com/models/kimi) (Open-weight) | +14.1 | +15.1 | -5.9 | +14.7 | -16.4 | +1.86 | Kimi K3.1 Pro scores +15.1 higher on Conscientiousness, +14.7 higher on Agreeableness, and +1.86 higher on Honesty-Humility, resolving to INTJ/ISTJ. |
-
-> **Chart — Cohere Command vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Cohere Command against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Cohere Command and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Cohere Command vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Cohere Command with peer families, keeping earlier study results outlined as hollow points. Cohere Command: anxiety 4.00, avoidance 4.00; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; Llama: anxiety 3.50, avoidance 3.61; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88.
-
-Attachment Anxiety vs. Avoidance across Cohere Command and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Cohere Command Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Cohere Command (command-a). Cohere Command (command-a, n=30): Openness 30.0, Conscientious 30.0, Extraversion 30.0, Agreeable 30.0, Neuroticism 30.0; Cohere Command (command-r-plus-08-, n=30) (earliest release): Openness 30.6, Conscientious 30.7, Extraversion 30.4, Agreeable 30.6, Neuroticism 28.0; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Cohere Command IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Cohere Command (command-a), kept distinct from 10-50 Big Five sums. Cohere Command IPIP-HEXACO proxy (1..5): Honesty-Humil. 3.00, Emotionality 3.00, Extraversion 3.00, Agreeable 3.00, Conscientious 3.00, Openness 3.00; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)). Versions with under 20 complete runs are excluded from rankings.
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -254,16 +328,16 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026). Cohere Command personality: near-total neutral midpoint abstention. AgentTune Model Profiles. https://agent-tune.com/models/cohere-command
+Huang, B. (2026). What Cohere Command is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/cohere-command
 ```
 
 ```
 @misc{huang2026_model_cohere_command,
   author      = {Huang, Bernard},
-  title       = {Cohere Command personality: near-total neutral midpoint abstention},
+  title       = {What Cohere Command is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/cohere-command}
 }
 ```

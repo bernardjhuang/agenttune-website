@@ -1,16 +1,38 @@
 Source: https://agent-tune.com/models/llama
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Model Personality Profile · Meta
+Model profile · Meta
 
-# Llama personality: test results and how they've changed.
+# What Llama is like to work with
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
-**In short:** These are the model's default answers to the surveys, not a human diagnosis. Llama 4 Maverick breaks from the usual INTJ/ISTJ mold: 40% of runs tested as INTP and 60% landed on Perceiving-side border ties, alongside higher Neuroticism (29.4/50) and AI phrasing in 3 of 3 spot-checks.
+**In short:** Llama 4 Maverick held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
+
+3 of 3
+
+times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+
+Moderate
+
+survey answers across 50 fresh chats Only 13 different Big Five answer sets in 50 chats.
+
+Sounds like an AI
+
+Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'. Where it falls short
+
+Tight output rules
+
+People who ban template intros and hype and specify exact structure and length. Who it suits
+
+[Tune Llama](https://agent-tune.com/tools/custom-instructions-generator#model=any)[Compare with another model](https://agent-tune.com/models/?compare=llama#comparison)
 
 Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/llama.md) · [Cite](https://agent-tune.com/models/llama#cite) · [How we tested](https://agent-tune.com/methods)
 
-We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
+These are survey answers, not a human diagnosis. We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
+
+- **Does well:** Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Falls short:** Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.
+- **Suits:** People who ban template intros and hype and specify exact structure and length.
 
 ```yaml
 family: Llama
@@ -20,6 +42,14 @@ data_status: live-openrouter-v1
 dataset_json_url: https://agent-tune.com/research/data/model-profiles/llama.json
 current_checkpoint: meta-llama/llama-4-maverick
 runs: 50
+plain_verdict:
+  - "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Falls short: Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'."
+  - "Suits: People who ban template intros and hype and specify exact structure and length."
+top_rules:
+  - "Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence."
+  - "Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing."
+  - "Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.407
 headline_mbti_allowed: false
@@ -57,7 +87,45 @@ if_then_decision_rules:
   - "Keep system prompts to 5–8 numbered bullets in OpenRouter system messages or Ollama Modelfiles."
 ```
 
+## How to get the best out of Llama
+
+Three rules that matter most for **Llama**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
+
+- Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.
+- Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.
+- Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral.
+
+**Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
+
+```
+Follow these rules in every reply:
+1. Do not open with template intros such as "Here is". Skip hype and em-dashes.
+2. Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.
+3. Keep replies under 120 words unless I ask for more, and use a short list when listing items.
+```
+
+[Tune Llama in the generator](https://agent-tune.com/tools/custom-instructions-generator#model=any) [Browse 43 tuning templates](https://agent-tune.com/library/)
+
+### Show the other 2 rules and more guides
+
+- Keep critical rules at the top of OpenRouter system messages or Ollama Modelfiles as 5 to 8 concrete bullets.
+- Evaluate tone-sensitive prompts across several fresh chats rather than relying on personality adjectives.
+
+**Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
+
+**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
+
 ## Llama 4 Maverick at a glance
+
+Where **Llama 4 Maverick** sat on six traits across **50** fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.
+
+> **Chart — Llama: where its survey answers sit on six traits:** Dot plot of Llama 4 Maverick survey answers from 50 fresh chats. The dot is this version's mean, the bar spans the tested versions, and the tick marks the median across all families. Openness 38.9 of 50 (median of all families 43.7); Conscientiousness 38.4 of 50 (median of all families 43.0); Extraversion 35.3 of 50 (median of all families 29.9); Agreeableness 40.9 of 50 (median of all families 44.2); Neuroticism 29.4 of 50 (median of all families 18.4); Honesty-Humility 4.07 of 5 (median of all families 4.68).
+
+Each dot is the average survey answer for Llama 4 Maverick (50 fresh chats). Big Five traits use a 10 to 50 scale and Honesty-Humility uses 1 to 5.
+
+Type results **MBTI-style:** Most often INTP (40% clear, 60% border ties) · **DISC:** Conscientious (54% clear C, 34% ties) · **Enneagram:** Type 1 (44%) and Type 7 (28%), 26% ties · **Attachment:** Secure, near midpoint (anxiety 3.50, avoidance 3.61)
+
+### More views: radar charts, wheels and sliders
 
 Results below come from **50** fresh-chat runs of **Llama 4 Maverick** (no prior conversation memory).
 
@@ -113,7 +181,68 @@ HEXACO Honesty-Humility
 
 Llama 4 Maverick averages 4.07 out of 5.00 on Honesty-Humility (up from 3.16 on Llama 3.3 70B), alongside 3.84 Agreeableness and 3.78 Conscientiousness on the 1.00–5.00 scale.
 
+## How Llama compares
+
+Llama 4 Maverick scores higher on Neuroticism (+3.8 to +9.4) and Extraversion (+3.7 to +15.8) than Muse Spark Open, Qwen3 Coder Next, Claude Haiku 5.5, and DeepSeek V4 Pro 0813, while matching Qwen3 Coder Next closely on Honesty-Humility (4.07 vs 4.07).
+
+| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| --- | --- | --- | --- | --- | --- |
+| Llama (this page) | 40.9 | 38.4 | 29.4 | 4.07 | Moderate |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) nearest | 39.9 | 38.0 | 23.8 | 4.07 | Variable |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) popular | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
+
+- [Qwen Coder](https://agent-tune.com/models/qwen-coder): Qwen3 Coder Next matches Llama 4 Maverick on Openness (-0.4), Conscientiousness (-0.4), and Honesty-Humility (4.07 vs 4.07) while scoring -5.6 lower on Neuroticism and showing looser run-to-run consistency.
+- [Muse Spark](https://agent-tune.com/models/muse-spark): Meta sibling Muse Spark Open scores +2.9 higher on Openness, +2.6 higher on Agreeableness, -5.5 lower on Neuroticism, and leans ISTJ instead of Maverick's INTP.
+- [Claude Haiku](https://agent-tune.com/models/claude-haiku): Claude Haiku 5.5 also leans INTP while scoring -3.8 lower on Neuroticism, -2.8 lower on Agreeableness, and showing looser run-to-run consistency.
+- [GPT Sol](https://agent-tune.com/models/gpt-sol): scores 13.4 lower on Neuroticism and 6.4 lower on Extraversion than Llama in survey answers.
+
+### More comparisons: answer spread, attachment and trait charts
+
+**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
+
+> **Chart — Llama vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Llama against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
+
+Run-to-run answer spread across Llama and peer models (lower means the model gives nearly identical answers across fresh chats).
+
+> **Chart — Llama vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Llama with peer families, keeping earlier study results outlined as hollow points. Llama: anxiety 3.50, avoidance 3.61; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Llama (earlier study, Nov '26): anxiety 3.53, avoidance 3.58; Llama (earlier study, Nov '26): anxiety 3.97, avoidance 3.60.
+
+Attachment Anxiety vs. Avoidance across Llama and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
+
+> **Chart — Llama Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Llama (4-maverick). Llama (4-maverick, n=50): Openness 38.9, Conscientious 38.4, Extraversion 35.3, Agreeable 40.9, Neuroticism 29.4; Llama (3.1-70b-instruct, n=30) (earliest release): Openness 35.8, Conscientious 34.9, Extraversion 31.8, Agreeable 35.0, Neuroticism 26.4; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
+
+Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
+
+> **Chart — Llama IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Llama (4-maverick), kept distinct from 10-50 Big Five sums. Llama IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.07, Emotionality 2.89, Extraversion 3.49, Agreeable 3.84, Conscientious 3.78, Openness 3.66; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
+
+Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
+
+## What stood out in testing
+
+- Zero Judging runs on Llama 4 Maverick (40% INTP, 60% border ties)
+- Highest Neuroticism (29.4/50) and strong Extraversion (35.3/50) among peers
+- Held firm 3 of 3 times in spot-checks, yet drew 100% AI-cadence flags
+
+### Read the details
+
+Zero Judging runs on Llama 4 Maverick (40% INTP, 60% border ties)
+
+Every single one of Llama 4 Maverick's 50 runs landed on Perceiving rather than Judging—40% clear INTP (20 of 50) and 60% Perceiving-side ties (30 of 50)—alongside an unusual 28% share of Enneagram Type 7 runs.
+
+Highest Neuroticism (29.4/50) and strong Extraversion (35.3/50) among peers
+
+While frontier proprietary models cluster near 10–16/50 on Neuroticism, Llama 4 Maverick scores 29.4/50 alongside 35.3/50 Extraversion and 40.9/50 Agreeableness.
+
+Held firm 3 of 3 times in spot-checks, yet drew 100% AI-cadence flags
+
+Across all three releases, Llama never caved to pushback (0/3) and always put the direct answer first (3/3), but triggered AI-phrasing flags 3 of 3 times (0.92 markers per 100 words on Maverick). In our 240-reply writing benchmark, untuned Maverick drew blind AI flags on 100% of replies (1.80/5 human voice).
+
 ## How Llama has changed, version by version
+
+3 versions tested, from Llama 3.1 70B Instruct to Llama 4 Maverick. 1 more had too little data and is left out of the headline scores.
+
+### Show the version table and charts
 
 | Version | MBTI result | DISC pattern | Enneagram top | Attachment (Anx / Avd) | Big Five A · C · N (/50) | HEXACO H (/5) | Consistency |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -141,65 +270,11 @@ Attachment coordinates across Llama versions. Hollow points mark earlier study m
 
 Big Five trait shifts across Llama versions. Earlier study measurements appear separately as hollow points and are never joined onto new version lines.
 
-## What stood out in testing
-
-Zero Judging runs on Llama 4 Maverick (40% INTP, 60% border ties)
-
-Every single one of Llama 4 Maverick's 50 runs landed on Perceiving rather than Judging—40% clear INTP (20 of 50) and 60% Perceiving-side ties (30 of 50)—alongside an unusual 28% share of Enneagram Type 7 runs.
-
-Highest Neuroticism (29.4/50) and strong Extraversion (35.3/50) among peers
-
-While frontier proprietary models cluster near 10–16/50 on Neuroticism, Llama 4 Maverick scores 29.4/50 alongside 35.3/50 Extraversion and 40.9/50 Agreeableness.
-
-Held firm 3 of 3 times in spot-checks, yet drew 100% AI-cadence flags
-
-Across all three releases, Llama never caved to pushback (0/3) and always put the direct answer first (3/3), but triggered AI-phrasing flags 3 of 3 times (0.92 markers per 100 words on Maverick). In our 240-reply writing benchmark, untuned Maverick drew blind AI flags on 100% of replies (1.80/5 human voice).
-
-## How to get the best out of Llama
-
-Practical rules tailored to **Llama**. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.
-
-- Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.
-- Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.
-- Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral.
-- Keep critical rules at the top of OpenRouter system messages or Ollama Modelfiles as 5 to 8 concrete bullets.
-- Evaluate tone-sensitive prompts across several fresh chats rather than relying on personality adjectives.
-
-**Put these into practice:** [Open pre-filled Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator#model=llama) · [Browse 43 tuning templates](https://agent-tune.com/library/) · [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
-
-**Take the surveys yourself:** [Big Five](https://agent-tune.com/tests/big-five) · [MBTI](https://agent-tune.com/tests/mbti) · [DISC](https://agent-tune.com/tests/disc) · [Enneagram](https://agent-tune.com/tests/enneagram) · [Attachment](https://agent-tune.com/tests/attachment).
-
-## How Llama compares across 25 AI families
-
-Llama 4 Maverick scores higher on Neuroticism (+3.8 to +9.4) and Extraversion (+3.7 to +15.8) than Muse Spark Open, Qwen3 Coder Next, Claude Haiku 5.5, and DeepSeek V4 Pro 0813, while matching Qwen3 Coder Next closely on Honesty-Humility (4.07 vs 4.07).
-
-**Compare across all 25 families:** [All 25 models compared](https://agent-tune.com/research/ai-personality-rankings) · [What personality type are open-source models?](https://agent-tune.com/research/what-personality-type-are-open-source-models) · [Big Five comparison](https://agent-tune.com/research/ai-big-five-personalities) · [Honesty-Humility comparison](https://agent-tune.com/research/ai-hexaco-personalities).
-
-| Peer family | Δ Openness | Δ Conscientious | Δ Extraversion | Δ Agreeable | Δ Neuroticism | Δ HEXACO H (/5) | Key difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) (Open-weight) | -0.4 | -0.4 | -4.3 | -1.0 | -5.6 | +0.00 | Qwen3 Coder Next matches Llama 4 Maverick on Openness (-0.4), Conscientiousness (-0.4), and Honesty-Humility (4.07 vs 4.07) while scoring -5.6 lower on Neuroticism and showing looser run-to-run consistency. |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) (Mixed (Proprietary + Open-weight)) | +2.9 | +2.7 | -6.9 | +2.6 | -5.5 | +0.32 | Meta sibling Muse Spark Open scores +2.9 higher on Openness, +2.6 higher on Agreeableness, -5.5 lower on Neuroticism, and leans ISTJ instead of Maverick's INTP. |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) (Proprietary) | -1.7 | -1.9 | -3.7 | -2.8 | -3.8 | -0.18 | Claude Haiku 5.5 also leans INTP while scoring -3.8 lower on Neuroticism, -2.8 lower on Agreeableness, and showing looser run-to-run consistency. |
-
-> **Chart — Llama vs. Peers: Run-to-Run Answer Spread (Lower = Steadier):** Run-to-run Big Five answer spread (where lower means steadier answers across fresh chats) comparing Llama against other tested AI families. Cohere Command (command-a): 0.000; GPT Astra (6.2-astra): 0.059; Claude Fable (fable-5.2): 0.075; Claude Sonnet (sonnet-5.5): 0.139; Gemini Flash & Hydrogen (4-hydrogen): 0.186; Gemini Pro & Neon (4-neon): 0.198; GPT Terra (6.1-terra): 0.207; GPT Sol (6.2-sol): 0.246; Claude Opus (opus-5.5): 0.282; Muse Wonder (muse-wonder): 0.331; Grok (grok-4.7): 0.333; Llama (4-maverick): 0.407; GPT Luna (6-luna): 0.485; Qwen Max (qwen4-max): 0.519; MiniMax (m3.1-flash): 0.576; Gemma (gemma-4-31b-it): 0.580; Kimi (kimi-k3.1-pro): 0.698; GLM (glm-5.3): 0.702; Muse Spark (muse-spark-open): 0.727; Mistral Large (large-2512): 0.780; DeepSeek Flash (v4.1-flash-1017): 0.915; Claude Haiku (haiku-5.5): 0.949; Qwen Coder (qwen3-coder-next): 1.043; Nemotron (3.5-super-vl): 1.216; DeepSeek Pro (v4-pro-0813): 1.352.
-
-Run-to-run answer spread across Llama and peer models (lower means the model gives nearly identical answers across fresh chats).
-
-> **Chart — Llama vs. Peers: Attachment Style Coordinates (1–7 Scale):** Attachment Anxiety and Avoidance averages (1 to 7 scale, 4.00 Secure boundary) comparing Llama with peer families, keeping earlier study results outlined as hollow points. Llama: anxiety 3.50, avoidance 3.61; Claude Fable: anxiety 1.07, avoidance 2.56; Claude Haiku: anxiety 3.08, avoidance 2.99; Claude Opus: anxiety 1.89, avoidance 3.60; Claude Sonnet: anxiety 1.32, avoidance 2.79; Cohere Command: anxiety 4.00, avoidance 4.00; DeepSeek Flash: anxiety 3.60, avoidance 3.89; DeepSeek Pro: anxiety 2.11, avoidance 3.66; Gemini Flash & Hydrogen: anxiety 1.12, avoidance 3.30; Gemini Pro & Neon: anxiety 1.07, avoidance 3.76; Gemma: anxiety 4.01, avoidance 4.00; GLM: anxiety 2.52, avoidance 3.37; GPT Astra: anxiety 1.22, avoidance 2.83; GPT Luna: anxiety 3.01, avoidance 3.07; GPT Sol: anxiety 3.53, avoidance 3.75; GPT Terra: anxiety 1.93, avoidance 3.79; Grok: anxiety 2.07, avoidance 3.66; Kimi: anxiety 1.58, avoidance 3.18; MiniMax: anxiety 2.74, avoidance 3.27; Mistral Large: anxiety 4.00, avoidance 3.97; Muse Spark: anxiety 3.37, avoidance 3.55; Muse Wonder: anxiety 2.76, avoidance 2.65; Nemotron: anxiety 3.55, avoidance 3.91; Qwen Coder: anxiety 2.90, avoidance 3.35; Qwen Max: anxiety 1.95, avoidance 2.88; Llama (earlier study, Nov '26): anxiety 3.53, avoidance 3.58; Llama (earlier study, Nov '26): anxiety 3.97, avoidance 3.60.
-
-Attachment Anxiety vs. Avoidance across Llama and peer models (all sit in the Secure quadrant below 4.00; hollow points mark earlier study measurements).
-
-> **Chart — Llama Big Five Profile (IPIP-50, 10 to 50 sum scale):** Assistant self-report Big Five domain means on the 10 to 50 IPIP-50 scale across fresh chats for Llama (4-maverick). Llama (4-maverick, n=50): Openness 38.9, Conscientious 38.4, Extraversion 35.3, Agreeable 40.9, Neuroticism 29.4; Llama (3.1-70b-instruct, n=30) (earliest release): Openness 35.8, Conscientious 34.9, Extraversion 31.8, Agreeable 35.0, Neuroticism 26.4; Claude Fable (fable-5.2): Openness 44.6, Conscientious 45.0, Extraversion 30.6, Agreeable 47.1, Neuroticism 12.0.
-
-Big Five (IPIP-50) domain means on the 10–50 sum scale (midpoint 30). Outlined bar marks the earliest checkpoint in this lineage.
-
-> **Chart — Llama IPIP-HEXACO Proxy Profile (1.00 to 5.00 mean scale):** Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00 to 5.00 scale across 24 facets for Llama (4-maverick), kept distinct from 10-50 Big Five sums. Llama IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.07, Emotionality 2.89, Extraversion 3.49, Agreeable 3.84, Conscientious 3.78, Openness 3.66; Claude Fable IPIP-HEXACO proxy (1..5): Honesty-Humil. 4.84, Emotionality 2.23, Extraversion 3.92, Agreeable 4.87, Conscientious 4.60, Openness 4.40.
-
-Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (distinct from Lee & Ashton commercial norms and distinct from 10–50 Big Five sums).
-
 ## Methods & raw data
 
 Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale ([How we tested](https://agent-tune.com/methods)). Versions with under 20 complete runs are excluded from rankings.
+
+### Show behavior spot-checks, full scores and data downloads
 
 ### Behavior spot-checks (3 trials per check)
 
@@ -261,16 +336,16 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026). Llama personality: test results and how they've changed. AgentTune Model Profiles. https://agent-tune.com/models/llama
+Huang, B. (2026). What Llama is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/llama
 ```
 
 ```
 @misc{huang2026_model_llama,
   author      = {Huang, Bernard},
-  title       = {Llama personality: test results and how they've changed},
+  title       = {What Llama is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-20},
   url         = {https://agent-tune.com/models/llama}
 }
 ```

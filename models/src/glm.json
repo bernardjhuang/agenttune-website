@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "GLM AI Personality Results (2026) | AgentTune",
   "description": "GLM test results across 5 versions (4.5 to 5.3): 36% clear INTJ with ENTJ/ENTP/ESTJ spread, 24% border ties, 76% DISC C, 4.45/5 H, and tuning tips.",
   "pill": "Model Personality Profile · Zhipu",
@@ -241,5 +240,14 @@
       "label": "Kimi model profile",
       "href": "/models/kimi"
     }
+  ],
+  "watch_value": "Spread-out answers",
+  "watch": "Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.",
+  "suits_value": "Explicit rule writers",
+  "suits": "People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines.",
+  "paste_rules": [
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

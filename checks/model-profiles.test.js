@@ -204,10 +204,20 @@ test('Group 3: build parity, enhance-pages guards, _headers < 100, sitemap & zer
   }
 
   const hubRaw = fs.readFileSync(path.join(ROOT, 'models/index.html'), 'utf8');
-  assert.match(hubRaw, /class="model-hub-thumb"/);
+  // The directory is a chooser: hub header, quiz and shortcuts, cards with a verdict and three plain traits, a sortable table.
+  assert.match(hubRaw, /<header class="hub-header">[\s\S]*<h1 class="hub-title">Which AI model fits how you work\?<\/h1>/);
+  assert.match(hubRaw, /href="\/tests\/which-ai-matches-you"/);
+  assert.match(hubRaw, /data-shortcut="steady"/);
+  assert.doesNotMatch(hubRaw, /class="model-hub-thumb"/, 'wheel thumbnails were replaced by plain trait chips');
   for (const { dataset } of items) {
-    assert.ok(hubRaw.includes(`hub-${dataset.family_slug}-b5-thumb-t`), `models/index.html missing mini wheel for ${dataset.family_slug}`);
+    const card = new RegExp(`<article class="hub-article-card model-hub-card"[^>]*data-model-slug="${dataset.family_slug}"[\\s\\S]*?</article>`).exec(hubRaw)?.[0] || '';
+    assert.ok(card, `models/index.html missing card for ${dataset.family_slug}`);
+    assert.equal((card.match(/<li>/g) || []).length, 3, `${dataset.family_slug}: card needs exactly three trait chips`);
+    assert.match(card, /class="model-card-verdict"/, `${dataset.family_slug}: card needs a verdict line`);
   }
+  assert.match(hubRaw, /data-model-matrix/);
+  assert.doesNotMatch(/<table class="model-matrix"[\s\S]*?<\/thead>/.exec(hubRaw)[0], />Tier</, 'at-a-glance table has no Tier column');
+  assert.ok(hubRaw.indexOf('data-model-matrix') < hubRaw.indexOf('models-atlas-strip-heading'), 'table sits under the grid, above the atlas links');
   const hubEnhanced = enhance(applyNavigation(hubRaw, '/models/'), 'models/index.html');
   assert.doesNotMatch(hubEnhanced, /class="article-toc"/, 'models/index.html must skip .article-toc');
   assert.doesNotMatch(hubEnhanced, /class="press-spread"/, 'models/index.html must skip .press-spread');

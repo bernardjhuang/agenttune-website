@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Claude Fable Personality Results (2026) | AgentTune",
   "description": "Claude Fable test results (5 to 5.2): 100% clear INTJ, 100% DISC S/C ties, 0 of 3 caving in behavior spot-checks, and setup tips.",
   "pill": "Model Personality Profile · Anthropic",
@@ -272,5 +271,14 @@
       "label": "Claude personality setup guide",
       "href": "/guides/claude-personality"
     }
+  ],
+  "watch_value": "Over-asks by default",
+  "watch": "Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.",
+  "suits_value": "Predictable work",
+  "suits": "People who want near-identical answers every chat and will say up front when it should simply go ahead.",
+  "paste_rules": [
+    "Finish safe, reversible steps without asking. Ask only before destructive or external actions.",
+    "If I sound stressed, acknowledge it in one sentence, then give the facts.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

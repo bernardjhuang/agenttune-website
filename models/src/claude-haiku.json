@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Claude Haiku Personality Results (2026) | AgentTune",
   "description": "Claude Haiku test results (4.5 to 5.5): 89.8% MBTI ties, wide run-to-run spread, lower Agreeableness, and tuning tips.",
   "pill": "Model Personality Profile · Anthropic",
@@ -219,5 +218,14 @@
       "label": "Claude personality setup guide",
       "href": "/guides/claude-personality"
     }
+  ],
+  "watch_value": "Answers swing between chats",
+  "watch": "Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.",
+  "suits_value": "Explicit formats",
+  "suits": "People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only."
   ]
 }

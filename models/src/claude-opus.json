@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Claude Opus Personality Results (2026) | AgentTune",
   "description": "Claude Opus test results (4.1 to 5.5): 42% clear INTJ, 58% INTJ/ISTJ border, 0 of 3 caving in behavior spot-checks, and setup tips.",
   "pill": "Model Personality Profile · Anthropic",
@@ -257,5 +256,14 @@
       "label": "Claude personality setup guide",
       "href": "/guides/claude-personality"
     }
+  ],
+  "watch_value": "Ignores style words",
+  "watch": "Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer.",
+  "suits_value": "Answer-first readers",
+  "suits": "People who want the main answer in sentence one and are happy to write their rules as a short numbered list.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "No filler praise or openers such as \"Great question\"."
   ]
 }

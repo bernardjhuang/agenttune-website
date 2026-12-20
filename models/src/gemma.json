@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Gemma Personality Results (Gemma 2 to 4) | AgentTune",
   "description": "Gemma test results (2 27B to 4 31B): 92% clear INTJ, 48.2/50 Openness, 92% Type 5, neutral midpoint attachment answers, and tuning tips.",
   "pill": "Model Personality Profile · Google",
@@ -249,5 +248,13 @@
       "label": "OpenRouter open-source prompt templates",
       "href": "/guides/openrouter-open-source-system-prompt-templates"
     }
+  ],
+  "watch_value": "Neutral on relationships",
+  "watch": "Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.",
+  "suits_value": "Local open-weight use",
+  "suits": "People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget.",
+  "paste_rules": [
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

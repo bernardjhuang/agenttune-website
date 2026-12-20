@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Gemini Flash & Hydrogen Personality Results | AgentTune",
   "description": "Gemini Flash & Hydrogen test results (2.5 to 4): 64% clear ISTJ, 50.0/50 Conscientiousness, 10.0 Neuroticism floor, and tuning tips.",
   "pill": "Model Personality Profile · Google",
@@ -226,5 +225,14 @@
       "label": "How to change Gemini's personality",
       "href": "/guides/gemini-personality"
     }
+  ],
+  "watch_value": "Polite unless told",
+  "watch": "Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first.",
+  "suits_value": "Steady, thorough work",
+  "suits": "People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "GPT Luna Personality Results (2026) | AgentTune",
   "description": "GPT Luna test results (5.6 to 6): shifted from 80% INTP to 100% INTJ, higher Neuroticism (20.3/50), 92% Steady DISC, and budget-tier tuning tips.",
   "pill": "Model Personality Profile · OpenAI",
@@ -219,5 +218,14 @@
       "label": "Claude Haiku model profile",
       "href": "/models/claude-haiku"
     }
+  ],
+  "watch_value": "Less steady, more reactive",
+  "watch": "Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.",
+  "suits_value": "Spelled-out formats",
+  "suits": "People who spell out format and length as numbered rules and test important prompts across 3 fresh runs.",
+  "paste_rules": [
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
+    "Put the direct answer or recommendation in the first sentence, then the evidence."
   ]
 }

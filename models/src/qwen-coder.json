@@ -5,7 +5,6 @@
   "tier": "Open-weight",
   "phase": "B",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "Qwen Coder Personality Test Results | AgentTune",
   "description": "Qwen Coder test results (2.5 Coder to Qwen3 Coder Next): 68% axis border ties, 16% ENFJ, 35.3% neutral answers, wide spread, and coding prompt tips.",
   "pill": "Model Personality Profile · Qwen",
@@ -224,5 +223,14 @@
       "label": "Customize Qwen Coder instructions",
       "href": "/tools/custom-instructions-generator#model=qwen-coder&target=api"
     }
+  ],
+  "watch_value": "Little built-in persona",
+  "watch": "Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items.",
+  "suits_value": "Coding contracts",
+  "suits": "People who give concrete coding contracts (output format, diff style, test rules) instead of personality words.",
+  "paste_rules": [
+    "Follow the output format I give exactly. If I ask for JSON, return valid JSON with quoted keys only.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }

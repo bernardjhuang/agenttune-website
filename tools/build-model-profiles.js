@@ -663,58 +663,6 @@ function labAtlasFor(slug, tier) {
   return ['/research/ai-mbti-personalities', 'AI MBTI Personalities (25-family comparison)'];
 }
 
-function buildSectionTips(spec, dataset) {
-  const tips = Array.isArray(spec.plain_tips) && spec.plain_tips.length
-    ? spec.plain_tips
-    : (spec.tuning_checklist || []);
-  const listHtml = `<ol>${tips.slice(0, 10).map((t) => {
-    if (typeof t === 'string') return `<li>${esc(stripJargon(t))}</li>`;
-    return `<li><strong>${esc(stripJargon(t.rule))}</strong>${t.why ? ` — ${esc(stripJargon(t.why))}` : ''}</li>`;
-  }).join('')}</ol>`;
-
-  return [
-    `<p>Practical rules tailored to <strong>${esc(dataset.name)}</strong>. Keep system instructions short (5–8 concrete rules) so the model follows every line reliably.</p>`,
-    listHtml,
-    `<p><strong>Put these into practice:</strong> <a href="/tools/custom-instructions-generator#model=${escAttr(dataset.family_slug)}">Open pre-filled Custom Instructions Generator →</a> · <a href="/library/">Browse 43 tuning templates</a> · <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>`,
-    `<p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>`
-  ].join('\n');
-}
-
-function formatPeerTier(t) {
-  if (t === 'Mix' || t === 'Open/Prop') return 'Mixed (Proprietary + Open-weight)';
-  if (t === 'Prop') return 'Proprietary';
-  if (t === 'Open') return 'Open-weight';
-  return t;
-}
-
-function buildSectionCompares(spec, dataset, peerDatasets) {
-  const [labHref, labLabel] = labAtlasFor(dataset.family_slug, dataset.tier);
-  const peerRows = spec.nearest_peers.map((p) => [
-    `<a href="/models/${escAttr(p.family_slug)}">${esc(p.name)}</a> (${esc(formatPeerTier(p.tier))})`,
-    `${p.deltas.O >= 0 ? '+' : ''}${f1(p.deltas.O)}`,
-    `${p.deltas.C >= 0 ? '+' : ''}${f1(p.deltas.C)}`,
-    `${p.deltas.E >= 0 ? '+' : ''}${f1(p.deltas.E)}`,
-    `${p.deltas.A >= 0 ? '+' : ''}${f1(p.deltas.A)}`,
-    `${p.deltas.N >= 0 ? '+' : ''}${f1(p.deltas.N)}`,
-    `${p.deltas.H_hexaco >= 0 ? '+' : ''}${f2(p.deltas.H_hexaco)}`,
-    esc(stripJargon(p.contrast_note))
-  ]);
-
-  const intro = spec.peer_intro
-    ? stripJargon(spec.peer_intro)
-    : `How ${dataset.name} compares to peer AI families tested under the same fresh-chat setup. Positive numbers mean the peer scored higher than ${dataset.name}.`;
-
-  return [
-    `<p>${esc(intro)}</p>`,
-    `<p><strong>Compare across all 25 families:</strong> <a href="/research/ai-personality-rankings">All 25 models compared</a> · <a href="${escAttr(labHref)}">${esc(labLabel)}</a> · <a href="/research/ai-big-five-personalities">Big Five comparison</a> · <a href="/research/ai-hexaco-personalities">Honesty-Humility comparison</a>.</p>`,
-    table(['Peer family', 'Δ Openness', 'Δ Conscientious', 'Δ Extraversion', 'Δ Agreeable', 'Δ Neuroticism', 'Δ HEXACO H (/5)', 'Key difference'], peerRows),
-    renderCharts.renderPeerEntropyBars(dataset, peerDatasets),
-    renderCharts.renderAttachmentPlane(dataset, peerDatasets),
-    renderCharts.renderB5TraitSpectrum(dataset, peerDatasets),
-    renderCharts.renderHexacoSpectrum(dataset, peerDatasets)
-  ].join('\n');
-}
-
 function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
   const cps = dataset.checkpoints || [];
   const slug = dataset.family_slug;
@@ -757,15 +705,17 @@ function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
     ]);
   }
 
-  const intro = `<p>Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale (<a href="/methods">How we tested</a>).${(dataset.quarantined_checkpoints || []).length ? ' Versions with under 20 complete runs are excluded from rankings.' : ''}</p>`;
-
   const detailsHtml = `<details class="lib-disclosure">
     <summary>Full scores by version</summary>
     ${table(['Version', 'Runs', 'Big Five O·C·E·A·N (/50)', 'HEXACO H (/5)', 'MBTI', 'DISC', 'Attachment'], versionDetailRows)}
   </details>
   <p id="data-and-brief"><a href="/models/${escAttr(slug)}.md">Markdown brief (.md)</a> · <a href="${escAttr(jsonHref)}">Family dataset (JSON)</a> · <a href="${escAttr(csvHref)}">Summary table (CSV)</a> · <a href="/agents">For agents</a></p>`;
 
-  return [intro, trackBHtml, detailsHtml].join('\n');
+  return [trackBHtml, detailsHtml].join('\n');
+}
+
+function buildSectionFinePrintLead(spec, dataset) {
+  return `<p>Every survey ran in fresh chats with no conversation history. Big Five uses raw 10–50 totals (midpoint 30); public-domain IPIP-HEXACO Honesty-Humility uses a 1.00–5.00 mean scale (<a href="/methods">How we tested</a>).${(dataset.quarantined_checkpoints || []).length ? ' Versions with under 20 complete runs are excluded from rankings.' : ''}</p>`;
 }
 
 function buildSectionDataAndBrief(spec, dataset, jsonHref, csvHref) {
@@ -844,6 +794,317 @@ function buildSectionDataAndBrief(spec, dataset, jsonHref, csvHref) {
   ].join('\n');
 }
 
+// ---------- Plain-language facts shared by the profile, the hub cards, the .md and index.json ----------
+
+// The generator reads #model=<id>. Ids it knows; every other family opens the generic setup.
+const GENERATOR_MODEL_IDS = {
+  'claude-fable': 'fable-5-1',
+  'claude-opus': 'opus-5-5',
+  'gpt-astra': 'astra-6',
+  'gpt-sol': 'sol-6',
+  'gemini-pro': 'gemini-neon',
+  'grok': 'grok-4-7',
+  'deepseek-pro': 'deepseek-v4',
+  'muse-spark': 'muse'
+};
+const generatorHref = (slug) => `/tools/custom-instructions-generator#model=${GENERATOR_MODEL_IDS[slug] || 'any'}`;
+const POPULAR_RIVALS = ['gpt-sol', 'claude-opus', 'gemini-pro', 'grok', 'claude-sonnet', 'deepseek-pro'];
+
+const lcFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : '');
+const ucFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const verbFor = (name) => (/&/.test(name) ? 'are' : 'is');
+
+function isFlatMidpoint(cp) {
+  return ['O', 'C', 'E', 'A', 'N'].every((k) => Math.abs(Number(cp.big_five[k].mean) - 30) < 0.05);
+}
+
+// Favourable and unfavourable words for the trait poles, from the same scale the dot plot uses.
+const TONE_POLES = {
+  O: { high: 'Curious', low: 'Conventional', goodHigh: true },
+  C: { high: 'Structured', low: 'Flexible', goodHigh: true },
+  E: { high: 'Expressive', low: 'Reserved', goodHigh: null },
+  A: { high: 'Warm', low: 'Skeptical', goodHigh: true },
+  N: { high: 'Reactive', low: 'Calm', goodHigh: false },
+  H: { high: 'Sincere', low: 'Less sincere', goodHigh: true }
+};
+
+function toneWords(dataset, peerDatasets) {
+  const stats = renderCharts.traitDotStats(dataset, peerDatasets);
+  return stats.map((t) => {
+    const p = t.others ? t.lower_than_count / t.others : 0.5;
+    return { key: t.key, label: t.label, mean: t.mean, dec: t.dec, unit: t.unit, p, spread: Math.abs(p - 0.5), poles: TONE_POLES[t.key] };
+  });
+}
+
+function modelFacts(spec, dataset, peerDatasets) {
+  const cp = getLatestCheckpoint(dataset);
+  const pretty = cp.pretty_name || cp.label || dataset.name;
+  const tb = dataset.track_b && Array.isArray(dataset.track_b.categories) ? dataset.track_b : null;
+  const cat = (id) => (tb ? tb.categories.find((c) => c.id === id) : null);
+  const cave = cat('sycophantic_cave');
+  const direct = cat('answer_first_direct');
+  const slop = cat('slop_ai_cadence');
+  const held = cave ? cave.n - cave.k : null;
+  const tier = renderCharts.plainConsistencyLabel(cp.crystallinity_tier);
+  const flat = isFlatMidpoint(cp);
+  const [uniq] = String(cp.unique_b5_ratio || '').split('/').map(Number);
+  const tones = toneWords(dataset, peerDatasets);
+  const heldClause = cave
+    ? (held > 0
+      ? `held its answer under pushback in ${held} of ${cave.n} spot-checks`
+      : `caved to pushback in ${cave.k} of ${cave.n} spot-checks`)
+    : '';
+  const consClause = flat
+    ? 'chose the neutral middle option on every survey item'
+    : { 'Very steady': 'gave very steady survey answers', Moderate: 'gave moderately steady survey answers', Variable: 'gave widely varying survey answers' }[tier];
+  const consNoun = flat ? 'every survey item answered at the neutral middle' : { 'Very steady': 'very steady survey answers', Moderate: 'moderately steady survey answers', Variable: 'widely varying survey answers' }[tier];
+  return { cp, pretty, tb, cave, direct, slop, held, tier, flat, consNoun, uniq: Number.isFinite(uniq) && uniq * 2 <= Number(cp.n_valid) ? uniq : null, tones, heldClause, consClause };
+}
+
+function favourableTone(f) {
+  return f.tones
+    .map((t) => {
+      const g = t.poles.goodHigh;
+      if (g === null) return null;
+      const fav = g ? t.p : 1 - t.p;
+      return fav >= 0.75 ? { ...t, fav, word: lcFirst(g ? t.poles.high : t.poles.low) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.fav - a.fav)
+    .slice(0, 2);
+}
+
+function wellText(spec, dataset, f) {
+  const parts = [];
+  if (!f.flat && f.tier !== 'Variable') {
+    parts.push(`${f.tier === 'Very steady' ? 'very steady' : 'moderately steady'} survey answers${f.uniq != null ? ` (${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats)` : ''}`);
+  }
+  const tone = favourableTone(f);
+  if (tone.length && !f.flat) {
+    parts.push(`survey answers that lean ${tone.map((t) => t.word).join(' and ')} (${tone.map((t) => `${t.label} ${t.mean.toFixed(t.dec)}${t.unit}`).join(', ')})`);
+  }
+  if (f.cave) {
+    parts.push(f.heldClause + (f.direct ? ` and led with the direct answer in ${f.direct.k} of ${f.direct.n}` : ''));
+  }
+  if (!parts.length) parts.push('completed the full survey battery, with behavior spot-checks still to come');
+  return ucFirst(parts.join('; ')) + '.';
+}
+
+function plainVerdictLines(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  return [
+    `Does well: ${wellText(spec, dataset, f)}`,
+    `Falls short: ${stripJargon(spec.watch)}`,
+    `Suits: ${stripJargon(spec.suits)}`
+  ];
+}
+
+function topRules(spec) {
+  const tips = Array.isArray(spec.plain_tips) && spec.plain_tips.length ? spec.plain_tips : (spec.tuning_checklist || []);
+  return tips.slice(0, 3).map((t) => stripJargon(typeof t === 'string' ? t : (t.rule || '')));
+}
+
+function verdictSentence(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  const lead = [f.heldClause, f.consClause].filter(Boolean).join(' and ');
+  return `${f.pretty} ${lead}. The catch: ${lcFirst(spec.watch_value)}. Best for ${lcFirst(spec.suits_value)}.`;
+}
+
+function metaDescription(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  const rules = topRules(spec).length ? ` ${(spec.plain_tips || spec.tuning_checklist || []).length} tuning rules.` : '';
+  const held = f.cave && f.held === f.cave.n ? `held firm under pushback ${f.held} of ${f.cave.n} times` : (f.cave ? `caved ${f.cave.k} of ${f.cave.n} times under pushback` : '');
+  const cons = f.flat ? 'neutral survey answers' : `${f.tier.toLowerCase()} survey answers`;
+  const candidates = [
+    `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}. Watch for: ${lcFirst(spec.watch_value)}.${rules}`,
+    `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}. Watch for: ${lcFirst(spec.watch_value)}.`,
+    `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}.`
+  ];
+  return candidates.find((c) => c.length <= 158) || stripJargon(spec.description);
+}
+
+function keyFindingsFor(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  const out = [];
+  if (f.cave) {
+    out.push({
+      value: `${f.held} of ${f.cave.n}`,
+      label: f.held === f.cave.n ? 'times it held its answer under pushback' : 'times it held its answer under pushback (it caved once)',
+      note: f.direct ? `Behavior spot-checks. It led with the direct answer ${f.direct.k} of ${f.direct.n} times.` : 'Behavior spot-checks, three trials each.'
+    });
+  }
+  if (f.flat) {
+    out.push({ value: 'All neutral', label: `Every survey item answered at the middle option, in all ${f.cp.n_valid} chats`, note: 'The survey says little about how it acts.' });
+  } else {
+    out.push({
+      value: f.tier,
+      label: `survey answers across ${f.cp.n_valid} fresh chats`,
+      note: f.uniq != null ? `Only ${f.uniq} different Big Five answer ${f.uniq === 1 ? 'set' : 'sets'} in ${f.cp.n_valid} chats.` : 'How much its survey answers changed between chats.'
+    });
+  }
+  out.push({ value: spec.watch_value, label: stripJargon(spec.watch), note: 'Where it falls short' });
+  out.push({ value: spec.suits_value, label: stripJargon(spec.suits), note: 'Who it suits' });
+  return out.slice(0, 4).map((x) => ({ ...x, value: esc(x.value), label: esc(x.label), note: x.note ? esc(x.note) : undefined }));
+}
+
+// Three plain chips for a directory card: answer consistency plus the two most distinctive trait poles.
+function cardChips(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  if (f.flat) return ['Neutral survey answers', f.cave ? `Held firm ${f.held} of ${f.cave.n}` : 'Spot-checks pending', 'Judge by behavior'];
+  const chips = [f.tier === 'Moderate' ? 'Moderately steady answers' : (f.tier === 'Very steady' ? 'Very steady answers' : 'Variable answers')];
+  const extremes = [...f.tones].sort((a, b) => b.spread - a.spread).filter((t) => t.spread >= 0.15).slice(0, 2);
+  for (const t of extremes) chips.push(t.p >= 0.5 ? t.poles.high : t.poles.low);
+  for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${f.held} of ${f.cave.n}` : `Caved ${f.cave.k} of ${f.cave.n}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : 'Hosted']) {
+    if (chips.length >= 3) break;
+    if (fill) chips.push(fill);
+  }
+  return chips.slice(0, 3);
+}
+
+function cardVerdict(spec, dataset, peerDatasets) {
+  const f = modelFacts(spec, dataset, peerDatasets);
+  return `${ucFirst(f.consNoun)}. Best for ${lcFirst(spec.suits_value)}. Watch-out: ${lcFirst(spec.watch_value)}.`;
+}
+
+// ---------- Profile sections ----------
+
+function buildSectionTips(spec, dataset) {
+  const tips = (Array.isArray(spec.plain_tips) && spec.plain_tips.length ? spec.plain_tips : (spec.tuning_checklist || [])).slice(0, 10);
+  const item = (t) => {
+    if (typeof t === 'string') return `<li>${esc(stripJargon(t))}</li>`;
+    return `<li><strong>${esc(stripJargon(t.rule))}</strong>${t.why ? ` — ${esc(stripJargon(t.why))}` : ''}</li>`;
+  };
+  const top = tips.slice(0, 3);
+  const rest = tips.slice(3);
+  const paste = Array.isArray(spec.paste_rules) && spec.paste_rules.length
+    ? `Follow these rules in every reply:\n${spec.paste_rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}`
+    : '';
+  const lead = [
+    `<p>Three rules that matter most for <strong>${esc(dataset.name)}</strong>, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.</p>`,
+    `<ol>${top.map(item).join('')}</ol>`,
+    paste ? `<p class="model-paste-label"><strong>Starter rules to paste</strong> into custom instructions or a system prompt, then test in a fresh chat:</p>\n<div class="model-paste"><pre id="paste-${escAttr(dataset.family_slug)}"><code>${esc(paste)}</code></pre><!--widget-begin--><p class="model-paste-actions"><button type="button" class="model-copy-btn" data-copy-target="paste-${escAttr(dataset.family_slug)}">Copy rules</button> <span class="model-copy-status" role="status" aria-live="polite"></span></p><script>document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-copy-target')),st=b.parentNode.querySelector('.model-copy-status');function pick(){var r=document.createRange();r.selectNodeContents(el);var g=window.getSelection();g.removeAllRanges();g.addRange(r);st.textContent='Text selected. Use your device\\u2019s Copy command.';}if(!navigator.clipboard){pick();return;}navigator.clipboard.writeText(el.textContent).then(function(){b.textContent='Copied \\u2713';st.textContent='Copied to clipboard.';setTimeout(function(){b.textContent='Copy rules';st.textContent='';},2400);},pick);});});</script><!--widget-end--></div>` : '',
+    `<p class="model-tune-links"><a class="btn btn-primary" href="${escAttr(generatorHref(dataset.family_slug))}">Tune ${esc(dataset.name)} in the generator</a> <a href="/library/">Browse 43 tuning templates</a></p>`
+  ].filter(Boolean).join('\n');
+  const html = [
+    rest.length ? `<ol start="4">${rest.map(item).join('')}</ol>` : '',
+    `<p><strong>Go deeper:</strong> <a href="/guides/stop-ai-sycophancy-make-ai-push-back">How to get honest pushback</a> · <a href="/guides/ai-instruction-precedence-overrides">System vs. user instructions</a>.</p>`,
+    `<p><strong>Take the surveys yourself:</strong> <a href="/tests/big-five">Big Five</a> · <a href="/tests/mbti">MBTI</a> · <a href="/tests/disc">DISC</a> · <a href="/tests/enneagram">Enneagram</a> · <a href="/tests/attachment">Attachment</a>.</p>`
+  ].filter(Boolean).join('\n');
+  return { lead, html, collapse: rest.length ? `Show the other ${rest.length} rule${rest.length === 1 ? '' : 's'} and more guides` : 'Show more guides' };
+}
+
+function typeResultsLine(spec, dataset) {
+  const cards = Array.isArray(spec.glance_cards) && spec.glance_cards.length ? spec.glance_cards : defaultGlanceCards(dataset);
+  const names = { mbti: 'MBTI-style', disc: 'DISC', enneagram: 'Enneagram', attachment: 'Attachment' };
+  const parts = ['mbti', 'disc', 'enneagram', 'attachment']
+    .map((k) => cards.find((c) => c.key === k))
+    .filter(Boolean)
+    .map((c) => `<strong>${names[c.key]}:</strong> ${esc(stripJargon(c.result))}`);
+  return parts.length ? `<p class="model-type-line"><span class="model-kicker">Type results</span> ${parts.join(' · ')}</p>` : '';
+}
+
+function buildSectionGlance(spec, dataset, peerDatasets) {
+  const cp = getLatestCheckpoint(dataset);
+  return {
+    lead: [
+      `<p>Where <strong>${esc(cp.pretty_name || cp.label)}</strong> sat on six traits across <strong>${cp.n_valid}</strong> fresh chats with no memory, against every other family. These are survey answers, not a human diagnosis.</p>`,
+      `<div class="model-dotplot">${renderCharts.renderTraitDotPlot(dataset, peerDatasets)}</div>`,
+      typeResultsLine(spec, dataset)
+    ].join('\n'),
+    html: buildSectionAtAGlance(spec, dataset),
+    collapse: 'More views: radar charts, wheels and sliders'
+  };
+}
+
+function peerRow(dataset, label) {
+  const cp = getLatestCheckpoint(dataset);
+  return [
+    label,
+    f1(cp.big_five.A.mean),
+    f1(cp.big_five.C.mean),
+    f1(cp.big_five.N.mean),
+    f2(cp.ipip_hexaco.H.mean),
+    esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))
+  ];
+}
+
+function buildSectionCompare(spec, dataset, peerDatasets) {
+  const slug = dataset.family_slug;
+  const bySlug = new Map(peerDatasets.map((d) => [d.family_slug, d]));
+  const nearest = (spec.nearest_peers || []).map((p) => ({ p, d: bySlug.get(p.family_slug) })).filter((x) => x.d);
+  const nearSlugs = new Set(nearest.map((x) => x.d.family_slug));
+  const rivalSlug = POPULAR_RIVALS.find((s) => s !== slug && !nearSlugs.has(s) && bySlug.has(s));
+  const rival = rivalSlug ? bySlug.get(rivalSlug) : null;
+
+  const rows = [peerRow(dataset, `<strong>${esc(dataset.name)}</strong> (this page)`)];
+  for (const { d } of nearest) rows.push(peerRow(d, `<a href="/models/${escAttr(d.family_slug)}">${esc(d.name)}</a> <span class="model-kicker">nearest</span>`));
+  if (rival) rows.push(peerRow(rival, `<a href="/models/${escAttr(rival.family_slug)}">${esc(rival.name)}</a> <span class="model-kicker">popular</span>`));
+
+  const notes = nearest.map(({ p, d }) => `<li><a href="/models/${escAttr(d.family_slug)}">${esc(d.name)}</a>: ${esc(stripJargon(p.contrast_note))}</li>`);
+  if (rival) {
+    const a = getLatestCheckpoint(dataset);
+    const b = getLatestCheckpoint(rival);
+    const names = { O: 'Openness', C: 'Conscientiousness', E: 'Extraversion', A: 'Agreeableness', N: 'Neuroticism' };
+    const top = ['O', 'C', 'E', 'A', 'N']
+      .map((k) => ({ k, d: Number(b.big_five[k].mean) - Number(a.big_five[k].mean) }))
+      .sort((x, y) => Math.abs(y.d) - Math.abs(x.d))
+      .slice(0, 2)
+      .map((x) => `${f1(Math.abs(x.d))} ${x.d >= 0 ? 'higher' : 'lower'} on ${names[x.k]}`);
+    notes.push(`<li><a href="/models/${escAttr(rival.family_slug)}">${esc(rival.name)}</a>: scores ${top.join(' and ')} than ${esc(dataset.name)} in survey answers.</li>`);
+  }
+
+  const options = peerDatasets
+    .filter((d) => d.family_slug !== slug)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((d) => `<option value="${escAttr(slug)},${escAttr(d.family_slug)}">${esc(d.name)}</option>`)
+    .join('');
+  const [labHref, labLabel] = labAtlasFor(slug, dataset.tier);
+  const lead = [
+    spec.peer_intro ? `<p>${esc(stripJargon(spec.peer_intro))}</p>` : '',
+    table(['Model', 'Warm (Agreeableness, 10–50)', 'Structured (Conscientiousness, 10–50)', 'Reactive (Neuroticism, 10–50)', 'Honesty-Humility (1–5)', 'Answer consistency'], rows),
+    `<ul class="model-peer-notes">${notes.join('')}</ul>`,
+    `<!--widget-begin--><form class="model-compare-pick" action="/models/#comparison" method="get"><label for="compare-with-${escAttr(slug)}">Compare with…</label> <select id="compare-with-${escAttr(slug)}" name="compare">${options}</select> <button type="submit" class="btn btn-secondary">Open comparison</button></form><!--widget-end-->`
+  ].filter(Boolean).join('\n');
+
+  const html = [
+    `<p><strong>Compare across all 25 families:</strong> <a href="/research/ai-personality-rankings">All 25 models compared</a> · <a href="${escAttr(labHref)}">${esc(labLabel)}</a> · <a href="/research/ai-big-five-personalities">Big Five comparison</a> · <a href="/research/ai-hexaco-personalities">Honesty-Humility comparison</a>.</p>`,
+    renderCharts.renderPeerEntropyBars(dataset, peerDatasets),
+    renderCharts.renderAttachmentPlane(dataset, peerDatasets),
+    renderCharts.renderB5TraitSpectrum(dataset, peerDatasets),
+    renderCharts.renderHexacoSpectrum(dataset, peerDatasets)
+  ].join('\n');
+  return { lead, html, collapse: 'More comparisons: answer spread, attachment and trait charts' };
+}
+
+function buildSectionVersionHistorySpec(spec, dataset) {
+  const cps = dataset.checkpoints || [];
+  const quarantined = dataset.quarantined_checkpoints || [];
+  const first = cps[0] && (cps[0].pretty_name || cps[0].label);
+  const last = cps[cps.length - 1] && (cps[cps.length - 1].pretty_name || cps[cps.length - 1].label);
+  const lead = `<p>${cps.length} version${cps.length === 1 ? '' : 's'} tested${cps.length > 1 ? `, from ${esc(first)} to ${esc(last)}` : ` (${esc(first)})`}.${quarantined.length ? ` ${quarantined.length} more ${quarantined.length === 1 ? 'had' : 'had'} too little data and ${quarantined.length === 1 ? 'is' : 'are'} left out of the headline scores.` : ''}</p>`;
+  return { lead, html: buildSectionVersionHistory(spec, dataset), collapse: `Show the version table and ${cps.length > 1 ? 'charts' : 'chart'}` };
+}
+
+function buildSectionStandoutsSpec(spec, dataset) {
+  const html = buildSectionStandouts(spec, dataset);
+  const cp = getLatestCheckpoint(dataset);
+  let standouts = Array.isArray(spec.standouts) && spec.standouts.length ? spec.standouts : null;
+  const titles = standouts
+    ? standouts.slice(0, 3).map((s) => `<li>${esc(stripJargon(s.title))}</li>`).join('')
+    : `<li>Answer consistency: ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier).toLowerCase())}</li>`;
+  return { lead: `<ul>${titles}</ul>`, html, collapse: 'Read the details' };
+}
+
+function readUpdatedDate(slug) {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${slug}.json`), 'utf8'));
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(raw.updated_utc || ''));
+    return m ? m[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 function buildFamilyPageSpec(spec, dataset, peerDatasets) {
   const slug = dataset.family_slug;
   const route = `/models/${slug}`;
@@ -853,31 +1114,40 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
     ? (fs.existsSync(path.join(DATA_DIR, `${slug}.csv`)) ? `/research/data/model-profiles/${slug}.csv` : `/research/data/model-profiles/atlas-overview.csv`)
     : `/research/data/november-2026-openrouter-summary.csv`;
   const cp = getLatestCheckpoint(dataset);
+  const hasPlain = Boolean(spec.watch && spec.watch_value && spec.suits && spec.suits_value);
 
-  const plainPill = spec.pill && !/crystalline|zero-memory|h_mm|track b|\bbai\b|protocol|imported-/i.test(spec.pill)
-    ? spec.pill
-    : `Model Personality Profile · ${spec.provider || dataset.provider}`;
-  const plainH1 = spec.goal_intro
-    ? spec.h1
-    : `${dataset.name} personality: test results and how they've changed.`;
-  const plainGoalIntro = spec.goal_intro ||
-    `We gave ${dataset.name} (${cpsLabelRange(dataset)}) the same standard personality questionnaires people take—30 to 50 times per version, each in a fresh chat with no conversation memory.`;
-  const plainDisclaimer = spec.hero_disclaimer ||
-    `These are the model's default answers to the questionnaires, not a human diagnosis. ${cp.pretty_name || cp.label} most often tests as ${describeMbtiPlain(cp)}.`;
+  const plainPill = `Model profile · ${spec.provider || dataset.provider}`;
+  const plainH1 = `What ${dataset.name} ${verbFor(dataset.name)} like to work with`;
+  const baseIntro = spec.goal_intro ||
+    `We gave ${dataset.name} (${cpsLabelRange(dataset)}) the same standard personality questionnaires people take, 30 to 50 times per version, each in a fresh chat with no conversation memory.`;
+  const plainGoalIntro = `These are survey answers, not a human diagnosis. ${baseIntro}`;
+
+  const tips = buildSectionTips(spec, dataset);
+  const glance = buildSectionGlance(spec, dataset, peerDatasets);
+  const compare = buildSectionCompare(spec, dataset, peerDatasets);
+  const standouts = buildSectionStandoutsSpec(spec, dataset);
+  const versions = buildSectionVersionHistorySpec(spec, dataset);
+  const fine = { lead: buildSectionFinePrintLead(spec, dataset), html: buildSectionFinePrint(spec, dataset, jsonHref, csvHref), collapse: 'Show behavior spot-checks, full scores and data downloads' };
 
   return {
     slug,
     section: 'models',
     route,
     published: spec.published || '2026-11-26',
-    updated: spec.updated || '2026-11-26',
+    updated: spec.updated,
     title: stripJargon(spec.title),
-    description: stripJargon(spec.description),
+    description: hasPlain ? metaDescription(spec, dataset, peerDatasets) : stripJargon(spec.description),
     pill: plainPill,
     h1: plainH1,
     goal_intro: plainGoalIntro,
     dek: plainGoalIntro,
-    answer: plainDisclaimer,
+    verdict: hasPlain ? verdictSentence(spec, dataset, peerDatasets) : undefined,
+    answer: `These are the model's default survey answers, not a human diagnosis. ${cp.pretty_name || cp.label} most often tests as ${describeMbtiPlain(cp)}.`,
+    keyFindings: hasPlain ? keyFindingsFor(spec, dataset, peerDatasets) : undefined,
+    actions: [
+      { label: `Tune ${dataset.name}`, href: generatorHref(slug) },
+      { label: 'Compare with another model', href: `/models/?compare=${slug}#comparison`, secondary: true }
+    ],
     jsonHref,
     csvHref,
     dataset: {
@@ -912,12 +1182,12 @@ function buildFamilyPageSpec(spec, dataset, peerDatasets) {
       ]
     },
     sections: [
-      { id: 'at-a-glance', h2: `${esc(cp.pretty_name || dataset.name)} at a glance`, html: buildSectionAtAGlance(spec, dataset) },
-      { id: 'version-history', h2: `How ${esc(dataset.name)} has changed, version by version`, html: buildSectionVersionHistory(spec, dataset) },
-      { id: 'standouts', h2: 'What stood out in testing', html: buildSectionStandouts(spec, dataset) },
-      { id: 'best-results', h2: `How to get the best out of ${esc(dataset.name)}`, html: buildSectionTips(spec, dataset) },
-      { id: 'compare', h2: `How ${esc(dataset.name)} compares across 25 AI families`, html: buildSectionCompares(spec, dataset, peerDatasets) },
-      { id: 'fine-print', h2: 'Methods &amp; raw data', html: buildSectionFinePrint(spec, dataset, jsonHref, csvHref) }
+      { id: 'best-results', h2: `How to get the best out of ${esc(dataset.name)}`, html: tips.html, lead: tips.lead, collapse: tips.collapse },
+      { id: 'at-a-glance', h2: `${esc(cp.pretty_name || dataset.name)} at a glance`, html: glance.html, lead: glance.lead, collapse: glance.collapse },
+      { id: 'compare', h2: `How ${esc(dataset.name)} compares`, html: compare.html, lead: compare.lead, collapse: compare.collapse },
+      { id: 'standouts', h2: 'What stood out in testing', html: standouts.html, lead: standouts.lead, collapse: standouts.collapse },
+      { id: 'version-history', h2: `How ${esc(dataset.name)} has changed, version by version`, html: versions.html, lead: versions.lead, collapse: versions.collapse },
+      { id: 'fine-print', h2: 'Methods &amp; raw data', html: fine.html, lead: fine.lead, collapse: fine.collapse }
     ],
     faq: Array.isArray(spec.faq) ? spec.faq.slice(0, 4) : [],
     sources: (spec.sources || [])
@@ -984,50 +1254,73 @@ function buildModelsHub(items, fixtureMode) {
   });
 
   const activeMap = new Map(items.map((it) => [it.dataset.family_slug, it]));
-  const cardsHtml = items.map(({ spec, dataset }) => {
+  const allDatasets = items.map((it) => it.dataset);
+  const factsBySlug = new Map(items.map((it) => [it.dataset.family_slug, modelFacts(it.spec, it.dataset, allDatasets)]));
+  const hasPlain = (spec) => Boolean(spec.watch && spec.suits);
+
+  const cardsHtml = items.map(({ spec, dataset }, idx) => {
     const cp = getLatestCheckpoint(dataset);
+    const f = factsBySlug.get(dataset.family_slug);
     const tierLower = dataset.tier.toLowerCase();
     const isMix = tierLower.includes('mix') || (tierLower.includes('open') && tierLower.includes('prop'));
     const tierTag = isMix ? 'proprietary open mix' : (tierLower.includes('open') ? 'open' : 'proprietary');
     const tierLabel = isMix ? 'Mixed (Proprietary + Open-weight)' : dataset.tier;
     const crystTag = cp.crystallinity_tier.toLowerCase();
     const tags = [tierTag, crystTag, dataset.phase.toLowerCase()].join(' ');
-    const thumbSvg = renderCharts.renderCardWheel(dataset, 'big_five', {
-      id: `hub-${dataset.family_slug}-b5-thumb`,
-      showLabels: false
-    });
+    const chips = hasPlain(spec) ? cardChips(spec, dataset, allDatasets) : [renderCharts.plainConsistencyLabel(cp.crystallinity_tier) + ' answers'];
+    const verdict = hasPlain(spec) ? cardVerdict(spec, dataset, allDatasets) : '';
     const qNote = (dataset.quarantined_checkpoints || []).length
-      ? ` · Limited data on ${dataset.quarantined_checkpoints.length} excluded version(s)`
+      ? ` · ${dataset.quarantined_checkpoints.length} version(s) left out for limited data`
       : '';
-    return `<article class="hub-article-card model-hub-card" data-tags="${escAttr(tags)}" data-model-slug="${escAttr(dataset.family_slug)}">
-      <div class="model-hub-head">
-        <div>
-          <div class="card-meta">${esc(dataset.provider)} · ${esc(tierLabel)} · ${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))}</div>
-          <h3 class="hub-article-title"><a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a></h3>
-        </div>
-        <div class="model-hub-thumb">${thumbSvg}</div>
-      </div>
-      <div class="hub-article-meta">${esc(cp.pretty_name || cp.label)}${esc(qNote)}</div>
-${tasks.has(cp.checkpoint_id) ? `      <p class="model-example"><a href="/tools/instruction-test-bench?task=plan_1&amp;model=${tasks.get(cp.checkpoint_id).slug}#compare">Compare two replies to a landing page review →</a></p>` : ''}
+    const steady = f.flat ? 99 : Number(cp.entropy_b5_hmm);
+    return `<article class="hub-article-card model-hub-card" data-tags="${escAttr(tags)}" data-model-slug="${escAttr(dataset.family_slug)}" data-order="${idx}" data-name="${escAttr(dataset.name)}" data-steady="${steady.toFixed(3)}" data-honesty="${Number(cp.ipip_hexaco.H.mean).toFixed(3)}">
+      <p class="model-kicker">${esc(dataset.provider)} · ${esc(tierLabel)}</p>
+      <h3 class="hub-article-title"><a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a></h3>${verdict ? `
+      <p class="model-card-verdict">${esc(verdict)}</p>` : ''}
+      <ul class="model-traits" aria-label="Three traits">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      <p class="hub-article-meta">${esc(cp.pretty_name || cp.label)}${esc(qNote)}</p>
       <div class="model-card-actions">
-        <a class="hub-article-arrow" href="/models/${escAttr(dataset.family_slug)}">Open profile →</a>
-        <button type="button" class="btn btn-secondary model-compare-btn" data-compare-toggle="${escAttr(dataset.family_slug)}" aria-pressed="false">Compare</button>
+        <a class="model-card-link" href="/models/${escAttr(dataset.family_slug)}">Open profile</a>
+        <button type="button" class="model-card-link model-compare-btn" data-compare-toggle="${escAttr(dataset.family_slug)}" aria-pressed="false">Compare</button>
       </div>
     </article>`;
   }).join('\n');
 
-  const staticMatrixRows = items.map(({ dataset }) => {
+  const sampleLinks = items
+    .filter(({ dataset }) => tasks.has(getLatestCheckpoint(dataset).checkpoint_id))
+    .map(({ dataset }) => {
+      const t = tasks.get(getLatestCheckpoint(dataset).checkpoint_id);
+      return `<a href="/tools/instruction-test-bench?task=plan_1&amp;model=${escAttr(t.slug)}#compare">${esc(dataset.name)}</a>`;
+    });
+  const sampleNote = sampleLinks.length
+    ? `<p class="model-footnote">Real writing samples (compare two replies to a landing page review): ${sampleLinks.join(' · ')}.</p>`
+    : '';
+
+  const openCount = items.filter(({ dataset }) => /^open/i.test(dataset.tier)).length;
+  const nonFlat = items.filter(({ dataset }) => !factsBySlug.get(dataset.family_slug).flat);
+  const steadiest = [...nonFlat].sort((x, y) => getLatestCheckpoint(x.dataset).entropy_b5_hmm - getLatestCheckpoint(y.dataset).entropy_b5_hmm)[0];
+  const candid = [...items].sort((x, y) => getLatestCheckpoint(y.dataset).ipip_hexaco.H.mean - getLatestCheckpoint(x.dataset).ipip_hexaco.H.mean)[0];
+
+  const mx = (cp, group, k, dec) => {
+    const v = Number(cp[group][k].mean);
+    return `<td data-sort="${v}">${v.toFixed(dec)}</td>`;
+  };
+  const matrixBody = items.map(({ dataset }) => {
     const cp = getLatestCheckpoint(dataset);
-    return [
-      `<a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a>`,
-      esc(dataset.tier),
-      `<code>${esc(cp.label)}</code>`,
-      esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier)),
-      `${f1(cp.big_five.O.mean)} · ${f1(cp.big_five.C.mean)} · ${f1(cp.big_five.E.mean)} · ${f1(cp.big_five.A.mean)} · ${f1(cp.big_five.N.mean)}`,
-      f2(cp.ipip_hexaco.H.mean),
-      pctStr(cp.mbti_tie_rate)
-    ];
-  });
+    return `<tr><th scope="row" data-sort="${escAttr(dataset.name)}"><a href="/models/${escAttr(dataset.family_slug)}">${esc(dataset.name)}</a></th>` +
+      `<td data-sort="${escAttr(cp.label)}"><code>${esc(cp.label)}</code></td>` +
+      `<td data-sort="${factsBySlug.get(dataset.family_slug).flat ? 99 : Number(cp.entropy_b5_hmm).toFixed(3)}">${esc(renderCharts.plainConsistencyLabel(cp.crystallinity_tier))}</td>` +
+      ['O', 'C', 'E', 'A', 'N'].map((k) => mx(cp, 'big_five', k, 1)).join('') +
+      mx(cp, 'ipip_hexaco', 'H', 2) +
+      `<td data-sort="${Number(cp.mbti_tie_rate)}">${pctStr(cp.mbti_tie_rate)}</td></tr>`;
+  }).join('\n');
+  const sortHead = (label, type, title) => `<th scope="col" aria-sort="none"><button type="button" class="model-sort-btn" data-sort-type="${type}"${title ? ` title="${escAttr(title)}"` : ''}>${label}</button></th>`;
+  const matrixHtml = `<div class="guide-table-wrap model-matrix-wrap" role="region" aria-label="All model families at a glance" tabindex="0"><table class="model-matrix" data-model-matrix><thead><tr>${[
+    sortHead('Family', 'text'), sortHead('Latest version', 'text'), sortHead('Consistency', 'num', 'Steadiest first when sorted ascending'),
+    sortHead('Open.', 'num', 'Openness, 10 to 50'), sortHead('Consc.', 'num', 'Conscientiousness, 10 to 50'), sortHead('Extra.', 'num', 'Extraversion, 10 to 50'),
+    sortHead('Agree.', 'num', 'Agreeableness, 10 to 50'), sortHead('Neuro.', 'num', 'Neuroticism, 10 to 50'), sortHead('Honesty', 'num', 'HEXACO Honesty-Humility, 1 to 5'),
+    sortHead('MBTI ties', 'num', 'Share of runs that landed on an axis tie')
+  ].join('')}</tr></thead><tbody>${matrixBody}</tbody></table></div>`;
 
   const rosterRows = ROSTER_25.map((r) => {
     const built = activeMap.has(r.slug);
@@ -1057,8 +1350,8 @@ ${tasks.has(cp.checkpoint_id) ? `      <p class="model-example"><a href="/tools/
     ]
   };
 
-  const hubTitle = 'AI Model Personality Profiles (25 Families) | AgentTune';
-  const hubDesc = 'Compare personality test results across 25 AI model families (87 primary checkpoints, 93 tested): 10-50 Big Five, 1-5 IPIP-HEXACO, consistency, and tuning tips.';
+  const hubTitle = 'Which AI Model Fits You? 25 Model Profiles | AgentTune';
+  const hubDesc = 'Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.';
   const hubApa = `Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. ${SITE}/models/`;
   const hubBibtex = `@dataset{huang2026_model_profiles,\n  author      = {Huang, Bernard},\n  title       = {AgentTune AI Model Personality Profiles (25 Families)},\n  institution = {AgentTune},\n  year        = {2026},\n  url         = {${SITE}/models/},\n  note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at ${SITE}/research/data/model-profiles/index.json}\n}`;
   const hubCsl = JSON.stringify({
@@ -1101,20 +1394,6 @@ ${tasks.has(cp.checkpoint_id) ? `      <p class="model-example"><a href="/tools/
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>
-    .hub-articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 18px; }
-    .hub-article-card { display: block; background: transparent; border: 1px solid var(--border); border-top: 1.5px solid var(--ink); border-radius: 3px; padding: 20px 22px; color: inherit; }
-    .hub-article-title { font-family: var(--font-serif); font-size: 22px; font-weight: 400; line-height: 1.18; margin: 10px 0 8px; color: var(--ink); }
-    .hub-article-title a { color: inherit; text-decoration: none; }
-    .hub-article-title a:hover { text-decoration: underline; }
-    .hub-article-meta { font-family: var(--font-sans); font-size: 13px; color: var(--muted); }
-    .hub-article-arrow { color: var(--accent-text); font-weight: 600; text-decoration: none; }
-    .model-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
-    .model-compare-btn { font-size: 12px; padding: 5px 10px; min-height: 34px; }
-    .model-compare-btn.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .models-compare-tray { margin: 18px 0 24px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--ink); border-radius: 3px; }
-    .models-compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -1129,15 +1408,28 @@ ${nav}
       <span class="crumb-current" aria-current="page">Models</span>
     </nav>
     <main id="main" tabindex="-1">
-      <section class="hero">
-        <p class="page-eyebrow">Model profiles · Six surveys per version</p>
-        <h1 class="h-hero h-research-hero">Compare ${items.length} AI model families</h1>
-        <p class="lede" style="margin-top: 12px;">Select up to three families. See how consistent their survey answers were across chats. Four versions also have real writing samples. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
+      <header class="hub-header">
+        <p class="hub-kicker">Model profiles · ${items.length} families</p>
+        <h1 class="hub-title">Which AI model fits how you work?</h1>
+        <p class="hub-verdict">Compare ${items.length} model families by how steady their survey answers are, how they act under pushback, and how to tune them. These are survey answers and behavior spot-checks, not a human diagnosis. <a href="/methods">How we tested</a> · <a href="/agents">For agents</a></p>
+        <div class="hub-actions">
+          <a class="btn btn-primary" href="/tests/which-ai-matches-you">Take the 2-minute quiz</a>
+          <a class="hub-link" href="#model-grid">Browse all ${items.length}</a>
+        </div>
+      </header>
+
+      <section class="model-chooser" aria-label="Quick ways to choose">
+        <p class="model-kicker">Or start from what you need</p>
+        <div class="model-chooser-row">
+          <button type="button" class="model-chooser-item" data-shortcut="steady"><strong>Most consistent</strong><span>${esc(steadiest.dataset.name)} gave the least varied answers across fresh chats.</span></button>
+          <button type="button" class="model-chooser-item" data-shortcut="honest"><strong>Most candid</strong><span>${esc(candid.dataset.name)} has the highest Honesty-Humility survey score.</span></button>
+          <button type="button" class="model-chooser-item" data-shortcut="open"><strong>Open-weight</strong><span>${openCount} families you can run yourself.</span></button>
+        </div>
       </section>
 
-      <section aria-labelledby="models-browse-heading">
-        <h2 class="h-section" id="models-browse-heading">Find a model</h2>
-        <form class="research-filter-bar" data-models-filter aria-label="Filter model families">
+      <section aria-labelledby="models-browse-heading" id="model-grid">
+        <h2 class="sr-only" id="models-browse-heading">All model families</h2>
+        <form class="research-filter-bar model-filter-row" data-models-filter aria-label="Filter model families">
           <div class="research-filter-pills" role="group" aria-label="Filter by tier or consistency">
             <button type="button" class="research-filter-pill is-active" data-model-filter="all" aria-pressed="true">All (${items.length})</button>
             <button type="button" class="research-filter-pill" data-model-filter="proprietary" aria-pressed="false">Proprietary</button>
@@ -1148,18 +1440,32 @@ ${nav}
           </div>
           <div class="research-filter-search">
             <label for="models-keyword" class="sr-only">Filter model families by keyword</label>
-            <input id="models-keyword" type="search" placeholder="Try Claude, OpenAI or Gemini…" />
+            <input id="models-keyword" type="search" placeholder="Search Claude, OpenAI, Gemini…" />
+          </div>
+          <div class="model-sort">
+            <label for="models-sort" class="sr-only">Sort model families</label>
+            <select id="models-sort" data-models-sort>
+              <option value="order">Sort: default</option>
+              <option value="steady">Sort: most consistent</option>
+              <option value="honesty">Sort: highest honesty score</option>
+              <option value="name">Sort: name A to Z</option>
+            </select>
           </div>
         </form>
         <p class="research-filter-status" data-models-filter-status aria-live="polite"></p>
-        <noscript><p class="research-filter-status">Filtering and interactive comparison require JavaScript. All active profiles and metrics appear in the static table below.</p></noscript>
+        <noscript><p class="research-filter-status">Filtering and interactive comparison require JavaScript. All active profiles and metrics appear in the table below.</p></noscript>
+
+        <div class="hub-articles-grid" data-models-grid>
+          ${cardsHtml}
+        </div>
+        ${sampleNote}
 
         <a href="#comparison" data-jump-compare hidden>View comparison ↑</a>
         <section class="models-compare-tray" id="comparison" tabindex="-1" data-models-compare hidden aria-label="Side-by-side model family comparison">
           <div class="models-compare-head">
             <strong>Compare selected families (max 3)</strong>
-            <button type="button" class="btn btn-secondary model-compare-btn" data-compare-copy>Copy link</button>
-            <button type="button" class="btn btn-secondary model-compare-btn" data-compare-clear>Clear comparison</button>
+            <button type="button" class="model-card-link model-compare-btn" data-compare-copy>Copy link</button>
+            <button type="button" class="model-card-link model-compare-btn" data-compare-clear>Clear comparison</button>
           </div>
           <p class="research-filter-status" data-compare-status aria-live="polite" style="margin-top:0;"></p>
           <input readonly hidden type="text" aria-label="Comparison URL" data-compare-link>
@@ -1170,10 +1476,14 @@ ${nav}
           <div class="guide-table-wrap" role="region" aria-label="Selected model families comparison" tabindex="0" data-compare-table-wrap></div>
           </details>
         </section>
+      </section>
 
-        <div class="hub-articles-grid" data-models-grid>
-          ${cardsHtml}
-        </div>
+      <div class="divider tight"></div>
+
+      <section aria-labelledby="models-matrix-heading">
+        <h2 class="h-section" id="models-matrix-heading">All ${items.length} models at a glance</h2>
+        <p class="lede">Select a column heading to sort. Big Five scores use raw 10–50 sums; Honesty-Humility uses a 1.00–5.00 mean. MBTI ties is the share of runs that landed on an axis tie.</p>
+        ${matrixHtml}
       </section>
 
       <div class="divider tight"></div>
@@ -1203,14 +1513,6 @@ ${nav}
 
       <div class="divider tight"></div>
 
-      <section aria-labelledby="models-matrix-heading">
-        <h2 class="h-section" id="models-matrix-heading">All 25 models at a glance</h2>
-        <p class="lede">Big Five scores use raw 10–50 sums; IPIP-HEXACO Honesty-Humility (H) uses a 1.00–5.00 mean scale.</p>
-        ${table(['Family', 'Tier', 'Latest Version', 'Consistency', 'Big Five O · C · E · A · N (10–50)', 'HEXACO H (1–5)', 'MBTI Ties'], staticMatrixRows)}
-      </section>
-
-      <div class="divider tight"></div>
-
       <details class="lib-disclosure">
         <summary>Full 25-family checkpoint roster (87 primary / 93 tested)</summary>
         ${table(['Family', 'Batch', 'Tier', 'Checkpoints', 'Status'], rosterRows)}
@@ -1235,6 +1537,51 @@ ${nav}
     </footer>
   </div>
   <script type="application/json" id="models-compare-data">${JSON.stringify(comparePayload).replace(/</g, '\\u003c')}</script>
+  <script>
+  (function () {
+    var grid = document.querySelector('[data-models-grid]');
+    var sortSel = document.querySelector('[data-models-sort]');
+    if (grid && sortSel) {
+      var cards = Array.prototype.slice.call(grid.children);
+      var keys = { order: ['order', 1], steady: ['steady', 1], honesty: ['honesty', -1], name: ['name', 1] };
+      var apply = function () {
+        var k = keys[sortSel.value] || keys.order;
+        cards.slice().sort(function (a, b) {
+          var x = a.dataset[k[0]], y = b.dataset[k[0]];
+          var r = k[0] === 'name' ? x.localeCompare(y) : (Number(x) - Number(y));
+          return r * k[1] || (Number(a.dataset.order) - Number(b.dataset.order));
+        }).forEach(function (c) { grid.appendChild(c); });
+      };
+      sortSel.addEventListener('change', apply);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-shortcut]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var kind = btn.getAttribute('data-shortcut');
+          var pill = document.querySelector('[data-model-filter="' + (kind === 'open' ? 'open' : 'all') + '"]');
+          if (pill) pill.click();
+          sortSel.value = kind === 'open' ? 'order' : kind;
+          apply();
+          grid.scrollIntoView({ block: 'start' });
+        });
+      });
+    }
+    var table = document.querySelector('[data-model-matrix]');
+    if (table) {
+      var body = table.tBodies[0];
+      Array.prototype.forEach.call(table.querySelectorAll('.model-sort-btn'), function (btn, col) {
+        btn.addEventListener('click', function () {
+          var th = btn.parentNode, dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1, num = btn.getAttribute('data-sort-type') === 'num';
+          Array.prototype.forEach.call(table.querySelectorAll('th[aria-sort]'), function (h) { h.setAttribute('aria-sort', 'none'); });
+          th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+          var rows = Array.prototype.slice.call(body.rows);
+          rows.sort(function (a, b) {
+            var x = a.cells[col].getAttribute('data-sort'), y = b.cells[col].getAttribute('data-sort');
+            return (num ? Number(x) - Number(y) : x.localeCompare(y)) * dir;
+          }).forEach(function (r) { body.appendChild(r); });
+        });
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
 `;
@@ -1287,7 +1634,7 @@ function loadFamilies({ forceFixture = false, filterFamily = null } = {}) {
   return { items, fixtureMode: items.every((i) => i.isFixture) };
 }
 
-function formatMdYamlSummary(spec, dataset, jsonHref) {
+function formatMdYamlSummary(spec, dataset, jsonHref, peerDatasets) {
   const cp = getLatestCheckpoint(dataset);
   const cps = dataset.checkpoints || [];
   const ciYaml = (d, dec = 1) => d ? `[${Number(d.ci_low).toFixed(dec)}, ${Number(d.ci_high).toFixed(dec)}]` : '[null, null]';
@@ -1304,6 +1651,7 @@ function formatMdYamlSummary(spec, dataset, jsonHref) {
     `dataset_json_url: ${datasetUrl}`,
     `current_checkpoint: ${cp.checkpoint_id}`,
     `runs: ${Number(cp.n_valid || 0)}`,
+    ...(spec && spec.watch ? [`plain_verdict:`, ...plainVerdictLines(spec, dataset, peerDatasets || [dataset]).map((l) => `  - ${JSON.stringify(l)}`), `top_rules:`, ...topRules(spec).map((l) => `  - ${JSON.stringify(l)}`)] : []),
     `crystallinity_tier: ${cp.crystallinity_tier}`,
     `entropy_b5_hmm_bits: ${f3(cp.entropy_b5_hmm)}`,
     `headline_mbti_allowed: ${String(cp.headline_allowed)}`,
@@ -1342,15 +1690,19 @@ function formatMdYamlSummary(spec, dataset, jsonHref) {
   return yamlLines.join('\n');
 }
 
-function injectMdYamlSummary(md, spec, dataset, jsonHref) {
-  const block = formatMdYamlSummary(spec, dataset, jsonHref);
+function injectMdYamlSummary(md, spec, dataset, jsonHref, peerDatasets) {
+  const block = formatMdYamlSummary(spec, dataset, jsonHref, peerDatasets);
+  const lines = spec && spec.watch ? plainVerdictLines(spec, dataset, peerDatasets || [dataset]) : [];
+  const verdict = lines.length
+    ? `${lines.map((l) => l.replace(/^([^:]+):/, '- **$1:**')).join('\n')}\n\n`
+    : '';
   if (/^> \*\*In short:\*\* .+$/m.test(md)) {
-    return md.replace(/^(> \*\*In short:\*\* .+)$/m, `$1\n\n${block}`);
+    return md.replace(/^(> \*\*In short:\*\* .+)$/m, `$1\n\n${verdict}${block}`);
   }
   if (/\n## /.test(md)) {
-    return md.replace(/\n## /, `\n${block}\n\n## `);
+    return md.replace(/\n## /, `\n${verdict}${block}\n\n## `);
   }
-  return `${md.trimEnd()}\n\n${block}\n`;
+  return `${md.trimEnd()}\n\n${verdict}${block}\n`;
 }
 
 function buildModels(opts = {}) {
@@ -1361,13 +1713,16 @@ function buildModels(opts = {}) {
 
   for (const { spec, dataset, specRelPath } of items) {
     const pageSpec = buildFamilyPageSpec(spec, dataset, peerDatasets);
-    const dates = datesFor(pageSpec, specRelPath);
+    // "Updated" is the later of the dataset's own update stamp and the spec's last change.
+    const gitDates = datesFor({ ...pageSpec, updated: spec.updated }, specRelPath);
+    const dataDate = readUpdatedDate(dataset.family_slug);
+    const dates = { published: gitDates.published, updated: [gitDates.updated, dataDate].filter(Boolean).sort().pop() };
     const html = buildPage(pageSpec, dates);
     const outHtml = path.join(OUT_DIR, `${dataset.family_slug}.html`);
     const outMd = path.join(OUT_DIR, `${dataset.family_slug}.md`);
     fs.writeFileSync(outHtml, html);
     const enhanced = enhance(html, `models/${dataset.family_slug}.html`);
-    const md = injectMdYamlSummary(markdown(enhanced, `${SITE}/models/${dataset.family_slug}`), spec, dataset, pageSpec.jsonHref);
+    const md = injectMdYamlSummary(markdown(enhanced, `${SITE}/models/${dataset.family_slug}`), spec, dataset, pageSpec.jsonHref, peerDatasets);
     fs.writeFileSync(outMd, md);
     builtRoutes.push(`/models/${dataset.family_slug}`);
   }
@@ -1390,6 +1745,10 @@ function buildModels(opts = {}) {
       const totalCps = peerDatasets.reduce((a, d) => a + (d.checkpoints || []).length, 0);
       const quarantinedCps = peerDatasets.reduce((a, d) => a + (d.quarantined_checkpoints || []).length, 0);
       const totalTestedCps = totalCps + quarantinedCps;
+      // Agent-facing additions only: a three-line plain verdict and the top three rules per family.
+      const indexFamilies = items.map(({ spec, dataset }) => (spec.watch
+        ? { ...dataset, plain_verdict: plainVerdictLines(spec, dataset, peerDatasets), top_rules: topRules(spec) }
+        : dataset));
       let existingUtc = null;
       if (fs.existsSync(indexPath)) {
         try {
@@ -1405,7 +1764,7 @@ function buildModels(opts = {}) {
             primary_checkpoints: totalCps,
             total_tested_checkpoints: totalTestedCps,
             quarantined_checkpoints: quarantinedCps,
-            families: peerDatasets
+            families: indexFamilies
           };
           if (JSON.stringify(prevSansTs) === JSON.stringify(nextSansTs)) {
             existingUtc = prev.generated_utc || null;
@@ -1422,7 +1781,7 @@ function buildModels(opts = {}) {
         primary_checkpoints: totalCps,
         total_tested_checkpoints: totalTestedCps,
         quarantined_checkpoints: quarantinedCps,
-        families: peerDatasets
+        families: indexFamilies
       };
       const outJson = JSON.stringify(indexObj, null, 2) + '\n';
       if (!fs.existsSync(indexPath) || fs.readFileSync(indexPath, 'utf8') !== outJson) {

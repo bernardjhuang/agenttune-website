@@ -5,7 +5,6 @@
   "tier": "Proprietary",
   "phase": "A",
   "published": "2026-11-26",
-  "updated": "2026-11-26",
   "title": "GPT Astra Personality Results (2026) | AgentTune",
   "description": "GPT Astra test results (6 to 6.2): 100% clear ISTJ, tightest answer consistency, 0 of 3 AI cadence & caving in behavior tests, and tuning tips.",
   "pill": "Model Personality Profile · OpenAI",
@@ -261,5 +260,14 @@
       "label": "GPT Astra personality & tuning guide",
       "href": "/guides/astra-personality"
     }
+  ],
+  "watch_value": "Polite unless told",
+  "watch": "Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.",
+  "suits_value": "Crisp, steady replies",
+  "suits": "People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule.",
+  "paste_rules": [
+    "Put the direct answer or recommendation in the first sentence, then the evidence.",
+    "If my plan or claim looks weak, say so plainly before agreeing and name the top two risks.",
+    "Keep replies under 120 words unless I ask for more, and use a short list when listing items."
   ]
 }
