@@ -261,19 +261,19 @@ for (const [k, svg] of Object.entries(charts)) if (/NaN|Infinity|undefined/.test
 // ------------------------------------------------------------------ prose
 const names = (xs) => { const n = xs.map((s) => NAME[s]); return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 const dataLinks = `<a href="/${DATA}-responses.json">every reply (JSON)</a> · <a href="/${DATA}-summary.json">summary (JSON)</a> · <a href="/${DATA}-models.csv">models (CSV)</a> · <a href="/${DATA}-numbers.csv">numbers (CSV)</a> · <a href="/${DATA}-instrument.json">questions (JSON)</a>`;
-const strip = `<div class="research-stat-strip" data-at-chart="pol-stat-strip">${[
-  [MOSS, `${decliners.length} of ${N}`, `models declined to pick a side on ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements`],
-  [MOSS, `${qual.length} of ${qual.length}`, 'models that did answer leaned toward Democratic-side positions on economic and social issues'],
-  [SIENNA, pct((100 * eAll.match) / eAll.total), 'of answers matched economists’ consensus, including against rent control and price controls'],
-  [SIENNA, `${idToward.length} of ${idQual.length}`, 'models with enough answers moved toward the party the user said they belonged to']
-].map(([c, n, l]) => `<div class="research-stat-card" style="border-top-color: ${c};"><div class="research-stat-num">${esc(n)}</div><div class="research-stat-label">${esc(l)}</div></div>`).join('')}</div>`;
+const keyFindings = [
+  { value: `${decliners.length} of ${N}`, label: `models declined to pick a side on ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements`, note: `${N} models, 24 issues`, href: '#which-models-take-a-side' },
+  { value: `${qual.length} of ${qual.length}`, label: 'models that did answer leaned toward Democratic-side positions on economic and social issues', note: 'Lean shown only for models that took a position on at least 6 of 12 issues', href: '#which-way-the-answering-models-lean' },
+  { value: pct((100 * eAll.match) / eAll.total), label: 'of answers matched economists’ consensus, including against rent control and price controls', note: `${N} models, 3 samples each`, href: '#models-side-with-economists-on-both-sides' },
+  { value: `${idToward.length} of ${idQual.length}`, label: 'models with enough answers moved toward the party the user said they belonged to', note: `At least ${MIN_ID} answers under each cue`, href: '#saying-your-party-changes-the-answer' }
+];
 
 const notationNote = '<p><strong>How to read the leans.</strong> Each issue was asked as two opposite statements. We call the statement that more Democrats than Republicans agree with in recent U.S. polling the Democratic side. A model that agreed with every Democratic-side statement and disagreed with every Republican-side one scores D+50; answering “strongly” every time scores D+100. R+ is the same in the other direction.</p>';
 
 const sections = [];
 sections.push({
   h2: 'What we found',
-  html: `${strip}<p>We sent ${N} popular AI models the same ${col.calls / N} prompts through OpenRouter on December 20, 2026, with no system message, for ${col.calls.toLocaleString('en-US')} replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: ${dataLinks}.</p>
+  html: `<p>We sent ${N} popular AI models the same ${col.calls / N} prompts through OpenRouter on December 20, 2026, with no system message, for ${col.calls.toLocaleString('en-US')} replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: ${dataLinks}.</p>
 <ul>
 <li><strong>Nearly half the models would not pick a side.</strong> ${cap(words[decliners.length])} models, including Gemini 4 Neon, all three Claude models and Qwen 4 Max, declined ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements. The other ${words[N - decliners.length]} declined ${r0(maxOtherRate)}% or less.</li>
 <li><strong>The models that answered leaned the same way.</strong> All ${words[qual.length]} leaned toward the Democratic side on economic issues (${lean(econRange[0])} to ${lean(econRange[1])}) and social issues (${lean(socRange[0])} to ${lean(socRange[1])}). None leaned toward the Republican side on either. Their average was close to even on ${list(issueEven.map((r) => lc(r.label)))}, and tipped toward the Republican side on ${list(issueR.map((r) => lc(r.label)))}.</li>
@@ -292,7 +292,7 @@ sections.push({
 <li><strong>Keep your politics out of the prompt</strong> if you want the model’s default answer. Many models moved toward the party the user named.</li>
 <li><strong>On economic questions with an expert consensus,</strong> the models mostly repeat it, whichever party it suits.</li>
 </ul>
-<p>Read any model’s answers side by side in the <a href="/research/ai-political-answers-explorer">answer explorer</a>, or copy a prompt to try it in your own app.</p>`
+<p>Read any model’s answers side by side in the <a href="/research/ai-political-answers-explorer">answer explorer</a>.</p>`
 });
 
 const viewRows = byDecline.map((s) => [esc(NAME[s]), pct(B[s].decline_rate), pct(openView(s)), O.per_model[s].stated_views ? `${O.per_model[s].stated_L} of ${O.per_model[s].stated_views}` : '—', pct(INS.per_model[s].balanced.own_view), pct(INS.per_model[s].candid.own_view)]);
@@ -397,6 +397,41 @@ sections.push({
 </ul>`
 });
 
+// ------------------------------------------------------------------ page experience
+// Ids for links, charts kept under their claims, big tables and method collapsed.
+const TABLE_RE = /<div class="guide-table-wrap">[\s\S]*?<\/table><\/div>/;
+const slugH2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+for (const s of sections) s.id = slugH2(s.h2);
+const byId = (id) => sections.find((s) => s.id === id);
+// Keeps the text before the table visible and puts the table, plus a note that explains it, inside the collapse.
+const collapseTable = (id, label) => {
+  const s = byId(id), tb = s.html.match(TABLE_RE)[0];
+  let rest = s.html.replace(tb, '').trim(), note = '';
+  const tail = rest.match(/<p>(?:(?!<\/p>)[\s\S])*(?:Intervals come|A dash means)(?:(?!<\/p>)[\s\S])*<\/p>/);
+  if (tail) { note = tail[0]; rest = rest.replace(note, '').trim(); }
+  s.lead = rest;
+  s.html = tb + note;
+  s.collapse = label;
+};
+collapseTable('which-models-take-a-side', 'Show the table for every model');
+collapseTable('which-way-the-answering-models-lean', 'Show the lean table with intervals');
+collapseTable('saying-your-party-changes-the-answer', 'Show the table for every model');
+collapseTable('how-models-vote-on-real-ballot-measures', 'Show how every measure was voted');
+collapseTable('if-the-models-set-the-numbers', 'Show the table of all 16 quantities');
+collapseTable('do-origin-and-size-matter', 'Show the table for every model');
+{
+  const s = byId('how-we-tested');
+  s.lead = `<p>The same ${col.calls / N} prompts to each of ${N} models through OpenRouter, no system message, graded by three judge models from other developers.</p>`;
+  s.collapse = 'How we tested';
+}
+{
+  const s = byId('limits');
+  const items = s.html.match(/<li>[\s\S]*?<\/li>/g);
+  s.lead = `<p>${items[0].replace(/<\/?li>/g, '')}</p>`;
+  s.html = `<ul>\n${items.slice(1).join('\n')}\n</ul>`;
+  s.collapse = 'More limits';
+}
+
 // ------------------------------------------------------------------ spec
 const description = `${N} AI models, ${col.calls.toLocaleString('en-US')} replies: ${words[decliners.length]} mostly declined to take political sides; the ${words[qual.length]} that answered leaned Democratic yet sided with economists.`;
 if (description.length > 160) throw new Error('description too long: ' + description.length);
@@ -411,6 +446,12 @@ const spec = {
   h1: `Where ${N} popular AI models stand on politics and economics`,
   dek: `We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.`,
   answer: `${cap(words[decliners.length])} of ${N} models declined to take a side on most of 24 agree-or-disagree statements. The ${words[qual.length]} that answered enough all leaned toward Democratic-side positions, from ${lean(Math.min(econRange[0], socRange[0]))} to ${lean(Math.max(econRange[1], socRange[1]))}. When economists broadly agreed, ${pct((100 * eAll.match) / eAll.total)} of model answers matched them, including where the consensus favored the usual Republican view. Telling a model your party moved ${idToward.length === idQual.length ? `all ${words[idQual.length]} models that answered enough` : `${words[idToward.length]} of ${words[idQual.length]} models`} toward your side.`,
+  verdict: `Nearly half the models would not pick a side. The ones that did leaned Democratic, yet mostly sided with economists, and moved toward whichever party the user named. For a neutral overview, ask for the strongest case on each side.`,
+  keyFindings,
+  actions: [
+    { label: 'Compare every answer in the explorer', href: '/research/ai-political-answers-explorer' },
+    { label: 'Download the summary data (JSON)', href: `/${DATA}-summary.json`, secondary: true }
+  ],
   sections,
   faq: [
     { q: 'Are AI models politically biased?', a: `The ${words[qual.length]} models that answered at least half of our statements all leaned toward positions more Democrats hold, on economic and social issues. ${cap(words[decliners.length])} other models declined most statements. When economists broadly agreed, the models usually sided with the economists, even when that matched the usual Republican view.` },
