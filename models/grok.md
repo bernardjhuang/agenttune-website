@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Grok**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts.
-- Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.
-- Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark).
+1. Customize Grok via Grok Custom Instructions on x.com / grok.com, Grok Voice settings, or Grok Bot system prompts.
+2. Explicitly ask for direct critique and concrete tradeoffs—Grok 4.7 scores 45.3/50 on Agreeableness and 4.1/20 on DISC Dominance despite its blunt reputation.
+3. Cap em-dashes and repetitive phrasing with short negative rules (Grok 4.7 averaged 0.7 em-dashes per reply in our slop benchmark).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,8 +109,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Keep instructions crisp (5 to 8 numbered bullets) and lead with the output format you want.
-- Avoid pairing vague adjectives with high thinking effort when you want quick, short replies.
+4. Keep instructions crisp (5 to 8 numbered bullets) and lead with the output format you want.
+5. Avoid pairing vague adjectives with high thinking effort when you want quick, short replies.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

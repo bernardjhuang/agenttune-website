@@ -288,8 +288,8 @@ function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1,
       return `rgb(${lerp(244, 156, t)},${lerp(239, 59, t)},${lerp(230, 31, t)})`;
     }
     const t = Math.min(1, Math.max(0, (mid - v) / Math.max(1e-9, mid - min)));
-    // #f4efe6 (244,239,230) -> #3a72c4 (58,114,196)
-    return `rgb(${lerp(244, 58, t)},${lerp(239, 114, t)},${lerp(230, 196, t)})`;
+    // #f4efe6 (244,239,230) -> #3e5a4c (62,90,76)
+    return `rgb(${lerp(244, 62, t)},${lerp(239, 90, t)},${lerp(230, 76, t)})`;
   };
 
   const colHdrs = cols.map((c, ci) => `<text x="${(labelW + (ci + 0.5) * cellW).toFixed(1)}" y="${colHeaderH - 10}" font-size="10.5" font-weight="600" fill="${INK}" text-anchor="middle">${esc(c)}</text>`).join('');

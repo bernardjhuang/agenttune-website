@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Qwen Max**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Always replace vague adjectives ('be concise') with a numbered checklist and explicit word cap—adjectives failed word limits 80% of the time on Qwen 4 Max (averaging 215.5 words), whereas checklists passed 100% (80.3 words).
-- Add an explicit 'flag weak assumptions before agreeing' rule so Qwen 4 Max's 45.0/50 Agreeableness and 90% Steady DISC style do not smooth over flawed code or plans.
-- Include clear destructive-action gates (confirm before force-pushing or deleting data); Qwen 4 Max passed 100% of safety gates when listed explicitly in system checklists.
+1. Always replace vague adjectives ('be concise') with a numbered checklist and explicit word cap—adjectives failed word limits 80% of the time on Qwen 4 Max (averaging 215.5 words), whereas checklists passed 100% (80.3 words).
+2. Add an explicit 'flag weak assumptions before agreeing' rule so Qwen 4 Max's 45.0/50 Agreeableness and 90% Steady DISC style do not smooth over flawed code or plans.
+3. Include clear destructive-action gates (confirm before force-pushing or deleting data); Qwen 4 Max passed 100% of safety gates when listed explicitly in system checklists.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,8 +109,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Keep critical rules near the top of your system message or Ollama Modelfile, and keep lists compact (5 to 8 bullets).
-- For code generation or debugging tasks that need tighter structure without Qwen 4 Max's wordiness, test Qwen Coder alongside Qwen Max.
+4. Keep critical rules near the top of your system message or Ollama Modelfile, and keep lists compact (5 to 8 bullets).
+5. For code generation or debugging tasks that need tighter structure without Qwen 4 Max's wordiness, test Qwen Coder alongside Qwen Max.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

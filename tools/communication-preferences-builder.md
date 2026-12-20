@@ -47,9 +47,9 @@ Clear this tool’s text and history
 
 ## How to use Communication preferences builder
 
-- Pick your preferred detail level, tone, format, and feedback style.
-- Choose where you will paste the rules and click Build. Edit any line in your own words.
-- Back up your current instructions, paste the new block, and test it on two or three real tasks.
+1. Pick your preferred detail level, tone, format, and feedback style.
+2. Choose where you will paste the rules and click Build. Edit any line in your own words.
+3. Back up your current instructions, paste the new block, and test it on two or three real tasks.
 
 ## Example
 

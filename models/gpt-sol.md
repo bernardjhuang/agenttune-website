@@ -91,9 +91,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Sol**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.
-- In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.
-- Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%.
+1. Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.
+2. In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.
+3. Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -108,9 +108,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.
-- Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.
-- Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options.
+4. For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.
+5. Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.
+6. Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

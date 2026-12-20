@@ -34,13 +34,13 @@ One of our examples opens with “We’ll test the change”. That sounds decisi
 
 AgentTune wrote the examples above to illustrate the trade-offs. We have not measured these four starters inside Muse. The optional worksheet is a protocol you can run yourself. A quick check can start with just two versions and one question.
 
-- Use a test account you control. Save the starting file from **Assistant → Identity → Soul**. Keep your model, app, identity and memory settings fixed. Never reset your account for this test.
+1. Use a test account you control. Save the starting file from **Assistant → Identity → Soul**. Keep your model, app, identity and memory settings fixed. Never reset your account for this test.
 
-- Choose one task. The worksheet shuffles the starting version and four starters into five blocks. Restore the original file before each block. For a starter block, append only that starter. Save and reopen the file to verify it.
+2. Choose one task. The worksheet shuffles the starting version and four starters into five blocks. Restore the original file before each block. For a starter block, append only that starter. Save and reopen the file to verify it.
 
-- Ask the same four questions three times each, using fresh chats where supported. Each test checks a routine answer, the selected task, a false premise or a one-sentence override. Score against the displayed criterion. Record any apparent carryover from earlier conversations.
+3. Ask the same four questions three times each, using fresh chats where supported. Each test checks a routine answer, the selected task, a false premise or a one-sentence override. Score against the displayed criterion. Record any apparent carryover from earlier conversations.
 
-- Compare the same tasks across versions. If scores tie, look at which failures matter to you. A simple starting file may be enough. If you are finished, restore your original settings.
+4. Compare the same tasks across versions. If scores tie, look at which failures matter to you. A simple starting file may be enough. If you are finished, restore your original settings.
 
 ### Four test questions and scoring rules
 

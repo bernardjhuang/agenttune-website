@@ -1,10 +1,9 @@
-Source: https://agent-tune.com/library/
-Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Library · 68 templates
-
 # Pick a template and paste it into your app
 
-25 roles for a job and 43 reply styles for how answers should sound. Open one, copy it, and try it in a new chat.
+> Answer: 25 roles for a job and 43 reply styles for how answers should sound. Open one, copy it, and try it in a new chat.
+
+Source: https://agent-tune.com/library/
+Library · 68 templates
 
 [Start from a task](https://agent-tune.com/library/#find-task)
 [Browse all 68](https://agent-tune.com/library/#browse-templates)
@@ -67,11 +66,17 @@ Browse
 
 Search
 
-KindAllRoleReply stylePod
+Kind
 
-GroupAll groupsEngineeringInfra & DataProduct & OpsGrowth & RevenueResearch & GovMBTIEnneagramDISCAttachmentBig Five
+- **Options** (choose one): All | Role | Reply style | Pod (default: All)
 
-AppAny appChatGPTClaudeGeminiMuseClaude CodeCodexCursor
+Group
+
+- **Options** (choose one): All groups | Engineering | Infra & Data | Product & Ops | Growth & Revenue | Research & Gov | MBTI | Enneagram | DISC | Attachment | Big Five (default: All groups)
+
+App
+
+- **Options** (choose one): Any app | ChatGPT | Claude | Gemini | Muse | Claude Code | Codex | Cursor (default: Any app)
 
 Clear
 
@@ -587,11 +592,11 @@ Nothing matches. Clear a filter, or search for a job (“editor”), a type (“
 
 ### Try a template on a real question
 
-- Start with a single template. Keep the rules that matter for your task.
+1. Start with a single template. Keep the rules that matter for your task.
 
-- Ask a question you already know well. Check the facts and the style of the answer.
+2. Ask a question you already know well. Check the facts and the style of the answer.
 
-- Put everyday preferences in your app settings. Keep project-specific rules with the project.
+3. Put everyday preferences in your app settings. Keep project-specific rules with the project.
 
 [Build your own instructions](https://agent-tune.com/tools/custom-instructions-generator) · [Find where to paste them](https://agent-tune.com/guides/) · [Browse machine-readable formats](https://agent-tune.com/agents)
 

@@ -90,9 +90,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **DeepSeek Flash**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Wrap system rules in explicit XML tags (<role>, <constraints>, <output_format>) and keep instructions concrete so wide run-to-run variation does not drift your tone.
-- Include explicit word limits and answer-first formatting rules rather than style adjectives so fast replies stay crisp.
-- Add a brief inline style reminder on multi-turn sessions past 6 to 8 turns so formatting rules stay locked.
+1. Wrap system rules in explicit XML tags (<role>, <constraints>, <output_format>) and keep instructions concrete so wide run-to-run variation does not drift your tone.
+2. Include explicit word limits and answer-first formatting rules rather than style adjectives so fast replies stay crisp.
+3. Add a brief inline style reminder on multi-turn sessions past 6 to 8 turns so formatting rules stay locked.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -107,8 +107,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Test important prompts across 3 to 5 fresh runs because 48 of 50 Big Five patterns varied from run to run.
-- Prefer V4.1 Flash 1017 over V4 Flash 0423 to avoid the older release's 80.3% neutral fence-sitting.
+4. Test important prompts across 3 to 5 fresh runs because 48 of 50 Big Five patterns varied from run to run.
+5. Prefer V4.1 Flash 1017 over V4 Flash 0423 to avoid the older release's 80.3% neutral fence-sitting.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

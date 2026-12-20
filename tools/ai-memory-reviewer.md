@@ -47,9 +47,9 @@ Clear this tool’s text and history
 
 ## How to use AI memory export reviewer
 
-- Paste or import a text, Markdown, or JSON memory file (up to 500 entries).
-- Uncheck duplicate or outdated facts, edit wording inline, and click Redact common patterns to mask emails and keys.
-- Click Prepare selected entries, review the clean text, and copy or download it.
+1. Paste or import a text, Markdown, or JSON memory file (up to 500 entries).
+2. Uncheck duplicate or outdated facts, edit wording inline, and click Redact common patterns to mask emails and keys.
+3. Click Prepare selected entries, review the clean text, and copy or download it.
 
 ## Example
 

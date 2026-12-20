@@ -91,9 +91,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Sonnet**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.
-- Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.
-- Set an explicit word or bullet cap (for example, max 100 words unless asked for depth).
+1. Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1.
+2. Tell Sonnet 5.5 to correct bad assumptions plainly before giving supportive context.
+3. Set an explicit word or bullet cap (for example, max 100 words unless asked for depth).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -108,9 +108,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Explicitly ban filler praise, apology openers, and conversational throat-clearing.
-- Tell it to state real uncertainty once and stop, rather than hedging every paragraph.
-- Keep global preference lists short (5 to 8 crisp bullets) so every rule keeps its weight.
+4. Explicitly ban filler praise, apology openers, and conversational throat-clearing.
+5. Tell it to state real uncertainty once and stop, rather than hedging every paragraph.
+6. Keep global preference lists short (5 to 8 crisp bullets) so every rule keeps its weight.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

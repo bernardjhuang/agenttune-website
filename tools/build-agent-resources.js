@@ -309,13 +309,13 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 ## Ask → fetch
 - Tune ChatGPT, Claude, Gemini or Muse → [ChatGPT](/guides/chatgpt-personality-settings.md), [Claude](/guides/claude-personality.md), [Gemini](/guides/gemini-personality.md), [Muse](/guides/muse-personality.md); or MCP \`build_preferences\` (every field optional) then \`convert_instructions {destination}\`
 - Claude Code output style → MCP \`list_output_styles {query}\`, \`get_output_style {system, slug}\`; files in [/output-styles/index.json](/output-styles/index.json) (one blurb each); [guide](/guides/claude-code-personality.md)
-- A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json)
+- A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json); [pods page](/subagents/)
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
 - Cite a study with its data → MCP \`get_study {id | query}\`: headline numbers, IF/THEN rules, raw JSON/CSV URLs, APA line; or [briefs JSON](/research/data/november-2026-agent-research-briefs.json)
 - Compare models → MCP \`compare_models {models}\`, \`get_model_profile {model}\` (plain verdict, top rules); [profile index](/research/data/model-profiles/index.json); [models hub](/models/index.md)
 - Rules for a goal (directness, anti-sycophancy, coding...) → MCP \`recommend_rules {goal}\`
-- Quiz items and scoring → MCP \`get_test_spec {test}\`; [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
+- Quiz items and scoring → MCP \`get_test_spec {test}\`; [quiz catalogue JSON](/tests/index.json) (items, scoring, result → template map; one file per quiz at /tests/{slug}.json); [tests hub](/tests/index.md); scorers under [/resources/scoring/](/resources/scoring/model-baselines.json)
 - Lint or convert instructions → MCP \`check_instructions\`, \`convert_instructions\`; [tools hub](/tools/index.md)
 - Anything else → MCP \`find {intent}\` (top 5 of any kind), \`list_resources {query, kind, limit, offset}\`, \`get_resource {id, section:"summary"|"data"|"full"}\`, or [catalog](/resources/catalog.json) (summary per row)
 - Install safely → [protocol](/resources/install-protocol.md); [all guides](/guides/index.md)

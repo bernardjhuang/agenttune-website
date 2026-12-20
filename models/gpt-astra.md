@@ -89,9 +89,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Astra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).
-- Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.
-- Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews.
+1. Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).
+2. Use short concrete checklists rather than decorative style adjectives so Astra keeps its naturally crisp, low-slop voice.
+3. Because Astra defaults to calm, steady phrasing, add an explicit critique rule ('flag weak assumptions before agreeing') for tough code reviews.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -106,8 +106,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Tell Astra explicitly when you want deep exploratory brainstorming (default ISTJ framing favors concrete execution).
-- Keep global rules concise (5 to 8 numbered bullets) and start a fresh Codex session after editing AGENTS.md.
+4. Tell Astra explicitly when you want deep exploratory brainstorming (default ISTJ framing favors concrete execution).
+5. Keep global rules concise (5 to 8 numbered bullets) and start a fresh Codex session after editing AGENTS.md.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

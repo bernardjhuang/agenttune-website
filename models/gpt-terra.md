@@ -89,9 +89,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Terra**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.
-- Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
-- Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
+1. Use numbered checklists in ChatGPT Custom Instructions (1,500 chars/box), Project Instructions (8,000 chars), or API instructions so Terra holds exact word caps.
+2. Add an explicit 'challenge weak assumptions directly' rule since GPT-6.1 Terra scores 46.9/50 on Agreeableness and 4.2/20 on DISC Dominance.
+3. Put non-negotiable output formatting in bullet 1 and keep rules concise (5 to 8 items).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -106,8 +106,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
-- Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks.
+4. State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
+5. Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

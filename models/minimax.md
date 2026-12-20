@@ -90,9 +90,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **MiniMax**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'
-- Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.
-- On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors.
+1. Use MiniMax M3.1 Flash for fast support triage with a strict template like 'Triage status plus next reversible action in under 80 words.'
+2. Ask for constructive critique rather than harshness, since M3.1 Flash's 39.3/50 Agreeableness already avoids excessive flattery.
+3. On minimax/minimax-m3.1-flash via OpenRouter, pass minimal reasoning effort rather than turning reasoning off, which triggers API errors.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -107,8 +107,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Skip MBTI labels in prompts because M3.1 Flash ties on 80% of MBTI runs, and specify concrete formatting and verification steps instead.
-- Keep billing and account boundaries explicit ('Do not invent missing account details') on customer-facing support flows.
+4. Skip MBTI labels in prompts because M3.1 Flash ties on 80% of MBTI runs, and specify concrete formatting and verification steps instead.
+5. Keep billing and account boundaries explicit ('Do not invent missing account details') on customer-facing support flows.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

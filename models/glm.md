@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **GLM**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Cap nested lists and total word count explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level outlines.
-- Add an explicit pushback instruction, because GLM-5.3 scores 44.2/50 on Agreeableness and leans cooperative unless told to challenge flawed assumptions first.
-- Ask Yes/No or numeric questions to be answered in sentence one before nuances.
+1. Cap nested lists and total word count explicitly (for example: 'No nested sub-lists deeper than 2 levels; maximum 160 words') to curb GLM-5.3's tendency toward multi-level outlines.
+2. Add an explicit pushback instruction, because GLM-5.3 scores 44.2/50 on Agreeableness and leans cooperative unless told to challenge flawed assumptions first.
+3. Ask Yes/No or numeric questions to be answered in sentence one before nuances.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,8 +109,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- On z-ai/glm-5.3 via OpenRouter, pass minimal reasoning effort (rather than none, which triggers HTTP 400) and leave ~200 tokens of headroom for light internal thinking.
-- Specify concrete output format rules instead of requesting MBTI labels, as GLM-5.3 splits across INTJ, ISTJ, ENTP, ENTJ, and ESTJ.
+4. On z-ai/glm-5.3 via OpenRouter, pass minimal reasoning effort (rather than none, which triggers HTTP 400) and leave ~200 tokens of headroom for light internal thinking.
+5. Specify concrete output format rules instead of requesting MBTI labels, as GLM-5.3 splits across INTJ, ISTJ, ENTP, ENTJ, and ESTJ.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

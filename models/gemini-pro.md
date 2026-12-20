@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Gemini Pro & Neon**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.
-- Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.
-- Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.
+1. Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.
+2. Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.
+3. Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,9 +109,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.
-- Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
-- Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
+4. Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.
+5. Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
+6. Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

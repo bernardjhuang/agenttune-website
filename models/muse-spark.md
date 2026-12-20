@@ -91,9 +91,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Muse Spark**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.
-- Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.
-- Write formatting and pushback rules as numbered constraints instead of loose personality adjectives.
+1. Never judge a prompt edit on Muse Spark Open from 1 run—test across 3 to 5 fresh chats because its run-to-run answers vary widely.
+2. Put core persona and truth rules inside Soul.md or top system instructions rather than relying on multi-turn chat momentum.
+3. Write formatting and pushback rules as numbered constraints instead of loose personality adjectives.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -108,9 +108,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Add explicit negative bans against sycophantic closing praise and filler openings.
-- Keep separate tuning presets for Muse Spark Open (more reactive, lower Conscientiousness) versus proprietary Muse Spark 1.3.
-- Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints.
+4. Add explicit negative bans against sycophantic closing praise and filler openings.
+5. Keep separate tuning presets for Muse Spark Open (more reactive, lower Conscientiousness) versus proprietary Muse Spark 1.3.
+6. Re-test edge prompts whenever switching between proprietary and open-weight Muse checkpoints.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

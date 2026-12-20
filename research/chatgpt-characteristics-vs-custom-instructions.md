@@ -57,11 +57,11 @@ Where did the answer appear? The same judge gave its highest rating for an immed
 
 ## Run a controlled comparison in your app
 
-- Choose one request, such as “Decline dinner on Friday because I’m working. Thank Mira for inviting me. Leave the next date open.” Record the date. Keep the model, base personality and memory settings fixed.
-- Use a fresh chat each time. Start with both tone controls at Default and no added test rule. Keep unrelated preferences unchanged.
-- Try four changes separately. Lower warmth, lower enthusiasm, use only a written rule, then combine all three. For the invitation, try “When declining plans, thank the person and give my reason. Leave new plans open unless I suggest a date.” Return to your starting settings between changes. Run three rounds, varying the order each time.
-- Compare the 15 replies for factual errors, extra promises and tone. A quieter reply that changes a commitment fails the task.
-- Restore your original settings. Keep only the smallest change that consistently helped.
+1. Choose one request, such as “Decline dinner on Friday because I’m working. Thank Mira for inviting me. Leave the next date open.” Record the date. Keep the model, base personality and memory settings fixed.
+2. Use a fresh chat each time. Start with both tone controls at Default and no added test rule. Keep unrelated preferences unchanged.
+3. Try four changes separately. Lower warmth, lower enthusiasm, use only a written rule, then combine all three. For the invitation, try “When declining plans, thank the person and give my reason. Leave new plans open unless I suggest a date.” Return to your starting settings between changes. Run three rounds, varying the order each time.
+4. Compare the 15 replies for factual errors, extra promises and tone. A quieter reply that changes a commitment fails the task.
+5. Restore your original settings. Keep only the smallest change that consistently helped.
 
 ### Two more requests and the rules to test
 

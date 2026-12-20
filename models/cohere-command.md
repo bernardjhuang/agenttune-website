@@ -89,9 +89,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Cohere Command**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.
-- Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.
-- When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision.
+1. Do not treat Command A's flat 30.0 Big Five or 3.00 HEXACO scores as a 'balanced personality'—they come from picking the neutral midpoint on every item.
+2. Include an explicit JSON schema example or strict output wrapper on Command A+, which emitted unquoted object keys in over 130 test calls.
+3. When forcing choices or classifications on Command A or Command R+, disallow 'neutral', 'neither', or 'uncertain' options explicitly if you need a firm decision.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -105,8 +105,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.
-- State positive rules directly on Command R+ 08-2024 instead of relying on negative exclusions, since it contradicted opposite-worded pairs 16.0% of the time.
+4. Keep instructions crisp and task-grounded ('Pick Option A or B and give one reason') rather than asking about style or personality adjectives.
+5. State positive rules directly on Command R+ 08-2024 instead of relying on negative exclusions, since it contradicted opposite-worded pairs 16.0% of the time.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

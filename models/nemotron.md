@@ -91,9 +91,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Nemotron**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.
-- For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.
-- Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run.
+1. Do not rely on personality adjectives or MBTI labels on Nemotron 3.5 Super VL or 3.5 Lightning—76% to 80% tie rates make those cues unstable.
+2. For classification or scoring tasks on Nemotron 3.5 Super VL, explicitly ban 'neutral' or 'uncertain' middle choices so it does not default to the midpoint.
+3. Evaluate prompts across 3 to 5 fresh runs because Nemotron 3.5 Super VL varies widely from run to run.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -108,8 +108,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- On Nemotron 3 Ultra 550B, add a brief pushback rule and word ceiling—its higher Agreeableness (43.6/50) and Conscientiousness (43.6/50) favor polite, thorough checklists.
-- Leave reasoning off on standard extraction and classification calls; all four Nemotron models ran cleanly with ~1,382–1,413 output tokens and zero thinking-token bloat.
+4. On Nemotron 3 Ultra 550B, add a brief pushback rule and word ceiling—its higher Agreeableness (43.6/50) and Conscientiousness (43.6/50) favor polite, thorough checklists.
+5. Leave reasoning off on standard extraction and classification calls; all four Nemotron models ran cleanly with ~1,382–1,413 output tokens and zero thinking-token bloat.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

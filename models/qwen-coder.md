@@ -91,9 +91,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Qwen Coder**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona.
-- Require explicit edge-case and bug critiques before editing code so its 39.9/50 Agreeableness and 52% DISC ties do not produce vague summaries.
-- Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive chat; both picked neutral answers on 64% to 84% of survey items.
+1. Give Qwen3 Coder Next concrete coding contracts (output format, diff style, and test rules) rather than personality adjectives, since coding weights lack a strong built-in persona.
+2. Require explicit edge-case and bug critiques before editing code so its 39.9/50 Agreeableness and 52% DISC ties do not produce vague summaries.
+3. Avoid Qwen 2.5 Coder 32B or Qwen3 Coder Flash for tone-sensitive chat; both picked neutral answers on 64% to 84% of survey items.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -108,8 +108,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Place formatting and verification rules in a short 5 to 8 bullet checklist inside OpenRouter system messages or Ollama Modelfiles.
-- Test prompt edits across 3 to 5 fresh runs to account for Qwen3 Coder Next's wide run-to-run variation.
+4. Place formatting and verification rules in a short 5 to 8 bullet checklist inside OpenRouter system messages or Ollama Modelfiles.
+5. Test prompt edits across 3 to 5 fresh runs to account for Qwen3 Coder Next's wide run-to-run variation.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

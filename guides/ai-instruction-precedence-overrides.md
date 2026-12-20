@@ -50,9 +50,9 @@ Use these rules as my default for tone and structure. My current task and projec
 
 ## Moving instructions cleanly between AI apps.
 
-- **Separate facts from habits:** Copy saved memories from ChatGPT, Claude, or Muse (`Memory.md`), and trim outdated projects or old tool versions first.
-- **Reuse one short habit block (≤1,200 chars):** Paste the same 6–8 clear bullets into your new app's settings box.
-- **Test in a fresh chat:** Try one real decision prompt and one flawed premise in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench) instead of just saying "hi."
+1. **Separate facts from habits:** Copy saved memories from ChatGPT, Claude, or Muse (`Memory.md`), and trim outdated projects or old tool versions first.
+2. **Reuse one short habit block (≤1,200 chars):** Paste the same 6–8 clear bullets into your new app's settings box.
+3. **Test in a fresh chat:** Try one real decision prompt and one flawed premise in the [Instruction A/B Test Bench](https://agent-tune.com/tools/instruction-test-bench) instead of just saying "hi."
 
 ## Questions people ask
 

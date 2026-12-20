@@ -33,9 +33,9 @@ Next step
 
 Even with good custom instructions, how you ask the question can bias a model toward agreeing with you:
 
-- **Hide your authorship:** Instead of “Here is my design, does it look good?” ask “A colleague proposed this design. What are the three biggest failure modes?”
-- **Present options neutrally:** Show Option A and Option B without revealing your favorite, and ask which one breaks first under realistic budget or load limits.
-- **Request a pre-mortem table:** Have the AI list every key assumption in your plan and what breaks if that assumption is off by 2×.
+1. **Hide your authorship:** Instead of “Here is my design, does it look good?” ask “A colleague proposed this design. What are the three biggest failure modes?”
+2. **Present options neutrally:** Show Option A and Option B without revealing your favorite, and ask which one breaks first under realistic budget or load limits.
+3. **Request a pre-mortem table:** Have the AI list every key assumption in your plan and what breaks if that assumption is off by 2×.
 
 ## Interactive Pushback Style Matcher (and the "always disagree" trap).
 

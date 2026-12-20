@@ -40,8 +40,8 @@ Full JSON and Markdown endpoints are listed on [/agents](https://agent-tune.com/
 
 Two simple safeguards stop agents from overwriting your existing project rules:
 
-- **Ask before writing:** The agent must show you the target file and diff before editing anything.
-- **Bounded HTML markers:** Rules go inside `<!-- agenttune:preferences:start -->` and `<!-- agenttune:preferences:end -->` markers (matching our [Instruction Converter](https://agent-tune.com/tools/instruction-converter)), leaving build and test instructions untouched.
+1. **Ask before writing:** The agent must show you the target file and diff before editing anything.
+2. **Bounded HTML markers:** Rules go inside `<!-- agenttune:preferences:start -->` and `<!-- agenttune:preferences:end -->` markers (matching our [Instruction Converter](https://agent-tune.com/tools/instruction-converter)), leaving build and test instructions untouched.
 
 ```markdown
 <!-- agenttune:preferences:start -->

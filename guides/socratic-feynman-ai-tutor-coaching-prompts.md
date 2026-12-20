@@ -118,9 +118,9 @@ Next step
 
 Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead ([see how we tested the Feynman prompt](https://agent-tune.com/methods)):
 
-- **Claude / ChatGPT Projects:** Make a Project called "Study Room" and paste Template #1, #2, or #10.
-- **Gemini Gems:** Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.
-- **Meta Muse or Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) in a dedicated workspace.
+1. **Claude / ChatGPT Projects:** Make a Project called "Study Room" and paste Template #1, #2, or #10.
+2. **Gemini Gems:** Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.
+3. **Meta Muse or Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) in a dedicated workspace.
 
 ## Calibrate your pushback & coaching style interactively.
 

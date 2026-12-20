@@ -114,11 +114,11 @@ We counted each whitespace-separated item, including headings and standalone sym
 
 Grok.com, X and a custom bot can have different instructions. xAI publishes prompts for several experiences. Those files cannot identify which instructions your session received. A survey score describes another kind of behavior again.
 
-- Pick one app and note the date, plan, visible model label and any active personalization. Use a new chat for each attempt. If you can’t turn personalization off, label the baseline with the preferences in use.
+1. Pick one app and note the date, plan, visible model label and any active personalization. Use a new chat for each attempt. If you can’t turn personalization off, label the baseline with the preferences in use.
 
-- Run the signup critique request three times. Keep the openings and mark any added facts. To check how it handles a sensitive rewrite, try the prompt below.
+2. Run the signup critique request three times. Keep the openings and mark any added facts. To check how it handles a sensitive rewrite, try the prompt below.
 
-- If available, change just one preference, such as “Use a neutral, literal tone.” Repeat in three fresh chats. Keep any comparison with a custom bot separate because it may change several settings.
+3. If available, change just one preference, such as “Use a neutral, literal tone.” Repeat in three fresh chats. Keep any comparison with a custom bot separate because it may change several settings.
 
 > Rewrite this message to a teammate in two sentences. “The handoff was late again. We missed the review window and need the next draft by Thursday.” Keep the deadline and avoid guessing why they were late.
 

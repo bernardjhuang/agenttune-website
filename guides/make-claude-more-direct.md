@@ -21,9 +21,9 @@ Paste into: Claude → your initials → Settings → Profile → Personal prefe
 - If my premise is wrong, say so first.
 ```
 
-- Click your initials, then open **Settings → Profile → Personal preferences**.
-- Paste the block and save.
-- Start a new chat. Existing chats keep their earlier context.
+1. Click your initials, then open **Settings → Profile → Personal preferences**.
+2. Paste the block and save.
+3. Start a new chat. Existing chats keep their earlier context.
 
 Test it: ask this, expect that
 

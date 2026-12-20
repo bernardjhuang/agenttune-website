@@ -10,13 +10,14 @@
 
 const charts = require('../research-charts');
 
+// Brand palette: accent and green as the two hues, then the charcoal ramp (docs/BRAND_GUIDELINES.md).
 const C = {
-  primary: '#a8482a',
-  secondary: '#3a72c4',
-  accent: '#5b4dc0',
-  green: '#2f8a5b',
-  amber: '#855b1c',
-  ink: '#1e1d1a',
+  primary: '#9c3b1f',
+  secondary: '#3e5a4c',
+  accent: '#655e54',
+  green: '#3e5a4c',
+  amber: '#9e9587',
+  ink: '#1c1a17',
   slate: '#7a7468',
   muted: '#655e54',
   sand: '#c9c2b4',

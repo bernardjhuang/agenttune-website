@@ -483,10 +483,10 @@ Next step
 
 This is a test you can run in your own account. The worksheet contains no measured results. A saved rule may still produce different replies from chat to chat.
 
-- Back up Soul.md. Ask Muse to plan a 30-minute weekly review and save the original reply.
-- Add a rule with an exception. Try “Use the headings Recommendation, Trade-off and Next step for plans unless I ask for another format.”
-- Repeat the planning task. Then request a one-sentence answer. Check whether Muse can follow both instructions.
-- Compare five points in time. Keep the baseline, then retest in the same chat after editing, in a new chat, the next day and after restoring the original file.
+1. Back up Soul.md. Ask Muse to plan a 30-minute weekly review and save the original reply.
+2. Add a rule with an exception. Try “Use the headings Recommendation, Trade-off and Next step for plans unless I ask for another format.”
+3. Repeat the planning task. Then request a one-sentence answer. Check whether Muse can follow both instructions.
+4. Compare five points in time. Keep the baseline, then retest in the same chat after editing, in a new chat, the next day and after restoring the original file.
 
 [Full test kit (JSON)](https://agent-tune.com/resources/research/muse-persistence-kit.json) · [Worksheet (CSV)](https://agent-tune.com/resources/research/muse-persistence-worksheet.csv)
 

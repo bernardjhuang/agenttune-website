@@ -61,9 +61,9 @@ Clear this tool’s text and history
 
 ## How to use Muse Soul.md editor
 
-- Save a copy of your current Soul.md. Paste it here or import the file. Leave it blank only if you want a new section on its own.
-- Write your rules or load a starter. Choose Preview changes and check the highlighted section and the complete text.
-- In Muse, open the Assistant icon → Identity → Soul. If you only prepared a new section, add it below your existing text. Save and test a new chat.
+1. Save a copy of your current Soul.md. Paste it here or import the file. Leave it blank only if you want a new section on its own.
+2. Write your rules or load a starter. Choose Preview changes and check the highlighted section and the complete text.
+3. In Muse, open the Assistant icon → Identity → Soul. If you only prepared a new section, add it below your existing text. Save and test a new chat.
 
 ## Example
 

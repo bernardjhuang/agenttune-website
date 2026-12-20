@@ -88,9 +88,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Muse Wonder**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.
-- Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.
-- Explicitly ban flattery openers and closing reassurance phrases with short negative rules.
+1. Set an explicit blunt-review rule in Soul.md or system instructions so near-ceiling Agreeableness (49.5/50) does not soften technical pushback.
+2. Require a one-sentence pass/fail verdict or recommendation before listing strengths or caveats.
+3. Explicitly ban flattery openers and closing reassurance phrases with short negative rules.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -105,9 +105,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Test prompt changes across 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts.
-- Keep relationship or emotional-tone instructions concrete and brief.
-- Limit top-level rules to 5 to 8 numbered bullets so priorities hold over long conversations.
+4. Test prompt changes across 2 to 3 fresh runs because moderate run-to-run variation still allows phrasing shifts.
+5. Keep relationship or emotional-tone instructions concrete and brief.
+6. Limit top-level rules to 5 to 8 numbered bullets so priorities hold over long conversations.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

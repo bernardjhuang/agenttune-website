@@ -90,9 +90,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Fable**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.
-- Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.
-- For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.
+1. Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.
+2. Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.
+3. For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -107,9 +107,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.
-- Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.
-- Put account-wide rules in Claude Personal Preferences or Project Instructions, keeping lists to 5 to 8 bullets.
+4. Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.
+5. Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.
+6. Put account-wide rules in Claude Personal Preferences or Project Instructions, keeping lists to 5 to 8 bullets.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

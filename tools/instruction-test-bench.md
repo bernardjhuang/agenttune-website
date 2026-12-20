@@ -110,9 +110,9 @@ Clear this tool’s text and history
 
 ## How to use Compare real replies: a blind test of archived answers
 
-- Choose a task, model and instruction. Both answers come from the same model and task.
-- Pick a reply or call it a tie. Review the original prompt, scores and the other 19 comparisons.
-- To test your own rules, run the same task in two fresh chats, once with and once without the rules. Paste the replies into the manual comparison.
+1. Choose a task, model and instruction. Both answers come from the same model and task.
+2. Pick a reply or call it a tie. Review the original prompt, scores and the other 19 comparisons.
+3. To test your own rules, run the same task in two fresh chats, once with and once without the rules. Paste the replies into the manual comparison.
 
 ## Example
 

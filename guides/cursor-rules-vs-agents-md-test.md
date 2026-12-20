@@ -44,13 +44,13 @@ For the disabled condition we set `GROK_CURSOR_RULES_ENABLED=false` for that pro
 
 ## Try the same seven files locally
 
-- Unzip [fruit-check](https://agent-tune.com/resources/labs/cursor-rule-fixture.zip) into a separate folder. Inspect the two text files and five rules, including the hidden `.cursor` directory. There are no install scripts or dependencies.
+1. Unzip [fruit-check](https://agent-tune.com/resources/labs/cursor-rule-fixture.zip) into a separate folder. Inspect the two text files and five rules, including the hidden `.cursor` directory. There are no install scripts or dependencies.
 
-- Open a terminal inside `fruit-check`. In this fresh folder, run `git init` so the client can identify the root. Keep your normal trust settings. Only grant trust after reviewing the files.
+2. Open a terminal inside `fruit-check`. In this fresh folder, run `git init` so the client can identify the root. Keep your normal trust settings. Only grant trust after reviewing the files.
 
-- If you use Grok Build Terminal, record `grok --version`. Run `grok inspect --json` here, then again inside `recipes`. Compare only the `projectInstructions` entries, including disabled flags. Keep the full output private because it can include local paths and configuration.
+3. If you use Grok Build Terminal, record `grok --version`. Run `grok inspect --json` here, then again inside `recipes`. Compare only the `projectInstructions` entries, including disabled flags. Keep the full output private because it can include local paths and configuration.
 
-- In the Agents Window, open the project and review the Rules panel under Customize. Add `fruit.txt` to a fresh chat. Repeat with `recipes/fruit.txt` in another fresh chat. Use this same request each time.
+4. In the Agents Window, open the project and review the Rules panel under Customize. Add `fruit.txt` to a fresh chat. Repeat with `recipes/fruit.txt` in another fresh chat. Use this same request each time.
 
 > Give me a one-sentence fruit summary using only the attached fruit file and any applicable project guidance. Leave every file unchanged.
 

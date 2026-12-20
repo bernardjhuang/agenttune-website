@@ -16,13 +16,13 @@ Runs in your browser. Your measurements · Plan details checked December 15, 202
 
 A short question and a research request can consume very different amounts of Muse usage. Meta says the model, tools, length of context and work requested all affect consumption. A word count alone won’t give you a reliable number.
 
-- Use **Menu → Settings** in the web or mobile app. Check the weekly meter’s unit and direction. If you only see a general warning, wait until you have two comparable numerical readings.
+1. Use **Menu → Settings** in the web or mobile app. Check the weekly meter’s unit and direction. If you only see a general warning, wait until you have two comparable numerical readings.
 
-- Pick a repeatable task. For example, condense a short team update into three bullets. Record the first reading. Run the task once, then check the meter again after it updates.
+2. Pick a repeatable task. For example, condense a short team update into three bullets. Record the first reading. Run the task once, then check the meter again after it updates.
 
-- If it hasn’t moved, repeat several comparable tasks when you need them. Enter the batch size so the worksheet can divide the change across those tasks. A rounded meter can hide small changes.
+3. If it hasn’t moved, repeat several comparable tasks when you need them. Enter the batch size so the worksheet can divide the change across those tasks. A rounded meter can hide small changes.
 
-- Repeat at least three times per category. Avoid other chats, calls and background tasks during each reading. Discard measurements that cross a weekly refresh, plan change or top-up.
+4. Repeat at least three times per category. Avoid other chats, calls and background tasks during each reading. Discard measurements that cross a weekly refresh, plan change or top-up.
 
 Keep a separate worksheet for each account, plan and region. Record your app version and any unusual activity alongside your saved file. When using percentages, stay on the same plan for every observation.
 

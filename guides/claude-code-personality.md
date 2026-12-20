@@ -29,10 +29,10 @@ These rules change how you talk, not how you engineer:
 - Skip openers, prompt recaps, and closing offers.
 ```
 
-- Create **~/.claude/output-styles/straight-answers.md** and paste the block, front matter included. Keep `keep-coding-instructions: true` so coding behavior stays on.
-- Restart Claude Code.
-- Activate the style with **/output-style** or **/config**.
-- Keep build and test commands in **./CLAUDE.md**, not in the style.
+1. Create **~/.claude/output-styles/straight-answers.md** and paste the block, front matter included. Keep `keep-coding-instructions: true` so coding behavior stays on.
+2. Restart Claude Code.
+3. Activate the style with **/output-style** or **/config**.
+4. Keep build and test commands in **./CLAUDE.md**, not in the style.
 
 Test it: ask this, expect that
 
@@ -56,8 +56,8 @@ tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\
   (set -C; cat "$tuning_dir/style.md" > ~/.claude/output-styles/agenttune-mbti-intj.md)
 ```
 
-- Restart Claude Code (styles load at startup).
-- Run `/output-style` and pick **AgentTune INTJ** (or choose it under `/config`).
+1. Restart Claude Code (styles load at startup).
+2. Run `/output-style` and pick **AgentTune INTJ** (or choose it under `/config`).
 
 All 43 MIT-licensed downloads are [below](https://agent-tune.com/guides/claude-code-personality#43-style-pack) and include `keep-coding-instructions: true`.
 

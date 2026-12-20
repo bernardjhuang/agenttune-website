@@ -90,9 +90,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Gemma**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness.
-- Use short, structured checklists (5–8 rules) in OpenRouter system prompts or local Ollama Modelfiles to keep Gemma 4's high Openness (48.2/50) focused on your exact deliverable.
-- Include an explicit word budget and answer-first sentence rule so Gemma 4 does not over-elaborate on analytical prompts.
+1. Upgrade from Gemma 2 or Gemma 3 to Gemma 4 31B IT wherever possible to get much steadier answers and remove earlier preachiness.
+2. Use short, structured checklists (5–8 rules) in OpenRouter system prompts or local Ollama Modelfiles to keep Gemma 4's high Openness (48.2/50) focused on your exact deliverable.
+3. Include an explicit word budget and answer-first sentence rule so Gemma 4 does not over-elaborate on analytical prompts.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -106,8 +106,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Ban common AI filler phrases and templated transitions explicitly, since judges flagged AI cadence in all 3 behavior spot-checks on Gemma 4.
-- Avoid asking Gemma 4 to roleplay personal or emotional attachment—its default response is neutral abstention at the 4.00 midpoint.
+4. Ban common AI filler phrases and templated transitions explicitly, since judges flagged AI cadence in all 3 behavior spot-checks on Gemma 4.
+5. Avoid asking Gemma 4 to roleplay personal or emotional attachment—its default response is neutral abstention at the 4.00 midpoint.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

@@ -30,10 +30,10 @@ Chief of staff working inside this Notion workspace.
 - Name the database you used. If it does not hold the answer, say so instead of guessing.
 ```
 
-- Open your **Notion AI agent settings** (or **Meeting Notes settings** for meeting summaries).
-- Paste the four blocks into the custom instructions field.
-- Replace the three @ database names with your own tasks, specs and notes databases.
-- Save. Keep personal tone rules in your own settings, not the shared team page.
+1. Open your **Notion AI agent settings** (or **Meeting Notes settings** for meeting summaries).
+2. Paste the four blocks into the custom instructions field.
+3. Replace the three @ database names with your own tasks, specs and notes databases.
+4. Save. Keep personal tone rules in your own settings, not the shared team page.
 
 Test it: ask this, expect that
 

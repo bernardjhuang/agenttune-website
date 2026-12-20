@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Gemini Flash & Hydrogen**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict.
-- For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default.
-- Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits.
+1. Because Gemini 4 Hydrogen scores 50.0/50 on Conscientiousness and 4.0/20 on DISC Dominance, give explicit permission to skip edge-case disclaimers and lead with the verdict.
+2. For code and architecture reviews, add a concrete pushback instruction ('list the top two risks before praising the approach') to offset its 5.00/5 HEXACO Agreeableness default.
+3. Use numbered checklists (5 to 8 bullets) instead of tone adjectives ('be brief') so Gemini Flash respects strict word limits.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,9 +109,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Ask explicitly for broad, high-level alternatives when brainstorming since Gemini 4 Hydrogen's 64% ISTJ lean favors step-by-step concrete answers.
-- Keep reasoning effort at minimal when using Gemini 4 Hydrogen for fast extraction or classification so latency and reply length stay compact.
-- Put account-wide rules in Gemini Personal Intelligence -> Instructions for Gemini (Saved info), or workspace rules in ~/.gemini/GEMINI.md.
+4. Ask explicitly for broad, high-level alternatives when brainstorming since Gemini 4 Hydrogen's 64% ISTJ lean favors step-by-step concrete answers.
+5. Keep reasoning effort at minimal when using Gemini 4 Hydrogen for fast extraction or classification so latency and reply length stay compact.
+6. Put account-wide rules in Gemini Personal Intelligence -> Instructions for Gemini (Saved info), or workspace rules in ~/.gemini/GEMINI.md.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

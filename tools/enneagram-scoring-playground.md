@@ -58,9 +58,9 @@ Clear this tool’s text and history
 
 ## How to use Enneagram scoring playground
 
-- Set the 36 demo sliders, import a 36-integer JSON array, or click Load all-neutral test fixture.
-- Inspect the nine type totals (4 to 20) and see how tied top scores are preserved without forcing a winner.
-- Copy the JSON output or download the MIT-licensed JavaScript scorer and React TypeScript starter below.
+1. Set the 36 demo sliders, import a 36-integer JSON array, or click Load all-neutral test fixture.
+2. Inspect the nine type totals (4 to 20) and see how tied top scores are preserved without forcing a winner.
+3. Copy the JSON output or download the MIT-licensed JavaScript scorer and React TypeScript starter below.
 
 ## Example
 

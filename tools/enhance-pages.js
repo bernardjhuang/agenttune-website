@@ -300,6 +300,7 @@ text=text.replace(/<svg\b[^>]*class="[^"]*\bresearch-chart\b[^"]*"[^>]*>[\s\S]*?
     return '['+label+']('+new URL(decodeEntities(href),url).href+')';
   })
   .replace(/<\/span>\s*(?=<span\b)/gi,'</span> · ')
+  .replace(/<ol\b([^>]*)>([\s\S]*?)<\/ol>/gi,(_,attrs,inner)=>{let n=Number((/\bstart="(\d+)"/.exec(attrs)||[])[1]||1)-1;return '\n'+inner.replace(/<li\b[^>]*>/gi,()=>'\n'+(++n)+'. ')+'\n\n';})
   .replace(/<li[^>]*>/g,'\n- ')
   .replace(/<\/(?:p|section|div|ul|ol|summary|figure|figcaption|header|aside|article|details|nav|button|label)>/g,'\n\n')
   .replace(/<br\s*\/?>/g,'\n')

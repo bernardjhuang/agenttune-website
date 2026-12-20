@@ -9,9 +9,9 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## Check one saved fact and undo the edit
 
-- In **Identity → Memory**, find one fact you can verify, such as the weekday of a recurring project review. Keep a private copy of the original line.
-- Correct only that line and save. For example, change Tuesday to Thursday if the review moved.
-- Reopen `Memory.md` and check the saved day. To see what Muse uses in a reply, ask without supplying the answer.
+1. In **Identity → Memory**, find one fact you can verify, such as the weekday of a recurring project review. Keep a private copy of the original line.
+2. Correct only that line and save. For example, change Tuesday to Thursday if the review moved.
+3. Reopen `Memory.md` and check the saved day. To see what Muse uses in a reply, ask without supplying the answer.
 
 ```markdown
 Which day is my weekly project review? If the day is missing or unclear, say so.

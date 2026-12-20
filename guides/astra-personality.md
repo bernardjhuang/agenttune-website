@@ -51,9 +51,9 @@ Codex reads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested 
 
 ## Writing rules GPT-6 Astra follows cleanly.
 
-- **Prune old lines:** Astra follows `AGENTS.md` literally—stale rules older models ignored will fire every turn.
-- **Avoid all-caps stop rules:** Loud "ALWAYS ASK FIRST" lines make Astra pause too often. Ask it to check in once there is a concrete diff or plan to review.
-- **Ask for plain prose if you want it:** Astra defaults to nested lists and tables unless told otherwise.
+1. **Prune old lines:** Astra follows `AGENTS.md` literally—stale rules older models ignored will fire every turn.
+2. **Avoid all-caps stop rules:** Loud "ALWAYS ASK FIRST" lines make Astra pause too often. Ask it to check in once there is a concrete diff or plan to review.
+3. **Ask for plain prose if you want it:** Astra defaults to nested lists and tables unless told otherwise.
 
 ## How GPT-6 Astra tests by default (Sept & Nov 2026).
 

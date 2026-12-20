@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Kimi**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Add an explicit pushback rule so Kimi K3.1 Pro challenges flawed assumptions instead of defaulting to politeness.
-- On Kimi K2.7 Code via OpenRouter, set reasoning effort to minimal and raise max_tokens above 5,500 so internal thinking does not truncate JSON.
-- Leave reasoning off or minimal on Kimi K3 and K3.1 Pro for concise structured outputs (~1,190 tokens) with zero retries.
+1. Add an explicit pushback rule so Kimi K3.1 Pro challenges flawed assumptions instead of defaulting to politeness.
+2. On Kimi K2.7 Code via OpenRouter, set reasoning effort to minimal and raise max_tokens above 5,500 so internal thinking does not truncate JSON.
+3. Leave reasoning off or minimal on Kimi K3 and K3.1 Pro for concise structured outputs (~1,190 tokens) with zero retries.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,8 +109,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Lean into K3.1 Pro's analytical style by asking for step-by-step code checks and diff-only summaries.
-- Specify exact formatting rules like 'read target files before proposing edits' rather than vague personality labels.
+4. Lean into K3.1 Pro's analytical style by asking for step-by-step code checks and diff-only summaries.
+5. Specify exact formatting rules like 'read target files before proposing edits' rather than vague personality labels.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

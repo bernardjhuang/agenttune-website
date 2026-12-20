@@ -23,11 +23,11 @@ In Muse, open the Assistant icon, then **Identity → Soul**. Save the entire te
 
 Suppose a new instruction asks Muse to give a long explanation every time. A different line now asks it to flag unknowns. You like the second change. Restore just the old length rule and leave the uncertainty rule alone.
 
-- **Compare.** Paste both files. “Added” means a line appeared in the current version. “Removed” means it appeared only in the earlier one.
+1. **Compare.** Paste both files. “Added” means a line appeared in the current version. “Removed” means it appeared only in the earlier one.
 
-- **Review.** Check an added line to take it out, a removed line to bring it back, or a changed line to recover its earlier wording. Reordered sections can produce both additions and removals. Check the heading and the lines beneath it together.
+2. **Review.** Check an added line to take it out, a removed line to bring it back, or a changed line to recover its earlier wording. Reordered sections can produce both additions and removals. Check the heading and the lines beneath it together.
 
-- **Verify.** Read the full preview. Save a private copy, then paste it back into Soul only when you’re ready. Ask the same question in a new chat. If behavior gets worse, restore the copy you made before this edit.
+3. **Verify.** Read the full preview. Save a private copy, then paste it back into Soul only when you’re ready. Ask the same question in a new chat. If behavior gets worse, restore the copy you made before this edit.
 
 ## What the comparison can tell you
 

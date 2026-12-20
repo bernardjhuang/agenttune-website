@@ -63,9 +63,9 @@ Clear this tool’s text and history
 
 ## How to use How to work with me card
 
-- Fill in how you prefer to communicate, receive feedback, make decisions, and get unstuck.
-- Click Build my card, then copy or download the Markdown for your team README or AI instructions.
-- Optional: check the confirmation box to generate a shareable URL (your card text is encoded directly in the URL hash, not stored on a server).
+1. Fill in how you prefer to communicate, receive feedback, make decisions, and get unstuck.
+2. Click Build my card, then copy or download the Markdown for your team README or AI instructions.
+3. Optional: check the confirmation box to generate a shareable URL (your card text is encoded directly in the URL hash, not stored on a server).
 
 ## Example
 

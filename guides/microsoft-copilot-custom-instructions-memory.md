@@ -20,10 +20,10 @@ Paste into: Copilot → Settings and more (…) → Chat settings → Personaliz
 - Separate confirmed facts from assumptions, and name missing information.
 ```
 
-- Open **Settings and more (…) → Chat settings → Personalization → Custom instructions**.
-- Paste the rules and save. They apply to new chats.
-- Open **Personalization → Memory** and delete any saved style note that conflicts. Turning Memory off only hides items.
-- Start a new chat.
+1. Open **Settings and more (…) → Chat settings → Personalization → Custom instructions**.
+2. Paste the rules and save. They apply to new chats.
+3. Open **Personalization → Memory** and delete any saved style note that conflicts. Turning Memory off only hides items.
+4. Start a new chat.
 
 Test it: ask this, expect that
 

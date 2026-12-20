@@ -101,10 +101,17 @@ test("every study Dataset JSON-LD matches tools/site-facts.json judging tier and
   }
 });
 
-test("every sitemap URL in dist/ has dateModified, decoded title <= 60 chars, and >= 2 distinct lastmod dates", () => {
+test("every sitemap URL in dist/ has dateModified, decoded title <= 60 chars, and a lastmod taken from the content-hash manifest", () => {
   const sitemap = readDist("sitemap.xml");
-  const lastmods = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
-  assert.ok(lastmods.size >= 2, `Expected >= 2 distinct <lastmod> dates in sitemap.xml, got ${lastmods.size}`);
+  // A lastmod must come from tools/lastmod-manifest.json, which only moves a date when the page's main content hash
+  // changes. (A site-wide redesign can legitimately move every page to one date, so date variety is not required.)
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/lastmod-manifest.json"), "utf8"));
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  for (const [, route, lastmod] of sitemap.matchAll(/<loc>https:\/\/agent-tune\.com([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) {
+    assert.ok(manifest[route], `${route} has no lastmod-manifest entry`);
+    assert.equal(lastmod, manifest[route].lastmod, `${route} lastmod differs from the manifest`);
+    assert.ok(lastmod <= tomorrow, `${route} lastmod ${lastmod} is in the future`);
+  }
 
   const locs = [...sitemap.matchAll(/<loc>https:\/\/agent-tune\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.length >= 147);

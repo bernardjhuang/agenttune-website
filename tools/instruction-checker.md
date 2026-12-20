@@ -41,9 +41,9 @@ Clear this tool’s text and history
 
 ## How to use Instruction checker
 
-- Paste your Custom Instructions, system prompt, CLAUDE.md, or AGENTS.md text.
-- Click Check instructions and review the flagged lines.
-- Remove exact duplicates with one click, scope any conflicting rules, and test the cleaned prompt on real tasks.
+1. Paste your Custom Instructions, system prompt, CLAUDE.md, or AGENTS.md text.
+2. Click Check instructions and review the flagged lines.
+3. Remove exact duplicates with one click, scope any conflicting rules, and test the cleaned prompt on real tasks.
 
 ## Example
 

@@ -17,10 +17,10 @@ Paste into: ChatGPT → Settings → Personalization → Custom instructions · 
 Lead with the answer or recommendation, then the key reason. Keep routine answers short; expand when asked or when detail changes the choice. State what you don't know in one line, skip praise and closing offers, and correct flawed premises upfront.
 ```
 
-- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, open **Settings → Customize ChatGPT**.
-- Enable customization, paste the rules, and add one sentence about your work.
-- Check the count: 1,500 characters on Free and Go, 5,000 on Plus, Pro, Business, Enterprise and Education. Save.
-- For a role-specific version, pick one of the 20 templates below instead.
+1. On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, open **Settings → Customize ChatGPT**.
+2. Enable customization, paste the rules, and add one sentence about your work.
+3. Check the count: 1,500 characters on Free and Go, 5,000 on Plus, Pro, Business, Enterprise and Education. Save.
+4. For a role-specific version, pick one of the 20 templates below instead.
 
 Test it: ask this, expect that
 
@@ -46,9 +46,9 @@ Next step
 
 ## Where to paste your example
 
-- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, use **Settings → Customize ChatGPT**.
-- Enable customization. Paste your context and reply rules together, edit them and save. The downloads call these parts Box 1 and Box 2.
-- Ask a familiar question in a fresh chat. If two rules pull in different directions, [check the wording](https://agent-tune.com/tools/instruction-checker) and try again.
+1. On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, use **Settings → Customize ChatGPT**.
+2. Enable customization. Paste your context and reply rules together, edit them and save. The downloads call these parts Box 1 and Box 2.
+3. Ask a familiar question in a fresh chat. If two rules pull in different directions, [check the wording](https://agent-tune.com/tools/instruction-checker) and try again.
 
 Free and Go accounts can save 1,500 characters. Plus, Pro, Enterprise, Business and Education accounts can save 5,000.
 

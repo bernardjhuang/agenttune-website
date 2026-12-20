@@ -111,9 +111,9 @@ Loading 6-slider AI personality tuner…
 
 ## Separate your daily baseline from character voices.
 
-- **Global baseline:** Everyday preferences only—answer-first order, short replies, honest pushback ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
-- **Dedicated Projects, Gems & Spaces:** Keep specialist personas like a [Socratic tutor](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) inside their own workspace.
-- **85/15 character voice:** Put work rules in 85% of the prompt and voice in 15% ([16 character prompts →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
+1. **Global baseline:** Everyday preferences only—answer-first order, short replies, honest pushback ([anti-sycophancy guide →](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)).
+2. **Dedicated Projects, Gems & Spaces:** Keep specialist personas like a [Socratic tutor](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) inside their own workspace.
+3. **85/15 character voice:** Put work rules in 85% of the prompt and voice in 15% ([16 character prompts →](https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman)).
 
 ## Optional: match a tuning using a personality quiz.
 

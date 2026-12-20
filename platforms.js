@@ -77,7 +77,7 @@
       steps: 'Add this section to the workspace’s <code>AGENTS.md</code>. Keep existing identity, permissions, and task instructions.' },
     { id: "api", name: "API · instruction text", sub: "Use your provider’s instruction field.", badge: "Developer",
       steps: 'Send this text using OpenAI Responses <code>instructions</code>, Anthropic’s <code>system</code> field, Gemini <code>systemInstruction</code>, or an OpenRouter system message. Set the model ID separately; this is prompt text, not a complete API request.' },
-    { id: "mcp", name: "MCP · connect AgentTune", sub: "15 tools + prompts & URI resources.", badge: "Connector",
+    { id: "mcp", name: "MCP · connect AgentTune", sub: "19 tools + prompts & URI resources.", badge: "Connector",
       steps: 'Run the Claude Code command below, or add <code>{"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}}</code> in Cursor (<code>.cursor/mcp.json</code>) or Claude Desktop, or run <code>codex mcp add agenttune --url https://agent-tune.com/mcp</code>. <a href="/guides/mcp-server-ai-preferences-portable-tuning">MCP setup guide →</a>' }
   ];
   const apps = [

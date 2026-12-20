@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Opus**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.
-- Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
-- Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.
+1. Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.
+2. Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
+3. Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,9 +109,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.
-- When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.
-- Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets.
+4. Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.
+5. When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.
+6. Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

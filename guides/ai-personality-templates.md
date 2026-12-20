@@ -66,9 +66,9 @@ If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, 
 
 ## Three habits that keep templates working.
 
-- **Keep global rules short (5–8 bullets):** Put everyday directness in global settings; save character voices for dedicated rooms.
-- **Keep specialist roles in Projects, Gems & Spaces:** Isolate tutors or code reviewers so they do not spill into everyday chats.
-- **Use marker comments in repos:** Wrap personal rules in `<!-- agenttune:preferences:start -->` in shared repo files so team build steps stay untouched.
+1. **Keep global rules short (5–8 bullets):** Put everyday directness in global settings; save character voices for dedicated rooms.
+2. **Keep specialist roles in Projects, Gems & Spaces:** Isolate tutors or code reviewers so they do not spill into everyday chats.
+3. **Use marker comments in repos:** Wrap personal rules in `<!-- agenttune:preferences:start -->` in shared repo files so team build steps stay untouched.
 
 ## Questions people ask
 

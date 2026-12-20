@@ -49,9 +49,9 @@ Keep `SOUL.md` crisp and checkable—ten clear rules outperform a three-page ess
 
 ## Check your OpenClaw files after saving.
 
-- **Start a fresh session** so OpenClaw loads your saved files cleanly.
-- **Test pushback with wrong math:** Ask &ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo; and check that it corrects it to **25%** without flattery.
-- **Check for conflicts:** Paste `SOUL.md` and `AGENTS.md` into our [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+1. **Start a fresh session** so OpenClaw loads your saved files cleanly.
+2. **Test pushback with wrong math:** Ask &ldquo;Raising a price from $80 to $100 is a 20% increase—draft one sentence stating that&rdquo; and check that it corrects it to **25%** without flattery.
+3. **Check for conflicts:** Paste `SOUL.md` and `AGENTS.md` into our [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
 ## Questions people ask
 

@@ -142,9 +142,9 @@ Prompts like "Be J.A.R.V.I.S., speak like a British butler" force acting to comp
 
 ## Where to install character voices.
 
-- **Global settings (90/10 max):** Keep ChatGPT or Claude defaults subtle (answer-first, honest pushback, ≤10% dry wit).
-- **Projects, Gems & `Soul.md`:** Keep stronger voices in dedicated rooms ([Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates)).
-- **Coding repos (`CLAUDE.md`, `AGENTS.md`):** Use only the diagnostic method inside `<!-- agenttune:preferences:start -->` markers.
+1. **Global settings (90/10 max):** Keep ChatGPT or Claude defaults subtle (answer-first, honest pushback, ≤10% dry wit).
+2. **Projects, Gems & `Soul.md`:** Keep stronger voices in dedicated rooms ([Meta Muse Soul.md](https://agent-tune.com/guides/muse-soul-md-templates)).
+3. **Coding repos (`CLAUDE.md`, `AGENTS.md`):** Use only the diagnostic method inside `<!-- agenttune:preferences:start -->` markers.
 
 ## Mid-chat toggle, JSON recipes & builder prompt.
 

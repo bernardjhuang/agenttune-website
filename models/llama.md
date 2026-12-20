@@ -90,9 +90,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Llama**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.
-- Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.
-- Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral.
+1. Ban template intros like 'Here is...', exclamation hype, em-dashes, and sycophantic closers to remove Llama 4 Maverick's default AI cadence.
+2. Specify exact output structure and length limits so Maverick's Perceiving-leaning style does not drift into conversational framing.
+3. Avoid Llama 3.3 70B for persona-sensitive chat unless you reinforce rules heavily, since 89% of its baseline survey answers were neutral.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -107,8 +107,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Keep critical rules at the top of OpenRouter system messages or Ollama Modelfiles as 5 to 8 concrete bullets.
-- Evaluate tone-sensitive prompts across several fresh chats rather than relying on personality adjectives.
+4. Keep critical rules at the top of OpenRouter system messages or Ollama Modelfiles as 5 to 8 concrete bullets.
+5. Evaluate tone-sensitive prompts across several fresh chats rather than relying on personality adjectives.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

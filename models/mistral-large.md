@@ -88,9 +88,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Mistral Large**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output.
-- Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.
-- Set strict bullet or word ceilings in your system prompt so high Conscientiousness (48.6/50) and Openness (49.1/50) do not invite overly long explanations.
+1. Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output.
+2. Add an explicit pushback instruction ('Challenge weak assumptions in sentence one') because Mistral Large 2512 scores 47.8/50 on Agreeableness.
+3. Set strict bullet or word ceilings in your system prompt so high Conscientiousness (48.6/50) and Openness (49.1/50) do not invite overly long explanations.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -105,8 +105,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Keep concurrency modest and add retry backoff on Mistral Large 2512 to handle temporary rate limits.
-- Tell the model to cite exact uploaded files, dates, and constraints instead of smoothing over missing details.
+4. Keep concurrency modest and add retry backoff on Mistral Large 2512 to handle temporary rate limits.
+5. Tell the model to cite exact uploaded files, dates, and constraints instead of smoothing over missing details.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

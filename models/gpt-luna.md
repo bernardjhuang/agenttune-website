@@ -89,9 +89,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **GPT Luna**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.
-- Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.
-- Include 1–2 short examples when strict formatting matters on budget-tier API calls.
+1. Test important prompts across 3 fresh runs on GPT-6 Luna because moderate run-to-run variation (42 unique Big Five sets in 50 runs) widens tone variance.
+2. Spell out output format, JSON keys, and length limits as numbered rules rather than assuming 39.2/50 Conscientiousness self-enforces structure.
+3. Include 1–2 short examples when strict formatting matters on budget-tier API calls.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -106,8 +106,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.
-- Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions.
+4. Add an explicit pushback or accuracy check in your prompt, since GPT-6 Luna scores higher on Neuroticism (20.3) and lower on Honesty-Humility (4.59) than GPT Terra.
+5. Keep system instructions brief (4 to 6 crisp bullets) and separate rules clearly in ChatGPT Custom Instructions or OpenAI API instructions.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

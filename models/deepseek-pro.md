@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **DeepSeek Pro**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.
-- On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.
-- Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.
+1. Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.
+2. On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.
+3. Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,9 +109,9 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-- Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.
-- Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.
-- In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn.
+4. Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.
+5. Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.
+6. In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

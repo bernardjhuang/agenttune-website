@@ -89,9 +89,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Haiku**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-- Test prompt changes across 3 to 5 fresh runs on Haiku 5.5 because its wide run-to-run spread causes phrasing swings.
-- Give explicit numbered formatting and length rules rather than expecting Haiku 5.5 to match Sonnet's structured habits by default.
-- Include 1 or 2 concrete examples when strict JSON or schema compliance matters.
+1. Test prompt changes across 3 to 5 fresh runs on Haiku 5.5 because its wide run-to-run spread causes phrasing swings.
+2. Give explicit numbered formatting and length rules rather than expecting Haiku 5.5 to match Sonnet's structured habits by default.
+3. Include 1 or 2 concrete examples when strict JSON or schema compliance matters.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -106,8 +106,8 @@ Follow these rules in every reply:
 
 ### Show the other 2 rules and more guides
 
-- Do not assume Haiku 5.5 shares Sonnet or Opus tone defaults—expect less hedging and more neutral answers.
-- Keep instructions short (4 to 6 crisp bullets) and place non-negotiable rules first.
+4. Do not assume Haiku 5.5 shares Sonnet or Opus tone defaults—expect less hedging and more neutral answers.
+5. Keep instructions short (4 to 6 crisp bullets) and place non-negotiable rules first.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 

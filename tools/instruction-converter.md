@@ -41,9 +41,9 @@ Clear this tool’s text and history
 
 ## How to use Instruction converter & merger
 
-- Paste the communication rules you want to move. Your wording is kept verbatim.
-- Pick the target format. For Markdown files (like CLAUDE.md or AGENTS.md), optionally paste your existing file to merge safely.
-- Copy or download the result and place it in the target app or repo.
+1. Paste the communication rules you want to move. Your wording is kept verbatim.
+2. Pick the target format. For Markdown files (like CLAUDE.md or AGENTS.md), optionally paste your existing file to merge safely.
+3. Copy or download the result and place it in the target app or repo.
 
 ## Example
 

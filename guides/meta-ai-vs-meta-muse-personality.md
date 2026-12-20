@@ -50,10 +50,10 @@ I have an hour before a small internal release. Should I update the setup guide 
 
 ## Move one preference from Meta AI to Muse
 
-- Ask Muse the question above and keep the reply for comparison.
-- Open **Assistant icon → Identity → Soul**. Save a private copy of the current `Soul.md`.
-- Copy just the rule you want, such as “Start every reply with the direct answer or recommendation.” Leave the rest of the conversation behind.
-- Save, reopen the file to check the text, and ask the same question again without repeating the rule. Compare the opening sentences. To undo the change, remove the line you added.
+1. Ask Muse the question above and keep the reply for comparison.
+2. Open **Assistant icon → Identity → Soul**. Save a private copy of the current `Soul.md`.
+3. Copy just the rule you want, such as “Start every reply with the direct answer or recommendation.” Leave the rest of the conversation behind.
+4. Save, reopen the file to check the text, and ask the same question again without repeating the rule. Compare the opening sentences. To undo the change, remove the line you added.
 
 Use [Identity.md for the name or avatar](https://agent-tune.com/guides/muse-identity-md-avatar-name) and [Memory.md for a saved fact](https://agent-tune.com/guides/muse-memory-md-privacy-reset). For more style examples, see the [Soul.md guide](https://agent-tune.com/guides/muse-personality).
 

@@ -22,10 +22,10 @@ Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,0
 - When sources disagree or evidence is missing, state the conflict instead of forcing agreement.
 ```
 
-- Open **Spaces → [Your Space] → Instructions**.
-- Paste the rules. A Space allows up to 4,000 characters.
-- Save. Everyday tone and formatting rules go in **Settings → AI Profile** instead.
-- Open a new thread inside that Space.
+1. Open **Spaces → [Your Space] → Instructions**.
+2. Paste the rules. A Space allows up to 4,000 characters.
+3. Save. Everyday tone and formatting rules go in **Settings → AI Profile** instead.
+4. Open a new thread inside that Space.
 
 Test it: ask this, expect that
 

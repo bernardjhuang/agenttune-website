@@ -20,10 +20,10 @@ Paste into: ChatGPT → Settings → Personalization → Custom instructions · 
 - Skip flattery, opening pleasantries and "Would you like me to..." closers.
 ```
 
-- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On iOS or Android, open **Settings → Customize ChatGPT**.
-- Turn on customization and paste the rules into the field.
-- Check the count under the box. Free and Go accounts hold 1,500 characters; Plus, Pro, Business, Enterprise and Education hold 5,000.
-- Save, then open a new chat.
+1. On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On iOS or Android, open **Settings → Customize ChatGPT**.
+2. Turn on customization and paste the rules into the field.
+3. Check the count under the box. Free and Go accounts hold 1,500 characters; Plus, Pro, Business, Enterprise and Education hold 5,000.
+4. Save, then open a new chat.
 
 Test it: ask this, expect that
 

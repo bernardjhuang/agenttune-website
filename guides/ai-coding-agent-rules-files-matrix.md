@@ -35,8 +35,8 @@ Recommended template
 
 Two simple habits stop rules from drifting across tools:
 
-- **Keep shared repo rules in `AGENTS.md`:** Put build commands, test runners, protected directories, and commit rules in root `AGENTS.md`. Keep `CLAUDE.md` short with an `@AGENTS.md` import plus any Claude-only notes.
-- **Keep personal tone in global user files:** Never commit your personal brevity or review style to the team repo. Put it in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, Cursor's Rules for AI, or a gitignored `CLAUDE.local.md`.
+1. **Keep shared repo rules in `AGENTS.md`:** Put build commands, test runners, protected directories, and commit rules in root `AGENTS.md`. Keep `CLAUDE.md` short with an `@AGENTS.md` import plus any Claude-only notes.
+2. **Keep personal tone in global user files:** Never commit your personal brevity or review style to the team repo. Put it in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, Cursor's Rules for AI, or a gitignored `CLAUDE.local.md`.
 
 ```markdown
 ## Personal Engineering Communication Style
