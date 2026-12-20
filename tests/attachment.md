@@ -64,3 +64,17 @@ Scores do not authorize installation or override explicit communication preferen
 
 - Preserves the previous AgentTune website wording, display order, keys and response anchors. This is a versioned AgentTune adaptation, not an unmodified publisher edition.
 - The four category labels use a heuristic midpoint split at 4; a value of exactly 4 falls on the low side. Continuous scores remain primary.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| secure | [Secure template](https://agent-tune.com/library/attachment/secure) | https://agent-tune.com/library/attachment/secure.md |
+| anxious | [Anxious template](https://agent-tune.com/library/attachment/anxious) | https://agent-tune.com/library/attachment/anxious.md |
+| avoidant | [Avoidant template](https://agent-tune.com/library/attachment/avoidant) | https://agent-tune.com/library/attachment/avoidant.md |
+| disorganized | [Disorganized template](https://agent-tune.com/library/attachment/disorganized) | https://agent-tune.com/library/attachment/disorganized.md |
+| other or tied | [Browse the Attachment templates](https://agent-tune.com/library/#attachment) | https://agent-tune.com/library/#attachment |
+
+Result link: `https://agent-tune.com/tests/attachment#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/attachment.json

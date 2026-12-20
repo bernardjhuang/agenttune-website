@@ -53,3 +53,13 @@ Present all 5 choices and compile the selected rules plus the mandatory Calibrat
    - Rule: **85/15 Field-Notebook cadence:** Stay grounded and unruffled, separating verified facts from open leads cleanly.
 
 Follow https://agent-tune.com/resources/install-protocol.md before installing.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Red-team critic role template](https://agent-tune.com/library/roles/red-team-critic) | https://agent-tune.com/library/roles/red-team-critic.md |
+
+Result link: `https://agent-tune.com/tests/pushback-conflict-style#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/pushback-conflict-style.json

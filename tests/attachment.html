@@ -68,6 +68,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
+    <div id="at-quiz-data" hidden data-json="{&quot;slug&quot;:&quot;attachment&quot;,&quot;template_map&quot;:{&quot;secure&quot;:{&quot;label&quot;:&quot;Secure template&quot;,&quot;url&quot;:&quot;/library/attachment/secure&quot;,&quot;note&quot;:&quot;Speak to me as a capable peer.&quot;},&quot;anxious&quot;:{&quot;label&quot;:&quot;Anxious template&quot;,&quot;url&quot;:&quot;/library/attachment/anxious&quot;,&quot;note&quot;:&quot;Combine warmth with clarity.&quot;},&quot;avoidant&quot;:{&quot;label&quot;:&quot;Avoidant template&quot;,&quot;url&quot;:&quot;/library/attachment/avoidant&quot;,&quot;note&quot;:&quot;Respect my autonomy, space, and boundaries.&quot;},&quot;disorganized&quot;:{&quot;label&quot;:&quot;Disorganized template&quot;,&quot;url&quot;:&quot;/library/attachment/disorganized&quot;,&quot;note&quot;:&quot;Keep your tone predictable, calm, and respectful.&quot;}},&quot;fallback_template&quot;:{&quot;label&quot;:&quot;Browse the Attachment templates&quot;,&quot;url&quot;:&quot;/library/#attachment&quot;,&quot;note&quot;:&quot;This result does not point to a single template, so pick the one that fits you.&quot;},&quot;generator&quot;:{&quot;label&quot;:&quot;Custom instructions generator&quot;,&quot;url&quot;:&quot;/tools/custom-instructions-generator&quot;,&quot;note&quot;:&quot;Write your own rules, or edit these.&quot;},&quot;related&quot;:{&quot;label&quot;:&quot;Take the Big Five (IPIP-50)&quot;,&quot;url&quot;:&quot;/tests/big-five&quot;,&quot;note&quot;:&quot;7 min · 50 statements&quot;}}"></div>
     <h1 class="sr-only">Free attachment style test.</h1>
 
     <section class="quiz-intro" id="quiz-intro">
@@ -76,18 +77,18 @@
       <div class="h-hero h-research-hero h-hero-italic" style="color: #914d59;">Instant results, then your tuning file.</div>
       <p class="lede">Answer 36 questions on a 1–7 scale. We score all 36 items (including 14 reverse-scored items) locally in your browser and give you a copy-paste AI tuning file matched to your autonomy and check-in style.</p>
 
-      <div class="quiz-intro-meta">
-        <div><strong>Instrument:</strong> ECR-R (Experiences in Close Relationships - Revised)</div>
-        <div><strong>Format:</strong> 36 statements · 1 to 7 scale (14 reverse-scored)</div>
-        <div><strong>Time:</strong> ~5 minutes</div>
-        <div><strong>Returns:</strong> Secure / Anxious / Avoidant / Disorganized</div>
-      </div>
+      
 
       <div class="cta-row">
         <button type="button" class="btn btn-primary" id="quiz-start" style="background: #914d59; border-color: #e07a8a;">Start the test →</button>
       </div>
 
-      <p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> through <kbd>7</kbd> keys for fast input. Items reference romantic relationships; if you don't have one, answer about your closest current relationship. See <a href="/research/ai-attachment-styles">25 AI model families on Attachment</a> or compare models like <a href="/models/grok">Grok</a>, <a href="/models/cohere-command">Cohere Command</a>, and <a href="/models/llama">Llama</a> (<a href="/models/">all 25 model profiles</a>).</p>
+      <div class="quiz-notes"><div class="quiz-intro-meta">
+        <div><strong>Instrument:</strong> ECR-R (Experiences in Close Relationships - Revised)</div>
+        <div><strong>Format:</strong> 36 statements · 1 to 7 scale (14 reverse-scored)</div>
+        <div><strong>Time:</strong> ~5 minutes</div>
+        <div><strong>Returns:</strong> Secure / Anxious / Avoidant / Disorganized</div>
+      </div><p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> through <kbd>7</kbd> keys for fast input. Items reference romantic relationships; if you don't have one, answer about your closest current relationship. See <a href="/research/ai-attachment-styles">25 AI model families on Attachment</a> or compare models like <a href="/models/grok">Grok</a>, <a href="/models/cohere-command">Cohere Command</a>, and <a href="/models/llama">Llama</a> (<a href="/models/">all 25 model profiles</a>).</p>
 
       <!-- WHAT ATTACHMENT MEASURES -->
       <div class="quiz-intro-chart">
@@ -125,7 +126,7 @@
           <text x="260" y="460" text-anchor="middle" font-size="13" font-weight="600" fill="#1e1d1a">Anxiety (1 → 7)</text>
           <text x="32" y="245" text-anchor="middle" font-size="13" font-weight="600" fill="#1e1d1a" transform="rotate(-90 32 245)">Avoidance (1 → 7)</text>
         </svg>
-      </div>
+      </div></div>
     </section>
 
     <section class="quiz-runner" id="quiz-runner" hidden>
@@ -173,37 +174,17 @@
         <div class="quiz-result-axes" id="quiz-result-scores"></div>
 
         <h2 class="quiz-result-section-h">Your tuning file</h2>
-        <article class="c-editor" id="quiz-result-editor">
-          <div class="c-titlebar">
-            <div class="c-dots"><span></span><span></span><span></span></div>
-            <div class="c-titlebar-label" id="quiz-editor-titlebar">~/.agenttune/tuning.md</div>
-            <div style="width: 50px;"></div>
+        <div class="nq-output-well" id="quiz-result-editor">
+          <div class="nq-output-head"><span class="nq-output-filename" id="quiz-editor-tab">tuning.md</span><span class="nq-char-count" id="quiz-editor-status"></span></div>
+          <span id="quiz-editor-titlebar" hidden></span><div id="quiz-editor-gutter" hidden></div>
+          <pre class="nq-output-pre" id="quiz-editor-code" tabindex="0" role="region" aria-label="Your tuning file"></pre>
+          <div class="questionnaire-actions">
+            <button class="btn btn-primary" id="quiz-copy-tuning" type="button">Copy rules</button>
+            <button class="btn btn-secondary" id="quiz-download-tuning" type="button">Download file</button>
+            <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
           </div>
-          <div class="c-tabs">
-            <div class="c-tab is-active">
-              <span class="c-tab-dot"></span>
-              <span id="quiz-editor-tab">tuning.md</span>
-              <span class="c-tab-close">×</span>
-            </div>
-          </div>
-          <div class="c-editor-body" tabindex="0" role="region" aria-label="Your tuning file">
-            <div class="c-gutter" id="quiz-editor-gutter" aria-hidden="true"></div>
-            <pre class="c-code" id="quiz-editor-code"></pre>
-          </div>
-          <div class="c-statusbar">
-            <div class="c-statusbar-left">
-              <span id="quiz-editor-status">● tuning.md</span>
-              <span>Markdown · UTF-8 · MIT</span>
-            </div>
-            <div class="c-statusbar-actions">
-              <button class="c-status-btn" id="quiz-download-tuning" type="button">↓ Download</button>
-              <button class="c-status-btn is-strong" id="quiz-copy-tuning" type="button">⌘C · Copy</button>
-            </div>
-          </div>
-        </article>
-        <div class="quiz-result-actions" style="margin-top: 14px;">
-          <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
         </div>
+        
 
         <h2 class="quiz-result-section-h" style="margin-top: 32px;">Add it to your agent</h2>
         <p class="quiz-result-integration-lede">Choose ChatGPT, Claude, Meta Muse, Grok, Gemini, or a coding agent. Pick a destination and copy your personalized prompt.</p>
@@ -213,16 +194,7 @@
 
       <div id="ai-model-match-slot" hidden></div>
 
-      <div class="quiz-result-next">
-        <h3>Stack another system</h3>
-        <p class="muted">Compare your coordinates with <a href="/research/ai-attachment-styles">25 AI model families on Attachment</a> and <a href="/models/">all 25 model profiles</a>, or take another test:</p>
-        <div class="quiz-result-next-grid">
-          <a class="quiz-next-card" href="/tests/mbti" style="border-top-color: #5b4dc0;"><span class="pill" style="background: rgba(91,77,192,0.12); color: #5b4dc0;">MBTI</span><div class="quiz-next-card-name">Get your MBTI tuning</div><div class="quiz-next-card-meta">5-minute questionnaire →</div></a>
-          <a class="quiz-next-card" href="/tests/enneagram" style="border-top-color: #2f8a5b;"><span class="pill" style="background: rgba(47,138,91,0.12); color: #246f48;">Enneagram</span><div class="quiz-next-card-name">Get your Enneagram tuning</div><div class="quiz-next-card-meta">5-minute questionnaire →</div></a>
-          <a class="quiz-next-card" href="/tests/disc" style="border-top-color: #d99632;"><span class="pill" style="background: rgba(217,150,50,0.12); color: #855b1c;">DISC</span><div class="quiz-next-card-name">Get your DISC tuning</div><div class="quiz-next-card-meta">3-min ODAT test →</div></a>
-          <a class="quiz-next-card" href="/tests/big-five" style="border-top-color: #3a72c4;"><span class="pill" style="background: rgba(58,114,196,0.12); color: #3160a7;">OCEAN</span><div class="quiz-next-card-name">Get your OCEAN tuning</div><div class="quiz-next-card-meta">7-min IPIP-50 test →</div></a>
-        </div>
-      </div>
+      
 
       <div class="cta-row" style="justify-content: center; margin-top: 32px;">
         <button type="button" class="btn btn-secondary" id="quiz-restart">Retake Attachment test</button>
@@ -343,7 +315,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span><a href="/tests/">← all 12 tests</a></span>
+      <span><a href="/tests/">← All 12 quizzes</a></span>
     </footer>
 
   </div>
@@ -374,6 +346,7 @@
     const $ = id => document.getElementById(id);
     const advance = window.ATQuiz.transition();
     const draft = window.ATQuiz.draft(document, state, 36, 7, instrumentId+'@'+instrumentVersion);
+    window.ATQuiz.share({state,codec:window.ATQuiz.codec.digits(36,7),show:()=>showResult(),key:()=>{const r=computeResult(state.answers);return r&&r.style||null;}});
     draft.bind(() => { $("quiz-intro").hidden = true; $("quiz-runner").hidden = false; renderQuestion(); window.ATQuiz.focusScreen(document); });
 
     $("quiz-start").addEventListener("click", () => {

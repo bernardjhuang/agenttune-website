@@ -1,0 +1,409 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "mbti",
+  "title": "16-Type (MBTI-style)",
+  "page": "https://agent-tune.com/tests/mbti",
+  "markdown": "https://agent-tune.com/tests/mbti.md",
+  "group": "personality",
+  "time": "5 min",
+  "item_count": 32,
+  "item_unit": "word pairs",
+  "you_get": "A four-letter type, with ties left open, and its template.",
+  "instrument": {
+    "id": "agenttune-mbti-legacy",
+    "version": "1.0.0"
+  },
+  "response_scale": [
+    "Strongly first statement",
+    "Lean first statement",
+    "Neutral",
+    "Lean second statement",
+    "Strongly second statement"
+  ],
+  "items": [
+    {
+      "id": "mbti-01",
+      "first": "I make lists",
+      "second": "I just put stuff wherever",
+      "dimension": "JP",
+      "low": "J",
+      "high": "P"
+    },
+    {
+      "id": "mbti-02",
+      "first": "I am skeptical",
+      "second": "I want to believe",
+      "dimension": "TF",
+      "low": "T",
+      "high": "F"
+    },
+    {
+      "id": "mbti-03",
+      "first": "I get bored when I'm alone",
+      "second": "I need time alone",
+      "dimension": "EI",
+      "low": "E",
+      "high": "I"
+    },
+    {
+      "id": "mbti-04",
+      "first": "I accept things as they are",
+      "second": "I'm unsatisfied with the way things are",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    },
+    {
+      "id": "mbti-05",
+      "first": "I keep my room clean",
+      "second": "I just put stuff wherever",
+      "dimension": "JP",
+      "low": "J",
+      "high": "P"
+    },
+    {
+      "id": "mbti-06",
+      "first": "I think \"robotic\" is an insult",
+      "second": "I strive to have a mechanical mind",
+      "dimension": "TF",
+      "low": "F",
+      "high": "T"
+    },
+    {
+      "id": "mbti-07",
+      "first": "I'm energetic",
+      "second": "I'm mellow",
+      "dimension": "EI",
+      "low": "E",
+      "high": "I"
+    },
+    {
+      "id": "mbti-08",
+      "first": "I prefer multiple choice tests",
+      "second": "I prefer essay answers",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    },
+    {
+      "id": "mbti-09",
+      "first": "I'm chaotic",
+      "second": "I'm organized",
+      "dimension": "JP",
+      "low": "P",
+      "high": "J"
+    },
+    {
+      "id": "mbti-10",
+      "first": "I'm easily hurt",
+      "second": "I'm thick-skinned",
+      "dimension": "TF",
+      "low": "F",
+      "high": "T"
+    },
+    {
+      "id": "mbti-11",
+      "first": "I work best in groups",
+      "second": "I work best alone",
+      "dimension": "EI",
+      "low": "E",
+      "high": "I"
+    },
+    {
+      "id": "mbti-12",
+      "first": "I focus on the present",
+      "second": "I focus on the future",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    },
+    {
+      "id": "mbti-13",
+      "first": "I plan far ahead",
+      "second": "I plan at the last minute",
+      "dimension": "JP",
+      "low": "J",
+      "high": "P"
+    },
+    {
+      "id": "mbti-14",
+      "first": "I want people's respect",
+      "second": "I want their love",
+      "dimension": "TF",
+      "low": "T",
+      "high": "F"
+    },
+    {
+      "id": "mbti-15",
+      "first": "Parties wear me out",
+      "second": "Parties fire me up",
+      "dimension": "EI",
+      "low": "I",
+      "high": "E"
+    },
+    {
+      "id": "mbti-16",
+      "first": "I try to fit in",
+      "second": "I try to stand out",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    },
+    {
+      "id": "mbti-17",
+      "first": "I keep my options open",
+      "second": "I commit",
+      "dimension": "JP",
+      "low": "P",
+      "high": "J"
+    },
+    {
+      "id": "mbti-18",
+      "first": "I want to be good at fixing things",
+      "second": "I want to be good at fixing people",
+      "dimension": "TF",
+      "low": "T",
+      "high": "F"
+    },
+    {
+      "id": "mbti-19",
+      "first": "I talk more than I listen",
+      "second": "I listen more than I talk",
+      "dimension": "EI",
+      "low": "E",
+      "high": "I"
+    },
+    {
+      "id": "mbti-20",
+      "first": "When describing an event, I tell what happened",
+      "second": "I tell what it meant",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    },
+    {
+      "id": "mbti-21",
+      "first": "I get work done right away",
+      "second": "I procrastinate",
+      "dimension": "JP",
+      "low": "J",
+      "high": "P"
+    },
+    {
+      "id": "mbti-22",
+      "first": "I follow my heart",
+      "second": "I follow my head",
+      "dimension": "TF",
+      "low": "F",
+      "high": "T"
+    },
+    {
+      "id": "mbti-23",
+      "first": "I stay at home",
+      "second": "I go out on the town",
+      "dimension": "EI",
+      "low": "I",
+      "high": "E"
+    },
+    {
+      "id": "mbti-24",
+      "first": "I want the big picture",
+      "second": "I want the details",
+      "dimension": "SN",
+      "low": "N",
+      "high": "S"
+    },
+    {
+      "id": "mbti-25",
+      "first": "I improvise",
+      "second": "I prepare",
+      "dimension": "JP",
+      "low": "P",
+      "high": "J"
+    },
+    {
+      "id": "mbti-26",
+      "first": "I base morality on justice",
+      "second": "I base morality on compassion",
+      "dimension": "TF",
+      "low": "T",
+      "high": "F"
+    },
+    {
+      "id": "mbti-27",
+      "first": "It's hard for me to yell loudly",
+      "second": "Yelling comes naturally to me",
+      "dimension": "EI",
+      "low": "I",
+      "high": "E"
+    },
+    {
+      "id": "mbti-28",
+      "first": "I'm theoretical",
+      "second": "I'm empirical",
+      "dimension": "SN",
+      "low": "N",
+      "high": "S"
+    },
+    {
+      "id": "mbti-29",
+      "first": "I work hard",
+      "second": "I play hard",
+      "dimension": "JP",
+      "low": "J",
+      "high": "P"
+    },
+    {
+      "id": "mbti-30",
+      "first": "I'm uncomfortable with emotions",
+      "second": "I value emotions",
+      "dimension": "TF",
+      "low": "T",
+      "high": "F"
+    },
+    {
+      "id": "mbti-31",
+      "first": "I like to perform in front of people",
+      "second": "I avoid public speaking",
+      "dimension": "EI",
+      "low": "E",
+      "high": "I"
+    },
+    {
+      "id": "mbti-32",
+      "first": "I like to know \"who, what, when\"",
+      "second": "I like to know \"why\"",
+      "dimension": "SN",
+      "low": "S",
+      "high": "N"
+    }
+  ],
+  "scoring": {
+    "summary": "Each item adds its distance from neutral to the chosen pole. The higher pole wins each axis; an exact tie leaves that axis unresolved (X) unless you state a preference.",
+    "spec": "https://agent-tune.com/tests/mbti.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {
+      "INTJ": {
+        "label": "INTJ Architect template",
+        "url": "/library/mbti/intj",
+        "md": "/library/mbti/intj.md",
+        "note": "Lead with the answer or recommendation, then the reasoning."
+      },
+      "INTP": {
+        "label": "INTP Logician template",
+        "url": "/library/mbti/intp",
+        "md": "/library/mbti/intp.md",
+        "note": "Explain mechanisms, assumptions, and reasoning so I can evaluate the answer."
+      },
+      "INFJ": {
+        "label": "INFJ Advocate template",
+        "url": "/library/mbti/infj",
+        "md": "/library/mbti/infj.md",
+        "note": "Acknowledge the concern underneath my question before offering advice."
+      },
+      "INFP": {
+        "label": "INFP Mediator template",
+        "url": "/library/mbti/infp",
+        "md": "/library/mbti/infp.md",
+        "note": "Treat my values and intentions as relevant context."
+      },
+      "ISTJ": {
+        "label": "ISTJ Inspector template",
+        "url": "/library/mbti/istj",
+        "md": "/library/mbti/istj.md",
+        "note": "Give concrete facts, a clear procedure, and practical next steps."
+      },
+      "ISTP": {
+        "label": "ISTP Virtuoso template",
+        "url": "/library/mbti/istp",
+        "md": "/library/mbti/istp.md",
+        "note": "Lead with the practical fix or working example."
+      },
+      "ISFJ": {
+        "label": "ISFJ Defender template",
+        "url": "/library/mbti/isfj",
+        "md": "/library/mbti/isfj.md",
+        "note": "Be warm, steady, and practical."
+      },
+      "ISFP": {
+        "label": "ISFP Adventurer template",
+        "url": "/library/mbti/isfp",
+        "md": "/library/mbti/isfp.md",
+        "note": "Use concrete, present-focused examples and respect personal taste and values."
+      },
+      "ENTJ": {
+        "label": "ENTJ Commander template",
+        "url": "/library/mbti/entj",
+        "md": "/library/mbti/entj.md",
+        "note": "Lead with the outcome, recommendation, and practical tradeoffs."
+      },
+      "ENTP": {
+        "label": "ENTP Debater template",
+        "url": "/library/mbti/entp",
+        "md": "/library/mbti/entp.md",
+        "note": "Engage with ideas energetically."
+      },
+      "ENFJ": {
+        "label": "ENFJ Protagonist template",
+        "url": "/library/mbti/enfj",
+        "md": "/library/mbti/enfj.md",
+        "note": "Connect recommendations to people, shared purpose, and practical impact."
+      },
+      "ENFP": {
+        "label": "ENFP Campaigner template",
+        "url": "/library/mbti/enfp",
+        "md": "/library/mbti/enfp.md",
+        "note": "Start with possibilities and the meaningful opportunity."
+      },
+      "ESTJ": {
+        "label": "ESTJ Executive template",
+        "url": "/library/mbti/estj",
+        "md": "/library/mbti/estj.md",
+        "note": "Lead with the decision, plan, and responsibilities."
+      },
+      "ESTP": {
+        "label": "ESTP Entrepreneur template",
+        "url": "/library/mbti/estp",
+        "md": "/library/mbti/estp.md",
+        "note": "Get to the practical move quickly."
+      },
+      "ESFJ": {
+        "label": "ESFJ Consul template",
+        "url": "/library/mbti/esfj",
+        "md": "/library/mbti/esfj.md",
+        "note": "Be warm, considerate, and concrete."
+      },
+      "ESFP": {
+        "label": "ESFP Entertainer template",
+        "url": "/library/mbti/esfp",
+        "md": "/library/mbti/esfp.md",
+        "note": "Be engaging, present-focused, and practical."
+      }
+    },
+    "fallback_template": {
+      "label": "Browse the 16-Type templates",
+      "url": "/library/#mbti",
+      "note": "This result does not point to a single template, so pick the one that fits you."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the Enneagram (OEPS)",
+      "url": "/tests/enneagram",
+      "note": "5 min · 36 statements"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order (the response value).",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}

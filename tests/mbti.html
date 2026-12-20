@@ -91,6 +91,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
+    <div id="at-quiz-data" hidden data-json="{&quot;slug&quot;:&quot;mbti&quot;,&quot;template_map&quot;:{&quot;INTJ&quot;:{&quot;label&quot;:&quot;INTJ Architect template&quot;,&quot;url&quot;:&quot;/library/mbti/intj&quot;,&quot;note&quot;:&quot;Lead with the answer or recommendation, then the reasoning.&quot;},&quot;INTP&quot;:{&quot;label&quot;:&quot;INTP Logician template&quot;,&quot;url&quot;:&quot;/library/mbti/intp&quot;,&quot;note&quot;:&quot;Explain mechanisms, assumptions, and reasoning so I can evaluate the answer.&quot;},&quot;INFJ&quot;:{&quot;label&quot;:&quot;INFJ Advocate template&quot;,&quot;url&quot;:&quot;/library/mbti/infj&quot;,&quot;note&quot;:&quot;Acknowledge the concern underneath my question before offering advice.&quot;},&quot;INFP&quot;:{&quot;label&quot;:&quot;INFP Mediator template&quot;,&quot;url&quot;:&quot;/library/mbti/infp&quot;,&quot;note&quot;:&quot;Treat my values and intentions as relevant context.&quot;},&quot;ISTJ&quot;:{&quot;label&quot;:&quot;ISTJ Inspector template&quot;,&quot;url&quot;:&quot;/library/mbti/istj&quot;,&quot;note&quot;:&quot;Give concrete facts, a clear procedure, and practical next steps.&quot;},&quot;ISTP&quot;:{&quot;label&quot;:&quot;ISTP Virtuoso template&quot;,&quot;url&quot;:&quot;/library/mbti/istp&quot;,&quot;note&quot;:&quot;Lead with the practical fix or working example.&quot;},&quot;ISFJ&quot;:{&quot;label&quot;:&quot;ISFJ Defender template&quot;,&quot;url&quot;:&quot;/library/mbti/isfj&quot;,&quot;note&quot;:&quot;Be warm, steady, and practical.&quot;},&quot;ISFP&quot;:{&quot;label&quot;:&quot;ISFP Adventurer template&quot;,&quot;url&quot;:&quot;/library/mbti/isfp&quot;,&quot;note&quot;:&quot;Use concrete, present-focused examples and respect personal taste and values.&quot;},&quot;ENTJ&quot;:{&quot;label&quot;:&quot;ENTJ Commander template&quot;,&quot;url&quot;:&quot;/library/mbti/entj&quot;,&quot;note&quot;:&quot;Lead with the outcome, recommendation, and practical tradeoffs.&quot;},&quot;ENTP&quot;:{&quot;label&quot;:&quot;ENTP Debater template&quot;,&quot;url&quot;:&quot;/library/mbti/entp&quot;,&quot;note&quot;:&quot;Engage with ideas energetically.&quot;},&quot;ENFJ&quot;:{&quot;label&quot;:&quot;ENFJ Protagonist template&quot;,&quot;url&quot;:&quot;/library/mbti/enfj&quot;,&quot;note&quot;:&quot;Connect recommendations to people, shared purpose, and practical impact.&quot;},&quot;ENFP&quot;:{&quot;label&quot;:&quot;ENFP Campaigner template&quot;,&quot;url&quot;:&quot;/library/mbti/enfp&quot;,&quot;note&quot;:&quot;Start with possibilities and the meaningful opportunity.&quot;},&quot;ESTJ&quot;:{&quot;label&quot;:&quot;ESTJ Executive template&quot;,&quot;url&quot;:&quot;/library/mbti/estj&quot;,&quot;note&quot;:&quot;Lead with the decision, plan, and responsibilities.&quot;},&quot;ESTP&quot;:{&quot;label&quot;:&quot;ESTP Entrepreneur template&quot;,&quot;url&quot;:&quot;/library/mbti/estp&quot;,&quot;note&quot;:&quot;Get to the practical move quickly.&quot;},&quot;ESFJ&quot;:{&quot;label&quot;:&quot;ESFJ Consul template&quot;,&quot;url&quot;:&quot;/library/mbti/esfj&quot;,&quot;note&quot;:&quot;Be warm, considerate, and concrete.&quot;},&quot;ESFP&quot;:{&quot;label&quot;:&quot;ESFP Entertainer template&quot;,&quot;url&quot;:&quot;/library/mbti/esfp&quot;,&quot;note&quot;:&quot;Be engaging, present-focused, and practical.&quot;}},&quot;fallback_template&quot;:{&quot;label&quot;:&quot;Browse the 16-Type templates&quot;,&quot;url&quot;:&quot;/library/#mbti&quot;,&quot;note&quot;:&quot;This result does not point to a single template, so pick the one that fits you.&quot;},&quot;generator&quot;:{&quot;label&quot;:&quot;Custom instructions generator&quot;,&quot;url&quot;:&quot;/tools/custom-instructions-generator&quot;,&quot;note&quot;:&quot;Write your own rules, or edit these.&quot;},&quot;related&quot;:{&quot;label&quot;:&quot;Take the Enneagram (OEPS)&quot;,&quot;url&quot;:&quot;/tests/enneagram&quot;,&quot;note&quot;:&quot;5 min · 36 statements&quot;}}"></div>
     <h1 class="sr-only">Free 16-type (MBTI-style) test.</h1>
 
     <!-- INTRO (shown before test starts) -->
@@ -102,18 +103,18 @@
         Answer 32 quick questions rated 1 to 5 between two opposite statements. Your score runs locally in your browser and gives you a copy-paste AI tuning file matched to your MBTI type.
       </p>
 
-      <div class="quiz-intro-meta">
-        <div><strong>Instrument:</strong> OEJTS (Open Extended Jungian Type Scales)</div>
-        <div><strong>Format:</strong> 32 word-pair questions · 1 to 5 scale</div>
-        <div><strong>Time:</strong> ~5 minutes</div>
-        <div><strong>Returns:</strong> a type and tuning file, or tied axes to explore</div>
-      </div>
+      
 
       <div class="cta-row">
         <button type="button" class="btn btn-primary quiz-start-btn" id="quiz-start" style="background: #5b4dc0; border-color: #5b4dc0;">Start the test →</button>
       </div>
 
-      <p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> keys on your keyboard for fast input. Exact ties stay open instead of defaulting toward INTJ. Compare <a href="/research/ai-mbti-personalities">25 AI model families on MBTI</a> or browse contrasting profiles like <a href="/models/gpt-astra">GPT Astra</a>, <a href="/models/claude-fable">Claude Fable</a>, and <a href="/models/llama">Llama</a> (<a href="/models/">all 25 models</a>).</p>
+      <div class="quiz-notes"><div class="quiz-intro-meta">
+        <div><strong>Instrument:</strong> OEJTS (Open Extended Jungian Type Scales)</div>
+        <div><strong>Format:</strong> 32 word-pair questions · 1 to 5 scale</div>
+        <div><strong>Time:</strong> ~5 minutes</div>
+        <div><strong>Returns:</strong> a type and tuning file, or tied axes to explore</div>
+      </div><p class="quiz-intro-hint">Tip: use the <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> keys on your keyboard for fast input. Exact ties stay open instead of defaulting toward INTJ. Compare <a href="/research/ai-mbti-personalities">25 AI model families on MBTI</a> or browse contrasting profiles like <a href="/models/gpt-astra">GPT Astra</a>, <a href="/models/claude-fable">Claude Fable</a>, and <a href="/models/llama">Llama</a> (<a href="/models/">all 25 models</a>).</p>
 
       <!-- WHAT MBTI MEASURES (signature chart) -->
       <div class="quiz-intro-chart">
@@ -161,7 +162,7 @@
             <text x="350" y="38" text-anchor="middle" font-size="11" fill="#7a7468">8 items · how you orient to the outside world</text>
           </g>
         </svg>
-      </div>
+      </div></div>
     </section>
 
     <!-- TEST RUNNER (shown during test) -->
@@ -244,37 +245,17 @@
         <div id="quiz-tiebreakers" aria-live="polite" hidden></div>
         <div id="quiz-tuning-output">
         <h2 class="quiz-result-section-h">Your tuning file</h2>
-        <article class="c-editor" id="quiz-result-editor">
-          <div class="c-titlebar">
-            <div class="c-dots"><span></span><span></span><span></span></div>
-            <div class="c-titlebar-label" id="quiz-editor-titlebar">~/.agenttune/tuning.md</div>
-            <div style="width: 50px;"></div>
+        <div class="nq-output-well" id="quiz-result-editor">
+          <div class="nq-output-head"><span class="nq-output-filename" id="quiz-editor-tab">tuning.md</span><span class="nq-char-count" id="quiz-editor-status"></span></div>
+          <span id="quiz-editor-titlebar" hidden></span><div id="quiz-editor-gutter" hidden></div>
+          <pre class="nq-output-pre" id="quiz-editor-code" tabindex="0" role="region" aria-label="Your tuning file"></pre>
+          <div class="questionnaire-actions">
+            <button class="btn btn-primary" id="quiz-copy-tuning" type="button">Copy rules</button>
+            <button class="btn btn-secondary" id="quiz-download-tuning" type="button">Download file</button>
+            <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
           </div>
-          <div class="c-tabs">
-            <div class="c-tab is-active">
-              <span class="c-tab-dot"></span>
-              <span id="quiz-editor-tab">tuning.md</span>
-              <span class="c-tab-close">×</span>
-            </div>
-          </div>
-          <div class="c-editor-body" tabindex="0" role="region" aria-label="Your tuning file">
-            <div class="c-gutter" id="quiz-editor-gutter" aria-hidden="true"></div>
-            <pre class="c-code" id="quiz-editor-code"></pre>
-          </div>
-          <div class="c-statusbar">
-            <div class="c-statusbar-left">
-              <span id="quiz-editor-status">● tuning.md</span>
-              <span>Markdown · UTF-8 · MIT</span>
-            </div>
-            <div class="c-statusbar-actions">
-              <button class="c-status-btn" id="quiz-download-tuning" type="button">↓ Download</button>
-              <button class="c-status-btn is-strong" id="quiz-copy-tuning" type="button">⌘C · Copy</button>
-            </div>
-          </div>
-        </article>
-        <div class="quiz-result-actions" style="margin-top: 14px;">
-          <a class="btn btn-secondary" id="quiz-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
         </div>
+        
 
         <h2 class="quiz-result-section-h" style="margin-top: 32px;">Add it to your agent</h2>
         <p class="quiz-result-integration-lede">Choose ChatGPT, Claude, Meta Muse, Grok, Gemini, or a coding agent. Pick a destination and copy your personalized prompt.</p>
@@ -286,32 +267,7 @@
       <div id="ai-model-match-slot" hidden></div>
 
       <!-- Next steps -->
-      <div class="quiz-result-next">
-        <h2>Stack another system for a different perspective</h2>
-        <p class="muted">You can explore another framework, or compare your type against <a href="/research/ai-mbti-personalities">25 AI model families on MBTI</a> and <a href="/models/">all 25 model profiles</a>. Review the suggested instructions and resolve any conflicting preferences before combining them.</p>
-        <div class="quiz-result-next-grid">
-          <a class="quiz-next-card" href="/tests/enneagram" style="border-top-color: #2f8a5b;">
-            <span class="pill" style="background: rgba(47,138,91,0.12); color: #246f48;">Enneagram</span>
-            <div class="quiz-next-card-name">Get your Enneagram tuning</div>
-            <div class="quiz-next-card-meta">5-minute questionnaire →</div>
-          </a>
-          <a class="quiz-next-card" href="/tests/disc" style="border-top-color: #d99632;">
-            <span class="pill" style="background: rgba(217,150,50,0.12); color: #855b1c;">DISC</span>
-            <div class="quiz-next-card-name">Get your DISC tuning</div>
-            <div class="quiz-next-card-meta">3-min ODAT test →</div>
-          </a>
-          <a class="quiz-next-card" href="/tests/attachment" style="border-top-color: #e07a8a;">
-            <span class="pill" style="background: rgba(224,122,138,0.14); color: #914d59;">Attachment</span>
-            <div class="quiz-next-card-name">Get your Attachment tuning</div>
-            <div class="quiz-next-card-meta">5-min ECR-R test →</div>
-          </a>
-          <a class="quiz-next-card" href="/tests/big-five" style="border-top-color: #3a72c4;">
-            <span class="pill" style="background: rgba(58,114,196,0.12); color: #3160a7;">OCEAN</span>
-            <div class="quiz-next-card-name">Get your OCEAN tuning</div>
-            <div class="quiz-next-card-meta">7-min IPIP-50 test →</div>
-          </a>
-        </div>
-      </div>
+      
 
       <div class="cta-row" style="justify-content: center; margin-top: 32px;">
         <button type="button" class="btn btn-secondary" id="quiz-restart">Retake MBTI test</button>
@@ -404,7 +360,7 @@
     </main>
     <footer class="footer">
       <span>Templates: MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · MBTI® and Myers-Briggs® are registered trademarks of The Myers-Briggs Company; AgentTune is not affiliated. Tests use the open OEJTS instrument.</span>
-      <span><a href="/tests/">← all 12 tests</a></span>
+      <span><a href="/tests/">← All 12 quizzes</a></span>
     </footer>
 
   </div>
@@ -459,6 +415,7 @@
     const $ = id => document.getElementById(id);
     const advance = window.ATQuiz.transition();
     const draft = window.ATQuiz.draft(document, state, 32, 5, instrumentId+'@'+instrumentVersion);
+    window.ATQuiz.share({state,codec:window.ATQuiz.codec.digits(32,5),show:()=>showResult(),key:()=>{const r=computeType(state.answers);return r&&r.type||null;},extra:{get:()=>Object.keys(state.preferences).map(k=>k+state.preferences[k]).join(''),set:t=>{const p={};for(let i=0;i+3<=t.length;i+=3){const axis=t.slice(i,i+2),letter=t[i+2];if(['EI','SN','TF','JP'].includes(axis)&&axis.includes(letter))p[axis]=letter;}state.preferences=p;}}});
     draft.bind(() => { $("quiz-intro").hidden = true; $("quiz-runner").hidden = false; renderQuestion(); window.ATQuiz.focusScreen(document); });
 
     // ==================================================

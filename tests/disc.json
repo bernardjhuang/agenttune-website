@@ -1,0 +1,177 @@
+{
+  "schema": "agenttune-quiz-v1",
+  "slug": "disc",
+  "title": "DISC (ODAT)",
+  "page": "https://agent-tune.com/tests/disc",
+  "markdown": "https://agent-tune.com/tests/disc.md",
+  "group": "personality",
+  "time": "3 min",
+  "item_count": 16,
+  "item_unit": "statements",
+  "you_get": "Your work style (D, I, S or C) and its template.",
+  "instrument": {
+    "id": "agenttune-disc-legacy",
+    "version": "1.0.0"
+  },
+  "response_scale": [
+    "Disagree",
+    "Slightly disagree",
+    "Neutral",
+    "Slightly agree",
+    "Agree"
+  ],
+  "items": [
+    {
+      "id": "disc-01",
+      "text": "I put people under pressure.",
+      "dimension": "D",
+      "reverse": false
+    },
+    {
+      "id": "disc-02",
+      "text": "I have a strong need for power.",
+      "dimension": "D",
+      "reverse": false
+    },
+    {
+      "id": "disc-03",
+      "text": "I try to outdo others.",
+      "dimension": "D",
+      "reverse": false
+    },
+    {
+      "id": "disc-04",
+      "text": "I am always on the look out for ways to make money.",
+      "dimension": "D",
+      "reverse": false
+    },
+    {
+      "id": "disc-05",
+      "text": "I enjoy being part of a loud crowd.",
+      "dimension": "I",
+      "reverse": false
+    },
+    {
+      "id": "disc-06",
+      "text": "I want strangers to love me.",
+      "dimension": "I",
+      "reverse": false
+    },
+    {
+      "id": "disc-07",
+      "text": "I joke around a lot.",
+      "dimension": "I",
+      "reverse": false
+    },
+    {
+      "id": "disc-08",
+      "text": "I make lots of noise.",
+      "dimension": "I",
+      "reverse": false
+    },
+    {
+      "id": "disc-09",
+      "text": "I hesitate to criticize other people's ideas.",
+      "dimension": "S",
+      "reverse": false
+    },
+    {
+      "id": "disc-10",
+      "text": "I value cooperation over competition.",
+      "dimension": "S",
+      "reverse": false
+    },
+    {
+      "id": "disc-11",
+      "text": "I just want everyone to be equal.",
+      "dimension": "S",
+      "reverse": false
+    },
+    {
+      "id": "disc-12",
+      "text": "I seldom toot my own horn.",
+      "dimension": "S",
+      "reverse": false
+    },
+    {
+      "id": "disc-13",
+      "text": "I am emotionally reserved.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "disc-14",
+      "text": "I read the fine print.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "disc-15",
+      "text": "I love order and regularity.",
+      "dimension": "C",
+      "reverse": false
+    },
+    {
+      "id": "disc-16",
+      "text": "My first reaction to an idea is to see its flaws.",
+      "dimension": "C",
+      "reverse": false
+    }
+  ],
+  "scoring": {
+    "summary": "Sum of 4 items per letter (4 to 20). The unique highest is dominant; a blend is added when the runner-up is within 2 points. Equal highest scores are reported together.",
+    "spec": "https://agent-tune.com/tests/disc.md",
+    "local_only": true
+  },
+  "results": {
+    "template_map": {
+      "D": {
+        "label": "D Dominance template",
+        "url": "/library/disc/d-dominance",
+        "md": "/library/disc/d-dominance.md",
+        "note": "Lead with the result, recommendation, and next action."
+      },
+      "I": {
+        "label": "I Influence template",
+        "url": "/library/disc/i-influence",
+        "md": "/library/disc/i-influence.md",
+        "note": "Be energetic, conversational, and people-aware."
+      },
+      "S": {
+        "label": "S Steadiness template",
+        "url": "/library/disc/s-steadiness",
+        "md": "/library/disc/s-steadiness.md",
+        "note": "Be patient, calm, and consistent."
+      },
+      "C": {
+        "label": "C Conscientiousness template",
+        "url": "/library/disc/c-conscientiousness",
+        "md": "/library/disc/c-conscientiousness.md",
+        "note": "Be accurate, organized, and evidence-led."
+      }
+    },
+    "fallback_template": {
+      "label": "Browse the DISC templates",
+      "url": "/library/#disc",
+      "note": "This result does not point to a single template, so pick the one that fits you."
+    }
+  },
+  "next_step": {
+    "generator": {
+      "label": "Custom instructions generator",
+      "url": "/tools/custom-instructions-generator",
+      "note": "Write your own rules, or edit these."
+    },
+    "related": {
+      "label": "Take the 16-Type (MBTI-style)",
+      "url": "/tests/mbti",
+      "note": "5 min · 32 word pairs"
+    }
+  },
+  "result_link": {
+    "fragment": "#r=",
+    "encoding": "One digit per answer in item order (the response value).",
+    "note": "Opening the link shows the result without retaking."
+  },
+  "generated_for": "2026-11-27"
+}

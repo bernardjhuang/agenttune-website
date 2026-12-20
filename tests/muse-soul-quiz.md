@@ -72,3 +72,13 @@ Ask the user to pick one option per question (1–3), then assemble the matching
 
 ## Installation
 Follow https://agent-tune.com/resources/install-protocol.md and never silently overwrite existing `Soul.md` sections.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Meta Muse Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) | https://agent-tune.com/guides/muse-soul-md-templates |
+
+Result link: `https://agent-tune.com/tests/muse-soul-quiz#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/muse-soul-quiz.json

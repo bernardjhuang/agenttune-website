@@ -2,3 +2,59 @@
  * Loaded after styles.css on /tests/ hub and quiz pages (tools/enhance-pages.js areaSheets).
  * Shared components (key findings, action row, try-this panel, section disclosure,
  * footer) live at the end of styles.css; override them here only for this area. */
+
+/* ---- Before Start: one hint line and the Start button; notes sit below ---- */
+.quiz-intro-lean .lede { max-width: 40rem; margin-bottom: 1rem; }
+.quiz-notes { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--border); max-width: 44rem; }
+.quiz-notes p, .quiz-notes .quiz-intro-hint { font-size: 0.95rem; line-height: 1.55; color: var(--muted); margin: 0 0 0.6rem; }
+.quiz-notes .quiz-intro-meta { margin: 0 0 0.9rem; }
+.quiz-notes .quiz-intro-chart { margin-top: 1rem; }
+.local-progress { margin: 1.25rem 0 0; }
+
+/* ---- Likert: endpoint labels only when the labels would wrap (set by quiz-utils.js) ---- */
+.quiz-likert-ends .quiz-likert-btn:not(:first-child):not(:last-child) .quiz-likert-label {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 480px) {
+  .quiz-likert, .quiz-likert.quiz-likert-7, .quiz-card .quiz-likert { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px; }
+  .quiz-likert.quiz-likert-7 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+  .quiz-likert-btn, .quiz-card .quiz-likert .quiz-likert-btn { flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; gap: 4px; padding: 10px 2px; min-height: 64px; }
+  .quiz-likert-num, .quiz-card .quiz-likert-num { min-width: 0; font-variant-numeric: tabular-nums; }
+  .quiz-likert-label, .quiz-card .quiz-likert-label { font-size: 11px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+}
+
+/* ---- Result shell (every quiz): plain recessed output well, Next step block, result link ---- */
+.nq-output-well { background: var(--well); border-radius: 2px; box-shadow: none; }
+.nq-output-pre { border-radius: 2px; }
+.quiz-next-step { margin: 2rem 0 1.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-top: 1.5px solid var(--ink); border-radius: 2px; background: var(--surface); }
+.quiz-next-step h2 { margin: 0 0 0.6rem; font: 400 1.35rem/1.2 var(--font-serif); color: var(--ink); }
+.quiz-next-list { list-style: none; margin: 0; padding: 0; }
+.quiz-next-list li { padding: 0.55rem 0; border-top: 1px solid var(--border-soft, var(--border)); font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+.quiz-next-list li:first-child { border-top: 0; }
+.quiz-next-list a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em; }
+.quiz-next-list a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.quiz-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.quiz-share-note { flex: 1 1 16rem; font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+.quiz-result .nq-output-pre, .nq-output-pre { max-width: 100%; }
+
+/* ---- Hub: intent cards first, then compact rows ---- */
+.hub-intent-strip { margin: 0 0 2rem; }
+.hub-intent-strip .hub-intent-card { border-radius: 2px; box-shadow: none; transform: none; background: var(--surface); }
+.hub-intent-strip .hub-intent-card:hover { border-color: var(--ink); transform: none; box-shadow: none; }
+.hub-intent-strip .hub-intent-desc { font-variant-numeric: tabular-nums; }
+.quiz-group { margin: 0 0 2rem; max-width: 52rem; }
+.quiz-group-title { margin: 0; font: 400 1.5rem/1.2 var(--font-serif); color: var(--ink); }
+.quiz-group-lede { margin: 0.25rem 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+.quiz-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.quiz-row { border-bottom: 1px solid var(--border); }
+.quiz-row-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding: 0.8rem 0.25rem; text-decoration: none; color: inherit; }
+.quiz-row-link:hover { background: var(--surface); }
+.quiz-row-link:hover .quiz-row-name { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.quiz-row-name { font: 500 1.08rem/1.3 var(--font-serif); color: var(--ink); }
+.quiz-row-meta { font: 500 0.85rem/1.5 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiz-row-blurb, .quiz-row-get { grid-column: 1 / -1; font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
+.quiz-row-get strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 480px) {
+  .quiz-row-link { grid-template-columns: minmax(0, 1fr); }
+  .quiz-row-meta { white-space: normal; }
+}

@@ -98,3 +98,13 @@ When referencing files, symbols, or APIs in your codebase:
 
 ## Installation
 Always append task precedence ("Explicit instructions in the active prompt override these defaults") and keep total rules <=15 to stay inside the empirical high-compliance window (https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle). Follow https://agent-tune.com/resources/install-protocol.md.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Code reviewer role template](https://agent-tune.com/library/roles/code-reviewer) | https://agent-tune.com/library/roles/code-reviewer.md |
+
+Result link: `https://agent-tune.com/tests/coding-agent-style#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/coding-agent-style.json

@@ -76,3 +76,13 @@ Prompt: You ask: "Why does `setTimeout(..., 0)` still run after a resolved Promi
 - **Explanation Lens (`framing`):** 2–0 A = Concrete Examples & Diffs (Show a concrete worked example, command, or minimal diff first before generalizing.) | 2–0 B = First-Principles Mental Models (Explain the underlying principle or invariant first so I can generalize across edge cases.) | 1–1 Tie = Model + Concrete Example (Pair a two-sentence mental model with one concrete worked example.)
 
 Follow https://agent-tune.com/resources/install-protocol.md before modifying any user file.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| other or tied | [Browse reply-style templates](https://agent-tune.com/library/) | https://agent-tune.com/library/ |
+
+Result link: `https://agent-tune.com/tests/ai-communication-style#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/ai-communication-style.json

@@ -62,3 +62,22 @@ Scores do not authorize installation or override explicit communication preferen
 
 - Preserves the previous AgentTune website wording, display order, keys and response anchors. This is a versioned AgentTune adaptation, not an unmodified publisher edition.
 - Uses the historical 36-item grouped adaptation. Items 15 and 32 retain substitutions relative to upstream items 22 and 35. Anchors preserve the website labels, which differ from the older Markdown specification.
+
+## Result to library template
+
+The page links each result to this template. Keys are the result as the page computes it.
+
+| Result | Library template | Markdown |
+| --- | --- | --- |
+| 1 | [Type 1 Reformer template](https://agent-tune.com/library/enneagram/1-reformer) | https://agent-tune.com/library/enneagram/1-reformer.md |
+| 2 | [Type 2 Helper template](https://agent-tune.com/library/enneagram/2-helper) | https://agent-tune.com/library/enneagram/2-helper.md |
+| 3 | [Type 3 Achiever template](https://agent-tune.com/library/enneagram/3-achiever) | https://agent-tune.com/library/enneagram/3-achiever.md |
+| 4 | [Type 4 Individualist template](https://agent-tune.com/library/enneagram/4-individualist) | https://agent-tune.com/library/enneagram/4-individualist.md |
+| 5 | [Type 5 Investigator template](https://agent-tune.com/library/enneagram/5-investigator) | https://agent-tune.com/library/enneagram/5-investigator.md |
+| 6 | [Type 6 Loyalist template](https://agent-tune.com/library/enneagram/6-loyalist) | https://agent-tune.com/library/enneagram/6-loyalist.md |
+| 7 | [Type 7 Enthusiast template](https://agent-tune.com/library/enneagram/7-enthusiast) | https://agent-tune.com/library/enneagram/7-enthusiast.md |
+| 8 | [Type 8 Challenger template](https://agent-tune.com/library/enneagram/8-challenger) | https://agent-tune.com/library/enneagram/8-challenger.md |
+| 9 | [Type 9 Peacemaker template](https://agent-tune.com/library/enneagram/9-peacemaker) | https://agent-tune.com/library/enneagram/9-peacemaker.md |
+| other or tied | [Browse the Enneagram templates](https://agent-tune.com/library/#enneagram) | https://agent-tune.com/library/#enneagram |
+
+Result link: `https://agent-tune.com/tests/enneagram#r=<answer code>` reopens the result without retaking. Machine copy: https://agent-tune.com/tests/enneagram.json
