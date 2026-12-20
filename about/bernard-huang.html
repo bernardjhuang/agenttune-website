@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bernard Huang — Creator &amp; Researcher | AgentTune</title>
+  <title>Bernard Huang, creator of AgentTune</title>
   <meta name="description" content="Bernard Huang builds AgentTune: open empirical AI behavioral benchmarks across 25 model families, MIT custom instructions, and local psychometric tools." />
 
   <meta property="og:title" content="Bernard Huang — Creator &amp; Researcher | AgentTune" />
@@ -79,7 +79,11 @@
   <link rel="stylesheet" href="/styles.css" />
   <style>
     .about-body { max-width: 760px; margin: 0 auto; }
-    .about-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 18px 22px; margin: 6px 0 30px; font-size: 15.5px; line-height: 1.64; color: var(--ink); }
+    .about-summary { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border); padding: 16px 0; margin: 6px 0 30px; font-size: 15.5px; line-height: 1.64; color: var(--ink); }
+    .about-cite { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--border); padding: 14px 0 6px; margin: 0 0 30px; }
+    .about-cite h2 { margin-top: 0; font-size: 20px; }
+    .about-cite pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; margin: 0 0 14px; padding: 0; background: none; border: 0; }
+    .about-kicker { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--muted); margin: 0 0 12px; }
     .about-body h2 { font-family: var(--font-serif); font-size: 24px; font-weight: 500; letter-spacing: -0.012em; color: var(--ink); margin: 38px 0 12px; }
     .about-body p, .about-body li { font-size: 16px; line-height: 1.68; color: var(--ink); }
     .about-body p { margin: 0 0 14px; }
@@ -121,36 +125,42 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" style="padding-bottom: 10px;">
-        <p class="page-eyebrow">Author &amp; Maintainer · AgentTune</p>
+        <p class="page-eyebrow">Author and maintainer</p>
         <h1 class="h-hero h-research-hero">Bernard Huang</h1>
-        <p class="about-meta">Creator of AgentTune · Independent AI Behavioral Research &amp; Open Prompt Engineering</p>
+        <p class="about-meta">Creator of AgentTune · independent AI behavior research and open instructions</p>
       </section>
 
       <div class="about-body">
         <div class="about-summary">
-          <strong>Overview:</strong> I build <a href="/">AgentTune</a>, an independent open-source project measuring how large language models respond under standardized psychometric questionnaires and controlled instruction benchmarks, and publishing MIT-licensed custom instructions, specialist agent role prompts, and browser-only scoring tools.
+          <strong>Credentials:</strong> I build <a href="/">AgentTune</a>, an independent open-source project that tests how language models answer standard personality questionnaires and controlled instruction tasks. The data, scripts and MIT-licensed rules are all public. The questionnaires describe how a model answers a survey, not a clinical profile.
         </div>
+
+        <section class="about-cite" aria-labelledby="cite-h2">
+          <h2 id="cite-h2">What to cite</h2>
+          <pre>Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug]</pre>
+          <p>Cite the study page and its data file, and name the model versions and sample size. See <a href="/about">About</a> for what you can reuse and <a href="/methods">Methods</a> for how results should be read.</p>
+        </section>
 
         <h2>What I have built here</h2>
         <ul>
-          <li><strong><a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a>:</strong> 25 MIT Specialist Role prompts, 43 MIT communication style templates, Claude Code plugin bundles, and scoring helpers.</li>
-          <li><strong><a href="https://github.com/bernardjhuang/agenttune-benchmarks" target="_blank" rel="noopener">bernardjhuang/agenttune-benchmarks</a>:</strong> Open CSV and JSON datasets covering 25 AI model families and 33 behavior studies.</li>
-          <li><strong><a href="https://github.com/bernardjhuang/agenttune-website" target="_blank" rel="noopener">bernardjhuang/agenttune-website</a>:</strong> This site, 12 browser quizzes, 10 prompt tools, and the free MCP server at <code>https://agent-tune.com/mcp</code>.</li>
+          <li><strong><a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a>:</strong> 25 MIT specialist role prompts, 43 MIT communication style templates, Claude Code plugin bundles, and scoring helpers.</li>
+          <li><strong><a href="https://github.com/bernardjhuang/agenttune-benchmarks" target="_blank" rel="noopener">bernardjhuang/agenttune-benchmarks</a>:</strong> Open CSV and JSON datasets covering 25 AI model families and 34 studies.</li>
+          <li><strong><a href="https://github.com/bernardjhuang/agenttune-website" target="_blank" rel="noopener">bernardjhuang/agenttune-website</a>:</strong> This site, 12 browser quizzes, 10 tools, and the free MCP server at <code>https://agent-tune.com/mcp</code>.</li>
         </ul>
 
-        <h2>Research standards &amp; disclosure</h2>
+        <h2>Research standards and disclosure</h2>
         <ul>
-          <li><strong>Self-funded &amp; independent:</strong> AgentTune accepts zero sponsorships, paid placements, model-lab grants, or affiliate fees.</li>
+          <li><strong>Self-funded and independent:</strong> AgentTune accepts no sponsorships, paid placements, model-lab grants or affiliate fees.</li>
           <li><strong>No affiliation:</strong> Not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab evaluated here.</li>
-          <li><strong>Open grading:</strong> Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Read full details in <a href="/methods">How we tested</a>.</li>
+          <li><strong>Open grading:</strong> Task studies use 3-model blind panels or disclosed single graders paired with automatic checks. Details are in <a href="/methods">How we test</a>.</li>
         </ul>
 
-        <h2>Links &amp; contact</h2>
+        <h2>Links and contact</h2>
         <ul>
           <li>GitHub: <a href="https://github.com/bernardjhuang" target="_blank" rel="noopener">github.com/bernardjhuang</a></li>
-          <li>X / Twitter: <a href="https://x.com/bernardjhuang" target="_blank" rel="noopener">@bernardjhuang</a></li>
+          <li>X: <a href="https://x.com/bernardjhuang" target="_blank" rel="noopener">@bernardjhuang</a></li>
           <li>Email: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off--></li>
-          <li>Explore: <a href="/about">About →</a> · <a href="/research">34 Studies →</a> · <a href="/models/">25 Model Profiles →</a></li>
+          <li>Explore: <a href="/about">About</a> · <a href="/research">34 studies</a> · <a href="/models/">25 model profiles</a></li>
         </ul>
       </div>
     </main>
