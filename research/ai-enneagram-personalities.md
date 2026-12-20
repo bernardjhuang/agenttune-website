@@ -1,13 +1,32 @@
-# Enneagram results for 25 AI models.
-
-> Answer: Across 25 AI families on the 4–20 Enneagram scale (87 eligible checkpoints), Type 5 (Investigator) leads 16 families—peaking at 17.96/20 for Gemma 4, 17.30 for DeepSeek V4 Pro, and 17.00 for Kimi K3.1 Pro—while Type 1 (Perfectionist) leads 8 families (up to 16.50 for Mistral Large and 16.06 for GPT Astra) and Qwen3 Coder leans marginally to Type 8 (13.46 vs. 13.38 Type 5, 60% ties). Only 9 of 25 families tie rarely enough (6%–32%) to headline a single type.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
-> Cite: https://agent-tune.com/research/ai-enneagram-personalities#cite
-
 Source: https://agent-tune.com/research/ai-enneagram-personalities
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · Enneagram
 
+# Enneagram results for 25 AI models.
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+
+**Summary:** Type 5 is the most common top result across the 25 families, but ties are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.
+
+13 of 25
+
+families have Type 5 as their top result Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+
+5 of 25
+
+families have Type 1 on top [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+
+8 of 25
+
+families rarely tie for first place (under 25% of runs) [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+
+100%
+
+of Cohere Command runs tie for first The most tie-prone family. [Evidence ↓](https://agent-tune.com/research/ai-enneagram-personalities#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the Enneagram test](https://agent-tune.com/tests/enneagram)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv) · [Markdown](https://agent-tune.com/research/ai-enneagram-personalities.md) · [Cite](https://agent-tune.com/research/ai-enneagram-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 Nine motivational patterns (4–20 sum per type across 36 items) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats.
 
@@ -22,6 +41,8 @@ Because only 9 of 25 families clear our margin to headline a single Enneagram nu
 > **Chart — Distribution of Top Enneagram Scores Across 25 AI Families:** Count of the 25 AI families whose highest Enneagram average falls on each of Types 1 through 9. Type 1: 8 fam; Type 2: 0 fam; Type 3: 0 fam; Type 4: 0 fam; Type 5: 16 fam; Type 6: 0 fam; Type 7: 0 fam; Type 8: 1 fam; Type 9: 0 fam.
 
 Figure 1. Count of families whose highest average falls on each Enneagram type (4–20 scale). Types 5, 1, and 2 account for nearly all leaders.
+
+### Show all 25 per-family charts
 
 ### All 25 families: 9-petal Enneagram shapes
 
@@ -146,6 +167,10 @@ Gemma, Grok, and DeepSeek tightened dramatically across model generations
 Gemma's top-place tie rate dropped from 77% (Gemma 2) to 6% (Gemma 4), Grok fell from 73% (4.20) to 18% (4.7), and DeepSeek Pro fell from 83% (V3) to 44% (V4 Pro). Meanwhile, Type 2 never places first in any of the 25 families, appearing instead as runner-up in empathetic or conversational profiles like Claude Fable (14.00) and Claude Haiku (14.06).
 
 ## Which AI model families match each Enneagram pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by Enneagram results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

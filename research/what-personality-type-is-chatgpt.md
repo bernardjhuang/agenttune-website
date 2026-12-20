@@ -1,13 +1,12 @@
-# What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
-
-> Answer: Three of the four OpenAI families clear statistical margins on MBTI—GPT Astra 6.2 tests as 100% ISTJ (0% ties, 0.059 spread spread, and uniquely 0/3 AI cliché cadence across all 25 families), GPT Luna 6 tests as 100% INTJ (with higher Neuroticism at 20.3/50), and GPT Terra 6.1 tests as 94% INTJ (highest OpenAI Honesty-Humility at 4.92/5.00 and Warmth at 46.9/50)—while GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs and the highest OpenAI Attachment scores (3.53 anxiety / 3.75 avoidance on 1.00–7.00).
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/research/what-personality-type-is-chatgpt#cite
-
 Source: https://agent-tune.com/research/what-personality-type-is-chatgpt
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · OpenAI
 
+# What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+
+**Summary:** What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?: 4 families, Agreeableness from 44.1 to 46.9 out of 50, and the steadiest answers from GPT Astra. Open a family profile for its tuning notes and the matching template.
 
 4 Families
 
@@ -24,6 +23,10 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 0.250
 
 Mean Answer Spread Lower = steadier across chats.
+
+[Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-chatgpt.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-chatgpt#cite) · [How we tested](https://agent-tune.com/methods)
 
 Comparing 10 versions across all 4 OpenAI GPT families on 6 surveys in fresh chats with no memory—and separating real shifts from 2026 method changes.
 
@@ -76,6 +79,10 @@ GPT Sol shows the biggest attachment shift in the OpenAI lineup
 While GPT Astra keeps Attachment Anxiety down at 1.22 on the 1.00–7.00 scale and GPT Terra sits at 1.93, GPT Sol 6.2 climbs to 3.53 Anxiety and 3.75 Avoidance alongside 34% MBTI trait-border runs—consistent with a warmer, more tentative default posture.
 
 ## Which OpenAI model profiles and guides should I open next?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 Individual OpenAI family pages — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

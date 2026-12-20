@@ -2,3 +2,24 @@
  * Loaded after styles.css on research.html and /research/* study pages (not labs) (tools/enhance-pages.js areaSheets).
  * Shared components (key findings, action row, try-this panel, section disclosure,
  * footer) live at the end of styles.css; override them here only for this area. */
+
+/* Phone-fit charts (tools/research-charts.js `fit`): drawn on a 360-unit canvas, shown at container width. */
+.research-chart-scroll { overflow: visible; }
+.research-chart-scroll .research-chart[data-fit] { min-width: 0; width: 100%; max-width: 480px; }
+@media (max-width: 540px) {
+  .research-chart-scroll .research-chart[data-fit] { min-width: 0; max-width: none; }
+  .guide-prose .research-figure, .research-figure { padding-left: 0.6rem; padding-right: 0.6rem; }
+}
+
+/* Research hub */
+.hub-articles-grid.is-collapsed .hub-article-card[data-later] { display: none; }
+.hub-new { font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text, #9c3b1f); margin-right: 0.35rem; }
+.research-filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-top: 0.6rem; }
+.research-filter-row .research-filter-search { flex: 1 1 16rem; margin: 0; }
+.research-sort { display: flex; align-items: center; gap: 0.5rem; font: 500 0.9rem var(--font-sans); color: var(--muted); }
+.research-sort select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 0.45rem 0.6rem; min-height: 2.5rem; }
+.hub-strip { margin: 0.6rem 0 0; font: 400 0.95rem/1.5 var(--font-sans); color: var(--muted); }
+.hub-strip a { color: var(--ink); }
+.hub-more { margin: 1rem 0 0; }
+.hub-archive { margin-top: 1.5rem; }
+.hub-archive > summary { font-weight: 600; }

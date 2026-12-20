@@ -150,7 +150,7 @@ test("dist _headers prevents duplicate CORS/noindex headers, dist CSS is minifie
     assert.ok(distStyles.includes(sel), `dist/styles.css missing selector ${sel}`);
   }
 
-  for (const rel of ["models/claude-opus.html", "research/ai-trauma-detox-coaching-cures.html"]) {
+  for (const rel of ["models/claude-opus.html", "research/ai-multi-agent-peer-conformity.html"]) {
     const html = readDist(rel);
     assert.doesNotMatch(html, /\/guide-prompts\.js|\/compact-tunings\.js/, `dist/${rel} should not load unused prompt scripts`);
   }

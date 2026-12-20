@@ -309,4 +309,233 @@ function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1,
   return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${colHdrs}${body}</svg>`;
 }
 
-module.exports = { figure, groupedBars, stackedRows, smallMultiples, plane, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix };
+
+/* ---------------------------------------------------------------------------
+ * Phone-fit charts (`fit` namespace)
+ *
+ * Same signatures as the originals, drawn on a 360-unit canvas that the page
+ * shows at 343px without sideways scrolling (see resources/css/research.css),
+ * brand palette only, labels printed on the bars instead of in a legend.
+ * Research pages use these; model profiles and roles keep the originals above.
+ * ------------------------------------------------------------------------- */
+const FIT = (() => {
+  const W = 360;
+  const FOCAL = '#9c3b1f', SECOND = '#3e5a4c', CH_INK = '#1c1a17', CH_MID = '#655e54', CH_SOFT = '#9e9587', TRACK = '#ece5d8';
+  const RAMP = [FOCAL, SECOND, CH_MID, CH_SOFT, CH_INK, '#c9c2b4'];
+  const LEGACY = {
+    '#c8553d': FOCAL, '#a8482a': FOCAL, '#d99632': FOCAL, '#855b1c': FOCAL, '#9f4427': FOCAL, '#e07a8a': FOCAL, '#914d59': FOCAL, '#9c3b1f': FOCAL,
+    '#3a72c4': SECOND, '#2f8a5b': SECOND, '#246f48': SECOND, '#5b4dc0': SECOND, '#3160a7': SECOND, '#3e5a4c': SECOND,
+    '#1e1d1a': CH_INK, '#1c1a17': CH_INK, '#7a7468': CH_MID, '#655e54': CH_MID, '#9e9587': CH_SOFT, '#c9c2b4': CH_SOFT
+  };
+  const brand = (c) => LEGACY[String(c || '').toLowerCase()] || CH_MID;
+  const ell = (s, n) => { s = String(s); return s.length > n ? s.slice(0, Math.max(1, n - 1)).trimEnd() + '…' : s; };
+  const CW = 6.1; // average character width at 11px
+  const wrap = (id, title, desc, descText, H, body, defs = '') =>
+    `<svg class="research-chart" data-fit="1" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d">${defs}<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${body}</svg>`;
+  const T = (x, y, txt, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.size || 11}"${o.bold ? ' font-weight="600"' : ''} fill="${o.fill || CH_INK}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.extra || ''}>${esc(txt)}</text>`;
+  const bar = (x, y, w, h, color, reported) => reported
+    ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${h}" rx="2" fill="${PAPER}" stroke="${color}" stroke-width="1.5"/>`
+    : `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${h}" rx="2" fill="${color}"/>`;
+  const track = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${TRACK}"/>`;
+
+  function legendFit(items, y0) {
+    let cx = 0, cy = y0, rows = 1;
+    const g = items.map((s) => {
+      const label = ell(s.name + evidenceSuffix(s), 34), w = 18 + label.length * CW + 12;
+      if (cx + w > W && cx > 0) { cx = 0; cy += 16; rows++; }
+      const out = `<g transform="translate(${cx}, ${cy})"><rect x="0" y="-9" width="11" height="11" rx="2" fill="${s.fill || (s.reported ? PAPER : s.color)}" stroke="${s.color}" stroke-width="${s.reported || s.fill ? 1.2 : 0}"/>${T(16, 0, label, { fill: CH_INK })}</g>`;
+      cx += w;
+      return out;
+    }).join('');
+    return { g, h: rows * 16 + 6 };
+  }
+
+  function horizontalBars({ id, title, desc, rows, max, min = 0, decimals = 1, unit = '', cutoff = null, cutoffLabel = '', legendItems = null }) {
+    const lg = legendItems ? legendFit(legendItems.map((i) => ({ ...i, color: brand(i.color) })), 12) : null;
+    let top = lg ? lg.h + 4 : 2;
+    if (cutoff != null && cutoffLabel) top += 14;
+    const pitch = 31, track0 = 0, trackW = W;
+    const xPos = (v) => (Math.max(0, Math.min(max - min, v - min)) / (max - min)) * trackW;
+    const H = top + rows.length * pitch + 18;
+    const body = rows.map((r, ri) => {
+      const y = top + ri * pitch, w = xPos(r.value);
+      const val = fmt(r.value, decimals) + unit + (r.badge ? ' ' + r.badge : '');
+      const room = Math.floor((W - val.length * CW - 10) / CW);
+      const lab = ell(r.label, room);
+      const sub = r.sub && (lab.length + r.sub.length + 2) <= room ? T(lab.length * CW * 1.04 + 6, y + 10, r.sub, { fill: CH_MID }) : '';
+      return T(0, y + 10, lab, { bold: true }) + sub + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, trackW, 8) + bar(0, y + 15, w, 8, brand(r.color), r.reported);
+    }).join('');
+    let cut = '';
+    if (cutoff != null && cutoff >= min && cutoff <= max) {
+      const cx = xPos(cutoff);
+      cut = `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top + 12}" y2="${H - 18}" stroke="${CH_MID}" stroke-width="1.2" stroke-dasharray="4 3"/>` + (cutoffLabel ? T(Math.min(Math.max(cx, 60), W - 60), top - 2, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'middle' }) : '');
+    }
+    const axis = T(0, H - 4, String(min), { fill: CH_MID }) + T(W, H - 4, 'scale ' + min + ' to ' + max + unit, { fill: CH_MID, anchor: 'end' });
+    const descText = rows.map((r) => `${r.label}${evidenceSuffix(r)}: ${fmt(r.value, decimals)}${unit}`).join('; ');
+    return wrap(id, title, desc, descText, H, (lg ? lg.g : '') + body + cut + axis);
+  }
+
+  // categories x series as labelled bars in blocks, one block per category.
+  function groupedBars({ id, title, desc, categories, series, max, min = 0, decimals = 1, mid = null, poles = null }) {
+    const n = series.length;
+    const two = series.map((s) => brand(s.color));
+    if (n === 2 && two[0] === two[1]) two[1] = two[0] === FOCAL ? SECOND : FOCAL;
+    const col = (i) => (n <= 2 ? two[i] : RAMP[i % RAMP.length]);
+    const single = n === 1;
+    const nameLen = single ? Math.max(...categories.map((c) => String(c).length)) : Math.max(...series.map((s) => (s.name + evidenceSuffix(s)).length));
+    const stack = nameLen * CW > 150; // long names: label above the bar, value on the same line
+    const labelW = stack ? 0 : Math.min(150, nameLen * CW + 8);
+    const valW = stack ? 0 : 44, tx = stack ? 0 : labelW + 6, tw = W - tx - valW;
+    const xPos = (v) => (Math.max(0, Math.min(max - min, v - min)) / (max - min)) * tw;
+    const rowH = stack ? 31 : 20, headH = (!single && categories.length > 1) ? 20 : 0, gap = single ? 0 : 10;
+    let y = 4;
+    const parts = [];
+    const row = (label, v, color, reported) => {
+      const val = fmt(v, decimals);
+      if (stack) {
+        parts.push(T(0, y + 11, ell(label, Math.floor((W - val.length * CW - 12) / CW))) + T(W, y + 11, val, { bold: true, anchor: 'end' }) + track(0, y + 16, W, 9) + bar(0, y + 16, xPos(v), 9, color, reported));
+      } else {
+        parts.push(T(0, y + 13, ell(label, Math.floor(labelW / CW))) + track(tx, y + 3, tw, 12) + bar(tx, y + 3, xPos(v), 12, color, reported) + T(W, y + 13, val, { bold: true, anchor: 'end' }));
+      }
+      y += rowH;
+    };
+    categories.forEach((c, ci) => {
+      if (single) {
+        const v = series[0].values[ci];
+        if (v != null) row(c, v, col(0), series[0].reported);
+        return;
+      }
+      if (headH) {
+        parts.push(T(0, y + 12, c, { bold: true }) + (poles && poles[ci] ? T(Math.max(80, String(c).length * 6.6 + 14), y + 12, poles[ci], { fill: CH_MID }) : ''));
+        y += headH;
+      }
+      const top0 = y;
+      series.forEach((s, si) => {
+        const v = s.values[ci];
+        if (v != null) row(s.name + evidenceSuffix(s), v, col(si), s.reported);
+      });
+      if (mid != null && !stack) { const mx = tx + xPos(mid); parts.push(`<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${top0}" y2="${y}" stroke="${CH_MID}" stroke-width="1" stroke-dasharray="3 3"/>`); }
+      y += gap;
+    });
+    const H = Math.ceil(y + 4);
+    const descText = single
+      ? `${series[0].name}${evidenceSuffix(series[0])}: ${categories.map((c, i) => (series[0].values[i] == null ? null : `${c} ${fmt(series[0].values[i], decimals)}`)).filter(Boolean).join(', ')}`
+      : series.map((s) => `${s.name}${evidenceSuffix(s)}: ${categories.map((c, i) => (s.values[i] == null ? null : `${c} ${fmt(s.values[i], decimals)}`)).filter(Boolean).join(', ')}`).join('; ');
+    return wrap(id, title, desc, descText, H, parts.join(''));
+  }
+
+  function traitSpectrum({ id, title, desc, series, traits = DEFAULT_B5_TRAITS, min = 10, max = 50, mid = 30, decimals = 1 }) {
+    return groupedBars({ id, title, desc, categories: traits.map((t) => t.label), poles: traits.map((t) => t.poles), series, min, max, mid, decimals });
+  }
+
+  function stackedRows({ id, title, desc, rows, segs, max = 100 }) {
+    const items = segs.map((s, i) => ({ name: s.name, color: RAMP[i % RAMP.length], fill: s.hatch ? `url(#${id}-hatch)` : undefined }));
+    const lg = legendFit(items, 12);
+    const top = lg.h + 4, pitch = 40;
+    const H = top + rows.length * pitch + 4;
+    const defs = `<defs><pattern id="${id}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${PAPER}"/><line x1="0" y1="0" x2="0" y2="6" stroke="${FOCAL}" stroke-width="3"/></pattern></defs>`;
+    const body = rows.map((r, ri) => {
+      const y = top + ri * pitch;
+      let x = 0;
+      const parts = segs.map((s, si) => {
+        const v = r.values[s.key] || 0;
+        if (!v) return '';
+        const w = (v / max) * W, color = RAMP[si % RAMP.length];
+        const txt = w > 24 ? T(x + w / 2, y + 28, String(v), { bold: true, fill: ['#9e9587', '#c9c2b4'].includes(color) ? CH_INK : '#f8f4ec', anchor: 'middle' }) : '';
+        const g = `<rect x="${x.toFixed(1)}" y="${y + 15}" width="${w.toFixed(1)}" height="19" fill="${s.hatch ? `url(#${id}-hatch)` : color}" stroke="${s.hatch ? FOCAL : PAPER}" stroke-width="1"/>` + txt;
+        x += w;
+        return g;
+      }).join('');
+      return T(0, y + 10, r.label, { bold: true }) + parts;
+    }).join('');
+    const descText = rows.map((r) => `${r.label}: ${segs.map((s) => (r.values[s.key] ? `${s.name} ${r.values[s.key]}` : null)).filter(Boolean).join(', ')}`).join('; ');
+    return wrap(id, title, desc, descText, H, lg.g + body, defs);
+  }
+
+  function lineTrajectory({ id, title, desc, xLabels, series, min = 0, max = 100, yLabel = '', decimals = 1, height = 250, cutoff = null, cutoffLabel = '' }) {
+    const lg = legendFit(series.map((s, i) => ({ ...s, color: RAMP[i % RAMP.length] })), 12);
+    const top = lg.h + 8 + (yLabel ? 14 : 0), padL = 30, padR = 40, padB = 26;
+    const H = height + lg.h, plotW = W - padL - padR, plotH = H - top - padB;
+    const n = xLabels.length;
+    const xPos = (i) => (n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW);
+    const yPos = (v) => top + plotH - ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * plotH;
+    const grid = Array.from({ length: 5 }, (_, i) => {
+      const val = min + ((max - min) * i) / 4, y = yPos(val);
+      return `<line x1="${padL}" x2="${padL + plotW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i === 0 ? GRID : '#dfd7c8'}" stroke-width="${i === 0 ? 1 : 0.7}"${i === 0 ? '' : ' stroke-dasharray="3 3"'}/>` + T(padL - 5, y + 4, Number.isInteger(val) ? String(val) : val.toFixed(1), { fill: CH_MID, anchor: 'end' });
+    }).join('');
+    const every = n > 6 ? 2 : 1;
+    const xAxis = xLabels.map((l, i) => (i % every === 0 || i === n - 1) ? T(xPos(i), H - 6, ell(l, 9), { anchor: 'middle' }) : '').join('');
+    let cut = '';
+    if (cutoff != null && cutoff >= min && cutoff <= max) {
+      const cy = yPos(cutoff);
+      cut = `<line x1="${padL}" x2="${padL + plotW}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${CH_MID}" stroke-width="1.1" stroke-dasharray="4 3"/>` + (cutoffLabel ? T(padL + plotW, cy - 4, cutoffLabel, { bold: true, fill: CH_MID, anchor: 'end' }) : '');
+    }
+    const ends = [];
+    const lines = series.map((s, si) => {
+      const color = RAMP[si % RAMP.length];
+      let d = '', open = false; const pts = [];
+      s.values.forEach((v, i) => {
+        if (v == null || Number.isNaN(v)) { open = false; return; }
+        const cx = xPos(i), cy = yPos(v);
+        d += `${open ? 'L' : 'M'}${cx.toFixed(1)} ${cy.toFixed(1)} `; open = true; pts.push({ v, cx, cy });
+      });
+      if (pts.length) ends.push({ color, last: pts[pts.length - 1], ly: pts[pts.length - 1].cy + 4 });
+      const dash = (s.dashed || si >= 2) ? ` stroke-dasharray="${si >= 3 ? '2 3' : '5 3'}"` : '';
+      return (d ? `<path d="${d.trim()}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${dash}/>` : '') + pts.map((p) => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.2" fill="${PAPER}" stroke="${color}" stroke-width="1.8"/>`).join('');
+    }).join('');
+    ends.sort((a, b) => a.ly - b.ly);
+    for (let i = 1; i < ends.length; i++) ends[i].ly = Math.max(ends[i].ly, ends[i - 1].ly + 12);
+    const endTxt = ends.map((e) => T(e.last.cx + 7, e.ly, fmt(e.last.v, decimals), { bold: true, fill: e.color })).join('');
+    const yl = yLabel ? T(0, top - 6, yLabel, { fill: CH_MID }) : '';
+    const descText = series.map((s) => `${s.name}${evidenceSuffix(s)}: ${xLabels.map((xl, i) => (s.values[i] == null ? null : `${xl} ${fmt(s.values[i], decimals)}`)).filter(Boolean).join(', ')}`).join('; ');
+    return wrap(id, title, desc, descText, H, lg.g + yl + grid + cut + lines + endTxt + xAxis);
+  }
+
+  function divergingBars({ id, title, desc, rows, min = -2, max = 2, leftLabel = 'Negative', rightLabel = 'Positive', decimals = 2, label = null }) {
+    const top = 20, pitch = 31, H = top + rows.length * pitch + 6;
+    const toX = (v) => ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * W, zeroX = toX(0);
+    const fmtV = (v) => (label ? label(v) : (v > 0 ? '+' : '') + v.toFixed(decimals));
+    const head = T(0, 11, '← ' + leftLabel, { bold: true, fill: CH_MID }) + T(W, 11, rightLabel + ' →', { bold: true, anchor: 'end' });
+    const body = rows.map((r, ri) => {
+      const y = top + ri * pitch, vx = toX(r.value), x = Math.min(zeroX, vx), w = Math.max(1.5, Math.abs(vx - zeroX));
+      const col = r.value < 0 ? brand(r.negColor || CH_MID) : brand(r.color);
+      const val = fmtV(r.value), room = Math.floor((W - val.length * CW - 10) / CW);
+      return T(0, y + 10, ell(r.label, room), { bold: true }) + T(W, y + 10, val, { bold: true, anchor: 'end' }) + track(0, y + 15, W, 8) + bar(x, y + 15, w, 8, col, false);
+    }).join('');
+    const zero = `<line x1="${zeroX.toFixed(1)}" x2="${zeroX.toFixed(1)}" y1="${top + 12}" y2="${H - 4}" stroke="${CH_INK}" stroke-width="1"/>`;
+    const descText = rows.map((r) => `${r.label}: ${fmtV(r.value)}`).join('; ');
+    return wrap(id, title, desc, descText, H, head + body + zero);
+  }
+
+  function heatmapMatrix({ id, title, desc, rows, cols, values, min = -1, max = 1, decimals = 2 }) {
+    const labelW = Math.min(112, Math.max(64, Math.max(...rows.map((r) => String(r).length)) * CW + 6));
+    const cellW = (W - labelW) / cols.length, cellH = 26;
+    const rotate = Math.max(...cols.map((c) => String(c).length)) * CW > cellW - 2;
+    const headH = rotate ? 58 : 24;
+    const H = headH + rows.length * cellH + 6;
+    const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+    const mixc = (to, t) => `rgb(${lerp(244, to[0], t)},${lerp(239, to[1], t)},${lerp(230, to[2], t)})`;
+    const cellColor = (v) => {
+      const m = (min + max) / 2;
+      return v >= m ? mixc([156, 59, 31], Math.min(1, Math.max(0, (v - m) / Math.max(1e-9, max - m)))) : mixc([62, 90, 76], Math.min(1, Math.max(0, (m - v) / Math.max(1e-9, m - min))));
+    };
+    const hdr = cols.map((c, ci) => {
+      const cx = labelW + (ci + 0.5) * cellW;
+      return rotate ? `<text x="${cx.toFixed(1)}" y="${headH - 6}" font-size="11" font-weight="600" fill="${CH_INK}" transform="rotate(-40 ${cx.toFixed(1)} ${headH - 6})">${esc(ell(c, 12))}</text>` : T(cx, headH - 8, ell(c, Math.floor(cellW / CW)), { bold: true, anchor: 'middle' });
+    }).join('');
+    const body = rows.map((r, ri) => {
+      const y = headH + ri * cellH;
+      return T(0, y + 17, ell(r, Math.floor(labelW / CW)), { bold: true }) + cols.map((_, ci) => {
+        const v = values[ri][ci], x = labelW + ci * cellW;
+        const dark = Math.abs(v - (min + max) / 2) / Math.max(1e-9, (max - min) / 2) >= 0.52;
+        return `<rect x="${x.toFixed(1)}" y="${y}" width="${cellW.toFixed(1)}" height="${cellH}" fill="${cellColor(v)}" stroke="${PAPER}" stroke-width="1.5"/>` + T(x + cellW / 2, y + 17, v.toFixed(decimals), { bold: dark, fill: dark ? '#f8f4ec' : CH_INK, anchor: 'middle' });
+      }).join('');
+    }).join('');
+    const descText = rows.map((r, ri) => `${r}: ${cols.map((c, ci) => `${c} ${values[ri][ci].toFixed(decimals)}`).join(', ')}`).join('; ');
+    return wrap(id, title, desc, descText, H, hdr + body);
+  }
+
+  return { figure, groupedBars, stackedRows, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, smallMultiples, plane, brand };
+})();
+
+module.exports = { figure, groupedBars, stackedRows, smallMultiples, plane, horizontalBars, divergingBars, traitSpectrum, lineTrajectory, heatmapMatrix, fit: FIT };

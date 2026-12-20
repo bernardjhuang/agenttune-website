@@ -8,7 +8,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const charts = require('./research-charts');
+const charts = require('./research-charts').fit;
 
 const ROOT = path.resolve(__dirname, '..');
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -288,6 +288,8 @@ function build540BehavioralChart(id) {
 // ---------- Per-Page Injectors ----------
 
 function updateSpec(file, updater) {
+  // Only current research specs are rebuilt here; guide specs belong to the guides area and retired specs no longer exist.
+  if (!file.startsWith('research/src/') || !fs.existsSync(path.join(ROOT, file))) return;
   const full = path.join(ROOT, file);
   const spec = JSON.parse(fs.readFileSync(full, 'utf8'));
   for (const sec of spec.sections) sec.html = stripCharts(sec.html);
@@ -601,6 +603,8 @@ updateSpec('research/src/ai-personality-repeatability.json', (spec) => {
 // ---------- Static Hand-Authored HTML Pages ----------
 
 function injectHtmlPage(file, updater) {
+  // Generated pages (Atlas, retired notes) are not edited here; only the hand-kept hub is.
+  if (file !== 'research.html' || !fs.existsSync(path.join(ROOT, file))) return;
   const full = path.join(ROOT, file);
   let html = stripCharts(fs.readFileSync(full, 'utf8'));
   html = updater(html);

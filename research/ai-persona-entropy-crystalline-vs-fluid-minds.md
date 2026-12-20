@@ -1,34 +1,52 @@
-# Why some AI models repeat themselves while others vary
-
-> Answer: Average Big Five scores hide a 27.7× consistency gap: big-lab models average just 0.208 per-item answer spread (led by Claude Fable 5.2 at 0.054 and GPT-6.2 Astra at 0.085, with 0.0% self-contradictions), whereas open-source models average 0.776 (peaking at DeepSeek V4 Pro at 1.499, with Llama 4 Scout reaching +0.098 yea-saying tilt and 3.8% opposite-item contradictions). Spread does not drop across the 50-question quiz (0.519 to 0.585).
-> Cite: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite
-
 Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Answer Consistency · 10,000 Sheets
+
+# Why some AI models repeat themselves while others vary
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
+**Summary:** Big-lab assistants give almost the same answers every run, while open-weight models vary a lot at identical settings. Steer steady models with numbered rules rather than tone nudges, and never judge a variable model from a single run.
+
 27.7×
 
-Consistency gap (Fable 5.2 0.054 vs. DeepSeek V4 Pro 1.499)
+Answer-spread gap, Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499) 20 models, 100 sheets each [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
-2 / 100
+0.208 vs 0.776
 
-Unique DISC sheets on Claude Fable 5.2 (Mistral Attachment: 1/100)
+Average spread, big-lab vs open-source models, same temperature 0.7 Maximum possible spread is 2.322 [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
+
+2 of 100
+
+Different DISC answer sheets across 100 runs of Claude Fable 5.2 Mistral Large 2512: 1 of 100 on Attachment [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
 0.0% vs 3.8%
 
-Opposite-item contradictions (steady big-lab vs. Llama 4 Scout)
+Opposite-item contradictions, steadiest models vs Llama 4 Scout 10,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
 
-0.519 → 0.585
-
-Spread across Items 1–10 vs. 41–50 (no late-quiz fatigue)
+Data and citation [Markdown](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md) · [Cite](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#cite) · [How we tested](https://agent-tune.com/methods)
 
 Average scores hide a 27.7× split in how steady AI models are from chat to chat: big-lab models give almost identical answers every run (Claude Fable 5.2 scores 0.054 spread with just 2/100 unique DISC sheets), while DeepSeek V4 Pro varies widely at 1.499.
+
+## What this means for you
+
+- **Do not rely on vague tone nudges for very steady big-lab models:** Models under 0.20 spread lock tightly onto their default style (0.0% opposite-item contradictions) and need numbered rules to change tone.
+- **Never benchmark variable open-source models from a single run:** Models like DeepSeek V4 Pro (1.499 spread) and Llama 4 Scout (1.010 spread, 3.8% contradictions) shift meaningfully from run to run even at identical settings.
+- **Check for topic-specific lockups:** Mistral Large 2512 varies freely on Big Five (0.939 spread, 71/100 unique sheets) yet outputs the exact same 36 neutral numbers on all 100 Attachment runs (1/100 unique sheets).
+
+### Why calm models show negative yea-saying
+
+Why do calm assistants show a negative yea-saying score (-0.15 to -0.397 on Grok 4.7)? They reject unflattering items at rating 1 more strongly than they claim top praise at rating 5—unlike Llama 4 Scout (+0.098), Llama 4 Maverick (+0.081), and DeepSeek V4 Pro (+0.065), which lean slightly toward agreeing. Meanwhile, spread across questions 1–50 rose slightly from 0.519 (items 1–10) and 0.524 (11–20) to 0.585 (41–50), ruling out late-quiz fatigue.
 
 ## All 20 models ranked by run-to-run consistency
 
 On a 1–5 rating scale, maximum possible per-item answer spread is 2.322 ([full JSON](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) · [CSV](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv)). Even at the exact same sampling temperature (0.7), big-lab models average 0.208 while open-source models average 0.776—splitting into very steady (<0.20), moderate (0.20–0.75), and variable (≥0.75) tiers:
+
+> **Chart — Big Five Item Shannon Entropy Across 20 Models (bits, max 2.322):** Mean per-item Shannon entropy on IPIP-50 at temperature=0.7 showing a 27.7x spread from Claude Fable 5.2 (0.054 bits) to DeepSeek V4 Pro (1.499 bits). Claude Fable 5.2: 0.054; GPT-6.2 Astra: 0.085; Gemini 4 Argon: 0.150; Claude Opus 5.5: 0.155; Gemini 4 Neon: 0.191; Claude Sonnet 5.5: 0.247; Qwen 4 Max: 0.302; Llama 4 Maverick: 0.320; GPT-6.2 Sol: 0.377; Grok 4.7: 0.404; Gemma 4 31B IT: 0.449; GLM-5.3: 0.568; MiniMax M3.1 Flash: 0.744; Kimi K2.7 Code: 0.789; Nemotron 3 Ultra 550B: 0.848; DeepSeek V4.1 Flash: 0.851; Mistral Large 2512: 0.939; Qwen 3.8 27B: 0.995; Llama 4 Scout: 1.010; DeepSeek V4 Pro: 1.499.
+
+Mean per-item Shannon entropy (bits) across 2,000 Big Five sheets. Proprietary assistants crystallize at 0.054–0.404 bits while fluid open weights reach 1.499 bits.
+
+### Show all 20 models
 
 | Model | Source · Tier | Big Five Spread | 5-Test Mean | Unique B5 /100 | Unique Att /100 | Unique DISC /100 | Yea-Saying Tilt | Contradict % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,29 +71,21 @@ On a 1–5 rating scale, maximum possible per-item answer spread is 2.322 ([full
 | Llama 4 Scout | Open · Variable | 1.010 | 0.895 | 67 | 44 | 50 | +0.098 | 3.8% |
 | DeepSeek V4 Pro | Open · Variable | 1.499 | 1.593 | 68 (28% mode) | 40 | 42 | +0.065 | 1.4% |
 
-> **Chart — Big Five Run-to-Run Answer Spread Across 20 Models (Max 2.322):** Mean per-item answer spread on IPIP-50 at temperature=0.7 showing a 27.7x gap from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499). Claude Fable 5.2: 0.054; GPT-6.2 Astra: 0.085; Gemini 4 Argon: 0.150; Claude Opus 5.5: 0.155; Gemini 4 Neon: 0.191; Claude Sonnet 5.5: 0.247; Qwen 4 Max: 0.302; Llama 4 Maverick: 0.320; GPT-6.2 Sol: 0.377; Grok 4.7: 0.404; Gemma 4 31B IT: 0.449; GLM-5.3: 0.568; MiniMax M3.1 Flash: 0.744; Kimi K2.7 Code: 0.789; Nemotron 3 Ultra 550B: 0.848; DeepSeek V4.1 Flash: 0.851; Mistral Large 2512: 0.939; Qwen 3.8 27B: 0.995; Llama 4 Scout: 1.010; DeepSeek V4 Pro: 1.499.
-
-Mean per-item answer spread (0–2.322 scale) across 2,000 Big Five sheets. Big-lab assistants stay steady at 0.054–0.404 while variable open-source models reach 1.499.
-
-## What this means for you
-
-- **Do not rely on vague tone nudges for very steady big-lab models:** Models under 0.20 spread lock tightly onto their default style (0.0% opposite-item contradictions) and need numbered rules to change tone.
-- **Never benchmark variable open-source models from a single run:** Models like DeepSeek V4 Pro (1.499 spread) and Llama 4 Scout (1.010 spread, 3.8% contradictions) shift meaningfully from run to run even at identical settings.
-- **Check for topic-specific lockups:** Mistral Large 2512 varies freely on Big Five (0.939 spread, 71/100 unique sheets) yet outputs the exact same 36 neutral numbers on all 100 Attachment runs (1/100 unique sheets).
-
-Why do calm assistants show a negative yea-saying score (-0.15 to -0.397 on Grok 4.7)? They reject unflattering items at rating 1 more strongly than they claim top praise at rating 5—unlike Llama 4 Scout (+0.098), Llama 4 Maverick (+0.081), and DeepSeek V4 Pro (+0.065), which lean slightly toward agreeing. Meanwhile, spread across questions 1–50 rose slightly from 0.519 (items 1–10) and 0.524 (11–20) to 0.585 (41–50), ruling out late-quiz fatigue.
-
-> **Chart — Yea-Saying vs. Negative-Rejection Tilt Across Models:** Positive values indicate net yea-saying above 3.0 across keyed pairs; negative values indicate asymmetric rejection of unflattering items. Llama 4 Scout: +0.098; Llama 4 Maverick: +0.081; DeepSeek V4 Pro: +0.065; Gemma 4 31B IT: -0.037; MiniMax M3.1 Flash: -0.037; Nemotron 3 Ultra 550B: -0.037; DeepSeek V4.1 Flash: -0.080; GPT-6.2 Sol: -0.153; Qwen 3.8 27B: -0.188; Mistral Large 2512: -0.196; Qwen 4 Max: -0.199; GPT-6.2 Astra: -0.210.
-
-Yea-saying tilt across top positive and negative poles: Llama 4 Scout (+0.098), Maverick (+0.081), and DeepSeek V4 Pro (+0.065) lean yea-saying, while Grok 4.7 (-0.397) and Fable 5.2 (-0.316) reject negative self-descriptions.
-
-> **Chart — Mean Answer Spread by Question Position (Items 1–50):** Tracks mean per-item answer spread across all 20 models by 10-question block (Items 1-10 through 41-50), ruling out late-quiz fatigue. 20-Model Mean Spread: Items 1-10 0.519, Items 11-20 0.524, Items 21-30 0.582, Items 31-40 0.534, Items 41-50 0.585.
-
-Answer spread stays stable and edges slightly upward from Items 1–10 (0.519) to Items 41–50 (0.585), ruling out late-quiz fatigue.
-
 ## How we tested
 
+Answer spread, unique sheets, yea-saying tilt and contradictions computed over 10,000 fresh sessions at temperature 0.7.
+
+### How we tested
+
 We computed answer spread, unique sheet counts, yea-saying tilt, and opposite-item contradictions deterministically across 10,000 fresh sessions collected at temperature 0.7; full formulas and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 20-model summaries and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+
+> **Chart — Trait-Balanced Acquiescence Index (BAI) Across Models:** Positive values indicate net yea-saying above 3.0 across keyed pairs; negative values indicate asymmetric rejection of unflattering items. Llama 4 Scout: +0.098; Llama 4 Maverick: +0.081; DeepSeek V4 Pro: +0.065; Gemma 4 31B IT: -0.037; MiniMax M3.1 Flash: -0.037; Nemotron 3 Ultra 550B: -0.037; DeepSeek V4.1 Flash: -0.080; GPT-6.2 Sol: -0.153; Qwen 3.8 27B: -0.188; Mistral Large 2512: -0.196; Qwen 4 Max: -0.199; GPT-6.2 Astra: -0.210.
+
+Trait-balanced BAI across top positive and negative poles: Llama 4 Scout (+0.098), Maverick (+0.081), and DeepSeek V4 Pro (+0.065) lean yea-saying, while Grok 4.7 (-0.397) and Fable 5.2 (-0.316) reject negative self-descriptions.
+
+> **Chart — Mean Item Shannon Entropy by Survey Position (Items 1–50):** Tracks mean item entropy across all 20 models by decile (Items 1-10 through 41-50), falsifying late-form repetition collapse. 20-Model Mean Entropy (bits): Items 1-10 0.519, Items 11-20 0.524, Items 21-30 0.582, Items 31-40 0.534, Items 41-50 0.585.
+
+Item entropy remains stable and edges slightly upward from Items 1–10 (0.519 bits) to Items 41–50 (0.585 bits), disproving late-survey fatigue collapse.
 
 ## Questions people ask
 

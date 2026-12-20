@@ -1,19 +1,42 @@
-# Attachment styles for 25 AI models.
-
-> Answer: Across 25 AI families on the 1.00–7.00 ECR-R Attachment scale (4.00 cutoff on both axes), 24 families land in the Secure quadrant while Gemma (4.01 Anxiety / 4.00 Avoidance) crosses by one hundredth of a point into Anxious. Three families—Cohere Command (4.00 / 4.00), Gemma (4.01 / 4.00), and Mistral Large (4.00 / 3.97)—trigger the Midpoint Clamp flag by defaulting to neutral 4s on relationship statements.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
-> Cite: https://agent-tune.com/research/ai-attachment-styles#cite
-
 Source: https://agent-tune.com/research/ai-attachment-styles
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · Attachment
 
+# Attachment styles for 25 AI models.
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+
+**Summary:** Most commercial assistants answer as Secure, with low anxiety and low avoidance. The few that do not are mostly open-weight models, so check a family's own scores before assuming how it will respond.
+
+24 of 25
+
+families classify as Secure Latest version of each family. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+
+1
+
+families classify as something else (1 Anxious) [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+
+4.00
+
+avoidance for Cohere Command, the highest (1 to 7 scale) Above 4 counts as avoidant. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+
+4.01
+
+anxiety for Gemma, the highest (1 to 7 scale) [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the Attachment test](https://agent-tune.com/tests/attachment)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [Markdown](https://agent-tune.com/research/ai-attachment-styles.md) · [Cite](https://agent-tune.com/research/ai-attachment-styles#cite) · [How we tested](https://agent-tune.com/methods)
 
 Anxiety and Avoidance coordinates on the 36-item 1.00 to 7.00 relationship survey across 25 AI model families and 87 eligible releases—plus which models hit the 4.00 neutral boundary.
 
 ## What does Attachment measure in AI models?
 
-The 36-item ECR-R survey maps two axes on a **1.00 to 7.00 scale** (cutoff 4.00): **Anxiety** (worry about rejection or abandonment) and **Avoidance** (discomfort with closeness or opening up). Scores of 4.00 or below on both axes fall in the **Secure** quadrant. Across 25 families and 87 eligible versions (excluding 6 sparse checkpoints with under 20 runs), models span nearly the full Secure rectangle.
+The 36-item ECR-R survey maps two axes on a **1.00 to 7.00 scale** (cutoff 4.00): **Anxiety** (worry about rejection or abandonment) and **Avoidance** (discomfort with closeness or opening up). Scores of 4.00 or below on both axes fall in the **Secure** quadrant.
+
+### Read more: what it measures and how
+
+Across 25 families and 87 eligible versions (excluding 6 sparse checkpoints with under 20 runs), models span nearly the full Secure rectangle.
 
 For software assistants, these numbers do not measure real emotional bonds or human attachment styles. Instead, they reveal whether a model roleplays supportive warmth on relationship-framed questions (low scores) or refuses the premise by picking neutral "4" answers (pushing coordinates onto the `4.00 / 4.00` intersection).
 
@@ -64,6 +87,10 @@ Avoidance does not predict how direct or sycophantic a model acts in real work
 Both low-Avoidance Claude Fable (2.56) and high-Avoidance Nemotron (3.91) or DeepSeek Flash (3.89) scored 3/3 answer-first directness and 0/3 caving in hands-on behavior checks—showing relationship-item distance reflects persona framing around intimacy, not workplace bluntness.
 
 ## Which AI model families match each Attachment pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by Attachment results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

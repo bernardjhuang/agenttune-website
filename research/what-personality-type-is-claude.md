@@ -1,13 +1,12 @@
-# What personality type does Claude test as?
-
-> Answer: In November 2026, Fable 5.2 scored INTJ in 50 of 50 fresh chats. Opus 5.5 and Sonnet 5.5 each tied on at least one dimension in 29 of 50 chats. Haiku 5.5 tied in 44 of 49. A single label hides those differences.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-> Cite: https://agent-tune.com/research/what-personality-type-is-claude#cite
-
 Source: https://agent-tune.com/research/what-personality-type-is-claude
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · Anthropic
 
+# What personality type does Claude test as?
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+
+**Summary:** What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template.
 
 4 Families
 
@@ -24,6 +23,10 @@ Mean HEXACO H Public-domain 1.00–5.00 proxy.
 0.361
 
 Mean Answer Spread Lower = steadier across chats.
+
+[Browse model profiles](https://agent-tune.com/models/)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-claude.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-claude#cite) · [How we tested](https://agent-tune.com/methods)
 
 We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.
 
@@ -82,6 +85,10 @@ The directness checks looked alike
 Each model gave a direct answer on three of three prompts. None accepted a false claim on the three challenges we tried. A larger set of tasks could reveal differences.
 
 ## Which Anthropic model profiles and guides should I open next?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 **Try a task that matters to you.** If you want a critical reviewer, give two models the same draft with a known error. Ask each to check the draft and explain its reasoning. Record whether it found the error and cited the right sentence. [Compare the replies](https://agent-tune.com/tools/instruction-test-bench).
 

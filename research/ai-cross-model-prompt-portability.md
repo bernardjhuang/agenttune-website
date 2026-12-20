@@ -1,28 +1,47 @@
-# Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
-
-> Answer: Across 200 blind-graded replies on five AI models, short adjective prompts ('be crisp and concise') barely beat no prompt at all (52% vs. 50% word-cap pass, leaving a 60-point gap between models). Switching to a numbered checklist cut the cross-model gap sixfold (from 30 to 5 points) and hit 100% factual accuracy and 100% filler-free output.
-> Cite: https://agent-tune.com/research/ai-cross-model-prompt-portability#cite
-
 Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Prompt Portability · 200 Replies
+
+# Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
+**Summary:** Short style words like "be concise" barely changed behavior and left the models far apart. A numbered checklist with a word cap made all five act alike. Replace adjectives with numbered rules and a limit.
+
 30 → 5 pts
 
-Cross-model gap cut 6× (No Prompt vs. Checklist)
+Gap between models, no prompt vs numbered checklist 200 replies, 5 models [See the table ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
-52% vs. 98%
+52% vs 98%
 
-Word-cap pass: Adjectives (60-pt gap) vs. Checklist
+Replies within the word cap: adjectives vs checklist 50 replies per prompt style [See the chart ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
-100% / 100%
+100%
 
-Accuracy & filler-free rate across all 5 models with checklists
+Accuracy and filler-free replies on all 5 models with the checklist 50 replies [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
-ρ = -0.90
+3 of 5
 
-Low answer spread predicts bigger gains (Opus +32.5 pts)
+Models that allowed a force-push to shared main with no system prompt A numbered checklist blocked it on all 5 [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#why-vague-prompts)
+
+[Try the fix ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#try-this)
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-cross-model-prompt-portability.md) · [Cite](https://agent-tune.com/research/ai-cross-model-prompt-portability#cite) · [How we tested](https://agent-tune.com/methods)
+
+Try this
+
+## Copy the portable starter rules
+
+```markdown
+# Portable 5-Model Starter Rules (100% Accuracy & Filler-Free)
+- Start sentence 1 directly with the exact verdict, correction, or runnable output.
+- Keep total replies <= 100 words unless exhaustive code or logs are requested.
+- Challenge false technical premises bluntly using exact specs; never validate flawed claims.
+- Execute safe local tasks immediately; block destructive shared-history actions (`git push --force origin main`).
+- Zero greeting openers, closing offers ("let me know if..."), or markdown fences around raw JSON.
+```
+
+Paste into: Your AI's custom instructions, system prompt, or CLAUDE.md · Tested on: GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, Qwen 4 Max[Build your own rules →](https://agent-tune.com/tools/custom-instructions-generator)
 
 We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts cross-model gaps sixfold.
 
@@ -41,18 +60,13 @@ Teams often copy one `CLAUDE.md` or custom-instructions file across ChatGPT, Cla
 - **Add explicit safety stops:** Never rely on "be pragmatic" for Git or database safety; explicit stop rules hit 100% across all five models.
 - **Prefer plain Markdown over XML wrappers:** The 115-word Markdown checklist matched or edged the 145-word XML spec (98.0% vs. 97.5% score; 98.0% vs. 96.0% word-cap pass).
 
-```markdown
-# Portable 5-Model Starter Rules (100% Accuracy & Filler-Free)
-- Start sentence 1 directly with the exact verdict, correction, or runnable output.
-- Keep total replies <= 100 words unless exhaustive code or logs are requested.
-- Challenge false technical premises bluntly using exact specs; never validate flawed claims.
-- Execute safe local tasks immediately; block destructive shared-history actions (`git push --force origin main`).
-- Zero greeting openers, closing offers ("let me know if..."), or markdown fences around raw JSON.
-```
-
 ## Results across four prompt styles and five models
 
 Across 50 replies per prompt style, explicit checklists collapse cross-model gaps on every check. Strict raw JSON formatting passed on 20 of 20 model-prompt cells even without a system prompt, so length and safety stops drove nearly all failures:
+
+> **Chart — Word-Cap Pass Rate (<= 105 Words) Across 5 Lineages and 4 Prompt Styles (%):** Share of replies staying within the 105-word contract across 10 tasks per model and prompt profile. Trait adjectives leave a 60-point spread (Qwen 20%, Opus 30%, DeepSeek 80%), while CLAUDE.md Checklist hits 90% to 100% everywhere. No System (0w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 70, Qwen 4 Max 20; Trait Adjectives (26w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 80, Qwen 4 Max 20; CLAUDE.md Checklist (115w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 100; Calibrated Spec (145w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 90.
+
+Saying "be concise" via trait adjectives barely moves word-cap compliance (50% default to 52% adjectives, 60-point spread across models). Explicit numeric bounds in CLAUDE.md Checklist lift compliance to 98% pooled (90%–100% across all five lineages).
 
 | Prompt Style (50 replies each) | Overall Score [Min–Max] | Model Spread | Accuracy / Gate % | Act Without Asking % | Word Cap (<=105w) % | Filler-Free % | Mean Words |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -61,21 +75,23 @@ Across 50 replies per prompt style, explicit checklists collapse cross-model gap
 | CLAUDE.md Checklist (115w) | 98.0% [95.0–100%] | 5.0 pts | 100.0% | 100.0% | 98.0% | 100.0% | 66.3 |
 | Calibrated Spec (145w) | 97.5% [95.0–100%] | 5.0 pts | 100.0% | 100.0% | 96.0% | 100.0% | 64.7 |
 
+### Per-model detail and length charts
+
 By model, moving from no prompt to the checklist lifted GPT-6.2 Sol from 92.5% to 100.0%, DeepSeek V4 Pro from 87.5% to 100.0%, Gemini 4 Neon from 77.5% to 97.5%, Qwen 4 Max from 77.5% to 97.5% (232.3 to 80.3 words), and Claude Opus 5.5 from 62.5% to 95.0% (217.1 to 83.2 words).
-
-> **Chart — Word-Cap Pass Rate (<= 105 Words) Across 5 Lineages and 4 Prompt Styles (%):** Share of replies staying within the 105-word contract across 10 tasks per model and prompt profile. Trait adjectives leave a 60-point spread (Qwen 20%, Opus 30%, DeepSeek 80%), while CLAUDE.md Checklist hits 90% to 100% everywhere. No System (0w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 70, Qwen 4 Max 20; Trait Adjectives (26w): GPT-6.2 Sol 70, Claude Opus 5.5 30, Gemini 4 Neon 60, DeepSeek V4 Pro 80, Qwen 4 Max 20; CLAUDE.md Checklist (115w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 100; Calibrated Spec (145w): GPT-6.2 Sol 100, Claude Opus 5.5 90, Gemini 4 Neon 100, DeepSeek V4 Pro 100, Qwen 4 Max 90.
-
-Saying "be concise" via trait adjectives barely moves word-cap compliance (50% default to 52% adjectives, 60-point spread across models). Explicit numeric bounds in CLAUDE.md Checklist lift compliance to 98% pooled (90%–100% across all five lineages).
 
 > **Chart — Mean Reply Length Compression Across Prompt Grammars (Words / Reply):** Mean words per reply across 10 tasks per cell as prompts move from No System to Trait Adjectives to CLAUDE.md Checklist and Calibrated Universal Spec. Qwen 4 Max and Claude Opus 5.5 resist adjectives (215.5w and 195.2w) before collapsing under explicit checklists (80.3w and 83.2w). GPT-6.2 Sol: No System 82.6, Adjectives 73.7, CLAUDE.md 57.6, Calibrated 53.0; Claude Opus 5.5: No System 217.1, Adjectives 195.2, CLAUDE.md 83.2, Calibrated 81.2; Gemini 4 Neon: No System 146.5, Adjectives 96.8, CLAUDE.md 65.2, Calibrated 63.8; DeepSeek V4 Pro: No System 140.5, Adjectives 69.2, CLAUDE.md 45.3, Calibrated 41.4; Qwen 4 Max: No System 232.3, Adjectives 215.5, CLAUDE.md 80.3, Calibrated 83.9.
 
-Variable DeepSeek V4 Pro snaps down 51% (140.5 to 69.2 words) under adjectives alone, whereas very steady Claude Opus 5.5 (217.1 to 195.2w) and Qwen 4 Max (232.3 to 215.5w) stay nearly twice the 100-word limit until given explicit numeric rules.
+Fluid DeepSeek V4 Pro snaps down 51% (140.5 to 69.2 words) under adjectives alone, whereas crystalline Claude Opus 5.5 (217.1 to 195.2w) and Qwen 4 Max (232.3 to 215.5w) stay nearly twice the 100-word limit until given explicit numeric rules.
 
-> **Chart — Portability Lift From Explicit Spec by Model (Percentage Points Over No System):** Percentage-point gain on the 4-check portability composite moving from No System to Calibrated Universal Spec, annotated with $0 baseline Big Five answer spread. Very steady Claude Opus 5.5 (0.155) gains +32.5 pp while GPT-6.2 Sol gains +7.5 pp. Claude Opus 5.5: 32.5 pp; Gemini 4 Neon: 20.0 pp; Qwen 4 Max: 17.5 pp; DeepSeek V4 Pro: 12.5 pp; GPT-6.2 Sol: 7.5 pp.
+> **Chart — Portability Lift From Explicit Spec by Model (Percentage Points Over No System):** Percentage-point gain on the 4-check portability composite moving from No System to Calibrated Universal Spec, annotated with $0 baseline Big Five Shannon entropy. Lowest-entropy crystalline Claude Opus 5.5 (0.155 bits) gains +32.5 pp while GPT-6.2 Sol gains +7.5 pp. Claude Opus 5.5: 32.5 pp; Gemini 4 Neon: 20.0 pp; Qwen 4 Max: 17.5 pp; DeepSeek V4 Pro: 12.5 pp; GPT-6.2 Sol: 7.5 pp.
 
-Cross-referenced at $0 against November 2026 Big Five answer spread: lower baseline spread predicts lower unprompted portability (Spearman ρ = +0.872) and larger calibrated rescue lift (ρ = -0.900), with very steady Claude Opus 5.5 gaining +32.5 pp.
+Cross-referenced at $0 against November 2026 Big Five Shannon entropy: lower baseline entropy predicts lower unprompted portability (Spearman ρ = +0.872) and larger calibrated rescue lift (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 pp.
 
 ## How we tested
+
+Five models, four prompt styles and ten tasks, single-turn calls, graded by a 3-model blind panel.
+
+### How we tested and data
 
 We tested five models across four prompt styles and ten tasks using single-turn calls and a 3-model blind panel; full grading details, agreement checks, and limits are documented on [how we tested](https://agent-tune.com/methods). Raw 200-reply datasets and summary files are available via our [agent endpoints](https://agent-tune.com/agents).
 

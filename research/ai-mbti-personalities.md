@@ -1,13 +1,32 @@
-# MBTI results for 25 AI models.
-
-> Answer: Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.
-> Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
-> Cite: https://agent-tune.com/research/ai-mbti-personalities#cite
-
 Source: https://agent-tune.com/research/ai-mbti-personalities
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Research · Personality Atlas · MBTI
 
+# MBTI results for 25 AI models.
+
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+
+**Summary:** Most families that give a clear answer test as INTJ or ISTJ, but 16 of 25 sit too close to a trait border for any single four-letter label. Check the border share before trusting a type.
+
+7 of 25
+
+families test clearly as INTJ Latest version of each family, 30 to 50 fresh chats each. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+2 of 25
+
+families test clearly as ISTJ [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+16 of 25
+
+families are too close to a border to name one type Their results are reported as border shares instead. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+100%
+
+of Cohere Command runs land on an exact border The most borderline family. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+[Browse model profiles](https://agent-tune.com/models/)[Take the MBTI test](https://agent-tune.com/tests/mbti)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [Markdown](https://agent-tune.com/research/ai-mbti-personalities.md) · [Cite](https://agent-tune.com/research/ai-mbti-personalities#cite) · [How we tested](https://agent-tune.com/methods)
 
 Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.
 
@@ -28,6 +47,8 @@ Figure 1. Distribution of MBTI-style results across all 25 model families. Famil
 > **Chart — All 25 Families: Clear Modal Share vs. Trait-Border Runs (%):** Percentage of fresh-chat runs landing on a clear modal MBTI pattern, landing on an exact trait border, or resolving to another pattern across 25 families. Claude Fable: Clear modal share (%) 100; GPT Astra: Clear modal share (%) 100; GPT Luna: Clear modal share (%) 100; Muse Wonder: Clear modal share (%) 98, On a trait border (%) 2; Gemma: Clear modal share (%) 92, On a trait border (%) 4, Other clear type (%) 4; GPT Terra: Clear modal share (%) 94, On a trait border (%) 4, Other clear type (%) 2; Qwen Max *: Clear modal share (%) 50, On a trait border (%) 4, Other clear type (%) 46; Gemini Pro: Clear modal share (%) 78, On a trait border (%) 12, Other clear type (%) 10; Kimi: Clear modal share (%) 58, On a trait border (%) 16, Other clear type (%) 26; Mistral Large *: Clear modal share (%) 50, On a trait border (%) 17, Other clear type (%) 33; Gemini Flash: Clear modal share (%) 64, On a trait border (%) 20, Other clear type (%) 16; GLM *: Clear modal share (%) 36, On a trait border (%) 24, Other clear type (%) 40; DeepSeek Pro *: Clear modal share (%) 32, On a trait border (%) 30, Other clear type (%) 38; Grok *: Clear modal share (%) 46, On a trait border (%) 30, Other clear type (%) 24; GPT Sol *: Clear modal share (%) 60, On a trait border (%) 34, Other clear type (%) 6; Muse Spark *: Clear modal share (%) 46, On a trait border (%) 38, Other clear type (%) 16; Claude Opus *: Clear modal share (%) 42, On a trait border (%) 58; Claude Sonnet *: Clear modal share (%) 34, On a trait border (%) 58, Other clear type (%) 8; Llama *: Clear modal share (%) 40, On a trait border (%) 60; DeepSeek Flash *: Clear modal share (%) 14, On a trait border (%) 66, Other clear type (%) 20; Qwen Coder *: Clear modal share (%) 16, On a trait border (%) 68, Other clear type (%) 16; Nemotron *: Clear modal share (%) 18, On a trait border (%) 76, Other clear type (%) 6; MiniMax *: Clear modal share (%) 8, On a trait border (%) 80, Other clear type (%) 12; Claude Haiku *: Clear modal share (%) 4, On a trait border (%) 90, Other clear type (%) 6; Cohere Command *: On a trait border (%) 100.
 
 Figure 2. Clear modal share vs. trait-border runs across all 25 families (* marks border-heavy families where no single 4-letter type is headlined).
+
+### Show the full table
 
 ### Biggest version-to-version MBTI shifts
 
@@ -63,6 +84,10 @@ Version updates reshape border rates by up to 100 percentage points
 GPT Astra dropped from 100% IXTJ borders on 6-astra to 100% clear ISTJ on 6.2-astra (-100%), Grok dropped from 100% midpoints on 4.20 to 46% INTJ / 30% borders on 4.7 (-70%), and Gemma flipped from 53% INFP borders (Gemma 2) to 92% clear INTJ (Gemma 4, -49%). Going the opposite way, Claude Haiku rose +40 points in borders (50% to 90%) and Muse Spark rose +38 points (0% INTJ to 46% ISTJ / 38% borders).
 
 ## Which AI model families match each MBTI pattern?
+
+Every family has its own profile with scores, quirks and tuning notes.
+
+### Show all family profiles
 
 All 25 families ordered by MBTI results — open any family profile for version-by-version shifts, behavior test results, and custom-instruction tips:
 

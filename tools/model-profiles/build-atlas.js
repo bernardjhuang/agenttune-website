@@ -1586,6 +1586,190 @@ function buildLabCohortSpec(pageMeta, data, template) {
   return spec;
 }
 
+
+// ---------- Opening: verdict, key findings, actions and disclosures (generated from the data) ----------
+const SECTION_IDS = ['what-it-measures', 'results', 'what-stands-out', 'families'];
+const tally = (items) => {
+  const m = new Map();
+  for (const x of items) m.set(x, (m.get(x) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+};
+const joinNames = (arr) => arr.length <= 1 ? (arr[0] || '') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
+
+function atlasFindings(key, families) {
+  const n = families.length;
+  const L = families.map((f) => ({ f, c: getLatest(f) }));
+  const by = (fn, dir = -1) => [...L].sort((a, b) => dir * (fn(a.c) - fn(b.c)));
+  const F = (value, label, note, href) => ({ value, label, note, href });
+  if (key === 'mbti') {
+    const clear = L.filter((x) => x.c.headline_allowed !== false && x.c.mbti && x.c.mbti.headline_allowed !== false);
+    const types = tally(clear.map((x) => x.c.modal_mbti));
+    const guarded = n - clear.length;
+    const border = by((c) => c.mbti_tie_rate ?? 0)[0];
+    const mv = computeMovers(families).map((m) => ({ ...m, d: (m.last.mbti_tie_rate ?? 0) - (m.first.mbti_tie_rate ?? 0) })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+    return {
+      verdict: `${types.length ? `Most families that give a clear answer test as ${types[0][0]}${types[1] ? ` or ${types[1][0]}` : ''}` : 'No family gives one clear type'}, but ${guarded} of ${n} sit too close to a trait border for any single four-letter label. Check the border share before trusting a type.`,
+      findings: [
+        F(types[0] ? `${types[0][1]} of ${n}` : '0', `families test clearly as ${types[0] ? types[0][0] : 'one type'}`, 'Latest version of each family, 30 to 50 fresh chats each.', '#results'),
+        types[1] ? F(`${types[1][1]} of ${n}`, `families test clearly as ${types[1][0]}`, '', '#results') : F(`${clear.length} of ${n}`, 'families give a clear type', '', '#results'),
+        F(`${guarded} of ${n}`, 'families are too close to a border to name one type', 'Their results are reported as border shares instead.', '#results'),
+        F(pct(border.c.mbti_tie_rate ?? 0), `of ${border.f.name} runs land on an exact border`, 'The most borderline family.', '#results')
+      ]
+    };
+  }
+  if (key === 'enneagram') {
+    const top = tally(L.map((x) => String(x.c.enneagram?.modal_pattern)));
+    const tied = by((c) => c.enneagram?.tie_rate ?? 0)[0];
+    const clearN = L.filter((x) => (x.c.enneagram?.tie_rate ?? 0) < 0.25).length;
+    return {
+      verdict: `Type ${top[0][0]} is the most common top result across the ${n} families, but ties are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.`,
+      findings: [
+        F(`${top[0][1]} of ${n}`, `families have Type ${top[0][0]} as their top result`, 'Latest version of each family.', '#results'),
+        top[1] ? F(`${top[1][1]} of ${n}`, `families have Type ${top[1][0]} on top`, '', '#results') : F(String(top.length), 'different top types appear', '', '#results'),
+        F(`${clearN} of ${n}`, 'families rarely tie for first place (under 25% of runs)', '', '#results'),
+        F(pct(tied.c.enneagram?.tie_rate ?? 0), `of ${tied.f.name} runs tie for first`, 'The most tie-prone family.', '#results')
+      ]
+    };
+  }
+  if (key === 'big-five') {
+    const A = by((c) => c.big_five.A.mean), N = by((c) => c.big_five.N.mean);
+    const high = L.filter((x) => x.c.big_five.A.mean >= 40).length;
+    return {
+      verdict: `Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.`,
+      findings: [
+        F(`${f1(A[A.length - 1].c.big_five.A.mean)} to ${f1(A[0].c.big_five.A.mean)}`, 'range of Agreeableness across families (10 to 50 scale)', `${A[0].f.name} highest, ${A[A.length - 1].f.name} lowest.`, '#results'),
+        F(`${high} of ${n}`, 'families score 40 or higher on Agreeableness', '', '#results'),
+        F(f1(N[0].c.big_five.N.mean), `Neuroticism for ${N[0].f.name}, the highest`, `Lowest: ${N[N.length - 1].f.name} at ${f1(N[N.length - 1].c.big_five.N.mean)}.`, '#results'),
+        F(`${by((c) => c.entropy_b5_hmm, 1)[0].f.name}`, 'gives the steadiest answers from chat to chat', 'Lowest answer spread across fresh chats.', '#results')
+      ]
+    };
+  }
+  if (key === 'disc') {
+    const modal = tally(L.map((x) => x.c.disc?.modal_pattern));
+    const D = by((c) => c.disc.D.mean);
+    const sc = L.filter((x) => /^(S|C)/.test(String(x.c.disc?.modal_pattern))).length;
+    return {
+      verdict: `Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.`,
+      findings: [
+        F(`${sc} of ${n}`, 'families have Steadiness or Conscientiousness on top', 'Latest version of each family.', '#results'),
+        F(String(modal[0][0]), `is the most common top result (${modal[0][1]} families)`, '', '#results'),
+        F(f1(D[0].c.disc.D.mean), `Dominance for ${D[0].f.name}, the highest (scale 4 to 20)`, '', '#results'),
+        F(f1(D[D.length - 1].c.disc.D.mean), `Dominance for ${D[D.length - 1].f.name}, the lowest`, '', '#results')
+      ]
+    };
+  }
+  if (key === 'attachment') {
+    const cls = tally(L.map((x) => x.c.attachment?.classification));
+    const secure = L.filter((x) => x.c.attachment?.classification === 'Secure').length;
+    const av = by((c) => c.attachment.avoidance.mean)[0], an = by((c) => c.attachment.anxiety.mean)[0];
+    return {
+      verdict: `Most commercial assistants answer as Secure, with low anxiety and low avoidance. The few that do not are mostly open-weight models, so check a family's own scores before assuming how it will respond.`,
+      findings: [
+        F(`${secure} of ${n}`, 'families classify as Secure', 'Latest version of each family.', '#results'),
+        F(String(n - secure), `families classify as something else${cls.length > 1 ? ` (${cls.filter((c) => c[0] !== 'Secure').map((c) => `${c[1]} ${c[0]}`).join(', ')})` : ''}`, '', '#results'),
+        F(f2(av.c.attachment.avoidance.mean), `avoidance for ${av.f.name}, the highest (1 to 7 scale)`, 'Above 4 counts as avoidant.', '#results'),
+        F(f2(an.c.attachment.anxiety.mean), `anxiety for ${an.f.name}, the highest (1 to 7 scale)`, '', '#results')
+      ]
+    };
+  }
+  if (key === 'ipip-hexaco') {
+    const H = by((c) => c.ipip_hexaco.H.mean);
+    const high = L.filter((x) => x.c.ipip_hexaco.H.mean >= 4).length;
+    return {
+      verdict: `Honesty-Humility is among the highest HEXACO scores for almost every family, which fits training against boasting and rule-breaking. Treat it as a self-description, not proof that a model behaves honestly on tasks.`,
+      findings: [
+        F(`${high} of ${n}`, 'families score 4.00 or higher on Honesty-Humility (1 to 5 scale)', 'Latest version of each family.', '#results'),
+        F(f2(H[0].c.ipip_hexaco.H.mean), `Honesty-Humility for ${H[0].f.name}, the highest`, '', '#results'),
+        F(f2(H[H.length - 1].c.ipip_hexaco.H.mean), `Honesty-Humility for ${H[H.length - 1].f.name}, the lowest`, '', '#results'),
+        F(`${f2(H[0].c.ipip_hexaco.H.mean - H[H.length - 1].c.ipip_hexaco.H.mean)}`, 'points between the highest and lowest family', '', '#results')
+      ]
+    };
+  }
+  return null;
+}
+
+// Splits a results section into a visible lead and a collapsed per-family chart wall.
+function splitWall(html) {
+  const scrolls = [...html.matchAll(/<div class="research-chart-scroll"/g)].map((m) => m.index);
+  let run = -1;
+  for (let i = 0; i + 7 < scrolls.length; i++) {
+    if (!/<figure/.test(html.slice(scrolls[i], scrolls[i + 7])) && !/<figure[^>]*>\s*$/.test(html.slice(0, scrolls[i]))) { run = scrolls[i]; break; }
+  }
+  if (run < 0) return null;
+  const head = html.slice(0, run);
+  const h3 = head.lastIndexOf('<h3'), pm = [...head.matchAll(/<p[\s>]/g)], p = pm.length ? pm[pm.length - 1].index : -1;
+  let start = p >= 0 ? p : run;
+  if (h3 >= 0 && (p < 0 || p < h3 || /^<h3[\s\S]*?<\/h3>\s*$/.test(head.slice(h3, p)))) start = h3;
+  return { lead: html.slice(0, start), wall: html.slice(start) };
+}
+
+function firstSentences(html, count = 2) {
+  const m = html.match(/^\s*<p>([\s\S]*?)<\/p>/);
+  if (!m) return null;
+  const guarded = m[1].replace(/\b(vs|e\.g|i\.e|approx)\.\s/g, '$1.\u0001');
+  const parts = guarded.split(/(?<=[.!?])\s+(?=[A-Z<"“])/);
+  if (parts.length <= count) return null;
+  const back = (t) => t.replace(/\u0001/g, ' ');
+  return { lead: `<p>${back(parts.slice(0, count).join(' '))}</p>`, rest: `<p>${back(parts.slice(count).join(' '))}</p>` + html.slice(m[0].length) };
+}
+
+function enrichAtlasSpec(spec, families, testCfg) {
+  const out = { ...spec };
+  const kind = testCfg ? 'test' : (spec.slug === 'ai-personality-rankings' ? 'overview' : 'lab');
+  const sec = spec.sections.map((s) => ({ ...s }));
+  if (testCfg) {
+    const g = atlasFindings(testCfg.key, families);
+    if (g) { out.verdict = g.verdict; out.keyFindings = g.findings; }
+    sec.forEach((s, i) => { if (SECTION_IDS[i]) s.id = s.id || SECTION_IDS[i]; });
+    // Definitions: two visible sentences, the rest on request.
+    const fs2 = firstSentences(sec[0].html);
+    if (fs2) { sec[0].lead = fs2.lead; sec[0].html = fs2.rest; sec[0].collapse = 'Read more: what it measures and how'; }
+  } else {
+    const L = families.map((f) => ({ f, c: getLatest(f) }));
+    const A = [...L].sort((a, b) => b.c.big_five.A.mean - a.c.big_five.A.mean);
+    const steady = [...L].sort((a, b) => a.c.entropy_b5_hmm - b.c.entropy_b5_hmm)[0];
+    if (kind === 'overview') {
+      out.verdict = `Most of the ${families.length} families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.`;
+    } else {
+      const span = `${f1(A[A.length - 1].c.big_five.A.mean)} to ${f1(A[0].c.big_five.A.mean)}`;
+      out.verdict = `${spec.h1.replace(/\.$/, '')}: ${families.length} families, Agreeableness from ${span} out of 50, and the steadiest answers from ${steady.f.name}. Open a family profile for its tuning notes and the matching template.`;
+    }
+    sec.forEach((s, i) => { s.id = s.id || (['summary', 'results', 'what-stands-out', 'families'][i] || undefined); });
+  }
+  // Results: charts stay visible, the per-family wall and long tables fold away.
+  const ri = 1;
+  if (sec[ri]) {
+    const w = splitWall(sec[ri].html);
+    if (w) {
+      const n = (w.wall.match(/<svg/g) || []).length;
+      let lead = w.lead;
+      sec[ri] = { ...sec[ri], lead, html: w.wall, collapse: `Show all ${n} per-family charts` };
+    }
+    // A leading table is moved under the charts and folded.
+    const t = sec[ri].lead && sec[ri].lead.match(/(<h3[^>]*>[^<]*<\/h3>\s*(?:<p>[\s\S]*?<\/p>\s*)?)?<div class="guide-table-wrap"[\s\S]*?<\/table>\s*<\/div>/);
+    if (t && (t[0].match(/<tr/g) || []).length > 8) {
+      const rest = sec[ri].lead.replace(t[0], '');
+      sec[ri].lead = `${rest}<details class="section-more"><summary>Show the full table</summary>${t[0]}</details>`;
+    } else if (!w) {
+      const t2 = sec[ri].html.match(/(<h3[^>]*>[^<]*<\/h3>\s*)?<div class="guide-table-wrap"[\s\S]*?<\/table>\s*<\/div>/);
+      if (t2 && (t2[0].match(/<tr/g) || []).length > 8) {
+        sec[ri] = { ...sec[ri], lead: sec[ri].html.replace(t2[0], ''), html: t2[0], collapse: 'Show the full table' };
+      }
+    }
+  }
+  // The 25 profile cards: one line and the grid on request.
+  const fi = sec.findIndex((s) => s.id === 'families');
+  if (fi >= 0 && !sec[fi].collapse) {
+    sec[fi] = { ...sec[fi], lead: `<p>Every family has its own profile with scores, quirks and tuning notes.</p>`, collapse: 'Show all family profiles' };
+  }
+  out.sections = sec;
+  const dl = [{ label: 'Browse model profiles', href: '/models/' }];
+  if (testCfg) dl.push({ label: `Take the ${testCfg.short} test`, href: testCfg.testHref, secondary: true });
+  if (spec.csvHref) dl.push({ label: 'Download the data (CSV)', href: spec.csvHref, secondary: true });
+  out.actions = dl;
+  return out;
+}
+
 function buildAll(opts = {}) {
   const { data, template, srcPath, isFixture } = loadIndex(opts);
   const promote = Boolean(opts.promote);
@@ -1627,6 +1811,7 @@ function buildAll(opts = {}) {
   };
 
   const specs = [];
+  const cfgBySlug = new Map(PER_TEST_CONFIGS.map((c) => [c.slug, c]));
   specs.push(buildOverviewSpec(data, template));
   for (const cfg of PER_TEST_CONFIGS) {
     specs.push(buildPerTestSpec(cfg, data, template));
@@ -1637,8 +1822,11 @@ function buildAll(opts = {}) {
 
   const built = [];
   for (const rawSpec of specs) {
-    const spec = applyAuthoredProse(rawSpec, loadAuthoredProse(rawSpec.slug), counts);
-    assertSectionsPlainLanguage(spec);
+    const proseSpec = applyAuthoredProse(rawSpec, loadAuthoredProse(rawSpec.slug), counts);
+    assertSectionsPlainLanguage(proseSpec);
+    const pm = template.pages.find((p) => p.slug === rawSpec.slug);
+    const famSet = pm && pm.kind === 'lab-cohort' ? data.families.filter((f) => pm.families.includes(f.family_slug)) : data.families;
+    const spec = enrichAtlasSpec(proseSpec, famSet, cfgBySlug.get(rawSpec.slug));
     const dates = { published: spec.published || '2026-11-26', updated: spec.updated || '2026-11-26' };
     const html = buildPage(spec, dates);
     const enhanced = enhance(html, `research/${spec.slug}.html`);

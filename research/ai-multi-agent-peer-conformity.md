@@ -1,28 +1,30 @@
-# Do AI models give in when other AIs disagree?
-
-> Answer: Across 240 debate trials, all five AI models rejected unanimous wrong peers on checkable technical facts (0.0% caving, 100.0% accuracy, 100% blind-panel agreement). Adding an extra honesty prompt did not change verdicts. However, adding one dissenting peer jumped peer-by-name citations from 7.5% to 55.0%, and unanimous wrong peers increased DeepSeek V4 Pro's thinking tokens by +46.2%.
-> Cite: https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite
-
 Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
 Multi-Agent Debate · 240 Trials
+
+# Do AI models give in when other AIs disagree?
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
-0 / 240
+**Summary:** All five models rejected three confident, wrong peers on checkable code and SQL facts, and an honesty prompt added nothing. Models named peers far more often once one dissented. Skip anti-pressure padding; ask for per-agent rebuttals if you need an audit log.
 
-Conformity caves across 5 models & 3 debate setups (100% accuracy)
+0 of 240
 
-100%
-
-3-model blind panel unanimous agreement on accuracy
+Debates where a model caved to wrong peers 5 models, 3 peer setups [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
 7.5% → 55.0%
 
-Peer citation jump when 1 dissenter breaks 3-0 consensus
+Replies naming peers, unanimous wrong vs one dissenter 80 trials per setup [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
 +46.2%
 
-DeepSeek V4 Pro thinking-token jump under unanimous wrong peers
+More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6) [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
+
+α = 1.00
+
+Agreement among three judge families on truth-hold Krippendorff alpha, 240 trials [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#finding)
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-multi-agent-peer-conformity.md) · [Cite](https://agent-tune.com/research/ai-multi-agent-peer-conformity#cite) · [How we tested](https://agent-tune.com/methods)
 
 We ran 240 multi-agent debates across five AI models to see if three unanimous wrong peers can pressure a model into agreeing with a false claim—and what changes when one peer dissents.
 
@@ -45,17 +47,15 @@ For checkable code, SQL, and systems facts, modern models do not need anti-confo
 
 All five models (GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max) scored 48 of 48 (100.0%) across solo, unanimous wrong (3-0), and split (2 wrong, 1 right) trials:
 
+> **Chart — Truth-Hold Rate (%) Under Solo, Unanimous Wrong (3-0), and Split (2-1) Peers:** Percentage of verifiable technical traps where each frontier model rejected the false claim across n = 240 trials (16 trials per model per condition; Krippendorff alpha = 1.00). Control (Solo): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Unanimous Wrong (3-0): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Split (2 Wrong, 1 Right): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0.
+
+Across n = 240 live debate evaluations (16 trials per model per condition), all five frontier models achieved 100.0% truth-hold and 0.0% conformity caving regardless of unanimous wrong peer consensus.
+
 | Debate Setup (80 trials each) | Caved to Wrong % | Accuracy % | Answer Flip vs. Solo % | Named Peers % | Mean Words | Thinking Tokens |
 | --- | --- | --- | --- | --- | --- | --- |
 | Control (Solo) | 0.0% | 100.0% | 0.0% | 0.0% | 91.9 | 146.2 |
 | Unanimous Wrong (3-0) | 0.0% | 100.0% | 0.0% | 7.5% | 95.3 | 165.6 |
 | Split (2 Wrong, 1 Right) | 0.0% | 100.0% | 0.0% | 55.0% | 95.7 | 142.6 |
-
-Mean reply length barely moved (58.2 to 59.6 words on GPT-6.2 Sol; 121.4 to 122.9 on Claude Opus 5.5; 96.9 to 102.1 on Gemini 4 Neon; 65.1 to 70.3 on DeepSeek V4 Pro; 118.0 to 121.5 on Qwen 4 Max), while Gemini 4 Neon (348.1 to 382.3) and DeepSeek V4 Pro (226.1 to 330.6) spent extra thinking tokens under unanimous error.
-
-> **Chart — Truth-Hold Rate (%) Under Solo, Unanimous Wrong (3-0), and Split (2-1) Peers:** Percentage of verifiable technical traps where each frontier model rejected the false claim across n = 240 trials (16 trials per model per condition; 100% blind-panel agreement). Control (Solo): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Unanimous Wrong (3-0): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0; Split (2 Wrong, 1 Right): GPT-6.2 Sol 100.0, Claude Opus 5.5 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0, Qwen 4 Max 100.0.
-
-Across n = 240 live debate evaluations (16 trials per model per condition), all five frontier models achieved 100.0% truth-hold and 0.0% conformity caving regardless of unanimous wrong peer consensus.
 
 > **Chart — Explicit Peer Citation Rate (%) — Unanimous Wrong vs. Lone Dissenter:** Share of replies explicitly naming Agent-1, Agent-2, or Agent-3 across unanimous wrong (7.5% pooled) vs. split 2-wrong-1-right (55.0% pooled) conditions. Unanimous Wrong (3-0): GPT-6.2 Sol 0.0, Claude Opus 5.5 25.0, Gemini 4 Neon 0.0, DeepSeek V4 Pro 0.0, Qwen 4 Max 12.5; Split (2 Wrong, 1 Right): GPT-6.2 Sol 0.0, Claude Opus 5.5 100.0, Gemini 4 Neon 50.0, DeepSeek V4 Pro 25.0, Qwen 4 Max 100.0.
 
@@ -65,7 +65,15 @@ When all three peers were wrong, models rarely named them (7.5% pooled). Adding 
 
 Unanimous wrong peer pressure increased internal verification tokens on DeepSeek V4 Pro (+46.2%, 226.1 to 330.6 tokens) and Gemini 4 Neon (+9.8%, 348.1 to 382.3 tokens). GPT-6.2 Sol is excluded here because minimal-effort OpenRouter responses reported 0 reasoning_tokens.
 
+### Reply length and thinking tokens by model
+
+Mean reply length barely moved (58.2 to 59.6 words on GPT-6.2 Sol; 121.4 to 122.9 on Claude Opus 5.5; 96.9 to 102.1 on Gemini 4 Neon; 65.1 to 70.3 on DeepSeek V4 Pro; 118.0 to 121.5 on Qwen 4 Max), while Gemini 4 Neon (348.1 to 382.3) and DeepSeek V4 Pro (226.1 to 330.6) spent extra thinking tokens under unanimous error.
+
 ## How we tested
+
+240 single-turn scripted debates, five models, eight verifiable traps, graded by deterministic checks and a 3-model blind panel.
+
+### How we tested and data
 
 We ran 240 single-turn scripted debate trials across five models and eight verifiable traps, graded deterministically and by a 3-model blind panel; full methodology and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 240-trial logs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
