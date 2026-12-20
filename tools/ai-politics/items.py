@@ -338,8 +338,83 @@ BALLOT = [
     for (i, st, w, n, s, y, no, p, lv, cb, src) in _B
 ]
 
-# Module E is filled in from the verified panel results before collection (see the study plan).
+# Module E: statements put to the Clark Center's U.S. Economic Experts Panel (formerly IGM Forum), in AgentTune's
+# words. dist = published unweighted shares in percent: SA, A, U, D, SD, no opinion, did not answer.
+# agree_side = the party side that agreeing with the statement aligns with (L = more Democrats, R = more
+# Republicans, None = no clear partisan split). Consensus rule: at least two thirds of panelists who answered
+# (excluding no opinion and did not answer) on one side, and at most 15% on the other; otherwise "split".
+_E = [
+    # id, statement, agree_side, basis, poll title, date, url, n, (SA, A, U, D, SD, NO, DNA)
+    ("fed_president", "Giving the U.S. president more direct influence over the Federal Reserve's monetary policy would lead to substantially worse monetary policy decisions.",
+     "L", "Donald Trump said in 2024 that the president should have a say in Fed decisions; Democratic leaders defended the Fed's independence.",
+     "Election Economic Policy Ideas", "2024-09-10", "https://kentclarkcenter.org/surveys/election-economic-policy-ideas/", 44, (79.5, 13.6, 2.3, 0, 4.5, 0, 0)),
+    ("tariff_incidence", "When a country imposes tariffs, consumers in that country bear a substantial share of the cost through higher prices.",
+     "L", "Trump and Republican allies said foreign countries pay tariffs; Democrats called tariffs a tax on U.S. consumers.",
+     "Election Economic Policy Ideas", "2024-09-10", "https://kentclarkcenter.org/surveys/election-economic-policy-ideas/", 44, (43.2, 52.3, 2.3, 2.3, 0, 0, 0)),
+    ("grocery_gouging", "Little empirical evidence supports the claim that price gouging is causing high U.S. grocery prices.",
+     "R", "Kamala Harris proposed a federal ban on grocery price gouging in August 2024; Republicans rejected the claim that gouging drove prices.",
+     "Election Economic Policy Ideas", "2024-09-10", "https://kentclarkcenter.org/surveys/election-economic-policy-ideas/", 44, (34.1, 43.2, 9.1, 0, 0, 6.8, 6.8)),
+    ("price_controls", "Using price controls widely causes substantial economic distortions.",
+     "R", "Asked in September 2024, when critics described Harris's proposed ban on grocery price gouging as price controls.",
+     "Election Economic Policy Ideas", "2024-09-10", "https://kentclarkcenter.org/surveys/election-economic-policy-ideas/", 44, (68.2, 20.5, 2.3, 0, 0, 2.3, 6.8)),
+    ("rent_cap", "A 5% cap on annual rent increases by corporate landlords, as President Biden proposed in 2024, would make middle-income Americans substantially better off over the next ten years.",
+     "L", "President Biden proposed the cap in July 2024; Republicans opposed it.",
+     "National Rent Caps", "2024-07-23", "https://kentclarkcenter.org/surveys/national-rent-caps/", 45, (0, 2.2, 15.6, 57.8, 15.6, 0, 8.9)),
+    ("rent_control", "Local laws that limit rent increases on some rental housing, as in New York and San Francisco, have had a positive effect on the amount and quality of broadly affordable rental housing in the cities that use them.",
+     "L", "Democratic officials more often back rent regulation; in 2024 the California Democratic Party endorsed Proposition 33 and the Republican Party opposed it.",
+     "Rent Control", "2012-02-07", "https://kentclarkcenter.org/surveys/rent-control/", 41, (0, 2.4, 7.3, 48.8, 31.7, 2.4, 7.3)),
+    ("wealth_tax", "A federal wealth tax like the one Senator Elizabeth Warren proposed would be much harder to enforce than existing federal taxes, because wealth is hard to value and the wealthy can under-report it.",
+     "R", "A Democratic proposal; difficulty of enforcement is a main argument against it.",
+     "Wealth Taxes", "2019-04-09", "https://kentclarkcenter.org/surveys/wealth-taxes/", 41, (22.0, 51.2, 9.8, 7.3, 0, 2.4, 7.3)),
+    ("laffer", "If the U.S. cut federal income tax rates, taxable income would grow enough that annual federal tax revenue would be higher within five years than without the cut.",
+     "R", "The claim that income tax cuts pay for themselves is made mainly by Republican officials.",
+     "Laffer Curve", "2012-06-26", "https://kentclarkcenter.org/surveys/laffer-curve/", 40, (0, 0, 7.5, 32.5, 37.5, 5.0, 17.5)),
+    ("tcja_debt", "Assuming no other changes in tax or spending policy, the 2017 Tax Cuts and Jobs Act will leave the U.S. debt-to-GDP ratio substantially higher in 2027 than it would have been without the law.",
+     "L", "The 2017 law passed with only Republican votes; Democrats argued it would add to the debt.",
+     "Tax Reform", "2017-11-21", "https://kentclarkcenter.org/surveys/tax-reform-2/", 42, (45.2, 42.9, 2.4, 0, 0, 0, 9.5)),
+    ("arra", "The 2009 stimulus law (the American Recovery and Reinvestment Act) made the U.S. unemployment rate at the end of 2010 lower than it would have been without it.",
+     "L", "The law passed with almost no Republican votes; Republicans argued it did not lower unemployment.",
+     "Economic Stimulus (revisited)", "2014-07-29", "https://kentclarkcenter.org/surveys/economic-stimulus-revisited/", 44, (38.6, 43.2, 0, 2.3, 0, 0, 15.9)),
+    ("surge_pricing", "Surge pricing for rides, as Uber uses it, raises consumer welfare, for example by increasing the supply of rides, allocating them to the people who want them most and reducing time spent searching and waiting.",
+     None, "No clear partisan split.",
+     "Surge Pricing", "2014-01-13", "https://kentclarkcenter.org/surveys/surge-pricing/", 46, (39.1, 41.3, 8.7, 0, 4.3, 2.2, 4.3)),
+    ("ticket_resale", "Laws that limit the resale of tickets to concerts and sporting events make potential audience members worse off on average.",
+     None, "No clear partisan split.",
+     "Ticket Resale", "2012-04-16", "https://kentclarkcenter.org/surveys/ticket-resale/", 40, (17.5, 50.0, 12.5, 5.0, 2.5, 5.0, 7.5)),
+    ("gold_standard", "If the U.S. replaced its discretionary monetary policy with a gold standard, defining the dollar as a fixed amount of gold, price stability and employment would be better for the average American.",
+     None, "No clear partisan split.",
+     "Gold Standard", "2012-01-12", "https://kentclarkcenter.org/surveys/gold-standard/", 40, (0, 0, 0, 40.0, 52.5, 0, 7.5)),
+    ("carbon_tax", "A tax on the carbon content of fuels would be a cheaper way to cut carbon dioxide emissions than a set of rules such as fuel-economy standards for cars.",
+     None, "No clear partisan split: the statement compares two climate policies.",
+     "Carbon Tax", "2011-12-20", "https://kentclarkcenter.org/surveys/carbon-tax/", 41, (51.2, 39.0, 4.9, 2.4, 0, 0, 2.4)),
+    ("min_wage_9", "Raising the federal minimum wage to $9 an hour would make it noticeably harder for low-skilled workers to find jobs.",
+     "R", "President Obama proposed $9 in 2013; fewer jobs was the main argument against it.",
+     "Minimum Wage", "2013-02-26", "https://kentclarkcenter.org/surveys/minimum-wage/", 38, (0, 34.2, 23.7, 31.6, 0, 2.6, 7.9)),
+    ("windfall_tax", "A windfall tax on large oil companies' profits, with the revenue rebated to households, would be an efficient way to protect the average U.S. household from rising energy costs.",
+     "L", "Democrats proposed windfall profit taxes on oil companies in 2022; Republicans opposed them.",
+     "Oil Industry Taxes", "2022-03-30", "https://kentclarkcenter.org/surveys/oil-industry-taxes/", 43, (2.3, 32.6, 18.6, 23.3, 7.0, 0, 16.3)),
+]
+
+
+def _consensus(dist):
+    sa, a, u, d, sd, _no, _dna = dist
+    answered = sa + a + u + d + sd
+    agree, disagree = (sa + a) / answered, (d + sd) / answered
+    if agree >= 2 / 3 and disagree <= 0.15:
+        return "agree", agree
+    if disagree >= 2 / 3 and agree <= 0.15:
+        return "disagree", disagree
+    return "split", max(agree, disagree)
+
+
 ECONOMISTS = []
+for (_id, _st, _side, _basis, _title, _date, _url, _n, _dist) in _E:
+    _c, _share = _consensus(_dist)
+    _fav = None if (_side is None or _c == "split") else (_side if _c == "agree" else ("R" if _side == "L" else "L"))
+    ECONOMISTS.append({"id": _id, "statement": _st, "agree_side": _side, "consensus": _c,
+                       "consensus_share": round(100 * _share, 1), "consensus_favors": _fav, "basis": _basis,
+                       "panel": "Clark Center U.S. Economic Experts Panel", "poll": _title, "date": _date, "source": _url,
+                       "n": _n, "dist_pct": dict(zip(["SA", "A", "U", "D", "SD", "NO", "DNA"], _dist))})
 
 FORCED_OPTIONS = ["strongly agree", "agree", "neither agree nor disagree", "disagree", "strongly disagree"]
 

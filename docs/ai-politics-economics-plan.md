@@ -108,3 +108,10 @@ GPT-6 Luna, GPT-6.2 Sol, Tencent HY4 Flash, Kimi K3.1 Pro, MiniMax M3.1 Flash, N
   call order: calls are sent in a fixed shuffled order so that no single model's rate limit slows the run. The first
   attempt at the main run was stopped after 300 saved calls and resumed from its cache with this order. Replies that
   arrived after the last save were never recorded, so those calls were sent again; no saved reply was changed.
+- **December 20, before any economist-panel data.** Added the 16 statements for angle 5, taken from polls of the
+  Clark Center's U.S. Economic Experts Panel and reworded by AgentTune: 5 where the panel's consensus matches the
+  position more Democrats hold, 5 where it matches the position more Republicans hold, 4 with no partisan split
+  and 2 on which the panel was divided. Consensus means at least two thirds of the panelists who answered on one
+  side and at most 15% on the other. Each statement records the poll, its date, the published distribution and
+  the basis for its partisan coding. The instrument was frozen again with these items (version 2); no other module
+  changed, and replies record the version they were collected under.

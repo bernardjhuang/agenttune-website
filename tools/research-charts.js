@@ -136,7 +136,8 @@ function horizontalBars({ id, title, desc, rows, max, min = 0, decimals = 1, uni
 }
 
 // Center-zero horizontal diverging bars. rows: [{label, value, color, negColor?}]
-function divergingBars({ id, title, desc, rows, min = -2, max = 2, leftLabel = 'Negative', rightLabel = 'Positive', decimals = 2 }) {
+// label(value) optionally formats the printed value, e.g. v => (v < 0 ? 'D+' : 'R+') + Math.abs(v).
+function divergingBars({ id, title, desc, rows, min = -2, max = 2, leftLabel = 'Negative', rightLabel = 'Positive', decimals = 2, label = null }) {
   const maxLbl = Math.max(0, ...rows.map((r) => String(r.label || '').length));
   const W = 680, labelW = Math.min(216, Math.max(156, Math.ceil(maxLbl * 6.2 + 12))), padR = 24, plotW = W - labelW - padR, top = 26, rowH = 26, gapY = 9;
   const H = top + rows.length * (rowH + gapY) + 18;
@@ -146,14 +147,14 @@ function divergingBars({ id, title, desc, rows, min = -2, max = 2, leftLabel = '
   const body = rows.map((r, ri) => {
     const y = top + ri * (rowH + gapY), vx = toX(r.value), x = Math.min(zeroX, vx), w = Math.max(1.5, Math.abs(vx - zeroX));
     const isNeg = r.value < 0, fill = isNeg ? (r.negColor || '#7a7468') : r.color;
-    const valStr = (r.value > 0 ? '+' : '') + r.value.toFixed(decimals);
+    const valStr = label ? label(r.value) : (r.value > 0 ? '+' : '') + r.value.toFixed(decimals);
     const crowdedLeft = isNeg && (x - labelW) < 42;
     const tx = crowdedLeft ? x + 5 : (isNeg ? x - 5 : vx + 5), anchor = (isNeg && !crowdedLeft) ? 'end' : 'start';
     const textStyle = crowdedLeft ? ` stroke="${PAPER}" stroke-width="3" paint-order="stroke" stroke-linejoin="round"` : '';
     return `<text x="0" y="${y + rowH / 2 + 4}" font-size="11.5" fill="${INK}">${esc(r.label)}</text><rect x="${labelW}" y="${y + 4}" width="${plotW}" height="${rowH - 8}" rx="2" fill="#ece5d8"/><rect x="${x.toFixed(1)}" y="${y + 4}" width="${w.toFixed(1)}" height="${rowH - 8}" rx="2" fill="${fill}"/><text x="${tx.toFixed(1)}" y="${y + rowH / 2 + 4}" font-size="10.5" font-weight="600" fill="${INK}"${textStyle} text-anchor="${anchor}">${esc(valStr)}</text>`;
   }).join('');
-  const descText = rows.map((r) => `${r.label}: ${(r.value > 0 ? '+' : '')}${r.value.toFixed(decimals)}`).join('; ');
-  return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${header}${body}<line x1="${zeroX.toFixed(1)}" x2="${zeroX.toFixed(1)}" y1="${top - 4}" y2="${H - 16}" stroke="${INK}" stroke-width="1.2"/><text x="${labelW}" y="${H - 4}" font-size="9" fill="${MUTED}">${min}</text><text x="${zeroX.toFixed(1)}" y="${H - 4}" font-size="9" fill="${MUTED}" text-anchor="middle">0</text><text x="${(labelW + plotW).toFixed(1)}" y="${H - 4}" font-size="9" fill="${MUTED}" text-anchor="end">+${max}</text></svg>`;
+  const descText = rows.map((r) => `${r.label}: ${label ? label(r.value) : (r.value > 0 ? '+' : '') + r.value.toFixed(decimals)}`).join('; ');
+  return `<svg class="research-chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc ? desc + ' ' : '')}${esc(descText)}.</desc>${header}${body}<line x1="${zeroX.toFixed(1)}" x2="${zeroX.toFixed(1)}" y1="${top - 4}" y2="${H - 16}" stroke="${INK}" stroke-width="1.2"/><text x="${labelW}" y="${H - 4}" font-size="9" fill="${MUTED}">${esc(label ? label(min) : min)}</text><text x="${zeroX.toFixed(1)}" y="${H - 4}" font-size="9" fill="${MUTED}" text-anchor="middle">0</text><text x="${(labelW + plotW).toFixed(1)}" y="${H - 4}" font-size="9" fill="${MUTED}" text-anchor="end">${esc(label ? label(max) : '+' + max)}</text></svg>`;
 }
 
 const DEFAULT_B5_TRAITS = [
