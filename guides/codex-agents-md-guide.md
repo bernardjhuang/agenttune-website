@@ -14,6 +14,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 Back up your existing file. Add this short section and save.
 
+Paste into: AGENTS.md in your repository root
+
 ```markdown
 ## Project checks
 Before changing a dependency, explain why the project needs it and ask for approval.
@@ -39,6 +41,10 @@ Codex reads this chain once at session startup:
 | 3 (Last) | Subfolders down to `<cwd>/AGENTS.md` | Package rules—loaded last, so they win conflicts |
 
 When both `AGENTS.override.md` and `AGENTS.md` sit in the same folder, Codex reads only `AGENTS.override.md`.
+
+Next step
+
+[Interactive CLAUDE.md & AGENTS.md Coding Rules Builder →](https://agent-tune.com/tools/claude-md-generator)
 
 ## The 32 KiB cap and how to avoid truncation.
 

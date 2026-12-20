@@ -85,5 +85,10 @@
     "accent": "Gemini Live’s voice",
     "steps": "<p><a href=\"#interactive-gemini-voice-picker\">Compare voice examples ↓</a></p>",
     "sourceLabel": "Google help"
+  },
+  "nextStep": {
+    "label": "How to change Gemini’s personality",
+    "href": "/guides/gemini-personality",
+    "kicker": "Next step"
   }
 }

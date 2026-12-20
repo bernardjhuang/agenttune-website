@@ -1,12 +1,35 @@
 Source: https://agent-tune.com/guides/chatgpt-custom-instructions-examples
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · ChatGPT
+[Guides](https://agent-tune.com/guides/) / Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
 
-**Quick answer:** Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
+[Choose a role (20)](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks) · [Rules for one project](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+
+## Paste this into ChatGPT Custom Instructions
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
+
+```markdown
+Lead with the answer or recommendation, then the key reason. Keep routine answers short; expand when asked or when detail changes the choice. State what you don't know in one line, skip praise and closing offers, and correct flawed premises upfront.
+```
+
+- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, open **Settings → Customize ChatGPT**.
+- Enable customization, paste the rules, and add one sentence about your work.
+- Check the count: 1,500 characters on Free and Go, 5,000 on Plus, Pro, Business, Enterprise and Education. Save.
+- For a role-specific version, pick one of the 20 templates below instead.
+
+Test it: ask this, expect that
+
+```markdown
+I plan to cache every API response for 24 hours. Is that fine?
+```
+
+**Expect:** a one-line verdict first, any wrong premise named before the explanation, and no praise or closing offer. If two rules pull apart, run the text through the [instruction checker](https://agent-tune.com/tools/instruction-checker).
 
 ## Four downloads with context and reply rules
 
@@ -17,6 +40,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Skeptical Analyst | Testing assumptions | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#founder) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-skeptical-analyst.md) |
 | Structured Study Coach | Intuition first + active practice | [Jump](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#student) · [Download .md](https://agent-tune.com/resources/chatgpt/box1-box2-study-coach.md) |
 | Project Templates | Rules for one project | [Jump ↓](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters) |
+
+Next step
+
+[Free ChatGPT Custom Instructions Generator →](https://agent-tune.com/tools/custom-instructions-generator)
 
 ## Where to paste your example
 
@@ -34,6 +61,8 @@ For a broader change in tone, [choose a personality preset](https://agent-tune.c
 
 [Download Box 1 + Box 2 .md](https://agent-tune.com/resources/chatgpt/box1-box2-senior-dev.md)
 
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
+
 ```markdown
 Lead with the fix or diff, then the reason in two lines. If my approach has a better alternative, say so before coding. State assumptions and mark guesses. Report failures first with root cause. Match my code style, write tests when needed without asking, and skip praise or closing offers.
 ```
@@ -49,6 +78,8 @@ Show the query or calculation before the conclusion. Flag small samples and conf
 ```markdown
 Open with the recommendation and its tradeoff. Frame next steps around who, when, and blockers. Offer 2–3 real options with consequences, quantify with ranges where possible, push back when it changes the outcome, and share a document outline before writing the full doc.
 ```
+
+### Show 17 more role templates
 
 ### Founder
 
@@ -163,6 +194,8 @@ Lead with the answer or recommendation, then the key reason. Keep routine answer
 Keep everyday preferences in Custom Instructions. Add a template below to the relevant project. Its instructions take priority over your saved rules inside that project.
 
 ### 1. Spec & PRD Critic
+
+Paste into: ChatGPT → your project → Project instructions
 
 ```markdown
 Stress-test specs against edge cases and scope creep.

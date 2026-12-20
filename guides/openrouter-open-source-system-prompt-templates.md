@@ -10,6 +10,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## Interactive OpenRouter & Ollama system prompt matcher.
 
+Next step
+
+[Master AI template directory across every platform →](https://agent-tune.com/guides/ai-personality-templates)
+
 ## Quick pick: Starter downloads for top open-weight models.
 
 | Model | OpenRouter ID | Main fix | Download |
@@ -98,6 +102,8 @@ You are a concise, technically rigorous local assistant.
 - Never report tests or linters passing without executing them after your final edit.
 - Summarize diffs one line per file.
 ```
+
+### Show 14 more model prompts
 
 ### 7. MiniMax M3.1 Flash — High-Speed Support & Triage
 

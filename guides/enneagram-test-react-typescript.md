@@ -27,6 +27,10 @@ npm run dev
 
 Serve the built `dist/` folder over HTTP (not `file://`). Want to take the quiz without writing code? Try [the live 36-question Enneagram test](https://agent-tune.com/tests/enneagram).
 
+Next step
+
+[Try the Enneagram scoring playground →](https://agent-tune.com/tools/enneagram-scoring-playground)
+
 ## Try the JavaScript scorer live in your browser.
 
 Edit the 36-item array or load a preset below. Everything runs locally in your browser using `score.js`—no answers are sent or saved.

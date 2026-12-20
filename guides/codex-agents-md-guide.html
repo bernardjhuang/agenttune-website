@@ -81,7 +81,7 @@
         </header>
         <div class="guide-action">
           <h2 id="start-an-agents-file">Start with one testable rule</h2>
-          <p>Back up your existing file. Add this short section and save.</p><div class="guide-snippet" data-guide-kind="rules">## Project checks
+          <p>Back up your existing file. Add this short section and save.</p><p class="guide-snippet-dest">Paste into: AGENTS.md in your repository root</p><div class="guide-snippet" data-guide-kind="rules" data-dest="AGENTS.md in your repository root" data-app="Codex">## Project checks
 Before changing a dependency, explain why the project needs it and ask for approval.
 After an edit, report which checks ran and which you skipped.</div><p>Ask in the new session</p><div class="guide-snippet" data-guide-kind="question">Without editing anything, what must you do before adding a dependency here? Which file says so?</div><p>Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.</p>
         </div>
@@ -92,6 +92,11 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
         <h2 id="agents-md-discovery-merge-order">How Codex discovers and merges AGENTS.md files.</h2>
         <p>Codex reads this chain once at session startup:</p><div class="guide-table-wrap" role="region" aria-label="How Codex discovers and merges AGENTS.md files.: table 1" tabindex="0"><table><thead><tr><th scope="col">Order</th><th scope="col">File path</th><th scope="col">Role</th></tr></thead><tbody><tr><th scope="row">1 (First)</th><td><code>~/.codex/AGENTS.override.md</code> or <code>~/.codex/AGENTS.md</code></td><td>Personal defaults across all repos (also via desktop Settings → Personalization)</td></tr><tr><th scope="row">2</th><td><code>&lt;repo-root&gt;/AGENTS.override.md</code> or <code>&lt;repo-root&gt;/AGENTS.md</code></td><td>Shared team build, test, and architecture rules</td></tr><tr><th scope="row">3 (Last)</th><td>Subfolders down to <code>&lt;cwd&gt;/AGENTS.md</code></td><td>Package rules—loaded last, so they win conflicts</td></tr></tbody></table></div><p>When both <code>AGENTS.override.md</code> and <code>AGENTS.md</code> sit in the same folder, Codex reads only <code>AGENTS.override.md</code>.</p>
       </section>
+
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/tools/claude-md-generator">Interactive CLAUDE.md &amp; AGENTS.md Coding Rules Builder <span aria-hidden="true">→</span></a></p>
+      </aside>
       <div class="divider tight"></div>
 
       <section>

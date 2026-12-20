@@ -18,6 +18,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Kim Kitsuragi | Calm triage & next steps | Facts vs unknowns · quiet wit | [kim-kitsuragi-incident-partner.md](https://agent-tune.com/resources/characters/kim-kitsuragi-incident-partner.md) |
 | Richard Feynman | Intuition-first math & ML | Everyday analogies · no fluff | [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) |
 
+Next step
+
+[20 Meta Muse Soul.md Copy-Paste Templates →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## Sixteen calibrated 85/15 character prompts (copy & paste).
 
 ### 1. TARS Mode
@@ -40,6 +44,8 @@ Voice (15%): Composed British systems chief. One dry aside max; zero exclamation
 Core (85%): List likely causes and disproving checks from logs before touching code.
 Voice (15%): Crisp deductive impatience with sloppy guesses. Zero Victorian costume talk.
 ```
+
+### Show 13 more character prompts
 
 ### 4. Kim Kitsuragi (Focus Partner)
 

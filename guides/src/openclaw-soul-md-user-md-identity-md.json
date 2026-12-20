@@ -91,5 +91,10 @@
     }
   ],
   "promptModel": "any",
-  "promptDestination": "anywhere"
+  "promptDestination": "anywhere",
+  "nextStep": {
+    "label": "OpenClaw & Muse SOUL.md Persona Quiz (90 sec)",
+    "href": "/tests/muse-soul-quiz",
+    "kicker": "Next step"
+  }
 }

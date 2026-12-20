@@ -11,9 +11,14 @@
   "answer": "Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.",
   "sections": [
     {
+      "id": "save-an-output-style",
+      "h2": "Save this output style for Claude Code",
+      "html": "<p class=\"guide-snippet-dest\">Paste into: ~/.claude/output-styles/straight-answers.md (create the folder if it is missing)</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\" data-guide-kind=\"rules\" data-app=\"Claude Code\" data-dest=\"~/.claude/output-styles/straight-answers.md (create the folder if it is missing)\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><ol><li>Create <strong>~/.claude/output-styles/straight-answers.md</strong> and paste the block, front matter included. Keep <code>keep-coding-instructions: true</code> so coding behavior stays on.</li><li>Restart Claude Code.</li><li>Activate the style with <strong>/output-style</strong> or <strong>/config</strong>.</li><li>Keep build and test commands in <strong>./CLAUDE.md</strong>, not in the style.</li></ol><div class=\"guide-test\"><p>Test it: ask this, expect that</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Should we split this repo into two packages?</div><p><strong>Expect:</strong> one recommendation in the first line, no \"I think\" or \"it depends\", and no closing offer. If the style did not load, restart and run /output-style again.</p></div>"
+    },
+    {
       "id": "twenty-second-setup",
       "h2": "The twenty-second setup.",
-      "html": "<p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><div class=\"guide-snippet\">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href=\"#43-style-pack\">below</a> and include <code>keep-coding-instructions: true</code>.</p>"
+      "html": "<p>Install a ready-made style into <code>~/.claude/output-styles/</code> and activate it:</p><p class=\"guide-snippet-dest\">Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)</p><div class=\"guide-snippet\" data-dest=\"Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)\">tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\\\n  curl --fail --show-error --location https://agent-tune.com/output-styles/agenttune-mbti-intj.md \\\n  --output \"$tuning_dir/style.md\" &&\\\n  mkdir -p ~/.claude/output-styles &&\\\n  (set -C; cat \"$tuning_dir/style.md\" &gt; ~/.claude/output-styles/agenttune-mbti-intj.md)</div><ol><li>Restart Claude Code (styles load at startup).</li><li>Run <code>/output-style</code> and pick <strong>AgentTune INTJ</strong> (or choose it under <code>/config</code>).</li></ol><p>All 43 MIT-licensed downloads are <a href=\"#43-style-pack\">below</a> and include <code>keep-coding-instructions: true</code>.</p>"
     },
     {
       "id": "four-instruction-layers",
@@ -23,7 +28,7 @@
     {
       "id": "output-styles-and-keep-coding-instructions",
       "h2": "Writing a custom output style (don't forget this flag).",
-      "html": "<p>Custom styles in <code>~/.claude/output-styles/</code> default to <code>keep-coding-instructions: false</code>, which strips Claude Code's built-in engineering rules. Always include <code>keep-coding-instructions: true</code> so \"be decisive\" never turns into \"skip the tests\":</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><p>You can also pin a style per repo with <code>\"outputStyle\": \"AgentTune INTJ\"</code> in <code>.claude/settings.local.json</code>.</p>"
+      "html": "<p>Custom styles in <code>~/.claude/output-styles/</code> default to <code>keep-coding-instructions: false</code>, which strips Claude Code's built-in engineering rules. Always include <code>keep-coding-instructions: true</code> so \"be decisive\" never turns into \"skip the tests\":</p><p class=\"guide-snippet-dest\">Paste into: ~/.claude/output-styles/NAME.md</p><div class=\"guide-snippet\" data-tuning-prompt data-prompt-target=\"claude-code\" data-dest=\"~/.claude/output-styles/NAME.md\" data-app=\"Claude Code\">---\nname: Straight answers\ndescription: Conclusion first, no hedging, one recommendation.\nkeep-coding-instructions: true\n---\n\nThese rules change how you talk, not how you engineer:\n\n- Lead with the answer or recommendation. Reasoning comes after.\n- Drop hedges like \"I think\" and \"it depends\". If you don't know, say so in one line.\n- Give one recommendation, not a menu, unless asked for options.\n- Push back when I am wrong, and say why.\n- Skip openers, prompt recaps, and closing offers.</div><p>You can also pin a style per repo with <code>\"outputStyle\": \"AgentTune INTJ\"</code> in <code>.claude/settings.local.json</code>.</p>"
     },
     {
       "id": "claude-md-production-examples",
@@ -109,5 +114,15 @@
     }
   ],
   "promptModel": "fable-5-1",
-  "promptDestination": "claude-code"
+  "promptDestination": "claude-code",
+  "focus": {
+    "accent": "Claude Code",
+    "sourceLabel": "Claude Code docs",
+    "steps": "<p><a href=\"#four-instruction-layers\">Which file wins?</a> · <a href=\"#twenty-second-setup\">One-command install</a></p>"
+  },
+  "nextStep": {
+    "label": "Free CLAUDE.md & Coding Rules Generator",
+    "href": "/tools/claude-md-generator",
+    "kicker": "Next step"
+  }
 }

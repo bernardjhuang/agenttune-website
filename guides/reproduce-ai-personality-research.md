@@ -12,6 +12,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Novemb
 
 These scripts re-score our frozen September 24, 2026 answer lists and numeric keys. All 2,003 raw integer lists remain intact ([provenance note](https://agent-tune.com/research/data/rights-migration.json) · [open tests](https://agent-tune.com/tests/)).
 
+Next step
+
+[Why AI Personality Tests Overlap →](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+
 ## Download a self-contained scoring folder
 
 Save these five files in one folder without renaming them: [responses](https://agent-tune.com/research/data/september-2026-responses.json), [instruments](https://agent-tune.com/research/data/september-2026-instruments.json), [scorer](https://agent-tune.com/research/data/september-2026-score.cjs), [analysis](https://agent-tune.com/research/data/content-analysis.cjs), and [protocols](https://agent-tune.com/research/data/september-2026-protocols.json). Run them with Node.js:

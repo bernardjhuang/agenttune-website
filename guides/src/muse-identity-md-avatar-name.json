@@ -88,5 +88,10 @@
     "accent": "avatar and name",
     "steps": "<p>Want the same avatar with a different reply style? Open <a href=\"/guides/muse-personality\">Identity → Soul</a>.</p>",
     "sourceLabel": "Meta help"
+  },
+  "nextStep": {
+    "label": "Meta Muse Soul.md templates (20 copy-paste profiles)",
+    "href": "/guides/muse-soul-md-templates",
+    "kicker": "Next step"
   }
 }

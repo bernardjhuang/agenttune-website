@@ -95,5 +95,10 @@
     }
   ],
   "promptModel": "any",
-  "promptDestination": "anywhere"
+  "promptDestination": "anywhere",
+  "nextStep": {
+    "label": "Instruction Checker (catch conflicting rules)",
+    "href": "/tools/instruction-checker",
+    "kicker": "Next step"
+  }
 }

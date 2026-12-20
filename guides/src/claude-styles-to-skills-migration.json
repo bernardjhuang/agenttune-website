@@ -13,7 +13,7 @@
     {
       "id": "why-styles-split",
       "h2": "Where each old Claude Style belongs now.",
-      "html": "<p>The old Styles menu mixed two different jobs: always-on habits like <em>\"skip filler\"</em> and task formats like <em>\"weekly changelog.\"</em> Splitting them stops you from flipping a dropdown between chats:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What you had in Styles</th><th scope=\"col\">Where to move it</th><th scope=\"col\">Why it works better</th></tr></thead><tbody><tr><th scope=\"row\">Everyday tone, brevity &amp; pushback</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Runs automatically in every new chat</td></tr><tr><th scope=\"row\">Repeatable document formats or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task needs that format</td></tr><tr><th scope=\"row\">Client or repo rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace with uploaded files</td></tr><tr><th scope=\"row\">Terminal CLI style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Keeps coding rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap guide-decision\"><table><thead><tr><th scope=\"col\">Your old Style did this</th><th scope=\"col\">Move it to</th><th scope=\"col\">Step</th></tr></thead><tbody><tr><th scope=\"row\">Always-on tone or brevity</th><td>Settings → Profile → Personal preferences</td><td><a href=\"#step-1-personal-preferences\">Step 1</a></td></tr><tr><th scope=\"row\">A format for one deliverable (memo, changelog, newsletter)</th><td>A Claude Skill or Project Instructions</td><td><a href=\"#step-2-claude-skill\">Step 2</a></td></tr><tr><th scope=\"row\">Coding-session voice in the terminal</th><td>~/.claude/output-styles/ with /output-style</td><td><a href=\"#step-3-claude-code-output-style\">Step 3</a></td></tr></tbody></table></div><p>The old Styles menu mixed two different jobs: always-on habits like <em>\"skip filler\"</em> and task formats like <em>\"weekly changelog.\"</em> Splitting them stops you from flipping a dropdown between chats:</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">What you had in Styles</th><th scope=\"col\">Where to move it</th><th scope=\"col\">Why it works better</th></tr></thead><tbody><tr><th scope=\"row\">Everyday tone, brevity &amp; pushback</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Runs automatically in every new chat</td></tr><tr><th scope=\"row\">Repeatable document formats or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task needs that format</td></tr><tr><th scope=\"row\">Client or repo rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace with uploaded files</td></tr><tr><th scope=\"row\">Terminal CLI style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Keeps coding rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>"
     },
     {
       "id": "step-1-personal-preferences",
@@ -91,5 +91,11 @@
     }
   ],
   "promptModel": "opus-5-5",
-  "promptDestination": "claude-personal"
+  "promptDestination": "claude-personal",
+  "nextStep": {
+    "label": "Paste the Personal preferences rules",
+    "href": "#step-1-personal-preferences",
+    "kicker": "Recommended first move"
+  },
+  "verdict": "Use Personal preferences for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style."
 }

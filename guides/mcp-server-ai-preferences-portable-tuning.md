@@ -20,6 +20,10 @@ The endpoint at `https://agent-tune.com/mcp` is read-only and needs **no API key
 | Codex CLI / other MCP clients | Use HTTP MCP at `https://agent-tune.com/mcp`, or point your agent to `https://agent-tune.com/SKILL.md`. |
 | Web-fetching agents (no MCP) | Read [`/SKILL.md`](https://agent-tune.com/SKILL.md), [`/llms.txt`](https://agent-tune.com/llms.txt), or [`/agents`](https://agent-tune.com/agents). |
 
+Next step
+
+[Instruction Converter — bounded marker merges across 7 formats →](https://agent-tune.com/tools/instruction-converter)
+
 ## What the 6 MCP tools and JSON endpoints give you.
 
 | MCP tool | Inputs | What it returns |

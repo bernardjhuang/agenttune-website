@@ -20,6 +20,10 @@ Which day is my weekly project review? If the day is missing or unclear, say so.
 
 **To restore it**, replace the edited line with the original, save and reopen the file. Check the line directly. A chat reply can also reflect earlier conversation.
 
+Next step
+
+[Meta Muse Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## Privacy controls: training opt-out vs. Reset Muse.
 
 | Action | Where | What it does |
@@ -41,6 +45,8 @@ See [how Muse’s three files work](https://agent-tune.com/guides/what-is-meta-m
 ## A clean 2-section Memory.md template.
 
 Use these example headings if they help you review saved facts. Replace the sample details with your own.
+
+Paste into: Meta Muse → assistant icon → Identity → Memory
 
 ```markdown
 # Memory

@@ -26,6 +26,10 @@ Want a full profile built around direct critique? Browse our **Low Agreeableness
 
 **Try a claim with a known answer.** Is 12 out of 40 a majority? The share is 30%. [See how a DeepSeek reply changed when the prompt asked it to correct false premises](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example). One example can show a failure without proving a general accuracy gain.
 
+Next step
+
+[Standalone AI Pushback & Conflict Style Quiz (1 min) →](https://agent-tune.com/tests/pushback-conflict-style)
+
 ## Three prompt habits that eliminate flattery in high-stakes reviews.
 
 Even with good custom instructions, how you ask the question can bias a model toward agreeing with you:

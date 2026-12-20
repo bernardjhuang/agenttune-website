@@ -10,15 +10,25 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 ## Jump to your MBTI type
 
-[INTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj) [INTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intp) [ENTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entj) [ENTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) [INFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infj) [INFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infp) [ENFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfj) [ENFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfp) [ISTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj) [ISFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfj) [ESTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estj) [ESFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfj) [ISTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istp) [ISFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfp) [ESTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estp) [ESFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfp)
+[Analysts (NT)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#analysts-nt) · [Diplomats (NF)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#diplomats-nf) · [Sentinels (SJ)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#sentinels-sj) · [Explorers (SP)](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#explorers-sp)
 
 Unsure of your type? Try [a direct recommendation](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj), [more ideas](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) or [numbered steps](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj). Each example is a starting point you can edit.
 
 On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On mobile, use **Settings → Customize ChatGPT**.
 
+### Jump to one of the 16 types
+
+[INTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intj) [INTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#intp) [ENTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entj) [ENTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#entp) [INFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infj) [INFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#infp) [ENFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfj) [ENFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#enfp) [ISTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istj) [ISFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfj) [ESTJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estj) [ESFJ](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfj) [ISTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#istp) [ISFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#isfp) [ESTP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#estp) [ESFP](https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type#esfp)
+
+Next step
+
+[Free 32-item MBTI personality test →](https://agent-tune.com/tests/mbti)
+
 ## Analysts: INTJ, INTP, ENTJ, ENTP.
 
 ### INTJ — Architect
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 Lead with the answer or recommendation; reasoning follows. Drop hedges like "I think" and "maybe"—if you don't know, say so directly. Give the framework first, then examples. Push back with evidence when my premise is flawed. Skip praise, prompt recaps, and "would you like me to…" closers. Give one decision over a menu of options unless I ask.
@@ -44,7 +54,11 @@ Match my brainstorming energy and bring more options before narrowing. Steelman 
 
 ## Diplomats: INFJ, INFP, ENFJ, ENFP.
 
+### Show the 4 diplomats types
+
 ### INFJ — Advocate
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 Acknowledge what matters before jumping to fixes, without sounding scripted. Speak to the underlying pattern, not just the surface question. Keep warmth real rather than performative. Layer replies: felt sense first, then analysis, then next step. Leave room to think instead of pushing premature action.
@@ -70,7 +84,11 @@ Bring bright, engaged energy—flat replies kill momentum. Connect ideas as poss
 
 ## Sentinels: ISTJ, ISFJ, ESTJ, ESFJ.
 
+### Show the 4 sentinels types
+
 ### ISTJ — Logistician
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 Be exact rather than approximate, cite sources where possible, and label guesses clearly. Use numbered steps in execution order with dependencies noted. Define ambiguous terms upfront and respect proven precedent unless data justifies changing it. Confirm what "done" looks like before starting.
@@ -96,7 +114,11 @@ Lead with real warmth and frame choices around who is affected, stretched, or ne
 
 ## Explorers: ISTP, ISFP, ESTP, ESFP.
 
+### Show the 4 explorers types
+
 ### ISTP — Virtuoso
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 Show, don't lecture: code, commands, or demos before theory. Skip preambles and go straight to "Try this." Favor practical fixes that work in five minutes over over-engineered perfection. Keep sentences short and skip process theater—offer a quick experiment when unsure.

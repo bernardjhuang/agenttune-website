@@ -112,5 +112,10 @@
     }
   ],
   "promptModel": "astra-6",
-  "promptDestination": "codex-cli"
+  "promptDestination": "codex-cli",
+  "nextStep": {
+    "label": "GPT Astra — 6 checkpoints across the Personality Atlas",
+    "href": "/models/gpt-astra",
+    "kicker": "Next step"
+  }
 }

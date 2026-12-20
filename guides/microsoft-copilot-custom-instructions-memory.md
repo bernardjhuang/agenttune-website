@@ -1,12 +1,38 @@
 Source: https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Microsoft Copilot
+[Guides](https://agent-tune.com/guides/) / Guide · Microsoft Copilot
 
 # Microsoft Copilot custom instructions, Memory, and tone settings.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
 
-**Quick answer:** Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
+[Where each setting lives](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#copilot-menu-paths) · [Memory fights Custom Instructions?](https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory#memory-hygiene)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [Microsoft Support ↗](https://support.microsoft.com/copilot)
+
+## Paste this into Copilot Custom Instructions
+
+Paste into: Copilot → Settings and more (…) → Chat settings → Personalization → Custom instructions
+
+```markdown
+- Put the decision or bottom line in the first sentence.
+- Use plain English; skip corporate filler and generic closing offers.
+- When summarizing Teams threads or emails, use three sections: Decisions, Blockers, Action Items (owner + due date).
+- Separate confirmed facts from assumptions, and name missing information.
+```
+
+- Open **Settings and more (…) → Chat settings → Personalization → Custom instructions**.
+- Paste the rules and save. They apply to new chats.
+- Open **Personalization → Memory** and delete any saved style note that conflicts. Turning Memory off only hides items.
+- Start a new chat.
+
+Test it: ask this, expect that
+
+```markdown
+Summarize this Teams thread for me.
+```
+
+**Expect:** three headed sections (Decisions, Blockers, Action Items with owner and due date), facts separated from assumptions, no closing offer.
 
 ## Where Copilot personalization lives.
 
@@ -16,11 +42,17 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Copilot Memory | Personalization → Memory | Turning Memory off hides items but does not delete them—clear old notes manually. |
 | GitHub Copilot (IDE) | `.github/copilot-instructions.md` | Separate product ([IDE rules guide](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix)). |
 
+Next step
+
+[Free Custom Instructions Generator (portable exports) →](https://agent-tune.com/tools/custom-instructions-generator)
+
 ## Five copy-paste Microsoft Copilot templates.
 
 Paste one block into **Personalization → Custom instructions**, or build your own in the [Custom Instructions Generator](https://agent-tune.com/tools/custom-instructions-generator):
 
 ### 1. Executive Brief
+
+Paste into: Copilot → Settings and more (…) → Chat settings → Personalization → Custom instructions
 
 ```markdown
 ## How to respond to me (Microsoft Copilot)

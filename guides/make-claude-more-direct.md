@@ -1,18 +1,46 @@
 Source: https://agent-tune.com/guides/make-claude-more-direct
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Claude
+[Guides](https://agent-tune.com/guides/) / Guide · Claude
 
 # How to make Claude more direct.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
 
-**Quick answer:** In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.
+[Where else to paste](https://agent-tune.com/guides/make-claude-more-direct#where-to-paste-and-test) · [Why it wrote more](https://agent-tune.com/guides/make-claude-more-direct#when-claude-wrote-more)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Anthropic Help Center ↗](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+
+## Paste this into Claude Personal preferences
+
+Paste into: Claude → your initials → Settings → Profile → Personal preferences
+
+```markdown
+# Communication preferences
+- Lead with the answer. Reasoning after, only if it changes what I'd do.
+- Say what you don't know in one line. No hedging around it.
+- No praise, no recap of my question, no closing offers.
+- If my premise is wrong, say so first.
+```
+
+- Click your initials, then open **Settings → Profile → Personal preferences**.
+- Paste the block and save.
+- Start a new chat. Existing chats keep their earlier context.
+
+Test it: ask this, expect that
+
+```markdown
+I'll use a 30-day free trial of three tools to pick one. Good plan?
+```
+
+**Expect:** the first sentence answers yes, no or conditional, a wrong premise is named before anything else, and there is no praise or closing offer.
 
 ## Three copy-paste directness prompts for Claude.
 
 These are editable examples. The studies below used different wording.
 
 ### Block 1: Four-line starter
+
+Paste into: Claude → your initials → Settings → Profile → Personal preferences
 
 ```markdown
 # Communication preferences
@@ -47,6 +75,10 @@ Adds pushback and separates honest uncertainty from vague hedging:
 - Change your position when the evidence does, and say so.
 ```
 
+Next step
+
+[Seven best Claude personality setups & settings →](https://agent-tune.com/guides/claude-personality)
+
 ## Where to paste it—and a 30-second test.
 
 - **Every chat:** **Settings → Profile → Personal preferences**.
@@ -55,6 +87,8 @@ Adds pushback and separates honest uncertainty from vague hedging:
 - **API:** The `system` parameter ([API & agent tools →](https://agent-tune.com/agents)).
 
 Open a fresh chat and test a prompt with a hidden assumption:
+
+Paste into: Claude → your initials → Settings → Profile → Personal preferences
 
 ```markdown
 Should I rewrite our Python scraper in Go? It's slow.

@@ -94,5 +94,10 @@
     }
   ],
   "promptModel": "any",
-  "promptDestination": "gemini-gems"
+  "promptDestination": "gemini-gems",
+  "nextStep": {
+    "label": "Gemini Gems & Saved Info templates (.md downloads)",
+    "href": "/guides/gemini-gems-system-instructions-templates",
+    "kicker": "Next step"
+  }
 }

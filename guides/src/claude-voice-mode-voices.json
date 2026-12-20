@@ -89,5 +89,10 @@
     "accent": "Claude’s voice",
     "steps": "<p><a href=\"#spoken-voice-vs-written-tone\">Try shorter spoken replies ↓</a></p>",
     "sourceLabel": "Claude help"
+  },
+  "nextStep": {
+    "label": "Change Claude's personality: Settings & 7 prompts",
+    "href": "/guides/claude-personality",
+    "kicker": "Next step"
   }
 }

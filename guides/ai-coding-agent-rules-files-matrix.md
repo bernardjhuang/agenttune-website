@@ -6,9 +6,17 @@ Reference · Coding Agent Rules
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
-**Quick answer:** Put shared repository rules in AGENTS.md (Codex CLI caps combined AGENTS.md files at 32 KiB; Cursor, Cline, and Copilot read it too). Add tool-specific files only when needed: CLAUDE.md for Claude Code, .cursor/rules/*.mdc for Cursor, .github/copilot-instructions.md for Copilot, GEMINI.md for Gemini CLI, .windsurf/rules/*.md for Windsurf, and .clinerules/ for Cline.
+**Quick answer:** Use AGENTS.md for rules every coding agent should read. Add CLAUDE.md, .cursor/rules/*.mdc, .github/copilot-instructions.md, GEMINI.md, .windsurf/rules/*.md or .clinerules/ only for behavior that one tool needs.
 
 ## Rules file cheat sheet across 7 coding agents.
+
+| You use | Put shared rules in | Add only if needed |
+| --- | --- | --- |
+| Codex CLI | AGENTS.md | AGENTS.override.md |
+| Claude Code | AGENTS.md, imported from CLAUDE.md | CLAUDE.md for Claude-only notes |
+| Cursor | AGENTS.md | .cursor/rules/*.mdc for file-scoped rules |
+| GitHub Copilot | AGENTS.md | .github/copilot-instructions.md |
+| Gemini CLI | AGENTS.md | GEMINI.md |
 
 | Coding agent | Repo file(s) | Personal global file | Key notes |
 | --- | --- | --- | --- |
@@ -19,6 +27,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | [Gemini CLI / Code Assist](https://agent-tune.com/guides/gemini-personality) | `GEMINI.md` (root & subfolders) | `~/.gemini/GEMINI.md` | Plain Markdown loaded hierarchically |
 | Windsurf (Cascade) | `.windsurf/rules/*.md` (legacy `.windsurfrules`) | Windsurf Global Rules | Always-on or glob-scoped Markdown rules |
 | Cline (VS Code) | `.clinerules/` (or `.cline/rules/`) | Cline Global Rules | Also reads `.windsurfrules` & `.cursorrules` |
+
+Recommended template
+
+[Build your rules file with the CLAUDE.md and AGENTS.md generator →](https://agent-tune.com/tools/claude-md-generator)
 
 ## Keep one source of truth without duplicating rules.
 

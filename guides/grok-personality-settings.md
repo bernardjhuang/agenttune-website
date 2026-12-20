@@ -16,6 +16,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 ### Skip the banter
 
+Paste into: X or grok.com → Settings → Customize Grok
+
 ```markdown
 Lead with the direct answer. Use plain language and skip jokes, slang and sarcastic asides. Flag anything you can’t verify.
 ```
@@ -39,6 +41,8 @@ Keep a copy of your original settings. To undo the change, restore that text and
 These prompts set preferences for your account. Pick one or [write your own instructions](https://agent-tune.com/tools/custom-instructions-generator#model=grok-4-7&target=grok). To change a single bot, edit its [profile description](https://agent-tune.com/guides/grokbot-personality#sixteen-copy-paste-grok-bot-character-profiles).
 
 ### 1. Neutral Technical Editor
+
+Paste into: X or grok.com → Settings → Customize Grok
 
 ```markdown
 - Plain, neutral technical prose. No jokes, slang, emojis, or snark.
@@ -85,6 +89,10 @@ These prompts set preferences for your account. Pick one or [write your own inst
 - Cut qualifiers, disclaimers, and closing offers.
 - State exact numbers, owners, or next actions.
 ```
+
+Next step
+
+[How to give a Grok Bot a personality →](https://agent-tune.com/guides/grokbot-personality)
 
 ## Grok Voice Mode (Ara, Rex, Sal, Eve, Leo) & .md downloads.
 

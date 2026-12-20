@@ -106,5 +106,10 @@
       "label": "Muse vs ChatGPT vs Claude: where the personality lives",
       "href": "/guides/muse-vs-chatgpt-vs-claude-personality"
     }
-  ]
+  ],
+  "nextStep": {
+    "label": "Twenty Soul.md templates",
+    "href": "/guides/muse-soul-md-templates",
+    "kicker": "Next step"
+  }
 }

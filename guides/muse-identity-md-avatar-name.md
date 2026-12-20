@@ -52,6 +52,10 @@ Build a coordinated 3-file starter kit below, or copy a template directly:
 
 **Downloads:** [Chief of Staff (.md)](https://agent-tune.com/resources/muse/identity-chief-of-staff.md) · [Coding Partner (.md)](https://agent-tune.com/resources/muse/identity-coding-partner.md) · [Rook (.md)](https://agent-tune.com/resources/muse/identity-skeptical-advisor.md) · [Bea (.md)](https://agent-tune.com/resources/muse/identity-concise-daily.md)
 
+Next step
+
+[Meta Muse Soul.md templates (20 copy-paste profiles) →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## Keep Identity.md separate from Soul.md & Memory.md.
 
 · For example, give your assistant the name “Clara” in Identity.md. Ask Clara to keep feedback to three points in Soul.md.

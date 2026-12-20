@@ -1,16 +1,53 @@
 Source: https://agent-tune.com/guides/claude-code-personality
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Claude Code
+[Guides](https://agent-tune.com/guides/) / Guide · Claude Code
 
 # How to change Claude Code's personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
 
-**Quick answer:** Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
+[Which file wins?](https://agent-tune.com/guides/claude-code-personality#four-instruction-layers) · [One-command install](https://agent-tune.com/guides/claude-code-personality#twenty-second-setup)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [Claude Code docs ↗](https://code.claude.com/docs/en/output-styles)
+
+## Save this output style for Claude Code
+
+Paste into: ~/.claude/output-styles/straight-answers.md (create the folder if it is missing)
+
+```markdown
+---
+name: Straight answers
+description: Conclusion first, no hedging, one recommendation.
+keep-coding-instructions: true
+---
+
+These rules change how you talk, not how you engineer:
+
+- Lead with the answer or recommendation. Reasoning comes after.
+- Drop hedges like "I think" and "it depends". If you don't know, say so in one line.
+- Give one recommendation, not a menu, unless asked for options.
+- Push back when I am wrong, and say why.
+- Skip openers, prompt recaps, and closing offers.
+```
+
+- Create **~/.claude/output-styles/straight-answers.md** and paste the block, front matter included. Keep `keep-coding-instructions: true` so coding behavior stays on.
+- Restart Claude Code.
+- Activate the style with **/output-style** or **/config**.
+- Keep build and test commands in **./CLAUDE.md**, not in the style.
+
+Test it: ask this, expect that
+
+```markdown
+Should we split this repo into two packages?
+```
+
+**Expect:** one recommendation in the first line, no "I think" or "it depends", and no closing offer. If the style did not load, restart and run /output-style again.
 
 ## The twenty-second setup.
 
 Install a ready-made style into `~/.claude/output-styles/` and activate it:
+
+Paste into: Your terminal (installs ~/.claude/output-styles/agenttune-mbti-intj.md)
 
 ```markdown
 tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\
@@ -24,6 +61,10 @@ tuning_dir=$(mktemp -d ./agenttune.XXXXXX) &&\
 - Run `/output-style` and pick **AgentTune INTJ** (or choose it under `/config`).
 
 All 43 MIT-licensed downloads are [below](https://agent-tune.com/guides/claude-code-personality#43-style-pack) and include `keep-coding-instructions: true`.
+
+Next step
+
+[Free CLAUDE.md & Coding Rules Generator →](https://agent-tune.com/tools/claude-md-generator)
 
 ## Four places to put instructions.
 
@@ -39,6 +80,8 @@ Because an output style stays at the system level, it holds up better in long co
 ## Writing a custom output style (don't forget this flag).
 
 Custom styles in `~/.claude/output-styles/` default to `keep-coding-instructions: false`, which strips Claude Code's built-in engineering rules. Always include `keep-coding-instructions: true` so "be decisive" never turns into "skip the tests":
+
+Paste into: ~/.claude/output-styles/NAME.md
 
 ```markdown
 ---

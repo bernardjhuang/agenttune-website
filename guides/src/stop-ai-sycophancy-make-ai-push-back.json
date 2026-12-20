@@ -94,5 +94,10 @@
   "promptDestination": "anywhere",
   "scripts": [
     "/resources/tools/alignment-archetype-quiz.js"
-  ]
+  ],
+  "nextStep": {
+    "label": "Standalone AI Pushback & Conflict Style Quiz (1 min)",
+    "href": "/tests/pushback-conflict-style",
+    "kicker": "Next step"
+  }
 }

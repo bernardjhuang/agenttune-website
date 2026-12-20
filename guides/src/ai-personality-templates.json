@@ -94,5 +94,10 @@
     "accent": "templates",
     "sourceLabel": "Research",
     "steps": "<p><a href=\"#platform-directory\">Find my app ↓</a> · <a href=\"/library/roles/\">Browse specialist roles</a></p>"
+  },
+  "nextStep": {
+    "label": "20 Meta Muse Soul.md templates",
+    "href": "/guides/muse-soul-md-templates",
+    "kicker": "Next step"
   }
 }

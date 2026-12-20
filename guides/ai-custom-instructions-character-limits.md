@@ -26,6 +26,10 @@ Checked December 13, 2026 against [OpenAI’s plan limits](https://help.openai.c
 
 **Using another field?** Custom GPTs, Projects, Claude, Perplexity, Gemini, Muse, Grok and Cursor have different editors. Choose “My own limit” and enter the character count shown in that editor. If you see no limit, try the short template below before adding rules.
 
+Next step
+
+[Instruction Checker (catch bloated & conflicting lines) →](https://agent-tune.com/tools/instruction-checker)
+
 ## A short version for everyday chats
 
 Keep the lines you would use on a busy day. Try the same question before and after you save.

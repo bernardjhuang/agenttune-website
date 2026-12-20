@@ -6,9 +6,15 @@ Guide · Claude Migration
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
-**Quick answer:** Move everyday tone and brevity rules into Settings → Profile → Personal preferences. Move task-specific formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
+**Quick answer:** Use Personal preferences for rules you want in every chat (tone, length). Use a Skill or Project Instructions for one kind of task, such as a memo or changelog. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.
 
 ## Where each old Claude Style belongs now.
+
+| Your old Style did this | Move it to | Step |
+| --- | --- | --- |
+| Always-on tone or brevity | Settings → Profile → Personal preferences | [Step 1](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences) |
+| A format for one deliverable (memo, changelog, newsletter) | A Claude Skill or Project Instructions | [Step 2](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-2-claude-skill) |
+| Coding-session voice in the terminal | ~/.claude/output-styles/ with /output-style | [Step 3](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-3-claude-code-output-style) |
 
 The old Styles menu mixed two different jobs: always-on habits like "skip filler" and task formats like "weekly changelog." Splitting them stops you from flipping a dropdown between chats:
 
@@ -18,6 +24,10 @@ The old Styles menu mixed two different jobs: always-on habits like "skip filler
 | Repeatable document formats or brand voice | Claude Skills (`SKILL.md`) | Loads only when the task needs that format |
 | Client or repo rules | Claude Project Instructions | Scoped to one workspace with uploaded files |
 | Terminal CLI style | Claude Code `~/.claude/output-styles/` | Keeps coding rules via `keep-coding-instructions: true` |
+
+Recommended first move
+
+[Paste the Personal preferences rules →](https://agent-tune.com/guides/claude-styles-to-skills-migration#step-1-personal-preferences)
 
 ## Step 1: Move always-on tone rules to Personal Preferences.
 

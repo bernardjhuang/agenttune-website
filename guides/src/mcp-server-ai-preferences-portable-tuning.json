@@ -84,5 +84,10 @@
   ],
   "promptModel": "any",
   "promptDestination": "mcp",
-  "noindex": true
+  "noindex": true,
+  "nextStep": {
+    "label": "Instruction Converter — bounded marker merges across 7 formats",
+    "href": "/tools/instruction-converter",
+    "kicker": "Next step"
+  }
 }

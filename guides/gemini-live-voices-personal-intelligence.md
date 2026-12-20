@@ -40,6 +40,10 @@ Compare **Dipper**, **Pegasus**, **Orbit** or **Orion**. Try your usual speaker 
 
 **Compare two voices fairly.** Tap Listen on one written reply, change the voice, then replay the same reply. Keeping the words the same makes it easier to hear differences in pace and pitch.
 
+Next step
+
+[How to change Gemini’s personality →](https://agent-tune.com/guides/gemini-personality)
+
 ## Want shorter spoken answers?
 
 Changing the voice controls how Gemini sounds. To change how much it says, try saying this at the start of a Live conversation.

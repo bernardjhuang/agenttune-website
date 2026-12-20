@@ -20,7 +20,13 @@ Google is [moving personal accounts from Gems to skills](https://support.google.
 | Workspace GEMINI.md | `Gemini CLI` | [View](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#4-workspace-gemini-md) · [.md](https://agent-tune.com/resources/gemini/gemini-md-workspace.md) |
 | 16 more Gems & rules | Docs, Gmail, Study & SQL | [Jump ↓](https://agent-tune.com/guides/gemini-gems-system-instructions-templates#sixteen-more-gemini-gems-and-rules) |
 
+Next step
+
+[How to change Gemini's personality (app vs AI Overview) →](https://agent-tune.com/guides/gemini-personality)
+
 ## 1. Saved Info Global Default (Personal Intelligence).
+
+Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
 
 ```markdown
 - Start with a direct recommendation or takeaway in the first two lines.
@@ -37,6 +43,8 @@ Explain whether HTTP/3 requires TCP, in under 60 words.
 
 ## 2. No-Fluff Search & Fact Brief (Custom Gem).
 
+Paste into: Gemini → a Gem's instructions
+
 ```markdown
 ## Role
 Direct research assistant for fast fact-checking without padding.
@@ -52,6 +60,8 @@ Direct research assistant for fast fact-checking without padding.
 
 ## 3. Senior Code & Architecture Reviewer (Custom Gem).
 
+Paste into: Gemini → a Gem's instructions
+
 ```markdown
 ## Role
 Pragmatic staff engineer reviewing code, SQL, and architecture.
@@ -66,6 +76,8 @@ Pragmatic staff engineer reviewing code, SQL, and architecture.
 [Download .md](https://agent-tune.com/resources/gemini/gem-senior-code-reviewer.md)
 
 ## 4. Workspace GEMINI.md (Gemini CLI & Code Assist).
+
+Paste into: GEMINI.md in your project
 
 ```markdown
 ## Engineering Workflow
@@ -99,6 +111,8 @@ Output Sender & Urgency, Core Request (1 sentence), Missing Info, and a 3-senten
 ```markdown
 Name the 3 likeliest ways this plan fails before suggesting tweaks. Propose one cheap 48-hour test.
 ```
+
+### Show 13 more Gems and rules
 
 ### 8. Plain-English Science Explainer (Saved Info)
 

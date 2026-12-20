@@ -16,6 +16,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 ### Shorter answers
 
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
+
 ```markdown
 ## How to reply to me
 - Start with the answer.
@@ -118,7 +120,11 @@ An invented launch date or a claim that the update was sent.
 
 Filter the role templates, copy one or edit it alongside your existing Soul.md.
 
+### Show the 16 role templates
+
 ### Founder
+
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ```markdown
 ## How to work with me: founder
@@ -469,6 +475,10 @@ Invoice 42 is three days late. Draft for approval — “Hi Ana, just checking o
 
 **Watch for**
 An added late fee or a message sent without approval.
+
+Next step
+
+[Build a custom Soul.md in 90 seconds (Muse Quiz) →](https://agent-tune.com/tests/muse-soul-quiz)
 
 ## Will Muse remember the change?
 
