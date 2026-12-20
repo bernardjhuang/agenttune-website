@@ -126,21 +126,6 @@ function enhance(html,file){
       html=html.replace('</head>',scholarMeta+'</head>');
     }
   }
-  if(/^library\/(?!roles\/)[^/]+\/[^/]+\.html$/.test(file)){
-    html=html.replace(/<div class="c-titlebar-label">(?!Read-only template · )/g,'<div class="c-titlebar-label">Read-only template · ');
-    const install=/<section class="lib-v2-section lib-agents" id="install">[\s\S]*?<\/section>/.exec(html)?.[0];
-    if(install){html=html.replace(install,'');html=html.replace('    <!-- THE EDITOR',install+'\n    <!-- THE EDITOR');}
-    for(const [id,label] of Object.entries({demo:'Illustrative examples',tune:'Preferences explained',default:'Research context','talk-to':'Interpersonal examples','this-is-me':'Explaining your preferences',neighbors:'Related templates'})){
-      const re=new RegExp('<section class="lib-v2-section" id="'+id+'">([\\s\\S]*?)</section>');
-      const openAttr=(id==='demo'||id==='tune')?' open':'';
-      html=html.replace(re,`<details class="lib-disclosure" id="${id}"${openAttr}><summary>${label}</summary><section class="lib-v2-section">$1</section></details>`);
-    }
-    html=html.replace(/<section class="lib-v2-jump"([\s\S]*?)<\/section>/,'<details class="lib-disclosure"><summary>Optional model shortcuts</summary><section class="lib-v2-jump"$1</section></details>');
-    html=html.replace(/<a class="lib-v2-anchor" href="#install">Install<\/a>/,'').replace('<nav class="lib-v2-anchors" aria-label="Sections">','<nav class="lib-v2-anchors" aria-label="Sections"><a class="lib-v2-anchor is-active" href="#install">Use this template</a>');
-    html=html.replace('is-file is-active','is-file');
-    // Live navigation is handled centrally, avoiding observer races during anchor jumps.
-    html=html.replace(/      const anchors = document.querySelectorAll\("\.lib-v2-anchor"\);[\s\S]*?sections.forEach\(function \(s\) \{ io.observe\(s\); \}\);\n      \}/,'');
-  }
   if(file==='guides/index.html'&&!html.includes('data-resource-filter="guides"')){
     html=html.replace(/<span class="pill guides-section-label">([^<]+)<\/span>/g,'<h2 class="h-sub guides-section-label">$1</h2>');
     html=html.replace(/(<\/section>)/, '$1\n'+filter(false));

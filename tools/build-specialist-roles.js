@@ -24,6 +24,7 @@ const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 const registry = require("../platforms");
 const charts = require("./research-charts");
+const CTX = require("./library-context");
 const { GROUPS, GROUP_MAP, ROLES, ROLE_MAP, BLUEPRINTS, TAXONOMY } = require("./specialist-roles");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -438,6 +439,21 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   const t = roleAnalysis.template_telemetry;
   const sc = roleAnalysis.taxonomy_scores;
 
+  // One text for every Copy on this page: the template body, as published at /resources/roles/.
+  const copyText = role.templateBody.trim();
+  const outputContract = (() => {
+    const m = role.templateBody.match(/## Output contract\n([\s\S]*?)(?:\n## |$)/);
+    return m ? m[1].split("\n").map((l) => l.trim()).filter((l) => l.startsWith("- ")).map((l) => l.slice(2).trim()) : [];
+  })();
+  const podLinks = CTX.podsForRole(role.slug);
+  const installHtml = CTX.installSection({
+    kind: "role", slug: role.slug, text: copyText, filename, rawUrl: `/resources/roles/${role.slug}.md`,
+    ccFile: {
+      name: filename, path: `.claude/agents/${role.slug}.md`, url: `/subagents/${role.slug}.md`,
+      cmd: `curl -fsSL ${SITE}/subagents/${role.slug}.md -o .claude/agents/${role.slug}.md`
+    }
+  });
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -479,7 +495,6 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/resources/tools/task-library.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -490,84 +505,36 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
       --lib-accent-text: ${accentText};
       --lib-accent-22: ${hexToRgba(accent, 0.13)};
       --lib-accent-55: ${hexToRgba(accent, 0.34)};
-      --lib-accent-66: ${hexToRgba(accent, 0.4)};
     }
-    .lib-v2-positioning { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--lib-accent-text); letter-spacing: -0.005em; margin: 24px 0 14px; }
-    .lib-v2-trust { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--muted); padding: 16px 20px; border-left: 3px solid var(--lib-accent-55); background: var(--lib-accent-22); border-radius: 0 4px 4px 0; margin: 18px 0 0; }
+    .lib-v2-trust { font: 400 0.95rem/1.6 var(--font-serif); color: var(--muted); padding: 0.8rem 1rem; border-left: 2px solid var(--accent); background: var(--well); margin: 1rem 0 0; }
     .lib-v2-trust strong { color: var(--ink); font-weight: 600; }
-    .role-meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .role-meta-pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; }
-    .role-meta-pill strong { color: var(--lib-accent-text); }
-    .lib-v2-anchors { position: sticky; top: 0; z-index: 50; background: var(--bg); margin: 24px -32px 0; padding: 14px 32px; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--border); }
-    .lib-v2-anchor { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
-    .lib-v2-anchor:hover { color: var(--ink); }
-    .lib-v2-anchor.is-active { color: var(--lib-accent-text); border-bottom-color: var(--lib-accent-text); }
-    .lib-v2-anchor.is-file { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
-    .lib-v2-section { margin-top: 52px; scroll-margin-top: 84px; }
-    .lib-v2-section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); margin-bottom: 8px; }
-    .lib-v2-section-h { font-family: var(--font-serif); font-size: 32px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; color: var(--ink); margin: 0 0 8px; }
-    .lib-v2-section-h em { color: var(--lib-accent-text); font-style: italic; }
-    .lib-v2-section-lede { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 0 24px; max-width: 720px; }
-    .c-editor { background: #1e1b18; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 48px rgba(26,24,23,0.18); border: 1px solid #3a3530; margin-top: 18px; }
-    .c-titlebar { background: #2d2925; padding: 10px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #3a3530; }
-    .c-dots { display: flex; gap: 7px; }
-    .c-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .c-dots span:nth-child(1) { background: #ff5f57; }
-    .c-dots span:nth-child(2) { background: #febc2e; }
-    .c-dots span:nth-child(3) { background: #28c840; }
-    .c-titlebar-label { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.65); }
-    .c-editor-body { display: grid; grid-template-columns: 52px minmax(0, 1fr); font-family: var(--font-mono); font-size: 13px; line-height: 1.72; }
-    .c-gutter { padding: 20px 10px 20px 14px; text-align: right; color: rgba(255,255,255,0.48); background: #1e1b18; user-select: none; border-right: 1px solid #2d2925; }
-    .c-gutter span { display: block; }
-    .c-code { padding: 20px 22px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; color: rgba(255,255,255,0.9); margin: 0; }
-    .c-code .c-h1 { color: #ff8b6d; font-weight: 600; }
-    .c-code .c-h2 { color: #b4a7ff; font-weight: 600; }
-    .c-code .c-bullet-key { color: #ffd580; font-weight: 600; }
-    .c-statusbar { background: var(--lib-accent-text); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.96); }
-    .c-statusbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .c-statusbar-actions { display: flex; gap: 8px; }
-    .c-status-btn { background: rgba(0,0,0,0.16); color: #fff; border: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; }
-    .c-status-btn:hover { background: rgba(0,0,0,0.28); }
-    .c-status-btn.is-strong { background: #fff; color: var(--lib-accent-text); }
-    .role-anchor-box { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .role-anchor-box code { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); background: #fff; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
-    .lib-v2-demo { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .lib-v2-demo-prompt { padding: 20px 26px; background: var(--lib-accent-22); border-bottom: 1px solid var(--border); }
-    .lib-v2-demo-prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .lib-v2-demo-prompt-text { font-family: var(--font-serif); font-size: 18px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .lib-v2-demo { border: 1px solid var(--border); border-radius: 2px; overflow: hidden; background: var(--well); }
+    .lib-v2-demo-prompt { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border); }
+    .lib-v2-demo-prompt-label, .lib-v2-demo-panel-label { font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; margin-bottom: 0.3rem; }
+    .lib-v2-demo-prompt-text { font: 400 1.05rem/1.45 var(--font-serif); color: var(--ink); margin: 0; }
     .lib-v2-demo-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .lib-v2-demo-panel { padding: 22px 26px; }
-    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); }
-    .lib-v2-demo-panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 10px; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-panel-label { color: var(--muted); }
-    .lib-v2-demo-panel.is-tuned .lib-v2-demo-panel-label { color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-demo-response { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 0; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-response { color: var(--muted); }
-    .lib-v2-demo-why { padding: 16px 26px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: 14.5px; color: var(--muted); background: var(--surface); }
-    .lib-v2-demo-why strong { color: var(--ink); font-style: normal; font-weight: 600; }
-    .lib-v2-summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .lib-v2-summary li { position: relative; padding-left: 28px; font-family: var(--font-serif); font-size: 16.5px; line-height: 1.55; color: var(--ink); }
-    .lib-v2-summary li::before { content: "→"; position: absolute; left: 0; color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .lib-v2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
-    .lib-v2-card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 8px; }
-    .lib-v2-card-body { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); margin: 0; }
-    .lib-v2-card ul { margin: 0; padding-left: 18px; font-family: var(--font-serif); font-size: 15px; line-height: 1.58; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
-    .role-telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
-    .role-telemetry-stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-    .role-telemetry-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--lib-accent-text); }
-    .role-telemetry-lbl { font-family: var(--font-sans); font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .role-table-wrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-    .role-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .role-table-wrap th, .role-table-wrap td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .role-table-wrap thead th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface); }
-    .role-model-tier { display: inline-block; font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 3px; background: var(--lib-accent-22); color: var(--lib-accent-text); margin-left: 4px; }
-    .role-research-prose { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.68; color: var(--ink); margin: 0 0 18px; }
+    .lib-v2-demo-panel { padding: 0.9rem 1.1rem; min-width: 0; }
+    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); background: var(--green-wash); }
+    .lib-v2-demo-panel.is-tuned .lib-v2-demo-panel-label { color: var(--green); }
+    .lib-v2-demo-response { font: 400 0.95rem/1.55 var(--font-serif); color: var(--ink); white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
+    .lib-v2-demo-why { padding: 0.8rem 1.1rem; border-top: 1px solid var(--border); font: 400 0.9rem/1.5 var(--font-sans); color: var(--muted); }
+    .lib-v2-demo-why strong { color: var(--ink); }
+    .role-anchor-box { margin-top: 1rem; background: var(--well); border: 1px solid var(--border); border-radius: 2px; padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+    .role-anchor-box code { display: block; margin-top: 0.4rem; padding: 0.5rem 0.65rem; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; white-space: pre-wrap; }
+    .role-telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0.6rem 0 1rem; }
+    .role-telemetry-stat { padding: 0.7rem 0.8rem 0.7rem 0; }
+    .role-telemetry-val { font: 600 1.15rem var(--font-mono); color: var(--ink); }
+    .role-telemetry-lbl { font: 400 0.82rem/1.4 var(--font-sans); color: var(--muted); margin-top: 0.2rem; }
+    .role-table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); }
+    .role-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .role-table-wrap th, .role-table-wrap td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .role-table-wrap thead th { font: 500 0.78rem var(--font-sans); color: var(--muted); background: var(--well); }
+    .role-model-tier { display: block; font: 400 0.78rem var(--font-sans); color: var(--muted); }
+    .role-research-prose { font: 400 1.02rem/1.65 var(--font-serif); color: var(--text); margin: 0 0 1rem; }
     @media (max-width: 720px) {
-      .lib-v2-demo-grid, .lib-v2-cards { grid-template-columns: 1fr; }
-      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: none; border-top: 1px solid var(--border); }
+      .lib-v2-demo-grid { grid-template-columns: 1fr; }
+      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 0; border-top: 1px solid var(--border); }
       .role-telemetry-grid { grid-template-columns: repeat(2, 1fr); }
-      .lib-v2-anchors { margin-left: -20px; margin-right: -20px; padding: 12px 20px; gap: 18px; }
     }
   </style>
 </head>
@@ -605,209 +572,186 @@ function buildRolePage(role, roleAnalysis, chartData, revision) {
       <span class="crumb-current" aria-current="page">${escHtml(role.name)}</span>
     </nav>
 
-    <header class="role-quick">
-      <div>
-        <a class="task-label" href="/library/roles/">Specialist roles / ${escHtml(group.shortLabel)}</a>
-        <h1>${escHtml(role.name)}</h1>
-        <p>${role.slug === "code-reviewer" ? "Get a verdict first, then the blocking issues, where they happen and how to fix them." : escHtml(role.blurb)}</p>
-        <div class="role-buttons">
-          <button type="button" id="role-copy" hidden>Copy template</button>
-          <a href="#install">Edit for my app ↓</a>
-        </div>
-        <p id="role-result" role="status"></p>
-        <details id="role-original">
-          <summary>Preview the base template · ${t.characters.toLocaleString("en-US")} characters</summary>
-          <pre tabindex="0" id="role-plain">${escHtml(role.templateBody.trim())}</pre>
-          <a href="/resources/roles/${role.slug}.md" download>Download plain Markdown</a>
-        </details>
+    <header class="hub-header lb-hero">
+      <p class="hub-kicker"><a href="/library/roles/">Role</a> · ${escHtml(group.shortLabel)}</p>
+      <h1 class="hub-title">${escHtml(role.name)}</h1>
+      <p class="hub-verdict">${role.slug === "code-reviewer" ? "Get a verdict first, then the blocking issues, where they happen and how to fix them." : escHtml(role.blurb)}</p>
+      <div class="lb-hero-actions">
+        <button type="button" class="btn btn-primary" id="role-copy" data-lb-copy hidden>Copy template</button>
+        <a class="hub-link" href="#install">Choose your app ↓</a>
       </div>
-      <div class="role-example">
-        <span class="task-label">Illustrative example</span>
-        <h2>Before and after</h2>
-        <p><b>Before</b>${escHtml(ROLE_EXAMPLES[role.slug][0])}</p>
-        <p><b>With the role</b>${escHtml(ROLE_EXAMPLES[role.slug][1])}</p>
-        <a href="#demo">Read both examples ↓</a>
+      <p class="lb-status" id="role-result" role="status" data-lb-status></p>
+      <div class="lb-ba role-example" id="example">
+        <div class="lb-ba-grid">
+          <div class="lb-ba-col is-generic"><span class="lb-label">Without the role</span><p>${escHtml(ROLE_EXAMPLES[role.slug][0])}</p></div>
+          <div class="lb-ba-col is-tuned"><span class="lb-label">With the role</span><p>${escHtml(ROLE_EXAMPLES[role.slug][1])}</p></div>
+        </div>
+        <p class="lb-ba-why">Illustrative example. <a href="#evidence">Read the full example</a>.</p>
       </div>
     </header>
 
-    <nav class="role-jumps" aria-label="Sections">
-      <a href="#install">Set up</a>
-      <a href="#editor">Markdown</a>
-      <a href="#demo">Examples</a>
+    ${installHtml}
+    ${CTX.installData(copyText)}
+
+    <nav class="lb-anchors" aria-label="Sections">
+      <a href="#install">Install</a>
       <a href="#rules">Rules</a>
-      <a href="#research">Evidence</a>
       <a href="#team">Team</a>
       <a href="#faq">FAQ</a>
     </nav>
 
-    <section class="lib-v2-section lib-agents" id="install">
-      <h2 class="lib-v2-section-h">Edit for your app</h2>
-      <p class="lib-v2-section-lede">Choose where to paste the template. Your export can include extra setup text. Review the exact wording and length below before copying.</p>
-      <noscript><p>Use the base template above or <a href="/resources/roles/${role.slug}.md">open the plain Markdown</a>. App-specific formatting requires JavaScript.</p></noscript>
-      <div id="integration-deep" data-integration-deep></div>
-      <p class="lib-ctx-guides">Platform walkthroughs: ${installGuides.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p>
-    </section>
-
-    <section class="lib-v2-section" id="editor">
-      <div class="lib-v2-section-eyebrow">Base template · MIT license</div>
-      <h2 class="lib-v2-section-h">The complete <em>${escHtml(filename)}</em> template.</h2>
-      <p class="lib-v2-positioning">This is the original file. Changes in the app editor above apply only to that export.</p>
-
-      <article class="c-editor">
-        <div class="c-titlebar">
-          <div class="c-dots"><span></span><span></span><span></span></div>
-          <div class="c-titlebar-label">${escHtml(editorFilename)}</div>
-          <div style="width: 44px;"></div>
-        </div>
-        <div class="c-editor-body" tabindex="0" aria-label="${escAttr(`${role.name} Markdown template`)}">
-          <div class="c-gutter" aria-hidden="true">${gutter}</div>
-          <pre class="c-code">${editorCode}</pre>
-        </div>
-        <div class="c-statusbar">
-          <div class="c-statusbar-left">
-            <span>● ${escHtml(filename)}</span>
-            <span>${t.characters} chars · ${t.active_rules} rules · MIT</span>
-          </div>
-          <div class="c-statusbar-actions">
-            <button class="c-status-btn" id="c-dl" type="button">↓ Download .md</button>
-            <button class="c-status-btn is-strong" id="c-copy" type="button">Copy base template</button>
-          </div>
-        </div>
-      </article>
-
-      <div class="role-anchor-box">
-        <div style="flex: 1; min-width: 240px;">
-          <strong style="font-size: 13px; color: var(--ink);">A reminder for a long chat</strong>
-          <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--muted);">Paste this 1-line reminder on Turn 6–8 of heavy threads or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
-          <code id="role-anchor-code">${escHtml(role.anchorHook)}</code>
-        </div>
-        <button class="btn btn-secondary" id="c-copy-anchor" type="button">Copy reminder</button>
+    <details class="lib-disclosure lb-fold" id="edit">
+      <summary>Edit and modifiers</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Change the wording or add a style modifier. Edits here apply only to this export; the Copy buttons above always copy the plain template.</p>
+        <noscript><p>Editing needs JavaScript. Use <a href="/resources/roles/${role.slug}.md">the plain Markdown</a> instead.</p></noscript>
+        <div id="integration-deep" data-integration-deep></div>
+        <p class="lib-ctx-guides">Platform walkthroughs: ${installGuides.map((g) => `<a href="${g.href}">${escHtml(g.label)}</a>`).join(" · ")}</p>
       </div>
-    </section>
+    </details>
 
-    <section class="lib-v2-section" id="demo">
-      <div class="lib-v2-section-eyebrow">See the difference</div>
-      <h2 class="lib-v2-section-h">Same ${escHtml(role.shortTitle)} task. <em>Two outputs.</em></h2>
-      <p class="lib-v2-section-lede">These are written examples of the intended difference. Try the same task in two fresh chats to compare your own results. <a href="/tools/instruction-test-bench#compare">Compare replies →</a></p>
-
-      <div class="lib-v2-demo">
-        <div class="lib-v2-demo-prompt">
-          <div class="lib-v2-demo-prompt-label">Example request</div>
-          <p class="lib-v2-demo-prompt-text">"${escHtml(role.demo.prompt)}"</p>
-        </div>
-        <div class="lib-v2-demo-grid">
-          <div class="lib-v2-demo-panel is-generic">
-            <div class="lib-v2-demo-panel-label">Without the role</div>
-            <p class="lib-v2-demo-response">${escHtml(role.demo.genericResponse)}</p>
+    <details class="lib-disclosure lb-fold" id="raw">
+      <summary>Raw file</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">The complete ${escHtml(filename)} template (${copyText.length.toLocaleString("en-US")} characters, ${t.active_rules} rules, MIT). <a href="/resources/roles/${role.slug}.md" download>Download plain Markdown</a>.</p>
+        <pre class="lb-raw" tabindex="0" aria-label="${escAttr(`${role.name} Markdown template`)}"><code>${editorCode}</code></pre>
+        <div class="role-anchor-box">
+          <div style="flex: 1; min-width: 14rem;">
+            <strong>A reminder for a long chat</strong>
+            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line around turn 6–8 of long chats or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
+            <code id="role-anchor-code">${escHtml(role.anchorHook)}</code>
           </div>
-          <div class="lib-v2-demo-panel is-tuned">
-            <div class="lib-v2-demo-panel-label">${escHtml(role.name)} template</div>
-            <p class="lib-v2-demo-response">${escHtml(role.demo.roleResponse)}</p>
-          </div>
-        </div>
-        <div class="lib-v2-demo-why">
-          <strong>What changed:</strong> ${escHtml(stripRoleJargon(role.demo.why))}
+          <button class="btn btn-secondary" type="button" data-lb-copy data-lb-text="${escAttr(role.anchorHook)}" hidden>Copy reminder</button>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="lib-v2-section" id="rules">
-      <div class="lib-v2-section-eyebrow">Operating rules &amp; checks</div>
-      <h2 class="lib-v2-section-h">What the base rules do</h2>
-      <p class="lib-v2-section-lede">Our <a href="/library/roles/#taxonomy-72">editorial rubric</a> helps us choose which roles to publish. A high score tells you why we picked the role. It cannot predict how well your assistant will do the job.</p>
-
-      <div class="role-telemetry-grid">
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">#${role.rank} / 72</div><div class="role-telemetry-lbl">Editorial priority (${sc.total}/100)</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">Base template</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.characters} ch</div><div class="role-telemetry-lbl">Before app formatting</div></div>
-        <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Automated wording checks</div></div>
+    <details class="lib-disclosure lb-fold" id="rules" open>
+      <summary>Rules</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">What the template tells the assistant to do, and what every reply must contain. We chose this role from a ${CTX.COUNTS.taxonomy}-role map (rank ${role.rank}, ${sc.total}/100 on our <a href="/library/roles/#taxonomy-72">editorial rubric</a>). The score explains why we published it; it does not predict how well your assistant will do the job.</p>
+        <div class="role-telemetry-grid">
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.active_rules} rules</div><div class="role-telemetry-lbl">In the template</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">${t.characters.toLocaleString("en-US")}</div><div class="role-telemetry-lbl">Characters, before app formatting</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">${role.rank} of ${CTX.COUNTS.taxonomy}</div><div class="role-telemetry-lbl">Rank in the role map</div></div>
+          <div class="role-telemetry-stat"><div class="role-telemetry-val">0 issues</div><div class="role-telemetry-lbl">Automated wording checks</div></div>
+        </div>
+        <h3 class="lb-h3">Operating rules</h3>
+        <ul class="lib-v2-summary">
+${opRules.map((rule) => `          <li>${escHtml(rule)}</li>`).join("\n")}
+        </ul>
+        ${outputContract.length ? `<h3 class="lb-h3">Output contract</h3>
+        <ul class="lib-v2-summary">
+${outputContract.map((rule) => `          <li>${escHtml(rule)}</li>`).join("\n")}
+        </ul>` : ""}
       </div>
+    </details>
 
-      <ul class="lib-v2-summary">
-${opRules.map((rule) => `        <li>${escHtml(rule)}</li>`).join("\n")}
-      </ul>
-    </section>
-
-    <section class="lib-v2-section" id="research">
-      <div class="lib-v2-section-eyebrow">Research &amp; benchmarks</div>
-      <h2 class="lib-v2-section-h">What informed this template</h2>
-      <p class="lib-v2-section-lede">We drew on <a href="/research">behavior studies</a> and <a href="/models/">model profiles</a>. The studies measure specific tasks. This complete template still needs testing on your work.</p>
-
-      <p class="role-research-prose">${escHtml(stripRoleJargon(role.researchAnchor.researchInsight))}</p>
-
-      ${chartHtml}
-
-      <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.primary_study.title))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.secondary_study.title))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
-
-      <h3 style="font-family: var(--font-serif); font-size: 23px; font-weight: 500; margin: 32px 0 8px; color: var(--ink);">How model profiles compare for this role</h3>
-      <p style="font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px;">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
-
-      <div class="role-table-wrap" role="region" tabindex="0" aria-label="Model profile estimates">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Model family</th>
-              <th scope="col">Profile estimate</th>
-              <th scope="col">Big Five C / A</th>
-              <th scope="col">HEXACO H</th>
-              <th scope="col">DISC D</th>
-              <th scope="col">Answer spread</th>
-              <th scope="col">Clichés per 100 words</th>
-              <th scope="col">What to try</th>
-            </tr>
-          </thead>
-          <tbody>
-${modelTableRowsHtml}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="lib-v2-trust"><strong>Evidence note:</strong> Baseline fit scores summarize empirical survey and behavioral profiles from frozen AgentTune datasets, not guaranteed job-task rankings. Treat this template as an editable starting contract and test 2–3 real tasks before and after pasting.</p>
-    </section>
-
-    <section class="lib-v2-section" id="team">
-      <div class="lib-v2-section-eyebrow">Agentic team handoffs</div>
-      <h2 class="lib-v2-section-h">How to use this role on a team</h2>
-      <p class="lib-v2-section-lede">Define crisp upstream artifacts, downstream consumers, and stop gates so multi-agent seats do not step on each other.</p>
-
-      <div class="lib-v2-cards">
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Upstream inputs required</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">What to hand this agent first</h3>
-          <p class="lib-v2-card-body">${escHtml(role.teamHandoffs.upstreamInputs)}</p>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Downstream handoffs</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Which specialist seats consume this output</h3>
-          <ul>
+    <details class="lib-disclosure lb-fold" id="team" open>
+      <summary>Team and handoffs</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">${podLinks.length ? `This role sits in ${podLinks.map((pl) => `<a href="${pl.href}">${escHtml(pl.name)}</a>`).join(" and ")}. ` : ""}Define what this seat receives, what it hands on, and when it stops for a person, so seats do not step on each other. In Claude Code, <a href="/subagents/">install the whole pod</a>.</p>
+        <div class="lib-v2-cards">
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Upstream inputs</div>
+            <h4 class="lib-v2-card-q">What to hand this agent first</h4>
+            <p class="lib-v2-card-body">${escHtml(role.teamHandoffs.upstreamInputs)}</p>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Downstream handoffs</div>
+            <h4 class="lib-v2-card-q">Which seats use this output</h4>
+            <ul>
 ${downstreamHtml}
-          </ul>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Stop &amp; escalation gates</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">When this role pauses for human sign-off</h3>
-          <ul>
+            </ul>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Stop gates</div>
+            <h4 class="lib-v2-card-q">When this role pauses for a person</h4>
+            <ul>
 ${stopGatesHtml}
-          </ul>
-        </article>
-        <article class="lib-v2-card">
-          <div class="lib-v2-card-eyebrow">Communication style pairings</div>
-          <h3 class="lib-v2-card-q" style="font-size:17px;margin:0 0 8px;">Layer a tone template if desired</h3>
-          <p class="lib-v2-card-body" style="margin-bottom: 12px;">Keep role rules in your project/repo file and pair with a light communication baseline from our 43 personality tunings:</p>
-          <div class="lib-related-pills">${pairingHtml}</div>
-        </article>
+            </ul>
+          </article>
+          <article class="lib-v2-card">
+            <div class="lib-v2-card-eyebrow">Style pairings</div>
+            <h4 class="lib-v2-card-q">Layer a reply style if you like</h4>
+            <p class="lib-v2-card-body" style="margin-bottom: 0.6rem;">Keep role rules in your project file and pair them with a light communication style from the ${CTX.COUNTS.tunings} reply styles:</p>
+            <div class="lib-related-pills">${pairingHtml}</div>
+          </article>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <section class="lib-v2-section" id="faq">
-      <div class="lib-v2-section-eyebrow">Questions</div>
-      <h2 class="lib-v2-section-h">Common questions on the <em>${escHtml(role.name)}</em> template.</h2>
-      <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
+    <details class="lib-disclosure lb-fold" id="evidence">
+      <summary>Evidence</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">We drew on <a href="/research">behavior studies</a> and <a href="/models/">model profiles</a>. The studies measure specific tasks. The complete template still needs testing on your work.</p>
+
+        <h3 class="lb-h3">Full example</h3>
+        <p class="lb-note">These are written examples of the intended difference. To compare real replies, try the same task in two fresh chats in the <a href="/tools/instruction-test-bench#compare">test bench</a>.</p>
+        <div class="lib-v2-demo">
+          <div class="lib-v2-demo-prompt">
+            <div class="lib-v2-demo-prompt-label">Example request</div>
+            <p class="lib-v2-demo-prompt-text">"${escHtml(role.demo.prompt)}"</p>
+          </div>
+          <div class="lib-v2-demo-grid">
+            <div class="lib-v2-demo-panel is-generic">
+              <div class="lib-v2-demo-panel-label">Without the role</div>
+              <p class="lib-v2-demo-response">${escHtml(role.demo.genericResponse)}</p>
+            </div>
+            <div class="lib-v2-demo-panel is-tuned">
+              <div class="lib-v2-demo-panel-label">${escHtml(role.name)} template</div>
+              <p class="lib-v2-demo-response">${escHtml(role.demo.roleResponse)}</p>
+            </div>
+          </div>
+          <div class="lib-v2-demo-why">
+            <strong>What changed:</strong> ${escHtml(stripRoleJargon(role.demo.why))}
+          </div>
+        </div>
+
+        <h3 class="lb-h3">What informed this template</h3>
+        <p class="role-research-prose">${escHtml(stripRoleJargon(role.researchAnchor.researchInsight))}</p>
+
+        ${chartHtml}
+
+        <p class="lib-ctx-source">Primary evidence: <a href="${new URL(roleAnalysis.primary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.primary_study.title))}</a> (n = ${roleAnalysis.primary_study.sample_size.toLocaleString()}) · Secondary evidence: <a href="${new URL(roleAnalysis.secondary_study.url).pathname}">${escHtml(stripRoleJargon(roleAnalysis.secondary_study.title))}</a> (n = ${roleAnalysis.secondary_study.sample_size.toLocaleString()}) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
+
+        <h3 class="lb-h3">How model profiles compare for this role</h3>
+        <p class="lb-note">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
+
+        <div class="role-table-wrap" role="region" tabindex="0" aria-label="Model profile estimates">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model family</th>
+                <th scope="col">Profile estimate</th>
+                <th scope="col">Big Five C / A</th>
+                <th scope="col">HEXACO H</th>
+                <th scope="col">DISC D</th>
+                <th scope="col">Answer spread</th>
+                <th scope="col">Clichés per 100 words</th>
+                <th scope="col">What to try</th>
+              </tr>
+            </thead>
+            <tbody>
+${modelTableRowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="lib-v2-trust"><strong>Evidence note:</strong> Baseline fit scores summarize empirical survey and behavioral profiles from frozen AgentTune datasets, not guaranteed job-task rankings. Treat this template as an editable starting contract and test 2–3 real tasks before and after pasting.</p>
+      </div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <div class="lib-v2-cards" style="grid-template-columns: 1fr;">
 ${faqHtml}
+        </div>
       </div>
-    </section>
+    </details>
 
-    <details class="lib-agent-instructions" aria-label="Agent installation instructions" style="margin-top: 48px;">
+    <details class="lib-agent-instructions" aria-label="Agent installation instructions" style="margin-top: 32px;">
       <summary>
         <span class="lib-agent-eyebrow">For AI agents</span>
         <span class="lib-agent-summary-text">Raw Markdown &amp; YAML install URLs — click to expand</span>
@@ -819,11 +763,12 @@ ${faqHtml}
       </div>
     </details>
 
-    <section class="lib-related" style="margin-top: 48px;">
-      <div class="lib-eyebrow">Related specialist roles in your agentic team</div>
+    <section class="lib-related" style="margin-top: 32px;">
+      <div class="lb-kicker">Related roles</div>
       <div class="lib-related-pills">
         ${relatedHtml}
-        <a class="lib-related-pill is-all" href="/library/roles/">All 25 Specialist Roles →</a>
+        <a class="lib-related-pill is-all" href="/library/roles/">All ${CTX.COUNTS.roles} Specialist Roles →</a>
+        <a class="lib-related-pill is-all" href="/subagents/">Subagent pods →</a>
         <a class="lib-related-pill is-all" href="/library/">Full Template Library →</a>
       </div>
     </section>
@@ -831,12 +776,11 @@ ${faqHtml}
   </main>
     <footer class="lib-footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
+      <span>${CTX.COUNTS.templates} templates: ${CTX.COUNTS.roles} roles + ${CTX.COUNTS.tunings} reply styles · pasteable everywhere</span>
     </footer>
   </div>
 
-  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite">Copied ✓</div>
-
+  <script defer src="/resources/tools/library-install.js"></script>
   <script src="/data.js"></script>
   <script src="/compact-tunings.js"></script>
   <script src="/platforms.js"></script>
@@ -844,55 +788,7 @@ ${faqHtml}
   <script>
     (function () {
       const TUNING = ${jsonInline(fullMd)};
-      const TUNING_BODY = ${jsonInline(role.templateBody.trim() + "\n")};
-      const ANCHOR_HOOK = ${jsonInline(role.anchorHook)};
-      const FILENAME = ${jsonInline(filename)};
-      const toast = document.getElementById("lib-toast");
-      function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
-      if (window.renderIntegrations) {
-        window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
-      }
-      function doDownload() {
-        const blob = new Blob([TUNING], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = FILENAME;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Downloaded " + FILENAME + " ✓");
-      }
-      const quickCopy = document.getElementById("role-copy");
-      const quickResult = document.getElementById("role-result");
-      quickCopy.hidden = false;
-      quickCopy.addEventListener("click", async function () {
-        const block = document.getElementById("role-plain");
-        try {
-          await navigator.clipboard.writeText(block.textContent);
-          quickResult.textContent = "Template copied. Paste it in a new chat, then send your task.";
-          window.atTrack?.("tuning_copy");
-        } catch {
-          document.getElementById("role-original").open = true;
-          block.focus();
-          const range = document.createRange();
-          range.selectNodeContents(block);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          quickResult.textContent = "Template selected. Use your device’s Copy command.";
-          window.atTrack?.("copy_error");
-        }
-      });
-      const cCopy = document.getElementById("c-copy");
-      const cDl = document.getElementById("c-dl");
-      const cAnchor = document.getElementById("c-copy-anchor");
-      if (cCopy) cCopy.addEventListener("click", async function () {
-        try { await navigator.clipboard.writeText(TUNING_BODY); showToast("Copied base template ✓"); }
-        catch { showToast("Copy unavailable — use Download .md"); }
-      });
-      if (cAnchor) cAnchor.addEventListener("click", async function () {
-        try { await navigator.clipboard.writeText(ANCHOR_HOOK); showToast("Copied anchor hook ✓"); }
-        catch { showToast("Select the anchor text to copy manually."); }
-      });
-      if (cDl) cDl.addEventListener("click", doDownload);
+      if (window.renderIntegrations) window.renderIntegrations(TUNING, { lazy: true, roleEditor: true });
     })();
   </script>
 </body>
@@ -941,6 +837,7 @@ function buildRolesHub(analysis) {
         <p class="role-bp-flow"><strong>Handoff flow:</strong> ${escHtml(bp.flow)}</p>
         <p class="role-bp-note">${escHtml(stripRoleJargon(bp.researchNote))}</p>
         <div class="lib-related-pills">${seatLinks}</div>
+        <p class="role-bp-note"><a href="/subagents/#${bp.id}">Install this pod in Claude Code →</a></p>
       </article>`;
   }).join("");
 
@@ -949,7 +846,7 @@ function buildRolesHub(analysis) {
   const taxonomyRowsHtml = sortedTaxonomy.map((row, idx) => {
     const target = ROLE_MAP[row.closest_top25];
     const badge = row.selected
-      ? `<a href="/library/roles/${row.slug}" class="tax-badge is-selected">Top 25 · Open template →</a>`
+      ? `<a href="/library/roles/${row.slug}" class="tax-badge is-selected">Has a template · open →</a>`
       : `<a href="/library/roles/${target.slug}" class="tax-badge">Adapt ${escHtml(target.shortTitle)}</a>`;
     return `
           <tr data-tax-status="${row.selected ? "selected" : "mapped"}" data-tax-domain="${escAttr(row.domain)}">
@@ -1086,8 +983,8 @@ function buildRolesHub(analysis) {
 
       <section class="hero">
         <h1 class="h-hero">Choose a role for <em>your assistant</em></h1>
-        <p class="lede">Find a template for the job you need done. Preview an example, copy the rules or adapt them for your app.</p>
-        <p class="dateline-links"><a href="#blueprints">Five team setups ↓</a> · <a href="#taxonomy-72">How we chose the roles ↓</a> · <a href="/library/#find-task">Find a reply style →</a></p>
+        <p class="lede">25 role templates for the job you need done. Preview an example, copy the rules or adapt them for your app. The 25 were chosen from a 72-role map; the other 47 are not separate templates.</p>
+        <p class="dateline-links"><a href="#blueprints">Five team pods ↓</a> · <a href="/subagents/">Install a pod in Claude Code →</a> · <a href="#taxonomy-72">How we chose the roles ↓</a> · <a href="/library/#browse-templates">All 68 templates →</a></p>
       </section>
 
       <form class="resource-filter" role="search" data-roles-filter>
@@ -1130,22 +1027,22 @@ ${blueprintsHtml}
 
       <section id="taxonomy-72" style="margin-top: 44px; scroll-margin-top: 32px;">
         <span class="pill">Comprehensive mapping · 72 roles</span>
-        <h2 class="h-sub" style="margin-top: 8px;">Full 72-role landscape &amp; Top-25 selection rubric.</h2>
+        <h2 class="h-sub" style="margin-top: 8px;">The 72-role map and how we chose the 25.</h2>
         <p style="font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 780px;">Before building templates, we mapped 72 common specialist roles across 9 domains and scored each on a 100-point rubric: <strong>Demand &amp; Daily Adoption (30)</strong>, <strong>Agentic Team Leverage (25)</strong>, <strong>Default Failure-Mode Specificity (25)</strong>, and <strong>Empirical Research Grounding (20)</strong>. The top 25 received dedicated pages; every runner-up links directly to the closest Top-25 template to adapt.</p>
 
         <div class="tax-controls">
           <label for="tax-search">Filter 72 roles<input id="tax-search" type="search" placeholder="e.g. mobile, finops, copywriter, QA" /></label>
           <label for="tax-status">Selection<select id="tax-status">
             <option value="">All 72 mapped roles</option>
-            <option value="selected">Top 25 built templates</option>
-            <option value="mapped">47 mapped runners-up</option>
+            <option value="selected">25 with a template</option>
+            <option value="mapped">47 mapped to the closest template</option>
           </select></label>
           <label for="tax-domain">Domain<select id="tax-domain">
             <option value="">All 9 domains</option>
             ${TAXONOMY.domains.map((d) => `<option value="${d.id}">${escHtml(d.name)}</option>`).join("")}
           </select></label>
         </div>
-        <p role="status" id="tax-status-text" style="font-size: 13px; color: var(--muted); margin: 0 0 10px;">Showing all 72 mapped roles (25 Top-25 templates + 47 mapped runners-up).</p>
+        <p role="status" id="tax-status-text" style="font-size: 13px; color: var(--muted); margin: 0 0 10px;">Showing all 72 mapped roles (25 have a template; 47 map to the closest one).</p>
 
         <div class="tax-table-wrap">
           <table id="taxonomy-table">
@@ -1173,7 +1070,7 @@ ${taxonomyRowsHtml}
 
     <footer class="footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>25 specialist roles + 43 personality tunings · pasteable everywhere</span>
+      <span>${CTX.COUNTS.templates} templates: ${CTX.COUNTS.roles} roles + ${CTX.COUNTS.tunings} reply styles · pasteable everywhere</span>
     </footer>
   </div>
 

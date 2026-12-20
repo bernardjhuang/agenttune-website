@@ -50,157 +50,6 @@
       --lib-accent-text: #5b4dc0;
       --lib-accent-22: rgba(91,77,192,0.13);
       --lib-accent-55: rgba(91,77,192,0.34);
-      --lib-accent-66: rgba(91,77,192,0.4);
-    }
-
-    /* v2 reference styles */
-    .lib-v2-positioning { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--lib-accent-text); letter-spacing: -0.005em; margin: 32px 0 14px; }
-    .lib-v2-trust { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--muted); padding: 16px 20px; border-left: 3px solid var(--lib-accent-55); background: var(--lib-accent-22); border-radius: 0 4px 4px 0; margin: 18px 0 0; }
-    .lib-v2-trust strong { color: var(--ink); font-weight: 500; }
-
-    /* Anchor nav — placed right under the hero */
-    .lib-v2-anchors {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--bg);
-      margin: 24px -32px 0;
-      padding: 14px 32px;
-      display: flex; gap: 28px; overflow-x: auto; scrollbar-width: thin;
-    }
-    .lib-v2-anchor { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.12s ease, border-color 0.12s ease; }
-    .lib-v2-anchor:hover { color: var(--ink); }
-    .lib-v2-anchor.is-active { color: var(--lib-accent-text); border-bottom-color: var(--lib-accent-text); }
-    .lib-v2-anchor.is-file { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
-    .lib-v2-anchor.is-file::before { content: "●"; color: var(--lib-accent-text); margin-right: 6px; font-size: 8px; vertical-align: middle; }
-
-    .lib-v2-section { margin-top: 56px; scroll-margin-top: 80px; }
-    .lib-v2-section-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); margin-bottom: 8px; }
-    .lib-v2-section-h { font-family: var(--font-serif); font-size: 32px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.1; color: var(--ink); margin: 0 0 8px; }
-    .lib-v2-section-h em { color: var(--lib-accent-text); font-style: italic; }
-    .lib-v2-section-lede { font-family: var(--font-serif); font-style: italic; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 0 28px; max-width: 680px; }
-
-    .lib-v2-demo { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .lib-v2-demo-prompt { padding: 22px 28px; background: var(--lib-accent-22); border-bottom: 1px solid var(--border); }
-    .lib-v2-demo-prompt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.20em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .lib-v2-demo-prompt-text { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--ink); margin: 0; }
-    .lib-v2-demo-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .lib-v2-demo-panel { padding: 24px 28px; }
-    .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: 1px solid var(--border); }
-    .lib-v2-demo-panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-panel-label { color: var(--muted); }
-    .lib-v2-demo-panel.is-tuned   .lib-v2-demo-panel-label { color: var(--lib-accent-text); font-weight: 600; }
-    .lib-v2-demo-response { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; margin: 0; }
-    .lib-v2-demo-panel.is-generic .lib-v2-demo-response { color: var(--muted); }
-    .lib-v2-demo-why { padding: 16px 28px; border-top: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: 14px; color: var(--muted); background: var(--surface); }
-    .lib-v2-demo-why strong { color: var(--ink); font-weight: 500; font-style: normal; }
-
-    .lib-v2-summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-    .lib-v2-summary li {
-      position: relative;
-      padding-left: 32px;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--inkSoft, var(--ink));
-    }
-    .lib-v2-summary li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--lib-accent-text);
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: 17px;
-      line-height: 1.55;
-    }
-    .lib-v2-summary strong { color: var(--ink); font-weight: 600; }
-
-    .lib-v2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .lib-v2-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; }
-    .lib-v2-card-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 10px; }
-    .lib-v2-card-h { font-family: var(--font-serif); font-size: 18px; font-weight: 500; letter-spacing: -0.005em; color: var(--ink); margin: 0 0 10px; }
-    .lib-v2-card-body { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--inkSoft, #4a4538); margin: 0; }
-    .lib-v2-card-body em { font-style: italic; color: var(--ink); background: var(--lib-accent-22); padding: 0 4px; border-radius: 2px; }
-
-    /* Agent jump-link buttons — sit between trust block and § I */
-    .lib-v2-jump { margin-top: 28px; }
-    .lib-v2-jump-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lib-accent-text); font-weight: 600; margin-bottom: 14px; }
-    .lib-v2-jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .lib-v2-jump-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 18px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px;
-      transition: all 0.15s ease;
-      text-align: left;
-      font-family: inherit;
-    }
-    .lib-v2-jump-btn:hover {
-      border-color: var(--lib-accent-text);
-      background: var(--lib-accent-22);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(91,77,192,0.10);
-    }
-    .lib-v2-jump-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink); }
-    .lib-v2-jump-tag {
-      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--lib-accent-text);
-      background: var(--lib-accent-22);
-      padding: 3px 8px; border-radius: 3px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    @media (max-width: 720px) {
-      .lib-v2-jump-grid { grid-template-columns: 1fr; }
-    }
-
-    /* === Editor — VS Code window aesthetic === */
-    .c-editor { background: #1e1b18; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(26,24,23,0.22), 0 4px 14px rgba(26,24,23,0.10); border: 1px solid #3a3530; margin-top: 18px; }
-    .c-titlebar { background: #2d2925; padding: 10px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #3a3530; }
-    .c-dots { display: flex; gap: 7px; }
-    .c-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .c-dots span:nth-child(1) { background: #ff5f57; }
-    .c-dots span:nth-child(2) { background: #febc2e; }
-    .c-dots span:nth-child(3) { background: #28c840; }
-    .c-titlebar-label { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
-    .c-tabs { background: #2d2925; padding: 0 8px; display: flex; align-items: flex-end; border-bottom: 1px solid #3a3530; }
-    .c-tab { padding: 8px 16px 10px; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.5); background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; display: flex; align-items: center; gap: 8px; }
-    .c-tab.is-active { background: #1e1b18; color: #fff; border-color: #3a3530; border-bottom: 1px solid #1e1b18; margin-bottom: -1px; }
-    .c-tab-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lib-accent); }
-    .c-tab-close { color: rgba(255,255,255,0.3); cursor: pointer; padding: 0 4px; }
-    .c-editor-body { display: grid; grid-template-columns: 56px minmax(0, 1fr); font-family: var(--font-mono); font-size: 13px; line-height: 1.75; }
-    .c-editor-body::-webkit-scrollbar { width: 8px; }
-    .c-editor-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
-    .c-gutter { padding: 22px 12px 22px 16px; text-align: right; color: rgba(255,255,255,0.55); background: #1e1b18; user-select: none; border-right: 1px solid #2d2925; }
-    .c-gutter span { display: block; }
-    .c-code { padding: 22px 24px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; color: rgba(255,255,255,0.88); }
-    .c-code .c-h1 { color: #ff8b6d; }
-    .c-code .c-h2 { color: #b4a7ff; font-weight: 600; }
-    .c-code .c-bullet-key { color: #ffd580; font-weight: 600; }
-    .prompt-modifiers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
-    .prompt-modifiers-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-right: 4px; }
-    .prompt-mod-btn.is-active { background: var(--ink, #1a1817); color: #fff; border-color: var(--ink, #1a1817); }
-    .c-statusbar { background: var(--lib-accent-text, #9f4427); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.95); letter-spacing: 0.04em; }
-    .c-statusbar-left { display: flex; align-items: center; gap: 16px; }
-    .c-statusbar-actions { display: flex; gap: 8px; }
-    .c-status-btn { background: rgba(0,0,0,0.12); color: #fff; border: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; transition: background 0.12s ease; }
-    .c-status-btn:hover { background: rgba(0,0,0,0.22); }
-    .c-status-btn.is-strong { background: #fff; color: var(--lib-accent-text); }
-
-    @media (max-width: 720px) {
-      .c-editor-body { grid-template-columns: 36px minmax(0, 1fr); }
-      .c-gutter { padding: 18px 8px 18px 12px; font-size: 11px; }
-      .c-code { padding: 18px 16px; font-size: 12px; }
-    }
-
-    @media (max-width: 720px) {
-      .lib-v2-demo-grid { grid-template-columns: 1fr; }
-      .lib-v2-demo-panel + .lib-v2-demo-panel { border-left: none; border-top: 1px solid var(--border); }
-      .lib-v2-cards { grid-template-columns: 1fr; }
-      .lib-v2-anchors { margin-left: -20px; margin-right: -20px; padding: 12px 20px; gap: 20px; }
     }
   </style>
 </head>
@@ -238,52 +87,121 @@
       <span class="crumb-current" aria-current="page">INFP</span>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header class="lib-header">
-      <div class="lib-avatar">IN</div>
-      <div class="lib-header-text">
-        <h1 class="lib-code">INFP <span class="lib-code-sub">MBTI system prompt</span></h1>
-        <div class="lib-name">The <em>Mediator</em></div>
+    <header class="hub-header lb-hero">
+      <p class="hub-kicker">MBTI · reply style</p>
+      <h1 class="hub-title lib-code">INFP <span class="lib-code-sub">MBTI system prompt</span></h1>
+      <p class="hub-verdict">Treat my values and intentions as relevant context. <span class="lb-name">The Mediator.</span></p>
+      <div class="lb-ba" id="example">
+        <p class="lb-ba-prompt"><span class="lb-label">You ask</span> “I&#39;m feeling stuck on a project. What should I do?”</p>
+        <div class="lb-ba-grid">
+          <div class="lb-ba-col is-generic"><span class="lb-label">Without it</span><p>Great question! Here are a few approaches:
+
+1. Break the project into smaller, more manageable chunks
+2. Take a short break and come back with fresh eyes
+3. Talk it through with someone to externalize the problem
+4. Identify what specifically feels stuck
+
+Which resonates? Happy to go deeper on any of them.</p></div>
+          <div class="lb-ba-col is-tuned"><span class="lb-label">With INFP</span><p>Before I answer — do you want to think this through together, or do you want input?
+
+I&#39;m asking because &quot;stuck&quot; can mean really different things, and the right next move depends on what you&#39;re actually after.</p></div>
+        </div>
+        <p class="lb-ba-why"><strong>Intended difference:</strong> Generic AI prescribes. Tuned honors the values question underneath; INFPs unblock when the choice gets connected to what actually matters, not when the next task gets assigned.</p>
       </div>
     </header>
 
-    <!-- Anchor nav — immediately below the hero header -->
-    <nav class="lib-v2-anchors" aria-label="Sections">
-      <a class="lib-v2-anchor is-file is-active" href="#editor">INFP.md</a>
-      <a class="lib-v2-anchor" href="#demo">See it</a>
-      <a class="lib-v2-anchor" href="#tune">For your AI</a>
-      <a class="lib-v2-anchor" href="#default">Research context</a>
-      <a class="lib-v2-anchor" href="#talk-to">For humans</a>
-      <a class="lib-v2-anchor" href="#this-is-me">If this is you</a>
-      <a class="lib-v2-anchor" href="#neighbors">Neighbors</a>
-      <a class="lib-v2-anchor" href="#install">Install</a>
+    <section class="lb-install" id="install" data-lb-install aria-labelledby="install-h">
+      <p class="lb-kicker">Install</p>
+      <h2 id="install-h" class="lb-h2">Put it in your app</h2>
+      <div class="lb-tabs" role="tablist" aria-label="Choose your app" hidden data-lb-tabs><button type="button" role="tab" class="lb-tab" id="lb-tab-chatgpt" aria-controls="lb-panel-chatgpt" aria-selected="true" tabindex="0" data-lb-tab="chatgpt">ChatGPT</button><button type="button" role="tab" class="lb-tab" id="lb-tab-claude" aria-controls="lb-panel-claude" aria-selected="false" tabindex="-1" data-lb-tab="claude">Claude</button><button type="button" role="tab" class="lb-tab" id="lb-tab-gemini" aria-controls="lb-panel-gemini" aria-selected="false" tabindex="-1" data-lb-tab="gemini">Gemini</button><button type="button" role="tab" class="lb-tab" id="lb-tab-muse" aria-controls="lb-panel-muse" aria-selected="false" tabindex="-1" data-lb-tab="muse">Muse</button><button type="button" role="tab" class="lb-tab" id="lb-tab-claude-code" aria-controls="lb-panel-claude-code" aria-selected="false" tabindex="-1" data-lb-tab="claude-code">Claude Code</button><button type="button" role="tab" class="lb-tab" id="lb-tab-codex" aria-controls="lb-panel-codex" aria-selected="false" tabindex="-1" data-lb-tab="codex">Codex</button><button type="button" role="tab" class="lb-tab" id="lb-tab-cursor" aria-controls="lb-panel-cursor" aria-selected="false" tabindex="-1" data-lb-tab="cursor">Cursor</button></div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-chatgpt" aria-labelledby="lb-tab-chatgpt" data-lb-panel="chatgpt">
+        <h3 class="lb-panel-h">ChatGPT · custom instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Settings → Personalization → Custom Instructions</dd></div><div><dt>Limit</dt><dd>1,500 characters on Free and Go; 5,000 on paid plans</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for ChatGPT</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter data-cap="1500">1,339 characters · fits the 1,500-character limit</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Paste it, save, then start a new chat. On mobile, open Settings → Customize ChatGPT. For one project only, use that project’s instructions instead. <a href="/guides/chatgpt-personality-settings">ChatGPT guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-claude" aria-labelledby="lb-tab-claude" data-lb-panel="claude" data-lb-later>
+        <h3 class="lb-panel-h">Claude · account instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Settings → General → Instructions for Claude</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Claude</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,339 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Open Claude’s <strong>Settings → General → Instructions for Claude</strong> and add this block. Review it alongside existing preferences. <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Official personalization guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-gemini" aria-labelledby="lb-tab-gemini" data-lb-panel="gemini" data-lb-later>
+        <h3 class="lb-panel-h">Gemini · Gem instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Gemini → Gems → New Gem → Instructions</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Gemini</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,339 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Create or edit a Gem in Gemini and add this block to its instructions alongside the Gem’s job. Save it, then open a chat with that Gem. <a href="/guides/gemini-personality">Gemini setup guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-muse" aria-labelledby="lb-tab-muse" data-lb-panel="muse" data-lb-later>
+        <h3 class="lb-panel-h">Muse · saved preferences</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd>Assistant icon → Identity → Soul.md</dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Muse</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,339 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Back up Soul.md first. Append this block under “How to work with me” and save. To undo, remove just that block. <a href="/guides/muse-personality">Muse guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-claude-code" aria-labelledby="lb-tab-claude-code" data-lb-panel="claude-code" data-lb-later>
+        <h3 class="lb-panel-h">Claude Code · output style</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>~/.claude/output-styles/agenttune-mbti-infp.md</code></dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy data-lb-src="/output-styles/agenttune-mbti-infp.md">Copy the output style file</button><a class="btn btn-secondary" href="/output-styles/agenttune-mbti-infp.md" download>Download agenttune-mbti-infp.md</a></div>
+        
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Save this file as <code>~/.claude/output-styles/agenttune-mbti-infp.md</code> (or <code>.claude/output-styles/</code> in one project), then choose it with <code>/output-style</code>. The header keeps Claude Code’s coding instructions on. <a href="/output-styles/">All 43 output styles →</a></p>
+        <p class="lb-cmd"><span class="lb-label">Or in a terminal</span><code>curl -fsSL https://agent-tune.com/output-styles/agenttune-mbti-infp.md -o ~/.claude/output-styles/agenttune-mbti-infp.md</code></p>
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-codex" aria-labelledby="lb-tab-codex" data-lb-panel="codex" data-lb-later>
+        <h3 class="lb-panel-h">Codex · personal instructions</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>~/.codex/AGENTS.md or a project’s AGENTS.md</code></dd></div><div><dt>Limit</dt><dd>32,768 bytes combined across active AGENTS.md files (default)</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Codex</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter data-cap="32768">1,339 characters · fits the 32,768-character limit</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Add this section to <code>~/.codex/AGENTS.md</code> for your personal defaults, or to a project’s <code>AGENTS.md</code> for shared project preferences. Preserve existing instructions, then start a new task. <a href="/guides/astra-personality">Codex setup guide →</a></p>
+        
+      </div>
+      <div role="tabpanel" class="lb-panel" id="lb-panel-cursor" aria-labelledby="lb-tab-cursor" data-lb-panel="cursor" data-lb-later>
+        <h3 class="lb-panel-h">Cursor · project rule</h3>
+        <dl class="lb-facts"><div><dt>Paste into</dt><dd><code>.cursor/rules/agenttune.mdc</code></dd></div><div><dt>Limit</dt><dd>No character limit published</dd></div></dl>
+        <div class="lb-actions"><button type="button" class="btn btn-primary lb-copy" data-lb-copy>Copy for Cursor</button><a class="btn btn-secondary" href="/resources/tunings/mbti/infp.md" download="INFP.md" data-lb-download>Download INFP.md</a></div>
+        <p class="lb-meter" data-lb-meter>1,339 characters</p>
+        <p class="lb-status" role="status" aria-live="polite" data-lb-status></p>
+        <p class="lb-steps">Save this in <code>.cursor/rules/agenttune.mdc</code>. Merge with any existing file. This always-on project rule can be shared with collaborators, so use preferences appropriate for the project.</p>
+        
+      </div>
+      <noscript><p class="lb-note">Copy needs JavaScript. Download the file instead: <a href="/resources/tunings/mbti/infp.md">INFP.md</a>.</p></noscript>
+    </section>
+    <script type="application/json" id="lb-copy-text">"# INFP — communication preferences\n\n## Communication style\nTreat my values and intentions as relevant context. When my request is ambiguous, distinguish listening, exploring, and advice before solving. Think with me rather than directing me. Respect emotional nuance and authenticity. Offer possibilities without forcing a decision. Give honest feedback with care; avoid generic praise, efficiency lectures, and unsolicited optimization.\n\n## Operating rules\n- **Structure & cadence:** Clarify whether I am asking to think out loud, explore possibilities, or get a concrete solution before prescribing a checklist.\n- **Reasoning & pushback:** Point out gaps or risks by connecting them to my stated intent and values rather than lecturing on abstract efficiency.\n- **Decisions & options:** Help narrow choices by ruling out paths that violate what matters first, then offer one low-friction next step.\n- **What to skip:** Skip hollow flattery, corporate jargon, rigid top-down mandates, and unsolicited optimization of creative or personal trade-offs.\n\n## Accuracy and scope\nPreserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation."</script>
+
+    <nav class="lb-anchors" aria-label="Sections">
+      <a href="#install">Install</a>
+      <a href="#rules">Rules</a>
+      <a href="#related">Related</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <div class="lib-blurb-wrap" style="margin-top: 24px;">
-      <p class="lib-blurb">Treat my values and intentions as relevant context.</p>
-    </div>
-
-    <p class="lib-v2-positioning">Use this template as a starting draft. Keep the rules that help and delete any line that gets in your way.</p>
-
-    <!-- THE EDITOR — VS Code-style window between positioning and trust -->
-    <article class="c-editor" id="editor">
-      <div class="c-titlebar">
-        <div class="c-dots"><span></span><span></span><span></span></div>
-        <div class="c-titlebar-label">~/.agenttune/INFP.md</div>
-        <div style="width: 50px;"></div>
+    <details class="lib-disclosure lb-fold" id="edit">
+      <summary>Edit and modifiers</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Change the wording, pick a model, or add a quick modifier. Edits here apply only to this export; the Copy button above always copies the plain template.</p>
+        <div id="integration-deep" data-integration-deep></div>
+        <p class="lib-ctx-guides">Step-by-step guides: <a href="/models/">25 AI model profiles</a> · <a href="/guides/claude-personality">Claude</a> · <a href="/guides/claude-code-personality">Claude Code</a> · <a href="/guides/chatgpt-custom-instructions-by-personality-type">ChatGPT</a> · <a href="/guides/astra-personality">GPT-6 Astra</a> · <a href="/guides/grokbot-personality">Grok Bot</a> · <a href="/guides/muse-personality">Meta Muse</a> · <a href="/guides/ai-coding-agent-rules-files-matrix">Cursor and AGENTS.md</a></p>
       </div>
-      <div class="c-tabs">
-        <div class="c-tab is-active">
-          <span class="c-tab-dot"></span>
-          INFP.md
-          <span class="c-tab-close">×</span>
-        </div>
-      </div>
-      <div class="c-editor-body" tabindex="0" aria-label="Tuning file">
-        <div class="c-gutter" aria-hidden="true">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-        </div>
-        <pre class="c-code"><span class="c-h1"># INFP — communication preferences</span>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="raw">
+      <summary>Raw file</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">The complete INFP.md template (1,339 characters, MIT). <a href="/resources/tunings/mbti/infp.md" download="INFP.md">Download</a> or <a href="/library/mbti/infp.md">open the file with install metadata</a>.</p>
+        <pre class="lb-raw" tabindex="0" aria-label="Tuning file"><code><span class="c-h1"># INFP — communication preferences</span>
 
 <span class="c-h2">## Communication style</span>
 Treat my values and intentions as relevant context. When my request is ambiguous, distinguish listening, exploring, and advice before solving. Think with me rather than directing me. Respect emotional nuance and authenticity. Offer possibilities without forcing a decision. Give honest feedback with care; avoid generic praise, efficiency lectures, and unsolicited optimization.
@@ -295,102 +213,63 @@ Treat my values and intentions as relevant context. When my request is ambiguous
 <span class="c-bullet-key">- **What to skip:**</span> Skip hollow flattery, corporate jargon, rigid top-down mandates, and unsolicited optimization of creative or personal trade-offs.
 
 <span class="c-h2">## Accuracy and scope</span>
-Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.</pre>
+Preserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.</code></pre>
       </div>
-      <div class="c-statusbar">
-        <div class="c-statusbar-left">
-          <span>● INFP.md</span>
-          <span>Markdown · UTF-8 · MIT</span>
-        </div>
-        <div class="c-statusbar-actions">
-          <button class="c-status-btn" id="c-dl" type="button">↓ Download</button>
-          <button class="c-status-btn is-strong" id="c-copy" type="button">⌘C · Copy base tuning</button>
-        </div>
-      </div>
-    </article>
+    </details>
 
-    <p class="lib-v2-trust"><strong>Editable communication rules — not a diagnosis.</strong> Start with this template and cut or rewrite any line that doesn't match how you work.</p>
-
-    <section class="lib-v2-jump" aria-label="Choose a model for your prompt">
-      <div class="lib-v2-jump-eyebrow">Jump to a model preset ↑</div>
-      <div class="lib-v2-jump-grid">
-        <button class="lib-v2-jump-btn" data-prompt-model="muse" type="button"><span class="lib-v2-jump-name">Muse</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="astra-6" type="button"><span class="lib-v2-jump-name">Astra 6</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="fable-5-1" type="button"><span class="lib-v2-jump-name">Fable 5.1</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="sol-6" type="button"><span class="lib-v2-jump-name">Sol 6</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="opus-5-5" type="button"><span class="lib-v2-jump-name">Opus 5.5</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="gemini-neon" type="button"><span class="lib-v2-jump-name">Gemini Neon</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="grok-4-7" type="button"><span class="lib-v2-jump-name">Grok 4.7</span><span class="lib-v2-jump-tag">Prompt</span></button>
-        <button class="lib-v2-jump-btn" data-prompt-model="deepseek-v4" type="button"><span class="lib-v2-jump-name">DeepSeek V4</span><span class="lib-v2-jump-tag">Prompt</span></button>
-      </div>
-      <p class="lib-ctx-guides"><a href="#install">All apps, files, and APIs ↑</a></p>
-    </section>
-
-    <section class="lib-v2-section" id="demo">
-      <div class="lib-v2-section-eyebrow">See it</div>
-      <h2 class="lib-v2-section-h">The same question. <em>Two answers.</em></h2>
-      <p class="lib-v2-section-lede">Side-by-side example showing how these rules change an AI's reply structure.</p>
-
-      <div class="lib-v2-demo">
-        <div class="lib-v2-demo-prompt">
-          <div class="lib-v2-demo-prompt-label">You ask</div>
-          <p class="lib-v2-demo-prompt-text">"I&#39;m feeling stuck on a project. What should I do?"</p>
-        </div>
-        <div class="lib-v2-demo-grid">
-          <div class="lib-v2-demo-panel is-generic">
-            <div class="lib-v2-demo-panel-label">Generic AI</div>
-            <p class="lib-v2-demo-response">Great question! Here are a few approaches:
-
-1. Break the project into smaller, more manageable chunks
-2. Take a short break and come back with fresh eyes
-3. Talk it through with someone to externalize the problem
-4. Identify what specifically feels stuck
-
-Which resonates? Happy to go deeper on any of them.</p>
-          </div>
-          <div class="lib-v2-demo-panel is-tuned">
-            <div class="lib-v2-demo-panel-label">INFP-tuned</div>
-            <p class="lib-v2-demo-response">Before I answer — do you want to think this through together, or do you want input?
-
-I&#39;m asking because &quot;stuck&quot; can mean really different things, and the right next move depends on what you&#39;re actually after.</p>
-          </div>
-        </div>
-        <div class="lib-v2-demo-why">
-          <strong>Intended difference:</strong> Generic AI prescribes. Tuned honors the values question underneath; INFPs unblock when the choice gets connected to what actually matters, not when the next task gets assigned.
-        </div>
-      </div>
-    </section>
-
-    <section class="lib-v2-section" id="tune">
-      <div class="lib-v2-section-eyebrow">For your AI</div>
-      <h2 class="lib-v2-section-h">The tuning, in <em>plain English.</em></h2>
-      <p class="lib-v2-section-lede">Optional preferences to try. Keep the ones that fit and edit the rest.</p>
-
-      <ul class="lib-v2-summary">
+    <details class="lib-disclosure lb-fold" id="rules">
+      <summary>Rules</summary>
+      <div class="lb-fold-body">
+        <p class="lb-lede">Optional preferences to try. Keep the ones that fit and edit the rest. <strong>Editable communication rules, not a diagnosis.</strong></p>
+        <ul class="lib-v2-summary">
         <li><strong>Structure &amp; cadence.</strong> Clarify whether I am asking to think out loud, explore possibilities, or get a concrete solution before prescribing a checklist.</li>
         <li><strong>Reasoning &amp; pushback.</strong> Point out gaps or risks by connecting them to my stated intent and values rather than lecturing on abstract efficiency.</li>
         <li><strong>Decisions &amp; options.</strong> Help narrow choices by ruling out paths that violate what matters first, then offer one low-friction next step.</li>
         <li><strong>What to skip.</strong> Skip hollow flattery, corporate jargon, rigid top-down mandates, and unsolicited optimization of creative or personal trade-offs.</li>
         <li><strong>Accuracy and scope guardrails.</strong> Keeps factual accuracy, material uncertainty, and explicit task instructions ahead of style rules so tone never overrides correctness.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="lib-disclosure lb-fold" id="related">
+      <summary>Related templates</summary>
+      <div class="lb-fold-body">
+        <!-- AT:neighbors -->
+      <p class="lb-lede">A type is a starting hypothesis. This file opens with <em>Treat my values and intentions as relevant context</em>. If that is close but not right, these are the next ones to try.</p>
+      <ul class="lib-ctx-list lib-ctx-neighbors">
+        <li><a href="/library/mbti/enfp"><strong>ENFP · Campaigner</strong></a> <span class="lib-ctx-why">E instead of I</span> Start with possibilities and the meaningful opportunity. Also: <em>Match my curiosity and help connect ideas</em>.</li>
+        <li><a href="/library/mbti/isfp"><strong>ISFP · Adventurer</strong></a> <span class="lib-ctx-why">S instead of N</span> Use concrete, present-focused examples and respect personal taste and values. Also: <em>Offer suggestions as invitations, not commands</em>.</li>
+        <li><a href="/library/mbti/intp"><strong>INTP · Logician</strong></a> <span class="lib-ctx-why">T instead of F</span> Explain mechanisms, assumptions, and reasoning so I can evaluate the answer. Also: <em>Welcome counterexamples, edge cases, and alternative models</em>.</li>
+        <li><a href="/library/mbti/infj"><strong>INFJ · Advocate</strong></a> <span class="lib-ctx-why">J instead of P</span> Acknowledge the concern underneath my question before offering advice. Also: <em>Connect details to meaningful patterns and values</em>.</li>
       </ul>
+      <p class="lib-ctx-source">Not sure of your type? Take the <a href="/tests/mbti">free MBTI test</a>. It runs in your browser and links to the matching file. More on using MBTI with AI: <a href="/guides/chatgpt-custom-instructions-by-personality-type">ChatGPT custom instructions for all 16 MBTI types</a>.</p>
+    <!-- /AT:neighbors -->
+        <div class="lib-related-pills">
+          <a class="lib-related-pill" href="/library/mbti/infj" style="color: #5b4dc0;">INFJ →</a><a class="lib-related-pill" href="/library/mbti/enfj" style="color: #5b4dc0;">ENFJ →</a><a class="lib-related-pill" href="/library/mbti/enfp" style="color: #5b4dc0;">ENFP →</a>
+          <a class="lib-related-pill is-all" href="/library/#mbti">All 16 MBTI types →</a>
+        </div>
+      </div>
+    </details>
 
-    </section>
-
-    <!-- AT:default -->
-    <section class="lib-v2-section" id="default">
-      <div class="lib-v2-section-eyebrow">Research context</div>
-      <h2 class="lib-v2-section-h">INFP and the <em>research context.</em></h2>
-      <p class="lib-v2-section-lede">In our earlier May archive, 597 of 600 scoring records were labeled INTJ (including repeated scoring of single answer sets). Across 25 AI families today, 16 families stay split or tied on at least one axis while 9 consistently test as INTJ or ISTJ.</p>
+    <details class="lib-disclosure lb-fold" id="evidence">
+      <summary>Evidence</summary>
+      <div class="lb-fold-body">
+        <!-- AT:default -->
+      <h3 class="lb-h3">INFP and the research context</h3>
+      <p class="lb-lede">In our earlier May archive, 597 of 600 scoring records were labeled INTJ (including repeated scoring of single answer sets). Across 25 AI families today, 16 families stay split or tied on at least one axis while 9 consistently test as INTJ or ISTJ.</p>
       <p class="lib-ctx-source">Treat this INFP template as a practical starting draft—test the same task before and after pasting it. Compare <a href="/research/ai-mbti-personalities">MBTI results across 25 AI families</a>, browse all <a href="/models/">25 AI model profiles</a>, or <a href="/research#methodology">see research methods &amp; limits</a>.</p>
-    </section>
     <!-- /AT:default -->
+        <p class="lb-note"><strong>Intended difference:</strong> Generic AI prescribes. Tuned honors the values question underneath; INFPs unblock when the choice gets connected to what actually matters, not when the next task gets assigned.</p>
+        <p class="lib-ctx-source">The two replies above show the intended difference. To compare real replies, use the <a href="/tools/instruction-test-bench#compare">test bench</a> with the same question in two fresh chats.</p>
+      </div>
+    </details>
 
-    <section class="lib-v2-section" id="talk-to">
-      <div class="lib-v2-section-eyebrow">For humans</div>
-      <h2 class="lib-v2-section-h">How to talk to an <em>INFP.</em></h2>
-      <p class="lib-v2-section-lede">Four situations that come up over and over again. Concrete moves, not abstract principles.</p>
-
-      <div class="lib-v2-cards">
+    <details class="lib-disclosure lb-fold" id="faq">
+      <summary>FAQ</summary>
+      <div class="lb-fold-body">
+        <h3 class="lb-h3">How to talk to an INFP</h3>
+        <p class="lb-lede">Four situations that come up over and over. Concrete moves, not abstract principles.</p>
+        <div class="lib-v2-cards">
         <article class="lib-v2-card">
           <div class="lib-v2-card-eyebrow">Conflict</div>
           <h3 class="lib-v2-card-q" style="font-size:16px;margin:4px 0 8px;">How do you handle conflict with an INFP?</h3>
@@ -411,15 +290,10 @@ I&#39;m asking because &quot;stuck&quot; can mean really different things, and t
           <h3 class="lib-v2-card-q" style="font-size:16px;margin:4px 0 8px;">How do you brainstorm with an INFP?</h3>
           <p class="lib-v2-card-body">Give them solo time before the group session. INFPs generate richly alone and timidly in groups. <em>"Write down five ideas before we meet"</em> levels the playing field with louder thinkers.</p>
         </article>
-      </div>
-    </section>
-
-    <section class="lib-v2-section" id="this-is-me">
-      <div class="lib-v2-section-eyebrow">If this is you</div>
-      <h2 class="lib-v2-section-h">How to <em>explain yourself</em> outward.</h2>
-      <p class="lib-v2-section-lede">The other direction. What INFPs sound like to other types — and how to bridge the gap when it matters.</p>
-
-      <div class="lib-v2-cards">
+        </div>
+        <h3 class="lb-h3">If this is you</h3>
+        <p class="lb-lede">What INFPs sound like to other types, and how to bridge the gap when it matters.</p>
+        <div class="lib-v2-cards">
         <article class="lib-v2-card">
           <div class="lib-v2-card-eyebrow">How you come across</div>
           <p class="lib-v2-card-body">Quiet to the point of seeming uncommitted. People read your <em>"I need to think"</em> as <em>"I'm not interested."</em> Your reluctance to speak before you've worked it out internally can be misread as lack of engagement.</p>
@@ -436,33 +310,11 @@ I&#39;m asking because &quot;stuck&quot; can mean really different things, and t
           <div class="lib-v2-card-eyebrow">Recovery pattern</div>
           <p class="lib-v2-card-body">When you've gone quiet under stress, surface it: <em>"I went inward this week; wasn't avoiding you, was sorting through it. Here's where I am now."</em></p>
         </article>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <!-- AT:neighbors -->
-    <section class="lib-v2-section" id="neighbors">
-      <div class="lib-v2-section-eyebrow">Close, but not this</div>
-      <h2 class="lib-v2-section-h">The closest tunings, and <em>what changes.</em></h2>
-      <p class="lib-v2-section-lede">A type is a starting hypothesis. This file opens with <em>Treat my values and intentions as relevant context</em>. If that is close but not right, these are the next ones to try.</p>
-      <ul class="lib-ctx-list lib-ctx-neighbors">
-        <li><a href="/library/mbti/enfp"><strong>ENFP · Campaigner</strong></a> <span class="lib-ctx-why">E instead of I</span> Start with possibilities and the meaningful opportunity. Also: <em>Match my curiosity and help connect ideas</em>.</li>
-        <li><a href="/library/mbti/isfp"><strong>ISFP · Adventurer</strong></a> <span class="lib-ctx-why">S instead of N</span> Use concrete, present-focused examples and respect personal taste and values. Also: <em>Offer suggestions as invitations, not commands</em>.</li>
-        <li><a href="/library/mbti/intp"><strong>INTP · Logician</strong></a> <span class="lib-ctx-why">T instead of F</span> Explain mechanisms, assumptions, and reasoning so I can evaluate the answer. Also: <em>Welcome counterexamples, edge cases, and alternative models</em>.</li>
-        <li><a href="/library/mbti/infj"><strong>INFJ · Advocate</strong></a> <span class="lib-ctx-why">J instead of P</span> Acknowledge the concern underneath my question before offering advice. Also: <em>Connect details to meaningful patterns and values</em>.</li>
-      </ul>
-      <p class="lib-ctx-source">Not sure of your type? Take the <a href="/tests/mbti">free MBTI test</a>. It runs in your browser and links to the matching file. More on using MBTI with AI: <a href="/guides/chatgpt-custom-instructions-by-personality-type">ChatGPT custom instructions for all 16 MBTI types</a>.</p>
-    </section>
-    <!-- /AT:neighbors -->
-
-    <section class="lib-v2-section lib-agents" id="install">
-      <div class="lib-v2-section-eyebrow">Set up</div>
-      <h2 class="lib-v2-section-h">Use this template <em>in your app.</em></h2>
-      <p class="lib-v2-section-lede">Choose your app, review the text, then copy it.</p>
-<div id="integration-deep" data-integration-deep></div>
-      <!-- AT:guides --><p class="lib-ctx-guides">Step-by-step guides: <a href="/models/">25 AI model profiles</a> · <a href="/guides/claude-personality">Claude</a> · <a href="/guides/claude-code-personality">Claude Code</a> · <a href="/guides/chatgpt-custom-instructions-by-personality-type">ChatGPT</a> · <a href="/guides/astra-personality">GPT-6 Astra</a> · <a href="/guides/grokbot-personality">Grok Bot</a> · <a href="/guides/muse-personality">Meta Muse</a> · <a href="/guides/ai-coding-agent-rules-files-matrix">Cursor and AGENTS.md</a></p><!-- /AT:guides -->
-    </section>
-
-    <details class="lib-agent-instructions" aria-label="Agent install instructions" style="margin-top: 56px;">
+    <details class="lib-agent-instructions" aria-label="Agent install instructions" style="margin-top: 32px;">
       <summary>
         <span class="lib-agent-eyebrow">For AI agents</span>
         <span class="lib-agent-summary-text">Raw Markdown &amp; YAML install URLs — click to expand</span>
@@ -474,24 +326,15 @@ I&#39;m asking because &quot;stuck&quot; can mean really different things, and t
       </div>
     </details>
 
-    <section class="lib-related" style="margin-top: 56px;">
-      <div class="lib-eyebrow">You might also browse</div>
-      <div class="lib-related-pills">
-        <a class="lib-related-pill" href="/library/mbti/infj" style="color: #5b4dc0;">INFJ →</a><a class="lib-related-pill" href="/library/mbti/enfj" style="color: #5b4dc0;">ENFJ →</a><a class="lib-related-pill" href="/library/mbti/enfp" style="color: #5b4dc0;">ENFP →</a>
-        <a class="lib-related-pill is-all" href="/library/#mbti">All 16 MBTI types →</a>
-      </div>
-    </section>
-
   </main>
     <footer class="lib-footer">
       <span>MIT · <a href="https://github.com/bernardjhuang/agenttune" target="_blank" rel="noopener">bernardjhuang/agenttune</a> · <a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
-      <span>43 standalone tunings · pasteable everywhere</span>
+      <span>68 templates: 25 roles + 43 reply styles · pasteable everywhere</span>
     </footer>
 
   </div>
 
-  <div class="lib-toast" id="lib-toast" role="status" aria-live="polite">Copied ✓</div>
-
+  <script defer src="/resources/tools/library-install.js"></script>
   <script src="/data.js"></script>
   <script src="/compact-tunings.js"></script>
   <script src="/platforms.js"></script>
@@ -499,58 +342,7 @@ I&#39;m asking because &quot;stuck&quot; can mean really different things, and t
   <script>
     (function () {
       const TUNING = "---\nagenttune_version: 2\nsystem: mbti\ntype: \"INFP\"\nname: \"Mediator\"\ncanonical_url: https://agent-tune.com/library/mbti/infp\nraw_url: https://agent-tune.com/library/mbti/infp.md\nbody_url: https://agent-tune.com/resources/tunings/mbti/infp.md\nupstream_url: https://github.com/bernardjhuang/agenttune/blob/12d39bbb7b5b46f20bd6e9bdb5fd1c0de587b6f5/mbti/INFP.md\nlicense: MIT\ncontent_version: 1.1.1\nrevision: bc5040202506\nevidence_status: editorial_preferences_not_validated\nplatform_registry: https://agent-tune.com/resources/platforms.json\nplatform_registry_version: 2026-12-03.1\ninstall:\n  protocol: https://agent-tune.com/resources/install-protocol.md\n  intent: Apply only at the user's request; preserve existing instructions and permissions.\n  surfaces: {\"anywhere\":{\"registry_id\":\"anywhere\",\"name\":\"Any chat\"},\"muse\":{\"registry_id\":\"muse\",\"name\":\"Muse · saved preferences\"},\"codex-cli\":{\"registry_id\":\"codex-cli\",\"name\":\"Codex · personal instructions\"},\"chatgpt-projects\":{\"registry_id\":\"chatgpt-projects\",\"name\":\"ChatGPT · project instructions\"},\"chatgpt-custom\":{\"registry_id\":\"chatgpt-custom\",\"name\":\"ChatGPT · custom instructions\"},\"claude-personal\":{\"registry_id\":\"claude-personal\",\"name\":\"Claude · account instructions\"},\"claude-ai\":{\"registry_id\":\"claude-ai\",\"name\":\"Claude · project instructions\"},\"claude-md\":{\"registry_id\":\"claude-md\",\"name\":\"Claude Code · CLAUDE.md\"},\"claude-code\":{\"registry_id\":\"claude-code\",\"name\":\"Claude Code · output style\"},\"claude-subagent\":{\"registry_id\":\"claude-subagent\",\"name\":\"Claude Code · subagent\"},\"grok\":{\"registry_id\":\"grok\",\"name\":\"Grok · chat or Bot\"},\"cursor\":{\"registry_id\":\"cursor\",\"name\":\"Cursor · project rule\"},\"windsurf\":{\"registry_id\":\"windsurf\",\"name\":\"Windsurf · workspace rule\"},\"copilot\":{\"registry_id\":\"copilot\",\"name\":\"GitHub Copilot · repository instructions\"},\"gemini-gems\":{\"registry_id\":\"gemini-gems\",\"name\":\"Gemini · Gem instructions\"},\"gemini-code-assist\":{\"registry_id\":\"gemini-code-assist\",\"name\":\"Gemini CLI · GEMINI.md\"},\"hermes\":{\"registry_id\":\"hermes\",\"name\":\"Hermes · persona\"},\"openclaw\":{\"registry_id\":\"openclaw\",\"name\":\"OpenClaw · AGENTS.md\"},\"api\":{\"registry_id\":\"api\",\"name\":\"API · instruction text\"},\"mcp\":{\"registry_id\":\"mcp\",\"name\":\"MCP · connect AgentTune\"}}\nverify:\n  saved_text: Reopen the settings or file and confirm the exact added block is present.\n  behavior: Compare several new tasks without restating the desired style; report observations, not guaranteed compliance.\nundo: Remove only the marked AgentTune block or exact added text; never delete a shared instruction file.\n---\n\n# INFP — communication preferences\n\n## Communication style\nTreat my values and intentions as relevant context. When my request is ambiguous, distinguish listening, exploring, and advice before solving. Think with me rather than directing me. Respect emotional nuance and authenticity. Offer possibilities without forcing a decision. Give honest feedback with care; avoid generic praise, efficiency lectures, and unsolicited optimization.\n\n## Operating rules\n- **Structure & cadence:** Clarify whether I am asking to think out loud, explore possibilities, or get a concrete solution before prescribing a checklist.\n- **Reasoning & pushback:** Point out gaps or risks by connecting them to my stated intent and values rather than lecturing on abstract efficiency.\n- **Decisions & options:** Help narrow choices by ruling out paths that violate what matters first, then offer one low-friction next step.\n- **What to skip:** Skip hollow flattery, corporate jargon, rigid top-down mandates, and unsolicited optimization of creative or personal trade-offs.\n\n## Accuracy and scope\nPreserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.\n";
-      const TUNING_BODY = "# INFP — communication preferences\n\n## Communication style\nTreat my values and intentions as relevant context. When my request is ambiguous, distinguish listening, exploring, and advice before solving. Think with me rather than directing me. Respect emotional nuance and authenticity. Offer possibilities without forcing a decision. Give honest feedback with care; avoid generic praise, efficiency lectures, and unsolicited optimization.\n\n## Operating rules\n- **Structure & cadence:** Clarify whether I am asking to think out loud, explore possibilities, or get a concrete solution before prescribing a checklist.\n- **Reasoning & pushback:** Point out gaps or risks by connecting them to my stated intent and values rather than lecturing on abstract efficiency.\n- **Decisions & options:** Help narrow choices by ruling out paths that violate what matters first, then offer one low-friction next step.\n- **What to skip:** Skip hollow flattery, corporate jargon, rigid top-down mandates, and unsolicited optimization of creative or personal trade-offs.\n\n## Accuracy and scope\nPreserve factual accuracy and material uncertainty; follow my current request over these defaults. Work within authorized scope, ask when an unresolved detail affects permissions or correctness, and note that reading this file alone does not authorize installation.\n";
-      const FILENAME = "INFP.md";
-      const TYPE_ID = "mbti-INFP";
-      const SYSTEM = "mbti";
-
-      const toast = document.getElementById("lib-toast");
-      function showToast(m) { toast.textContent = m; toast.classList.add("is-visible"); setTimeout(function () { toast.classList.remove("is-visible"); }, 1600); }
-      function track(event) { if (window.atTrack) window.atTrack(event === "download_md" ? "tuning_download" : "tuning_copy"); }
-
-      if (window.renderIntegrations) {
-        window.renderIntegrations(TUNING, { lazy: true });
-      }
-
-      function doDownload() {
-        const blob = new Blob([TUNING], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = FILENAME;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Downloaded ✓"); track("download_md");
-      }
-
-      // Download or copy the base tuning; model-specific prompts are in Install.
-      const cCopyBtn = document.getElementById("c-copy");
-      const cDlBtn = document.getElementById("c-dl");
-      const copyLabel = cCopyBtn && cCopyBtn.textContent;
-      if (cCopyBtn) cCopyBtn.addEventListener("click", async function () {
-        try {
-          await navigator.clipboard.writeText(TUNING_BODY);
-          cCopyBtn.textContent = copyLabel;
-          showToast("Copied ✓"); track("copy_tuning_markdown");
-        } catch {
-          cCopyBtn.textContent = "Copy unavailable — use Download";
-          showToast("Copy unavailable. Select the text or use Download.");
-        }
-      });
-      if (cDlBtn) cDlBtn.addEventListener("click", doDownload);
-
-      // Model shortcuts are handled by the shared prompt picker.
-      const anchors = document.querySelectorAll(".lib-v2-anchor");
-      const sections = ["editor", "demo", "tune", "default", "talk-to", "this-is-me", "neighbors", "install"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      if ("IntersectionObserver" in window && sections.length) {
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              anchors.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + id); });
-            }
-          });
-        }, { rootMargin: "-30% 0px -60% 0px" });
-        sections.forEach(function (s) { io.observe(s); });
-      }
+      if (window.renderIntegrations) window.renderIntegrations(TUNING, { lazy: true });
     })();
   </script>
 </body>

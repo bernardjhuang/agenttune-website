@@ -105,7 +105,7 @@ test("all 25 specialist role pages, hub, OG PNGs, SVG charts, sitemap, and dist 
   checkSvgPage("library/roles/index.html");
 
   const libraryHubHtml = readDist("library/index.html");
-  assert.ok(libraryHubHtml.includes('id="roles"'), "/library/ missing Specialist Roles strip");
+  assert.ok(libraryHubHtml.includes('id="roles"'), "/library/ missing the roles chooser");
 
   for (const r of ROLES) {
     const htmlRel = `library/roles/${r.slug}.html`;
@@ -123,7 +123,7 @@ test("all 25 specialist role pages, hub, OG PNGs, SVG charts, sitemap, and dist 
 
     const html = readDist(htmlRel);
     assert.doesNotMatch(html, /<meta[^>]+name=["']robots["'][^>]+noindex/i, `${htmlRel} should be indexable`);
-    assert.ok(html.indexOf('id="install"') < html.indexOf('id="editor"'), `${htmlRel} should place setup before editor`);
+    assert.ok(html.indexOf('id="install"') < html.indexOf('id="raw"'), `${htmlRel} should place setup before the raw file`);
     assert.ok(html.includes('id="integration-deep"'), `${htmlRel} missing platform picker`);
     assert.ok(html.includes('"@type":"FAQPage"'), `${htmlRel} missing FAQPage schema`);
     checkSvgPage(htmlRel);

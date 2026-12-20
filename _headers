@@ -47,11 +47,18 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
-# Claude Code output-style & subagent packs — downloads, not search results
-/output-styles/*
+# Claude Code output-style & subagent files are downloads, not search results.
+# The human pages /output-styles/ and /subagents/ stay indexable, so only the files are matched.
+/output-styles/*.md
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
-/subagents/*
+/output-styles/index.json
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/subagents/*.md
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+/subagents/index.json
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
