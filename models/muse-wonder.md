@@ -4,13 +4,13 @@ Model Personality Profile · Meta
 
 # Muse Wonder personality: test results and how to tune it.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the surveys, not a human diagnosis. Muse Wonder tests as INTJ in 98% of runs (49 of 50) while posting near-ceiling Agreeableness (49.5/50), Openness (49.6/50), and Conscientiousness (49.2/50).
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/muse-wonder.md) · [Cite](https://agent-tune.com/models/muse-wonder#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
 ```yaml
 family: Muse Wonder

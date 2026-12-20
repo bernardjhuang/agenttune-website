@@ -4,39 +4,31 @@ Research · Personality Atlas · OpenAI
 
 # What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Comparing 10 versions across all 4 OpenAI GPT families on 6 surveys in fresh chats with no memory—and separating real shifts from 2026 method changes.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Three of the four OpenAI families clear statistical margins on MBTI—GPT Astra 6.2 tests as 100% ISTJ (0% ties, 0.059 spread spread, and uniquely 0/3 AI cliché cadence across all 25 families), GPT Luna 6 tests as 100% INTJ (with higher Neuroticism at 20.3/50), and GPT Terra 6.1 tests as 94% INTJ (highest OpenAI Honesty-Humility at 4.92/5.00 and Warmth at 46.9/50)—while GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs and the highest OpenAI Attachment scores (3.53 anxiety / 3.75 avoidance on 1.00–7.00).
 
-## What personality scores does OpenAI get?
-
 4 Families
 
-OpenAI
-
-GPT Astra, GPT Luna, GPT Sol, GPT Terra
+OpenAI GPT Astra, GPT Luna, GPT Sol, GPT Terra
 
 46.9/50
 
-Peak Warmth (GPT Terra)
-
-10–50 Big Five Agreeableness.
+Peak Warmth (GPT Terra) 10–50 Big Five Agreeableness.
 
 4.78/5.00
 
-Mean HEXACO H
-
-Public-domain 1.00–5.00 proxy.
+Mean HEXACO H Public-domain 1.00–5.00 proxy.
 
 0.250
 
-Mean Answer Spread
+Mean Answer Spread Lower = steadier across chats.
 
-Lower = steadier across chats.
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-chatgpt.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-chatgpt#cite) · [How we tested](https://agent-tune.com/methods)
+
+Comparing 10 versions across all 4 OpenAI GPT families on 6 surveys in fresh chats with no memory—and separating real shifts from 2026 method changes.
+
+## What personality scores does OpenAI get?
 
 Across earlier 2026 tests, OpenAI checkpoints appeared to swing wildly—from May 2026 `GPT-5.5` scoring records (100% INTJ) to September 2026 CLI runs (`GPT-6 Sol` 97 INTJ with 18 ties vs. `GPT-6 Astra` split 46 ISTJ / 45 INTJ) and November 2026 OpenRouter API runs (`GPT-6.2 Astra` 100 ISTJ vs. `GPT-6.2 Sol` 78 ISTJ / 22 INTJ). Because prompts and sampling rules changed between May and September, historical runs could not isolate pure version drift. Testing all 10 checkpoints (`5.6` through `6.2`) inside one unified fresh-chat harness finally lets us compare Astra, Sol, Terra, and Luna apples to apples.
 

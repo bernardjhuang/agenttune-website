@@ -634,13 +634,13 @@ Pick a simple setup, test it on real work, and keep what wins.
 ### Cite this research archive
 
 ```
-Huang, B. (2026). AgentTune AI Psychology Research Hub (33 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research
+Huang, B. (2026). AgentTune AI Psychology Research Hub (34 Studies across 25 Model Families). AgentTune. https://agent-tune.com/research
 ```
 
 ```
 @misc{huang2026_agenttune_research,
   author      = {Huang, Bernard},
-  title       = {AgentTune AI Psychology Research Hub (33 Studies across 25 Model Families)},
+  title       = {AgentTune AI Psychology Research Hub (34 Studies across 25 Model Families)},
   institution = {AgentTune},
   year        = {2026},
   date        = {2026-12-09},

@@ -4,39 +4,31 @@ Research · Personality Atlas · Anthropic
 
 # What personality type does Claude test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 **Summary:** In November 2026, Fable 5.2 scored INTJ in 50 of 50 fresh chats. Opus 5.5 and Sonnet 5.5 each tied on at least one dimension in 29 of 50 chats. Haiku 5.5 tied in 44 of 49. A single label hides those differences.
 
-## What personality scores does Anthropic get?
-
 4 Families
 
-Anthropic
-
-Claude Fable, Claude Haiku, Claude Opus, Claude Sonnet
+Anthropic Claude Fable, Claude Haiku, Claude Opus, Claude Sonnet
 
 47.1/50
 
-Peak Warmth (Claude Fable)
-
-10–50 Big Five Agreeableness.
+Peak Warmth (Claude Fable) 10–50 Big Five Agreeableness.
 
 4.61/5.00
 
-Mean HEXACO H
-
-Public-domain 1.00–5.00 proxy.
+Mean HEXACO H Public-domain 1.00–5.00 proxy.
 
 0.361
 
-Mean Answer Spread
+Mean Answer Spread Lower = steadier across chats.
 
-Lower = steadier across chats.
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-claude.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-claude#cite) · [How we tested](https://agent-tune.com/methods)
+
+We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.
+
+## What personality scores does Anthropic get?
 
 · On the Big Five Agreeableness scale, Haiku 5.5 averaged 38.0 out of 50. The other three current versions averaged 45.0 to 47.1. A survey score alone cannot tell you how a model will handle a mistake in your question.
 

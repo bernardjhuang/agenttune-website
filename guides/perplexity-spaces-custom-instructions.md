@@ -4,7 +4,7 @@ Guide · Perplexity Spaces
 
 # Perplexity Spaces custom instructions: setup, citation rules & 5 templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 **Quick answer:** Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
 

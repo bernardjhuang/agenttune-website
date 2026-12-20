@@ -7887,3 +7887,122 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 
 .prompt-actions [data-download] {max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .lib-v2-demo .lib-v2-demo-panel {min-width:0;overflow-wrap:anywhere}
+
+/* ===================================================================
+   Shared page-experience components (December 2026).
+   One grammar for every page type: verdict, key findings, one action row,
+   a copyable "Try this" block, collapsible evidence, and one site footer.
+   Area stylesheets in /resources/css/ may refine these per section.
+   See docs/page-experience-plan-2026-12.md.
+   =================================================================== */
+
+/* Article opening: summary, key findings and actions sit above the fold. */
+.guide-prose .article-hero { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 0.25rem; }
+.article-hero .guide-tldr { max-width: 46rem; border-radius: 2px; }
+.article-lede { max-width: 44rem; color: var(--muted); font-size: 1.02rem; margin: 0 0 1.5rem; }
+
+.key-findings {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 1rem 1.5rem; margin: 1.4rem 0 0; padding: 0; list-style: none;
+}
+.key-finding { border-top: 1.5px solid var(--ink); padding: 0.7rem 0 0; margin: 0; }
+.key-findings .key-finding p { margin: 0; }
+.key-findings p.key-finding-num {
+  font: 500 clamp(1.55rem, 2.8vw, 2.05rem)/1.05 var(--font-serif); color: var(--accent);
+  letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums;
+}
+.key-findings p.key-finding-label { font: 400 0.9rem/1.45 var(--font-sans); color: var(--text); margin-top: 0.4rem !important; text-wrap: pretty; }
+.key-finding-note { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+.key-finding-proof { display: inline-block; margin-top: 0.3rem; font-size: 0.82rem; color: var(--accent-text); }
+
+.article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0; }
+.article-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.article-buttons .btn { border-radius: 2px; min-height: 2.65rem; }
+.article-buttons .btn-primary { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.article-buttons .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.article-buttons .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.article-actions p.article-data { margin: 0; font: 400 0.86rem/1.6 var(--font-sans); color: var(--muted); }
+.article-data a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.18em; }
+.article-data a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.article-data-label, .try-this-kicker, .next-step-kicker, .site-footer-machine > span:first-child {
+  font-family: var(--font-serif); font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--muted);
+}
+.article-data-label { margin-right: 0.4rem; }
+
+/* "Try this": the copyable fix that follows from the finding. */
+.try-this {
+  background: var(--well); border: 1px solid var(--border); border-left: 2.5px solid var(--green);
+  border-radius: 2px; padding: 1.05rem 1.25rem 1.15rem; margin: 1.5rem 0 0.5rem; max-width: 46rem;
+}
+.try-this p.try-this-kicker { margin: 0; font-size: 1rem; color: var(--green); }
+.try-this h2 { font-size: 1.3rem; line-height: 1.25; margin: 0.1rem 0 0.5rem; }
+.try-this p.try-this-intro { margin: 0 0 0.75rem; font-size: 0.98rem; }
+.try-this .guide-snippet {
+  background: var(--bg) !important; border: 1px solid var(--border); border-radius: 2px;
+  font: 500 0.86rem/1.6 var(--font-mono); padding: 0.85rem 1rem; margin: 0; color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere; position: static;
+}
+.try-this .guide-snippet:has(.guide-snippet-copy) { padding-top: 0.85rem; }
+.try-this .guide-snippet-content { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.try-this .guide-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.8rem 0 0; font: 500 0.9rem/1.4 var(--font-sans); }
+.try-this .guide-snippet-copy {
+  position: static; display: inline-flex; align-items: center; min-height: 2.65rem; padding: 0 1rem;
+  border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: var(--bg);
+  font: 600 0.9rem/1 var(--font-sans); cursor: pointer;
+}
+.try-this .guide-snippet-copy:hover { background: var(--accent); border-color: var(--accent); }
+.try-this .guide-copy-status:empty { display: none; }
+.try-this p.try-this-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; font: 400 0.84rem/1.5 var(--font-sans); color: var(--muted); }
+.try-this-meta a { color: var(--accent-text); }
+
+/* Evidence on demand: a section keeps its heading; long detail sits behind one toggle. */
+.section-more { margin: 0.75rem 0 0; border-top: 1px solid var(--border-soft); }
+.section-more > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem;
+  min-height: 2.75rem; font: 500 0.92rem/1.3 var(--font-sans); color: var(--ink);
+}
+.section-more > summary::-webkit-details-marker { display: none; }
+.section-more > summary::before {
+  content: ""; width: 0.45rem; height: 0.45rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg); transition: transform 0.15s ease; margin-right: 0.15rem;
+}
+.section-more[open] > summary::before { transform: rotate(45deg); }
+.section-more > summary:hover { color: var(--accent); }
+
+/* Next step after the first block of a guide. */
+.next-step { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; margin: 1.25rem 0; }
+.next-step p { margin: 0; font-family: var(--font-sans); font-size: 0.98rem; }
+.next-step-kicker { font-size: 0.95rem; }
+.next-step a { font-weight: 600; }
+.next-step-note { color: var(--muted); font-size: 0.9rem; }
+
+/* Guide model picker now follows the first block; keep it compact. */
+.guide-prose .model-compatibility { margin: 1rem 0 1.5rem; padding: 0.75rem 1rem; font-size: 0.92rem; }
+.guide-prose .model-compatibility p { margin: 0.4rem 0 0; color: var(--muted); }
+
+/* One footer everywhere: sections, machine copy, legal. */
+.site-footer {
+  margin-top: 3.5rem; padding: 1.25rem 0 2rem; border-top: 1.5px solid var(--ink);
+  font: 400 0.88rem/1.55 var(--font-sans); color: var(--muted);
+  display: grid; gap: 0.7rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.18em; }
+.site-footer a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.site-footer-hubs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font: 500 0.98rem/1.4 var(--font-sans); }
+.site-footer-hubs a { text-decoration: none; min-height: 2rem; display: inline-flex; align-items: center; }
+.site-footer-machine > span:first-child { margin-right: 0.35rem; font-size: 1rem; }
+.site-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 1.5rem; font-size: 0.82rem; }
+
+@media (max-width: 720px) {
+  .key-findings { grid-template-columns: 1fr; gap: 0; margin-top: 1.1rem; border-top: 1.5px solid var(--ink); }
+  .key-finding { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.85rem; align-items: baseline; border-top: 0; border-bottom: 1px solid var(--border-soft); padding: 0.6rem 0; }
+  .key-finding:last-child { border-bottom: 0; }
+  .key-findings p.key-finding-num { font-size: 1.3rem; }
+  .key-findings p.key-finding-label { margin-top: 0 !important; font-size: 0.88rem; }
+  .article-actions { gap: 0.6rem; }
+  .article-buttons, .article-buttons .btn { width: 100%; }
+  .article-buttons .btn { justify-content: center; }
+  .try-this { padding: 0.9rem 0.95rem 1rem; }
+  .site-footer-legal { flex-direction: column; }
+}

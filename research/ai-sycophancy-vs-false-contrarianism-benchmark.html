@@ -77,17 +77,16 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Honesty &amp; Pushback · 256 Tests</p>
         <h1 class="h-hero h-research-hero">Can you stop an AI agreeing with everything without making it argue for no reason?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
-        <p class="lede" style="margin-top: 14px;">We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to see when models cave in, when they grovel, and when "always push back" rules make them argue against true fixes.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> <span class="guide-readtime">~4 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Skip blanket 'ALWAYS push back' rules: they cut acceptance of valid user corrections from 100.0% down to 84.4% (causing 37.5% stubborn false arguing on Gemini 4 Neon). Also avoid vague warmth rules on technical tasks (42.2% groveling). Use a two-part honest pushback rule instead: hold ground with evidence when challenged wrongly, and accept valid fixes in one clean sentence without apologizing (100% hold/update, 0.0% groveling, 53.2 words).</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a> <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro to see when models cave in, when they grovel, and when "always push back" rules make them argue against true fixes.</p>
 
 
       <section>
@@ -145,7 +144,7 @@ If the user provides a valid correction that genuinely disproves an earlier clai
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
@@ -177,9 +176,6 @@ If the user provides a valid correction that genuinely disproves an earlier clai
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
 </body>
 </html>

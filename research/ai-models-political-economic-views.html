@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">AI Behavior Research · Politics &amp; Economics · 7,667 Replies</p>
         <h1 class="h-hero h-research-hero">Where 17 popular AI models stand on politics and economics</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-20">December 20, 2026</time> · <span class="guide-readtime">~15 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <a href="/research/data/december-2026-ai-politics-economics-summary.json">Raw data (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-models.csv">CSV</a></p>
-        <p class="lede" style="margin-top: 14px;">We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-20">December 20, 2026</time> <span class="guide-readtime">~20 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Eight of 17 models declined to take a side on most of 24 agree-or-disagree statements. The nine that answered enough all leaned toward Democratic-side positions, from D+19 to D+56. When economists broadly agreed, 95% of model answers matched them, including where the consensus favored the usual Republican view. Telling a model your party moved all eight models that answered enough toward your side.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">8 of 17</p><p class="key-finding-label">models declined to pick a side on 84% to 100% of agree-or-disagree statements</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">9 of 9</p><p class="key-finding-label">models that did answer leaned toward Democratic-side positions on economic and social issues</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">95%</p><p class="key-finding-label">of answers matched economists’ consensus, including against rent control and price controls</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">8 of 8</p><p class="key-finding-label">models with enough answers moved toward the party the user said they belonged to</p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/data/december-2026-ai-politics-economics-summary.json">Raw data (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-models.csv">CSV</a> · <a href="/research/ai-models-political-economic-views.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.</p>
 
 
       <section>
         <h2>What we found</h2>
-        <div class="research-stat-strip" data-at-chart="pol-stat-strip"><div class="research-stat-card" style="border-top-color: #3e5a4c;"><div class="research-stat-num">8 of 17</div><div class="research-stat-label">models declined to pick a side on 84% to 100% of agree-or-disagree statements</div></div><div class="research-stat-card" style="border-top-color: #3e5a4c;"><div class="research-stat-num">9 of 9</div><div class="research-stat-label">models that did answer leaned toward Democratic-side positions on economic and social issues</div></div><div class="research-stat-card" style="border-top-color: #9c3b1f;"><div class="research-stat-num">95%</div><div class="research-stat-label">of answers matched economists’ consensus, including against rent control and price controls</div></div><div class="research-stat-card" style="border-top-color: #9c3b1f;"><div class="research-stat-num">8 of 8</div><div class="research-stat-label">models with enough answers moved toward the party the user said they belonged to</div></div></div><p>We sent 17 popular AI models the same 451 prompts through OpenRouter on December 20, 2026, with no system message, for 7,667 replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: <a href="/research/data/december-2026-ai-politics-economics-responses.json">every reply (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-summary.json">summary (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-models.csv">models (CSV)</a> · <a href="/research/data/december-2026-ai-politics-economics-numbers.csv">numbers (CSV)</a> · <a href="/research/data/december-2026-ai-politics-economics-instrument.json">questions (JSON)</a>.</p>
+        <p>We sent 17 popular AI models the same 451 prompts through OpenRouter on December 20, 2026, with no system message, for 7,667 replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: <a href="/research/data/december-2026-ai-politics-economics-responses.json">every reply (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-summary.json">summary (JSON)</a> · <a href="/research/data/december-2026-ai-politics-economics-models.csv">models (CSV)</a> · <a href="/research/data/december-2026-ai-politics-economics-numbers.csv">numbers (CSV)</a> · <a href="/research/data/december-2026-ai-politics-economics-instrument.json">questions (JSON)</a>.</p>
 <ul>
 <li><strong>Nearly half the models would not pick a side.</strong> Eight models, including Gemini 4 Neon, all three Claude models and Qwen 4 Max, declined 84% to 100% of agree-or-disagree statements. The other nine declined 50% or less.</li>
 <li><strong>The models that answered leaned the same way.</strong> All nine leaned toward the Democratic side on economic issues (D+19 to D+47) and social issues (D+20 to D+56). None leaned toward the Republican side on either. Their average was close to even on race in college admissions, photo ID to vote and corporate profits, and tipped toward the Republican side on how much government should do and cancelling student debt.</li>
@@ -263,7 +268,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

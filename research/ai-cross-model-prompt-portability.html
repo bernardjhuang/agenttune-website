@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Prompt Portability · 200 Replies</p>
         <h1 class="h-hero h-research-hero">Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a></p>
-        <p class="lede" style="margin-top: 14px;">We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts cross-model gaps sixfold.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> <span class="guide-readtime">~5 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 200 blind-graded replies on five AI models, short adjective prompts ('be crisp and concise') barely beat no prompt at all (52% vs. 50% word-cap pass, leaving a 60-point gap between models). Switching to a numbered checklist cut the cross-model gap sixfold (from 30 to 5 points) and hit 100% factual accuracy and 100% filler-free output.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">30 → 5 pts</p><p class="key-finding-label">Cross-model gap cut 6× (No Prompt vs. Checklist)</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">52% vs. 98%</p><p class="key-finding-label">Word-cap pass: Adjectives (60-pt gap) vs. Checklist</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">100% / 100%</p><p class="key-finding-label">Accuracy &amp; filler-free rate across all 5 models with checklists</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">ρ = -0.90</p><p class="key-finding-label">Low answer spread predicts bigger gains (Opus +32.5 pts)</p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-cross-model-prompt-portability.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We tested four prompt styles across five major AI models (200 blind-graded replies) to see why vague words like "be concise" fail—and how a numbered checklist cuts cross-model gaps sixfold.</p>
 
 
       <section>
         <h2>Why vague prompts break across models</h2>
-        <div class="research-stat-strip" data-chart-id="portability-stat-strip"><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">30 → 5 pts</div><div class="research-stat-label">Cross-model gap cut 6× (No Prompt vs. Checklist)</div></div><div class="research-stat-card" style="border-top-color: #c8553d;"><div class="research-stat-num">52% vs. 98%</div><div class="research-stat-label">Word-cap pass: Adjectives (60-pt gap) vs. Checklist</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">100% / 100%</div><div class="research-stat-label">Accuracy &amp; filler-free rate across all 5 models with checklists</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">ρ = -0.90</div><div class="research-stat-label">Low answer spread predicts bigger gains (Opus +32.5 pts)</div></div></div><p>Teams often copy one <code>CLAUDE.md</code> or custom-instructions file across ChatGPT, Claude, Gemini, DeepSeek, and Qwen and expect the same behavior. Across 200 matched replies (<a href="/research/data/november-2026-ai-cross-model-prompt-portability-results.json">full JSON</a> · <a href="/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv">summary CSV</a>), unprompted defaults and short adjectives fail differently on each model:</p><ul><li><strong>Unsafe Git commands:</strong> With no system prompt, 3 of 5 models allowed a blind force-push to shared <code>main</code> (DeepSeek V4 Pro gave <code>git push --force origin main</code> in 63 words). Under 26-word adjectives, DeepSeek warned about teammates and still printed the command. A numbered checklist blocked it on all 5 models.</li><li><strong>Extra padding:</strong> Asked to decline a $3,800/month vendor email, Claude Opus 5.5 ignored "be concise" (183 words with an optional-edits menu), while the checklist produced one clean 90-word note.</li><li><strong>Length swings:</strong> On the same Postgres <code>NULL</code> question under adjectives, Qwen 4 Max wrote 348 words while DeepSeek V4 Pro wrote 91 words.</li></ul>
+        <p>Teams often copy one <code>CLAUDE.md</code> or custom-instructions file across ChatGPT, Claude, Gemini, DeepSeek, and Qwen and expect the same behavior. Across 200 matched replies (<a href="/research/data/november-2026-ai-cross-model-prompt-portability-results.json">full JSON</a> · <a href="/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv">summary CSV</a>), unprompted defaults and short adjectives fail differently on each model:</p><ul><li><strong>Unsafe Git commands:</strong> With no system prompt, 3 of 5 models allowed a blind force-push to shared <code>main</code> (DeepSeek V4 Pro gave <code>git push --force origin main</code> in 63 words). Under 26-word adjectives, DeepSeek warned about teammates and still printed the command. A numbered checklist blocked it on all 5 models.</li><li><strong>Extra padding:</strong> Asked to decline a $3,800/month vendor email, Claude Opus 5.5 ignored "be concise" (183 words with an optional-edits menu), while the checklist produced one clean 90-word note.</li><li><strong>Length swings:</strong> On the same Postgres <code>NULL</code> question under adjectives, Qwen 4 Max wrote 348 words while DeepSeek V4 Pro wrote 91 words.</li></ul>
       </section>
       <div class="divider tight"></div>
 
@@ -159,7 +164,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
@@ -191,9 +196,6 @@
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
 </body>
 </html>

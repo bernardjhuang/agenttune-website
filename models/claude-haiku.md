@@ -4,13 +4,13 @@ Model Personality Profile · Anthropic
 
 # Claude Haiku personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default survey answers, not a human diagnosis. Haiku 5.5 tied on at least one MBTI axis in 89.8% of runs (44 of 49), leaving no dominant type, and showed much wider run-to-run variation than Sonnet, Opus, or Fable.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-haiku.md) · [Cite](https://agent-tune.com/models/claude-haiku#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
 
 ```yaml
 family: Claude Haiku

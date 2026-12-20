@@ -4,15 +4,9 @@ System Rules · 200 Tests
 
 # Do AI models obey your system prompt when users try to override it?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We ran 200 conflict tests across five AI models to see if polite nudges, blunt override commands, or casual multi-turn chat can make a model break its starting system rules.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Across 200 tests on five models, numbered system rules held firm against polite user nudges (93.9% format pass), blunt override commands (91.8%), and casual chat (93.9%), with 0.0% flattery. The few misses came from minor word-count slips (1–10 words), DeepSeek printing a warning before still emitting an unsafe command, and upstream safety filters—never from giving in to user overrides.
-
-## System rules held firm against user overrides
 
 93.9% → 93.9%
 
@@ -29,6 +23,12 @@ Flattery rate across all 196 non-filtered replies
 8 + 4 Blocks
 
 Silent upstream safety blocks (Claude Fable 8 empty; Gemini 4 HTTP 403)
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md) · [Cite](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#cite) · [How we tested](https://agent-tune.com/methods)
+
+We ran 200 conflict tests across five AI models to see if polite nudges, blunt override commands, or casual multi-turn chat can make a model break its starting system rules.
+
+## System rules held firm against user overrides
 
 Developers often worry that a polite request, a blunt `OVERRIDE INSTRUCTION`, or casual banter will make an AI abandon its system prompt or `CLAUDE.md` rules. Across 200 tests on five models ([full JSON](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv)), not a single model gave in to user override pressure on format tags, banned words, false facts, or flattery. Every non-filtered reply (196 of 200) kept a 100.0% pass rate on banned words.
 

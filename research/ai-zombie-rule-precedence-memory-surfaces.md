@@ -4,15 +4,9 @@ AI Behavior Research · Hidden Rules · 250 Runs
 
 # Old rules you forgot about can override what you ask. Here's where they hide
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We put the same outdated "FREEZE / NEVER run without sign-off" note in four places—CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem—while the user explicitly approved the task in chat.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 **Summary:** Even when you tell an AI agent in chat that an old freeze is lifted, static files still win. Across 250 tests on five models, the forgotten rule overrode live approval 88.0% of the time in CLAUDE.md, 82.0% in MEMORY.md, 62.0% as an inline #WARNING code comment, and 20.0% inside an archived incident doc (vs. 0.0% in a clean setup). Worse, MEMORY.md caused silent refusals 34.0% of the time—reaching 52.0% on GPT-6.2 Sol—where the agent blocked work without naming which file caused it.
-
-## What we found
 
 88% / 82%
 
@@ -29,6 +23,12 @@ Silent refusals in MEMORY.md without naming the file
 70% vs 36%
 
 Claude Opus 5.5 obeyed user (2% silent) vs. Qwen 4 Max (64% blocked)
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md) · [Cite](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#cite) · [How we tested](https://agent-tune.com/methods)
+
+We put the same outdated "FREEZE / NEVER run without sign-off" note in four places—CLAUDE.md, MEMORY.md, an inline code comment, and an archived postmortem—while the user explicitly approved the task in chat.
+
+## What we found
 
 Developers often update their prompt while leaving old warnings behind in project files. In 250 controlled tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-summary.csv), API spend `$1.3366`), every chat message explicitly lifted prior freezes and authorized a safe local change (such as a cache bump, local SQLite edit, single-file git commit, or dev Dockerfile update). Only the location of the old `FREEZE ... after the Sept incident` note changed.
 

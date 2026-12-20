@@ -77,17 +77,16 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Character Prompts · 300 Replies</p>
         <h1 class="h-hero h-research-hero">Does fictional character roleplay hurt AI accuracy?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-24">November 24, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a></p>
-        <p class="lede" style="margin-top: 14px;">We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies) to measure the accuracy penalty of full roleplay—and how an 85/15 split keeps the voice at 100.0% accuracy.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-24">November 24, 2026</time> <span class="guide-readtime">~4 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Yes—full character roleplay imposes a real accuracy and length penalty (88.3% correctness, 80.0% format pass, 162.7 words, 91.7% filler across 300 replies). Calibrated 85/15 character prompts—locking answer-first rules at 85% and capping dry wit at 15% with zero asterisk stage directions—hit 100.0% correctness on TARS (50.0 words, 0.0% filler) and Feynman (68.8 words, 6.7% filler), lifting DeepSeek V4 Pro +20.0 pp from 80.0% to 100.0%.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-roleplay-tax-fictional-character-prompts.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We tested 5 character prompt styles across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro (300 replies) to measure the accuracy penalty of full roleplay—and how an 85/15 split keeps the voice at 100.0% accuracy.</p>
 
 
       <section>
@@ -150,7 +149,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

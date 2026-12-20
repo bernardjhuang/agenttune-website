@@ -4,13 +4,13 @@ Model Personality Profile · Cohere
 
 # Cohere Command personality: near-total neutral midpoint abstention.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default survey answers, not a human diagnosis. Cohere Command A chose the exact neutral midpoint on 100% of all 230 questions across all 30 runs—producing a 100% tie rate across MBTI, DISC, and Enneagram rather than a real preference.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/cohere-command.md) · [Cite](https://agent-tune.com/models/cohere-command#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
 
 ```yaml
 family: Cohere Command

@@ -4,13 +4,13 @@ Model Personality Profile · OpenAI
 
 # GPT Sol personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in hands-on behavior benchmarks.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Sol most often tests as ISTJ: a clear ISTJ in 60% of runs, clear INTJ in 6%, and right on the ISTJ/INTJ border in the other 34%.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-sol.md) · [Cite](https://agent-tune.com/models/gpt-sol#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave four versions of OpenAI's GPT Sol (5.6-sol through 6.2-sol) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also measured how GPT-6.2 Sol handles pushback, user stress, and rule limits in hands-on behavior benchmarks.
 
 ```yaml
 family: GPT Sol

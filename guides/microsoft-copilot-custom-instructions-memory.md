@@ -4,7 +4,7 @@ Guide · Microsoft Copilot
 
 # Microsoft Copilot custom instructions, Memory, and tone settings.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 **Quick answer:** Open Settings and more (…) → Chat settings → Personalization → Custom instructions, paste a 5–8 line rules block, and save. Manage saved facts under Personalization → Memory—turning Memory off only hides items, so delete old style notes manually if they clash.
 

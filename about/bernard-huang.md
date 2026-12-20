@@ -32,4 +32,4 @@ Creator of AgentTune · Independent AI Behavioral Research & Open Prompt Enginee
 
 - Email: [hello@agent-tune.com](mailto:hello@agent-tune.com)
 
-- Explore: [About →](https://agent-tune.com/about) · [33 Studies →](https://agent-tune.com/research) · [25 Model Profiles →](https://agent-tune.com/models/)
+- Explore: [About →](https://agent-tune.com/about) · [34 Studies →](https://agent-tune.com/research) · [25 Model Profiles →](https://agent-tune.com/models/)

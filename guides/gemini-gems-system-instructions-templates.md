@@ -4,7 +4,7 @@ Guide · Gemini
 
 # Gemini Gems, Saved Info, and GEMINI.md templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 **Quick answer:** On the web choose Settings → Personal Intelligence → Instructions for Gemini for everyday rules. For a specialist, check Customize → Skills or, where still available, Settings → Gems → New Gem.
 

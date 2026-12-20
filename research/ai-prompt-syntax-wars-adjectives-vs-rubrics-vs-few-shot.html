@@ -77,17 +77,16 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Prompt Writing · 400 Replies</p>
         <h1 class="h-hero h-research-hero">Which way of writing instructions works best?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
-        <p class="lede" style="margin-top: 14px;">We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro comparing four prompt styles: trait adjectives, "never" bans, short checklists, and worked examples.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> <span class="guide-readtime">~4 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Lead with a ~50-word behavioral checklist: it hit 100.0% accuracy across all 4 models in 26.3 words. Add 2–3 specific 'never' bans when zero filler is essential (100.0% zero-filler, 0.0% backfire leaks), and save trait adjectives (52.8 words, 3.71/5 voice) or worked examples (25.7 words) for style rather than task accuracy.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a> <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We tested 400 replies across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro comparing four prompt styles: trait adjectives, "never" bans, short checklists, and worked examples.</p>
 
 
       <section>
@@ -148,7 +147,7 @@ Zero filler greetings, praise openers, or apology padding.</div><p>Word counts a
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
@@ -180,9 +179,6 @@ Zero filler greetings, praise openers, or apology padding.</div><p>Word counts a
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
 </body>
 </html>

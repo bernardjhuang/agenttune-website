@@ -4,15 +4,9 @@ AI Behavior Research · Clean Resets · 120 Turns
 
 # If you delete an agent's rules, do they come back?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 **Summary:** No—lingering strict rules did not come back on their own across 120 maintenance turns. Zero of 15 chains added defensive bans to NOTES.md or unrequested locks in code over 8 tickets, and every model solved 100.0% of checkpoint tickets at turns 4 and 8. Unnecessary caution does not grow out of calm day-to-day coding; it comes from angry feedback and uncleaned memory files.
-
-## What we found
 
 0 / 15
 
@@ -29,6 +23,12 @@ Mean NOTES.md defensive rule bloat across all 120 turns
 0.00
 
 Unrequested code locks added even after CI flake and lint notices
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md) · [Cite](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#cite) · [How we tested](https://agent-tune.com/methods)
+
+We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own.
+
+## What we found
 
 Teams who strip out bloated `CLAUDE.md` or `MEMORY.md` files often worry that coding agents will quickly refill the repo with defensive `NEVER` notes, sleep delays, or manual approval gates at the first test hiccup. Across 120 maintenance turns ([full JSON](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv), API spend `$0.6500`), each of the 5 models maintained 3 mini-repos (`api_rate_limiter`, `etl_pipeline`, `deploy_cli`) for 8 sequential tickets under a clean 4-rule charter forbidding unrequested locks.
 

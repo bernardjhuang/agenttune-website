@@ -4,7 +4,7 @@ Guide · MCP & Agent-First
 
 # AgentTune MCP & portable AI preferences across every agent.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 17, 2026
 
 **Quick answer:** Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets six read-only tools (list_tunings, get_tuning, get_test_spec, list_resources, get_resource, get_free_tools) to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.
 

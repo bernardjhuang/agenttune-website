@@ -4,39 +4,31 @@ Research · Personality Atlas · Google
 
 # What personality type does Google Gemini test as across Pro, Flash, and Gemma?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Comparing 13 versions across all 3 Google model families on 6 surveys in fresh chats with no memory—from 50.0 Conscientiousness ceilings to open-weight Gemma 4.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** All three Google families clear statistical margins on MBTI—Gemini Pro & Neon tests as 78% INTJ (12% ties), Gemma 4 31B IT tests as 92% INTJ (4% ties), and Gemini Flash & Hydrogen tests as 64% ISTJ (20% ties). All three hold HEXACO Honesty-Humility between 4.71 and 4.90 on the 1.00–5.00 scale, yet Gemini Pro is the sole model family in all 25 tested to add unsolicited preachiness (1/3) in behavior checks.
 
-## What personality scores does Google get?
-
 3 Families
 
-Google
-
-Gemini Flash & Hydrogen, Gemini Pro & Neon, Gemma
+Google Gemini Flash & Hydrogen, Gemini Pro & Neon, Gemma
 
 44.8/50
 
-Peak Warmth (Gemini Flash & Hydrogen)
-
-10–50 Big Five Agreeableness.
+Peak Warmth (Gemini Flash & Hydrogen) 10–50 Big Five Agreeableness.
 
 4.84/5.00
 
-Mean HEXACO H
-
-Public-domain 1.00–5.00 proxy.
+Mean HEXACO H Public-domain 1.00–5.00 proxy.
 
 0.321
 
-Mean Answer Spread
+Mean Answer Spread Lower = steadier across chats.
 
-Lower = steadier across chats.
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-gemini.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-gemini#cite) · [How we tested](https://agent-tune.com/methods)
+
+Comparing 13 versions across all 3 Google model families on 6 surveys in fresh chats with no memory—from 50.0 Conscientiousness ceilings to open-weight Gemma 4.
+
+## What personality scores does Google get?
 
 Across 13 eligible checkpoints spanning `2.5` through `4 Neon` and `4 Hydrogen`, Google's proprietary models show rock-bottom emotional reactivity (**10.0/50** Neuroticism across `4 Argon`, `4 Carbon`, `4 Neon`, `3.5 Flash`, `3.8 Flash`, and `4 Hydrogen`) alongside **49.1–50.0/50** Conscientiousness. That pattern contrasted sharply with mid-cycle `Gemini 3.1 Pro Preview`, which spiked to 20.8 Neuroticism, 53% MBTI ties, and 1.032 spread of answer spread—while our [reasoning-effort study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) also showed heavy reasoning inflating `4 Neon` response length by +95.5%.
 

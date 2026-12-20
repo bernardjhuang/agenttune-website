@@ -117,13 +117,68 @@ const RESEARCH_SERIES = [
 ];
 
 function estimateReadMinutes(spec) {
+  const html = (spec.sections || []).map((s) => s.html || "").join(" ");
   const parts = [
     spec.h1, spec.dek, spec.lede, spec.answer,
     ...(spec.sections || []).map((s) => `${s.h2} ${(s.html || "").replace(/<svg[\s\S]*?<\/svg>/g, "")}`),
     ...(spec.faq || []).map((f) => `${f.q} ${f.a}`)
   ];
   const words = stripTags(parts.filter(Boolean).join(" ")).split(/\s+/).filter(Boolean).length;
-  return Math.max(3, Math.round(words / 220));
+  const tables = (html.match(/<table\b/g) || []).length;
+  const charts = (html.match(/<svg\b/g) || []).length;
+  return Math.max(2, Math.round(words / 230 + tables * 0.4 + charts * 0.3));
+}
+
+// A study's own headline numbers, rendered as one ledger under the summary.
+// Specs may set keyFindings: [{ value, label, note?, href? }]. Otherwise a stat strip
+// that opens one of the first two sections is lifted into the opening.
+function parseStatStrip(html) {
+  const start = html.search(/<div class="research-stat-strip"/);
+  if (start < 0) return null;
+  const lead = html.slice(0, start).replace(/<!--[\s\S]*?-->/g, "").trim();
+  if (lead) return null;
+  const re = /<\/?div\b[^>]*>/g;
+  re.lastIndex = start;
+  let depth = 0, m, end = -1;
+  while ((m = re.exec(html))) {
+    depth += m[0][1] === "/" ? -1 : 1;
+    if (depth === 0) { end = m.index + m[0].length; break; }
+  }
+  if (end < 0) return null;
+  const block = html.slice(start, end);
+  const findings = [...block.matchAll(/<div class="research-stat-card"[^>]*>([\s\S]*?)(?=<div class="research-stat-card"|$)/g)].map(([, card]) => ({
+    value: (/<div class="research-stat-num">([\s\S]*?)<\/div>/.exec(card) || [])[1],
+    label: (/<div class="research-stat-label">([\s\S]*?)<\/div>/.exec(card) || [])[1],
+    note: (/<div class="research-stat-note">([\s\S]*?)<\/div>/.exec(card) || [])[1]
+  })).filter((f) => f.value && f.label);
+  if (!findings.length) return null;
+  return { findings, rest: html.slice(0, start) + html.slice(end) };
+}
+
+function keyFindingsHtml(findings) {
+  if (!findings || !findings.length) return "";
+  return `
+        <div class="key-findings" role="list" aria-label="Key findings">
+${findings.slice(0, 4).map((f) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p></div>`).join("\n")}
+        </div>`;
+}
+
+// "Try this": the one prompt or rule a reader should copy after reading the finding.
+function tryThisHtml(t) {
+  if (!t || !t.prompt) return "";
+  const meta = [
+    t.dest ? `<span>Paste into: ${escHtml(t.dest)}</span>` : "",
+    t.testedOn ? `<span>Tested on: ${escHtml(t.testedOn)}</span>` : "",
+    t.href ? `<a href="${escAttr(t.href)}">${escHtml(t.hrefLabel || "Open the full template")} <span aria-hidden="true">→</span></a>` : ""
+  ].filter(Boolean).join("");
+  return `
+      <aside class="try-this" id="try-this" aria-labelledby="try-this-title">
+        <p class="try-this-kicker">Try this</p>
+        <h2 id="try-this-title">${escHtml(t.title || "Copy the fix")}</h2>${t.intro ? `
+        <p class="try-this-intro">${t.intro}</p>` : ""}
+        <div class="guide-snippet" data-guide-kind="${escAttr(t.kind || "prompt")}"${t.dest ? ` data-dest="${escAttr(t.dest)}"` : ""}${t.limit ? ` data-limit="${escAttr(t.limit)}"` : ""}>${escHtml(t.prompt)}</div>${meta ? `
+        <p class="try-this-meta">${meta}</p>` : ""}
+      </aside>`;
 }
 
 function buildResearchCiteAndTrail(spec, dates, url) {
@@ -151,7 +206,7 @@ function buildResearchCiteAndTrail(spec, dates, url) {
 
   const citeHtml = `
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
@@ -181,7 +236,7 @@ function buildModelCiteDrawer(spec, dates, url) {
 
   return `
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this page</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>
@@ -253,11 +308,39 @@ function buildPage(spec, dates) {
   const heading = focus && focus.accent
     ? escHtml(spec.h1).replace(escHtml(focus.accent), '<em class="guide-title-accent">$&</em>')
     : escHtml(spec.h1);
-  const sectionsHtml = spec.sections.slice(focus ? 1 : 0).map((s) => `
+  let bodySections = spec.sections.slice(focus ? 1 : 0);
+  let findings = !focus && Array.isArray(spec.keyFindings) ? spec.keyFindings : null;
+  if (!focus && !findings) {
+    for (let i = 0; i < Math.min(2, bodySections.length); i++) {
+      const lifted = parseStatStrip(bodySections[i].html || "");
+      if (lifted) {
+        findings = lifted.findings;
+        bodySections = bodySections.map((sec, j) => j === i ? { ...sec, html: lifted.rest } : sec);
+        break;
+      }
+    }
+  }
+  // Long evidence can sit behind a disclosure: { collapse: "Show all 25 rows", lead: "<p>visible summary</p>" }.
+  const sectionBody = (sec) => sec.collapse
+    ? `${sec.lead || ""}
+        <details class="section-more"${sec.open ? " open" : ""}><summary>${escHtml(typeof sec.collapse === "string" ? sec.collapse : "Show details")}</summary>
+        ${tableHtml(sec)}
+        </details>`
+    : tableHtml(sec);
+  const sectionHtml = (sec) => `
       <section>
-        <h2${s.id ? ` id="${escAttr(s.id)}"` : ""}>${s.h2}</h2>
-        ${tableHtml(s)}
-      </section>`).join("\n      <div class=\"divider tight\"></div>\n");
+        <h2${sec.id ? ` id="${escAttr(sec.id)}"` : ""}>${sec.h2}</h2>
+        ${sectionBody(sec)}
+      </section>`;
+  const nextStepHtml = spec.nextStep && spec.nextStep.href ? `
+      <aside class="next-step">
+        <p class="next-step-kicker">${escHtml(spec.nextStep.kicker || "Next step")}</p>
+        <p><a href="${escAttr(spec.nextStep.href)}">${escHtml(spec.nextStep.label)} <span aria-hidden="true">→</span></a>${spec.nextStep.note ? ` <span class="next-step-note">${escHtml(spec.nextStep.note)}</span>` : ""}</p>
+      </aside>` : "";
+  const modelPicker = spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : "";
+  const afterFirst = [modelPicker, nextStepHtml].filter(Boolean).join("\n");
+  const sectionsHtml = bodySections.map((sec, i) => sectionHtml(sec) + (i === 0 && afterFirst ? "\n" + afterFirst : ""))
+    .join("\n      <div class=\"divider tight\"></div>\n");
 
   const faqHtml = faqList.length ? `
       <div class="divider tight"></div>
@@ -299,11 +382,6 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
         </div>
       </section>` : "";
 
-  const methodLine = (research || models) ? [
-    `<a href="/methods">How we tested</a>`,
-    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">Raw data (JSON)</a>`] : []),
-    ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : [])
-  ].join(" · ") : "";
   const tldrLabel = models ? "In short:" : research ? "Summary:" : "Quick answer:";
   const dekText = models ? (spec.goal_intro || spec.dek || "") : (spec.dek || "");
 
@@ -318,6 +396,21 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
     for (const m of String(sec && sec.html || "").matchAll(/\/research\/data\/[^"'\s<)]+\.(?:json|csv)/gi)) dataUrls.add(m[0]);
   }
   const studyMethod = research ? STUDY_METHODS[spec.slug] || null : null;
+  const actionButtons = (spec.actions || []).map((a, i) => `<a class="btn ${a.secondary || (i > 0 && !a.primary) ? "btn-secondary" : "btn-primary"}" href="${escAttr(a.href)}">${escHtml(a.label)}</a>`);
+  if (!actionButtons.length && spec.tryThis && spec.tryThis.prompt) actionButtons.push(`<a class="btn btn-primary" href="#try-this">${escHtml(spec.tryThis.cta || "Try the fix")} <span aria-hidden="true">↓</span></a>`);
+  const dataLinks = (research || models) ? [
+    ...(spec.jsonHref ? [`<a href="${escAttr(spec.jsonHref)}">Raw data (JSON)</a>`] : []),
+    ...(spec.csvHref ? [`<a href="${escAttr(spec.csvHref)}">CSV</a>`] : []),
+    `<a href="/${sectionDir}/${escAttr(spec.slug)}.md" rel="nofollow">Markdown</a>`,
+    `<a href="#cite">Cite</a>`,
+    `<a href="/methods">How we tested</a>`
+  ] : [];
+  const sameFamilyNote = studyMethod && studyMethod.same_family_overlap ? ` <em>Note: grader shares model family with Gemini 4 Neon.</em>` : "";
+  const actionsHtml = actionButtons.length || dataLinks.length ? `
+        <div class="article-actions">${actionButtons.length ? `
+          <div class="article-buttons">${actionButtons.join("")}</div>` : ""}${dataLinks.length ? `
+          <p class="article-data"><span class="article-data-label">Data and citation</span> ${dataLinks.join(" · ")}${sameFamilyNote}</p>` : ""}
+        </div>` : "";
   const autoDataset = research && !spec.dataset && dataUrls.size ? {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -357,8 +450,8 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
     };
   }
 
-  const needsPromptScripts = Boolean(spec.promptModel) || sectionsHtml.includes("guide-snippet") || firstStep?.html?.includes("guide-snippet");
-  const promptScripts = !spec.promptModel && needsPromptScripts && focus
+  const needsPromptScripts = Boolean(spec.promptModel) || Boolean(spec.tryThis && spec.tryThis.prompt) || sectionsHtml.includes("guide-snippet") || firstStep?.html?.includes("guide-snippet");
+  const promptScripts = !spec.promptModel && needsPromptScripts && (focus || section !== "guides")
     ? `\n  <script defer src="/guide-prompts.js"></script>`
     : needsPromptScripts
     ? `\n  <script defer src="/compact-tunings.js" fetchpriority="low"></script>\n  <script defer src="/platforms.js" fetchpriority="low"></script>\n  <script defer src="/integrations.js" fetchpriority="low"></script>\n  <script defer src="/guide-prompts.js" fetchpriority="low"></script>`
@@ -442,17 +535,14 @@ ${focus ? `
         </div>
       </section><!--action-end-->` : `
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>
         <h1 class="h-hero h-research-hero">${escHtml(spec.h1)}</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> · <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>${methodLine ? `\n        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);">${methodLine}${studyMethod && studyMethod.same_family_overlap ? " · <em>Note: grader shares model family with Gemini 4 Neon.</em>" : ""}</p>` : ""}
-        ${isMonograph && dekText ? `<p class="lede" style="margin-top: 14px;">${escHtml(stripTags(dekText))}</p>` : ""}
-        <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.answer ? escHtml(spec.answer) : spec.lede}</div>
-      </section>`}
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>
+        <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.verdict ? escHtml(spec.verdict) : spec.answer ? escHtml(spec.answer) : spec.lede}</div>${keyFindingsHtml(findings)}${actionsHtml}
+      </section>${tryThisHtml(spec.tryThis)}<!--action-end-->${isMonograph && dekText ? `
+      <p class="lede article-lede">${escHtml(stripTags(dekText))}</p>` : ""}`}
 
-
-${focus ? "" : '      <div class="divider tight"></div>'}
-${spec.promptModel ? `      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="${escAttr(spec.promptModel)}" data-guide-target="${escAttr(spec.promptDestination || "anywhere")}"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=${escAttr(spec.promptModel)}&amp;target=${escAttr(spec.promptDestination || "anywhere")}">open the prompt generator →</a></p></aside>` : ""}
 ${sectionsHtml}
 ${faqHtml}
 ${changelogHtml}

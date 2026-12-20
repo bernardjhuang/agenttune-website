@@ -72,22 +72,19 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Reference · Precedence &amp; Scope</p>
         <h1 class="h-hero h-research-hero">Why AI ignores custom instructions: precedence, overrides &amp; fixes.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> <span class="guide-readtime">~3 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Across ChatGPT, Claude, OpenAI Codex, Claude Code, and Meta Muse, narrower scope beats broader scope: current chat prompt &gt; Project/Skill/repo file &gt; global account preferences and Saved Memory. ChatGPT Projects override global Custom Instructions inside that Project, and nested Codex AGENTS.md files override ~/.codex/AGENTS.md.</div>
-      </section>
+      </section><!--action-end-->
 
-
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="precedence-hierarchy-table">Which layer wins on each platform.</h2>
         <span id="precedence-hierarchy-across-major-ai-platforms"></span><div class="guide-table-wrap" role="region" aria-label="Which layer wins on each platform.: table 1" tabindex="0"><table><thead><tr><th scope="col">Platform</th><th scope="col">Broadest (loses conflicts)</th><th scope="col">Workspace layer</th><th scope="col">Closest (wins conflicts)</th></tr></thead><tbody><tr><th scope="row">ChatGPT</th><td>Saved Memory &amp; global Custom Instructions</td><td><strong>Project Instructions</strong> (overrides global inside that Project)</td><td>Current chat prompt</td></tr><tr><th scope="row">OpenAI Codex</th><td>Personal <code>~/.codex/AGENTS.md</code></td><td>Repo root <code>AGENTS.md</code></td><td>Subfolder <code>AGENTS.md</code> closest to cwd, then prompt</td></tr><tr><th scope="row">Claude</th><td>Personal preferences</td><td>Project Instructions &amp; active Skills</td><td>Current chat prompt</td></tr><tr><th scope="row">Claude Code</th><td><code>~/.claude/CLAUDE.md</code> &amp; <code>/output-style</code></td><td>Repo <code>CLAUDE.md</code></td><td>Subfolder <code>CLAUDE.md</code> &amp; current command</td></tr><tr><th scope="row">Meta Muse</th><td><code>Identity.md</code> &amp; <code>Memory.md</code></td><td>Rules in <code>Soul.md</code></td><td>Current chat turn</td></tr></tbody></table></div>
       </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
       <div class="divider tight"></div>
 
       <section>

@@ -4,7 +4,7 @@ Guide · Claude Code
 
 # How to change Claude Code's personality.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 **Quick answer:** Save a Markdown file to ~/.claude/output-styles/ with name, description, and keep-coding-instructions: true in frontmatter, followed by your communication rules. Restart Claude Code and activate it with /output-style or /config. Keep ./CLAUDE.md for repo build and test commands.
 

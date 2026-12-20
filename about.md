@@ -30,7 +30,7 @@ Our 68 [Library templates](https://agent-tune.com/library/) (25 [specialist role
 
 ## Start exploring
 
-- [Research Hub (33 Studies)](https://agent-tune.com/research) — plain-language findings and open data.
+- [Research Hub (34 Studies)](https://agent-tune.com/research) — plain-language findings and open data.
 
 - [25 Model Profiles](https://agent-tune.com/models/) — compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama 4, and Mistral.
 

@@ -73,22 +73,19 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Guide · MCP &amp; Agent-First</p>
         <h1 class="h-hero h-research-hero">AgentTune MCP &amp; portable AI preferences across every agent.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-17">November 17, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-17">November 17, 2026</time> <span class="guide-readtime">~4 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Add https://agent-tune.com/mcp as a remote HTTP MCP server in Claude Code ('claude mcp add --transport http agenttune https://agent-tune.com/mcp'), Claude Connectors, or Cursor—no API key needed. Your agent gets six read-only tools (list_tunings, get_tuning, get_test_spec, list_resources, get_resource, get_free_tools) to pull all 43 MIT tunings, score quizzes locally, and merge rules safely into CLAUDE.md or AGENTS.md.</div>
-      </section>
+      </section><!--action-end-->
 
-
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="mcp"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=mcp">open the prompt generator →</a></p></aside>
 
       <section>
         <h2>One-command setup across Claude Code, Claude Web, Cursor, and Codex.</h2>
         <p>The endpoint at <code>https://agent-tune.com/mcp</code> is read-only and needs <strong>no API keys or signup</strong>.</p><div class="guide-table-wrap" role="region" aria-label="One-command setup across Claude Code, Claude Web, Cursor, and Codex.: table 1" tabindex="0"><table><thead><tr><th scope="col">Client / Agent</th><th scope="col">How to connect</th></tr></thead><tbody><tr><th scope="row">Claude Code CLI</th><td><code>claude mcp add --transport http agenttune https://agent-tune.com/mcp</code></td></tr><tr><th scope="row">Claude Web &amp; Desktop</th><td><strong>Settings → Connectors → Add custom connector</strong> → <code>https://agent-tune.com/mcp</code></td></tr><tr><th scope="row">Cursor (<code>.cursor/mcp.json</code>)</th><td><code>{"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}}</code></td></tr><tr><th scope="row">Codex CLI / other MCP clients</th><td>Use HTTP MCP at <code>https://agent-tune.com/mcp</code>, or point your agent to <code>https://agent-tune.com/SKILL.md</code>.</td></tr><tr><th scope="row">Web-fetching agents (no MCP)</th><td>Read <a href="/SKILL.md"><code>/SKILL.md</code></a>, <a href="/llms.txt"><code>/llms.txt</code></a>, or <a href="/agents"><code>/agents</code></a>.</td></tr></tbody></table></div>
       </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="any" data-guide-target="mcp"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=mcp">open the prompt generator →</a></p></aside>
       <div class="divider tight"></div>
 
       <section>

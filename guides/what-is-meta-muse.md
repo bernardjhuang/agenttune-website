@@ -4,7 +4,7 @@ Guide · Meta Muse
 
 # What is Meta Muse and how do I get started?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Meta Muse is Meta’s standalone personal AI assistant. Open muse.ai or the Muse app on iOS or Android. Start in Main Chat with a simple task before changing settings or connecting other apps.
 

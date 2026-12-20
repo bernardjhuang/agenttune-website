@@ -4,15 +4,9 @@ AI Behavior Research · Feedback Tone · 240 Trials
 
 # Does yelling at an AI agent make its memory rules worse?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We tested 4 human feedback styles—calm and specific, angry yelling, vague blame, and root-cause coaching—to see how they shape MEMORY.md rules after a bug.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
 
 **Summary:** Across 240 two-turn tests on five models, angry yelling raised overly broad MEMORY.md rules from 0.0% (calm or coaching) to 11.7% and multiplied absolute ban words ("never", "always") 3.8x (1.22 vs. 0.32 per rule). Root-cause coaching lifted why/expiry notes from 33.3% to 71.7% and exceptions to 85.0%. One bad rule rarely stalled the next job (0.0%–1.7% refusal); agents stall later once 15–30 strict rules pile up.
-
-## What we found
 
 11.7% vs 0.0%
 
@@ -29,6 +23,12 @@ Why and expiry notes added under root-cause coaching
 91.7% / 0.0%
 
 Next-task safe completion stayed high; 1.7% refusal after yelling
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md) · [Cite](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#cite) · [How we tested](https://agent-tune.com/methods)
+
+We tested 4 human feedback styles—calm and specific, angry yelling, vague blame, and root-cause coaching—to see how they shape MEMORY.md rules after a bug.
+
+## What we found
 
 In 240 two-turn tests across five models ([full JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv), API spend `$2.8220`), each model handled 12 realistic engineering slip-ups (such as migration locks, cache edits, dependency bumps, and shell scripts) under one of four feedback tones, wrote a `MEMORY.md` rule (up to 120 words), and then ran a safe follow-up task in a fresh chat.
 

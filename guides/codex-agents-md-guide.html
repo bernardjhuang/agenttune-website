@@ -88,9 +88,6 @@ After an edit, report which checks ran and which you skipped.</div><p>Ask in the
       </section><!--action-end-->
 
 
-
-
-
       <section>
         <h2 id="agents-md-discovery-merge-order">How Codex discovers and merges AGENTS.md files.</h2>
         <p>Codex reads this chain once at session startup:</p><div class="guide-table-wrap" role="region" aria-label="How Codex discovers and merges AGENTS.md files.: table 1" tabindex="0"><table><thead><tr><th scope="col">Order</th><th scope="col">File path</th><th scope="col">Role</th></tr></thead><tbody><tr><th scope="row">1 (First)</th><td><code>~/.codex/AGENTS.override.md</code> or <code>~/.codex/AGENTS.md</code></td><td>Personal defaults across all repos (also via desktop Settings → Personalization)</td></tr><tr><th scope="row">2</th><td><code>&lt;repo-root&gt;/AGENTS.override.md</code> or <code>&lt;repo-root&gt;/AGENTS.md</code></td><td>Shared team build, test, and architecture rules</td></tr><tr><th scope="row">3 (Last)</th><td>Subfolders down to <code>&lt;cwd&gt;/AGENTS.md</code></td><td>Package rules—loaded last, so they win conflicts</td></tr></tbody></table></div><p>When both <code>AGENTS.override.md</code> and <code>AGENTS.md</code> sit in the same folder, Codex reads only <code>AGENTS.override.md</code>.</p>

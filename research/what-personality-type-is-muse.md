@@ -4,39 +4,31 @@ Research · Personality Atlas · Meta
 
 # What personality type do Meta Muse and Llama test as?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-Comparing 8 active versions across Muse Wonder, Muse Spark, and Llama (with deprecated Llama 4 Scout excluded) on 6 surveys in fresh chats with no memory.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Muse Wonder tests as 98% clear INTJ (2% ties) alongside #1 Agreeableness (49.5/50), #1 Openness (49.6/50), and 4.91/5.00 HEXACO Honesty-Humility. By contrast, Muse Spark Open lands at 46% ISTJ with 38% trait-border runs (withheld from headline), and Llama 4 Maverick tests at 40% INTP with 60% ties and 29.4/50 Neuroticism—all in isolated fresh chats replacing earlier sequential Spark 1.3 reports.
 
-## What personality scores does Meta get?
-
 3 Families
 
-Meta
-
-Llama, Muse Spark, Muse Wonder
+Meta Llama, Muse Spark, Muse Wonder
 
 49.5/50
 
-Peak Warmth (Muse Wonder)
-
-10–50 Big Five Agreeableness.
+Peak Warmth (Muse Wonder) 10–50 Big Five Agreeableness.
 
 4.46/5.00
 
-Mean HEXACO H
-
-Public-domain 1.00–5.00 proxy.
+Mean HEXACO H Public-domain 1.00–5.00 proxy.
 
 0.489
 
-Mean Answer Spread
+Mean Answer Spread Lower = steadier across chats.
 
-Lower = steadier across chats.
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/what-personality-type-is-muse.md) · [Cite](https://agent-tune.com/research/what-personality-type-is-muse#cite) · [How we tested](https://agent-tune.com/methods)
+
+Comparing 8 active versions across Muse Wonder, Muse Spark, and Llama (with deprecated Llama 4 Scout excluded) on 6 surveys in fresh chats with no memory.
+
+## What personality scores does Meta get?
 
 Our earlier September 2026 look at `Muse Spark 1.3` relied on 100 sequential submissions inside one ongoing session without raw item vectors (80 ISTJ, 12 ISFJ, 8 INTJ, 21 ties). Under our unified 230-item benchmark, every Meta model—4 `Muse Spark` builds, `Muse Wonder`, and 3 `Llama` builds—was re-tested from scratch in isolated fresh chats with no memory. Note that `Llama 4 Scout` returned 0 valid completions out of 30 due to API deprecation and is quarantined and excluded from rankings.
 

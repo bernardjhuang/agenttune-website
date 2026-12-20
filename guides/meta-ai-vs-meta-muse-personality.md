@@ -4,7 +4,7 @@ Guide · Meta AI & Meta Muse
 
 # Meta AI vs. Meta Muse: how to move a style preference
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Use a chat prompt to change how Meta AI answers in WhatsApp, Instagram, Messenger or on the web. To carry that preference into Meta Muse, copy the rule into Soul.md and test it with the same question.
 

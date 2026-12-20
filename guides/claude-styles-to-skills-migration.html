@@ -72,22 +72,19 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Guide · Claude Migration</p>
         <h1 class="h-hero h-research-hero">Claude Styles are moving to Skills: how to migrate.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> <span class="guide-readtime">~3 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Move everyday tone and brevity rules into Settings → Profile → Personal preferences. Move task-specific formats (memos, changelogs, newsletters) into Claude Skills or Project Instructions. In Claude Code, keep using ~/.claude/output-styles/ with /output-style.</div>
-      </section>
+      </section><!--action-end-->
 
-
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="opus-5-5" data-guide-target="claude-personal"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=opus-5-5&amp;target=claude-personal">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="why-styles-split">Where each old Claude Style belongs now.</h2>
         <p>The old Styles menu mixed two different jobs: always-on habits like <em>"skip filler"</em> and task formats like <em>"weekly changelog."</em> Splitting them stops you from flipping a dropdown between chats:</p><div class="guide-table-wrap" role="region" aria-label="Where each old Claude Style belongs now.: table 1" tabindex="0"><table><thead><tr><th scope="col">What you had in Styles</th><th scope="col">Where to move it</th><th scope="col">Why it works better</th></tr></thead><tbody><tr><th scope="row">Everyday tone, brevity &amp; pushback</th><td><strong>Settings → Profile → Personal preferences</strong></td><td>Runs automatically in every new chat</td></tr><tr><th scope="row">Repeatable document formats or brand voice</th><td><strong>Claude Skills</strong> (<code>SKILL.md</code>)</td><td>Loads only when the task needs that format</td></tr><tr><th scope="row">Client or repo rules</th><td><strong>Claude Project Instructions</strong></td><td>Scoped to one workspace with uploaded files</td></tr><tr><th scope="row">Terminal CLI style</th><td><strong>Claude Code</strong> <code>~/.claude/output-styles/</code></td><td>Keeps coding rules via <code>keep-coding-instructions: true</code></td></tr></tbody></table></div>
       </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="opus-5-5" data-guide-target="claude-personal"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=opus-5-5&amp;target=claude-personal">open the prompt generator →</a></p></aside>
       <div class="divider tight"></div>
 
       <section>

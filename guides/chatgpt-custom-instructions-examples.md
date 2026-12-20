@@ -4,7 +4,7 @@ Guide · ChatGPT
 
 # 20 ChatGPT custom instructions examples
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Choose one role and copy the reply rules. Add a sentence about your work and save both in Custom Instructions. If the rules belong to just one project, use its project instructions.
 

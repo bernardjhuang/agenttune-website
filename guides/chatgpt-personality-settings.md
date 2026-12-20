@@ -4,7 +4,7 @@ Guide · OpenAI ChatGPT
 
 # How to change ChatGPT’s personality
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
 

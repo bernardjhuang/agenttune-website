@@ -4,15 +4,9 @@ Personality Test Audit · 10,000 Sheets
 
 # Why AI personality scores collapse into one helpfulness factor
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** In human testing, the five Big Five traits are independent. Across 20 AI models (10,000 frozen test sheets), 63.58% of Big Five variation collapses onto one general helpfulness factor (Openness +0.47, Conscientiousness +0.51, Agreeableness +0.47, low Neuroticism -0.52), and the first two factors explain 85.74%. Different tests also fail cross-checks (DISC Dominance correlates +0.93 with Neuroticism; MBTI Thinking–Feeling correlates +0.25 with Agreeableness and +0.68 with Openness), showing why quizzes cannot replace hands-on behavior tests.
-
-## Nearly two-thirds of Big Five variation collapses onto one score
 
 63.6%
 
@@ -29,6 +23,12 @@ DISC Dominance vs. Neuroticism cross-test clash
 36.4% vs 13.4%
 
 Neutral "3" answers on physical-body vs. thinking items
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md) · [Cite](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#cite) · [How we tested](https://agent-tune.com/methods)
+
+In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
+
+## Nearly two-thirds of Big Five variation collapses onto one score
 
 In humans, Big Five traits reflect five separate systems. Across 20 AI models (2,000 fresh Big Five sheets inside our [10,000-sheet audit JSON](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) · [50-item CSV](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv)), four traits move together: Conscientiousness and Neuroticism correlate at r = -0.84, Openness and Conscientiousness at r = +0.82, and Agreeableness and Neuroticism at r = -0.75.
 

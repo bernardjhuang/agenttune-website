@@ -4,7 +4,7 @@ Guide & Builder · NotebookLM
 
 # NotebookLM custom instructions: steer Audio Overview hosts and source chat tone.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 **Quick answer:** Open Studio → Audio Overview → Customize and paste a 4-line prompt naming the format, priority angle, listener level, and banter limit. You can inspect and reuse the prompt from any saved episode in the Studio menu later.
 

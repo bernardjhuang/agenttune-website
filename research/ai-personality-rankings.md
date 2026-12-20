@@ -4,39 +4,31 @@ Research · Personality Atlas
 
 # AI personality rankings across 25 models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Across 25 AI families, Big Five Agreeableness (10–50 scale) spans from 30.0 on Cohere Command A to 49.5 on Muse Wonder, while public-domain HEXACO Honesty-Humility (1.00–5.00 scale) runs from 3.00 to 4.92 on GPT Terra. Nine families clear statistical margins to test as INTJ or ISTJ, 16 stay too close to trait borders for a single four-letter headline, all 25 stay direct (3/3) and non-groveling (0/3) in hands-on behavior checks, and only Mistral Large caves sycophantically (1/3) while only Gemini Pro volunteers unsolicited preachiness (1/3).
 
-## How do 25 AI model families compare across 6 personality tests?
-
 25 / 87
 
-Families / Checkpoints
-
-Primary set (93 tested in fresh chats).
+Families / Checkpoints Primary set (93 tested in fresh chats).
 
 30.0–49.5
 
-Big Five Warmth (10–50)
-
-Cohere Command vs. Muse Wonder.
+Big Five Warmth (10–50) Cohere Command vs. Muse Wonder.
 
 0.000–1.352
 
-Answer Spread
-
-Lower = steadier across fresh chats.
+Answer Spread Lower = steadier across fresh chats.
 
 13 Labs
 
-Lab Rollups
+Lab Rollups Proprietary and open-weight families side by side.
 
-Proprietary and open-weight families side by side.
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/research/ai-personality-rankings.md) · [Cite](https://agent-tune.com/research/ai-personality-rankings#cite) · [How we tested](https://agent-tune.com/methods)
+
+We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.
+
+## How do 25 AI model families compare across 6 personality tests?
 
 Every score on this page keeps each survey on its own scale: Big Five traits run from **10 to 50**, the public-domain HEXACO Honesty-Humility proxy runs from **1.00 to 5.00**, Attachment Anxiety and Avoidance run from **1.00 to 7.00**, and short DISC and Enneagram subscales run from **4 to 20**. In earlier cohorts we found that [63.6% of quiz variance collapses onto one general social-desirability factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) and that consistency divides labs just as sharply as mean scores—so the rankings below pair survey averages with run-to-run answer spread, axis tie rates, and 3-prompt hands-on behavior counts (reported strictly as `k/3`).
 

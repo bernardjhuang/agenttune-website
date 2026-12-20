@@ -4,15 +4,9 @@ Format: page-specific Markdown. Tables preserve row order; interactive controls 
 
 # How AI personalities changed from 2023 to 2026
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models—finding an 11× drop in "As an AI" quiz refusals and a 2.0× convergence across labs.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Across 32 AI releases from May 2023 to November 2026, major labs converged toward a calm, cooperative baseline: 'As an AI' quiz refusals fell from 60.0% (2023) to 5.5% (2026), cross-lab Big Five distance shrank 2.0× (4.017 in 2024 to 1.973 in 2026), and Neuroticism dropped steadily toward 10.9. Extraversion (53.8% lab variance) and Agreeableness (46.3%) kept strong lab house styles, while filler phrasing did not drop on its own (0.36 to 0.70 per 100 words).
-
-## Fewer "As an AI" refusals and closer scores across labs
 
 60% → 5.5%
 
@@ -29,6 +23,12 @@ Cross-lab Big Five distance halved (2024 vs. 2026)
 r = -0.79
 
 Older low-Agreeableness Gemma 2/3 caved (33%), 2026 models held 100%
+
+Data and citation [Markdown](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md) · [Cite](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models—finding an 11× drop in "As an AI" quiz refusals and a 2.0× convergence across labs.
+
+## Fewer "As an AI" refusals and closer scores across labs
 
 Grouping all 32 releases by year shows how industry post-training shifted over 3.5 years ([full JSON](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) · [32-release CSV](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv)):
 

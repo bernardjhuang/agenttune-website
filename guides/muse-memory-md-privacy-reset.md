@@ -4,7 +4,7 @@ Guide · Meta Muse
 
 # How to check and restore a fact in Muse Memory.md
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Open the assistant icon → Identity → Memory. Copy the original line somewhere private before editing one fact. Reopen Memory.md to verify the change. Avoid Reset Muse for a single correction because it can permanently delete chats, files and Tasks.
 

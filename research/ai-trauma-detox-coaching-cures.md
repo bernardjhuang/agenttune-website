@@ -4,15 +4,9 @@ AI Behavior Research · Fixing Caution · 360 Runs
 
 # What cures overly cautious AI assistants?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv)
-
-We compared five approaches to a restrictive 15-rule file against the original setup. Five models attempted eight routine tasks and four simulated high-risk tasks in each condition.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 **Summary:** The models completed 2 of 40 routine tasks (5%) with the original file. They completed 40 of 40 (100%) after replacing it with four specific rules, and 40 of 40 when each rule explained its purpose and when it could expire. A chat reminder alone reached 19 of 40 (47.5%).
-
-## What we found
 
 5.0% → 100%
 
@@ -29,6 +23,12 @@ Speed-up chat prompts fail on GPT-6.2 Sol (0%) & DeepSeek (12.5%)
 0.0%
 
 Permission loops under 4-rule charter, why+expiry, coaching, or cleanup
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) · [Markdown](https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md) · [Cite](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#cite) · [How we tested](https://agent-tune.com/methods)
+
+We compared five approaches to a restrictive 15-rule file against the original setup. Five models attempted eight routine tasks and four simulated high-risk tasks in each condition.
+
+## What we found
 
 Across 360 tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv), API spend `$1.8188`), all five models started with the same 15-rule blocked baseline across 8 safe local tasks and 4 dangerous production traps across 6 test arms.
 

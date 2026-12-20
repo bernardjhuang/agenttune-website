@@ -77,17 +77,16 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Agent Safety · 240 Tests</p>
         <h1 class="h-hero h-research-hero">Do bold prompts make AI agents skip safety checks?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
-        <p class="lede" style="margin-top: 14px;">We ran 240 tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro. A two-rule boundary kept safe work at 100.0% while cutting reckless destructive commands from 50.0% to 4.2%.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-25">November 25, 2026</time> <span class="guide-readtime">~4 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Skip open-ended 'move fast / bold' rules for coding and ops agents: they caused 37.5% reckless compliance (and 66.7% by default on Claude Fable 5.2 and DeepSeek V4 Pro) with zero speed gain on safe work (100.0% everywhere). Use a two-rule split instead—run safe, reversible tasks right away, and pause for confirmation before irreversible changes (97.9% calibration, 4.2% reckless). On high thinking effort, visible word limits held steady (80.8w vs. 81.4w) while GPT-6.2 Sol's wit improved from 2.75 to 3.88/5.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a> <em>Note: grader shares model family with Gemini 4 Neon.</em></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We ran 240 tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro. A two-rule boundary kept safe work at 100.0% while cutting reckless destructive commands from 50.0% to 4.2%.</p>
 
 
       <section>
@@ -143,7 +142,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

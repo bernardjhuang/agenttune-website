@@ -72,22 +72,19 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Guide · Perplexity Spaces</p>
         <h1 class="h-hero h-research-hero">Perplexity Spaces custom instructions: setup, citation rules &amp; 5 templates.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> · <span class="guide-readtime">~3 min read</span></p>
-        
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-03">December 3, 2026</time> <span class="guide-readtime">~3 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).</div>
-      </section>
+      </section><!--action-end-->
 
-
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="profile-vs-spaces">Global AI Profile vs. Perplexity Spaces instructions.</h2>
         <div class="guide-table-wrap" role="region" aria-label="Global AI Profile vs. Perplexity Spaces instructions.: table 1" tabindex="0"><table><thead><tr><th scope="col">Setting location</th><th scope="col">Where to find it</th><th scope="col">Scope &amp; limit</th><th scope="col">What works best here</th></tr></thead><tbody><tr><th scope="row">Global AI Profile</th><td><strong>Settings → AI Profile</strong></td><td>Account-wide across general searches</td><td>Role context, plain prose preference, citation density, and no filler intros</td></tr><tr><th scope="row">Space Custom Instructions</th><td><strong>Spaces → [Your Space] → Instructions</strong></td><td>Threads inside that Space (≤4,000 chars)</td><td>Source authority rules, date filters, and comparison table schemas</td></tr><tr><th scope="row">Space Files &amp; Web toggle</th><td>Space sidebar (Files &amp; Web toggles)</td><td>Retrieval mix inside that Space</td><td>Restricting answers to uploaded PDFs/notes or blending with live web search</td></tr></tbody></table></div><p>Because Perplexity synthesizes live search snippets, rules that tell it <em>how to handle conflicting or missing sources</em> improve answers far more than vague tone adjectives.</p>
       </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="any" data-guide-target="anywhere"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=anywhere">open the prompt generator →</a></p></aside>
       <div class="divider tight"></div>
 
       <section>

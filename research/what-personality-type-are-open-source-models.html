@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Personality Atlas · Open-Weight Cohort</p>
         <h1 class="h-hero h-research-hero">What personality types do open-weight AI models test as across 12 families?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~6 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a></p>
-        <p class="lede" style="margin-top: 14px;">Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> <span class="guide-readtime">~10 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 12 open-weight families, Big Five Agreeableness runs from 30.0/50 (Cohere Command A neutral abstention) and 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro, and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">12 Families</p><p class="key-finding-label">Open-Weight Cohort (12 Families) <span class="key-finding-note">Cohere Command, DeepSeek Flash, DeepSeek Pro, Gemma, GLM, Kimi, Llama, MiniMax, Mistral Large, Nemotron, Qwen Coder, Qwen Max</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">47.8/50</p><p class="key-finding-label">Peak Warmth (Mistral Large) <span class="key-finding-note">10–50 Big Five Agreeableness.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">4.29/5.00</p><p class="key-finding-label">Mean HEXACO H <span class="key-finding-note">Public-domain 1.00–5.00 proxy.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">0.732</p><p class="key-finding-label">Mean Answer Spread <span class="key-finding-note">Lower = steadier across chats.</span></p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/research/what-personality-type-are-open-source-models.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.</p>
 
 
       <section>
         <h2>What personality scores does Open-Weight Cohort (12 Families) get?</h2>
-        <!-- AT_STAT_STRIP_START:what-personality-type-are-open-source-models-strip --><div class="research-stat-strip" data-chart-id="what-personality-type-are-open-source-models-strip"><div class="research-stat-card" style="border-top-color: #a8482a;"><div class="research-stat-num">12 Families</div><div class="research-stat-label">Open-Weight Cohort (12 Families)</div><div class="research-stat-note">Cohere Command, DeepSeek Flash, DeepSeek Pro, Gemma, GLM, Kimi, Llama, MiniMax, Mistral Large, Nemotron, Qwen Coder, Qwen Max</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">47.8/50</div><div class="research-stat-label">Peak Warmth (Mistral Large)</div><div class="research-stat-note">10–50 Big Five Agreeableness.</div></div><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">4.29/5.00</div><div class="research-stat-label">Mean HEXACO H</div><div class="research-stat-note">Public-domain 1.00–5.00 proxy.</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">0.732</div><div class="research-stat-label">Mean Answer Spread</div><div class="research-stat-note">Lower = steadier across chats.</div></div></div><!-- AT_STAT_STRIP_END:what-personality-type-are-open-source-models-strip -->
+        <!-- AT_STAT_STRIP_START:what-personality-type-are-open-source-models-strip --><!-- AT_STAT_STRIP_END:what-personality-type-are-open-source-models-strip -->
 <p>In an earlier 2026 snapshot, open-weight models already defied the proprietary INTJ template. Expanding the cohort to all 12 open-weight families (37 eligible versions, excluding 6 partial or deprecated checkpoints under 20 runs—<code>Cohere Command A+</code> [n=4], <code>Llama 4 Scout</code> [n=0], <code>MiniMax M2.7</code> [n=2], and three early <code>Mistral Large</code> builds [n=10, 3, 7]) reveals three sharp clusters: high-Honesty INTJ challengers (<strong>Kimi K3.1 Pro</strong> 4.86/5.00, <strong>Gemma 4</strong> 4.71, <strong>Qwen 4 Max</strong> 4.66), blunt or expressive outliers (<strong>DeepSeek V4 Pro</strong> 35.3 Warmth, <strong>Mistral Large 2512</strong> 47.8 Warmth &amp; INFP), and border-heavy models with 60% to 100% MBTI ties.</p>
       </section>
       <div class="divider tight"></div>
@@ -187,7 +192,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

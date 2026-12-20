@@ -1,0 +1,4 @@
+/* Area stylesheet: quizzes.
+ * Loaded after styles.css on /tests/ hub and quiz pages (tools/enhance-pages.js areaSheets).
+ * Shared components (key findings, action row, try-this panel, section disclosure,
+ * footer) live at the end of styles.css; override them here only for this area. */

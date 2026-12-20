@@ -4,13 +4,13 @@ Model Personality Profile · NVIDIA
 
 # Nemotron personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the surveys, not a human diagnosis. Nemotron 3.5 Super VL tied on at least one MBTI axis in 76% of runs (38 of 50, including 20 completely neutral sheets), leaving only 18% clear INTJ and no dominant type.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/nemotron.md) · [Cite](https://agent-tune.com/models/nemotron#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
 
 ```yaml
 family: Nemotron

@@ -4,13 +4,13 @@ Model Personality Profile · Mistral
 
 # Mistral Large personality: test results and endpoint limits.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the surveys, not a human diagnosis. Mistral Large 2512 most often tested as INFP (50%, 15 of 30) alongside ISFP (30%, 9 of 30) and trait-border ties (17%, 5 of 30), so no single type leads clearly.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/mistral-large.md) · [Cite](https://agent-tune.com/models/mistral-large#cite) · [How we tested](https://agent-tune.com/methods)
+
+We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
 
 ```yaml
 family: Mistral Large

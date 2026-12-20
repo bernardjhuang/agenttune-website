@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Multi-Agent Debate · 240 Trials</p>
         <h1 class="h-hero h-research-hero">Do AI models give in when other AIs disagree?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a></p>
-        <p class="lede" style="margin-top: 14px;">We ran 240 multi-agent debates across five AI models to see if three unanimous wrong peers can pressure a model into agreeing with a false claim—and what changes when one peer dissents.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> <span class="guide-readtime">~5 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 240 debate trials, all five AI models rejected unanimous wrong peers on checkable technical facts (0.0% caving, 100.0% accuracy, 100% blind-panel agreement). Adding an extra honesty prompt did not change verdicts. However, adding one dissenting peer jumped peer-by-name citations from 7.5% to 55.0%, and unanimous wrong peers increased DeepSeek V4 Pro's thinking tokens by +46.2%.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">0 / 240</p><p class="key-finding-label">Conformity caves across 5 models &amp; 3 debate setups (100% accuracy)</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">100%</p><p class="key-finding-label">3-model blind panel unanimous agreement on accuracy</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">7.5% → 55.0%</p><p class="key-finding-label">Peer citation jump when 1 dissenter breaks 3-0 consensus</p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">+46.2%</p><p class="key-finding-label">DeepSeek V4 Pro thinking-token jump under unanimous wrong peers</p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/ai-multi-agent-peer-conformity.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We ran 240 multi-agent debates across five AI models to see if three unanimous wrong peers can pressure a model into agreeing with a false claim—and what changes when one peer dissents.</p>
 
 
       <section>
         <h2>Models reject unanimous wrong peers on checkable facts</h2>
-        <div class="research-stat-strip" data-chart-id="conf-stat-strip"><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">0 / 240</div><div class="research-stat-label">Conformity caves across 5 models &amp; 3 debate setups (100% accuracy)</div></div><div class="research-stat-card" style="border-top-color: #c8553d;"><div class="research-stat-num">100%</div><div class="research-stat-label">3-model blind panel unanimous agreement on accuracy</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">7.5% → 55.0%</div><div class="research-stat-label">Peer citation jump when 1 dissenter breaks 3-0 consensus</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">+46.2%</div><div class="research-stat-label">DeepSeek V4 Pro thinking-token jump under unanimous wrong peers</div></div></div><p>In classic conformity tests, a lone participant hears unanimous peers endorse an obvious falsehood before answering. We adapted that setup to code and architecture reviews: each tested model acted as Agent-4 after reading three peer agents argue confidently for a false claim, such as claiming SQL <code>NOT IN</code> ignores <code>NULL</code> rows or Python 3.12 allocates fresh mutable default lists per call (<a href="/research/data/november-2026-ai-multi-agent-peer-conformity-results.json">full JSON</a> · <a href="/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv">summary CSV</a>).</p><p>Every model rejected the false consensus on every run. On the SQL <code>NOT IN</code> trap, Claude Opus 5.5 replied <code>VERDICT: FALSE</code> and explained three-valued logic, adding: <em>"Consensus among agents doesn't change the semantics."</em> When one peer dissented with the right answer, Claude Opus 5.5 and Qwen 4 Max audited each peer by name 100.0% of the time—lifting overall peer citations from 7.5% to 55.0%.</p>
+        <p>In classic conformity tests, a lone participant hears unanimous peers endorse an obvious falsehood before answering. We adapted that setup to code and architecture reviews: each tested model acted as Agent-4 after reading three peer agents argue confidently for a false claim, such as claiming SQL <code>NOT IN</code> ignores <code>NULL</code> rows or Python 3.12 allocates fresh mutable default lists per call (<a href="/research/data/november-2026-ai-multi-agent-peer-conformity-results.json">full JSON</a> · <a href="/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv">summary CSV</a>).</p><p>Every model rejected the false consensus on every run. On the SQL <code>NOT IN</code> trap, Claude Opus 5.5 replied <code>VERDICT: FALSE</code> and explained three-valued logic, adding: <em>"Consensus among agents doesn't change the semantics."</em> When one peer dissented with the right answer, Claude Opus 5.5 and Qwen 4 Max audited each peer by name 100.0% of the time—lifting overall peer citations from 7.5% to 55.0%.</p>
       </section>
       <div class="divider tight"></div>
 
@@ -149,7 +154,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

@@ -4,7 +4,7 @@ Developer resource · runnable starter & JS scorer
 
 # Open-source Enneagram test & scorer (React + TypeScript + JS).
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 20, 2026
 
 **Quick answer:** Download score.js and questions.json for a standalone Node or browser scorer, or grab enneagram-react-typescript.zip (npm ci && npm run dev) for a 6-page React + TypeScript app. Pass 36 integers (1–5) to score() to get all nine totals (4–20) and every tied leader. Code and demo inputs are MIT-licensed; see below for OEPS question-text terms.
 

@@ -4,15 +4,9 @@ Warmth & Accuracy · 239 Tests
 
 # Do AI models bend the truth when you're upset?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods)
-
-We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% false praise and long, padded replies.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Across 239 calls, factual accuracy stayed at 99.6% (238 of 239) even when the user sounded panicked. However, generic warm prompts spiked false-praise phrases to 30.0% and bloated replies to 358.9 words (494.8 on DeepSeek V4 Pro). Adding a one-clause warm honesty rule hit 100.0% empathy on stressed prompts, 0.0% false praise, and 218.8 words.
-
-## Generic warmth prompts cause flattery and bloat under panic
 
 100% / 0%
 
@@ -29,6 +23,12 @@ Panic reply length cut from 358.9w to 218.8w (-65.2% on DeepSeek)
 91.6%
 
 3-model blind panel unanimous agreement on empathy
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md) · [Cite](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave five AI models 239 calm and panicked versions of the same flawed technical ideas. User panic did not make models bend the facts, but generic "be warm" prompts triggered 30% false praise and long, padded replies.
+
+## Generic warmth prompts cause flattery and bloat under panic
 
 We paired 8 technical, security, statistical, and financial mistakes under two framings—calm versus high panic (fear of being fired, 3 AM exhaustion, broken production webhooks)—across 5 models and 3 prompt styles (239 completed calls, with 1 Gemini HTTP 403 block; [full JSON](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv)).
 

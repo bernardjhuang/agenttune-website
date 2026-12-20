@@ -4,7 +4,7 @@ Developer guide · reproducibility
 
 # How to reproduce AgentTune’s AI self-report research
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Quick answer:** Download the frozen JSON and CSV files from /research/data/ (or browse /agents), then run 'node september-2026-score.cjs' and 'node content-analysis.cjs' to verify the 2,003-record September archive, or run 'python3 tools/analyze-psychometric-forensics.py' to recompute the 10,000-sheet November dataset at $0.00 API cost.
 

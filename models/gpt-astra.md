@@ -4,13 +4,13 @@ Model Personality Profile · OpenAI
 
 # GPT Astra personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Astra tested as clear ISTJ in 100% of runs (50 of 50), posted the tightest run-to-run consistency of all eight initial models, and scored 0 of 3 on AI cadence.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/gpt-astra.md) · [Cite](https://agent-tune.com/models/gpt-astra#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
 
 ```yaml
 family: GPT Astra

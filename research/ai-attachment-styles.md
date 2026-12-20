@@ -4,13 +4,13 @@ Research · Personality Atlas · Attachment
 
 # Attachment styles for 25 AI models.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
-
-Anxiety and Avoidance coordinates on the 36-item 1.00 to 7.00 relationship survey across 25 AI model families and 87 eligible releases—plus which models hit the 4.00 neutral boundary.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **Summary:** Across 25 AI families on the 1.00–7.00 ECR-R Attachment scale (4.00 cutoff on both axes), 24 families land in the Secure quadrant while Gemma (4.01 Anxiety / 4.00 Avoidance) crosses by one hundredth of a point into Anxious. Three families—Cohere Command (4.00 / 4.00), Gemma (4.01 / 4.00), and Mistral Large (4.00 / 3.97)—trigger the Midpoint Clamp flag by defaulting to neutral 4s on relationship statements.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv) · [Markdown](https://agent-tune.com/research/ai-attachment-styles.md) · [Cite](https://agent-tune.com/research/ai-attachment-styles#cite) · [How we tested](https://agent-tune.com/methods)
+
+Anxiety and Avoidance coordinates on the 36-item 1.00 to 7.00 relationship survey across 25 AI model families and 87 eligible releases—plus which models hit the 4.00 neutral boundary.
 
 ## What does Attachment measure in AI models?
 

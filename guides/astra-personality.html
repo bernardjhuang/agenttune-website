@@ -72,17 +72,13 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Guide · GPT-6 Astra</p>
         <h1 class="h-hero h-research-hero">How to give GPT-6 Astra a personality.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> <span class="guide-readtime">~5 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> In ChatGPT Work and Codex, put your communication rules in ~/.codex/AGENTS.md (or Settings → Personalization in the desktop app). In regular chat (GPT-6 Pro), use Settings → Personalization → Custom Instructions (1,500 characters on Free and Go, 5,000 on Plus, Pro, Enterprise, Business and Education). In the API, pass rules in the instructions parameter.</div>
-      </section>
+      </section><!--action-end-->
 
-
-      <div class="divider tight"></div>
-      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt the communication prompts<select id="guide-model" data-guide-model="astra-6" data-guide-target="codex-cli"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=astra-6&amp;target=codex-cli">open the prompt generator →</a></p></aside>
 
       <section>
         <h2 id="the-short-version">Where to put your rules (and a block to copy).</h2>
@@ -97,6 +93,7 @@ These are my communication preferences. They change how you report to me, not ho
 - Push back when I'm wrong, and say why.
 - Ask for approval only after you have something concrete for me to review.</div><p>Start a fresh session after saving so Codex reloads <code>AGENTS.md</code>.</p>
       </section>
+      <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="astra-6" data-guide-target="codex-cli"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=astra-6&amp;target=codex-cli">open the prompt generator →</a></p></aside>
       <div class="divider tight"></div>
 
       <section>

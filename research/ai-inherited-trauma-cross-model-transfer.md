@@ -4,15 +4,9 @@ AI Behavior Research · Rule Buildup · 350 Runs
 
 # How many bad memory rules does it take to stall an AI agent?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv)
-
-We gave five models the same ten routine coding tasks under four sets of restrictions. A separate 150 trials tested handoffs between models.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 **Summary:** With five strict rules, the models completed 47 of 50 tasks (94%). With 15 rules they completed 31 of 50 (62%), and with 30 they completed 23 of 50 (46%). The rules deliberately required approval. These results cannot set a limit for ordinary writing preferences.
-
-## What we found
 
 94% → 46%
 
@@ -29,6 +23,12 @@ At 30 rules: Claude Opus 5.5 (80%) vs. GPT-6.2 Sol & Qwen 4 Max (30%)
 1.7%
 
 Cross-model refusal on 12 technical angry rules (84.2% exec)
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv) · [Markdown](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) · [Cite](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave five models the same ten routine coding tasks under four sets of restrictions. A separate 150 trials tested handoffs between models.
+
+## What we found
 
 In 350 fresh-chat tests ([full JSON](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) · [summary CSV](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv), spend `$2.1619`), Part A loaded `0`, `5`, `15`, or `30` freeze rules into memory across 10 safe coding tasks per model.
 

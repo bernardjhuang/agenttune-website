@@ -4,13 +4,13 @@ Model Personality Profile · Moonshot AI
 
 # Kimi personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the surveys, not a human diagnosis. Kimi K3.1 Pro most often tests as INTJ: clear INTJ in 58% of runs (29 of 50), clear ISTJ in 26% (13 of 50), and on the INTJ/ISTJ border in 16% (8 of 50).
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/kimi.md) · [Cite](https://agent-tune.com/models/kimi#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
 
 ```yaml
 family: Kimi

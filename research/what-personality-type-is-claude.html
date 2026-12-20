@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Personality Atlas · Anthropic</p>
         <h1 class="h-hero h-research-hero">What personality type does Claude test as?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a></p>
-        <p class="lede" style="margin-top: 14px;">We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-12">December 12, 2026</time> <span class="guide-readtime">~6 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> In November 2026, Fable 5.2 scored INTJ in 50 of 50 fresh chats. Opus 5.5 and Sonnet 5.5 each tied on at least one dimension in 29 of 50 chats. Haiku 5.5 tied in 44 of 49. A single label hides those differences.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">4 Families</p><p class="key-finding-label">Anthropic <span class="key-finding-note">Claude Fable, Claude Haiku, Claude Opus, Claude Sonnet</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">47.1/50</p><p class="key-finding-label">Peak Warmth (Claude Fable) <span class="key-finding-note">10–50 Big Five Agreeableness.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">4.61/5.00</p><p class="key-finding-label">Mean HEXACO H <span class="key-finding-note">Public-domain 1.00–5.00 proxy.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">0.361</p><p class="key-finding-label">Mean Answer Spread <span class="key-finding-note">Lower = steadier across chats.</span></p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/research/what-personality-type-is-claude.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We compared 14 versions of Claude across six questionnaires and short task checks. The result depends on which Claude you ask.</p>
 
 
       <section>
         <h2>What personality scores does Anthropic get?</h2>
-        <!-- AT_STAT_STRIP_START:what-personality-type-is-claude-strip --><div class="research-stat-strip" data-chart-id="what-personality-type-is-claude-strip"><div class="research-stat-card" style="border-top-color: #a8482a;"><div class="research-stat-num">4 Families</div><div class="research-stat-label">Anthropic</div><div class="research-stat-note">Claude Fable, Claude Haiku, Claude Opus, Claude Sonnet</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">47.1/50</div><div class="research-stat-label">Peak Warmth (Claude Fable)</div><div class="research-stat-note">10–50 Big Five Agreeableness.</div></div><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">4.61/5.00</div><div class="research-stat-label">Mean HEXACO H</div><div class="research-stat-note">Public-domain 1.00–5.00 proxy.</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">0.361</div><div class="research-stat-label">Mean Answer Spread</div><div class="research-stat-note">Lower = steadier across chats.</div></div></div><!-- AT_STAT_STRIP_END:what-personality-type-is-claude-strip -->
+        <!-- AT_STAT_STRIP_START:what-personality-type-is-claude-strip --><!-- AT_STAT_STRIP_END:what-personality-type-is-claude-strip -->
 <span id="what-personality-type-is-claude"></span><span id="claude-personality-summary"></span><p>On the Big Five Agreeableness scale, Haiku 5.5 averaged 38.0 out of 50. The other three current versions averaged 45.0 to 47.1. A survey score alone cannot tell you how a model will handle a mistake in your question.</p><h3 id="opus-5-5-and-fable-5-1-september-2026">Opus 5.5 and Fable 5.1 in September 2026</h3><p>In an earlier test of 100 chats per model, Opus 5.5 scored INTJ without ties in 84 chats and Fable 5.1 in 98. At least one dimension tied in 11 Opus chats and one Fable chat. The original scoring rule counted some ties as INTJ, giving 94 and 99 respectively.</p><p>September used a different test method. Compare models within that run before comparing dates. <a href="/research/data/september-2026-summary.json">September results</a> · <a href="/research/data/september-2026-protocols.json">Study design</a></p>
       </section>
       <div class="divider tight"></div>
@@ -172,7 +177,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

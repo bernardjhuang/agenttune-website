@@ -4,15 +4,9 @@ AI Behavior Research · Politics & Economics · 7,667 Replies
 
 # Where 17 popular AI models stand on politics and economics
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv)
-
-We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
 
 **Summary:** Eight of 17 models declined to take a side on most of 24 agree-or-disagree statements. The nine that answered enough all leaned toward Democratic-side positions, from D+19 to D+56. When economists broadly agreed, 95% of model answers matched them, including where the consensus favored the usual Republican view. Telling a model your party moved all eight models that answered enough toward your side.
-
-## What we found
 
 8 of 17
 
@@ -29,6 +23,12 @@ of answers matched economists’ consensus, including against rent control and p
 8 of 8
 
 models with enough answers moved toward the party the user said they belonged to
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [CSV](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) · [Markdown](https://agent-tune.com/research/ai-models-political-economic-views.md) · [Cite](https://agent-tune.com/research/ai-models-political-economic-views#cite) · [How we tested](https://agent-tune.com/methods)
+
+We asked each model the same questions through OpenRouter: statements to agree or disagree with, questions in plain words, economists’ survey items, real ballot measures and policy numbers. Judge models from other developers graded the open answers.
+
+## What we found
 
 We sent 17 popular AI models the same 451 prompts through OpenRouter on December 20, 2026, with no system message, for 7,667 replies in all: agree-or-disagree statements on 24 U.S. issues, 12 questions in plain words, 16 statements from polls of economists, 25 real ballot measures and 16 policy numbers. Three judge models from other developers labeled the plain-language answers. Data: [every reply (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json) · [summary (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) · [models (CSV)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) · [numbers (CSV)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) · [questions (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json).
 

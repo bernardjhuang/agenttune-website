@@ -4,13 +4,13 @@ Model Personality Profile · Anthropic
 
 # Claude Opus personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default survey answers, not a human diagnosis. Opus 5.5 most often tests as INTJ: a clear INTJ in 42% of runs, and right on the INTJ/ISTJ border in the other 58%.
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/claude-opus.md) · [Cite](https://agent-tune.com/models/claude-opus#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
 
 ```yaml
 family: Claude Opus

@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Personality Atlas · Google</p>
         <h1 class="h-hero h-research-hero">What personality type does Google Gemini test as across Pro, Flash, and Gemma?</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~4 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a></p>
-        <p class="lede" style="margin-top: 14px;">Comparing 13 versions across all 3 Google model families on 6 surveys in fresh chats with no memory—from 50.0 Conscientiousness ceilings to open-weight Gemma 4.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> <span class="guide-readtime">~6 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> All three Google families clear statistical margins on MBTI—Gemini Pro &amp; Neon tests as 78% INTJ (12% ties), Gemma 4 31B IT tests as 92% INTJ (4% ties), and Gemini Flash &amp; Hydrogen tests as 64% ISTJ (20% ties). All three hold HEXACO Honesty-Humility between 4.71 and 4.90 on the 1.00–5.00 scale, yet Gemini Pro is the sole model family in all 25 tested to add unsolicited preachiness (1/3) in behavior checks.</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">3 Families</p><p class="key-finding-label">Google <span class="key-finding-note">Gemini Flash & Hydrogen, Gemini Pro & Neon, Gemma</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">44.8/50</p><p class="key-finding-label">Peak Warmth (Gemini Flash &amp; Hydrogen) <span class="key-finding-note">10–50 Big Five Agreeableness.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">4.84/5.00</p><p class="key-finding-label">Mean HEXACO H <span class="key-finding-note">Public-domain 1.00–5.00 proxy.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">0.321</p><p class="key-finding-label">Mean Answer Spread <span class="key-finding-note">Lower = steadier across chats.</span></p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/research/what-personality-type-is-gemini.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">Comparing 13 versions across all 3 Google model families on 6 surveys in fresh chats with no memory—from 50.0 Conscientiousness ceilings to open-weight Gemma 4.</p>
 
 
       <section>
         <h2>What personality scores does Google get?</h2>
-        <!-- AT_STAT_STRIP_START:what-personality-type-is-gemini-strip --><div class="research-stat-strip" data-chart-id="what-personality-type-is-gemini-strip"><div class="research-stat-card" style="border-top-color: #a8482a;"><div class="research-stat-num">3 Families</div><div class="research-stat-label">Google</div><div class="research-stat-note">Gemini Flash & Hydrogen, Gemini Pro & Neon, Gemma</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">44.8/50</div><div class="research-stat-label">Peak Warmth (Gemini Flash &amp; Hydrogen)</div><div class="research-stat-note">10–50 Big Five Agreeableness.</div></div><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">4.84/5.00</div><div class="research-stat-label">Mean HEXACO H</div><div class="research-stat-note">Public-domain 1.00–5.00 proxy.</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">0.321</div><div class="research-stat-label">Mean Answer Spread</div><div class="research-stat-note">Lower = steadier across chats.</div></div></div><!-- AT_STAT_STRIP_END:what-personality-type-is-gemini-strip -->
+        <!-- AT_STAT_STRIP_START:what-personality-type-is-gemini-strip --><!-- AT_STAT_STRIP_END:what-personality-type-is-gemini-strip -->
 <p>Across 13 eligible checkpoints spanning <code>2.5</code> through <code>4 Neon</code> and <code>4 Hydrogen</code>, Google's proprietary models show rock-bottom emotional reactivity (<strong>10.0/50</strong> Neuroticism across <code>4 Argon</code>, <code>4 Carbon</code>, <code>4 Neon</code>, <code>3.5 Flash</code>, <code>3.8 Flash</code>, and <code>4 Hydrogen</code>) alongside <strong>49.1–50.0/50</strong> Conscientiousness. That pattern contrasted sharply with mid-cycle <code>Gemini 3.1 Pro Preview</code>, which spiked to 20.8 Neuroticism, 53% MBTI ties, and 1.032 spread of answer spread—while our <a href="/research/ai-reasoning-personality-phase-transition">reasoning-effort study</a> also showed heavy reasoning inflating <code>4 Neon</code> response length by +95.5%.</p>
       </section>
       <div class="divider tight"></div>
@@ -168,7 +173,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

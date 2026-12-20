@@ -60,3 +60,8 @@
   .nav .nav-search-btn :is(span,kbd) {display:none}
   .page > .nav {gap:16px}
 }
+/* Quiet machine-access link (desktop); it joins the menu list on small screens. */
+.nav .nav-links > .nav-agents {font-size:13.5px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.nav .nav-links > .nav-agents:hover {color:var(--accent)}
+@media(min-width:961px) and (max-width:1199px){.nav .nav-links > .nav-agents{display:none}}
+@media(max-width:960px){.nav .nav-links > .nav-agents{display:flex;min-height:47px;font-size:16px;color:inherit}}

@@ -4,7 +4,7 @@ Reference · Coding Agent Rules
 
 # CLAUDE.md vs. AGENTS.md vs. Cursor .mdc, Copilot, Windsurf & Cline.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
 
 **Quick answer:** Put shared repository rules in AGENTS.md (Codex CLI caps combined AGENTS.md files at 32 KiB; Cursor, Cline, and Copilot read it too). Add tool-specific files only when needed: CLAUDE.md for Claude Code, .cursor/rules/*.mdc for Cursor, .github/copilot-instructions.md for Copilot, GEMINI.md for Gemini CLI, .windsurf/rules/*.md for Windsurf, and .clinerules/ for Cline.
 

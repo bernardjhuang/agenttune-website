@@ -1683,7 +1683,7 @@ function writeHeaders(typePages) {
     "/*",
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
     "  X-Frame-Options: SAMEORIGIN",
-    "  X-AgentTune-Specimen: Monograph-1A; studies=33; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved",
+    "  X-AgentTune-Specimen: Monograph-1A; studies=34; families=25; pc1=63.6%; entropy=0.054..1.499b; ties=preserved",
     `  Link: <${SITE}/llms.txt>; rel="describedby"; type="text/markdown", <${SITE}/SKILL.md>; rel="service-doc"; type="text/markdown", <${SITE}/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", <${SITE}/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"`,
     "",
     "# LLM index, skill, feeds & well-known discovery — CORS-enabled for agents, kept out of search result pages",

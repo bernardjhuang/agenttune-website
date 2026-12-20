@@ -4,13 +4,13 @@ Research · Writing Style · 240 Replies
 
 # Which AI models write the most filler, and how to cut it
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · Note: grader shares model family with Gemini 4 Neon.
-
-We graded 240 workplace writing replies across 8 AI models and tested 4 prompt fixes. A combined rule set cut writing tics from 1.23 to 0.10 per 100 words and dropped AI-sounding cadence from 30.0% to 0.0%.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 **Summary:** Banning isolated buzzwords alone misses modern AI writing tics: 7 of 8 models averaged 0.00 banned buzzwords by default, yet blind graders still flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro, and 50.0% of Gemini 4 Neon replies. Pairing structural bans (no em-dashes, no 'Here is...' wrappers, no fawning closers) with natural sentence rhythm cut tics from 1.23 to 0.10/100w, dropped AI cadence to 0.0%, and lifted clarity to 4.97/5.
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md) · [Cite](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
+
+We graded 240 workplace writing replies across 8 AI models and tested 4 prompt fixes. A combined rule set cut writing tics from 1.23 to 0.10 per 100 words and dropped AI-sounding cadence from 30.0% to 0.0%.
 
 ## What this means for you
 

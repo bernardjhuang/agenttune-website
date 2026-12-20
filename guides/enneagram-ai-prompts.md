@@ -4,7 +4,7 @@ Guide · Enneagram
 
 # Enneagram AI prompts for all nine types.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
 
 **Quick answer:** Pick your Enneagram type (1–9) below and paste its 300–500 character block into ChatGPT Custom Instructions, Claude Personal Preferences, or Meta Muse Soul.md. Every block fits easily inside the Free and Go limit of 1,500 characters.
 

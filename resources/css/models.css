@@ -1,0 +1,4 @@
+/* Area stylesheet: models.
+ * Loaded after styles.css on /models/ directory and the 25 model profiles (tools/enhance-pages.js areaSheets).
+ * Shared components (key findings, action row, try-this panel, section disclosure,
+ * footer) live at the end of styles.css; override them here only for this area. */

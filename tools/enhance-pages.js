@@ -58,6 +58,19 @@ function ensureDateModified(html,file){
   }
   return html;
 }
+// One stylesheet per page area, loaded last so an area can refine shared components
+// without editing styles.css. See docs/page-experience-plan-2026-12.md.
+function areaSheet(html,file){
+  if(html.includes('data-lab="'))return 'tools';
+  if(file==='research.html'||file.startsWith('research/'))return 'research';
+  if(file.startsWith('models/'))return 'models';
+  if(file.startsWith('guides/'))return 'guides';
+  if(file.startsWith('tests/'))return 'quizzes';
+  if(file.startsWith('tools/'))return 'tools';
+  if(/^(library|subagents|output-styles)\//.test(file))return 'library';
+  if(/^(index|about|methods|agents|privacy|terms|404)\.html$/.test(file)||file.startsWith('about/'))return 'home';
+  return '';
+}
 function enhance(html,file){
   html=ensureDateModified(html,file);
   if (['index.html','guides/index.html','research.html','models/index.html','tests/index.html'].includes(file) && !html.includes('href="/resources/tools/discovery.css"')) {
@@ -171,7 +184,11 @@ function enhance(html,file){
     return '<a'+attrs+' rel="nofollow">';
   });
   if(!html.includes('src="/site-ui.js"')) html=html.replace('</body>','<script defer src="/site-ui.js"></script>\n</body>');
-  return require('./lab-links')(html,file);
+  html=require('./lab-links')(html,file);
+  html=require('./navigation').applyFooter(html);
+  const area=areaSheet(html,file);
+  if(area&&html.includes('</head>')&&!html.includes(`href="/resources/css/${area}.css"`)) html=html.replace('</head>',`<link rel="stylesheet" href="/resources/css/${area}.css">\n</head>`);
+  return html;
 }
 function markdown(html,url){
  let text=/<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1]||'';
@@ -295,4 +312,4 @@ function markdown(html,url){
  }
  return `Source: ${url}\nFormat: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.${agentNote}\n${text}${yamlSuffix}\n`;
 }
-module.exports={enhance,markdown,plain,decodeEntities};
+module.exports={enhance,markdown,plain,decodeEntities,areaSheet};

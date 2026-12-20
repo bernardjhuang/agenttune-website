@@ -4,13 +4,13 @@ Model Personality Profile · MiniMax
 
 # MiniMax personality: test results and how they've changed.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
-
-We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
 
 **In short:** These are the model's default answers to the surveys, not a human diagnosis. MiniMax M3.1 Flash tied on at least one MBTI axis in 80% of runs (40 of 50), leaving no dominant four-letter type, while testing clearly Steady on DISC work style (80%).
+
+Data and citation [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [Markdown](https://agent-tune.com/models/minimax.md) · [Cite](https://agent-tune.com/models/minimax#cite) · [How we tested](https://agent-tune.com/methods)
+
+We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
 
 ```yaml
 family: MiniMax

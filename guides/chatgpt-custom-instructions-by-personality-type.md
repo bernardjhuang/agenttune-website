@@ -4,7 +4,7 @@ Guide · ChatGPT
 
 # ChatGPT custom instructions for all 16 MBTI types
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026 ·
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
 **Quick answer:** Choose a type or a reply style you like. Keep only the lines that fit you, save them in Custom Instructions and try a familiar question in a fresh chat.
 

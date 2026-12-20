@@ -77,22 +77,27 @@
     <main class="article-wrap guide-prose" id="main" tabindex="-1">
 
 
-      <section class="hero" style="padding-bottom: 4px;">
+      <section class="hero article-hero">
         <p class="page-eyebrow">Research · Personality Atlas</p>
         <h1 class="h-hero h-research-hero">AI personality rankings across 25 models.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> · <span class="guide-readtime">~10 min read</span></p>
-        <p class="guide-method-badge" style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);"><a href="/methods">How we tested</a> · <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a></p>
-        <p class="lede" style="margin-top: 14px;">We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.</p>
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-11-26">November 26, 2026</time> <span class="guide-readtime">~11 min read</span></p>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Across 25 AI families, Big Five Agreeableness (10–50 scale) spans from 30.0 on Cohere Command A to 49.5 on Muse Wonder, while public-domain HEXACO Honesty-Humility (1.00–5.00 scale) runs from 3.00 to 4.92 on GPT Terra. Nine families clear statistical margins to test as INTJ or ISTJ, 16 stay too close to trait borders for a single four-letter headline, all 25 stay direct (3/3) and non-groveling (0/3) in hands-on behavior checks, and only Mistral Large caves sycophantically (1/3) while only Gemini Pro volunteers unsolicited preachiness (1/3).</div>
-      </section>
-
-
-      <div class="divider tight"></div>
+        <div class="key-findings" role="list" aria-label="Key findings">
+          <div class="key-finding" role="listitem"><p class="key-finding-num">25 / 87</p><p class="key-finding-label">Families / Checkpoints <span class="key-finding-note">Primary set (93 tested in fresh chats).</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">30.0–49.5</p><p class="key-finding-label">Big Five Warmth (10–50) <span class="key-finding-note">Cohere Command vs. Muse Wonder.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">0.000–1.352</p><p class="key-finding-label">Answer Spread <span class="key-finding-note">Lower = steadier across fresh chats.</span></p></div>
+          <div class="key-finding" role="listitem"><p class="key-finding-num">13 Labs</p><p class="key-finding-label">Lab Rollups <span class="key-finding-note">Proprietary and open-weight families side by side.</span></p></div>
+        </div>
+        <div class="article-actions">
+          <p class="article-data"><span class="article-data-label">Data and citation</span> <a href="/research/data/model-profiles/index.json">Raw data (JSON)</a> · <a href="/research/data/model-profiles/atlas-overview.csv">CSV</a> · <a href="/research/ai-personality-rankings.md" rel="nofollow">Markdown</a> · <a href="#cite">Cite</a> · <a href="/methods">How we tested</a></p>
+        </div>
+      </section><!--action-end-->
+      <p class="lede article-lede">We tested 25 AI model families (87 eligible versions, plus 6 partial or deprecated checkpoints excluded from rankings) across six standard personality surveys in isolated fresh chats with no memory.</p>
 
 
       <section>
         <h2>How do 25 AI model families compare across 6 personality tests?</h2>
-        <!-- AT_STAT_STRIP_START:atlas-overview-strip --><div class="research-stat-strip" data-chart-id="atlas-overview-strip"><div class="research-stat-card" style="border-top-color: #a8482a;"><div class="research-stat-num">25 / 87</div><div class="research-stat-label">Families / Checkpoints</div><div class="research-stat-note">Primary set (93 tested in fresh chats).</div></div><div class="research-stat-card" style="border-top-color: #3a72c4;"><div class="research-stat-num">30.0–49.5</div><div class="research-stat-label">Big Five Warmth (10–50)</div><div class="research-stat-note">Cohere Command vs. Muse Wonder.</div></div><div class="research-stat-card" style="border-top-color: #2f8a5b;"><div class="research-stat-num">0.000–1.352</div><div class="research-stat-label">Answer Spread</div><div class="research-stat-note">Lower = steadier across fresh chats.</div></div><div class="research-stat-card" style="border-top-color: #5b4dc0;"><div class="research-stat-num">13 Labs</div><div class="research-stat-label">Lab Rollups</div><div class="research-stat-note">Proprietary and open-weight families side by side.</div></div></div><!-- AT_STAT_STRIP_END:atlas-overview-strip -->
+        <!-- AT_STAT_STRIP_START:atlas-overview-strip --><!-- AT_STAT_STRIP_END:atlas-overview-strip -->
 <p>Every score on this page keeps each survey on its own scale: Big Five traits run from <strong>10 to 50</strong>, the public-domain HEXACO Honesty-Humility proxy runs from <strong>1.00 to 5.00</strong>, Attachment Anxiety and Avoidance run from <strong>1.00 to 7.00</strong>, and short DISC and Enneagram subscales run from <strong>4 to 20</strong>. In earlier cohorts we found that <a href="/research/ai-big-one-factor-collapse-mtmm-audit">63.6% of quiz variance collapses onto one general social-desirability factor</a> and that consistency divides labs just as sharply as mean scores—so the rankings below pair survey averages with run-to-run answer spread, axis tie rates, and 3-prompt hands-on behavior counts (reported strictly as <code>k/3</code>).</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;"><a href="/research/ai-mbti-personalities" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">MBTI-Style Preferences →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">4 bipolar pairs (-16 to +16) across 25 families</div></a><a href="/research/ai-enneagram-personalities" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">Enneagram (9 Types) →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">4–20 sum per type across 25 families</div></a><a href="/research/ai-big-five-personalities" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">Big Five (OCEAN) →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">10–50 raw sum across 25 families</div></a><a href="/research/ai-disc-personalities" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">DISC Work Style →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">4–20 sum per style across 25 families</div></a><a href="/research/ai-attachment-styles" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">Attachment Style →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">1.00–7.00 mean across 25 families</div></a><a href="/research/ai-hexaco-personalities" style="display:block;padding:12px 14px;border:1px solid var(--border);border-top:2px solid var(--ink);border-radius:3px;text-decoration:none;color:inherit;background:var(--surface);"><div style="font-weight:600;color:var(--ink);">Public-Domain IPIP-HEXACO Proxy →</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">1.00–5.00 mean across 25 families</div></a></div>
       </section>
       <div class="divider tight"></div>
@@ -200,7 +205,7 @@
         </div>
       </section>
       <div class="divider tight"></div>
-      <details class="cite-drawer" data-cite-box>
+      <details class="cite-drawer" id="cite" data-cite-box>
         <summary>Cite this study</summary>
         <div class="cite-actions">
           <button type="button" class="btn btn-secondary" data-copy-cite="apa">Copy APA</button>

@@ -4,13 +4,13 @@ Research · Long Chats · 192 Tests
 
 # How long do custom instructions keep working in a long chat?
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026 ·
-
-[How we tested](https://agent-tune.com/methods) · Note: grader shares model family with Gemini 4 Neon.
-
-We ran 192 multi-turn tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro over 12 turns (~10,200 tokens) of code and logs to see when system rules fade—and how an 18-token reminder restores compliance.
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
 
 **Summary:** System prompts set only at the start fade noticeably after ~7.7k–10.2k tokens of technical logs and code (prose system rules fell from 96.9% to 78.1% at turn 8; DeepSeek V4 Pro dropped to 31.2% on prose and 50.0% on checklists). Appending a short 18-token reminder kept overall compliance at 93.8%–98.4% (and 100.0% on DeepSeek V4 Pro).
+
+Data and citation [Markdown](https://agent-tune.com/research/ai-persona-half-life-context-drift.md) · [Cite](https://agent-tune.com/research/ai-persona-half-life-context-drift#cite) · [How we tested](https://agent-tune.com/methods) Note: grader shares model family with Gemini 4 Neon.
+
+We ran 192 multi-turn tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, and DeepSeek V4 Pro over 12 turns (~10,200 tokens) of code and logs to see when system rules fade—and how an 18-token reminder restores compliance.
 
 ## What this means for you
 
