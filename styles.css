@@ -8015,7 +8015,7 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 .hub-header .hub-title { font: 400 clamp(2rem, 4.4vw, 3.1rem)/1.08 var(--font-serif); letter-spacing: -0.015em; margin: 0; text-wrap: balance; color: var(--ink); }
 .hub-header .hub-verdict { margin: 0.75rem 0 0; font: 400 1.08rem/1.55 var(--font-serif); color: var(--text); max-width: 44rem; text-wrap: pretty; }
 .hub-header .hub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: 1.1rem; }
-.hub-header .hub-actions .btn { border-radius: 2px; min-height: 2.65rem; }
+.hub-header .hub-actions .btn { border-radius: 2px; min-height: 2.65rem; font-size: 0.95rem; letter-spacing: 0; text-transform: none; white-space: normal; box-shadow: none; padding: 0.7rem 1.2rem; }
 .hub-header .hub-actions .btn-primary { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
 .hub-header .hub-actions .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
 .hub-header .hub-link { font: 500 0.95rem/1.4 var(--font-sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em; }
@@ -8023,4 +8023,15 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 @media (max-width: 720px) {
   .hub-header { padding-top: 1rem; }
   .hub-header .hub-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Tables with three or fewer columns fit a phone screen instead of scrolling sideways;
+   wider tables keep the 540px minimum and scroll inside their own frame. */
+@media (max-width: 720px) {
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) { min-width: 0; width: 100%; }
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) { white-space: normal; overflow-wrap: break-word; }
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) tr > :first-child { min-width: 5.5rem; }
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) a { white-space: normal; overflow-wrap: break-word; }
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) code { white-space: normal; overflow-wrap: anywhere; }
+  .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th, td) { padding-left: 0.5rem; padding-right: 0.5rem; min-width: 0; }
 }
