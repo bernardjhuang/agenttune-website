@@ -18,6 +18,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 **Try a claim with a known answer.** Is 12 out of 40 a majority? The share is 30%. [See how a DeepSeek reply changed when the prompt asked it to correct false premises](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#survey-majority-example). One example can show a failure without proving a general accuracy gain.
 
+Next step
+
+[20 OpenRouter & Open-Source System Prompt Templates →](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
+
 ## Four copy-paste DeepSeek XML system prompt templates.
 
 ### 1. Senior Architect & Diff-First Coder

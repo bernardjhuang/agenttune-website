@@ -16,6 +16,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 ### Get a direct answer
 
+Paste into: Claude → your initials → Settings → Profile → Personal preferences
+
 ```markdown
 Give me your recommendation first. Explain the main reason in one sentence. If you’re unsure, say what would change your answer.
 ```
@@ -39,6 +41,8 @@ In our test, one set of brevity rules made Claude Fable 5.2 write more. [See wha
 On web, desktop or mobile, paste one block into **Personal preferences**. Save your current settings first so you can undo the change. You can also [write your own rules](https://agent-tune.com/tools/custom-instructions-generator#target=claude-personal).
 
 ### 1. Straight answers (Download .md)
+
+Paste into: Claude → your initials → Settings → Profile → Personal preferences
 
 ```markdown
 # Communication preferences — straight answers
@@ -68,6 +72,8 @@ On web, desktop or mobile, paste one block into **Personal preferences**. Save y
 - Skip hollow reassurance; be honest about real uncertainty and risks.
 - Explain disagreements respectfully with clear reasoning.
 ```
+
+### Show 4 more setups
 
 ### 4. Critical reviewer (Download .md)
 
@@ -107,11 +113,17 @@ On web, desktop or mobile, paste one block into **Personal preferences**. Save y
 - Keep routine updates short; never claim something was sent or done unless it was.
 ```
 
+Next step
+
+[How to change Claude's voice (voice and mobile speed) →](https://agent-tune.com/guides/claude-voice-mode-voices)
+
 ## Instructions for one Claude Project
 
 Open the Project you want to change and add the rules to its instructions. Keep preferences for all chats in your profile. Use a Project for a client’s writing style or a team’s review checklist.
 
 ### Project A — Primary-Source Research
+
+Paste into: Claude → your Project → Project instructions
 
 ```markdown
 Work strictly from Project Knowledge files and verified citations.

@@ -40,6 +40,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 | [Socratic & Feynman Tutors](https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts) | Projects, Gems & Study Rooms | 14 tutoring & debugging templates |
 | [Personality Tuning Library](https://agent-tune.com/library/) | Any chat app, IDE, or agent | 43 MIT-licensed MBTI, Enneagram, DISC, Big Five files |
 
+Next step
+
+[20 Meta Muse Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## Universal starter block (works in any AI app).
 
 If you only paste one portable block across ChatGPT, Claude, Meta Muse, Gemini, Grok, or OpenRouter, start here:

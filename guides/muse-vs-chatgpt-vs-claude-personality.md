@@ -10,6 +10,18 @@ Save style rules in Muse Soul.md, ChatGPT Custom Instructions or Claude Personal
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
+## Use the setting of the app you already use
+
+Use the app you already talk to most. Save the same short rule there, then run the same question in a new chat.
+
+| Use this app's setting if | Where the rule goes | Template |
+| --- | --- | --- |
+| You use Meta Muse and want a file you can edit | Soul.md (Assistant icon → Identity → Soul) | [Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
+| You use ChatGPT and want one rule everywhere | Settings → Personalization → Custom instructions | [ChatGPT examples](https://agent-tune.com/guides/chatgpt-custom-instructions-examples) |
+| You use Claude and want preferences across chats | Settings → Profile → Personal preferences | [Claude direct-answer rules](https://agent-tune.com/guides/make-claude-more-direct) |
+
+The steps and the shared test rule follow.
+
 ## Try the same task in each app
 
 Start a regular chat outside a project in each app. Keep the model and memory settings fixed within each app. Before changing any instructions, ask this question in three fresh chats and save every reply.
@@ -21,6 +33,10 @@ Help me plan a 30-minute weekly review for a small project.
 Now [save the rule below](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#one-rule-block-three-destinations). Repeat the question in three new chats per app without mentioning the rule. Compare each app with its own earlier replies.
 
 Give separate marks for exactly three headings in order, fewer than 120 words, and a useful plan that fits 30 minutes. Record the date, app, account scope, model label if shown, raw replies and every missed check. A single task cannot rank the apps.
+
+Next step
+
+[Pick a template for the app you use: Soul.md, ChatGPT or Claude →](https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality#where-the-rules-go)
 
 ## Save the same rule in all three apps
 

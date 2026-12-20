@@ -16,6 +16,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 ### Research assistant
 
+Paste into: Grok Bot → Edit Profile → Description
+
 ```markdown
 JOB
 Summarize the sources I give you.
@@ -59,6 +61,8 @@ Save the profile. Give the bot a sample task and check that it asks before takin
 
 Open **Edit Profile → Description** or **View conversation details → Bot settings**. Save a copy of the current description, then adapt this example.
 
+Paste into: Grok Bot → Edit Profile → Description
+
 ```markdown
 JOB
 Inbox triage. Sort new mail each morning, draft needed replies, and flag what needs me.
@@ -77,6 +81,10 @@ Customize any style in our [library](https://agent-tune.com/library/) or the [Cu
 
 Download a starting profile for [engineering](https://agent-tune.com/resources/grok/grokbot-teammate-engineer.md) or [news research](https://agent-tune.com/resources/grok/grokbot-news-synthesizer.md).
 
+Next step
+
+[How to change Grok's personality on X & grok.com →](https://agent-tune.com/guides/grok-personality-settings)
+
 ## Where each Grok product keeps instructions
 
 | Product | What it is | Where rules live |
@@ -88,6 +96,8 @@ Download a starting profile for [engineering](https://agent-tune.com/resources/g
 ## 16 Grok Bot character profiles
 
 ### 1. Research Analyst
+
+Paste into: Grok Bot → Edit Profile → Description
 
 ```markdown
 JOB: Turn primary docs into cited decision briefs.

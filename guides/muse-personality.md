@@ -16,6 +16,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2
 
 ### Concise
 
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
+
 ```markdown
 ## How to reply to me
 - Start with the answer.
@@ -77,6 +79,10 @@ Look for a test of the assumption that people want the product.
 
 Want to check tomorrow too? [Use the five-step persistence test](https://agent-tune.com/guides/muse-soul-md-templates#compare-behavior-and-persistence-kit). We haven’t run the full Muse app trial yet.
 
+Next step
+
+[20 Meta Muse Soul.md templates (copy-paste + .md) →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## Three files, three jobs.
 
 ·
@@ -89,6 +95,8 @@ Want to check tomorrow too? [Use the five-step persistence test](https://agent-t
 
 If you ask Muse to make the edit, review the result before relying on it.
 
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
+
 ```markdown
 Add these rules to your Soul file, under a heading called "How to talk to me". Don't change anything else in the file. Then show me what you added.
 
@@ -100,6 +108,8 @@ Add these rules to your Soul file, under a heading called "How to talk to me". D
 · Append one block below, take the [Muse Soul.md Quiz](https://agent-tune.com/tests/muse-soul-quiz), or browse [20 more role templates](https://agent-tune.com/guides/muse-soul-md-templates):
 
 ### 1. The desk editor
+
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ```markdown
 ## How to talk to me: the desk editor
@@ -135,6 +145,8 @@ Add these rules to your Soul file, under a heading called "How to talk to me". D
 ## Connectors & Scheduled Tasks: draft-first rules.
 
 Pair Meta’s Connector permissions with these draft-first rules in `Soul.md`:
+
+Paste into: Meta Muse → assistant icon → Identity → Soul → Soul.md
 
 ```markdown
 ## Connectors & Scheduled Tasks

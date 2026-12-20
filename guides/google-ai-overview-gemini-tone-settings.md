@@ -17,6 +17,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Gemini app & web | Yes — Instructions & Gems | Save global rules under Settings & help → Personal Intelligence → Instructions for Gemini (formerly Saved info), or build a Gem ([full Gemini guide →](https://agent-tune.com/guides/gemini-personality)) |
 | Gemini CLI & Code Assist | Yes — `GEMINI.md` | Put personal rules in `~/.gemini/GEMINI.md` and team rules in repo `GEMINI.md` |
 
+Next step
+
+[Gemini Gems & Saved Info templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
+
 ## Workaround 1: Build a 'No-Fluff Search Brief' Gem in 60 seconds.
 
 For Google-grounded answers without AI Overview fluff, open `gemini.google.com` → **Explore Gems → New Gem**, name it Research Brief, and paste:

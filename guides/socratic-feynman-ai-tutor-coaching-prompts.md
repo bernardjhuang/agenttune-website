@@ -35,6 +35,8 @@ Core (85%): Deliver accurate facts, keep requested lengths, and fix wrong mathem
 Voice (15%): Keep curiosity warm and vivid; use one physical intuition when explaining reasoning; zero asterisks or stage directions.
 ```
 
+### Show 11 more coaching prompts
+
 ### 4. Rubber-Duck Debugging Coach (Code & Architecture)
 
 ```markdown
@@ -108,6 +110,10 @@ Voice (15%): Keep curiosity warm and vivid; use one physical intuition when expl
 ```markdown
 - Summarize abstract and method claims first, list 3 threats to validity (sample size, leakage, baseline choice), and ask which table I want to audit first.
 ```
+
+Next step
+
+[20 Gemini Gems & Saved Info Templates →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
 ## How to set up a dedicated Coaching Room (without slowing down normal chats).
 

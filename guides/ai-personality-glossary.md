@@ -26,6 +26,10 @@ Communication preferences set practical working habits (pacing, structure, hones
 
 Asking the AI to point out a flawed premise or missing constraint directly instead of agreeing politely just to keep the tone friendly.
 
+Next step
+
+[How to give your AI a personality →](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
+
 ## Where rules go in each product.
 
 ### System prompt

@@ -20,6 +20,10 @@ Do the steps fit into 30 minutes? If the answer is too long, try “Keep it to t
 
 Already using Meta AI in WhatsApp or Instagram? [Move a chat preference into Muse](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality).
 
+Next step
+
+[Twenty Soul.md templates →](https://agent-tune.com/guides/muse-soul-md-templates)
+
 ## The three files: Soul.md, Identity.md, and Memory.md.
 
 · Select the **assistant icon → Identity**. Choose the file that matches what you want to change.

@@ -13,7 +13,7 @@
     {
       "id": "meta-ai-vs-meta-muse-table",
       "h2": "Meta AI vs. Meta Muse: which one are you using?",
-      "html": "<p>New to the standalone app? <a href=\"/guides/what-is-meta-muse\">Start with your first Muse task</a>. If you already have a style you like, <a href=\"#how-to-change-meta-muse-personality\">skip to moving the rule</a>.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Meta AI (WhatsApp, Instagram, web)</th><th scope=\"col\">Meta Muse (<code>muse.ai</code> &amp; Muse app)</th></tr></thead><tbody><tr><th scope=\"row\">Persistent style file</th><td>Chat prompts or saved memory where available</td><td>Editable <code>Soul.md</code> under Assistant icon → Identity → Soul</td></tr><tr><th scope=\"row\">Custom name &amp; avatar</th><td>Fixed Meta AI identity + preset voices</td><td>Editable <code>Identity.md</code> for name, avatar, and voice</td></tr><tr><th scope=\"row\">Memory</th><td>Account memory in app settings</td><td>Editable <code>Memory.md</code> notebook</td></tr><tr><th scope=\"row\">Example to try</th><td>Short 5-line chat block or saved memory rule</td><td><code>Soul.md</code> section (<a href=\"/tools/muse-soul-md-editor\">Soul.md Editor →</a>)</td></tr></tbody></table></div>"
+      "html": "<div class=\"guide-table-wrap guide-decision\"><table><thead><tr><th scope=\"col\">You want</th><th scope=\"col\">Use</th><th scope=\"col\">Start here</th></tr></thead><tbody><tr><th scope=\"row\">One chat or app to answer differently</th><td>A prompt in Meta AI chat</td><td><a href=\"#how-to-change-meta-ai-personality\">Meta AI prompt</a></td></tr><tr><th scope=\"row\">The same rule saved in the Muse app</th><td>Soul.md in Muse (Assistant icon → Identity → Soul)</td><td><a href=\"/guides/muse-soul-md-templates\">Soul.md templates</a></td></tr><tr><th scope=\"row\">To carry a Meta AI preference into Muse</th><td>Copy one rule into Soul.md, then test it</td><td><a href=\"#how-to-change-meta-muse-personality\">Move one preference</a></td></tr></tbody></table></div><p>New to the standalone app? <a href=\"/guides/what-is-meta-muse\">Start with your first Muse task</a>. If you already have a style you like, <a href=\"#how-to-change-meta-muse-personality\">skip to moving the rule</a>.</p><div class=\"guide-table-wrap\"><table><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Meta AI (WhatsApp, Instagram, web)</th><th scope=\"col\">Meta Muse (<code>muse.ai</code> &amp; Muse app)</th></tr></thead><tbody><tr><th scope=\"row\">Persistent style file</th><td>Chat prompts or saved memory where available</td><td>Editable <code>Soul.md</code> under Assistant icon → Identity → Soul</td></tr><tr><th scope=\"row\">Custom name &amp; avatar</th><td>Fixed Meta AI identity + preset voices</td><td>Editable <code>Identity.md</code> for name, avatar, and voice</td></tr><tr><th scope=\"row\">Memory</th><td>Account memory in app settings</td><td>Editable <code>Memory.md</code> notebook</td></tr><tr><th scope=\"row\">Example to try</th><td>Short 5-line chat block or saved memory rule</td><td><code>Soul.md</code> section (<a href=\"/tools/muse-soul-md-editor\">Soul.md Editor →</a>)</td></tr></tbody></table></div>"
     },
     {
       "id": "how-to-change-meta-ai-personality",
@@ -91,5 +91,11 @@
     }
   ],
   "promptModel": "muse",
-  "promptDestination": "muse"
+  "promptDestination": "muse",
+  "nextStep": {
+    "label": "Copy a Soul.md template",
+    "href": "/guides/muse-soul-md-templates",
+    "kicker": "Recommended for Muse"
+  },
+  "verdict": "Use a Meta AI chat prompt if you want one chat in WhatsApp, Instagram, Messenger or on the web to change. Use Meta Muse Soul.md if you want the preference saved in the Muse app. Test either one with the same question before and after."
 }

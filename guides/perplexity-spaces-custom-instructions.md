@@ -1,12 +1,40 @@
 Source: https://agent-tune.com/guides/perplexity-spaces-custom-instructions
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · Perplexity Spaces
+[Guides](https://agent-tune.com/guides/) / Guide · Perplexity Spaces
 
 # Perplexity Spaces custom instructions: setup, citation rules & 5 templates.
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
 
-**Quick answer:** Put everyday tone and formatting rules in Perplexity Settings → AI Profile, and put source-quality rules (primary docs first, publication dates, conflict flags, and table formats) inside each Space's Instructions box (up to 4,000 characters).
+[Profile or Space?](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#profile-vs-spaces) · [Five Space templates](https://agent-tune.com/guides/perplexity-spaces-custom-instructions#five-space-templates)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 3, 2026 · [AgentTune ↗](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
+
+## Paste this into a Perplexity Space
+
+Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,000 characters
+
+```markdown
+## Search & Synthesis Rules
+
+- Prefer primary documentation, standards bodies and official changelogs over blog rewrites.
+- Put a publication or last-updated date next to every time-sensitive claim.
+- Start with a two-sentence verdict, then the evidence with inline citations.
+- When sources disagree or evidence is missing, state the conflict instead of forcing agreement.
+```
+
+- Open **Spaces → [Your Space] → Instructions**.
+- Paste the rules. A Space allows up to 4,000 characters.
+- Save. Everyday tone and formatting rules go in **Settings → AI Profile** instead.
+- Open a new thread inside that Space.
+
+Test it: ask this, expect that
+
+```markdown
+What changed in the most recent release of a library I use? Cite your sources.
+```
+
+**Expect:** a two-sentence verdict first, a date beside each claim, and any source conflict stated.
 
 ## Global AI Profile vs. Perplexity Spaces instructions.
 
@@ -18,9 +46,15 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 Because Perplexity synthesizes live search snippets, rules that tell it how to handle conflicting or missing sources improve answers far more than vague tone adjectives.
 
+Next step
+
+[Instruction Checker (catch conflicting rules) →](https://agent-tune.com/tools/instruction-checker)
+
 ## 5 copy-paste Perplexity Space Custom Instructions templates.
 
 ### 1. Verified Evidence & Citation-First Baseline (Great for AI Profile too)
+
+Paste into: Perplexity → Spaces → [Your Space] → Instructions · limit 4,000 characters
 
 ```markdown
 ## Search & Synthesis Rules

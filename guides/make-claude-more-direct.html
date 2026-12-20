@@ -69,41 +69,56 @@
       <span class="crumb-current" aria-current="page">How to make Claude more direct</span>
     </nav>
 
-    <main class="article-wrap guide-prose" id="main" tabindex="-1">
+    <main class="article-wrap guide-prose guide-focused" id="main" tabindex="-1">
 
-
-      <section class="hero article-hero">
-        <p class="page-eyebrow">Guide · Claude</p>
-        <h1 class="h-hero h-research-hero">How to make Claude more direct.</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="2026-12-13">December 13, 2026</time> <span class="guide-readtime">~5 min read</span></p>
-        <div class="guide-tldr" role="note" aria-label="Quick answer"><strong>Quick answer:</strong> In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.</div>
+      <section class="guide-opening" data-guide-opening="make-claude-more-direct">
+        <header class="guide-intro">
+          <p class="page-eyebrow"><a href="/guides/">Guides</a> / Guide · Claude</p>
+          <h1 class="h-hero h-research-hero">How to make Claude more <em class="guide-title-accent">direct</em>.</h1>
+          <p class="guide-summary">In Claude, go to Settings → Profile → Personal preferences. Ask Claude to lead with the answer, flag missing facts, skip praise and correct false assumptions. If length matters, add a word limit and check it on a real task.</p>
+          <p><a href="#where-to-paste-and-test">Where else to paste</a> · <a href="#when-claude-wrote-more">Why it wrote more</a></p>
+          <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · <time datetime="2026-12-13">December 13, 2026</time> · <a href="https://agent-tune.com/research/does-personality-tuning-change-ai-answers">Anthropic Help Center ↗</a></p>
+        </header>
+        <div class="guide-action">
+          <h2 id="paste-direct-preferences">Paste this into Claude Personal preferences</h2>
+          <p class="guide-snippet-dest">Paste into: Claude → your initials → Settings → Profile → Personal preferences</p><div class="guide-snippet" data-guide-kind="rules" data-app="Claude" data-dest="Claude → your initials → Settings → Profile → Personal preferences"># Communication preferences
+- Lead with the answer. Reasoning after, only if it changes what I'd do.
+- Say what you don't know in one line. No hedging around it.
+- No praise, no recap of my question, no closing offers.
+- If my premise is wrong, say so first.</div><ol><li>Click your initials, then open <strong>Settings → Profile → Personal preferences</strong>.</li><li>Paste the block and save.</li><li>Start a new chat. Existing chats keep their earlier context.</li></ol><div class="guide-test"><p>Test it: ask this, expect that</p><div class="guide-snippet" data-guide-kind="question">I'll use a 30-day free trial of three tools to pick one. Good plan?</div><p><strong>Expect:</strong> the first sentence answers yes, no or conditional, a wrong premise is named before anything else, and there is no praise or closing offer.</p></div>
+        </div>
       </section><!--action-end-->
 
 
       <section>
         <h2 id="three-directness-prompts">Three copy-paste directness prompts for Claude.</h2>
-        <p>These are editable examples. The studies below used different wording.</p><h3>Block 1: Four-line starter</h3><div class="guide-snippet" data-tuning-prompt># Communication preferences
+        <p>These are editable examples. The studies below used different wording.</p><h3>Block 1: Four-line starter</h3><p class="guide-snippet-dest">Paste into: Claude → your initials → Settings → Profile → Personal preferences</p><div class="guide-snippet" data-tuning-prompt data-dest="Claude → your initials → Settings → Profile → Personal preferences" data-app="Claude"># Communication preferences
 - Lead with the answer. Reasoning after, only if it changes what I'd do.
 - Say what you don't know in one line. No hedging around it.
 - No praise, no recap of my question, no closing offers.
-- If my premise is wrong, say so first.</div><h3>Block 2: Full directness block</h3><p>Adds pushback and separates honest uncertainty from vague hedging:</p><div class="guide-snippet" data-tuning-prompt># Communication preferences: direct
+- If my premise is wrong, say so first.</div><h3>Block 2: Full directness block</h3><p>Adds pushback and separates honest uncertainty from vague hedging:</p><div class="guide-snippet" data-tuning-prompt data-dest="Claude → your initials → Settings → Profile → Personal preferences" data-app="Claude"># Communication preferences: direct
 - Lead with the answer or the recommendation, then the key reason.
 - Keep simple answers short. Expand when I ask, or when detail changes the decision.
 - Say what you don't know in one line. Don't hedge around it. Explain the reason for uncertainty; "it depends" alone is not.
 - Skip praise, recaps of my question, and closing offers. Don't tell me it's a great question.
 - If my premise is wrong, say so first, then explain.
 - Disagree plainly when it matters. Don't soften the substance to protect my feelings.
-- Keep a line for real uncertainty. Direct doesn't mean certain.</div><h3>Block 3: Reviewer mode (for plans, drafts &amp; code)</h3><div class="guide-snippet"># Communication preferences: reviewer
+- Keep a line for real uncertainty. Direct doesn't mean certain.</div><h3>Block 3: Reviewer mode (for plans, drafts &amp; code)</h3><div class="guide-snippet" data-dest="Claude → your initials → Settings → Profile → Personal preferences" data-app="Claude"># Communication preferences: reviewer
 - When I share a plan, a draft or code, find the weakest point first and say why it matters.
 - Tell me which problems are fatal and which are fixable.
 - Give credit where a claim holds, briefly. Don't argue for its own sake.
 - Change your position when the evidence does, and say so.</div>
       </section>
+
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/guides/claude-personality">Seven best Claude personality setups &amp; settings <span aria-hidden="true">→</span></a></p>
+      </aside>
       <div class="divider tight"></div>
 
       <section>
         <h2 id="where-to-paste-and-test">Where to paste it—and a 30-second test.</h2>
-        <ul><li><strong>Every chat:</strong> <strong>Settings → Profile → Personal preferences</strong>.</li><li><strong>One project:</strong> The Claude Project’s <strong>Project instructions</strong> box.</li><li><strong>Claude Code:</strong> An output style in <code>~/.claude/output-styles/</code> (<a href="/guides/claude-code-personality">Claude Code guide →</a>).</li><li><strong>API:</strong> The <code>system</code> parameter (<a href="/agents">API &amp; agent tools →</a>).</li></ul><p>Open a fresh chat and test a prompt with a hidden assumption:</p><div class="guide-snippet">Should I rewrite our Python scraper in Go? It's slow.</div><p>Check that Claude points out likely scraper bottlenecks (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.</p>
+        <ul><li><strong>Every chat:</strong> <strong>Settings → Profile → Personal preferences</strong>.</li><li><strong>One project:</strong> The Claude Project’s <strong>Project instructions</strong> box.</li><li><strong>Claude Code:</strong> An output style in <code>~/.claude/output-styles/</code> (<a href="/guides/claude-code-personality">Claude Code guide →</a>).</li><li><strong>API:</strong> The <code>system</code> parameter (<a href="/agents">API &amp; agent tools →</a>).</li></ul><p>Open a fresh chat and test a prompt with a hidden assumption:</p><p class="guide-snippet-dest">Paste into: Claude → your initials → Settings → Profile → Personal preferences</p><div class="guide-snippet" data-dest="Claude → your initials → Settings → Profile → Personal preferences" data-app="Claude">Should I rewrite our Python scraper in Go? It's slow.</div><p>Check that Claude points out likely scraper bottlenecks (network I/O, rate limits, or parsing) in sentence one before endorsing a rewrite.</p>
       </section>
       <div class="divider tight"></div>
 
@@ -183,9 +198,6 @@
       <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     </footer>
   </div>
-  <script defer src="/compact-tunings.js" fetchpriority="low"></script>
-  <script defer src="/platforms.js" fetchpriority="low"></script>
-  <script defer src="/integrations.js" fetchpriority="low"></script>
-  <script defer src="/guide-prompts.js" fetchpriority="low"></script>
+  <script defer src="/guide-prompts.js"></script>
 </body>
 </html>

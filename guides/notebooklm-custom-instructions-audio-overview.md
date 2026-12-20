@@ -14,9 +14,15 @@ Pick your briefing format, listener level, and host tone—plus an optional prio
 
 Loading interactive NotebookLM prompt builder…
 
+Next step
+
+[How to change Google Gemini's personality (Settings, Gems & Prompts) →](https://agent-tune.com/guides/gemini-personality)
+
 ## Four proven Audio Overview prompt templates (plus Notebook chat rules).
 
 ### 1. No-Banter Executive Brief (filings, board decks, reports)
+
+Paste into: NotebookLM → Studio → Audio Overview → Customize
 
 ```markdown
 Open in the first 30 seconds with the three biggest takeaways and exact numbers from the uploaded sources. Skip podcast jokes, small talk, and filler intros. Focus strictly on financial risks, timeline commitments, and unresolved bottlenecks mentioned in the documents.
@@ -45,6 +51,8 @@ Organize the sources into four clear mental models with concrete examples from t
 ## Steering NotebookLM text chat replies.
 
 When querying sources in NotebookLM’s text chat panel, prepend a two-line format rule whenever you need structured citations instead of narrative recaps:
+
+Paste into: NotebookLM → Studio → Audio Overview → Customize
 
 ```markdown
 Answer in sentence one with exact source citations. Split supporting points into Verified Source Facts vs. Open Gaps Not Covered by These Documents.

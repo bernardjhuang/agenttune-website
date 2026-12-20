@@ -14,6 +14,10 @@ Pick an archetype, customize your agent name and working context, and switch bet
 
 Loading interactive OpenClaw builder…
 
+Next step
+
+[OpenClaw & Muse SOUL.md Persona Quiz (90 sec) →](https://agent-tune.com/tests/muse-soul-quiz)
+
 ## What goes in SOUL.md, IDENTITY.md, USER.md, and AGENTS.md.
 
 | File | Put this here | Keep out |

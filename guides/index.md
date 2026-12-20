@@ -1,14 +1,12 @@
 Source: https://agent-tune.com/guides/
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Setup guides
+Guides · 39 guides and 4 utility pages
 
 # Find the right AI setting
 
-Choose an app for setup steps, or find a specific task below.
+Each guide shows what to paste, where it goes, and a question to test it. Pick your app, or start with the six-prompt guide. The 4 utility pages (glossary, MCP preferences, research reproduction, Enneagram test code) are not listed below.
 
-[Meta Muse](https://agent-tune.com/guides/muse-personality)[Claude](https://agent-tune.com/guides/claude-personality)[Grok Bot](https://agent-tune.com/guides/grokbot-personality)[ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings)[Gemini](https://agent-tune.com/guides/gemini-personality)
-
-[Change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices) · [Get Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) · [Check a limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits)
+[Start with six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)[Check a character limit](https://agent-tune.com/guides/ai-custom-instructions-character-limits)[Change Claude’s voice](https://agent-tune.com/guides/claude-voice-mode-voices)[Get Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ## Test a setting
 

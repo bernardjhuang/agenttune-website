@@ -14,6 +14,8 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 12, 2
 
 For direct answers, save a short instruction.
 
+Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
+
 ```markdown
 Start with the answer, then give one example.
 ```
@@ -29,9 +31,15 @@ Google is [moving Gems to skills](https://support.google.com/gemini/answer/18560
 
 For example, try this editing instruction.
 
+Paste into: Gemini → Settings → Personal Intelligence → Instructions for Gemini
+
 ```markdown
 Keep my tone. Return a revised draft and flag any new factual claims.
 ```
+
+Next step
+
+[Best Gemini Gems, Saved Info & GEMINI.md templates (.md downloads) →](https://agent-tune.com/guides/gemini-gems-system-instructions-templates)
 
 ## Four downloadable Gemini & Gem starter templates.
 

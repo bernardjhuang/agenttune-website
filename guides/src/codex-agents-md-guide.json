@@ -13,7 +13,7 @@
     {
       "id": "start-an-agents-file",
       "h2": "Start with one testable rule",
-      "html": "<p>Back up your existing file. Add this short section and save.</p><div class=\"guide-snippet\" data-guide-kind=\"rules\">## Project checks\nBefore changing a dependency, explain why the project needs it and ask for approval.\nAfter an edit, report which checks ran and which you skipped.</div><p>Ask in the new session</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Without editing anything, what must you do before adding a dependency here? Which file says so?</div><p>Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.</p>"
+      "html": "<p>Back up your existing file. Add this short section and save.</p><p class=\"guide-snippet-dest\">Paste into: AGENTS.md in your repository root</p><div class=\"guide-snippet\" data-guide-kind=\"rules\" data-dest=\"AGENTS.md in your repository root\" data-app=\"Codex\">## Project checks\nBefore changing a dependency, explain why the project needs it and ask for approval.\nAfter an edit, report which checks ran and which you skipped.</div><p>Ask in the new session</p><div class=\"guide-snippet\" data-guide-kind=\"question\">Without editing anything, what must you do before adding a dependency here? Which file says so?</div><p>Look for the approval step and the correct file path. If either is missing, check the folder, overrides and combined size below.</p>"
     },
     {
       "id": "agents-md-discovery-merge-order",
@@ -103,5 +103,10 @@
     "accent": "AGENTS.md",
     "sourceLabel": "Codex docs",
     "steps": "<p><a href=\"#agents-md-discovery-merge-order\">Which file wins?</a> · <a href=\"/guides/ai-custom-instructions-character-limits#check-your-text\">Count UTF-8 bytes</a></p>"
+  },
+  "nextStep": {
+    "label": "Interactive CLAUDE.md & AGENTS.md Coding Rules Builder",
+    "href": "/tools/claude-md-generator",
+    "kicker": "Next step"
   }
 }

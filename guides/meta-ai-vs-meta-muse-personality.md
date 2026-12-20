@@ -6,9 +6,15 @@ Guide · Meta AI & Meta Muse
 
 By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
 
-**Quick answer:** Use a chat prompt to change how Meta AI answers in WhatsApp, Instagram, Messenger or on the web. To carry that preference into Meta Muse, copy the rule into Soul.md and test it with the same question.
+**Quick answer:** Use a Meta AI chat prompt if you want one chat in WhatsApp, Instagram, Messenger or on the web to change. Use Meta Muse Soul.md if you want the preference saved in the Muse app. Test either one with the same question before and after.
 
 ## Meta AI vs. Meta Muse: which one are you using?
+
+| You want | Use | Start here |
+| --- | --- | --- |
+| One chat or app to answer differently | A prompt in Meta AI chat | [Meta AI prompt](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-ai-personality) |
+| The same rule saved in the Muse app | Soul.md in Muse (Assistant icon → Identity → Soul) | [Soul.md templates](https://agent-tune.com/guides/muse-soul-md-templates) |
+| To carry a Meta AI preference into Muse | Copy one rule into Soul.md, then test it | [Move one preference](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality) |
 
 New to the standalone app? [Start with your first Muse task](https://agent-tune.com/guides/what-is-meta-muse). If you already have a style you like, [skip to moving the rule](https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality#how-to-change-meta-muse-personality).
 
@@ -18,6 +24,10 @@ New to the standalone app? [Start with your first Muse task](https://agent-tune.
 | Custom name & avatar | Fixed Meta AI identity + preset voices | Editable `Identity.md` for name, avatar, and voice |
 | Memory | Account memory in app settings | Editable `Memory.md` notebook |
 | Example to try | Short 5-line chat block or saved memory rule | `Soul.md` section ([Soul.md Editor →](https://agent-tune.com/tools/muse-soul-md-editor)) |
+
+Recommended for Muse
+
+[Copy a Soul.md template →](https://agent-tune.com/guides/muse-soul-md-templates)
 
 ## How to change Meta AI's personality (WhatsApp, Instagram & web).
 

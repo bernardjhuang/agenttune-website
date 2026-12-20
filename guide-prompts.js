@@ -69,7 +69,28 @@
     content.className = "guide-snippet-content";
     const actions = document.createElement("span");
     actions.className = "guide-actions";
-    const label = labels[kind] || "Copy";
+    const app = block.dataset.app || "";
+    const label = app && (kind === "rules" || kind === "prompt" || kind === "identity") ? "Copy for " + app : labels[kind] || "Copy";
+    const dest = block.dataset.dest || "";
+    const limit = Number(block.dataset.limit) || 0;
+    const limitNote = block.dataset.limitNote || "";
+    const preceding = block.previousElementSibling;
+    if (dest && preceding?.matches(".guide-snippet-dest")) preceding.classList.add("is-merged");
+    let head = null, count = null;
+    if (dest) {
+      head = document.createElement("span");
+      head.className = "guide-snippet-head";
+      const where = document.createElement("span");
+      where.className = "guide-snippet-where";
+      where.textContent = "Paste into: " + dest;
+      head.append(where);
+    }
+    if (limit || dest) {
+      count = document.createElement("span");
+      count.className = "guide-count";
+      count.setAttribute("role", "status");
+      count.setAttribute("aria-live", "polite");
+    }
     const copy = button(label, "guide-snippet-copy");
     function copyLabel(value) {
       copy.textContent = value;
@@ -82,7 +103,7 @@
     actions.append(copy);
     const file = block.nextElementSibling;
     if (file?.matches(".guide-file")) actions.append(file);
-    block.replaceChildren(content, actions, status);
+    block.replaceChildren(...[head, content, count, actions, status].filter(Boolean));
     let revision = 0, clearMessage;
     function render() {
       revision++;
@@ -90,6 +111,14 @@
       const text = adapted ? prompts.snippet(original, selector.value, block.dataset.promptTarget || "anywhere") : original;
       content.textContent = text;
       copyLabel(label);
+      if (count) {
+        const n = text.length, fmt = x => x.toLocaleString("en-US");
+        const over = limit && n > limit;
+        count.classList.toggle("is-over", Boolean(over));
+        count.textContent = limit
+          ? fmt(n) + " / " + fmt(limit) + " characters" + (over ? " · over by " + fmt(n - limit) + ". Trim before pasting." : limitNote ? " · " + limitNote : "")
+          : fmt(n) + " characters";
+      }
       status.textContent = adapted ? "Adapted for " + prompts.modelFor(selector.value).name + " · " + text.length + " characters" : "";
     }
     function selectText() {
@@ -188,4 +217,40 @@
       if (anchor && cards.some(c => c.id === anchor.hash.slice(1))) select(anchor.hash.slice(1));
     }, true);
   }
+  // Templates past the first three sit in closed disclosures. Open the one that holds a linked anchor.
+  function openTarget() {
+    const id = decodeURIComponent((location.hash || "").slice(1));
+    const target = id ? document.getElementById(id) : null;
+    for (let d = target?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+    if (target && target.closest("details")) target.scrollIntoView({block: "start"});
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+})();
+/* Guides hub: app chips filter the cards on the page (they do not navigate). */
+(function () {
+  "use strict";
+  const bar = document.querySelector("[data-guide-filter]");
+  if (!bar) return;
+  const cards = [...document.querySelectorAll(".guides-grid .hub-article-card")];
+  const names = [["", "All"], ["chatgpt", "ChatGPT"], ["claude", "Claude"], ["gemini", "Gemini"], ["grok", "Grok"], ["muse", "Meta Muse"], ["coding", "Coding agents and open models"]];
+  function apply(key) {
+    for (const b of bar.children) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+    for (const card of cards) card.hidden = Boolean(key) && card.dataset.app !== key;
+    for (const grid of document.querySelectorAll(".guides-grid")) {
+      const label = grid.previousElementSibling;
+      const any = [...grid.children].some(c => !c.hidden);
+      grid.hidden = !any;
+      if (label?.matches(".guides-section-label")) label.hidden = !any;
+    }
+  }
+  for (const [key, name] of names) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.key = key;
+    b.textContent = name;
+    b.addEventListener("click", () => apply(key));
+    bar.append(b);
+  }
+  apply("");
 })();

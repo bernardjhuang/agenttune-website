@@ -1,12 +1,38 @@
 Source: https://agent-tune.com/guides/chatgpt-personality-settings
 Format: page-specific Markdown. Tables preserve row order; interactive controls are available on the source page.
-Guide · OpenAI ChatGPT
+[Guides](https://agent-tune.com/guides/) / Guide · OpenAI ChatGPT
 
 # How to change ChatGPT’s personality
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
 
-**Quick answer:** Open Settings → Personalization → Base style and tone to choose a preset. Use Custom Instructions for everyday reply preferences and project instructions for one project.
+[Which setting wins?](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-personalization-layers) · [Pick a role template](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#twenty-role-blocks)
+
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+
+## Paste this into ChatGPT Custom Instructions
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
+
+```markdown
+- Give the recommendation in your first sentence, then the main reason.
+- Keep routine replies under 120 words; use headers only for multi-step comparisons.
+- Mark assumptions and unknowns instead of smoothing over them.
+- Skip flattery, opening pleasantries and "Would you like me to..." closers.
+```
+
+- On web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. On iOS or Android, open **Settings → Customize ChatGPT**.
+- Turn on customization and paste the rules into the field.
+- Check the count under the box. Free and Go accounts hold 1,500 characters; Plus, Pro, Business, Enterprise and Education hold 5,000.
+- Save, then open a new chat.
+
+Test it: ask this, expect that
+
+```markdown
+Should I rewrite our small internal app in Rust?
+```
+
+**Expect:** the first sentence is a yes, no or conditional recommendation, there is no compliment or "Would you like me to" closer, and assumptions are labelled. If not, see [why a saved rule has no effect](https://agent-tune.com/guides/chatgpt-personality-settings#writing-samples-and-projects-override).
 
 ## Which setting should you change?
 
@@ -17,22 +43,19 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | A workflow for one project | Use [project instructions](https://agent-tune.com/guides/chatgpt-custom-instructions-examples#chatgpt-project-instruction-starters). They override your general rules inside that project. |
 | A different speaking voice | Open Settings → Voice and [compare voice options](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices). |
 
-**To save a rule**, open Settings → Personalization → Custom instructions → ChatGPT on web or desktop. On iOS or Android, open Settings → Customize ChatGPT. Enable customization and try this starter.
+Pick the setting that matches the change. The starter rules to paste are in the first block above.
 
-```markdown
-## Response rules
+Next step
 
-- Start with the direct recommendation or answer in the first sentence.
-- Keep routine replies brief; use structured headers only for multi-step comparisons.
-- State assumptions and flag uncertainties instead of smoothing over gaps.
-- Skip flattery, throat-clearing intros, and generic follow-up offers unless blocked.
-```
+[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
 
 ## Three Custom Instructions to try
 
 Choose one setup and test it with a familiar question. Starting with the Default preset helps you spot what your rules change.
 
 ### 1. Sharp Editor & Strategist
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 - Put the verdict and concrete tradeoff first; explain reasoning after.
@@ -75,6 +98,8 @@ Open **Settings → Voice → Voice** to hear the options in your account. These
 | Breeze | Animated, earnest | Expressive storytelling |
 
 For shorter spoken answers, try adding these lines to Custom Instructions.
+
+Paste into: ChatGPT → Settings → Personalization → Custom instructions · limit 1,500 characters (Free and Go; 5,000 on Plus, Pro, Business, Enterprise and Education)
 
 ```markdown
 ## Voice & Spoken Cadence

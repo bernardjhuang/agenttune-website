@@ -24,6 +24,24 @@ Should I spend a month building a prototype? No customers have asked for it yet.
 
 Look for a way to test demand before committing a month. [Edit the second-opinion template](https://agent-tune.com/library/#find-task=critic).
 
+## Where to paste your personality (every major AI app).
+
+| App / Agent | Where to paste | Full guide |
+| --- | --- | --- |
+| ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
+| Claude | Profile → Settings → Profile → Personal preferences | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
+| Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
+| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or Gems | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
+| Grok & Grok Bot | X / grok.com: Customize Grok · Grok Bot: Edit Profile → Description | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
+| Perplexity | Spaces → Space Settings → Custom Instructions | [Perplexity Spaces](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
+| Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
+
+Check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
+
+Next step
+
+[Which AI Model Matches Your Style? (25 families) →](https://agent-tune.com/tests/which-ai-matches-you)
+
 ## Six copy-paste AI personality prompts.
 
 Start with an instruction you can check in the next reply. Pick a block, paste it into your app settings, and trim anything you don't need:
@@ -85,20 +103,6 @@ Start with an instruction you can check in the next reply. Pick a block, paste i
 ```
 
 Want a custom mix? Use the [6-slider tuner](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#interactive-six-slider-tuner) or browse [AI Personality Templates](https://agent-tune.com/guides/ai-personality-templates).
-
-## Where to paste your personality (every major AI app).
-
-| App / Agent | Where to paste | Full guide |
-| --- | --- | --- |
-| ChatGPT | Settings → Personalization → Custom Instructions (limits vary by plan) | [ChatGPT Personality](https://agent-tune.com/guides/chatgpt-personality-settings) |
-| Claude | Profile → Settings → Profile → Personal preferences | [Claude Personality](https://agent-tune.com/guides/claude-personality) |
-| Meta Muse | Assistant icon → Identity → `Soul.md` | [Soul.md guide](https://agent-tune.com/guides/muse-personality) |
-| Google Gemini | Settings → Personal Intelligence → Instructions for Gemini, or Gems | [Gemini Personality](https://agent-tune.com/guides/gemini-personality) |
-| Grok & Grok Bot | X / grok.com: Customize Grok · Grok Bot: Edit Profile → Description | [Grok](https://agent-tune.com/guides/grok-personality-settings) · [Grok Bot](https://agent-tune.com/guides/grokbot-personality) |
-| Perplexity | Spaces → Space Settings → Custom Instructions | [Perplexity Spaces](https://agent-tune.com/guides/perplexity-spaces-custom-instructions) |
-| Coding Agents | `CLAUDE.md`, `~/.codex/AGENTS.md`, `.cursor/rules/*.mdc`, `GEMINI.md` | [All coding files](https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix) |
-
-Check for conflicting rules in the [Instruction Checker](https://agent-tune.com/tools/instruction-checker).
 
 ## Build your own with the 6-Slider AI Personality Tuner.
 

@@ -89,5 +89,10 @@
       "a": "Both september-2026-score.cjs and our browser scorer (resources/scoring/score.js) report legacy tie-broken counts alongside tie-preserving results (marking tied MBTI axes as X and listing all tied top DISC and Enneagram types openly)."
     }
   ],
-  "noindex": true
+  "noindex": true,
+  "nextStep": {
+    "label": "Why AI Personality Tests Overlap",
+    "href": "/research/ai-big-one-factor-collapse-mtmm-audit",
+    "kicker": "Next step"
+  }
 }

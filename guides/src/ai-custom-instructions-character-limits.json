@@ -110,5 +110,10 @@
     "accent": "fit?",
     "steps": "<p><a href=\"#platform-character-limits-table\">Compare limits</a> · <a href=\"#universal-580-char-template\">Try a short template</a></p>",
     "sourceLabel": "OpenAI help"
+  },
+  "nextStep": {
+    "label": "Instruction Checker (catch bloated & conflicting lines)",
+    "href": "/tools/instruction-checker",
+    "kicker": "Next step"
   }
 }

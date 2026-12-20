@@ -33,6 +33,10 @@ These are my communication preferences. They change how you report to me, not ho
 
 Start a fresh session after saving so Codex reloads `AGENTS.md`.
 
+Next step
+
+[GPT Astra — 6 checkpoints across the Personality Atlas →](https://agent-tune.com/models/gpt-astra)
+
 ## Work & Codex: ~/.codex/AGENTS.md and the retired picker.
 
 Codex reads `~/.codex/AGENTS.md` first, then repo root `AGENTS.md`, then nested folders down to your current directory—files closer to your working folder win conflicts. An `AGENTS.override.md` replaces its sibling `AGENTS.md`, and loading stops at `project_doc_max_bytes` (**32 KiB** default; see our [Codex guide](https://agent-tune.com/guides/codex-agents-md-guide)).

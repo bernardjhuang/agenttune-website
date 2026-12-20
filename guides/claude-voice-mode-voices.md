@@ -34,6 +34,10 @@ Wait for me to ask for details.
 
 Try it in a new voice chat. If it sounds too brief, change the length or ask for a full walkthrough.
 
+Next step
+
+[Change Claude's personality: Settings & 7 prompts →](https://agent-tune.com/guides/claude-personality)
+
 ## Using another assistant?
 
 Each app has its own voice controls. See [ChatGPT voice settings](https://agent-tune.com/guides/chatgpt-personality-settings#chatgpt-voice-mode-voices) or [Gemini Live voices](https://agent-tune.com/guides/gemini-live-voices-personal-intelligence).

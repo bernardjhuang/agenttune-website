@@ -82,5 +82,10 @@
       "href": "/library/"
     }
   ],
-  "noindex": true
+  "noindex": true,
+  "nextStep": {
+    "label": "How to give your AI a personality",
+    "href": "/guides/how-to-give-your-ai-a-personality",
+    "kicker": "Next step"
+  }
 }

@@ -95,5 +95,10 @@
       "note": "Documented the React + TypeScript architecture, keyboard accessibility, and synthetic demo inputs."
     }
   ],
-  "noindex": true
+  "noindex": true,
+  "nextStep": {
+    "label": "Try the Enneagram scoring playground",
+    "href": "/tools/enneagram-scoring-playground",
+    "kicker": "Next step"
+  }
 }

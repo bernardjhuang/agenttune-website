@@ -18,6 +18,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 | Claude Code | `~/.claude/CLAUDE.md` & `/output-style` | Repo `CLAUDE.md` | Subfolder `CLAUDE.md` & current command |
 | Meta Muse | `Identity.md` & `Memory.md` | Rules in `Soul.md` | Current chat turn |
 
+Next step
+
+[Instruction Checker (catch conflicting rules) →](https://agent-tune.com/tools/instruction-checker)
+
 ## Five reasons rules get ignored (and how to fix them).
 
 | Cause | What you see | Quick fix |

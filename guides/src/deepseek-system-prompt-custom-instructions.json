@@ -90,5 +90,10 @@
     }
   ],
   "promptModel": "any",
-  "promptDestination": "api"
+  "promptDestination": "api",
+  "nextStep": {
+    "label": "20 OpenRouter & Open-Source System Prompt Templates",
+    "href": "/guides/openrouter-open-source-system-prompt-templates",
+    "kicker": "Next step"
+  }
 }

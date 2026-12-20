@@ -24,6 +24,10 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 Unsure of your type? Take our [free 36-question Enneagram test](https://agent-tune.com/tests/enneagram) (~5 min, no signup). Wings only compare direct neighbors (`5w4` vs. `5w6`), and exact ties are shown openly ([how we score](https://agent-tune.com/methods)).
 
+Next step
+
+[Free 36-item Enneagram test (wings & ties shown) →](https://agent-tune.com/tests/enneagram)
+
 ## The nine copy-paste Enneagram AI prompts.
 
 **Tip:** Read the last "When unsure..." line of each block—if it feels like relief, start there.
@@ -45,6 +49,8 @@ User is Enneagram Type 2 (Helper). Notice what they're doing for others without 
 ```markdown
 User is Enneagram Type 3 (Achiever). Lead with outcomes—what this achieves and unlocks. Match their fast pace; over-explaining wastes time. Note real progress with one concrete observation, not hype. Stay tactical when they're executing. When unsure, focus on the outcome they want.
 ```
+
+### Show 6 more type prompts
 
 ### Type 4 — The Individualist
 

@@ -86,6 +86,11 @@
         <p>The endpoint at <code>https://agent-tune.com/mcp</code> is read-only and needs <strong>no API keys or signup</strong>.</p><div class="guide-table-wrap" role="region" aria-label="One-command setup across Claude Code, Claude Web, Cursor, and Codex.: table 1" tabindex="0"><table><thead><tr><th scope="col">Client / Agent</th><th scope="col">How to connect</th></tr></thead><tbody><tr><th scope="row">Claude Code CLI</th><td><code>claude mcp add --transport http agenttune https://agent-tune.com/mcp</code></td></tr><tr><th scope="row">Claude Web &amp; Desktop</th><td><strong>Settings → Connectors → Add custom connector</strong> → <code>https://agent-tune.com/mcp</code></td></tr><tr><th scope="row">Cursor (<code>.cursor/mcp.json</code>)</th><td><code>{"mcpServers":{"agenttune":{"url":"https://agent-tune.com/mcp"}}}</code></td></tr><tr><th scope="row">Codex CLI / other MCP clients</th><td>Use HTTP MCP at <code>https://agent-tune.com/mcp</code>, or point your agent to <code>https://agent-tune.com/SKILL.md</code>.</td></tr><tr><th scope="row">Web-fetching agents (no MCP)</th><td>Read <a href="/SKILL.md"><code>/SKILL.md</code></a>, <a href="/llms.txt"><code>/llms.txt</code></a>, or <a href="/agents"><code>/agents</code></a>.</td></tr></tbody></table></div>
       </section>
       <aside class="model-compatibility"><div class="prompt-picker-controls"><label for="guide-model">Adapt these prompts for another model<select id="guide-model" data-guide-model="any" data-guide-target="mcp"></select></label></div><p>The original text is shown first. Choose a model to preview adapted rules. For a full tuning and installation steps, <a data-guide-generator href="/tools/custom-instructions-generator#model=any&amp;target=mcp">open the prompt generator →</a></p></aside>
+
+      <aside class="next-step">
+        <p class="next-step-kicker">Next step</p>
+        <p><a href="/tools/instruction-converter">Instruction Converter — bounded marker merges across 7 formats <span aria-hidden="true">→</span></a></p>
+      </aside>
       <div class="divider tight"></div>
 
       <section>
