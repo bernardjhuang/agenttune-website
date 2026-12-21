@@ -275,10 +275,10 @@ function checkNote(h) {
   const scaled = /score/.test(checkScale(h));
   const num = "([+-]?\\d+(?:\\.\\d+)?)";
   let m = new RegExp(`^Original ${num}% \\(95% CI ${num}% to ${num}%\\); jury ${num}%\\.?$`).exec(note);
-  if (m) return `Original 95% CI ${roundHalfEven(m[2], 1)}% to ${roundHalfEven(m[3], 1)}%`;
+  if (m) return `Original 95% CI ${roundHalfEven(m[2], 1).toFixed(1)}% to ${roundHalfEven(m[3], 1).toFixed(1)}%`;
   m = new RegExp(`^Difference original ${num} \\(95% CI ${num} to ${num}\\), jury ${num} \\(95% CI ${num} to ${num}\\)\\.?$`).exec(note);
   if (m) {
-    const f = (x) => { const v = scaled ? roundHalfEven(Number(x), 2) : roundHalfEven(Number(x) * 100, 1); return `${v > 0 ? "+" : ""}${v}`; };
+    const f = (x) => { const v = scaled ? roundHalfEven(Number(x), 2) : roundHalfEven(Number(x) * 100, 1); return `${v > 0 ? "+" : ""}${v.toFixed(scaled ? 2 : 1)}`; };
     return `95% CI: original ${f(m[2])} to ${f(m[3])}; jury ${f(m[5])} to ${f(m[6])} points`;
   }
   if (/^Original mean [^;]*; jury mean [^.]*(?:\.\d+)?\.?$/.test(note)) return "";
