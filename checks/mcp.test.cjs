@@ -249,7 +249,7 @@ test('MCP sends bodies once: text is a short summary, structuredContent carries 
   const sum=(await tool('get_resource',{id,section:'summary'})).result;
   assert.match(sum.structuredContent.body,/> Answer:/);assert.ok(sum.structuredContent.body.length<2500);assert.equal(sum.structuredContent.section,'summary');
   const data=(await tool('get_resource',{id,section:'data'})).result;
-  assert.match(data.structuredContent.body,/\| Prompt Style/);assert.ok(data.structuredContent.body.length<full.structuredContent.body.length);
+  assert.match(data.structuredContent.body,/\| Prompt style/);assert.ok(data.structuredContent.body.length<full.structuredContent.body.length);
   const bad=(await tool('get_resource',{id:'ai-sycophancy-benchmark'})).result;assert.equal(bad.isError,true);assert.match(bad.content[0].text,/Nearest: .*ai-sycophancy-vs-false-contrarianism-benchmark/);
   const badSection=await tool('get_resource',{id,section:'half'});assert.equal(badSection.error.code,-32602);assert.match(badSection.error.message,/"section".*summary, data, full/);
 });

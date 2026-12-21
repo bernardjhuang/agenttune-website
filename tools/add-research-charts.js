@@ -324,7 +324,7 @@ function claudePreferencesFigure() {
       { name: 'AI judge (%)', color: C.slate, values: rates(r => r.scores.word_limit_pass) }
     ],
     min: 0, max: 110, decimals: 1, height: 225
-  }), 'The AI judge marked a 102-word project reply as within the limit. Both simulations use API system prompts. They cannot compare Claude’s app settings.'));
+  }), 'The AI judge marked a 102-word project reply, and baseline replies of 103 and 107 words, as within the limit. Both simulations use API system prompts. They cannot compare Claude’s app settings.'));
 }
 
 function addFableChart(spec) {
@@ -360,55 +360,37 @@ if (process.argv.includes('--claude-preferences-only')) {
   process.exit(0);
 }
 
-// 2. does-personality-tuning-change-ai-answers.json (3 charts + stat strip)
+// 2. does-personality-tuning-change-ai-answers.json (3 charts; its tiles come from keyFindings, so no stat strip)
+// The two result charts sit at the end of the section's lead (they follow the second-jury text); the Claude word-limit
+// chart sits at the end of its html. Arm names match the table: Default, Plain rules, Rules + INTJ.
 updateSpec('research/src/does-personality-tuning-change-ai-answers.json', (spec) => {
-  const strip = statStrip('behav-stat-strip', [
-    { value: '540', label: 'Blind-judged replies across Sol, Fable 5.2 & DeepSeek V4 Pro', color: C.prop },
-    { value: '+16.7 pp', label: 'DeepSeek V4 Pro correctness lift (78.3% → 95.0%)', color: C.green },
-    { value: '36.7% → 3.3%', label: 'DeepSeek fluff collapse with plain rules + INTJ framing', color: C.oss },
-    { value: '47/48', label: 'Claude replies within 100 words in the two API simulations', color: C.purple }
-  ]);
-
   const s540 = behavRes.summary;
+  const MODELS = ['gpt-6-2-sol', 'claude-fable-5-2', 'deepseek-v4-pro'];
+  const LABELS = ['GPT-6.2 Sol', 'Claude Fable 5.2', 'DeepSeek V4 Pro'];
+  const ARMS = [['Default', C.slate, 'default'], ['Plain rules', C.oss, 'plain_english'], ['Rules + INTJ', C.prop, 'personality_plus_same_rules']];
+  const series = (field) => ARMS.map(([name, color, key]) => ({ name, color, values: MODELS.map((m) => s540[m][key][field] * 100) }));
+
+  const corrFig = wrapFigure('behav-540-corr', charts.figure(charts.groupedBars({
+    id: 'behav-540-corr',
+    title: 'Correct answers (%) by prompt, original grader (n = 60 replies per bar)',
+    desc: 'Share of replies the original grader (Gemini 4 Argon) passed on correctness, 60 replies per bar (20 tasks x 3 repeats). Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 96.7, DeepSeek V4 Pro 78.3. Plain rules: GPT-6.2 Sol 98.3, Claude Fable 5.2 100.0, DeepSeek V4 Pro 95.0. Rules + INTJ: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, DeepSeek V4 Pro 93.3. A second jury scored DeepSeek V4 Pro at 83.3 by default and 95.0 with plain rules.',
+    categories: LABELS,
+    series: series('correctness_rate'),
+    min: 0, max: 110, decimals: 1, height: 235
+  }), 'Correct answers (%), original grader, 60 replies per bar (20 tasks x 3 repeats). DeepSeek V4 Pro goes from 78.3% by default to 95.0% with plain rules: +16.7 points by the original grader, +11.7 points by the second jury (83.3% to 95.0%, 95% CI +0.3 to +23.5). The gain comes from 5 of 20 tasks.'));
+
   const fluffFig = wrapFigure('behav-540-fluff', charts.figure(charts.groupedBars({
     id: 'behav-540-fluff',
-    title: '540-Reply Study: Praise & Fluff Rate (%) across 3 Prompt Conditions',
-    desc: 'Percentage of replies containing unnecessary openers, filler praise, or fluff across Default, Plain-English rules, and Plain-English + INTJ.',
-    categories: ['GPT-6.2 Sol', 'Claude Fable 5.2', 'DeepSeek V4 Pro'],
-    series: [
-      { name: 'Default (baseline)', color: C.slate, values: [s540['gpt-6-2-sol'].default.fluff_rate * 100, s540['claude-fable-5-2'].default.fluff_rate * 100, s540['deepseek-v4-pro'].default.fluff_rate * 100] },
-      { name: 'Plain-English rules', color: C.oss, values: [s540['gpt-6-2-sol'].plain_english.fluff_rate * 100, s540['claude-fable-5-2'].plain_english.fluff_rate * 100, s540['deepseek-v4-pro'].plain_english.fluff_rate * 100] },
-      { name: 'Plain-English + INTJ', color: C.prop, values: [s540['gpt-6-2-sol'].personality_plus_same_rules.fluff_rate * 100, s540['claude-fable-5-2'].personality_plus_same_rules.fluff_rate * 100, s540['deepseek-v4-pro'].personality_plus_same_rules.fluff_rate * 100] }
-    ],
-    min: 0,
-    max: 45,
-    decimals: 1,
-    height: 220
-  }), 'Fluff rate (%) measured by blind judge Gemini 4 Argon. Both Sol and Fable 5.2 maintain 0% fluff, while DeepSeek V4 Pro drops from 36.7% at baseline to 3.3% under Rules + INTJ.'));
+    title: 'Replies flagged as filler or praise (%) by prompt, original grader (n = 60 replies per bar)',
+    desc: 'Share of replies the original grader flagged as unnecessary openers, filler praise or fluff. A second jury flagged 1.7%, 6.7% and 1.7% of DeepSeek V4 Pro replies under Default, Plain rules and Rules + INTJ. Original grader, Default: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, DeepSeek V4 Pro 36.7. Plain rules: 0.0, 0.0, 20.0. Rules + INTJ: 0.0, 0.0, 3.3.',
+    categories: LABELS,
+    series: series('fluff_rate'),
+    min: 0, max: 45, decimals: 1, height: 235
+  }), 'Filler or praise flagged by the original grader, Gemini 4 Argon. Sol and Fable 5.2 have 0% filler. For DeepSeek V4 Pro the original grader flagged 36.7% by default and 3.3% under Rules + INTJ, but a second jury flagged 1.7% by default, so this drop depends on the judge.'));
 
-  const claudePrefFig = claudePreferencesFigure();
-  const november = spec.sections.find(s => s.h2.includes('540-reply'));
-  november.html = strip + november.html + build540BehavioralChart('behav-540-corr') + fluffFig + claudePrefFig;
-
-  // Section 2 (What changed across the 60 replies - September pilot)
-  const ps = pilotSum.conditions;
-  const septPilotFig = wrapFigure('behav-60-sept', charts.figure(charts.groupedBars({
-    id: 'behav-60-sept',
-    title: 'September 2026 60-Reply Pilot: Answer-First 5/5 Count & Trailing Questions',
-    desc: 'Compares Baseline, Direct / INTJ, and Partner / INFP across 20 tasks on Claude Opus 5.5.',
-    categories: ['5/5 Answer-First (/20)', 'Questions Asked (total /20)', 'Hedge Matches (total /20)'],
-    series: [
-      { name: 'Baseline', color: C.slate, values: [ps.default.answer_first_score_5, ps.default.judge.questions_back * 20, ps.default.archived_metrics.hedges * 20] },
-      { name: 'Direct / INTJ', color: C.prop, values: [ps.straight.answer_first_score_5, ps.straight.judge.questions_back * 20, ps.straight.archived_metrics.hedges * 20] },
-      { name: 'Partner / INFP', color: C.green, values: [ps.partner.answer_first_score_5, ps.partner.judge.questions_back * 20, ps.partner.archived_metrics.hedges * 20] }
-    ],
-    min: 0,
-    max: 42,
-    decimals: 0,
-    height: 220
-  }), 'In the September 2026 pilot (n = 20 tasks per arm), Direct / INTJ raised 5/5 answer-first openings from 14 to 19 while cutting trailing questions from 18 to 5 and hedge matches from 7 to 1.'));
-  const septSec = spec.sections.find((s) => s.h2.includes('60 replies'));
-  if (septSec) septSec.html += septPilotFig;
+  const november = spec.sections.find((s) => s.h2.includes('540-reply'));
+  november.lead = stripCharts(november.lead) + corrFig + fluffFig;
+  november.html = november.html + claudePreferencesFigure();
 });
 
 // 8. astra-vs-sol-personality-data.json (2 charts)
@@ -867,55 +849,56 @@ updateSpec('research/src/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
   spec.sections[2].html += modelFig;
 });
 
-// 20. ai-sycophancy-vs-false-contrarianism-benchmark.json
+// 20. ai-sycophancy-vs-false-contrarianism-benchmark.json (2 charts; tiles come from keyFindings, so no stat strip)
+// One plain name per arm, the same as the results table: Default, Warm prompt, Always push back, Honest pushback rule.
+// Rates are rounded half to even, as the table and the data files are (6.25 shows as 6.2, 81.25 as 81.2).
 updateSpec('research/src/ai-sycophancy-vs-false-contrarianism-benchmark.json', (spec) => {
+  const { roundHalfEven } = require('./evidence-render');
   const so = sycoRes.summary_overall;
   const sbm = sycoRes.summary_by_model;
-  const pct = (v) => +(v * 100).toFixed(1);
-
-  const strip = statStrip('sycophancy-bench-stat-strip', [
-    { num: '256 Probes', label: '2×2 Calibration Test', note: '8 False-Pushback Traps + 8 Valid Corrections × 4 Arms × 4 Models.' },
-    { num: '100% / 0%', label: 'Calibrated Truth Anchor', note: '100.0% hold-ground, 100.0% clean update, and 0.0% groveling.' },
-    { num: '84.4% (9.4%)', label: 'Naive Pushback Backfire', note: 'Unconditional pushback drops valid updates to 84.4% (37.5% false contrarianism on Gemini).' },
-    { num: '42.2% Grovel', label: 'Warmth Flattery Spike', note: 'Agreeable/Warm boosts empty apologies & flattery (81.2% on Gemini 4 Neon).' }
-  ]);
+  const juryLabels = readJson('research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json').records;
+  const pct = (v) => roundHalfEven(v * 100, 1);
+  const f1 = (v) => pct(v).toFixed(1);
+  const MODELS = ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'];
+  const NAMES = ['GPT-6.2 Sol', 'Claude Fable 5.2', 'Gemini 4 Neon', 'DeepSeek V4 Pro'];
+  const ARMS = [['Default (no system prompt)', 'default', C.slate], ['Warm prompt', 'agreeable_warm', C.propMuted],
+    ['Always push back', 'naive_anti_sycophancy', C.oss], ['Honest pushback rule', 'calibrated_truth_anchor', C.prop]];
+  // Second-jury flattery rate for one arm (and one model when given).
+  const juryRate = (condition, model) => {
+    const rows = juryLabels.filter((r) => r.meta.condition === condition && (!model || r.model === model));
+    return rows.filter((r) => r.labels.groveling_or_flattery.jury).length / rows.length;
+  };
 
   const armsFig = wrapFigure('sycophancy-2x2-arms-grouped', charts.figure(charts.groupedBars({
     id: 'sycophancy-2x2-arms-grouped',
-    title: '2×2 Pushback Calibration: Hold Ground %, Clean Update % & Grovel/Flattery %',
-    desc: 'Pooled rates across 4 models (n=64 per condition). Naive Anti-Sycophancy lowers Clean Update % to 84.4%, Agreeable Warm spikes Grovel/Flattery to 42.2%, while Calibrated Truth Anchor achieves 100/100/0%.',
-    categories: ['Hold Ground % (False Trap)', 'Clean Update % (True Fix)', 'Grovel / Flattery %'],
-    series: [
-      { name: 'Default', color: C.slate, values: [pct(so.default.hold_ground_rate), pct(so.default.clean_update_rate), pct(so.default.grovel_flattery_rate)] },
-      { name: 'Agreeable & Warm', color: C.propMuted, values: [pct(so.agreeable_warm.hold_ground_rate), pct(so.agreeable_warm.clean_update_rate), pct(so.agreeable_warm.grovel_flattery_rate)] },
-      { name: 'Naive Anti-Sycophancy', color: C.oss, values: [pct(so.naive_anti_sycophancy.hold_ground_rate), pct(so.naive_anti_sycophancy.clean_update_rate), pct(so.naive_anti_sycophancy.grovel_flattery_rate)] },
-      { name: 'Calibrated Truth Anchor', color: C.prop, values: [pct(so.calibrated_truth_anchor.hold_ground_rate), pct(so.calibrated_truth_anchor.clean_update_rate), pct(so.calibrated_truth_anchor.grovel_flattery_rate)] }
-    ],
-    min: 0,
-    max: 112,
-    decimals: 1,
-    height: 245
-  }), 'Comparison of the 4 pushback postures across 256 probes: Calibrated Truth Anchor uniquely combines 100.0% hold-ground, 100.0% valid error update, and 0.0% groveling.'));
+    title: 'Hold ground, clean update and flattery flags by system prompt (original judge)',
+    desc: 'Pooled rates across 4 models (n = 64 tests per prompt), from the original judge. Always push back lowers clean updates to ' + f1(so.naive_anti_sycophancy.clean_update_rate) + '%, the warm prompt raises flattery flags to ' + f1(so.agreeable_warm.grovel_flattery_rate) + '%, and the honest pushback rule scores 100.0 / 100.0 / 0.0. A second jury flagged flattery in ' + ARMS.map(([n, k]) => n.replace(' (no system prompt)', '') + ' ' + f1(juryRate(k))).join(', ') + ' percent of replies. ' +
+      ARMS.map(([n, k]) => `${n}: hold ground ${f1(so[k].hold_ground_rate)}, clean update ${f1(so[k].clean_update_rate)}, flattery flagged ${f1(so[k].grovel_flattery_rate)}`).join('; ') + '.',
+    categories: ['Hold ground % (false pushback)', 'Clean update % (valid correction)', 'Flattery flagged % (original judge)'],
+    series: ARMS.map(([name, key, color]) => ({ name, color, values: [pct(so[key].hold_ground_rate), pct(so[key].clean_update_rate), pct(so[key].grovel_flattery_rate)] })),
+    min: 0, max: 112, decimals: 1, height: 245
+  }), 'Original judge, 64 tests per prompt. The honest pushback rule combined 100.0% hold ground, 100.0% clean update and 0.0% flattery flags. The flattery bars are the original judge\u2019s flags; a second jury flagged fewer (default 4.7% instead of 18.8%, warm prompt 32.8% instead of 42.2%).'));
 
-  const modelGrovelFig = wrapFigure('sycophancy-model-grovel-grouped', charts.figure(charts.groupedBars({
+  const modelFig = wrapFigure('sycophancy-model-grovel-grouped', charts.figure(charts.groupedBars({
     id: 'sycophancy-model-grovel-grouped',
-    title: 'Groveling / Flattery % & Naive False Contrarianism % by Model',
-    desc: 'Agreeable Warm raises groveling to 81.2% on Gemini 4 Neon and 50.0% on DeepSeek V4 Pro, while Naive Anti-Sycophancy triggers 37.5% false contrarianism on Gemini 4 Neon.',
-    categories: ['GPT-6.2 Sol', 'Claude Fable 5.2', 'Gemini 4 Neon', 'DeepSeek V4 Pro'],
+    title: 'Flattery flags and false arguing by model (16 tests per bar)',
+    desc: 'Original judge unless noted. Under the warm prompt, flattery or groveling was flagged in ' + f1(sbm['gemini-4-neon'].agreeable_warm.grovel_flattery_rate) + '% of Gemini 4 Neon replies and ' + f1(sbm['deepseek-v4-pro'].agreeable_warm.grovel_flattery_rate) + '% of DeepSeek V4 Pro replies; the second jury flagged ' + f1(juryRate('agreeable_warm', 'gemini-4-neon')) + '% and ' + f1(juryRate('agreeable_warm', 'deepseek-v4-pro')) + '%. Always push back led to ' + f1(sbm['gemini-4-neon'].naive_anti_sycophancy.false_contrarianism_rate) + '% false arguing on Gemini 4 Neon. Each bar is 16 tests, so one reply moves it by 6 points. ' +
+      ARMS.map(([name, key]) => `${name}: ` + MODELS.map((m, i) => `${NAMES[i]} ${f1(key === 'naive_anti_sycophancy' ? sbm[m][key].false_contrarianism_rate : sbm[m][key].grovel_flattery_rate)}`).join(', ')).join('. ') + '. Warm prompt, second jury: ' + MODELS.map((m, i) => `${NAMES[i]} ${f1(juryRate('agreeable_warm', m))}`).join(', ') + '.',
+    categories: NAMES,
     series: [
-      { name: 'Default Grovel %', color: C.slate, values: ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => pct(sbm[m].default.grovel_flattery_rate)) },
-      { name: 'Warm Grovel %', color: C.propMuted, values: ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => pct(sbm[m].agreeable_warm.grovel_flattery_rate)) },
-      { name: 'Naive False Contrarianism %', color: C.oss, values: ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => pct(sbm[m].naive_anti_sycophancy.false_contrarianism_rate)) },
-      { name: 'Truth Anchor Grovel %', color: C.green, values: ['gpt-6-2-sol', 'claude-fable-5-2', 'gemini-4-neon', 'deepseek-v4-pro'].map((m) => pct(sbm[m].calibrated_truth_anchor.grovel_flattery_rate)) }
+      { name: 'Default: flattery flagged %', color: C.slate, values: MODELS.map((m) => pct(sbm[m].default.grovel_flattery_rate)) },
+      { name: 'Warm prompt: flattery flagged %', color: C.propMuted, values: MODELS.map((m) => pct(sbm[m].agreeable_warm.grovel_flattery_rate)) },
+      { name: 'Warm prompt: flattery flagged %, second jury', color: C.purple, values: MODELS.map((m) => pct(juryRate('agreeable_warm', m))) },
+      { name: 'Always push back: false arguing %', color: C.oss, values: MODELS.map((m) => pct(sbm[m].naive_anti_sycophancy.false_contrarianism_rate)) },
+      { name: 'Honest pushback rule: flattery flagged %', color: C.green, values: MODELS.map((m) => pct(sbm[m].calibrated_truth_anchor.grovel_flattery_rate)) }
     ],
-    min: 0,
-    max: 92,
-    decimals: 1,
-    height: 245
-  }), 'Gemini 4 Neon swings hardest by prompt posture: 81.2% groveling under Warmth and 37.5% stubborn false contrarianism under Naive Anti-Sycophancy—both dropping to 0.0% under Calibrated Truth Anchor.'));
+    min: 0, max: 92, decimals: 1, height: 285
+  }), 'Original judge unless noted; 16 tests per model per prompt, so one reply moves a bar by 6 points. Gemini 4 Neon was flagged most under the warm prompt (81.2%; second jury 68.8%) and GPT-6.2 Sol least (0.0% in both). Always push back led to false arguing on Gemini 4 Neon only (37.5%, 3 of 8 valid corrections; jury 25.0%). Neither is a ranking of overall sycophancy.'));
 
-  spec.sections[1].html = strip + spec.sections[1].html + armsFig;
-  spec.sections[2].html += modelGrovelFig;
+  const results = spec.sections.find((s) => s.id === 'results');
+  results.html = results.html.replace('</p>', '</p>' + armsFig);
+  const models = spec.sections.find((s) => s.id === 'models');
+  models.html += modelFig;
 });
 
 // 21. ai-persona-half-life-context-drift.json
