@@ -111,7 +111,7 @@ Stay within authorized scope, preserve existing accessibility checks, and flag m
       primaryStudyId: "prompt_syntax_wars",
       secondaryStudyId: "instruction_budget_cliff",
       chartType: "prompt_syntax",
-      researchInsight: "Frontend tasks are notorious for sprawling style guides that silently drop accessibility or state rules halfway down the file. In AgentTune's prompt phrasing study (n = 400), a short behavioral checklist got 80 of 80 correct at 26.3 mean words against 79 of 80 at 52.8 words for bare trait adjectives ('write clean modern React'). In our instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out. Short lists cost little, so this template packs semantic HTML, UI states, and token reuse into 7 tight top-and-bottom rules.",
+      researchInsight: "Frontend tasks are notorious for sprawling style guides that silently drop accessibility or state rules halfway down the file. In AgentTune's prompt phrasing study (n = 400), a short behavioral checklist got 80 of 80 correct at 26.3 mean words against 79 of 80 at 52.8 words for bare trait adjectives ('write clean modern React'). In our instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but that drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out. Short lists cost little, so this template packs semantic HTML, UI states, and token reuse into 7 tight top-and-bottom rules.",
       modelProfileWeights: { b5_O: 0.20, b5_C: 0.30, slop_low: 0.20, entropy_low: 0.15, hx_H: 0.15 }
     },
     teamHandoffs: {
@@ -385,7 +385,7 @@ Stay within authorized scope, protect prod data and CI harness integrity, and fl
       primaryStudyId: "instruction_budget_cliff",
       secondaryStudyId: "agent_autonomy_reasoning_shift",
       chartType: "budget_cliff",
-      researchInsight: "Testing instructions can get lost when buried inside huge repository docs. In AgentTune's instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, a drop whose 95% CI (-26.8 to +2.0 points) includes zero; Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. At 75 rules, rules buried in the middle passed 11 of 16 against 14 of 16 at the bottom, a gap within noise. This 7-rule contract keeps the anti-mocking and no-weakened-assertions invariants short and near the top and bottom, which may help.",
+      researchInsight: "Testing instructions can get lost when buried inside huge repository docs. In AgentTune's instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, a drop whose 95% CI (-26.8 to +1.9 points) includes zero; Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. At 75 rules, rules buried in the middle passed 11 of 16 against 14 of 16 at the bottom, a gap within noise. This 7-rule contract keeps the anti-mocking and no-weakened-assertions invariants short and near the top and bottom, which may help.",
       modelProfileWeights: { b5_C: 0.35, hx_H: 0.25, entropy_low: 0.20, pushback: 0.15, slop_low: 0.05 }
     },
     teamHandoffs: {

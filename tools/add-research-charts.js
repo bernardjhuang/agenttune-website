@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 'use strict';
+/* NOT PART OF THE BUILD, AND STALE: run once to place charts; the specs it wrote were then corrected by hand (12/21 review and
+ * re-check: arm names such as "Naive LARP" and "Calibrated Truth Anchor", the autonomy x20 means, claims the data do not support).
+ * research/src/*.json is now the source of truth for chart text. Do not rerun it without first reconciling its strings and
+ * captions with the current specs, or it will bring the old claims back. */
 /* Idempotently injects data-driven inline SVG charts and key-metric visual strips
  * across research/src/*.json specs and hand-authored research HTML pages.
  * Leaves research/ai-personality-five-models-2026.html and research.html's

@@ -293,7 +293,7 @@ function buildChartDatasets(briefs) {
       study_id: "instruction_budget_cliff",
       title: "Instruction Budget: All-3 Compliance & Correctness by Rule Count (n = 192)",
       unit: "%",
-      caption: "From AgentTune's instruction budget study (n = 192). Pooled all-3 compliance fell from 91.7% at 5 rules to 79.2% at 75, but the 95% interval of the drop (-26.8 to +2.0 points) includes zero. Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. No cliff is shown.",
+      caption: "From AgentTune's instruction budget study (n = 192). Pooled all-3 compliance fell from 91.7% at 5 rules to 79.2% at 75, but the 95% interval of the drop (-26.8 to +1.9 points) includes zero. Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. No cliff is shown.",
       rows: [
         { label: "5 Rules (~242 tok)", all3_pct: pct(cliff.by_budget["5"].all_three_pass_rate), correctness_pct: pct(cliff.by_budget["5"].task_correctness_rate) },
         { label: "15 Rules (~436 tok)", all3_pct: pct(cliff.by_budget["15"].all_three_pass_rate), correctness_pct: pct(cliff.by_budget["15"].task_correctness_rate) },

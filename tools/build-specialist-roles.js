@@ -150,7 +150,7 @@ const CHART_TEXT = {
   },
   budget_cliff: {
     title: "Rule Count: All-3 Compliance & Correctness by Rule Count (n = 192)",
-    caption: "From AgentTune's instruction-count study (n = 192). Pooled all-three compliance was 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out; Claude Fable 5.2 drove it. This test does not show a cliff."
+    caption: "From AgentTune's instruction-count study (n = 192). Pooled all-three compliance was 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out; Claude Fable 5.2 drove it. This test does not show a cliff."
   },
   reasoning_inflation: {
     title: "Reply Length at High vs. Low Reasoning Effort (n = 216)",
@@ -323,7 +323,7 @@ function buildHubBudgetChart(analysis) {
   const svg = charts.groupedBars({
     id: "roles-hub-budget-chart",
     title: "Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules)",
-    desc: `From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
+    desc: `From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +1.9 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages ${analysis.summary.mean_active_rules} rules (${analysis.summary.mean_characters} chars).`,
     categories: cliff.rows.map((r) => r.label.replace(/ \(.*\)/, "")),
     series: [
       { name: "All-3 Compliance %", color: "#5b4dc0", values: cliff.rows.map((r) => r.all3_pct) },

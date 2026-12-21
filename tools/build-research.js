@@ -66,6 +66,19 @@ for (const [key, markup] of Object.entries(legacy)) {
   if (!pattern.test(h)) throw new Error('Missing research marker: ' + marker);
   h = h.replace(pattern, () => '<!-- ' + marker + '_START -->' + markup + '<!-- ' + marker + '_END -->');
 }
+// The hub's JSON-LD dateModified follows the newest dated change: a changelog entry or a study revision (re-check 12/21: it sat
+// at 12/08 after the 12/21 hub rewrite, because it was typed by hand).
+{
+  const dates = [];
+  const day = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? dates.push(d) : 0);
+  try { for (const e of JSON.parse(fs.readFileSync(path.join(ROOT, 'research/changelog-src.json'), 'utf8')).entries || []) day(e.date); } catch (_) {}
+  const evDir = path.join(ROOT, 'research/evidence');
+  for (const f of fs.existsSync(evDir) ? fs.readdirSync(evDir).filter((x) => x.endsWith('.json')) : []) {
+    try { for (const r of JSON.parse(fs.readFileSync(path.join(evDir, f), 'utf8')).revisions || []) day(r.date); } catch (_) {}
+  }
+  const newest = dates.sort().pop();
+  if (newest) h = h.replace(/"dateModified":"\d{4}-\d{2}-\d{2}"/g, `"dateModified":"${newest}"`);
+}
 fs.writeFileSync(hp,h);
 require('./build-research-index').build(ROOT);
 console.log('Built five-model research article, dataset summaries and research hub.');

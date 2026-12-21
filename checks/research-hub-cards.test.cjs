@@ -56,9 +56,7 @@ test('card descriptions hold no number that is not on the study page and no chan
   const clauses = (b) => b.split(/[;.]\s+|\s+\(|\)\s*/).map((x) => x.replace(/\s+/g, ' ').trim().toLowerCase()).filter((x) => x.length >= 24);
   for (const c of cards) {
     const page = pageText(c.slug);
-    // The budget-cliff page still prints the rounded stored bound +2.0; the exact Newcombe bound is +0.019484, which is +1.9.
-    // The card uses the exact one. Remove this allowance when the page text says +1.9.
-    const exact = c.slug === 'ai-instruction-budget-cliff-lost-in-the-middle' ? ['1.9'] : [];
+    const exact = [];
     for (const tok of numbers(`${c.desc} ${c.title}`)) assert.ok(onPage(page, tok) || exact.includes(tok), `${c.slug}: card number ${tok} is not on the study page`);
     const desc = c.desc.replace(/\s+/g, ' ').toLowerCase();
     for (const [forStudies, before] of befores) {

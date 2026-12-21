@@ -707,7 +707,7 @@ function buildCommStyle() {
 function buildCodingAgent() {
   const rows = Q.CODING_STYLE_ITEMS.map((item, i) => `<tr><td>${i + 1}</td><td>${esc(item.dimension)}</td><td>${esc(item.prompt)}</td></tr>`).join('\n');
   const faqs = [
-    { q: 'Why does this quiz cap output near 10–12 rules?', a: 'In our 192-test instruction-count study, pooled compliance went from 91.7% (5 rules) to 79.2% (75 rules), but the 95% CI of that drop (-26.8 to +2.0 points) includes zero, so no cliff was shown. Short lists cost little.' },
+    { q: 'Why does this quiz cap output near 10–12 rules?', a: 'In our 192-test instruction-count study, pooled compliance went from 91.7% (5 rules) to 79.2% (75 rules), but the 95% CI of that drop (-26.8 to +1.9 points) includes zero, so no cliff was shown. Short lists cost little.' },
     { q: 'Can Claude Code, Codex, or Cursor run this quiz directly in my terminal?', a: 'Yes. Connect https://agent-tune.com/mcp and call get_test_spec(test="coding-agent-style"), or fetch /tests/coding-agent-style.md directly.' },
     { q: 'Will pasting the output overwrite my existing CLAUDE.md or AGENTS.md?', a: 'The exported snippet is wrapped in bounded agenttune:preferences markers so you or your agent can merge or remove only the communication section without touching build or repository rules.' }
   ];
