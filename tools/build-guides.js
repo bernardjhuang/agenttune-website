@@ -184,25 +184,24 @@ function tryThisHtml(t) {
 
 function buildResearchCiteAndTrail(spec, dates, url, ev = null) {
   const headline = stripTags(spec.h1).replace(/\.$/, "");
-  // A title that ends in ? or ! takes no extra full stop in APA.
-  const titleEnd = /[?!]$/.test(headline) ? "" : ".";
   const version = ev && ev.version ? String(ev.version) : "";
   const dataLine = ev ? EV.dataCitation(ev) : "";
-  const year = (dates.updated || dates.published || "2026").slice(0, 4);
-  const citeKey = `huang${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
+  // One APA 7 form with the full date of the cited version, the same as the evidence file and the MCP server.
+  const citeIso = (ev && EV.citeDate(ev)) || dates.updated || dates.published || "2026-01-01";
+  const [citeY, citeM, citeD] = citeIso.split("-").map(Number);
+  const year = String(citeY);
+  const citeKey = `agenttune${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
-  const apa = version
-    ? `Huang, B. (${year}). ${headline} (Version ${version}). AgentTune Technical Report. ${url}${dataLine ? `\n${dataLine}` : ""}`
-    : `Huang, B. (${year}). ${headline}${titleEnd} AgentTune Technical Report. ${url}`;
-  const bibtex = `@techreport{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${dataLine ? `. ${dataLine}` : ""}}\n}`;
+  const apa = EV.citeApa({ title: headline, version, date: citeIso, url }) + (version && dataLine ? `\n${dataLine}` : "");
+  const bibtex = `@techreport{${citeKey},\n  author      = {{AgentTune}},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  month       = {${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][citeM - 1]}},\n  day         = {${citeD}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${dataLine ? `. ${dataLine}` : ""}}\n}`;
   const csl = JSON.stringify({
     id: citeKey,
     type: "report",
     title: headline,
-    author: [{ family: "Huang", given: "Bernard" }],
+    author: [{ literal: "AgentTune" }],
     publisher: "AgentTune",
     ...(version ? { version } : {}),
-    issued: { "date-parts": [[Number(year), Number(dates.updated.slice(5, 7)), Number(dates.updated.slice(8, 10))]] },
+    issued: { "date-parts": [[citeY, citeM, citeD]] },
     URL: url
   }, null, 2);
   const mdBrief = `> **${headline}** (Bernard Huang, ${longDate(dates.updated)}): ${summaryLine}\n> Source: [${url}](${url}) · [Markdown mirror](${url}.md)`;

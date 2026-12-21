@@ -86,7 +86,7 @@ test('public outputs: studies.json, per-study files and cite objects', () => {
   assert.equal(st.studies.length, slugs.length);
   assert.deepEqual(st.studies.map(s => s.id).sort(), slugs);
   for (const s of st.studies) {
-    assert.ok(s.cite.apa.startsWith('Huang, B. ('), s.id);
+    assert.ok(/^AgentTune\. \(\d{4}, [A-Z][a-z]+ \d{1,2}\)\. /.test(s.cite.apa), s.id);
     assert.ok(s.cite.apa.endsWith(s.url), s.id);
     assert.ok(!/[?!]\./.test(s.cite.apa), `${s.id} stray period`);
     assert.match(s.cite.bibtex, /^@techreport\{/);

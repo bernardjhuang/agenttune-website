@@ -605,8 +605,25 @@ function isBasedOn(ev, name, root = ROOT) {
   };
 }
 
+// ---------- citation (one APA 7 form for the page, the evidence file and the MCP server) ----------
+const CITE_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// The date of the cited version: the revision that carries ev.version, else the newest revision, else `fallback`.
+function citeDate(ev, fallback) {
+  const revs = (ev && Array.isArray(ev.revisions) ? ev.revisions : []).filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""));
+  const own = revs.find((r) => String(r.version) === String(ev && ev.version));
+  return own ? own.date : revs.map((r) => r.date).sort().pop() || fallback || "";
+}
+// AgentTune. (2026, December 21). Title (Version 1.2). https://agent-tune.com/research/<slug>
+function citeApa({ title, version, date, url }) {
+  const t = String(title || "").trim().replace(/\.$/, "");
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || "");
+  const when = m ? `${m[1]}, ${CITE_MONTHS[Number(m[2]) - 1]} ${Number(m[3])}` : String(date || "n.d.").slice(0, 4) || "n.d.";
+  const end = version ? ` (Version ${version}).` : /[?!]$/.test(t) ? "" : ".";
+  return `AgentTune. (${when}). ${t}${end} ${url}`;
+}
+
 module.exports = {
-  exactify, exactHeadline, weakAgreementLabels, withAgreementFlag, tierOf, TIER_TEXT, tooFewUnits, checkNote, roundHalfEven, fixedHalfEven, pctFixed, checkValue, checkScale, linkScripts, GLOSSARY,
+  exactify, exactHeadline, weakAgreementLabels, withAgreementFlag, tierOf, TIER_TEXT, tooFewUnits, checkNote, roundHalfEven, fixedHalfEven, pctFixed, citeDate, citeApa, checkValue, checkScale, linkScripts, GLOSSARY,
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
   dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT
