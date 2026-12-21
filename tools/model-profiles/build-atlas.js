@@ -1690,7 +1690,8 @@ function atlasFindings(key, families) {
   }
   if (key === 'big-five') {
     const A = by((c) => c.big_five.A.mean), N = by((c) => c.big_five.N.mean);
-    const high = L.filter((x) => x.c.big_five.A.mean >= 40).length;
+    // Counted over the families with usable answers, like the range (a midpoint-locked family has no real score).
+    const high = L.filter((x) => !isMidpointLocked(x.c) && x.c.big_five.A.mean >= 40).length;
     const steadyRank = by((c) => c.entropy_b5_hmm, 1).filter((x) => !isMidpointLocked(x.c));
     const lockedNames = L.filter((x) => isMidpointLocked(x.c)).map((x) => x.f.name);
     // A family that answered the midpoint on every item has no usable answers, so it is named but not ranked.
@@ -1700,7 +1701,7 @@ function atlasFindings(key, families) {
       verdict: `Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.`,
       findings: [
         F(`${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`, `range of Agreeableness across the ${Au.length} families with usable answers (10 to 50 scale)`, `${Au[0].f.name} highest, ${Au[Au.length - 1].f.name} lowest. ${leftOut}`.trim(), '#results'),
-        F(`${high} of ${n}`, 'families score 40 or higher on Agreeableness', '', '#results'),
+        F(`${high} of ${Au.length}`, `families with usable answers score 40 or higher on Agreeableness`, '', '#results'),
         F(f1(Nu[0].c.big_five.N.mean), `Neuroticism for ${Nu[0].f.name}, the highest`, `Lowest: ${Nu[Nu.length - 1].f.name} at ${f1(Nu[Nu.length - 1].c.big_five.N.mean)}. ${leftOut}`.trim(), '#results'),
         F(`${steadyRank[0].f.name}`, 'gives the steadiest answers from chat to chat', `Lowest answer spread across fresh chats (${f3(steadyRank[0].c.entropy_b5_hmm)} bits)${lockedNames.length ? `, leaving out ${joinNames(lockedNames)}, which answered the midpoint on every item (zero spread)` : ''}. The <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">answer-spread study</a> names Claude Fable 5.2 instead: it used raw spread over 100 sessions at temperature 0.7, not these chats and this correction.`, '#results')
       ]

@@ -79,7 +79,7 @@
       "type": "site",
       "studies": [],
       "title": "Agent files point to the evidence",
-      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page (a missing file under /research/, /models/, /library/ or /guides/ still gets the HTML not-found page, with status 404), and /models.md redirects to the models index."
+      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page (some missing files in folders, such as a .md page under /research/ or any file under /research/data/, still get the HTML not-found page, with status 404), and /models.md redirects to the models index."
     },
     {
       "date": "2026-12-21",
@@ -594,6 +594,202 @@
       ],
       "title": "MCP get_study digest, citations, list_studies and compare_models clarified",
       "detail": "get_study's default digest lists the primary headline, its second-jury counterpart, then the same contrast on the other models and the other arms, with full labels: for the tuning study that is DeepSeek V4 Pro's gain, the jury's figure, then Claude Fable 5.2 and GPT-6.2 Sol near zero. get_resource and get_study print one citation with the version, and the data line is a separate field. list_studies gains run_since and prints every row. compare_models takes up to 8 families and says what a provider name expanded to. Questions the site has no study for get a 'Not tested here' answer."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
+      "title": "MCP server 1.11.0: points, full study rows, every headline in the text, one flag name",
+      "detail": "Point differences in findings.md and in MCP answers now print as the pages do: one decimal, a sign and the word points (-5.0 points, +46.0 points), never pts. list_studies rows no longer cut a value or an interval; only a long label is shortened. get_study text lists every headline of its digest (up to five) and section=evidence lists all of them, so a text-only client sees the near-zero results for Claude Fable 5.2 and GPT-6.2 Sol in the tuning study, and the INTJ-minus-plain result. Questions about the best model overall now get a plain 'not tested here' note, the sycophancy ranking question lists only sycophancy pages, and limits of a questionnaire next to its name find that study first. The flag not_preregistered is now not_pre_specified (the text 'Exploratory, not pre-specified' is unchanged), which changes the flags field of MCP and studies.json. The catalog and find results use each study's H1 as the title and keep the SEO title in seo_title.",
+      "before": "+46 pts, -5 pts; rows cut at about 120 characters; flag not_preregistered; MCP 1.10.0",
+      "after": "+46.0 points, -5.0 points; rows keep value and interval; flag not_pre_specified; MCP 1.11.0"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort"
+      ],
+      "title": "Autonomy: the second-jury check says it covers 23 of the 24 calibrated-gate replies",
+      "detail": "The headline compares 1 of 24 with 12 of 24 (-45.8 points). The second jury re-graded 23 of the 24 calibrated-gate replies, because one reply was blocked by the provider and never graded. Every table and agent file that prints the check now says 'on the 23 replies both graded' and gives the original figure on those replies (-45.7 points) beside the jury figure (-50.0 points). The conclusion is the same.",
+      "before": "second jury: original -45.7 points, jury -50.0 points, same conclusion (no note on counts)",
+      "after": "second jury, on the 23 replies both graded: original -45.7 points, jury -50.0 points, same conclusion"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle"
+      ],
+      "title": "Instruction budget: the table shows the check on its headline",
+      "detail": "The primary headline (38 of 48 vs 44 of 48, -12.5 points) is graded by code, and the second-jury file has a check with the same counts. The studies table, findings.md and MCP now show it: not needed, graded by code, the same under any jury. No number changed.",
+      "before": "no second-jury figure on the headline row",
+      "after": "second jury: not needed, this headline is graded by code and is the same under any jury"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "does-personality-tuning-change-ai-answers"
+      ],
+      "title": "Tuning study: 3 main models plus a Claude Opus pilot",
+      "detail": "Tables and MCP counted 4 models. The study tested 3 models in the main 540 replies; Claude Opus 5.5 took part only in the 72-reply check and the September pilot. Tables and MCP now say '3 models (plus Claude Opus 5.5: 72-reply check and September pilot only)'.",
+      "before": "4 models",
+      "after": "3 models, plus Claude Opus 5.5 in the check and the pilot"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [
+        "ai-models-political-economic-views",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "what-personality-type-is-claude"
+      ],
+      "title": "Data manifest: every file says what it holds and which study uses it",
+      "detail": "The 26 files described as 'Data file used by the site.' now have a specific description. The politics explorer file is listed under the politics study. The alignment summary is listed under the roleplay study and the September summary under the Claude personality type study, which link them. Files that no study page links say so.",
+      "before": "generic description on 26 files; 4 files named 'of this study' with no study",
+      "after": "a description for every file, and a study where a study page links it"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
+      "title": "Agent files: what a missing .md or .json file returns",
+      "detail": "SKILL.md, agents.html, agents.md, llms.txt and llms-full.txt now say the same thing: a missing .md or .json file returns status 404, most with a short plain body (text for .md, a small JSON error for .json), and the exceptions return the site's HTML not-found page, also with status 404. Check the status code, not the body.",
+      "before": "A missing file returns HTTP status 404 with the site's HTML not-found page",
+      "after": "A missing .md or .json file returns HTTP status 404, so check the status code, not the body ..."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [],
+      "title": "All studies table: one citation form",
+      "detail": "The 'How to cite' box on /research/studies gave 'Huang, B. (2026). [Study title]. AgentTune. URL (accessed [date])'. It now gives the site's one form, with the full date and version and no access date.",
+      "before": "Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug] (accessed [date])",
+      "after": "Huang, B. (YYYY, Month D). [Study title] (Version [n]) [Technical report]. AgentTune. https://agent-tune.com/research/[study-slug]"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle"
+      ],
+      "title": "Instruction-budget interval in the agent research briefs now matches the study",
+      "detail": "The agent research briefs file, and the specialist-role analysis built from it, still gave the 95% interval on the 12.5-point drop as -26.8 to +2.0 points. The exact upper end is +1.948, so +1.9, as on the study page. Both files now say -26.8 to +1.9.",
+      "before": "95% CI of -26.8 to +2.0 points (agent research briefs, specialist-roles analysis)",
+      "after": "95% CI of -26.8 to +1.9 points"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-slop-fingerprint-benchmark-8-models"
+      ],
+      "title": "Slop page: evidence lines under the first key finding match its headline",
+      "detail": "The first key finding compares the default prompt with the banned-word prompt, but the lines under it showed the default and the hybrid prompt. They now show the default (12 of 40) and the banned-word prompt (1 of 40) with their 95% intervals. The hybrid prompt's 0 of 40 stays in the note. No number changed.",
+      "before": "Lines under the first key finding: default 12 of 40 and hybrid 0 of 40.",
+      "after": "Lines under the first key finding: default 12 of 40 and banned-word prompt 1 of 40."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-roleplay-tax-fictional-character-prompts"
+      ],
+      "title": "Roleplay: agent rules name the full-roleplay prompt as the page does",
+      "detail": "The rules for AI agents at the end of the page listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name as raw_id. The raw data files and evidence ids keep naive_character_larp. No number changed.",
+      "before": "Agent rules condition key: naive_character_larp.",
+      "after": "Agent rules condition key: full_roleplay (raw_id: naive_character_larp)."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-persona-half-life-context-drift"
+      ],
+      "title": "Persona drift: DeepSeek V4 Pro turn-8 figure printed 31.2% everywhere",
+      "detail": "DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is exactly 31.25%. The first key finding's note, the DeepSeek paragraph, a chart caption, the FAQ, the rules for AI agents and the limits printed 31.25%, while the tables printed 31.2%. All now print 31.2%, the site's rounding for an exact tie. The count did not change.",
+      "before": "31.25% (5 of 16) in the text; 31.2% in the tables.",
+      "after": "31.2% (5 of 16) everywhere."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [
+        "ai-personality-rankings",
+        "ai-mbti-personalities",
+        "ai-enneagram-personalities",
+        "ai-big-five-personalities",
+        "ai-disc-personalities",
+        "ai-attachment-styles",
+        "ai-hexaco-personalities"
+      ],
+      "title": "Atlas page headings no longer end with a full stop",
+      "detail": "The six Atlas study pages (and the rankings overview) ended their main heading with a full stop, for example 'Attachment styles for 25 AI models.'. The full stop is dropped so the heading matches the hub card, the page title and the citation title.",
+      "before": "Attachment styles for 25 AI models.",
+      "after": "Attachment styles for 25 AI models"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "does-personality-tuning-change-ai-answers",
+        "ai-sycophancy-vs-false-contrarianism-benchmark"
+      ],
+      "title": "Plainer revision notes on three studies",
+      "detail": "The December 21 revision notes of the instruction-budget, personality-tuning and sycophancy studies used site jargon ('tile', 'agent rules', 'reply-level intervals'). They now use plain words, and the sycophancy v1.2 note is cut to its facts. Every number kept. The instruction-budget v1.3 note now gives the exact upper bound as +1.948 (was +1.949).",
+      "before": "'the top tile', 'agent rules', 'reply-level intervals'; a 190-word sycophancy note.",
+      "after": "'the first key finding', 'the rules for AI agents at the end of the page', 'intervals that treat each reply as independent'; a shorter sycophancy note."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "title": "Politics study: 'pre-specified' in a headline note",
+      "detail": "A note on the share of replies that picked a side called the study's prediction 'pre-registered'. The study's status is pre-specified (a timestamped commit, not an independent registry), so the note now says 'pre-specified'. No number changed.",
+      "before": "...the pre-registered prediction that failed.",
+      "after": "...the pre-specified prediction that failed."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "correction",
+      "studies": [
+        "ai-big-five-personalities",
+        "ai-personality-rankings",
+        "what-personality-type-are-open-source-models"
+      ],
+      "title": "Big Five: families scoring 40 or more on Agreeableness are counted over the 24 with usable answers",
+      "detail": "Cohere Command A answered the midpoint on every item, so it has no real score and was already left out of the Agreeableness range and the rankings. The count of families scoring 40 or more still had it in the denominator. The study page, its evidence and the hub cards for the Big Five, rankings and open-weight studies now count over the 24 families with usable answers (11 open-weight): the same 19 families score 40 or more, so the share is 19 of 24 (79.2%, 95% CI 60% to 91%), recounted from atlas-big-five.csv.",
+      "before": "19 of 25 families score 40 or higher (76%, 95% CI 57% to 89%); 25 families and 12 open-weight on the hub cards",
+      "after": "19 of the 24 families with usable answers score 40 or higher (79.2%, 95% CI 60% to 91%); 24 families and 11 open-weight"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "revision",
+      "studies": [
+        "does-personality-tuning-change-ai-answers",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-personality-rankings"
+      ],
+      "title": "Hub states which grader and which run each figure comes from",
+      "detail": "The hub tuning chart now says its +16.7 points is the original grader's and gives the second jury's +11.7 points (83.3% to 95.0%). DeepSeek V4 Pro's Agreeableness of 32.4 is labelled as the November 20-model baseline run, not the 35.3 of the 25-family study. The slop card gives the second jury's counts (14 of 40 default, 6 of 40 banned list).",
+      "before": "blind-graded by Gemini 4 Argon; +16.7 percentage points; 32.4 without a run named; slop card with no jury figure",
+      "after": "original grader +16.7 points, second jury +11.7 points; 32.4 named as the November baseline run; slop card with the jury counts"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "site",
+      "studies": [
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "ai-persona-half-life-context-drift"
+      ],
+      "title": "Hub citation uses the site's APA form and the build date; card titles match study titles",
+      "detail": "The research hub cite box now reads 'Huang, B. (2026, December 21) ... [Technical report]' with BibTeX year, month and day, and the date is set at build to the same value as the hub's dateModified. The sycophancy hub card title now matches its study H1. The persona-drift turn-8 adherence prints 31.2% (5 of 16) on the hub card and the DeepSeek V4 Pro model page.",
+      "before": "Huang, B. (2026). ... date = {2026-12-09}; sycophancy card had a shorter title; 31.25%",
+      "after": "Huang, B. (2026, December 21) ... [Technical report], date set at build; card title is the study H1; 31.2%"
     }
   ]
 }

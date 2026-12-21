@@ -629,6 +629,11 @@
       "path": "research/data/december-2026-ai-politics-economics-numbers.csv",
       "role": "summary",
       "description": "One row per policy number asked for (16): the current US value, then each model's answer in its own column."
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-explorer.json",
+      "role": "explorer",
+      "description": "Every model's answers by question, as the page's answer explorer reads them: the battery, the open replies, the economists' view, the ballot measures and the numbers asked for (17 models)."
     }
   ]
 }

@@ -348,10 +348,8 @@ const FILE_NOTES = {
   'research/data/specialist-roles-analysis.json': { description: 'The analysis behind the 25 specialist role prompts: for each role its scores, studies and telemetry. Read by the role pages; not study data.' },
   'research/data/specialist-roles-taxonomy.json': { description: 'The taxonomy of 72 specialist roles, each scored on demand, team leverage, failure specificity and grounding, with the top 25 marked as selected. Not study data.' },
 };
-// Files a study uses that its evidence file does not list (the evidence source is edited by the study's owner, not here).
-const EXTRA_DATA_FILES = {
-  'ai-models-political-economic-views': [{ path: 'research/data/december-2026-ai-politics-economics-explorer.json', role: 'explorer', description: "Every model's answers by question, as the page's answer explorer reads them: the battery, the open replies, the economists' view, the ballot measures and the numbers asked for (17 models)." }],
-};
+// Files a study uses that its evidence file does not list (none at present; the evidence files list their own).
+const EXTRA_DATA_FILES = {};
 
 // ---------- main ----------
 function build() {
