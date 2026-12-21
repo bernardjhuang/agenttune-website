@@ -689,7 +689,7 @@
     "mixed_sampling",
     "small_cells",
     "self_report_instrument",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 3.2763,

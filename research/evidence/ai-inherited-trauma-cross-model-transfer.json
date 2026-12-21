@@ -940,7 +940,7 @@
   ],
   "flags": [
     "small_cells",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 2.1619,

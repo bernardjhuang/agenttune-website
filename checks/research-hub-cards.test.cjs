@@ -78,7 +78,7 @@ test('card meta, dates, judge label and data-n come from the evidence file and m
     const fam = /(\d+) famil/i.exec(c.meta);
     if (fam) assert.ok(new RegExp(`${fam[1]} families|${fam[1]} AI families|${fam[1]} model families|${fam[1]} Families|three families|four families|${{ 3: 'three', 4: 'four' }[fam[1]] || 'x'} families`, 'i').test(page), `${c.slug}: meta says ${fam[1]} families, the page does not`);
     const mod = /^(\d+) models/.exec(c.meta);
-    if (mod) assert.equal(Number(mod[1]), (s.models || []).length, `${c.slug} model count`);
+    if (mod) assert.equal(Number(mod[1]), s.models_main_count ?? (s.models || []).length, `${c.slug} model count (main models; a pilot-only model is a note)`);
   }
 });
 

@@ -852,7 +852,7 @@
     }
   ],
   "flags": [
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 1.3366,

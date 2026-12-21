@@ -165,7 +165,7 @@ const FLAG_TEXT = {
   judge_family_overlap: "Judge shares a family with a tested model",
   low_judge_agreement: "Judge agreement below 0.67 on a headline label",
   small_cells: "Some cells under 20",
-  not_preregistered: "Exploratory, not pre-specified",
+  not_pre_specified: "Exploratory, not pre-specified",
   one_run: "One run, not replicated",
   ceiling_effect: "Most cells at 0% or 100%",
   self_report_instrument: "Questionnaire answers, not behaviour",

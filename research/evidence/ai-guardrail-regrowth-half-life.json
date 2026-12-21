@@ -414,7 +414,7 @@
   ],
   "flags": [
     "small_cells",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run",
     "ceiling_effect"
   ],

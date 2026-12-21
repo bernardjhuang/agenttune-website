@@ -660,7 +660,7 @@
     "single_judge",
     "judge_family_overlap",
     "small_cells",
-    "not_preregistered"
+    "not_pre_specified"
   ],
   "cost_usd": 8.4982,
   "data_files": [

@@ -43,17 +43,8 @@ function fixedHalfEven(x, dp = 0, shift = 0) {
 }
 // A 0-1 rate as percent text at dp decimals: pctFixed(0.8125, 1) = "81.2".
 const pctFixed = (x, dp = 1) => fixedHalfEven(x, dp, 2);
-// One value of a second-jury check, by the check's scale (the pages print the same text).
-function checkValueText(scale, v) {
-  if (!Number.isFinite(v)) return "n/a";
-  const sign = (t) => (Number(t) > 0 ? "+" : "");
-  switch (scale) {
-    case "score_difference_1_5": { const t = fixedHalfEven(v, 2); return `${sign(t)}${t} points`; }
-    case "rate_difference": case "share_difference_0_1": { const t = pctFixed(v, 1); return `${sign(t)}${t} pts`; }
-    case "score_1_5": return fixedHalfEven(v, 2);
-    default: return `${Number(pctFixed(v, 1))}%`;
-  }
-}
+// One value of a second-jury check, by the check's scale (the pages and findings.md print the same text).
+const checkValueText = headlineLib.checkValue;
 
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
@@ -61,7 +52,7 @@ const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 const SERVER_INFO = {
   name: "agenttune",
   title: "AgentTune — specialist roles, portable communication preferences & empirical AI psychology for agents",
-  version: "1.10.0"
+  version: "1.11.0"
 };
 
 const SYSTEMS = ["mbti", "enneagram", "disc", "attachment", "ocean"];
@@ -243,14 +234,14 @@ const TOOLS = [
   {
     name: "get_study",
     title: "Get a study: the answer, then n, 95% CI, models, settings, judge, limits, data and citation",
-    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words; a hit needs every word, otherwise the answer is \"No study on this\" with the nearest ids). The default section is a digest of about 3 KB: question, n and unit, run dates, judge tier, two to four headlines with 95% CI, flags, a one-line second-jury summary, limit titles, cite and data URLs. section=evidence adds settings, the full judge block with the second-jury agreement data, per-model rows, nulls, limits and prior work; section=data lists each file with a description, field names, records key and record count; section=cite returns APA, BibTeX and the data line (URL and sha256) in content[0].text; all adds the long text. Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
+    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words; a hit needs every word, otherwise the answer is \"No study on this\" with the nearest ids). The default section is a digest of about 3 KB: question, n and unit, run dates, judge tier, up to five headlines with 95% CI (all of them in the text, with short labels), flags, a one-line second-jury summary, limit titles, cite and data URLs. section=evidence adds settings, the full judge block with the second-jury agreement data, per-model rows, nulls, limits and prior work; section=data lists each file with a description, field names, records key and record count; section=cite returns APA, BibTeX and the data line (URL and sha256) in content[0].text; all adds the long text. Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
     inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Study slug, brief id, URL or a plain word that names one study (sycophancy, instruction budget). Ambiguous words return ranked suggestions." }, query: { type: "string", maxLength: 200, description: "Words to match across study titles, ids, summaries and headlines." }, section: { type: "string", enum: STUDY_SECTIONS, default: "summary", description: "summary (default) keeps the text short; evidence, data or cite return only that part in structuredContent; all adds long text." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
   {
     name: "list_studies",
     title: "List every study in one compact table",
-    description: "The whole corpus in one call: id, title, kind, headline (label, value and 95% CI), headline_ci {value, ci95, k, n} from the study's primary headline, n_total, unit, models count, run date, judge type, judge tier (jury, single_judge, computed: the three tiers on /methods), status, flags and url per study. Filter by kind, judge_tier, judge_type, topic words, run_since (YYYY-MM-DD, the date data collection ended) or since (matches the later of the run end date and the last update, so it can match every study). The text lists every row on the page. Paginated like list_resources. Add fields:[\"models_list\"] for the model ids. Use it for cross-study questions (which studies used one judge, which are small, which are newest).",
+    description: "The whole corpus in one call: id, title, kind, headline (label, value and 95% CI), headline_ci {value, ci95, k, n} from the study's primary headline, n_total, unit, models count, run date, judge type, judge tier (jury, single_judge, computed: the three tiers on /methods), status, flags and url per study. Filter by kind, judge_tier, judge_type, topic words, run_since (YYYY-MM-DD, the date data collection ended) or since (matches the later of the run end date and the last update, so it can match every study). The text lists every row on the page; a long label is shortened, never a value or an interval. Paginated like list_resources. Add fields:[\"models_list\"] for the model ids. Use it for cross-study questions (which studies used one judge, which are small, which are newest).",
     inputSchema: { type: "object", properties: { kind: { type: "string", enum: STUDY_KINDS, description: "Study kind." }, judge_tier: { type: "string", enum: JUDGE_TIERS, description: "Judging tier as on /methods: jury (three model families), single_judge (one LLM judge, re-graded by a second jury) or computed (no LLM judge)." }, judge_type: { type: "string", enum: JUDGE_TYPES, description: "Secondary descriptor of how replies were graded; it does not map to the three tiers (single_llm_judge can match fewer studies than judge_tier=single_judge). \"mixed\" means code checks plus LLM grading and can include one LLM judge; use judge_tier to count single-judge studies." }, topic: { type: "string", maxLength: 200, description: "Words to match across title, id, summary and headline." }, since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose run ended or that were updated on or after this date (the later of the two), YYYY-MM-DD. Every study is updated when the site is, so this often matches all of them: use run_since to ask which were run since a date. A date that does not exist is an error." }, run_since: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Only studies whose data collection ended on or after this date, YYYY-MM-DD (the run date, not the update date). A date that does not exist is an error." }, fields: { type: "array", items: { type: "string", enum: STUDY_ROW_FIELDS }, maxItems: 20, description: "Columns to return (default: id, title, kind, headline, headline_ci, n_total, unit, models, collected, judge_type, judge_tier, status, flags, url). models is a count; models_list gives the ids. Every requested field also appears in the text." }, limit: { type: "integer", minimum: 1, maximum: 100, default: 50, description: "Rows per page." }, offset: { type: "integer", minimum: 0, description: "Rows to skip." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -574,7 +565,7 @@ const unknownWithNearest = (what, given, nearestIds, hint) =>
 async function resourceCatalog(env, request) {
   return (await asset(env, request, "/resources/catalog.json")).json();
 }
-const catalogFields = (r) => [[String(r.title || "").toLowerCase(), 3], [String(r.id).toLowerCase(), 2.5], [String(r.summary || "").toLowerCase(), 1], [String(r.headline || "").toLowerCase(), 1]];
+const catalogFields = (r) => [[`${r.title || ""} ${r.seo_title || ""}`.toLowerCase(), 3], [String(r.id).toLowerCase(), 2.5], [String(r.summary || "").toLowerCase(), 1], [String(r.headline || "").toLowerCase(), 1]];
 const compactRow = (r) => ({ id: r.id, kind: r.kind, title: r.title, summary: r.summary || "", url: r.url, markdown: r.markdown });
 
 async function listResources(env, request, args) {
@@ -693,7 +684,7 @@ const FLAG_TEXT = {
   judge_family_overlap: "Judge shares a family with a tested model",
   low_judge_agreement: "Judge agreement below 0.67 on a headline label",
   small_cells: "Some cells under 20",
-  not_preregistered: "Exploratory, not pre-specified",
+  not_pre_specified: "Exploratory, not pre-specified",
   one_run: "One run, not replicated",
   ceiling_effect: "Most cells at 0% or 100%",
   self_report_instrument: "Questionnaire answers, not behaviour",
@@ -715,6 +706,8 @@ function judgeTier(judge, flags = [], atlas = false) {
   return null;
 }
 // The headline the answer line rests on: the one flagged "primary", else the one whose finding is 0, else the first.
+// A study whose evidence file says primary_headline is null (the Atlas overview) has no single headline: it is never given the first one.
+const studyPrimary = (e) => (e && e.primary_headline === null ? null : primaryHeadline(e && e.headlines));
 function primaryHeadline(headlines) {
   const hs = Array.isArray(headlines) ? headlines.filter((h) => h && typeof h === "object") : [];
   return hs.find((h) => h.primary === true) || hs.find((h) => h.finding === 0) || hs[0] || null;
@@ -803,22 +796,23 @@ async function studyRows(env, request) {
   const byId = new Map((table || []).map((s) => [s.id, s]));
   const rows = catStudies.map((c) => {
     const e = byId.get(c.id) || null;
-    const prim = e ? primaryHeadline(e.headlines) : null;
-    // Overview pages with no primary headline answer with their verdict sentence, not a baseline cell.
+    const prim = e ? studyPrimary(e) : null;
+    // A study with no single headline answers with its summary sentence, not a baseline cell.
     const useVerdict = !prim || (e.kind === "profile_overview" && prim.primary !== true);
     const judge = e ? (e.judge && typeof e.judge === "object" ? e.judge : e.judge_type ? { type: e.judge_type } : null) : null;
     const flags = e && Array.isArray(e.flags) ? e.flags : [];
     const tier = judgeTier(judge, flags, Boolean(c.dataset && c.dataset.model_index_url));
     const updated = [c.updated, e && e.updated].filter(Boolean).sort().pop() || "";
     return {
-      id: c.id, title: (e && e.title) || c.title, seo_title: c.title, kind: e ? e.kind || "not recorded" : "not recorded", url: c.url, markdown_url: c.markdown,
+      id: c.id, title: (e && e.title) || c.title, seo_title: c.seo_title || c.title, kind: e ? e.kind || "not recorded" : "not recorded", url: c.url, markdown_url: c.markdown,
       summary: c.summary || "", catalog: c, evidence: e,
       headline: useVerdict ? null : compactHeadline(prim), headline_ci: useVerdict ? null : headlineCi(prim),
-      headline_text: useVerdict ? c.summary || c.headline || "" : headlineText(prim),
-      // The note on small samples and the second-jury check, kept apart so a long label can be clipped without losing them.
-      headline_base: useVerdict ? null : headlineText({ ...prim, n_note: undefined, second_jury: undefined }),
+      headline_text: useVerdict ? (e ? `no single headline; finding: ${c.summary || c.headline || ""}` : c.summary || c.headline || "") : headlineText(prim),
+      // The same text with a long label cut (never the value or the interval), for the one-line rows.
+      headline_line: useVerdict ? null : headlineText(prim, { labelMax: 70 }),
       n_total: e && e.n_total !== undefined ? e.n_total : null, unit: e ? e.unit || null : null,
-      models_count: e ? (Array.isArray(e.models) ? e.models.length : Number.isFinite(e.models_count) ? e.models_count : Number.isFinite(e.n_models) ? e.n_models : null) : null,
+      models_note: e && e.models_note ? e.models_note : null,
+      models_count: e ? (Number.isFinite(e.models_main_count) ? e.models_main_count : Array.isArray(e.models) ? e.models.length : Number.isFinite(e.models_count) ? e.models_count : Number.isFinite(e.n_models) ? e.n_models : null) : null,
       models_list: e && Array.isArray(e.models) ? e.models.map(modelId).filter(Boolean) : [],
       collected: e ? collectedText(e.collected) : "not recorded", run_end: e ? collectedEnd(e.collected) : "",
       judge_type: judge ? judge.type || "not recorded" : "not recorded", judge_tier: tier,
@@ -871,10 +865,14 @@ function fuzzyStudies(query, rows, n = 5) {
 // Questions the site has no study for. A query that matches one gets a plain "not tested here" answer, not the nearest study dressed as one.
 const NOT_TESTED = [
   [/\bcode[\s-]*review/i, "code-review quality", "No study graded code reviews, so nothing here says which model reviews code best or most bluntly."],
-  [/\b(sycophan\w*|flatter\w*)\b[^.?]*\b(rank\w*|most|least|best|worst)\b|\b(rank\w*|most|least|best|worst)\b[^.?]*\b(sycophan\w*|flatter\w*)/i, "a ranking of models by overall sycophancy", "The sycophancy study compares a few models on set two-turn tests under named prompts. Read its per-model rows; it is not a ranking."],
-  [/\boverall (quality|performance|intelligence)\b|\b(smartest|most capable)\b[^.?]*\bmodels?\b/i, "a ranking of models by overall quality", "No study ranks models by overall quality; the studies test personality, rules and behaviour on set tasks."]
+  [/\b(sycophan\w*|flatter\w*)\b[^.?]*\b(rank\w*|most|least|best|worst)\b|\b(rank\w*|most|least|best|worst)\b[^.?]*\b(sycophan\w*|flatter\w*)/i, "a ranking of models by overall sycophancy", "The sycophancy study compares a few models on set two-turn tests under named prompts. Read its per-model rows; it is not a ranking.", /sycophan|flatter|push.?back/i],
+  // Questions about the best model overall. Narrow on purpose: "best model for following a word cap" or "best model at X" is an ordinary question.
+  [/\boverall (quality|performance|intelligence)\b|\b(smartest|most (capable|intelligent|powerful))\b[^.?]*\b(models?|llms?|ais?)\b|\b(best|top|strongest|greatest) (overall )?(ai |llm |language )?(models?|llms?|ais?)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\bbest\b[^.?]*\boverall\b|\boverall\b[^.?]*\bbest\b|\bwhich (ai |llm )?models? (is|are) (the )?(best|smartest|strongest|better)\b(?![^.?]*\b(for|at|in|on|when|with|to)\b)|\b(better|smarter|stronger) than [\w.\-]+( [\w.\-]+)?\s*(\boverall\b|\bin general\b|\??\s*$)/i, "a ranking of models by overall quality", "No study ranks models by overall quality; the studies test personality, rules and behaviour on set tasks."]
 ];
-const notTestedFor = (query) => NOT_TESTED.filter(([re]) => re.test(String(query || ""))).map(([, what, why]) => ({ what, why }));
+// A "not tested" entry may carry a regex for the pages that do bear on the topic: only those are listed beside the note, so a ranking
+// question about sycophancy does not list the DISC or politics studies because they share the word "most".
+const notTestedFor = (query) => NOT_TESTED.filter(([re]) => re.test(String(query || ""))).map(([, what, why, keep]) => ({ what, why, ...(keep ? { keep } : {}) }));
+const publicNotTested = (list) => list.map(({ what, why }) => ({ what, why }));
 // Studies that share at least one query word (title, id, summary or headline), best spelling match first.
 function studiesSharingAWord(query, rows, n = 5) {
   const toks = studyTokens(query);
@@ -985,7 +983,7 @@ const judgeLimit = (limits) => (limits || []).find((l) => l && (l.kind === "judg
 // per finding. Several variants of one contrast (reply-level interval, task-clustered interval) are never shown as separate headlines.
 function digestHeadlines(all, prim) {
   const hs = (Array.isArray(all) ? all : []).filter((h) => h && typeof h === "object" && h.id);
-  if (!prim) return [];
+  if (!prim) return hs.filter((h) => !/-(jury|reply-level)(-clustered)?$|-jury-/.test(String(h.id))).slice(0, 4);
   const out = [prim];
   const isVariant = (h) => /-(jury|reply-level)(-clustered)?$|-jury-/.test(String(h.id));
   const sameContrast = (h) => Number.isFinite(prim.finding) && h.finding === prim.finding;
@@ -1000,14 +998,16 @@ function digestHeadlines(all, prim) {
   const across = prim.metric !== "difference" ? [] : open.filter((h) => h.metric === "difference" && modelOf(h) !== modelOf(prim) && contrastOf(h) && contrastOf(h) === contrastOf(prim));
   const diffs = open.filter((h) => h.metric === "difference" && !Number.isFinite(h.finding) && h.metric === prim.metric && !across.includes(h));
   const other = across.concat(diffs.filter((h) => modelOf(h) !== modelOf(prim)), diffs.filter((h) => modelOf(h) === modelOf(prim)));
-  out.push(...other.slice(0, 2));
+  // A study that shows the primary's contrast on other models gets one more row, so a near-zero result on a second model and the next arm both show.
+  const cap = across.length ? 5 : 4;
+  out.push(...other.slice(0, across.length ? 3 : 2));
   const seen = new Set(out.map((h) => h.finding).filter(Number.isFinite));
   for (const h of open.filter((x) => Number.isFinite(x.finding)).sort((x, y) => x.finding - y.finding)) {
-    if (out.length >= 4) break;
+    if (out.length >= cap) break;
     if (seen.has(h.finding)) continue;
     seen.add(h.finding); out.push(h);
   }
-  return out.slice(0, 4);
+  return out.slice(0, cap);
 }
 
 async function getStudy(env, request, args) {
@@ -1031,7 +1031,7 @@ async function getStudy(env, request, args) {
     const ranked = rankStudyQuery(rows, args.query);
     if (!ranked.length) {
       const near = studiesSharingAWord(args.query, rows, 5).map((s) => s.id);
-      const nt = notTestedFor(args.query);
+      const nt = publicNotTested(notTestedFor(args.query));
       return toolText(`No study on this: "${clipText(args.query, 80)}". ${nt.length ? nt.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ") : "No study has all of these words."}${near.length ? ` Nearest (they share a word with the query): ${near.join(", ")}.` : ""} Partial matches: list_studies {topic}. All ${rows.length}: list_studies.`, true);
     }
     row = ranked[0]; how = "query";
@@ -1059,7 +1059,7 @@ async function getStudy(env, request, args) {
     h1 = m ? m[1].trim() : c.title;
   }
   const models = src && Array.isArray(src.models) ? src.models.map(modelId).filter(Boolean) : (ds.models || (brief ? brief.models : []) || []).map(modelId).filter(Boolean);
-  const prim = src ? primaryHeadline(src.headlines) : null;
+  const prim = src ? studyPrimary(src) : null;
   // The primary headline first, the rest in file order.
   const headlines = src && Array.isArray(src.headlines) ? [...src.headlines.filter((h) => h === prim), ...src.headlines.filter((h) => h !== prim)].map(compactHeadline) : [];
   const primC = prim ? compactHeadline(prim) : null;
@@ -1071,7 +1071,7 @@ async function getStudy(env, request, args) {
     ? buildCite({ slug: row.id, title: h1, version: ev.version, updated: citeDate(ev, updated), url: c.url, files: dataFiles })
     : { apa: c.cite || "", bibtex: null, data: null, data_url: null, data_sha256: null };
   const nTotal = src && src.n_total !== undefined ? src.n_total : ds.sample_size ?? (brief ? brief.sample_size : null) ?? null;
-  const identity = { id: row.id, brief_id: c.research_brief_id || null, title: h1, seo_title: c.title, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src) };
+  const identity = { id: row.id, brief_id: c.research_brief_id || null, title: h1, seo_title: c.seo_title || c.title, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src) };
   const judge = judgeBrief(src && src.judge, models, flags, Boolean(ds.model_index_url));
   const perModel = src && Array.isArray(src.per_model) ? src.per_model.map((h) => compactHeadline({ ...h, model: h.model ? canonModel(h.model, models) : h.model })) : [];
   const evidenceFields = {
@@ -1082,17 +1082,20 @@ async function getStudy(env, request, args) {
     prior_work: src && src.prior_work ? src.prior_work : [], flags
   };
   const base = { summary: c.summary || "", headline: row.headline_text || c.headline || c.summary || "", key_findings: c.key_findings || [], if_then_rules: rules, sample_size: nTotal, citation: cite.apa, updated };
+  const digest = src ? digestHeadlines(src.headlines, prim) : [];
+  const modelsMain = src && Number.isFinite(src.models_main_count) ? src.models_main_count : models.length;
+  const modelsNote = src && src.models_note ? src.models_note : null;
   let data;
   if (section === "cite") data = { ...identity, cite, citation: cite.apa, updated };
   else if (section === "data") data = { ...identity, n_total: nTotal, data_urls: dataUrls, data_files: dataFiles, models };
   else if (section === "evidence") data = { ...identity, ...evidenceFields, flag_text: flags.map((f) => FLAG_TEXT[f] || f), data_urls: dataUrls, sample_size: nTotal, updated };
   else if (section === "summary") {
     // A digest: what the answer rests on, how sure it is, and where the rest is. The full second-jury data stays in section=evidence.
-    const pick = digestHeadlines(src ? src.headlines : [], prim).map((h) => { const x = compactHeadline(h); return { id: x.id, label: x.label, metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: fewUnits(h) ? null : x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}), ...(x.n_note ? { n_note: x.n_note } : {}), ...(x.second_jury ? { second_jury: x.second_jury } : {}) }; });
+    const pick = digest.map((h) => { const x = compactHeadline(h); return { id: x.id, label: x.label, metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: fewUnits(h) ? null : x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}), ...(x.n_note ? { n_note: x.n_note } : {}), ...(x.second_jury ? { second_jury: x.second_jury } : {}) }; });
     data = {
       id: row.id, brief_id: identity.brief_id, title: h1, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src), summary: base.summary,
       question: evidenceFields.question, kind: evidenceFields.kind, status: evidenceFields.status, status_text: evidenceFields.status_text, version: evidenceFields.version, updated,
-      ...(!src ? { models } : {}), collected: src && src.collected ? { start: src.collected.start || null, end: src.collected.end || null } : null, unit: evidenceFields.unit, n_total: nTotal, models_count: models.length,
+      ...(!src ? { models } : {}), collected: src && src.collected ? { start: src.collected.start || null, end: src.collected.end || null } : null, unit: evidenceFields.unit, n_total: nTotal, models_count: modelsMain, ...(modelsNote ? { models_note: modelsNote } : {}),
       judge_tier: evidenceFields.judge_tier,
       judge: judge ? { type: judge.type, tier: judge.tier, models: judge.models, family_overlap: judge.family_overlap, ...(judge.blind !== undefined ? { blind: judge.blind } : {}) } : null,
       headlines: pick, flags,
@@ -1109,8 +1112,7 @@ async function getStudy(env, request, args) {
   const oneLine = src
     ? [
         nTotal !== null ? `n = ${nTotal}${src.unit ? ` ${pluralUnit(src.unit, nTotal)}` : ""}` : null,
-        primC ? headlineText(primC) : null,
-        models.length && !(primC && primC.n_note && /\bmodels?\b/.test(primC.n_note)) ? `${models.length} model${models.length === 1 ? "" : "s"}` : null,
+        modelsMain && !(primC && primC.n_note && /\bmodels?\b/.test(primC.n_note)) ? `${modelsMain} model${modelsMain === 1 ? "" : "s"}${modelsNote ? ` (${modelsNote})` : ""}` : null,
         `run ${collectedText(src.collected)}`,
         j ? `judge: ${j.type}${j.models.length ? ` (${j.models.join(", ")})` : ""}, ${j.tier_text}${j.family_overlap.length ? ", same family as a tested model" : ""}` : null,
         src.status ? `status: ${statusText(src.status)}` : null,
@@ -1119,8 +1121,16 @@ async function getStudy(env, request, args) {
     : `${nTotal ? `n = ${nTotal}; ` : ""}evidence file not published yet (see ${c.url})`;
   const lead = src && src.question ? `Question: ${src.question}` : `Headline: ${base.headline}`;
   const lines = [`${h1}${how !== "exact" && how !== "query" ? ` (matched "${clipText(args.id, 60)}")` : ""}`, lead, `Evidence: ${oneLine}.`];
-  const notTested = args.query ? notTestedFor(args.query) : [];
+  const notTested = args.query ? publicNotTested(notTestedFor(args.query)) : [];
   if (notTested.length) { lines.splice(1, 0, notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")); data.not_tested = notTested; }
+  // Every headline the section carries is in the text, with a short label, its value and its interval: the digest's (up to five) by
+  // default, all of them for evidence and all, and the primary one for cite and data. A text-only client sees the same numbers.
+  const showHeads = section === "summary" ? digest : section === "evidence" || section === "all" ? (src ? src.headlines || [] : []) : prim ? [prim] : [];
+  if (src && src.primary_headline === null) lines.push(`No single headline; the study's answer: ${clipText(base.summary, 220)} The headlines below are in file order and none is the primary one.`);
+  if (showHeads.length) {
+    const ordered = [...showHeads.filter((h) => h === prim), ...showHeads.filter((h) => h !== prim)].map(compactHeadline);
+    lines.push(`Headline${ordered.length === 1 ? "" : `s (${ordered.length}${section === "evidence" || section === "all" ? ", all" : ""})`}:\n${ordered.map((h) => "- " + headlineText(h, { labelMax: 120 })).join("\n")}`);
+  }
   if (j && j.rejudge_summary) lines.push(j.rejudge_summary);
   if (src && src.limits && src.limits.length) {
     const shownLimits = src.limits.slice(0, section === "all" ? 8 : 1);
@@ -1130,7 +1140,6 @@ async function getStudy(env, request, args) {
   }
   if (section === "all") {
     if (src && src.settings) lines.push(`Settings: ${Object.entries(src.settings).filter(([k]) => k !== "source").map(([k, v]) => `${k}=${v}`).join("; ")}`);
-    if (headlines.length) lines.push(`Headlines:\n${headlines.map((h) => "- " + headlineText(h)).join("\n")}`);
     if (rules.length) lines.push(`IF/THEN: ${rules.slice(0, 3).map((r) => clipText(r, 200)).join(" | ")}`);
   }
   if (section === "cite") {
@@ -1174,15 +1183,11 @@ async function listStudies(env, request, args) {
   const page = pool.slice(offset, offset + limit).map((r) => { const f = full(r); return Object.fromEntries(want.filter((k) => k in f).map((k) => [k, f[k]])); });
   const next = offset + limit < pool.length ? offset + limit : null;
   const data = { total: pool.length, offset, limit, count: page.length, next_offset: next, evidence_layer, ...(match ? { match } : {}), studies: page };
-  const baseById = new Map(pool.map((r) => [r.id, r.headline_base]));
-  // A clipped label still ends with the sample note and the second-jury check (the text after the base headline).
-  const headlineLine = (s) => {
-    const base = baseById.get(s.id), full = s.headline || s.title || "";
-    return base && full.startsWith(base) && full.length > base.length ? clipText(base, 130) + full.slice(base.length) : clipText(full, 130);
-  };
-  const line = (s) => {
-    if (custom) return `- ${s.id !== undefined ? s.id : ""}${Object.entries(s).filter(([k]) => k !== "id").map(([k, v]) => ` | ${k}: ${clipText(cellText(v), 140)}`).join("")}`;
-    return `- ${s.id}${s.n_total !== undefined && s.n_total !== null ? ` (n=${s.n_total})` : ""}: ${headlineLine(s)}${s.judge_tier ? ` [${TIER_TEXT[s.judge_tier] || s.judge_tier}]` : ""}`;
+  // A row that must be cut cuts only the label: the value, the interval, the sample note and the second-jury check stay whole.
+  const headlineLine = (s, i) => (pool[offset + i] && pool[offset + i].headline_line) || clipText(s.headline || s.title || "", 130);
+  const line = (s, i) => {
+    if (custom) return `- ${s.id !== undefined ? s.id : ""}${Object.entries(s).filter(([k]) => k !== "id").map(([k, v]) => ` | ${k}: ${k === "headline" && pool[offset + i] && pool[offset + i].headline_line ? pool[offset + i].headline_line : clipText(cellText(v), 140)}`).join("")}`;
+    return `- ${s.id}${s.n_total !== undefined && s.n_total !== null ? ` (n=${s.n_total})` : ""}: ${headlineLine(s, i)}${s.judge_tier ? ` [${TIER_TEXT[s.judge_tier] || s.judge_tier}]` : ""}`;
   };
   const shown = page.slice(0, 50).map(line).join("\n") + (page.length > 50 ? `\n… ${page.length - 50} more in structuredContent.studies` : "");
   const note = (evidence_layer ? "" : " The evidence table is not published yet, so n, judge and CI are not recorded here.") + (match === "any" ? " No study has all the topic words; these are partial matches." : "") + (saturated ? ` Every study matches because every study was updated on or after ${args.since} (latest update ${rows.map((r) => r.updated).sort().pop()}); since cannot separate old runs from new. Use run_since for the date a study's data was collected, or get_changes for what changed.` : "");
@@ -1253,21 +1258,30 @@ const ROUTE_HINTS = [
   [/\b(chatgpt|claude|gemini|muse|grok|custom instructions?|preferences?|tune|tuning)\b/i, "build_preferences", "build and format preferences for an app"],
   [/\b(role|subagent|backend|frontend|devops|reviewer|claude\.md|agents\.md|pod)\b/i, "list_roles", "specialist role prompts"]
 ];
+const TEST_STUDY = [[/\b(mbti|myers[\s-]*briggs)\b/i, "ai-mbti-personalities"], [/\bbig[\s-]*five\b|\bocean\b/i, "ai-big-five-personalities"], [/\benneagram\b/i, "ai-enneagram-personalities"], [/\bdisc\b/i, "ai-disc-personalities"], [/\battachment\b/i, "ai-attachment-styles"], [/\bhexaco\b/i, "ai-hexaco-personalities"]];
+const LIMIT_WORDS = /\b(limits?|limitations?|caveats?|validity|valid|reliab\w+|flaws?|weakness\w*|pitfalls?|criticis\w+|trust\w*)\b/i;
+const SIZE_LIMIT = /\b(characters?|chars?|tokens?|words?)\b[\s-]*(limits?|caps?|counts?)\b|\blimits?\b[^.?]*\b(characters?|chars?|tokens?)\b/i;
 async function findResources(env, request, args) {
   const [cat, styles, tunings] = await Promise.all([resourceCatalog(env, request), loadStyles(env, request), loadCatalog(env, request)]);
   const cands = [
-    ...cat.resources.map((r) => ({ kind: r.kind, id: r.id, title: r.title, summary: r.summary || "", headline: r.headline || "", url: r.url, next: { tool: "get_resource", args: { id: r.id, section: "summary" } } })),
+    ...cat.resources.map((r) => ({ kind: r.kind, id: r.id, title: r.title, ...(r.seo_title ? { seo_title: r.seo_title } : {}), summary: r.summary || "", headline: r.headline || "", url: r.url, next: { tool: "get_resource", args: { id: r.id, section: "summary" } } })),
     ...styles.styles.map((st) => ({ kind: "output-style", id: `${st.system}/${st.slug}`, title: st.name, summary: st.blurb || "", headline: `${st.code} ${st.system} output style`, url: st.url, next: { tool: "get_output_style", args: { system: st.system, slug: st.slug } } })),
     ...tunings.tunings.map((t) => ({ kind: "tuning", id: `${t.system}/${t.slug}`, title: `${t.code} ${t.name}`, summary: t.blurb || "", headline: "", url: t.page, next: { tool: "get_tuning", args: { system: t.system, slug: t.slug } } }))
   ];
   for (const c of cands) if (c.kind === "research") c.next = { tool: "get_study", args: { id: c.id } };
-  const fields = (c) => [[String(c.title).toLowerCase(), 3], [String(c.id).toLowerCase(), 2.5], [String(c.summary).toLowerCase(), 1], [String(c.headline).toLowerCase(), 1]];
+  const fields = (c) => [[`${c.title} ${c.seo_title || ""}`.toLowerCase(), 3], [String(c.id).toLowerCase(), 2.5], [String(c.summary).toLowerCase(), 1], [String(c.headline).toLowerCase(), 1]];
   const ranked = rankRows(cands, args.intent, fields);
   let rows = ranked.rows;
   // A question about a study topic ("most sycophantic models") puts the study that has every topic word first.
-  const studyPool = cands.filter((c) => c.kind === "research").map((c) => ({ id: c.id, title: c.title, seo_title: c.title, summary: c.summary, headline_text: c.headline, evidence: null, catalog: c }));
+  const studyPool = cands.filter((c) => c.kind === "research").map((c) => ({ id: c.id, title: c.title, seo_title: c.seo_title || c.title, summary: c.summary, headline_text: c.headline, evidence: null, catalog: c }));
   const studyHit = rankStudyQuery(studyPool, args.intent)[0];
   if (studyHit && !/output.?style/i.test(args.intent)) rows = [studyHit.catalog, ...rows.filter((c) => c !== studyHit.catalog)];
+  // Limits, caveats or validity next to a test name ("limits of giving MBTI to LLMs") are about that test's study, not about character limits.
+  const limitStudy = TEST_STUDY.find(([re]) => re.test(args.intent));
+  if (limitStudy && LIMIT_WORDS.test(args.intent) && !SIZE_LIMIT.test(args.intent)) {
+    const hit = rows.find((c) => c.kind === "research" && c.id === limitStudy[1]);
+    if (hit) rows = [hit, ...rows.filter((c) => c !== hit)];
+  }
   if (/output.?style/i.test(args.intent)) {
     // "claude code output style direct and skeptical": rank the styles on the words that describe the style.
     const words = String(args.intent).replace(/\b(claude|code|output|outputs|style|styles|for|a|an|the|me|my|want|need)\b/gi, " ").trim();
@@ -1275,9 +1289,12 @@ async function findResources(env, request, args) {
     const top = (words ? rankRows(styleRows, words, fields).rows : styleRows).slice(0, 3);
     rows = [...top, ...rows.filter((c) => !top.includes(c))];
   }
+  const notTestedAll = notTestedFor(args.intent);
+  const keepRe = notTestedAll.map((x) => x.keep).find(Boolean);
+  if (keepRe) { const on = rows.filter((c) => keepRe.test(`${c.id} ${c.title} ${c.summary || ""}`)); if (on.length) rows = on; }
   const results = rows.slice(0, 5).map((c) => ({ kind: c.kind, id: c.id, title: c.title, summary: clipText(c.summary, 160), url: c.url, next: c.next }));
   const hints = ROUTE_HINTS.filter(([re]) => re.test(args.intent)).slice(0, 2).map(([, tool, why]) => ({ tool, why }));
-  const notTested = notTestedFor(args.intent);
+  const notTested = publicNotTested(notTestedAll);
   const text = (notTested.length ? `${notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")} The closest pages follow; they do not answer it.\n` : "") + `Top ${results.length} for "${clipText(args.intent, 80)}"${ranked.match === "any" ? " (partial word match)" : ""}:\n` +
     results.map((r, i) => `${i + 1}. ${r.kind} ${r.id}: ${clipText(r.title, 70)} -> ${r.next.tool} ${JSON.stringify(r.next.args)}`).join("\n") +
     (hints.length ? `\nTool hints: ${hints.map((h) => `${h.tool} (${h.why})`).join("; ")}` : "") +

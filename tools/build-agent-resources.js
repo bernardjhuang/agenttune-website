@@ -215,14 +215,17 @@ const enriched=resources.map(({_noindex,...r})=>{
       const kf=(cards||[]).slice(0,4).map(f=>({value:stripTags(f.value),label:clip(stripTags(f.label),120)}));
       const sents=summary.split(/(?<=[.!?])\s+/);extra.headline=kf.length&&kf[0].label.length>=25?clip(`${kf[0].value} ${kf[0].label}`,150):clip([...sents].reverse().find(x=>/\d/.test(x))||summary||firstSentence(spec.answer),150);
       if(kf.length)extra.key_findings=kf;
+      // title is the page H1 (what studies.json and get_study call the title); the SEO <title> text moves to seo_title.
+      if(spec.h1){extra.seo_title=r.title;extra.title=String(spec.h1);}
       const h1=stripTags(spec.h1||spec.title).replace(/\.$/,'');{const evf=path.join(root,'research/evidence',r.id+'.json');const evd=fs.existsSync(evf)?JSON.parse(fs.readFileSync(evf,'utf8')):null;
         const date=EVR.citeDate(evd,String(r.updated||spec.updated||'2026-01-01'));extra.cite=EVR.citeApa({title:h1,version:evd&&evd.version,date,url:r.url});}
     }
   }
   const {id,kind,title,...rest}=r;
   const fmt=['text/html','text/markdown'];
+  const seo_title=extra.seo_title,h1Title=extra.title;delete extra.seo_title;delete extra.title;
   const licence=r.kind==='research'||r.kind==='model'||r.kind==='lab'?{license:'MIT',license_note:'Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.'}:{license:'MIT'};
-  return {id,kind,title,summary:clip(summary,200),...rest,...extra,...licence,language:'en',format:r.kind==='research'?[...fmt,'application/json','text/csv']:fmt};
+  return {id,kind,title:h1Title||title,...(seo_title?{seo_title}:{}),summary:clip(summary,200),...rest,...extra,...licence,language:'en',format:r.kind==='research'?[...fmt,'application/json','text/csv']:fmt};
 });
 const cleanResources=enriched;
 const resourceById=new Map(resources.map(r=>[r.id,r]));
@@ -255,7 +258,8 @@ const findingCell=r=>{const fx=FINDING_FIXES[r.id],t=String(r.summary||'');retur
 const runCell=e=>{const c=e&&e.collected;if(!c)return NR;if(typeof c==='string')return c;return c.start&&c.end&&c.start!==c.end?`${c.start} to ${c.end}`:c.start||c.end||NR;};
 const nCell=e=>e&&e.n_total!==undefined&&e.n_total!==null?String(e.n_total):NR;
 const unitCell=e=>e&&e.unit||NR;
-const modelsCell=e=>e&&Array.isArray(e.models)?String(e.models.length):e&&Number.isFinite(e.models_count)?String(e.models_count):NR;
+// The main models; a model that took part only in a side check or pilot is named after the count.
+const modelsCell=e=>{const n=e&&Number.isFinite(e.models_main_count)?e.models_main_count:e&&Array.isArray(e.models)?e.models.length:e&&Number.isFinite(e.models_count)?e.models_count:null;return n===null?NR:String(n)+(e&&e.models_note?` (${e.models_note})`:'');};
 write('research/findings.md',`# AgentTune findings: one row per study
 
 > Answer: ${studyRows.length} studies, newest first. Headline = the one number the study's answer line rests on, as counts (value, 95% CI ...; no interval under 5 units), and Headline measures says what it counts; Finding is the study's one-line summary; n counts the unit shown; Models = how many were tested; Run = collection date; Judge = how replies were graded (three-family jury, one LLM judge re-graded by a second jury, or computed directly). Fetch one with MCP \`get_study {id}\` or open the Markdown page. "not recorded" means the value is not in the evidence file; it does not mean the value is zero.
@@ -346,7 +350,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - Claude Code output style → MCP \`list_output_styles {query}\`, \`get_output_style {system, slug}\`; files in [/output-styles/index.json](/output-styles/index.json) (one blurb each); [guide](/guides/claude-code-personality.md)
 - A role or CLAUDE.md for a job → MCP \`list_roles {query}\`, \`get_role {slug, format:"claude-md"}\`; teams \`get_pod\`; [roles catalog](/library/roles/index.json); [pods page](/subagents/)
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
-- A missing file returns HTTP status 404 with the site's HTML not-found page, so check the status code; valid study ids are in /research/data/studies.json and \`list_studies\`
+- A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
 - Not tested here (say so; do not stretch the nearest study): code-review quality, and a ranking of models by overall sycophancy or overall quality
 - All studies in one table (n, unit, models, run date, judge, headline with 95% CI) → ${route('/research/studies.md')}, ${route('/research/data/studies.json')}${big('/research/data/studies.json')}, MCP \`list_studies {kind, judge_tier, judge_type, topic, since, run_since}\` (judge_tier: jury, single_judge, computed; judge_type is finer and does not map to them)
@@ -392,7 +396,7 @@ const fullDirectoryDoc=`# AgentTune (Full Documentation)
 
 > Editable communication preference templates (${COUNTS.specialist_roles} MIT Specialist Roles selected from a ${COUNTS.taxonomy_roles}-role taxonomy + ${COUNTS.personality_tunings} MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), ${COUNTS.indexed_guides} setup guides, ${COUNTS.tests} free local quizzes & personality questionnaires, ${COUNTS.tools} free browser tools, ${COUNTS.model_families} model-family personality profiles (${COUNTS.primary_checkpoints} primary checkpoints; ${COUNTS.total_checkpoints} tested incl. ${COUNTS.quarantined_checkpoints} sparse), and ${COUNTS.studies} empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
 
-A missing file returns HTTP status 404 with the site's HTML not-found page, so check the status code; valid study ids are in /research/data/studies.json and \`list_studies\`.
+A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and \`list_studies\`.
 
 ## 25 Specialist Role Templates (Agentic Teams)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))

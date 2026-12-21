@@ -20,7 +20,7 @@ Connect any Streamable HTTP MCP client to **`https://agent-tune.com/mcp`** (no A
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-### Read-Only MCP Tools (21 Tools, v1.10.0)
+### Read-Only MCP Tools (21 Tools, v1.11.0)
 Answer in one or two calls. `structuredContent` carries the data; `content[0].text` is a short summary with the URL (`get_output_style` puts the install-ready file there). Errors name the field and its allowed values, and unknown ids list the 5 nearest.
 
 **Find and read**
@@ -59,7 +59,7 @@ Answer in one or two calls. `structuredContent` carries the data; `content[0].te
 - **Specialist Roles catalog & bodies (25 roles + 5 pods):** `https://agent-tune.com/library/roles/index.json`, body-only Markdown at `https://agent-tune.com/resources/roles/{slug}.md`, and ready-to-save Claude Code `.claude/agents/` subagents at `https://agent-tune.com/subagents/{slug}.md` (`https://agent-tune.com/subagents/index.json`)
 - **Claude Code `/output-style` pack (43 personality styles):** `https://agent-tune.com/output-styles/index.json`
 - **One row per study (headline with 95% CI, n, models, run date, judge, data, page):** `https://agent-tune.com/research/findings.md`; full table `https://agent-tune.com/research/data/studies.json`; per-study evidence `https://agent-tune.com/research/data/evidence/{id}.json`; data hashes `https://agent-tune.com/research/data/MANIFEST.json`; what changed `https://agent-tune.com/research/changelog.md`
-- **Missing files:** A missing file returns HTTP status 404 with the site's HTML not-found page, so check the status code; valid study ids are in `/research/data/studies.json` and `list_studies`.
+- **Missing files:** A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under `/research/`, `/models/`, `/guides/`, `/tools/`, `/tests/` and `/library/<folder>/`, and any file under `/research/data/` and `/resources/`. Valid study ids are in `/research/data/studies.json` and `list_studies`.
 - **Agent Research Briefs (single-fetch IF/THEN synthesis JSON, 21 of the 34 studies; `studies.json` is the complete source):** `https://agent-tune.com/research/data/november-2026-agent-research-briefs.json`
 - **Research & Hub Markdown Mirrors:** Use the `markdown` URL listed in `https://agent-tune.com/resources/catalog.json`, or send `Accept: text/markdown` on supported routes. Direct examples include `/research.md`, `/models/index.md`, `/guides/index.md`, `/library/index.md`, `/library/roles/index.md`, `/tests/index.md`, `/tools/index.md`, `/research/{slug}.md`, `/guides/{slug}.md`, `/models/{slug}.md`, `/library/roles/{slug}.md`, `/tools/{slug}.md`
 - **25-Family Personality Atlas Index & CSVs:** `https://agent-tune.com/research/data/model-profiles/index.json` + per-survey CSVs (`atlas-overview.csv`, `atlas-mbti.csv`, `atlas-enneagram.csv`, `atlas-big-five.csv`, `atlas-disc.csv`, `atlas-attachment.csv`, `atlas-hexaco.csv`) under `/research/data/model-profiles/`

@@ -555,7 +555,7 @@
   ],
   "flags": [
     "self_report_instrument",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run",
     "mixed_sampling",
     "legacy_instrument",
