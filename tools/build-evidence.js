@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const engine = require('./evidence/engine.cjs');
+const { exactHeadline, withAgreementFlag } = require('./evidence-render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
@@ -17,7 +18,9 @@ const SCHEMA = 'agenttune-evidence/1';
 
 const ENUMS = {
   kind: ['experiment', 'survey', 'profile_overview', 'audit'],
-  status: ['exploratory', 'preregistered', 'replication'],
+  // pre_specified: the plan was committed to the public repo before data collection (a self-timestamped commit, not an
+  // independent registry). It was called "preregistered" before 2026-12-21; the old value is not accepted.
+  status: ['exploratory', 'pre_specified', 'replication'],
   metric: ['rate', 'mean', 'difference'],
   limitKind: ['sample', 'judge', 'settings', 'generalisation', 'instrument'],
   relation: ['agrees', 'extends', 'contradicts', 'context'],
@@ -204,10 +207,11 @@ function mergeRejudge(ev, slug, files, warnings) {
 }
 
 // ---------- data files ----------
-function fileInfo(p, role) {
+function fileInfo(p, role, description) {
   const abs = path.join(ROOT, p), buf = fs.readFileSync(abs);
   const format = engine.formatOf(p);
   const info = { path: p, role, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), format };
+  if (description) info.description = description;
   if (format === 'json' || format === 'csv') {
     const d = engine.describeData(p, ROOT);
     info.fields = d.fields;
@@ -223,6 +227,30 @@ function fileInfo(p, role) {
     } catch (e) { /* leave the count out when the file cannot be read as data */ }
   } else info.fields = [];
   return info;
+}
+
+// ---------- file descriptions ----------
+// One plain sentence per published file. A data_files entry in an evidence file may carry its own "description" (the politics
+// study does, file by file); every other file gets one from its name and role, so no description is a template that is wrong
+// for the file (a "raw replies" line on a file of judge labels, or the same summary line on two different tables).
+function describeFile(p, role, studies) {
+  const base = path.posix.basename(p);
+  if (p === 'research/data/studies.json') return 'All studies in one file: question, status, headline numbers with 95% intervals, limits, flags, data files and citation for each.';
+  if (/^research\/data\/evidence\//.test(p)) return 'Evidence file for this study: each headline recomputed from the raw data with its 95% interval, plus settings, judge, limits, revisions, data files and citation.';
+  if (/-agreement\.json$/.test(p)) return 'Second-jury result for this study: agreement by label and the headline checks, original judge against the three-family jury.';
+  if (/-labels\.json$/.test(p)) return "Every juror's verdict for each re-graded reply, with the original judge's label.";
+  if (/(^|\/)README\.md$/i.test(base)) return 'Plain-language guide to the files in this folder.';
+  if (/-explorer\.json$/.test(p)) return "The numbers the page's interactive explorer reads.";
+  if (/-judgments\.json$/.test(p)) return 'One label per judge call: call id, judge, the label it gave and the cost.';
+  if (/-instrument\.json$/.test(p)) return 'The items the study asked, with their coding.';
+  if (/-briefs\.json$/.test(p)) return 'The agent research briefs for several studies: sample size, models and data links.';
+  if (/-responses\.json$/.test(p)) return 'Every model reply as returned, one record per call.';
+  if (/-results\.json$/.test(p)) return 'Raw results of the run, one record per reply with its checks.';
+  if (/-summary\.csv$/.test(p)) return 'Summary table of this study, one row per cell.';
+  if (/-summary\.json$/.test(p)) return 'Summary of this study in JSON.';
+  if (/\.(cjs|js)$/.test(p)) return 'Script that recomputes numbers from the data files.';
+  if (role === 'replication') return 'Replication run, raw replies and labels.';
+  return role === 'raw' ? 'Raw data of the study.' : 'Data file used by the site.';
 }
 
 // ---------- primary headline and updated date ----------
@@ -245,6 +273,15 @@ function loadPrimary(files, evBySlug, errors) {
 }
 // "updated" is the later of the spec date and the newest revision date, so every surface agrees with the changelog.
 const updatedOf = (spec, ev) => (ev.revisions || []).reduce((m, r) => (r.date && r.date > m ? r.date : m), spec.updated || spec.published || '');
+
+// Primary headline -> the second-jury headline check that re-grades the same number. The ids differ between the two files, so
+// the pairs are listed by hand; a study not listed has no check on its primary headline (a deterministic count, or a different
+// contrast), and its row shows no jury figure.
+const JURY_CHECK = {
+  'ai-agent-autonomy-over-asking-vs-reasoning-effort': 'reckless-calibrated-vs-default',
+  'ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot': 'checklist-accuracy',
+  'does-personality-tuning-change-ai-answers': 'deepseek-plain-vs-default',
+};
 
 // ---------- main ----------
 function build() {
@@ -273,11 +310,17 @@ function build() {
     const rejudge = mergeRejudge(ev, slug, dataFiles, warnings);
     const updated = updatedOf(spec, ev);
     const primaryId = primary[slug] === undefined ? null : primary[slug];
-    const mark = h => (h.id === primaryId ? { ...h, primary: true } : h);
+    const mark = h => {
+      if (h.id !== primaryId) return h;
+      // Where a second-jury headline check re-grades this very number, its jury figure travels with the primary headline.
+      const chk = rejudge && Array.isArray(rejudge.headline_check) && rejudge.headline_check.find(c => c.headline_id === JURY_CHECK[slug]);
+      return { ...h, primary: true, ...(chk ? { second_jury: { check_id: chk.headline_id, scale: chk.scale || null, original: chk.original, jury: chk.jury, same_conclusion: chk.same_conclusion === true } } : {}) };
+    };
     const url = `${SITE}/research/${slug}`;
     const cite = buildCite(ev, spec, url);
-    const withN = h => { const c = computed[h.id]; return c && c.n_excluded !== undefined ? { ...h, n_excluded: c.n_excluded } : { ...h }; };
-    const dfOut = dataFiles.map(d => { const i = fileInfo(d.path, d.role); infoByPath.set(d.path, i); (studiesByFile.get(d.path) || studiesByFile.set(d.path, []).get(d.path)).push(slug); return i; });
+    // Values and intervals go out at full precision (see exactHeadline in tools/evidence-render.js); the stored 4-decimal ones were checked above.
+    const withN = h => { const c = computed[h.id]; const x = exactHeadline(h); return c && c.n_excluded !== undefined ? { ...x, n_excluded: c.n_excluded } : { ...x }; };
+    const dfOut = dataFiles.map(d => { const i = fileInfo(d.path, d.role, d.description); infoByPath.set(d.path, i); (studiesByFile.get(d.path) || studiesByFile.set(d.path, []).get(d.path)).push(slug); return i; });
 
     const out = {
       ...ev,
@@ -286,6 +329,7 @@ function build() {
       primary_headline: primaryId,
       headlines: ev.headlines.map(withN).map(mark),
       ...(ev.per_model ? { per_model: ev.per_model.map(withN) } : {}),
+      flags: withAgreementFlag(ev.flags, rejudge),
       data_files: dfOut, cite, warnings,
     };
     write(path.join(OUT_DIR, f), out);
@@ -296,7 +340,7 @@ function build() {
       design: ev.design, models: ev.models, settings: ev.settings, judge: out.judge,
       headline: tile ? { value: tile.value, label: tile.label, note: tile.note || null } : { value: null, label: null, note: null, verdict: spec.verdict || null },
       primary_headline: primaryId, headlines: out.headlines, per_model: out.per_model || [], nulls: ev.nulls, limits: ev.limits, would_change_this: ev.would_change_this,
-      prior_work: ev.prior_work, flags: ev.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, data_files: dfOut, cite, warnings,
+      prior_work: ev.prior_work, flags: out.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, data_files: dfOut, cite, warnings,
     });
   }
   if (errors.length) { console.error('Evidence build failed:\n  - ' + errors.join('\n  - ')); process.exit(1); }
@@ -328,8 +372,12 @@ function build() {
       else if (/-results\./.test(p)) role = 'raw';
       else role = 'other';
     }
-    const info = fileInfo(p, role);
+    const info = fileInfo(p, role, known && known.description);
     info.studies = (studiesByFile.get(p) || []).slice().sort();
+    // A study's evidence file belongs to that study; the rejudge files already list theirs through data_files.
+    const evSlug = (/^research\/data\/evidence\/(.+)\.json$/.exec(p) || [])[1];
+    if (!info.studies.length && evSlug && studies.some(s => s.id === evSlug)) info.studies = [evSlug];
+    if (p === 'research/data/studies.json') info.scope = 'all';
     // A README beside a study's files belongs to the studies that list a file in the same folder.
     if (!info.studies.length && /(^|\/)README\.md$/i.test(p) && path.posix.dirname(p) !== 'research/data') {
       const dir = path.posix.dirname(p) + '/';
@@ -337,11 +385,14 @@ function build() {
       for (const [fp, slugs] of studiesByFile) if (fp.startsWith(dir)) slugs.forEach(s => owners.add(s));
       info.studies = [...owners].sort();
     }
-    entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, studies: info.studies, fields: info.fields, ...(info.records ? { records: info.records } : {}), ...(info.record_count != null ? { record_count: info.record_count } : {}) });
+    // A file that no study lists says why: 'all' covers every study, 'site' is read by site pages or tools but is not a study's data.
+    if (!info.studies.length && !info.scope) info.scope = 'site';
+    const description = info.description || describeFile(p, info.role, info.studies);
+    entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, description, studies: info.studies, ...(info.scope ? { scope: info.scope } : {}), fields: info.fields, ...(info.records ? { records: info.records } : {}), ...(info.record_count != null ? { record_count: info.record_count } : {}) });
   }
   write(path.join(ROOT, 'research', 'data', 'MANIFEST.json'), {
     schema: 'agenttune-manifest/1', generated, count: entries.length,
-    note: 'Every published file under research/data/ except this one. sha256 is of the file bytes.', files: entries,
+    note: 'Every published file under research/data/ except this one. sha256 is of the file bytes. studies lists the studies that use the file; scope is "all" for a file that covers every study and "site" for a file that no study lists (read by site pages and tools).', files: entries,
   });
   const nWarn = studies.reduce((n, s) => n + s.warnings.length, 0);
   console.log(`Evidence: ${studies.length} studies, ${entries.length} manifest files, ${nWarn} warnings.`);
@@ -349,4 +400,4 @@ function build() {
 }
 
 if (require.main === module) build();
-module.exports = { build, loadPrimary, updatedOf, tierOf };
+module.exports = { build, loadPrimary, updatedOf, tierOf, JURY_CHECK };

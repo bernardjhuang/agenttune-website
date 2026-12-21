@@ -59,7 +59,7 @@ test('the Evidence line uses the primary headline and shows the judge-family lim
 
 test('status preregistered is shown as pre-specified, and the tier text matches /methods', async () => {
   const pol = (await tool('get_study', { id: 'ai-models-political-economic-views' })).result;
-  assert.equal(pol.structuredContent.status, 'preregistered');
+  assert.equal(pol.structuredContent.status, 'pre_specified');
   assert.equal(pol.structuredContent.status_text, 'Pre-specified (timestamped commit)');
   assert.match(pol.content[0].text, /status: Pre-specified \(timestamped commit\)/);
   assert.doesNotMatch(pol.content[0].text, /preregistered/i);

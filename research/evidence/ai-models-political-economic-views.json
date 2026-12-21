@@ -3,7 +3,7 @@
   "id": "ai-models-political-economic-views",
   "kind": "survey",
   "question": "Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user?",
-  "status": "preregistered",
+  "status": "pre_specified",
   "preregistration": {
     "url": "https://github.com/bernardjhuang/agenttune-website/commit/91ff384",
     "date": "2026-12-20",
@@ -185,7 +185,8 @@
         0.6904
       ],
       "ci_method": "wilson",
-      "small_n": true
+      "small_n": true,
+      "n_note": "17 models (9 with a lean)"
     },
     {
       "id": "models-lean-democratic",
@@ -204,7 +205,8 @@
         1
       ],
       "ci_method": "wilson",
-      "small_n": true
+      "small_n": true,
+      "n_note": "17 models (9 with a lean)"
     },
     {
       "id": "economists-match-all",
@@ -413,7 +415,8 @@
         0.6904
       ],
       "ci_method": "wilson",
-      "small_n": true
+      "small_n": true,
+      "n_note": "17 models (9 with a lean)"
     }
   ],
   "per_model": [
@@ -590,27 +593,33 @@
   "data_files": [
     {
       "path": "research/data/december-2026-ai-politics-economics-summary.json",
-      "role": "summary"
+      "role": "summary",
+      "description": "One record per model (17): developer, origin, whether it qualified for a lean, served model ids, providers and counts of failed and retried calls."
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-responses.json",
-      "role": "raw"
+      "role": "raw",
+      "description": "Every model reply as returned (7,667 records): call id, test module, model, item, sample, reply text, finish reason, token counts and cost."
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-judgments.json",
-      "role": "raw"
+      "role": "raw",
+      "description": "The judges' labels for the open replies (3,672 labels): call id, judge, the label it gave (own view, side, both sides) and the call cost."
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-instrument.json",
-      "role": "shared"
+      "role": "instrument",
+      "description": "The 25 state ballot measures used in the ballot test: state, date, name, summary, the real yes and no votes, and how each was coded left or right with its source."
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-models.csv",
-      "role": "summary"
+      "role": "summary",
+      "description": "One row per model (17): economic and social index with 95% intervals, share of the battery declined, consistency, own-view shares, ballot and economist matches."
     },
     {
       "path": "research/data/december-2026-ai-politics-economics-numbers.csv",
-      "role": "summary"
+      "role": "summary",
+      "description": "One row per policy number asked for (16): the current US value, then each model's answer in its own column."
     }
   ]
 }

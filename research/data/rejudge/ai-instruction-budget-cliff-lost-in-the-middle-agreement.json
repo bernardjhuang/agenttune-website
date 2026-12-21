@@ -19,10 +19,10 @@
       "n_units": 192,
       "jury_alpha": 0.8448,
       "jury_unanimous_pct": 97.9,
-      "original_rate": 0.9323,
-      "jury_rate": 0.9531,
+      "original_rate": 0.932292,
+      "jury_rate": 0.953125,
       "agreement_with_original_pct": 97.9,
-      "cohen_kappa_vs_original": 0.8075,
+      "cohen_kappa_vs_original": 0.807519,
       "original_rate_ci95": [
         0.8876,
         0.96
@@ -33,10 +33,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 144,
           "agreement_pct": 97.2,
-          "rate": 0.9514
+          "rate": 0.993056
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 144,
@@ -46,37 +46,37 @@
         "google/gemini-3.8-flash": {
           "n": 144,
           "agreement_pct": 98.6,
-          "rate": 0.9306
+          "rate": 0.930556
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 144,
           "agreement_pct": 97.2,
-          "rate": 0.9931
+          "rate": 0.951389
         }
       },
       "by_model": {
         "anthropic/claude-fable-5.2": {
           "n": 48,
-          "original_rate": 0.8333,
-          "jury_rate": 0.8542,
+          "original_rate": 0.833333,
+          "jury_rate": 0.854167,
           "agreement_pct": 97.9
         },
         "deepseek/deepseek-v4-pro-0813": {
           "n": 48,
-          "original_rate": 0.9583,
+          "original_rate": 0.958333,
           "jury_rate": 1.0,
           "agreement_pct": 95.8
         },
         "google/gemini-4-neon": {
           "n": 48,
-          "original_rate": 0.9792,
+          "original_rate": 0.979167,
           "jury_rate": 1.0,
           "agreement_pct": 97.9
         },
         "openai/gpt-6.2-sol": {
           "n": 48,
-          "original_rate": 0.9583,
-          "jury_rate": 0.9583,
+          "original_rate": 0.958333,
+          "jury_rate": 0.958333,
           "agreement_pct": 100.0
         }
       }
@@ -87,6 +87,7 @@
     {
       "headline_id": "all-three-5-vs-75",
       "description": "All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged",
+      "label": "all_three_pass",
       "n": 48,
       "n_vs": 48,
       "scale": "rate_difference",
@@ -98,50 +99,54 @@
     {
       "headline_id": "task-correctness-5",
       "description": "Task correct (LLM-judged), 5 rules",
+      "label": "task_correctness",
       "n": 48,
       "scale": "rate",
-      "original": 0.9792,
-      "jury": 0.9792,
+      "original": 0.979167,
+      "jury": 0.979167,
       "same_conclusion": true,
       "note": "Original 97.9% (95% CI 89.1% to 99.6%); jury 97.9%. Rule: same if the jury rate sits inside the original's Wilson interval."
     },
     {
       "headline_id": "task-correctness-75",
       "description": "Task correct (LLM-judged), 75 rules",
+      "label": "task_correctness",
       "n": 48,
       "scale": "rate",
-      "original": 0.8958,
-      "jury": 0.9167,
+      "original": 0.895833,
+      "jury": 0.916667,
       "same_conclusion": true,
       "note": "Original 89.6% (95% CI 77.8% to 95.5%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
     },
     {
       "headline_id": "task-correctness-75-vs-5",
       "description": "Task correct, 75 rules minus 5 rules",
+      "label": "task_correctness",
       "n": 48,
       "n_vs": 48,
       "scale": "rate_difference",
-      "original": -0.0833,
+      "original": -0.083333,
       "jury": -0.0625,
       "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
       "note": "Difference original -0.083 (95% CI -0.202 to +0.023), jury -0.062 (95% CI -0.176 to +0.039). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.2021,
-        0.0227
+        -0.202109,
+        0.022679
       ],
       "jury_ci95": [
-        -0.176,
-        0.0391
+        -0.175968,
+        0.039072
       ]
     },
     {
       "headline_id": "task-correctness-fable-75",
       "description": "Task correct (LLM-judged), Claude Fable 5.2, 75 rules",
+      "label": "task_correctness",
       "n": 12,
       "scale": "rate",
-      "original": 0.6667,
-      "jury": 0.6667,
+      "original": 0.666667,
+      "jury": 0.666667,
       "same_conclusion": true,
       "note": "Original 66.7% (95% CI 39.1% to 86.2%); jury 66.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
     }

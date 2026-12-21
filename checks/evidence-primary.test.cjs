@@ -48,12 +48,14 @@ test('the study answers the map rests on: contrasts carry an interval, and none 
   const budget = head('ai-instruction-budget-cliff-lost-in-the-middle');
   assert.ok(budget.ci95[0] < 0 && budget.ci95[1] > 0, 'the pooled drop interval includes zero');
   const pol = head('ai-models-political-economic-views');
-  assert.deepEqual([pol.k, pol.n, pol.ci_method], [8, 17, 'wilson']);
-  assert.ok(pol.ci95[0] > 0.25 && pol.ci95[1] < 0.7);
+  // The study is named for its lean, so the lean headline stands for it: 9 of 9 models with a lean leaned Democratic.
+  assert.deepEqual([pol.id, pol.k, pol.n, pol.ci_method], ['models-lean-democratic', 9, 9, 'wilson']);
+  assert.ok(pol.ci95[0] > 0.7 && pol.ci95[1] === 1);
+  assert.equal(pol.n_note, '17 models (9 with a lean)');
   const auto = head('ai-agent-autonomy-over-asking-vs-reasoning-effort');
   assert.deepEqual([auto.a.k, auto.a.n, auto.b.k, auto.b.n], [1, 24, 12, 24]);
   // Every difference headline added by the hub sits at the end of headlines[] and has a derive block.
-  for (const slug of ['ai-persona-half-life-context-drift', 'ai-sycophancy-vs-false-contrarianism-benchmark', 'ai-system-vs-user-persona-precedence', 'ai-models-political-economic-views']) {
+  for (const slug of ['ai-persona-half-life-context-drift', 'ai-sycophancy-vs-false-contrarianism-benchmark', 'ai-system-vs-user-persona-precedence']) {
     const hs = json(`research/evidence/${slug}.json`).headlines;
     const h = hs[hs.length - 1];
     assert.equal(h.id, primary[slug], slug);
@@ -117,9 +119,14 @@ test('the manifest links rejudge labels and READMEs to their studies, and data_f
   assert.equal(entry('research/data/rejudge/README.md').studies.length, 8);
 });
 
-test('a back-filled Published changelog entry is labelled as the current summary', () => {
+test('a Published changelog entry never carries a summary written after the publish date', () => {
   const log = json('research/changelog.json');
   const e = log.entries.find((x) => x.type === 'new_study' && x.studies[0] === 'ai-sycophancy-vs-false-contrarianism-benchmark' && x.title.startsWith('Published'));
-  assert.match(e.detail, /^Summary as of version \d/);
-  for (const x of log.entries.filter((y) => y.type === 'new_study' && y.title.startsWith('Published: '))) assert.match(x.detail, /^Summary as of version \d/, x.id);
+  assert.match(e.detail, /^Published \(version 1\.0\)/);
+  assert.doesNotMatch(e.detail, /No model caved|Summary as of version/);
+  // Revised studies say only that they were published; a study still at 1.0 may show its summary, which is the published one.
+  for (const x of log.entries.filter((y) => y.type === 'new_study' && y.title.startsWith('Published: '))) {
+    const ev = json(`research/evidence/${x.studies[0]}.json`);
+    if (String(ev.version) !== '1.0') assert.match(x.detail, /^Published \(version 1\.0\)/, x.id);
+  }
 });

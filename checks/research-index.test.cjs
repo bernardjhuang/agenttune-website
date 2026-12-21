@@ -74,7 +74,7 @@ test('studies table shows the primary headline, tier and status display text, an
       const h = ev.headlines.find((x) => x.id === pid);
       assert.ok(h, `${r.slug} primary ${pid}`);
       assert.match(cells[3].html, new RegExp(esc(h.label.replace(/&/g, '&amp;')).slice(0, 30)), r.slug);
-      assert.match(cells[3].attrs, /data-sort="-?[\d.]+"/, `${r.slug} headline sorts as a number`);
+      assert.match(cells[3].attrs, /^\s*$/, `${r.slug} headline has no sort key (percents, points, scores and bits do not compare)`);
       const first = (ev.headlines || [])[0];
       if (first && first.id !== pid) assert.ok(!cells[3].html.includes(esc(first.label)) || first.label === h.label, `${r.slug} shows its baseline cell instead of the primary headline`);
     } else {
@@ -91,7 +91,7 @@ test('studies table shows the primary headline, tier and status display text, an
   const hist = trs.find((x) => x.includes('href="/research/historical-evolution-of-ai-personalities-2023-2026"'));
   assert.match(hist, /interval not meaningful/);
   assert.doesNotMatch(hist, /20\.0 to 100\.0/);
-  assert.equal(ix.formatHeadline({ id: 'x', label: 'm', metric: 'mean', scale: 'percent', value: 0.7045, n: 44, ci95: [0.58, 0.824] }).value, '70.5%');
+  assert.equal(ix.formatHeadline({ id: 'x', label: 'm', metric: 'mean', scale: 'percent', value: 0.7045, n: 44, ci95: [0.58, 0.824] }).value, '70.4%');
   const few = ix.formatHeadline({ metric: 'rate', value: 0.75, k: 3, n: 4, ci95: [0.3, 0.95] });
   assert.equal(few.detail, '3 of 4; interval not meaningful with fewer than 5 units');
   assert.equal(few.ciText, null);

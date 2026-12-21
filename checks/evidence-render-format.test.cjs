@@ -10,9 +10,12 @@ test('second-jury values follow the check scale, not a guess from the wording', 
   assert.equal(EV.checkValue({ description: 'Voice score, trait adjectives minus default', note: 'Difference original +0.788 (95% CI +0.520 to +1.055), jury +0.338' }, 0.3375), '+0.34 points');
   assert.equal(EV.checkValue({ scale: 'rate_difference' }, -0.4565), '-45.6 points');
   assert.equal(EV.checkValue({ scale: 'share_0_1' }, 0.9688), '96.9%');
-  assert.equal(EV.checkValue({ scale: 'score_1_5' }, 2.275), '2.27');
+  // An exact decimal tie goes half to even, decided on the stored digits: 2.275 -> 2.28, 1.125 -> 1.12, -0.456522 is no tie.
+  assert.equal(EV.checkValue({ scale: 'score_1_5' }, 2.275), '2.28');
+  assert.equal(EV.checkValue({ scale: 'score_difference_1_5' }, 1.125), '+1.12 points');
+  assert.equal(EV.checkValue({ scale: 'rate_difference' }, -0.456522), '-45.7 points');
   assert.equal(EV.checkValue({ scale: 'rate' }, 0.0625), '6.2%');
-  assert.equal(EV.checkNote({ scale: 'score_difference_1_5', note: 'Difference original +0.788 (95% CI +0.520 to +1.055), jury +0.338 (95% CI +0.040 to +0.635). Rule: same if the direction matches.' }), '95% CI: original +0.52 to +1.05; jury +0.04 to +0.64 points');
+  assert.equal(EV.checkNote({ scale: 'score_difference_1_5', note: 'Difference original +0.788 (95% CI +0.520 to +1.055), jury +0.338 (95% CI +0.040 to +0.635). Rule: same if the direction matches.' }), '95% CI: original +0.52 to +1.06; jury +0.04 to +0.64 points');
 });
 
 test('settings notes link repository scripts that exist, and escape the rest', () => {
@@ -23,7 +26,7 @@ test('settings notes link repository scripts that exist, and escape the rest', (
 });
 
 test('a plan committed to the repo is not called a registry preregistration', () => {
-  assert.equal(EV.STATUS.preregistered, 'Pre-specified (timestamped commit)');
+  assert.equal(EV.STATUS.pre_specified, 'Pre-specified (timestamped commit)');
 });
 
 test('every run card explains its statistics terms in plain words', () => {

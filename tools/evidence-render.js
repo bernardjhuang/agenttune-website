@@ -10,6 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const engine = require("./evidence/engine.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://agent-tune.com";
@@ -23,7 +24,35 @@ function loadEvidence(slug, root = ROOT) {
   if (!fs.existsSync(file)) return null;
   const ev = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!ev || ev.schema !== "agenttune-evidence/1") return null;
-  return ev;
+  return exactify(ev);
+}
+
+// The evidence files store every value and interval to 4 decimals. Rounding a 4-decimal bound again to one decimal can
+// land on a false tie (0.019484 is stored as 0.0195, shown as 1.95 points, which rounds either way). For rates and
+// differences of rates the counts are stored too, so the value and the Wilson or Newcombe bounds are recomputed from
+// the counts at full precision (6 decimals) and used for every printed number. A recomputed number that is not the
+// stored one to within rounding is ignored, so a stale count can never change what a page says. Means keep their
+// stored values: their bootstrap and t intervals need the raw replies, which the build already checks.
+const exact6 = (x) => Number(Number(x).toFixed(6));
+function exactHeadline(h) {
+  try {
+    let value, ci;
+    if (h.metric === "rate" && h.ci_method === "wilson" && Number.isInteger(h.k) && Number.isInteger(h.n) && h.n > 0) {
+      value = h.k / h.n; ci = engine.wilson(h.k, h.n);
+    } else if (h.metric === "difference" && h.ci_method === "newcombe" && h.a && h.b && h.a.n > 0 && h.b.n > 0) {
+      value = h.a.k / h.a.n - h.b.k / h.b.n; ci = engine.newcombe(h.a.k, h.a.n, h.b.k, h.b.n);
+    } else return h;
+    const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 5.1e-5;
+    if (!near(value, h.value) || !Array.isArray(h.ci95) || !near(ci[0], h.ci95[0]) || !near(ci[1], h.ci95[1])) return h;
+    return { ...h, value: exact6(value), ci95: [exact6(ci[0]), exact6(ci[1])] };
+  } catch { return h; }
+}
+function exactify(ev) {
+  if (!ev) return ev;
+  const out = { ...ev };
+  if (Array.isArray(ev.headlines)) out.headlines = ev.headlines.map(exactHeadline);
+  if (Array.isArray(ev.per_model)) out.per_model = ev.per_model.map(exactHeadline);
+  return out;
 }
 
 const sha12Cache = new Map();
@@ -50,32 +79,45 @@ function shortDate(iso) {
 const fmtNum = (x) => {
   const n = Number(x);
   if (!Number.isFinite(n)) return String(x);
-  return Number(n.toFixed(2)).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  return Number(fixedHalfEven(n, 2)).toLocaleString("en-US", { maximumFractionDigits: 2 });
 };
-// Round half to even, as the Python that wrote the data files does (6.25 -> 6.2, 31.25 -> 31.2), so a page
-// never shows 6.3% where the data file says 6.2%.
-function roundHalfEven(x, dp = 0) {
+// One rounding rule for every number on the site: an exact decimal tie rounds half to even (6.25 -> 6.2, 81.25 -> 81.2,
+// 1.125 -> 1.12, -45.65 -> -45.6). The tie is decided on the decimal digits of the stored value, never on float noise:
+// the value is cut to 12 significant digits, shifted by `shift` decimal places (2 turns a 0-1 rate into a percent without a
+// float multiply) and rounded as a digit string. Returns the fixed-point text; a result of zero has no sign.
+function fixedHalfEven(x, dp = 0, shift = 0) {
   const v = Number(x);
-  if (!Number.isFinite(v)) return NaN;
-  // An exact tie only: the double's full decimal expansion is ...5000... at the digit after the last kept one.
-  // Near-ties go to toFixed, which rounds the exact double value, as Python's round() does.
-  const frac = (Math.abs(v).toFixed(Math.min(100, dp + 40)).split(".")[1] || "").slice(dp);
-  if (/^50*$/.test(frac)) {
-    const f = 10 ** dp, lo = Math.floor(Math.abs(v) * f);
-    return Math.sign(v) * ((lo % 2 === 0 ? lo : lo + 1) / f);
+  if (!Number.isFinite(v)) return String(x);
+  const t = Number(v.toPrecision(12));
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(/e/i.test(String(t)) ? t.toFixed(20) : String(t));
+  if (!m) return String(x);
+  const neg = m[1] === "-", frac = m[3] || "";
+  let n = BigInt(m[2] + frac);
+  const dec = frac.length - shift; // decimals of the shifted value
+  if (dec <= dp) n *= 10n ** BigInt(dp - dec);
+  else {
+    const drop = 10n ** BigInt(dec - dp), half = drop / 2n;
+    let q = n / drop; const r = n % drop;
+    if (r > half || (r === half && q % 2n === 1n)) q += 1n;
+    n = q;
   }
-  return Number(v.toFixed(dp));
+  const digits = n.toString().padStart(dp + 1, "0");
+  const body = dp ? `${digits.slice(0, -dp)}.${digits.slice(-dp)}` : digits;
+  return (neg && n !== 0n ? "-" : "") + body;
 }
+const roundHalfEven = (x, dp = 0) => { const v = Number(x); return Number.isFinite(v) ? Number(fixedHalfEven(v, dp)) : NaN; };
+// A 0-1 rate as percent text at dp decimals: pctFixed(0.8125, 1) = "81.2".
+const pctFixed = (x, dp = 1) => fixedHalfEven(x, dp, 2);
 // Percent for a 0-1 rate: integers, except one decimal for small values (0.0566 -> "5.7%").
 function pctText(x) {
   const p = Number(x) * 100;
   if (!Number.isFinite(p)) return "not recorded";
   if (p === 0) return "0%";
-  if (Math.abs(p) < 10) return `${roundHalfEven(p, 1)}%`;
-  return `${roundHalfEven(p, 0)}%`;
+  if (Math.abs(p) < 10) return `${pctFixed(x, 1)}%`;
+  return `${pctFixed(x, 0)}%`;
 }
 // A 0-1 score shown as a percent with one decimal (headline "scale": "percent").
-const pct1 = (x) => `${roundHalfEven(Number(x) * 100, 1).toFixed(1)}%`;
+const pct1 = (x) => `${pctFixed(x, 1)}%`;
 // The plural goes on the head noun, before any "(...)" or "; ..." gloss: "battery (230 items)" -> "batteries (230 items)".
 function pluralUnit(unit, n) {
   const u = String(unit || "").trim();
@@ -91,9 +133,9 @@ function pluralUnit(unit, n) {
 }
 const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not recorded" : v);
 
-// "preregistered" in the data means the plan was committed to the public repo before data collection, not filed with
+// "pre_specified" in the data means the plan was committed to the public repo before data collection, not filed with
 // an independent registry, so it is shown as "Pre-specified (timestamped commit)".
-const STATUS = { exploratory: "Exploratory", preregistered: "Pre-specified (timestamped commit)", replication: "Replication" };
+const STATUS = { exploratory: "Exploratory", pre_specified: "Pre-specified (timestamped commit)", replication: "Replication" };
 // Judge tier, as on /methods: from tools/site-facts.json study_methods[slug].judging_tier (the build copies it into
 // judge.tier of the published evidence files). Shown on the chips and first in the run card's judge table.
 const TIER_TEXT = { jury: "Three-family jury", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
@@ -170,17 +212,18 @@ function headlineText(h) {
     return `${h.k} of ${h.n}${ci ? ` · 95% CI ${pctText(ci[0])} to ${pctText(ci[1])}` : noCi}`;
   }
   if (m === "difference") {
-    const pts = (x) => `${x > 0 ? "+" : ""}${fmtNum(x * 100)}`;
+    const pts = (x) => `${x > 0 ? "+" : ""}${pctFixed(x, 1)}`;
     return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
   }
   const unit = h.unit ? ` ${h.unit}` : "";
   if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
   if (h.scale === "percent") return `${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
   const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
-  const f = (x) => roundHalfEven(Number(x), dp).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const f = (x) => Number(fixedHalfEven(x, dp)).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
   return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : noCi}${h.n != null ? ` · n = ${h.n}` : ""}`;
 }
-const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20)</span>` : "");
+// n_note, when the file has one, says what the unit of n is where that is not the study's own unit ("17 models (9 with a lean)").
+const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20${h.n_note ? `: ${esc(h.n_note)}` : ""})</span>` : "");
 
 // One quiet block for a tile: every headline (and per-model result) whose `finding` is this tile's index.
 function tileEvidenceHtml(ev, index) {
@@ -212,7 +255,7 @@ function chipsHtml(ev, root = ROOT) {
   const rjr = loadRejudge(ev, root);
   if (rjr) { const c = rejudgeCounts(rjr.data); if (c.total) chips.push(`<li><span class="evidence-chip-key">Second jury:</span> ${c.held} of ${c.total} checks hold</li>`); }
   if (ev.version) chips.push(`<li><span class="evidence-chip-key">Version:</span> ${esc(ev.version)}</li>`);
-  const flags = (ev.flags || []).filter((f) => FLAG_TEXT[f]);
+  const flags = withAgreementFlag(ev.flags, rjr && rjr.data).filter((f) => FLAG_TEXT[f]);
   return `
         <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
           <p class="evidence-glance-title">Evidence at a glance</p>
@@ -238,11 +281,19 @@ const GLOSSARY = `<details class="evidence-glossary" id="how-to-read"><summary>H
 <dt>Wilson interval</dt><dd>The interval for a rate such as 27 of 32. It stays between 0% and 100%.</dd>
 <dt>Newcombe interval</dt><dd>The interval for the difference between two rates.</dd>
 <dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.</dd>
+<dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
+<dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
-<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Points (pp)</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
 <dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
+<dt>Mixed judging</dt><dd>Some checks are made by code (counts and patterns) and others by an LLM judge. The Judge table says which.</dd>
+<dt>Zero self-judging</dt><dd>No judge grades a reply written by a model from its own lab.</dd>
+<dt>Floor effect</dt><dd>Nearly every cell sits at 0%, so a treatment has no room to show a drop. A null result there says little.</dd>
+<dt>MTMM and rival link</dt><dd>A multitrait-multimethod (MTMM) matrix lines every test up against every other. Two tests of the same trait should agree and tests of different traits should not. A rival link is a link to another trait that is stronger than the link to the trait the test is meant to measure.</dd>
+<dt>Temperature, max tokens, reasoning effort</dt><dd>Run settings. Temperature is how random the word choice is (lower is steadier). Max tokens is the longest reply the model could write before it was cut off. Reasoning effort is how much hidden thinking the model was allowed before it answered, on models that have the setting.</dd>
+<dt>prompt_specs</dt><dd>The key in the raw data file that holds the exact system-prompt text of every arm.</dd>
 </dl><p><a href="/methods#statistics">Methods: statistics</a></p></details>`;
 
 // Repository paths in a settings note become links to the public repo, when the file exists here.
@@ -256,6 +307,19 @@ function linkScripts(text, root = ROOT) {
     last = m.index + m[1].length;
   }
   return out + esc(text.slice(last));
+}
+
+// "exact text in raw JSON prompt_specs" becomes a link to the study's raw data file and the key to look under, so the
+// reader does not have to find the file. A bare "raw JSON" links the first raw file. Applies to escaped HTML.
+function linkRawJson(html, ev, root = ROOT) {
+  const raws = rawDataFiles(ev).filter((f) => /\.json$/i.test(f.path));
+  if (!raws.length) return html;
+  const keysOf = (f) => { try { const j = JSON.parse(fs.readFileSync(path.join(root, f.path), "utf8")); return j && typeof j === "object" && !Array.isArray(j) ? Object.keys(j) : []; } catch { return []; } };
+  return html.replace(/raw JSON(?: (?:field )?([a-z_]+))?/g, (m, key) => {
+    const owner = key && raws.find((f) => keysOf(f).includes(key));
+    if (owner) return `<a href="${escAttr(fileUrl(owner.path))}">${esc(path.posix.basename(owner.path))}</a>, key: <code>${key}</code>`;
+    return `<a href="${escAttr(fileUrl(raws[0].path))}">raw JSON</a>${key ? " " + key : ""}`;
+  });
 }
 
 // ---------- second jury ----------
@@ -280,11 +344,11 @@ function checkValue(h, v) {
   if (v == null || !Number.isFinite(Number(v))) return "not recorded";
   const x = Number(v), sign = x > 0 ? "+" : "";
   switch (checkScale(h)) {
-    case "score_difference_1_5": return `${sign}${roundHalfEven(x, 2).toFixed(2)} points`;
-    case "rate_difference": case "share_difference_0_1": return `${sign}${roundHalfEven(x * 100, 1).toFixed(1)} points`;
-    case "score_1_5": return roundHalfEven(x, 2).toFixed(2);
-    case "share_0_1": return `${roundHalfEven(x * 100, 1).toFixed(1)}%`;
-    default: return x === 0 ? "0%" : `${roundHalfEven(x * 100, 1)}%`;
+    case "score_difference_1_5": return `${sign}${fixedHalfEven(x, 2)} points`;
+    case "rate_difference": case "share_difference_0_1": return `${sign}${pctFixed(x, 1)} points`;
+    case "score_1_5": return fixedHalfEven(x, 2);
+    case "share_0_1": return `${pctFixed(x, 1)}%`;
+    default: return x === 0 ? "0%" : `${Number(pctFixed(x, 1))}%`;
   }
 }
 // The note column of a headline check: the intervals behind the "same conclusion" call, in the units of the value
@@ -294,11 +358,14 @@ function checkNote(h) {
   const scaled = /score/.test(checkScale(h));
   const num = "([+-]?\\d+(?:\\.\\d+)?)";
   let m = new RegExp(`^Original ${num}% \\(95% CI ${num}% to ${num}%\\); jury ${num}%\\.?$`).exec(note);
-  if (m) return `Original 95% CI ${roundHalfEven(m[2], 1).toFixed(1)}% to ${roundHalfEven(m[3], 1).toFixed(1)}%`;
+  if (m) return `Original 95% CI ${fixedHalfEven(m[2], 1)}% to ${fixedHalfEven(m[3], 1)}%`;
   m = new RegExp(`^Difference original ${num} \\(95% CI ${num} to ${num}\\), jury ${num} \\(95% CI ${num} to ${num}\\)\\.?$`).exec(note);
   if (m) {
-    const f = (x) => { const v = scaled ? roundHalfEven(Number(x), 2) : roundHalfEven(Number(x) * 100, 1); return `${v > 0 ? "+" : ""}${v.toFixed(scaled ? 2 : 1)}`; };
-    return `95% CI: original ${f(m[2])} to ${f(m[3])}; jury ${f(m[5])} to ${f(m[6])} points`;
+    // The stored interval fields hold more decimals than the note text, so a tie is decided on them.
+    const oc = Array.isArray(h.original_ci95) && h.original_ci95.length === 2 ? h.original_ci95 : [m[2], m[3]];
+    const jc = Array.isArray(h.jury_ci95) && h.jury_ci95.length === 2 ? h.jury_ci95 : [m[5], m[6]];
+    const f = (x) => { const t = scaled ? fixedHalfEven(x, 2) : pctFixed(x, 1); return `${Number(t) > 0 ? "+" : ""}${t}`; };
+    return `95% CI: original ${f(oc[0])} to ${f(oc[1])}; jury ${f(jc[0])} to ${f(jc[1])} points`;
   }
   if (/^Original mean [^;]*; jury mean [^.]*(?:\.\d+)?\.?$/.test(note)) return "";
   return note;
@@ -310,6 +377,27 @@ function rejudgeCounts(data) {
   const held = hc.filter((h) => h.same_conclusion === true).length;
   return { held, total: hc.length, moved: hc.filter((h) => h.same_conclusion !== true) };
 }
+// A headline check that rests on a jury label whose alpha is below 0.667 (the line the glossary calls weak) earns the
+// "Judge agreement below 0.67 on a headline label" caveat, so no page depends on a manual flag to say so. A label with no
+// estimable alpha is left out: that means the jurors agreed on almost every reply, which is not weak agreement. Code-checked
+// (deterministic) checks have no judge to disagree.
+const WEAK_ALPHA = 0.667;
+function weakAgreementLabels(data) {
+  const hc = Array.isArray(data && data.headline_check) ? data.headline_check : [];
+  const rows = [...((data && data.labels) || []).map((l) => [l.label, l.jury_alpha]), ...((data && data.ordinal_labels) || []).map((l) => [l.label, l.jury_alpha_ordinal])];
+  const out = [];
+  for (const h of hc) {
+    if (!h.label || /^Deterministic/.test(String(h.note || ""))) continue;
+    const row = rows.find(([name]) => name === h.label);
+    if (row && typeof row[1] === "number" && row[1] < WEAK_ALPHA && !out.includes(h.label)) out.push(h.label);
+  }
+  return out;
+}
+// The flags a study shows: its own list, plus the weak-agreement caveat when the second jury's labels call for it.
+function withAgreementFlag(flags, data) {
+  const list = Array.isArray(flags) ? flags : [];
+  return list.includes("low_judge_agreement") || !weakAgreementLabels(data).length ? list : [...list, "low_judge_agreement"];
+}
 function rejudgeBlock(ev, root = ROOT) {
   const r = loadRejudge(ev, root);
   if (!r) return "";
@@ -319,17 +407,17 @@ function rejudgeBlock(ev, root = ROOT) {
   const labelRows = [];
   for (const l of d.labels || []) {
     labelRows.push([esc(humanize(l.label)),
-      l.jury_alpha == null ? "not estimable" : esc(Number(l.jury_alpha).toFixed(2)),
+      l.jury_alpha == null ? "not estimable" : esc(fixedHalfEven(l.jury_alpha, 2)),
       l.agreement_with_original_pct != null ? esc(`${fmtNum(l.agreement_with_original_pct)}%`) : "not recorded",
-      l.cohen_kappa_vs_original == null ? "not defined" : esc(Number(l.cohen_kappa_vs_original).toFixed(2)),
+      l.cohen_kappa_vs_original == null ? "not defined" : esc(fixedHalfEven(l.cohen_kappa_vs_original, 2)),
       esc(pct1(l.original_rate)), esc(pct1(l.jury_rate))]);
   }
   for (const l of d.ordinal_labels || []) {
     labelRows.push([esc(`${humanize(l.label)} (1 to 5 score)`),
-      l.jury_alpha_ordinal == null ? "not estimable" : esc(Number(l.jury_alpha_ordinal).toFixed(2)),
+      l.jury_alpha_ordinal == null ? "not estimable" : esc(fixedHalfEven(l.jury_alpha_ordinal, 2)),
       l.exact_agreement_with_original_pct != null ? esc(`${fmtNum(l.exact_agreement_with_original_pct)}% exact`) : "not recorded",
       "not defined",
-      esc(`mean ${Number(l.original_mean).toFixed(2)}`), esc(`mean ${Number(l.jury_mean).toFixed(2)}`)]);
+      esc(`mean ${fixedHalfEven(l.original_mean, 2)}`), esc(`mean ${fixedHalfEven(l.jury_mean, 2)}`)]);
   }
   if (labelRows.length) {
     bits.push(table("Second jury: agreement by label", ["Label", "Jury alpha", "Agreement with original judge", "Cohen's kappa", "Original rate", "Jury rate"], labelRows));
@@ -338,7 +426,7 @@ function rejudgeBlock(ev, root = ROOT) {
   const hc = Array.isArray(d.headline_check) ? d.headline_check : [];
   if (hc.length) {
     const c = rejudgeCounts(d);
-    bits.push(`<p>${c.held} of ${c.total} headline checks keep the same conclusion.${c.moved.length ? ` Changed: ${c.moved.map((h) => esc(plainDesc(h.description))).join("; ")}.` : ""}</p>`);
+    bits.push(`<p>${c.held} of ${c.total} headline checks keep the same conclusion (<a href="#how-to-read">how to read these numbers</a>).${c.moved.length ? ` Changed: ${c.moved.map((h) => esc(plainDesc(h.description))).join("; ")}.` : ""}</p>`);
     const ruleOf = (h) => {
       let r = (/Rule:\s*(.*)$/.exec(h.note || "") || [])[1] || "";
       if (h.denominator_note) r = r.replace(h.denominator_note, "");
@@ -393,7 +481,7 @@ function runCardSection(ev, root = ROOT) {
     ["Order", st.order],
     ["Repeats per cell", st.repeats_per_cell],
     ["Where this comes from", st.source]
-  ].map(([k, v]) => [esc(k), k === "Where this comes from" && v ? linkScripts(String(v), root) : esc(String(notRecorded(v)))]);
+  ].map(([k, v]) => [esc(k), k === "Where this comes from" && v ? linkRawJson(linkScripts(String(v), root), ev, root) : k === "System prompt" && v ? linkRawJson(esc(String(v)), ev, root) : esc(String(notRecorded(v)))]);
   parts.push(`<h3>Settings</h3>`);
   parts.push(table("Sampling settings", ["Setting", "Value"], settingRows));
 
@@ -518,7 +606,7 @@ function isBasedOn(ev, name, root = ROOT) {
 }
 
 module.exports = {
-  tierOf, TIER_TEXT, tooFewUnits, checkNote, roundHalfEven, checkValue, checkScale, linkScripts, GLOSSARY,
+  exactify, exactHeadline, weakAgreementLabels, withAgreementFlag, tierOf, TIER_TEXT, tooFewUnits, checkNote, roundHalfEven, fixedHalfEven, pctFixed, checkValue, checkScale, linkScripts, GLOSSARY,
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
   dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT

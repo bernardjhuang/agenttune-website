@@ -73,6 +73,7 @@ import threading
 import time
 import types
 from collections import Counter, defaultdict
+from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -781,8 +782,23 @@ async def run_study(study, units, cache, client, spend, concurrency, limit_ids=N
 # ----------------------------------------------------------------------------------------
 # Statistics
 # ----------------------------------------------------------------------------------------
-def rnd(x, n=4):
+def rnd(x, n=6):
+    # Stored with six decimals so that a reader who rounds to one or two decimals decides a tie on the real value,
+    # not on a value already rounded to four.
     return None if x is None else round(float(x), n)
+
+
+def fx(x, dp, shift=0, sign=False):
+    """Fixed-point text with the site's rounding: an exact decimal tie goes half to even (6.25 -> 6.2, 1.125 -> 1.12).
+    The tie is read off the decimal digits of the value (12 significant digits), not off float noise. shift=2 turns a
+    0-1 rate into percent; sign=True prints a plus on positive values. The page renderer (tools/evidence-render.js
+    fixedHalfEven) and the MCP agent apply the same rule."""
+    d = Decimal(repr(float("%.12g" % x))).scaleb(shift)
+    q = d.quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_EVEN)
+    t = format(q, "f")
+    if q == 0:
+        t = t.lstrip("-")
+    return ("+" if sign and q > 0 else "") + t
 
 
 def cohen_kappa(a, b):
@@ -918,7 +934,7 @@ def label_stats(records, study=None):
             row["ties_excluded"] = len(items) - n
             # each judge against the original judge
             pj = {}
-            for jid in {j for _, L in valid for j in L["judges"]}:
+            for jid in sorted({j for _, L in valid for j in L["judges"]}):
                 pairs = [(1 if L["original"] else 0, 1 if L["judges"][jid] else 0) for _, L in valid if jid in L["judges"]]
                 if pairs:
                     pj[jid] = {"n": len(pairs), "agreement_pct": rnd(100.0 * sum(1 for a, b in pairs if a == b) / len(pairs), 1),
@@ -945,8 +961,8 @@ def label_stats(records, study=None):
             within1 = sum(1 for a, b in zip(orig, jury) if abs(a - b) <= 1)
             ord_rows.append({
                 "label": name, "n_units": n, "jury_alpha_ordinal": alpha,
-                "original_mean": rnd(sum(orig) / n, 3), "jury_mean": rnd(sum(jury) / n, 3),
-                "mean_diff_jury_minus_original": rnd((sum(jury) - sum(orig)) / n, 3),
+                "original_mean": rnd(sum(orig) / n), "jury_mean": rnd(sum(jury) / n),
+                "mean_diff_jury_minus_original": rnd((sum(jury) - sum(orig)) / n),
                 "exact_agreement_with_original_pct": rnd(100.0 * exact / n, 1),
                 "within_one_point_pct": rnd(100.0 * within1 / n, 1),
                 "spearman_vs_original": rnd(spearman(orig, jury), 3),
@@ -1132,26 +1148,26 @@ def eval_spec(records, spec):
         return None
     scale = label_scale(records, label, det)
     binary = scale == "rate"
-    out = {"headline_id": spec["id"], "description": spec["desc"], "n": len(o1)}
+    out = {"headline_id": spec["id"], "description": spec["desc"], "label": label, "n": len(o1)}
     if vs is None:
         out["scale"] = scale
         mo, mj = sum(o1) / len(o1), sum(j1) / len(j1)
-        out["original"] = rnd(mo, 4)
-        out["jury"] = rnd(mj, 4)
+        out["original"] = rnd(mo)
+        out["jury"] = rnd(mj)
         if det:
             same, note = True, "Deterministic check, not graded by an LLM: identical under any jury."
         elif binary:
             lo, hi = w5.wilson_ci(round(mo * len(o1)), len(o1))
             same = lo <= mj <= hi
-            note = "Original %.1f%% (95%% CI %.1f%% to %.1f%%); jury %.1f%%. Rule: same if the jury rate sits inside the original's Wilson interval." % (
-                mo * 100, lo * 100, hi * 100, mj * 100)
+            note = "Original %s%% (95%% CI %s%% to %s%%); jury %s%%. Rule: same if the jury rate sits inside the original's Wilson interval." % (
+                fx(mo, 1, 2), fx(lo, 1, 2), fx(hi, 1, 2), fx(mj, 1, 2))
         elif scale == "share_0_1":
             same = abs(mj - mo) <= SHARE_TOLERANCE + 1e-9
-            note = ("Original mean %.3f; jury mean %.3f (0 to 1 scale). Rule: same if the means differ by %.2f or less. "
-                    "Half of this score is code-checked (tag and word limit), so it can move only a little." % (mo, mj, SHARE_TOLERANCE))
+            note = ("Original mean %s; jury mean %s (0 to 1 scale). Rule: same if the means differ by %.2f or less. "
+                    "Half of this score is code-checked (tag and word limit), so it can move only a little." % (fx(mo, 3), fx(mj, 3), SHARE_TOLERANCE))
         else:
             same = abs(mj - mo) <= SCORE_TOLERANCE
-            note = "Original mean %.2f; jury mean %.2f (1 to 5 scale). Rule: same if the means differ by %.1f or less." % (mo, mj, SCORE_TOLERANCE)
+            note = "Original mean %s; jury mean %s (1 to 5 scale). Rule: same if the means differ by %.1f or less." % (fx(mo, 2), fx(mj, 2), SCORE_TOLERANCE)
         out["same_conclusion"] = bool(same)
         out["note"] = note
         return out
@@ -1162,8 +1178,8 @@ def eval_spec(records, spec):
     out["scale"] = {"rate": "rate_difference", "score_1_5": "score_difference_1_5", "share_0_1": "share_difference_0_1"}[scale]
     do = sum(o1) / len(o1) - sum(o2) / len(o2)
     dj = sum(j1) / len(j1) - sum(j2) / len(j2)
-    out["original"] = rnd(do, 4)
-    out["jury"] = rnd(dj, 4)
+    out["original"] = rnd(do)
+    out["jury"] = rnd(dj)
     if det:
         out["same_conclusion"] = True
         out["note"] = "Deterministic check, not graded by an LLM: identical under any jury."
@@ -1181,10 +1197,11 @@ def eval_spec(records, spec):
     sign_j = (dj > 0) - (dj < 0)
     same = (sign_o == sign_j) and (sig_o == sig_j)
     out["same_conclusion"] = bool(same)
-    out["note"] = ("Difference original %+.3f (95%% CI %+.3f to %+.3f), jury %+.3f (95%% CI %+.3f to %+.3f). "
+    out["note"] = ("Difference original %s (95%% CI %s to %s), jury %s (95%% CI %s to %s). "
                    "Intervals: %s. "
                    "Rule: same if the direction matches and the interval excludes zero in both or in neither."
-                   % (do, ci_o[0], ci_o[1], dj, ci_j[0], ci_j[1], out["interval_method"]))
+                   % (fx(do, 3, sign=True), fx(ci_o[0], 3, sign=True), fx(ci_o[1], 3, sign=True), fx(dj, 3, sign=True),
+                      fx(ci_j[0], 3, sign=True), fx(ci_j[1], 3, sign=True), out["interval_method"]))
     out["original_ci95"] = [rnd(ci_o[0]), rnd(ci_o[1])]
     out["jury_ci95"] = [rnd(ci_j[0]), rnd(ci_j[1])]
     return out
@@ -1320,7 +1337,10 @@ def recompute_from_labels(study):
     bool_rows, ord_rows = label_stats(records, study)
     old = ag["headline_check"]
     ag["labels"], ag["ordinal_labels"] = bool_rows, ord_rows
-    ag["headline_check"] = headline_checks(study, records)
+    # The set of checks stays as published: the sycophancy checks are read from its evidence file, which can grow, and a
+    # recompute must not add checks nobody has reviewed. Order follows the existing file.
+    fresh = {h["headline_id"]: h for h in headline_checks(study, records)}
+    ag["headline_check"] = [fresh[o["headline_id"]] for o in old if o["headline_id"] in fresh] or list(fresh.values())
     generic = ("Alpha is Krippendorff", "Cohen's kappa compares", "Agreement counts exact", "Alpha and kappa are unstable",
                "Every headline_check carries", "by_model keys are")
     kept = [n for n in ag["notes"] if not n.startswith(generic) and n not in STAT_NOTES]

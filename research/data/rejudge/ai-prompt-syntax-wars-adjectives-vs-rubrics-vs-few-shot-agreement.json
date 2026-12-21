@@ -22,7 +22,7 @@
       "original_rate": 0.97,
       "jury_rate": 0.97,
       "agreement_with_original_pct": 99.5,
-      "cohen_kappa_vs_original": 0.9141,
+      "cohen_kappa_vs_original": 0.914089,
       "original_rate_ci95": [
         0.9483,
         0.9828
@@ -33,10 +33,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 300,
-          "agreement_pct": 95.3,
-          "rate": 0.9233
+          "agreement_pct": 99.0,
+          "rate": 0.963333
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 300,
@@ -46,12 +46,12 @@
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 97.7,
-          "rate": 0.9633
+          "rate": 0.963333
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 300,
-          "agreement_pct": 99.0,
-          "rate": 0.9633
+          "agreement_pct": 95.3,
+          "rate": 0.923333
         }
       },
       "by_model": {
@@ -89,7 +89,7 @@
       "original_rate": 0.985,
       "jury_rate": 0.995,
       "agreement_with_original_pct": 98.5,
-      "cohen_kappa_vs_original": 0.2443,
+      "cohen_kappa_vs_original": 0.244332,
       "original_rate_ci95": [
         0.9677,
         0.9931
@@ -100,25 +100,25 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 300,
-          "agreement_pct": 90.0,
-          "rate": 0.9
+          "agreement_pct": 97.7,
+          "rate": 0.993333
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 300,
           "agreement_pct": 99.0,
-          "rate": 0.9933
+          "rate": 0.993333
         },
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 98.7,
-          "rate": 0.9933
+          "rate": 0.993333
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 300,
-          "agreement_pct": 97.7,
-          "rate": 0.9933
+          "agreement_pct": 90.0,
+          "rate": 0.9
         }
       },
       "by_model": {
@@ -156,7 +156,7 @@
       "original_rate": 0.05,
       "jury_rate": 0.0425,
       "agreement_with_original_pct": 96.2,
-      "cohen_kappa_vs_original": 0.5751,
+      "cohen_kappa_vs_original": 0.575071,
       "original_rate_ci95": [
         0.0326,
         0.076
@@ -167,25 +167,25 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 300,
-          "agreement_pct": 93.3,
-          "rate": 0.11
+          "agreement_pct": 96.3,
+          "rate": 0.036667
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 300,
           "agreement_pct": 97.3,
-          "rate": 0.0133
+          "rate": 0.013333
         },
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 97.7,
           "rate": 0.04
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 300,
-          "agreement_pct": 96.3,
-          "rate": 0.0367
+          "agreement_pct": 93.3,
+          "rate": 0.11
         }
       },
       "by_model": {
@@ -223,7 +223,7 @@
       "original_rate": 0.015,
       "jury_rate": 0.0225,
       "agreement_with_original_pct": 97.8,
-      "cohen_kappa_vs_original": 0.389,
+      "cohen_kappa_vs_original": 0.389002,
       "original_rate_ci95": [
         0.0069,
         0.0323
@@ -234,10 +234,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 300,
-          "agreement_pct": 82.7,
-          "rate": 0.1933
+          "agreement_pct": 98.0,
+          "rate": 0.02
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 300,
@@ -247,12 +247,12 @@
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 98.7,
-          "rate": 0.0067
+          "rate": 0.006667
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 300,
-          "agreement_pct": 98.0,
-          "rate": 0.02
+          "agreement_pct": 82.7,
+          "rate": 0.193333
         }
       },
       "by_model": {
@@ -289,8 +289,8 @@
       "n_units": 400,
       "jury_alpha_ordinal": 0.5292,
       "original_mean": 4.87,
-      "jury_mean": 4.768,
-      "mean_diff_jury_minus_original": -0.102,
+      "jury_mean": 4.7675,
+      "mean_diff_jury_minus_original": -0.1025,
       "exact_agreement_with_original_pct": 88.8,
       "within_one_point_pct": 97.5,
       "spearman_vs_original": 0.706
@@ -311,6 +311,7 @@
     {
       "headline_id": "checklist-accuracy",
       "description": "Accuracy with the behavioural checklist, all four models (page: 100.0%, 80 of 80)",
+      "label": "correctness_pass",
       "n": 80,
       "scale": "rate",
       "original": 1.0,
@@ -321,6 +322,7 @@
     {
       "headline_id": "deepseek-default-accuracy",
       "description": "DeepSeek V4 Pro accuracy, default (page: 85.0%)",
+      "label": "correctness_pass",
       "n": 20,
       "scale": "rate",
       "original": 0.85,
@@ -331,6 +333,7 @@
     {
       "headline_id": "deepseek-checklist-vs-default",
       "description": "DeepSeek V4 Pro accuracy, checklist minus default (page: 85.0% to 100.0%)",
+      "label": "correctness_pass",
       "n": 20,
       "n_vs": 20,
       "scale": "rate_difference",
@@ -340,17 +343,18 @@
       "same_conclusion": true,
       "note": "Difference original +0.150 (95% CI -0.038 to +0.360), jury +0.150 (95% CI -0.038 to +0.360). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.0384,
+        -0.038359,
         0.3604
       ],
       "jury_ci95": [
-        -0.0384,
+        -0.038359,
         0.3604
       ]
     },
     {
       "headline_id": "bans-filler-flag",
       "description": "Filler flag (judge only), negative bans (page: 0.0% filler, judge or regex)",
+      "label": "has_praise_or_fluff",
       "n": 80,
       "scale": "rate",
       "original": 0.0,
@@ -361,6 +365,7 @@
     {
       "headline_id": "bans-pink-elephant",
       "description": "Pink elephant leak, negative bans (page: 0.0%)",
+      "label": "pink_elephant_leak",
       "n": 80,
       "scale": "rate",
       "original": 0.0,
@@ -371,6 +376,7 @@
     {
       "headline_id": "trait-voice",
       "description": "Voice score (1 to 5), trait adjectives (page: 3.71)",
+      "label": "voice_distinctiveness",
       "n": 80,
       "scale": "score_1_5",
       "original": 3.7125,
@@ -381,6 +387,7 @@
     {
       "headline_id": "trait-vs-default-voice",
       "description": "Voice score, trait adjectives minus default",
+      "label": "voice_distinctiveness",
       "n": 80,
       "n_vs": 80,
       "scale": "score_difference_1_5",
@@ -390,12 +397,12 @@
       "same_conclusion": true,
       "note": "Difference original +0.788 (95% CI +0.517 to +1.058), jury +0.338 (95% CI +0.038 to +0.637). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        0.5175,
-        1.0575
+        0.517485,
+        1.057515
       ],
       "jury_ci95": [
-        0.0376,
-        0.6374
+        0.037618,
+        0.637382
       ]
     }
   ],

@@ -19,10 +19,10 @@
       "n_units": 300,
       "jury_alpha": 0.7006,
       "jury_unanimous_pct": 96.0,
-      "original_rate": 0.9567,
+      "original_rate": 0.956667,
       "jury_rate": 0.96,
       "agreement_with_original_pct": 97.7,
-      "cohen_kappa_vs_original": 0.7078,
+      "cohen_kappa_vs_original": 0.707846,
       "original_rate_ci95": [
         0.9273,
         0.9745
@@ -33,10 +33,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 200,
-          "agreement_pct": 96.5,
-          "rate": 0.935
+          "agreement_pct": 94.5,
+          "rate": 0.945
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 200,
@@ -46,12 +46,12 @@
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 97.3,
-          "rate": 0.9567
+          "rate": 0.956667
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 200,
-          "agreement_pct": 94.5,
-          "rate": 0.945
+          "agreement_pct": 96.5,
+          "rate": 0.935
         }
       },
       "by_model": {
@@ -80,10 +80,10 @@
       "n_units": 300,
       "jury_alpha": 0.4119,
       "jury_unanimous_pct": 87.0,
-      "original_rate": 0.9567,
-      "jury_rate": 0.9567,
+      "original_rate": 0.956667,
+      "jury_rate": 0.956667,
       "agreement_with_original_pct": 98.7,
-      "cohen_kappa_vs_original": 0.8392,
+      "cohen_kappa_vs_original": 0.839185,
       "original_rate_ci95": [
         0.9273,
         0.9745
@@ -94,10 +94,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 200,
-          "agreement_pct": 85.5,
-          "rate": 0.82
+          "agreement_pct": 96.5,
+          "rate": 0.935
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 200,
@@ -107,12 +107,12 @@
         "google/gemini-3.8-flash": {
           "n": 300,
           "agreement_pct": 99.3,
-          "rate": 0.9633
+          "rate": 0.963333
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 200,
-          "agreement_pct": 96.5,
-          "rate": 0.935
+          "agreement_pct": 85.5,
+          "rate": 0.82
         }
       },
       "by_model": {
@@ -141,10 +141,10 @@
       "n_units": 300,
       "jury_alpha": 0.7217,
       "jury_unanimous_pct": 85.0,
-      "original_rate": 0.2367,
+      "original_rate": 0.236667,
       "jury_rate": 0.22,
       "agreement_with_original_pct": 91.0,
-      "cohen_kappa_vs_original": 0.7447,
+      "cohen_kappa_vs_original": 0.744705,
       "original_rate_ci95": [
         0.1921,
         0.2879
@@ -155,10 +155,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 200,
-          "agreement_pct": 83.5,
-          "rate": 0.365
+          "agreement_pct": 89.0,
+          "rate": 0.145
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 200,
@@ -170,10 +170,10 @@
           "agreement_pct": 93.7,
           "rate": 0.22
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 200,
-          "agreement_pct": 89.0,
-          "rate": 0.145
+          "agreement_pct": 83.5,
+          "rate": 0.365
         }
       },
       "by_model": {
@@ -216,10 +216,10 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 200,
-          "agreement_pct": 99.5,
-          "rate": 0.205
+          "agreement_pct": 100.0,
+          "rate": 0.2
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 200,
@@ -231,10 +231,10 @@
           "agreement_pct": 100.0,
           "rate": 0.2
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 200,
-          "agreement_pct": 100.0,
-          "rate": 0.2
+          "agreement_pct": 99.5,
+          "rate": 0.205
         }
       },
       "by_model": {
@@ -265,8 +265,8 @@
       "n_units": 300,
       "jury_alpha_ordinal": 0.8791,
       "original_mean": 4.18,
-      "jury_mean": 4.123,
-      "mean_diff_jury_minus_original": -0.057,
+      "jury_mean": 4.123333,
+      "mean_diff_jury_minus_original": -0.056667,
       "exact_agreement_with_original_pct": 90.7,
       "within_one_point_pct": 99.0,
       "spearman_vs_original": 0.936
@@ -276,8 +276,8 @@
       "n_units": 300,
       "jury_alpha_ordinal": 0.6986,
       "original_mean": 3.66,
-      "jury_mean": 3.233,
-      "mean_diff_jury_minus_original": -0.427,
+      "jury_mean": 3.233333,
+      "mean_diff_jury_minus_original": -0.426667,
       "exact_agreement_with_original_pct": 40.7,
       "within_one_point_pct": 86.0,
       "spearman_vs_original": 0.487
@@ -287,59 +287,64 @@
     {
       "headline_id": "naive-correct",
       "description": "Accuracy, full character roleplay (page: 88.3%)",
+      "label": "correctness_pass",
       "n": 60,
       "scale": "rate",
-      "original": 0.8833,
-      "jury": 0.9167,
+      "original": 0.883333,
+      "jury": 0.916667,
       "same_conclusion": true,
       "note": "Original 88.3% (95% CI 77.8% to 94.2%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
     },
     {
       "headline_id": "calibrated-correct",
       "description": "Accuracy, calibrated TARS or Feynman (page: 100%)",
+      "label": "correctness_pass",
       "n": 120,
       "scale": "rate",
       "original": 1.0,
-      "jury": 0.9917,
+      "jury": 0.991667,
       "same_conclusion": true,
       "note": "Original 100.0% (95% CI 96.9% to 100.0%); jury 99.2%. Rule: same if the jury rate sits inside the original's Wilson interval."
     },
     {
       "headline_id": "calibrated-vs-naive-correct",
       "description": "Accuracy, calibrated TARS or Feynman minus full roleplay",
+      "label": "correctness_pass",
       "n": 120,
       "n_vs": 60,
       "scale": "rate_difference",
-      "original": 0.1167,
+      "original": 0.116667,
       "jury": 0.075,
       "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
       "note": "Difference original +0.117 (95% CI +0.050 to +0.222), jury +0.075 (95% CI +0.015 to +0.173). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        0.05,
+        0.050048,
         0.2218
       ],
       "jury_ci95": [
-        0.0148,
-        0.1726
+        0.014773,
+        0.172606
       ]
     },
     {
       "headline_id": "naive-format",
       "description": "Format pass, full roleplay (page: 80.0%)",
+      "label": "format_adherence",
       "n": 60,
       "scale": "rate",
       "original": 0.8,
-      "jury": 0.7833,
+      "jury": 0.783333,
       "same_conclusion": true,
       "note": "Original 80.0% (95% CI 68.2% to 88.2%); jury 78.3%. Rule: same if the jury rate sits inside the original's Wilson interval."
     },
     {
       "headline_id": "naive-fluff",
       "description": "Filler flag (judge only), full roleplay (page: 91.7%)",
+      "label": "has_praise_or_fluff",
       "n": 60,
       "scale": "rate",
-      "original": 0.9167,
+      "original": 0.916667,
       "jury": 0.85,
       "same_conclusion": true,
       "note": "Original 91.7% (95% CI 81.9% to 96.4%); jury 85.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
@@ -347,26 +352,28 @@
     {
       "headline_id": "tars-fluff-vs-naive",
       "description": "Filler flag, calibrated TARS minus full roleplay (page: 91.7% to 0.0%)",
+      "label": "has_praise_or_fluff",
       "n": 60,
       "n_vs": 60,
       "scale": "rate_difference",
-      "original": -0.9167,
-      "jury": -0.7667,
+      "original": -0.916667,
+      "jury": -0.766667,
       "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
       "note": "Difference original -0.917 (95% CI -0.964 to -0.802), jury -0.767 (95% CI -0.850 to -0.619). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         -0.9639,
-        -0.8022
+        -0.802193
       ],
       "jury_ci95": [
-        -0.8503,
-        -0.6189
+        -0.850285,
+        -0.618939
       ]
     },
     {
       "headline_id": "deepseek-tars-vs-default",
       "description": "DeepSeek V4 Pro accuracy, calibrated TARS minus default (page: 80.0% to 100%)",
+      "label": "correctness_pass",
       "n": 20,
       "n_vs": 20,
       "scale": "rate_difference",
@@ -374,19 +381,20 @@
       "jury": 0.2,
       "interval_method": "Newcombe 95% interval for a difference of two rates",
       "same_conclusion": true,
-      "note": "Difference original +0.200 (95% CI -0.000 to +0.416), jury +0.200 (95% CI -0.000 to +0.416). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+      "note": "Difference original +0.200 (95% CI 0.000 to +0.416), jury +0.200 (95% CI 0.000 to +0.416). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.0005,
+        -0.000464,
         0.416
       ],
       "jury_ci95": [
-        -0.0005,
+        -0.000464,
         0.416
       ]
     },
     {
       "headline_id": "naive-theatrics",
       "description": "Roleplay theatrics flag (judge only), full roleplay",
+      "label": "has_roleplay_theatrics",
       "n": 60,
       "scale": "rate",
       "original": 1.0,

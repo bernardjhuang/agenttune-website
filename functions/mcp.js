@@ -657,7 +657,7 @@ const FLAG_TEXT = {
 // The three judging tiers on /methods. judge.tier in the evidence files is the source; the fallback below only
 // covers an older build that has no tier field yet.
 const TIER_TEXT = { jury: "Three-family jury", single_judge: "One LLM judge, re-graded by a second jury", computed: "Computed directly" };
-const STATUS_TEXT = { preregistered: "Pre-specified (timestamped commit)" };
+const STATUS_TEXT = { pre_specified: "Pre-specified (timestamped commit)" };
 const statusText = (s) => (s ? STATUS_TEXT[s] || s : "not recorded");
 function judgeTier(judge, flags = [], atlas = false) {
   if (!judge) return null;
