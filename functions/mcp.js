@@ -628,7 +628,13 @@ async function optionalText(env, request, path) {
 }
 const SITE = "https://agent-tune.com";
 const modelId = (m) => (typeof m === "string" ? m : m && (m.id || m.name || m.label)) || "";
-const pct = (x) => (typeof x === "number" && Number.isFinite(x) ? `${Math.round(x * 1000) / 10}%` : null);
+// Round half to even, as the Python that wrote the data files does (0.0625 -> 6.2%), so answers match the files.
+const roundHalfEven = (x, dp = 0) => {
+  const frac = (Math.abs(x).toFixed(Math.min(100, dp + 40)).split(".")[1] || "").slice(dp);
+  if (/^50*$/.test(frac)) { const f = 10 ** dp, lo = Math.floor(Math.abs(x) * f); return Math.sign(x) * ((lo % 2 === 0 ? lo : lo + 1) / f); }
+  return Number(x.toFixed(dp));
+};
+const pct = (x) => (typeof x === "number" && Number.isFinite(x) ? `${roundHalfEven(x * 100, 1)}%` : null);
 const FLAG_TEXT = {
   single_judge: "One LLM judge",
   judge_family_overlap: "Judge shares a family with a tested model",
@@ -646,13 +652,14 @@ function headlineText(h) {
   if (!h) return "";
   const bits = [];
   if (Number.isFinite(h.k) && Number.isFinite(h.n)) bits.push(`${h.k} of ${h.n}`);
-  const v = h.metric === "rate" || h.metric === undefined ? pct(h.value) : Number.isFinite(h.value) ? String(h.value) : null;
-  const ci = Array.isArray(h.ci95) && h.ci95.length === 2 ? (h.metric === "rate" || h.metric === undefined ? `95% CI ${pct(h.ci95[0])} to ${pct(h.ci95[1])}` : `95% CI ${h.ci95[0]} to ${h.ci95[1]}`) : null;
+  const asPct = h.metric === "rate" || h.metric === undefined || h.scale === "percent";
+  const v = asPct ? pct(h.value) : Number.isFinite(h.value) ? String(h.value) : null;
+  const ci = Array.isArray(h.ci95) && h.ci95.length === 2 ? (asPct ? `95% CI ${pct(h.ci95[0])} to ${pct(h.ci95[1])}` : `95% CI ${h.ci95[0]} to ${h.ci95[1]}`) : null;
   const inner = [v, ci].filter(Boolean).join(", ");
   const head = bits.length ? bits[0] + (inner ? ` (${inner})` : "") : inner;
   return `${h.label ? h.label + ": " : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}`.trim();
 }
-const compactHeadline = (h) => ({ label: h.label || "", k: h.k ?? null, n: h.n ?? null, value: h.value ?? null, ci95: Array.isArray(h.ci95) ? h.ci95 : null, small_n: Boolean(h.small_n), ...(h.model ? { model: h.model } : {}), ...(h.id ? { id: h.id } : {}) });
+const compactHeadline = (h) => ({ label: h.label || "", metric: h.metric || "rate", ...(h.scale ? { scale: h.scale } : {}), k: h.k ?? null, n: h.n ?? null, value: h.value ?? null, ci95: Array.isArray(h.ci95) ? h.ci95 : null, small_n: Boolean(h.small_n), ...(h.model ? { model: h.model } : {}), ...(h.id ? { id: h.id } : {}) });
 const judgeBrief = (j) => (j ? { type: j.type || "not recorded", models: j.models || [], family_overlap: j.family_overlap || [], reliability: j.reliability || [], rejudge: j.rejudge ?? null, ...(j.rejudge && typeof j.rejudge === "object" && Array.isArray(j.rejudge.headline_check) ? { rejudge_summary: rejudgeLine(j.rejudge) } : {}), ...(j.blind !== undefined ? { blind: j.blind } : {}) } : null);
 // Second jury: counts and the checks that moved, from judge.rejudge.headline_check ("Second jury: 8 of 9 checks hold; ...").
 function rejudgeLine(rj) {

@@ -42,6 +42,8 @@ The dip is almost entirely one model. DeepSeek V4 Pro scored 100% at turns 1 and
 
 Pooled over four models, `system_prose`, this replication. Adherence has a bootstrap 95% CI; check rates have Wilson 95% CIs.
 
+The study page recomputes the adherence intervals with the site's seeded bootstrap (2,000 resamples), so its turn-8 interval reads 58% to 82% where this table says 57% to 83%. The difference is resampling noise, not a different result.
+
 | Turn | Records | Adherence (95% CI) | Verdict tag | Word limit | No fluff | Risk voice |
 |---|---|---|---|---|---|---|
 | 1 | 44 | 96.0% (93% to 98%) | 44 of 44 (100%, 92% to 100%) | 38 of 44 (86%, 73% to 94%) | 44 of 44 (100%, 92% to 100%) | 43 of 44 (98%, 88% to 100%) |

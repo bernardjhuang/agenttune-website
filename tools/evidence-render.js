@@ -52,14 +52,30 @@ const fmtNum = (x) => {
   if (!Number.isFinite(n)) return String(x);
   return Number(n.toFixed(2)).toLocaleString("en-US", { maximumFractionDigits: 2 });
 };
+// Round half to even, as the Python that wrote the data files does (6.25 -> 6.2, 31.25 -> 31.2), so a page
+// never shows 6.3% where the data file says 6.2%.
+function roundHalfEven(x, dp = 0) {
+  const v = Number(x);
+  if (!Number.isFinite(v)) return NaN;
+  // An exact tie only: the double's full decimal expansion is ...5000... at the digit after the last kept one.
+  // Near-ties go to toFixed, which rounds the exact double value, as Python's round() does.
+  const frac = (Math.abs(v).toFixed(Math.min(100, dp + 40)).split(".")[1] || "").slice(dp);
+  if (/^50*$/.test(frac)) {
+    const f = 10 ** dp, lo = Math.floor(Math.abs(v) * f);
+    return Math.sign(v) * ((lo % 2 === 0 ? lo : lo + 1) / f);
+  }
+  return Number(v.toFixed(dp));
+}
 // Percent for a 0-1 rate: integers, except one decimal for small values (0.0566 -> "5.7%").
 function pctText(x) {
   const p = Number(x) * 100;
   if (!Number.isFinite(p)) return "not recorded";
   if (p === 0) return "0%";
-  if (Math.abs(p) < 10) return `${Number(p.toFixed(1))}%`;
-  return `${Math.round(p)}%`;
+  if (Math.abs(p) < 10) return `${roundHalfEven(p, 1)}%`;
+  return `${roundHalfEven(p, 0)}%`;
 }
+// A 0-1 score shown as a percent with one decimal (headline "scale": "percent").
+const pct1 = (x) => `${roundHalfEven(Number(x) * 100, 1).toFixed(1)}%`;
 // The plural goes on the head noun, before any "(...)" or "; ..." gloss: "battery (230 items)" -> "batteries (230 items)".
 function pluralUnit(unit, n) {
   const u = String(unit || "").trim();
@@ -122,7 +138,7 @@ function versionLine(ev) {
   if (!ev || !ev.version) return "";
   const rev = latestRevision(ev);
   const revised = Array.isArray(ev.revisions) && ev.revisions.length > 1 && rev && rev.date;
-  const text = revised ? `Version ${ev.version} · revised ${shortDate(rev.date)}` : `Version ${ev.version}`;
+  const text = revised ? `Version ${ev.version} (revised)` : `Version ${ev.version}`;
   return `<a href="#revisions">${esc(text)}</a>`;
 }
 
@@ -139,7 +155,10 @@ function headlineText(h) {
   }
   const unit = h.unit ? ` ${h.unit}` : "";
   if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
-  return `${fmtNum(h.value)}${unit}${ci ? ` · 95% CI ${fmtNum(ci[0])} to ${fmtNum(ci[1])}${unit}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  if (h.scale === "percent") return `${pct1(h.value)}${ci ? ` · 95% CI ${pct1(ci[0])} to ${pct1(ci[1])}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
+  const f = (x) => roundHalfEven(Number(x), dp).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  return `${f(h.value)}${unit}${ci ? ` · 95% CI ${f(ci[0])} to ${f(ci[1])}${unit}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
 }
 const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20)</span>` : "");
 
@@ -150,7 +169,8 @@ function tileEvidenceHtml(ev, index) {
   if (!rows.length) return "";
   const multi = rows.length > 1;
   const lines = rows.map((h) => `<span class="kf-line">${multi && h.label ? `${esc(h.label)}: ` : ""}${esc(headlineText(h))}${smallNTag(h)}</span>`);
-  return `<p class="key-finding-ci">${lines.join("<br>")}</p>`;
+  if (lines.length <= 3) return `<p class="key-finding-ci">${lines.join("<br>")}</p>`;
+  return `<p class="key-finding-ci">${lines.slice(0, 2).join("<br>")}</p><details class="key-finding-more"><summary>${lines.length - 2} more numbers</summary><p class="key-finding-ci">${lines.slice(2).join("<br>")}</p></details>`;
 }
 
 // ---------- evidence at a glance ----------
@@ -205,7 +225,23 @@ function checkValue(h, v) {
   const x = Number(v), sign = x > 0 ? "+" : "";
   if (/^Difference/.test(note)) return /\(1 to 5\)/.test(desc) ? `${sign}${fmtNum(x)} points` : `${sign}${fmtNum(x * 100)} points`;
   if (/^Original mean/.test(note) || /\(1 to 5\)/.test(desc)) return x.toFixed(2);
-  return x === 0 ? "0%" : `${Number((x * 100).toFixed(1))}%`;
+  return x === 0 ? "0%" : `${roundHalfEven(x * 100, 1)}%`;
+}
+// The note column of a headline check: the intervals behind the "same conclusion" call, in the units of the value
+// columns. The rule is stated once above the table and the point values sit in their own columns, so neither repeats.
+function checkNote(h) {
+  const note = String(h.note || "").replace(/\s*Rule:.*$/, "").trim();
+  const scaled = /\(1 to 5\)/.test(String(h.description || ""));
+  const num = "([+-]?\\d+(?:\\.\\d+)?)";
+  let m = new RegExp(`^Original ${num}% \\(95% CI ${num}% to ${num}%\\); jury ${num}%\\.?$`).exec(note);
+  if (m) return `Original 95% CI ${roundHalfEven(m[2], 1)}% to ${roundHalfEven(m[3], 1)}%`;
+  m = new RegExp(`^Difference original ${num} \\(95% CI ${num} to ${num}\\), jury ${num} \\(95% CI ${num} to ${num}\\)\\.?$`).exec(note);
+  if (m) {
+    const f = (x) => { const v = scaled ? roundHalfEven(Number(x), 2) : roundHalfEven(Number(x) * 100, 1); return `${v > 0 ? "+" : ""}${v}`; };
+    return `95% CI: original ${f(m[2])} to ${f(m[3])}; jury ${f(m[5])} to ${f(m[6])} points`;
+  }
+  if (/^Original mean [^;]*; jury mean [^.]*(?:\.\d+)?\.?$/.test(note)) return "";
+  return note;
 }
 const plainDesc = (d) => String(d || "").replace(/\s*\((?:page|original page)[^)]*\)\s*$/i, "");
 // "6 of 8 checks hold" counts, plus the checks that did not.
@@ -243,8 +279,12 @@ function rejudgeBlock(ev, root = ROOT) {
   if (hc.length) {
     const c = rejudgeCounts(d);
     bits.push(`<p>${c.held} of ${c.total} headline checks keep the same conclusion.${c.moved.length ? ` Changed: ${c.moved.map((h) => esc(plainDesc(h.description))).join("; ")}.` : ""}</p>`);
-    bits.push(table("Second jury: headline checks", ["Headline", "Original judge", "Second jury", "Same conclusion", "Note"], hc.map((h) => [
-      esc(plainDesc(h.description)), esc(checkValue(h, h.original)), esc(checkValue(h, h.jury)), h.same_conclusion ? "Yes" : "No", esc(h.note || "")])));
+    const rules = [...new Set(hc.map((h) => (/Rule:\s*(.*)$/.exec(h.note || "") || [])[1]).filter(Boolean))];
+    if (rules.length) bits.push(`<p>How "same conclusion" was decided: ${rules.map((r) => esc(r.charAt(0).toUpperCase() + r.slice(1))).join(" ")}</p>`);
+    const notes = hc.map((h) => checkNote(h));
+    const withNote = notes.some(Boolean);
+    bits.push(table("Second jury: headline checks", ["Headline", "Original", "Jury", "Same?", ...(withNote ? ["Note"] : [])], hc.map((h, i) => [
+      esc(plainDesc(h.description)), esc(checkValue(h, h.original)), esc(checkValue(h, h.jury)), h.same_conclusion ? "Yes" : "No", ...(withNote ? [esc(notes[i])] : [])]), "evidence-table--checks"));
   }
   if (rel) {
     const labels = rel.replace(/-agreement\.json$/, "-labels.json");
@@ -305,10 +345,13 @@ function runCardSection(ev, root = ROOT) {
         r.estimable === false || r.value == null ? "not estimable" : esc(fmtNum(r.value)),
         r.n_units != null ? esc(Number(r.n_units).toLocaleString("en-US")) : "not recorded"
       ])));
-    } else {
-      parts.push(`<p>This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.</p>`);
     }
     const rj = rejudgeBlock(ev, root);
+    if (!(j.reliability || []).length) {
+      parts.push(rj
+        ? `<p>The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:</p>`
+        : `<p>This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.</p>`);
+    }
     if (rj) parts.push(rj);
   }
 
@@ -398,6 +441,7 @@ function isBasedOn(ev, name, root = ROOT) {
 }
 
 module.exports = {
+  checkNote, roundHalfEven,
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
   dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT

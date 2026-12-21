@@ -132,7 +132,19 @@ test('render helpers: formats, missing values, estimable false', () => {
   assert.equal(EV.pctText(0.0566), '5.7%');
   assert.equal(EV.pctText(0), '0%');
   assert.equal(EV.pctText(1), '100%');
-  assert.equal(EV.headlineText({ metric: 'mean', value: 12.345, unit: 'words', ci95: [10, 14.5], n: 64 }), '12.35 words · 95% CI 10 to 14.5 words · n = 64');
+  assert.equal(EV.headlineText({ metric: 'mean', value: 12.345, unit: 'words', ci95: [10, 14.5], n: 64 }), '12.3 words · 95% CI 10.0 to 14.5 words · n = 64');
+  assert.equal(EV.headlineText({ metric: 'mean', value: 4.471, ci95: [4.3, 4.6], n: 60 }), '4.47 · 95% CI 4.30 to 4.60 · n = 60');
+  assert.equal(EV.headlineText({ metric: 'mean', scale: 'percent', value: 0.7045, ci95: [0.5795, 0.8239], n: 44 }), '70.5% · 95% CI 58.0% to 82.4% · n = 44');
+  // Exact ties round half to even, as the Python that wrote the data files does; near-ties follow the exact double.
+  assert.equal(EV.roundHalfEven(6.25, 1), 6.2);
+  assert.equal(EV.roundHalfEven(81.25, 1), 81.2);
+  assert.equal(EV.roundHalfEven(0.375, 2), 0.38);
+  assert.equal(EV.roundHalfEven(0.065, 2), 0.07);
+  assert.equal(EV.pctText(0.0625), '6.2%');
+  // Second-jury notes keep only the intervals, in the value columns' units; the rule is stated once above the table.
+  assert.equal(EV.checkNote({ description: 'x', note: "Original 50.0% (95% CI 31.4% to 68.6%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval." }), 'Original 95% CI 31.4% to 68.6%');
+  assert.equal(EV.checkNote({ description: 'x', note: 'Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Rule: same if the direction matches and the interval excludes zero in both or in neither.' }), '95% CI: original -64.6 to -20.7; jury -68.6 to -26.6 points');
+  assert.equal(EV.checkNote({ description: 'x', note: 'Original mean 0.97; jury mean 0.97. Rule: same if the means differ by 0.5 or less.' }), '');
   assert.equal(EV.headlineText({ metric: 'difference', value: 0.123, ci95: [0.03, 0.21] }), '+12.3 points · 95% CI +3 to +21 points');
   assert.equal(EV.tileEvidenceHtml(null, 0), '');
   assert.equal(EV.tileEvidenceHtml({ headlines: [{ finding: 1, metric: 'rate', k: 1, n: 2, ci95: [0.1, 0.9] }] }, 0), '');

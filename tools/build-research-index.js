@@ -22,6 +22,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { roundHalfEven } = require('./evidence-render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
@@ -94,21 +95,27 @@ const ATLAS_FILTER = {
 function formatPct(x) {
   const p = x * 100;
   const dec = (p > 0 && p < 10) || (p > 99 && p < 100) ? 1 : 0;
-  return `${p.toFixed(dec)}%`;
+  return `${roundHalfEven(p, dec).toFixed(dec)}%`;
 }
 function formatHeadline(h) {
   if (!h) return null;
   const ci = Array.isArray(h.ci95) ? h.ci95 : null;
   let value;
   let ciText = null;
-  if (h.metric === 'mean') {
+  if (h.metric === 'mean' && h.scale === 'percent') {
+    const p1 = (x) => `${roundHalfEven(Number(x) * 100, 1).toFixed(1)}%`;
+    value = p1(h.value);
+    if (ci) ciText = `95% CI ${p1(ci[0])} to ${p1(ci[1])}`;
+  } else if (h.metric === 'mean') {
     const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
-    value = Number(h.value).toFixed(dp);
-    if (ci) ciText = `95% CI ${Number(ci[0]).toFixed(dp)} to ${Number(ci[1]).toFixed(dp)}`;
+    const f = (x) => roundHalfEven(Number(x), dp).toFixed(dp);
+    value = f(h.value);
+    if (ci) ciText = `95% CI ${f(ci[0])} to ${f(ci[1])}`;
   } else if (h.metric === 'difference') {
     const sign = h.value > 0 ? '+' : '';
-    value = `${sign}${(h.value * 100).toFixed(1)} points`;
-    if (ci) ciText = `95% CI ${(ci[0] * 100).toFixed(1)} to ${(ci[1] * 100).toFixed(1)} points`;
+    const pt = (x) => roundHalfEven(Number(x) * 100, 1).toFixed(1);
+    value = `${sign}${pt(h.value)} points`;
+    if (ci) ciText = `95% CI ${pt(ci[0])} to ${pt(ci[1])} points`;
   } else {
     value = formatPct(h.value);
     if (ci) ciText = `95% CI ${formatPct(ci[0])} to ${formatPct(ci[1])}`;

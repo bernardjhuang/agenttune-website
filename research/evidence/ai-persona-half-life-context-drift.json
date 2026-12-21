@@ -99,7 +99,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "prose-turn-4",
@@ -124,7 +125,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "prose-turn-8",
@@ -149,7 +151,8 @@
         0.9375
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "prose-turn-12",
@@ -174,7 +177,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "reminder-turn-1",
@@ -199,7 +203,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "reminder-turn-4",
@@ -224,7 +229,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "reminder-turn-8",
@@ -249,7 +255,8 @@
         0.9844
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "reminder-turn-12",
@@ -274,7 +281,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "replication-prose-turn1",
@@ -299,7 +307,8 @@
         0.983
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "scale": "percent"
     },
     {
       "id": "replication-prose-turn4",
@@ -324,7 +333,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "scale": "percent"
     },
     {
       "id": "replication-prose-turn8",
@@ -349,7 +359,8 @@
         0.8239
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "scale": "percent"
     },
     {
       "id": "replication-prose-turn12",
@@ -374,7 +385,8 @@
         0.9886
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "scale": "percent"
     },
     {
       "id": "replication-prose-turn8-without-deepseek",
@@ -404,7 +416,8 @@
         0.9922
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "scale": "percent"
     }
   ],
   "per_model": [
@@ -433,7 +446,8 @@
         0.75
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "deepseek-checklist-turn-8",
@@ -460,7 +474,8 @@
         1
       ],
       "ci_method": "bootstrap",
-      "small_n": true
+      "small_n": true,
+      "scale": "percent"
     },
     {
       "id": "deepseek-reminder-all-pass",
@@ -515,7 +530,8 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
-      "model": "deepseek/deepseek-v4-pro-0813"
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "scale": "percent"
     }
   ],
   "nulls": [

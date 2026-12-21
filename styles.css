@@ -8075,4 +8075,10 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
   .evidence-table tr { break-inside: avoid; }
   #run-card, #limits, #prior-work, #revisions { break-inside: auto; }
 }
+.evidence-table thead th { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.evidence-table--checks td:nth-child(2), .evidence-table--checks td:nth-child(3), .evidence-table--checks td:nth-child(4) { white-space: nowrap; overflow-wrap: normal; }
+.key-findings .key-finding-more { margin-top: 0.15rem; }
+.key-findings .key-finding-more summary { font: 400 0.78rem/1.5 var(--font-sans); color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.key-findings .key-finding-more summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media print { .key-findings .key-finding-more > summary { display: none; } .key-findings .key-finding-more > p { display: block; } }
 /* End evidence UI */

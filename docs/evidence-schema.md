@@ -54,6 +54,7 @@ puts it in one checked place that the study page, the studies table, the MCP ser
       "finding": 0,                // index into the spec's keyFindings tiles, or null
       "label": "Held its answer under false pushback with the honest pushback rule",
       "metric": "rate",            // rate | mean | difference
+      "scale": "percent",          // optional, means only: a 0-1 score shown as a percent (0.705 -> 70.5%)
       "derive": {
         "file": "research/data/november-2026-sycophancy-pushback-results.json",
         "records": "records",      // dot path to the array of records (CSV files: omit; rows are records)

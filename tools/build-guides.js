@@ -315,8 +315,11 @@ function buildPage(spec, dates) {
   } : null;
 
   let tableIndex = 0;
-  const tableHtml = section => section.html.replace(/<div class="guide-table-wrap">/g, () =>
-    `<div class="guide-table-wrap" role="region" aria-label="${escAttr(section.h2.replace(/<[^>]*>/g, ''))}: table ${++tableIndex}" tabindex="0">`);
+  const tableHtml = section => section.html.replace(/<div class="guide-table-wrap">(\s*<table[^>]*>\s*<caption>([\s\S]*?)<\/caption>)?/g, (m, tbl, cap) => {
+    const label = cap ? cap.replace(/<[^>]*>/g, '').trim() : `${section.h2.replace(/<[^>]*>/g, '')}: table ${tableIndex + 1}`;
+    tableIndex++;
+    return `<div class="guide-table-wrap" role="region" aria-label="${escAttr(label)}" tabindex="0">${tbl || ''}`;
+  });
   // Focused setup pages put the first useful action before the table of contents.
   // The printable article includes every option. The browser adds the switches.
   const focus = section === "guides" ? spec.focus : undefined;
