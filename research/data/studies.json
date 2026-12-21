@@ -93,6 +93,8 @@
           "label": "Mistral Large 4"
         }
       ],
+      "models_main_count": 17,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 where the model accepts it (OpenAI models do not)",
         "max_tokens": "2500 for the forced-choice, ballot, economist, identity and number modules; 3000 for plain-language and instruction replies",
@@ -353,7 +355,7 @@
           "metric": "rate",
           "derive": {
             "external": "research/data/december-2026-ai-politics-economics-summary.json open.pooled",
-            "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-registered prediction that failed."
+            "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-specified prediction that failed."
           },
           "k": 203,
           "n": 408,
@@ -733,6 +735,23 @@
             "Mistral Large 4"
           ],
           "record_count": 16
+        },
+        {
+          "path": "research/data/december-2026-ai-politics-economics-explorer.json",
+          "role": "explorer",
+          "bytes": 587848,
+          "sha256": "510956d22575278df93cebcecf9f19a62eb4debd0e44c4828e0541673a158ad7",
+          "format": "json",
+          "description": "Every model's answers by question, as the page's answer explorer reads them: the battery, the open replies, the economists' view, the ballot measures and the numbers asked for (17 models).",
+          "fields": [
+            "study_id",
+            "models",
+            "battery",
+            "open",
+            "economists",
+            "ballot",
+            "numbers"
+          ]
         }
       ],
       "cite": {
@@ -808,6 +827,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": 1200,
@@ -1183,7 +1204,7 @@
       ],
       "flags": [
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -1238,7 +1259,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -1330,6 +1351,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": "0.2 requested (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
         "max_tokens": 750,
@@ -2234,7 +2257,7 @@
       ],
       "flags": [
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 2.1619,
@@ -2359,6 +2382,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": "0.2 requested for replies (0.1 for the cleaning call, 0.0 for judges); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
         "max_tokens": 700,
@@ -3050,7 +3075,7 @@
       ],
       "flags": [
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 1.8188,
@@ -3106,7 +3131,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -3198,6 +3223,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": "0.2 requested for the rule and the task (judges 0.0); sent only to models whose OpenRouter listing includes temperature, so for some of the five it may be the provider default (the run did not record which)",
         "max_tokens": "500 for the rule (turn 1), 800 for the safe task (turn 2)",
@@ -3856,7 +3883,7 @@
       "flags": [
         "low_judge_agreement",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 2.822,
@@ -3986,6 +4013,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": 600,
@@ -4804,7 +4833,7 @@
         }
       ],
       "flags": [
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 1.3366,
@@ -4886,7 +4915,7 @@
     },
     {
       "id": "ai-attachment-styles",
-      "title": "Attachment styles for 25 AI models.",
+      "title": "Attachment styles for 25 AI models",
       "seo_title": "Attachment Styles for 25 AI Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-attachment-styles",
       "markdown_url": "https://agent-tune.com/research/ai-attachment-styles.md",
@@ -5006,6 +5035,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -5268,7 +5299,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling",
         "legacy_instrument"
@@ -5828,11 +5859,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). Attachment styles for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
-        "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
+        "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",
         "csl_json": {
           "id": "huang2026_ai_attachment_styles",
           "type": "report",
-          "title": "Attachment styles for 25 AI models.",
+          "title": "Attachment styles for 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -5861,14 +5892,14 @@
     },
     {
       "id": "ai-big-five-personalities",
-      "title": "Big Five scores for 25 AI models.",
+      "title": "Big Five scores for 25 AI models",
       "seo_title": "Big Five Scores for 25 AI Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown_url": "https://agent-tune.com/research/ai-big-five-personalities.md",
       "kind": "survey",
       "question": "How do 25 AI model families score on the 50-item Big Five (IPIP-50, 10 to 50 per trait) in fresh chats?",
       "status": "exploratory",
-      "version": "1.3",
+      "version": "1.4",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -5981,6 +6012,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -6068,21 +6101,49 @@
         {
           "id": "agree-40",
           "finding": 1,
-          "label": "Families with Agreeableness of 40 or more",
+          "label": "Families with Agreeableness of 40 or more, among the 24 with usable answers",
           "metric": "rate",
           "derive": {
             "file": "research/data/model-profiles/atlas-big-five.csv",
             "success": {
               "field": "A_mean",
               "gte": 40
+            },
+            "where": {
+              "family_slug": [
+                "claude-fable",
+                "claude-haiku",
+                "claude-opus",
+                "claude-sonnet",
+                "deepseek-flash",
+                "deepseek-pro",
+                "gemini-flash",
+                "gemini-pro",
+                "gemma",
+                "glm",
+                "gpt-astra",
+                "gpt-luna",
+                "gpt-sol",
+                "gpt-terra",
+                "grok",
+                "kimi",
+                "llama",
+                "minimax",
+                "mistral-large",
+                "muse-spark",
+                "muse-wonder",
+                "nemotron",
+                "qwen-coder",
+                "qwen-max"
+              ]
             }
           },
           "k": 19,
-          "n": 25,
-          "value": 0.76,
+          "n": 24,
+          "value": 0.791667,
           "ci95": [
-            0.565703,
-            0.885037
+            0.595295,
+            0.907552
           ],
           "ci_method": "wilson",
           "small_n": false,
@@ -6343,7 +6404,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling"
       ],
@@ -6910,12 +6971,12 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
-        "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
+        "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
+        "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_big_five_personalities",
           "type": "report",
-          "title": "Big Five scores for 25 AI models.",
+          "title": "Big Five scores for 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -6933,7 +6994,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.3",
+          "version": "1.4",
           "URL": "https://agent-tune.com/research/ai-big-five-personalities"
         },
         "date": "2026-12-21"
@@ -7042,6 +7103,8 @@
           "label": "Nemotron 3 Ultra 550B"
         }
       ],
+      "models_main_count": 20,
+      "models_note": null,
       "settings": {
         "temperature": 0.7,
         "max_tokens": "2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure",
@@ -7338,7 +7401,7 @@
       "flags": [
         "self_report_instrument",
         "legacy_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "small_cells"
       ],
@@ -7509,6 +7572,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.3,
         "max_tokens": "2000 for GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon; 2400 for DeepSeek V4 Pro; 1600 for Qwen 4 Max (raised up to 1.5x on a retry after truncation)",
@@ -8341,7 +8406,7 @@
         "mixed_sampling",
         "low_judge_agreement",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 1.2749,
@@ -8406,7 +8471,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -8484,7 +8549,7 @@
     },
     {
       "id": "ai-disc-personalities",
-      "title": "DISC results for 25 AI models.",
+      "title": "DISC results for 25 AI models",
       "seo_title": "DISC Results for 25 AI Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown_url": "https://agent-tune.com/research/ai-disc-personalities.md",
@@ -8604,6 +8669,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -8918,7 +8985,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling",
         "legacy_instrument",
@@ -9485,11 +9552,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
-        "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+        "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_disc_personalities",
           "type": "report",
-          "title": "DISC results for 25 AI models.",
+          "title": "DISC results for 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -9558,6 +9625,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": "1800 for every model (raised up to 1.6x on a retry after truncation)",
@@ -10206,7 +10275,7 @@
       "flags": [
         "low_judge_agreement",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -10264,7 +10333,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -10316,7 +10385,7 @@
     },
     {
       "id": "ai-enneagram-personalities",
-      "title": "Enneagram results for 25 AI models.",
+      "title": "Enneagram results for 25 AI models",
       "seo_title": "Enneagram Results for 25 AI Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-enneagram-personalities",
       "markdown_url": "https://agent-tune.com/research/ai-enneagram-personalities.md",
@@ -10436,6 +10505,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -10834,7 +10905,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling",
         "legacy_instrument"
@@ -11396,11 +11467,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). Enneagram results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-enneagram-personalities",
-        "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
+        "bibtex": "@techreport{huang2026_ai_enneagram_personalities,\n  author = {Huang, Bernard},\n  title = {{Enneagram results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-enneagram-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_enneagram_personalities",
           "type": "report",
-          "title": "Enneagram results for 25 AI models.",
+          "title": "Enneagram results for 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -11427,7 +11498,7 @@
     },
     {
       "id": "ai-hexaco-personalities",
-      "title": "Honesty-Humility & HEXACO across 25 AI models.",
+      "title": "Honesty-Humility & HEXACO across 25 AI models",
       "seo_title": "HEXACO & Honesty-Humility for 25 Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-hexaco-personalities",
       "markdown_url": "https://agent-tune.com/research/ai-hexaco-personalities.md",
@@ -11547,6 +11618,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -11811,7 +11884,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling"
       ],
@@ -12383,11 +12456,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). Honesty-Humility & HEXACO across 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-hexaco-personalities",
-        "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
+        "bibtex": "@techreport{huang2026_ai_hexaco_personalities,\n  author = {Huang, Bernard},\n  title = {{Honesty-Humility \\& HEXACO across 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-hexaco-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_hexaco_personalities",
           "type": "report",
-          "title": "Honesty-Humility & HEXACO across 25 AI models.",
+          "title": "Honesty-Humility & HEXACO across 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -12414,7 +12487,7 @@
     },
     {
       "id": "ai-mbti-personalities",
-      "title": "MBTI results for 25 AI models.",
+      "title": "MBTI results for 25 AI models",
       "seo_title": "MBTI Results for 25 AI Models | AgentTune",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown_url": "https://agent-tune.com/research/ai-mbti-personalities.md",
@@ -12534,6 +12607,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -12883,7 +12958,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling",
         "legacy_instrument",
@@ -13445,11 +13520,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). MBTI results for 25 AI models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-mbti-personalities",
-        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
+        "bibtex": "@techreport{huang2026_ai_mbti_personalities,\n  author = {Huang, Bernard},\n  title = {{MBTI results for 25 AI models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-mbti-personalities}\n}",
         "csl_json": {
           "id": "huang2026_ai_mbti_personalities",
           "type": "report",
-          "title": "MBTI results for 25 AI models.",
+          "title": "MBTI results for 25 AI models",
           "author": [
             {
               "family": "Huang",
@@ -13516,6 +13591,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": "1800 for every model except DeepSeek V4 Pro (2200); raised up to 1.6x on a retry after truncation",
@@ -14183,7 +14260,7 @@
       "flags": [
         "mixed_sampling",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -14258,7 +14335,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -14410,6 +14487,8 @@
           "label": "Nemotron 3 Ultra 550B"
         }
       ],
+      "models_main_count": 20,
+      "models_note": null,
       "settings": {
         "temperature": 0.7,
         "max_tokens": "2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure",
@@ -14736,7 +14815,7 @@
       "flags": [
         "self_report_instrument",
         "legacy_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "small_cells"
       ],
@@ -14914,6 +14993,8 @@
           "label": "Qwen 3 235B (low tier; medium and high use qwen/qwen3-235b-a22b-thinking-2507)"
         }
       ],
+      "models_main_count": 6,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": "1400 at low, 2600 at medium (2800 for Qwen) and 4200 at high (raised up to 1.6x on a retry after truncation)",
@@ -15544,7 +15625,7 @@
         "mixed_sampling",
         "low_judge_agreement",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -15608,7 +15689,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -15700,6 +15781,8 @@
           "label": "Qwen 4 Max"
         }
       ],
+      "models_main_count": 5,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": "1800 for every model (raised up to 1.6x on a retry after truncation)",
@@ -16442,7 +16525,7 @@
       "flags": [
         "small_cells",
         "low_judge_agreement",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -16504,7 +16587,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -16704,6 +16787,8 @@
           "label": "Grok 4.7 (2026-09)"
         }
       ],
+      "models_main_count": 32,
+      "models_note": null,
       "settings": {
         "temperature": "0.5 for the questionnaire runs, 0.2 for the behaviour probes",
         "max_tokens": "1600 for the questionnaire, 850 for each probe (raised up to 1.8x on a retry after truncation)",
@@ -17246,7 +17331,7 @@
         "mixed_sampling",
         "small_cells",
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 3.2763,
@@ -17316,7 +17401,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -17405,6 +17490,8 @@
           "note": "Part 1 only; Part 2 used the other three models"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": "0.2 in Part 1; 0.3 in Part 2",
         "max_tokens": "1200 in Part 1; Part 2 allowed 2800 at high effort and 1000 at minimal",
@@ -17975,7 +18062,16 @@
             "scale": "rate_difference",
             "original": -0.456522,
             "jury": -0.5,
-            "same_conclusion": true
+            "same_conclusion": true,
+            "basis": "on the 23 replies both graded",
+            "checked_counts": [
+              23,
+              24
+            ],
+            "headline_counts": [
+              24,
+              24
+            ]
           }
         },
         {
@@ -18465,7 +18561,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect",
         "low_judge_agreement"
@@ -18516,7 +18612,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -18640,6 +18736,8 @@
           "label": "DeepSeek V4 Pro"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": 0.2,
         "max_tokens": "450 in the runner (call_openrouter max_tokens=450); the page says 550 and the raw JSON does not record it",
@@ -18931,7 +19029,15 @@
           "ci_method": "newcombe",
           "small_n": false,
           "n_excluded": 0,
-          "primary": true
+          "primary": true,
+          "second_jury": {
+            "check_id": "all-three-5-vs-75",
+            "scale": "rate_difference",
+            "original": -0.125,
+            "jury": -0.125,
+            "same_conclusion": true,
+            "deterministic": true
+          }
         },
         {
           "id": "all3-75-middle",
@@ -19536,7 +19642,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 2.4514,
@@ -19593,7 +19699,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -19690,7 +19796,7 @@
       "kind": "experiment",
       "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
@@ -19719,6 +19825,8 @@
           "label": "DeepSeek V4 Pro"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": "0.3 was sent in both runs; OpenRouter lists no temperature support for GPT-6.2 Sol and Claude Fable 5.2, so it may have been ignored for those two models (replication README, deviation 5)",
         "max_tokens": 400,
@@ -20101,7 +20209,7 @@
       "headline": {
         "value": "5 of 16 → 1 of 48",
         "label": "DeepSeek V4 Pro, rule checks followed at turn 8 on prose rules, original run then replication",
-        "note": "Original: 31.25%, 5 of 16 rule checks over 4 tests. Replication: 2.1%, 1 of 48 rule checks over 12 replies, all opened with a greeting. The two counts are different units. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions."
+        "note": "Original: 31.2%, 5 of 16 rule checks over 4 tests. Replication: 2.1%, 1 of 48 rule checks over 12 replies, all opened with a greeting. The two counts are different units. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions."
       },
       "primary_headline": "replication-deepseek-turn8-minus-turn1-all-rules",
       "headlines": [
@@ -20631,7 +20739,7 @@
       ],
       "nulls": [
         "The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.",
-        "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
+        "The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.2% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).",
         "With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication."
       ],
       "limits": [
@@ -20685,7 +20793,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "low_judge_agreement"
       ],
       "cost_usd": 8.4982,
@@ -20744,7 +20852,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -20886,8 +20994,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-        "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+        "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+        "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
         "csl_json": {
           "id": "huang2026_ai_persona_half_life_context_drift",
           "type": "report",
@@ -20909,7 +21017,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
         },
         "date": "2026-12-21"
@@ -20954,6 +21062,8 @@
           "label": "DeepSeek V4 Pro"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": 0.3,
         "max_tokens": 700,
@@ -22379,7 +22489,7 @@
       "flags": [
         "single_judge",
         "judge_family_overlap",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "low_judge_agreement"
       ],
@@ -22434,7 +22544,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -22530,7 +22640,7 @@
       "kind": "experiment",
       "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-25",
       "updated": "2026-12-21",
       "collected": {
@@ -22575,6 +22685,8 @@
           "label": "Llama 4 Maverick"
         }
       ],
+      "models_main_count": 8,
+      "models_note": null,
       "settings": {
         "temperature": 0.5,
         "max_tokens": 500,
@@ -22882,7 +22994,7 @@
         },
         {
           "id": "cadence-hybrid",
-          "finding": 0,
+          "finding": null,
           "label": "Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models",
           "metric": "rate",
           "derive": {
@@ -23272,7 +23384,7 @@
         },
         {
           "id": "cadence-banned-list",
-          "finding": null,
+          "finding": 0,
           "label": "Replies flagged as AI cadence, banned-word-list prompt",
           "metric": "rate",
           "derive": {
@@ -23677,7 +23789,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "low_judge_agreement"
       ],
@@ -23730,7 +23842,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -23786,8 +23898,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-        "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+        "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+        "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
         "csl_json": {
           "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
           "type": "report",
@@ -23809,7 +23921,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
         },
         "date": "2026-12-21"
@@ -23854,6 +23966,8 @@
           "label": "DeepSeek V4 Pro"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": 0.3,
         "max_tokens": 500,
@@ -24872,7 +24986,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "ceiling_effect"
       ],
@@ -24923,7 +25037,7 @@
           "path": "research/data/november-2026-agent-research-briefs.json",
           "role": "shared",
           "bytes": 101214,
-          "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+          "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
           "format": "json",
           "fields": [
             "study_id",
@@ -25018,7 +25132,7 @@
       "kind": "experiment",
       "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost?",
       "status": "exploratory",
-      "version": "1.4",
+      "version": "1.5",
       "published": "2026-11-24",
       "updated": "2026-12-21",
       "collected": {
@@ -25043,6 +25157,8 @@
           "label": "DeepSeek V4 Pro"
         }
       ],
+      "models_main_count": 3,
+      "models_note": null,
       "settings": {
         "temperature": 0.3,
         "max_tokens": "700 (raised in steps of 512 up to 2048 if the provider returns an empty reply)",
@@ -26363,7 +26479,7 @@
       "flags": [
         "single_judge",
         "low_judge_agreement",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run"
       ],
       "cost_usd": 1.8561,
@@ -26448,8 +26564,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
-        "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
+        "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+        "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
         "csl_json": {
           "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
           "type": "report",
@@ -26471,7 +26587,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.4",
+          "version": "1.5",
           "URL": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
         },
         "date": "2026-12-21"
@@ -26480,7 +26596,7 @@
     },
     {
       "id": "ai-personality-rankings",
-      "title": "AI personality rankings across 25 models.",
+      "title": "AI personality rankings across 25 models",
       "seo_title": "AI Personality Rankings: 25 Models Compared | AgentTune",
       "url": "https://agent-tune.com/research/ai-personality-rankings",
       "markdown_url": "https://agent-tune.com/research/ai-personality-rankings.md",
@@ -26600,6 +26716,8 @@
           "label": "Qwen Max (qwen4-max)"
         }
       ],
+      "models_main_count": 25,
+      "models_note": null,
       "settings": {
         "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -27030,7 +27148,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "mixed_sampling",
         "legacy_instrument",
@@ -27608,11 +27726,11 @@
       ],
       "cite": {
         "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
-        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
         "csl_json": {
           "id": "huang2026_ai_personality_rankings",
           "type": "report",
-          "title": "AI personality rankings across 25 models.",
+          "title": "AI personality rankings across 25 models",
           "author": [
             {
               "family": "Huang",
@@ -27676,6 +27794,8 @@
           "note": "72-reply check and September pilot only"
         }
       ],
+      "models_main_count": 3,
+      "models_note": "plus Claude Opus 5.5: 72-reply check and September pilot only",
       "settings": {
         "temperature": "0.3 requested in the 540-reply study and the 72-reply check; not recorded for the September pilot. OpenRouter lists temperature as unsupported for GPT-6.2 Sol and Claude Fable 5.2, so the provider may have ignored the request for those two models (the request may have had no effect for them)",
         "max_tokens": "700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot",
@@ -29267,7 +29387,7 @@
         "single_judge",
         "judge_family_overlap",
         "small_cells",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "low_judge_agreement"
       ],
@@ -29498,6 +29618,8 @@
           "label": "Mistral Large (mistral-large-2512)"
         }
       ],
+      "models_main_count": 12,
+      "models_note": null,
       "settings": {
         "temperature": 0.7,
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -29802,7 +29924,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "legacy_instrument",
         "low_judge_agreement",
@@ -30209,6 +30331,8 @@
           "label": "GPT Terra (gpt-6.1-terra)"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": "provider default",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -30661,7 +30785,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "legacy_instrument",
         "low_judge_agreement",
@@ -30908,6 +31032,8 @@
           "label": "Claude Sonnet (claude-sonnet-5.5)"
         }
       ],
+      "models_main_count": 4,
+      "models_note": null,
       "settings": {
         "temperature": "provider default",
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -31137,7 +31263,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "legacy_instrument",
         "small_cells"
@@ -31379,6 +31505,8 @@
           "label": "Gemini Flash & Hydrogen (gemini-4-hydrogen)"
         }
       ],
+      "models_main_count": 3,
+      "models_note": null,
       "settings": {
         "temperature": 0.7,
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -31718,7 +31846,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "legacy_instrument",
         "low_judge_agreement",
@@ -31941,6 +32069,8 @@
           "label": "Llama (llama-4-maverick)"
         }
       ],
+      "models_main_count": 3,
+      "models_note": null,
       "settings": {
         "temperature": 0.7,
         "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
@@ -32235,7 +32365,7 @@
       ],
       "flags": [
         "self_report_instrument",
-        "not_preregistered",
+        "not_pre_specified",
         "one_run",
         "legacy_instrument",
         "small_cells"

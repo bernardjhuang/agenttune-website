@@ -2,7 +2,7 @@
 
 > Editable communication preference templates (25 MIT Specialist Roles selected from a 72-role taxonomy + 43 MIT-licensed Markdown personality files across MBTI, Enneagram, DISC, Attachment, and Big Five + 120+ platform & open-weight templates), 39 setup guides, 12 free local quizzes & personality questionnaires, 10 free browser tools, 25 model-family personality profiles (87 primary checkpoints; 93 tested incl. 6 sparse), and 34 empirical AI psychology studies for Claude, ChatGPT, Codex, Cursor, Grok, Gemini, Meta Muse, and OpenRouter.
 
-A missing file returns HTTP status 404 with the site's HTML not-found page, so check the status code; valid study ids are in /research/data/studies.json and `list_studies`.
+A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site's HTML not-found page, also with status 404: .md files under /research/, /models/, /guides/, /tools/, /tests/ and /library/<folder>/, and any file under /research/data/ and /resources/. Valid study ids are in /research/data/studies.json and `list_studies`.
 
 ## 25 Specialist Role Templates (Agentic Teams)
 - [Specialist Roles Hub & 72-Role Taxonomy](https://agent-tune.com/library/roles/) ([Markdown](https://agent-tune.com/library/roles/index.md) · [Catalog JSON](https://agent-tune.com/library/roles/index.json) · [Empirical Analysis JSON](https://agent-tune.com/research/data/specialist-roles-analysis.json))

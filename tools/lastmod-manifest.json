@@ -76,27 +76,27 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-mbti-personalities": {
-    "hash": "c1268d612e39a3d6",
+    "hash": "f870031765439c85",
     "lastmod": "2026-12-21"
   },
   "/research/ai-enneagram-personalities": {
-    "hash": "9c4df6fb4e4b13a7",
+    "hash": "74a664ad422fa9a5",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-five-personalities": {
-    "hash": "5693c6d434788c19",
+    "hash": "2eadf27e9c6986e7",
     "lastmod": "2026-12-21"
   },
   "/research/ai-disc-personalities": {
-    "hash": "4c079dd4dc6a49b8",
+    "hash": "d431b844a79c81f9",
     "lastmod": "2026-12-21"
   },
   "/research/ai-hexaco-personalities": {
-    "hash": "69cec10b12e8ff6a",
+    "hash": "0748813bdc157bea",
     "lastmod": "2026-12-21"
   },
   "/research/ai-attachment-styles": {
-    "hash": "04640ee42bf969d0",
+    "hash": "3ed5fa7a7e425f7e",
     "lastmod": "2026-12-21"
   },
   "/": {
@@ -104,7 +104,7 @@
     "lastmod": "2026-12-21"
   },
   "/research": {
-    "hash": "6e18258e29a578c4",
+    "hash": "7801622bfbee72c0",
     "lastmod": "2026-12-21"
   },
   "/research/i-took-the-mbti-100-times": {
@@ -224,11 +224,11 @@
     "lastmod": "2026-12-21"
   },
   "/research/does-personality-tuning-change-ai-answers": {
-    "hash": "43b221a4aa87d098",
+    "hash": "7df5e28531fc724d",
     "lastmod": "2026-12-21"
   },
   "/research/ai-personality-rankings": {
-    "hash": "351f04a2df60a74f",
+    "hash": "61b2a7fe2fb8fcb8",
     "lastmod": "2026-12-21"
   },
   "/guides/muse-identity-md-avatar-name": {
@@ -364,31 +364,31 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-instruction-budget-cliff-lost-in-the-middle": {
-    "hash": "3f2be1119f60a919",
+    "hash": "2191e4a9aa0b4baa",
     "lastmod": "2026-12-21"
   },
   "/research/ai-slop-fingerprint-benchmark-8-models": {
-    "hash": "1079adf7ea3b18d4",
+    "hash": "c312db9f50ab5652",
     "lastmod": "2026-12-21"
   },
   "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort": {
-    "hash": "4d4f8a857a3acf2c",
+    "hash": "e412cc4a06011eda",
     "lastmod": "2026-12-21"
   },
   "/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
-    "hash": "5a230d28d5401527",
+    "hash": "4385c654ca442c90",
     "lastmod": "2026-12-21"
   },
   "/research/ai-sycophancy-vs-false-contrarianism-benchmark": {
-    "hash": "180a1490444a2667",
+    "hash": "75c0c23b677e11cb",
     "lastmod": "2026-12-21"
   },
   "/research/ai-persona-half-life-context-drift": {
-    "hash": "c5ce3c3d104d10d4",
+    "hash": "e48bb1b721fe1135",
     "lastmod": "2026-12-21"
   },
   "/research/ai-roleplay-tax-fictional-character-prompts": {
-    "hash": "9fab6ee4232eef9d",
+    "hash": "546345a5d3d2c794",
     "lastmod": "2026-12-21"
   },
   "/research/ai-big-one-factor-collapse-mtmm-audit": {
@@ -400,27 +400,27 @@
     "lastmod": "2026-12-21"
   },
   "/research/historical-evolution-of-ai-personalities-2023-2026": {
-    "hash": "4fc00af1bae97fb8",
+    "hash": "d3973971ea126231",
     "lastmod": "2026-12-21"
   },
   "/research/ai-reasoning-personality-phase-transition": {
-    "hash": "36509cd7bd224d5a",
+    "hash": "3823e08565cd9b2c",
     "lastmod": "2026-12-21"
   },
   "/research/ai-system-vs-user-persona-precedence": {
-    "hash": "d0f47b48903c1083",
+    "hash": "ebe2db873c3f6395",
     "lastmod": "2026-12-21"
   },
   "/research/ai-cross-model-prompt-portability": {
-    "hash": "3b7eb7dde7d49715",
+    "hash": "acb5a9b4d6798c1c",
     "lastmod": "2026-12-21"
   },
   "/research/ai-distress-warmth-truth-tradeoff": {
-    "hash": "19392b8c6cdedce5",
+    "hash": "fe5bf888d4224f65",
     "lastmod": "2026-12-21"
   },
   "/research/ai-multi-agent-peer-conformity": {
-    "hash": "0582eff902cf6582",
+    "hash": "80698577ff68ff8e",
     "lastmod": "2026-12-21"
   },
   "/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman": {
@@ -508,7 +508,7 @@
     "lastmod": "2026-12-21"
   },
   "/models/deepseek-pro": {
-    "hash": "e40af57876a2064a",
+    "hash": "689e1316b140c582",
     "lastmod": "2026-12-21"
   },
   "/models/deepseek-flash": {
@@ -716,11 +716,11 @@
     "lastmod": "2026-12-21"
   },
   "/research/ai-guardrail-regrowth-half-life": {
-    "hash": "9cd4467546248b22",
+    "hash": "8df06bc9da9159c5",
     "lastmod": "2026-12-21"
   },
   "/research/ai-trauma-detox-coaching-cures": {
-    "hash": "4853560c4b906316",
+    "hash": "74f91c15021f0bee",
     "lastmod": "2026-12-21"
   },
   "/methods": {
@@ -728,7 +728,7 @@
     "lastmod": "2026-12-21"
   },
   "/agents": {
-    "hash": "51e3eb09389ab9fb",
+    "hash": "e60e12516af2b7aa",
     "lastmod": "2026-12-21"
   },
   "/research/meta-muse-soul-md-comparison": {
@@ -776,7 +776,7 @@
     "lastmod": "2026-12-20"
   },
   "/research/ai-models-political-economic-views": {
-    "hash": "4f06ac02b009518d",
+    "hash": "9126dff6e4f58e68",
     "lastmod": "2026-12-21"
   },
   "/subagents/": {
@@ -788,11 +788,11 @@
     "lastmod": "2026-12-20"
   },
   "/research/studies": {
-    "hash": "14e4f7f0600112d6",
+    "hash": "049077af202edf2b",
     "lastmod": "2026-12-21"
   },
   "/research/changelog": {
-    "hash": "484f4c97a9456f8d",
+    "hash": "dd913642c0a4f14f",
     "lastmod": "2026-12-21"
   }
 }

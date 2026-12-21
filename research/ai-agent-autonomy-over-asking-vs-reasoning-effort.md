@@ -234,7 +234,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-agent-au
 | --- | --- | --- |
 | [november-2026-agency-autonomy-reasoning-results.json](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-results.json) | Raw | `0a5dde48121b` |
 | [november-2026-agency-autonomy-reasoning-summary.csv](https://agent-tune.com/research/data/november-2026-agency-autonomy-reasoning-summary.csv) | Summary | `14b6a841ada3` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## Limits and what would change this
 

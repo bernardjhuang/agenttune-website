@@ -1,4 +1,4 @@
-# AI personality rankings across 25 models.
+# AI personality rankings across 25 models
 
 > Answer: Most of the 25 families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)

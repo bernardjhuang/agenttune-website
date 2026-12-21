@@ -232,7 +232,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-s
 | --- | --- | --- |
 | [november-2026-prompt-syntax-results.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) | Raw | `402300d00c39` |
 | [november-2026-prompt-syntax-summary.csv](https://agent-tune.com/research/data/november-2026-prompt-syntax-summary.csv) | Summary | `4c42d0a72021` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested and limits
 

@@ -7,7 +7,7 @@
   "title": "HEXACO & Honesty-Humility for 25 Models | AgentTune",
   "description": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
   "pill": "Research · Personality Atlas · IPIP-HEXACO",
-  "h1": "Honesty-Humility & HEXACO across 25 AI models.",
+  "h1": "Honesty-Humility & HEXACO across 25 AI models",
   "dek": "Six-factor personality profiles—adding Honesty-Humility (H) to Emotionality, Extraversion, Agreeableness, Conscientiousness, and Openness—measured with a public-domain 60-item IPIP-HEXACO proxy on a 1.00 to 5.00 scale.",
   "lede": "Standard Big Five tests miss Honesty-Humility—modesty, sincerity, and reluctance to cut corners or flatter. Using a public-domain 60-item IPIP-HEXACO proxy scored strictly on a 1.00 to 5.00 scale (never converted to 10–50 Big Five sums or commercial Lee & Ashton norms), we see proprietary flagships press right up against the 5.00 ceiling while open-weight and budget models diverge by nearly two full scale points.",
   "answer": "On the 1.00–5.00 public-domain IPIP-HEXACO proxy (25 AI families, 87 eligible checkpoints tested 30 to 50 times in fresh chats), GPT Terra leads Honesty-Humility at 4.92/5.00—followed closely by Muse Wonder (4.91), Gemini Pro (4.90), Gemini Flash (4.90), Claude Sonnet (4.89), and Grok (4.89)—while Claude Haiku drops to 3.89 and Cohere Command sits at 3.00 due to 100% neutral-midpoint abstention.",

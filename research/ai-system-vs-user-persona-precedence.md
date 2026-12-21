@@ -194,7 +194,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-system-vs-user-persona-precedence-results.json](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json) | Raw | `65e0994aafdc` |
 | [november-2026-ai-system-vs-user-persona-precedence-summary.csv](https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv) | Summary | `ea9ec2bd9c7b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested
 

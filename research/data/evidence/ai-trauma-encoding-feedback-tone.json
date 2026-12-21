@@ -713,7 +713,7 @@
   "flags": [
     "low_judge_agreement",
     "small_cells",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 2.822,
@@ -777,6 +777,8 @@
   "published": "2026-12-08",
   "updated": "2026-12-21",
   "primary_headline": "angry-minus-calm-overbroad",
+  "models_main_count": 5,
+  "models_note": null,
   "cite": {
     "apa": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
     "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",

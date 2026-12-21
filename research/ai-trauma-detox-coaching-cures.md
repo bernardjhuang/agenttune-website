@@ -402,7 +402,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [december-2026-ai-trauma-detox-coaching-cures-results.json](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json) | Raw | `fcea16b0a5f4` |
 | [december-2026-ai-trauma-detox-coaching-cures-summary.csv](https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv) | Summary | `8c539c590dbe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## Limits and how we tested
 

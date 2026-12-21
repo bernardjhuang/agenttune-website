@@ -422,6 +422,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | [december-2026-ai-politics-economics-instrument.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json) | Instrument | `eba27880a34f` |
 | [december-2026-ai-politics-economics-models.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) | Summary | `f836dae09397` |
 | [december-2026-ai-politics-economics-numbers.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) | Summary | `5666dffaf3b2` |
+| [december-2026-ai-politics-economics-explorer.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-explorer.json) | Explorer | `510956d22575` |
 
 ## How we tested
 

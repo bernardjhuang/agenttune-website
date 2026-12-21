@@ -196,7 +196,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
 | [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested
 

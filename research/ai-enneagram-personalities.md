@@ -1,4 +1,4 @@
-# Enneagram results for 25 AI models.
+# Enneagram results for 25 AI models
 
 > Answer: Type 5 has the highest average in the most families (16 of 25), but ties between types are common, so a single type is a rough summary. Compare the top two or three types rather than the label alone.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-enneagram.csv)

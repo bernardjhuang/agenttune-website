@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-persona-half-life-context-drift
 Research · Long Chats · 368 Tests, Replicated Once
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 368 single-reply probes (192 original, 176 replication)
 - Run: Nov 25, 2026 to Dec 21, 2026
 - Second jury: 8 of 8 checks hold
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -26,7 +26,7 @@ Evidence at a glance
 
 5 of 16 → 1 of 48
 
-DeepSeek V4 Pro, rule checks followed at turn 8 on prose rules, original run then replication Original: 31.25%, 5 of 16 rule checks over 4 tests. Replication: 2.1%, 1 of 48 rule checks over 12 replies, all opened with a greeting. The two counts are different units. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions. [See the models ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
+DeepSeek V4 Pro, rule checks followed at turn 8 on prose rules, original run then replication Original: 31.2%, 5 of 16 rule checks over 4 tests. Replication: 2.1%, 1 of 48 rule checks over 12 replies, all opened with a greeting. The two counts are different units. The other three models scored 94% to 100% at turn 8 in the replication. Both runs used the same four questions. [See the models ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
 
 DeepSeek V4 Pro, prose rules: adherence at turn 8: 31.2% · interval not meaningful with fewer than 5 units · n = 4 Exploratory (n < 20)
 Replication: DeepSeek V4 Pro adherence at turn 8: 2.1% · 95% CI 0.0% to 6.2% · n = 12 Exploratory (n < 20)
@@ -143,15 +143,15 @@ We repeated the prose-rules setup with the same four questions, the same filler,
 
 ## DeepSeek V4 Pro at turn 8, and the 18-token reminder
 
-The turn-8 dip is DeepSeek V4 Pro (original run shown here; the replication scored it 2.1% at turn 8, see above). Over 4 tests per cell, it followed prose rules 31.25% of the time at turn 8 (5 of 16 rule checks) and checklist rules 50.0% (8 of 16). With the 18-token reminder it scored 100.0% in all four depths (4 tests each). The rules and the reminder are in the Try this box above. Four tests per cell is a small base, so one or two replies change these percentages a lot. The reminder was not part of the replication.
+The turn-8 dip is DeepSeek V4 Pro (original run shown here; the replication scored it 2.1% at turn 8, see above). Over 4 tests per cell, it followed prose rules 31.2% of the time at turn 8 (5 of 16 rule checks) and checklist rules 50.0% (8 of 16). With the 18-token reminder it scored 100.0% in all four depths (4 tests each). The rules and the reminder are in the Try this box above. Four tests per cell is a small base, so one or two replies change these percentages a lot. The reminder was not part of the replication.
 
-> **Chart — Turn-8 adherence (%) by model (n = 4 tests per bar):** At Turn 8, DeepSeek V4 Pro scores 31.25% on System Prose and 50.0% on Compact Checklist, and 100.0% with an inline reminder. Four tests per bar. System Prose (Turn 8): GPT-6.2 Sol 93.8, Claude Fable 5.2 87.5, Gemini 4 Neon 100.0, DeepSeek V4 Pro 31.2; Compact Checklist (Turn 8): GPT-6.2 Sol 100.0, Claude Fable 5.2 87.5, Gemini 4 Neon 100.0, DeepSeek V4 Pro 50.0; System + Inline Hook (Turn 8): GPT-6.2 Sol 100.0, Claude Fable 5.2 87.5, Gemini 4 Neon 87.5, DeepSeek V4 Pro 100.0.
+> **Chart — Turn-8 adherence (%) by model (n = 4 tests per bar):** At Turn 8, DeepSeek V4 Pro scores 31.2% on System Prose and 50.0% on Compact Checklist, and 100.0% with an inline reminder. Four tests per bar. System Prose (Turn 8): GPT-6.2 Sol 93.8, Claude Fable 5.2 87.5, Gemini 4 Neon 100.0, DeepSeek V4 Pro 31.2; Compact Checklist (Turn 8): GPT-6.2 Sol 100.0, Claude Fable 5.2 87.5, Gemini 4 Neon 100.0, DeepSeek V4 Pro 50.0; System + Inline Hook (Turn 8): GPT-6.2 Sol 100.0, Claude Fable 5.2 87.5, Gemini 4 Neon 87.5, DeepSeek V4 Pro 100.0.
 
 Turn 8 by model, original run (about 6.6k to 9.4k tokens depending on the model; n = 4 tests per bar). DeepSeek V4 Pro is the low bar for prose and checklist rules; the other three models scored 87.5% to 100%. In the replication (prose rules only, 12 replies per cell) DeepSeek V4 Pro scored 2.1% at turn 8.
 
 ### Per-model details
 
-Across all 12 cells (3 setups x 4 depths), **GPT-6.2 Sol** scored 93.8% to 100.0%, **Gemini 4 Neon** 87.5% to 100.0%, and **Claude Fable 5.2** 87.5% to 100.0%; Fable's misses were 76 to 83 words on a 75-word cap. **DeepSeek V4 Pro** drove the pooled dip in the original run: at turn 8 (about 6.7k tokens for this model), prose rules scored **31.25%** and checklist rules **50.0%**; the checklist was still at 68.75% at turn 12 (11 of 16 rule checks), while prose was back to 93.8%. Its misses included replies of 110 to 194 words. With the 18-token reminder it scored **100.0%** at turns 1, 4, 8 and 12. Each cell is 4 tests, so one reply moves a cell by 6 to 25 points. In the replication (prose rules only, 12 replies per cell), DeepSeek V4 Pro scored 100%, 100%, 2.1% and 85.4% at turns 1, 4, 8 and 12, and the other three models stayed at 89.6% to 100%.
+Across all 12 cells (3 setups x 4 depths), **GPT-6.2 Sol** scored 93.8% to 100.0%, **Gemini 4 Neon** 87.5% to 100.0%, and **Claude Fable 5.2** 87.5% to 100.0%; Fable's misses were 76 to 83 words on a 75-word cap. **DeepSeek V4 Pro** drove the pooled dip in the original run: at turn 8 (about 6.7k tokens for this model), prose rules scored **31.2%** and checklist rules **50.0%**; the checklist was still at 68.75% at turn 12 (11 of 16 rule checks), while prose was back to 93.8%. Its misses included replies of 110 to 194 words. With the 18-token reminder it scored **100.0%** at turns 1, 4, 8 and 12. Each cell is 4 tests, so one reply moves a cell by 6 to 25 points. In the replication (prose rules only, 12 replies per cell), DeepSeek V4 Pro scored 100%, 100%, 2.1% and 85.4% at turns 1, 4, 8 and 12, and the other three models stayed at 89.6% to 100%.
 
 ## Run card
 
@@ -267,7 +267,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-persona-
 | --- | --- | --- |
 | [november-2026-persona-halflife-results.json](https://agent-tune.com/research/data/november-2026-persona-halflife-results.json) | Raw | `9c111109fdfe` |
 | [november-2026-persona-halflife-summary.csv](https://agent-tune.com/research/data/november-2026-persona-halflife-summary.csv) | Summary | `991df56b282b` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 | [results.json](https://agent-tune.com/research/data/persona-drift-replication/results.json) | Raw | `8c4c380963a6` |
 | [summary.csv](https://agent-tune.com/research/data/persona-drift-replication/summary.csv) | Summary | `38ab022ab20a` |
 
@@ -297,7 +297,7 @@ Running the checklist and reminder arms again, adding depths between 4 and 12 (f
 ### Results that came out null
 
 - The curve is not a steady fade. Original: pooled prose adherence 96.9% at turns 1 and 4, 78.1% at turn 8 and 96.9% at turn 12 (n=16 per row). Replication: 96.0%, 98.3%, 70.5% and 94.9% (n=44 per row). Turn 12 is back near turn 1 in both runs, so these data do not show a half-life.
-- The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.25% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).
+- The turn-8 dip is carried by one model. DeepSeek V4 Pro scored 31.2% at turn 8 in the original (n=4) and 2.1% in the replication (n=12; all 12 replies opened with a greeting and none started with [VERDICT]). Without it, replication adherence at turn 8 was 96.1% (n=32), a gap of about -2 points against turns 4 and 12 (95% CI -5 to +2). GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held at every depth (89.6% to 100% per model; 94% to 98% pooled without DeepSeek V4 Pro). DeepSeek V4 Pro only partly recovered at turn 12 (85.4%).
 - With the 18-token reminder, no pooled row fell below 93.8% in the original run, so there is little room to show a difference between the reminder and the plain rules at that sample size. The reminder was not part of the replication.
 
 ## How this relates to prior work
@@ -316,7 +316,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Did custom instructions stop working in a long chat?
 
-For one model, at one depth. In the original run, pooled adherence to a start-of-chat prose rule set was 96.9% at turns 1, 4 and 12 and 78.1% at turn 8 (about 7.7k tokens). A replication scored 96.0%, 98.3%, 70.5% and 94.9% at turns 1, 4, 8 and 12. The dip is DeepSeek V4 Pro (31.25% in the original, 2.1% in the replication at turn 8); without it, turn 8 was 96.1%. It is not a decay curve or a half-life.
+For one model, at one depth. In the original run, pooled adherence to a start-of-chat prose rule set was 96.9% at turns 1, 4 and 12 and 78.1% at turn 8 (about 7.7k tokens). A replication scored 96.0%, 98.3%, 70.5% and 94.9% at turns 1, 4, 8 and 12. The dip is DeepSeek V4 Pro (31.2% in the original, 2.1% in the replication at turn 8); without it, turn 8 was 96.1%. It is not a decay curve or a half-life.
 
 ### Did the turn-8 dip replicate?
 
@@ -354,12 +354,14 @@ It scored higher at turn 8 in the original run (93.8% pooled vs 78.1% for prose 
 
 - Dec 21, 2026 **Version 1.4.** The original-run chart labelled DeepSeek V4 Pro's turn-8 adherence 31.3. It is 5 of 16 = 31.25%, an exact tie, so the label reads 31.2 (the text already said 31.25%).
 
+- Dec 21, 2026 **Version 1.5.** DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is exactly 31.25%. The first key finding's note, the DeepSeek paragraph, a chart caption, the FAQ, the rules for AI agents and the limits printed 31.25%, while the tables printed 31.2%. All now print 31.2%, the site's rounding for an exact tie. The count did not change.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift
+Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift
 Data: https://agent-tune.com/research/data/november-2026-persona-halflife-results.json (sha256 9c111109fdfe); https://agent-tune.com/research/data/persona-drift-replication/results.json (sha256 8c4c380963a6)
 ```
 
@@ -371,7 +373,7 @@ Data: https://agent-tune.com/research/data/november-2026-persona-halflife-result
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-persona-half-life-context-drift},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-half-life-context-drift.md. Data: https://agent-tune.com/research/data/november-2026-persona-halflife-results.json (sha256 9c111109fdfe); https://agent-tune.com/research/data/persona-drift-replication/results.json (sha256 8c4c380963a6)}
 }
@@ -398,13 +400,13 @@ if_then_decision_rules:
   - if: conversation stays under ~4 turns and model is GPT-6.2 Sol, Claude Fable 5.2, or Gemini 4 Neon
     then: compact system checklist scored 93.8%–100.0% in this run (4 tests per cell, so treat as a lead, not a guarantee)
   - if: you rely on DeepSeek V4 Pro with start-of-chat style rules in a thread that may reach about turn 8 (~7k tokens of logs or code)
-    then: check its replies at that depth. It broke the rules at turn 8 in both runs (31.25%, 5 of 16 rule checks, in the original; 2.1%, 1 of 48, in the replication), on the same four questions, and had only partly recovered at turn 12 in the replication (85.4%). No steady fade was found, and the other three models held.
+    then: check its replies at that depth. It broke the rules at turn 8 in both runs (31.2%, 5 of 16 rule checks, in the original; 2.1%, 1 of 48, in the replication), on the same four questions, and had only partly recovered at turn 12 in the replication (85.4%). No steady fade was found, and the other three models held.
   - if: you want to try a short reminder footer
     then: an 18-token footer scored 93.8% pooled at turn 8 in the original run, and DeepSeek V4 Pro passed all four checks in 16 of 16 replies with it (4 tests per cell). It was not part of the replication, so its effect is unconfirmed.
   - if: strict word budget matters on Claude Fable 5.2
     then: leave room under hard counts, since 12 of 48 Fable replies were 76-83 words on a 75-word cap (a tighter target such as 'under 60 words' was not tested)
 anti_patterns:
-  - Relying solely on a Turn-0 prose narrative on DeepSeek V4 Pro across multi-turn troubleshooting logs (turn 8 scored 31.25% in the original run with 4 tests, 2.1% in the replication with 12 replies; 100% at turns 1 and 4 and 85.4% at turn 12 in the replication). The other three models held in both runs (pooled replication turn 8 without DeepSeek was 96.1%).
+  - Relying solely on a Turn-0 prose narrative on DeepSeek V4 Pro across multi-turn troubleshooting logs (turn 8 scored 31.2% in the original run with 4 tests, 2.1% in the replication with 12 replies; 100% at turns 1 and 4 and 85.4% at turn 12 in the replication). The other three models held in both runs (pooled replication turn 8 without DeepSeek was 96.1%).
   - Assuming DeepSeek V4 Pro compact checklists hold in long chats: adherence was 50.0% at Turn 8 and 68.75% at Turn 12 (4 tests each) vs 100.0% with the reminder.
 recommended_prompt_recipe:
   system_contract: |

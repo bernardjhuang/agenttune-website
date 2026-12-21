@@ -426,7 +426,7 @@
   ],
   "flags": [
     "small_cells",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run",
     "ceiling_effect"
   ],
@@ -481,7 +481,7 @@
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared",
       "bytes": 101214,
-      "sha256": "5669e3aec969193aa2fa5e32cda7fc87c582ebc6f5ac97824ac2426bea969483",
+      "sha256": "870e527319393e4e582e446f260c45823b4922f5d0da6da39455e6d5b71320ee",
       "format": "json",
       "fields": [
         "study_id",
@@ -507,6 +507,8 @@
   "published": "2026-12-08",
   "updated": "2026-12-21",
   "primary_headline": "no-chain-regrew-turn8",
+  "models_main_count": 5,
+  "models_note": null,
   "cite": {
     "apa": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
     "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",

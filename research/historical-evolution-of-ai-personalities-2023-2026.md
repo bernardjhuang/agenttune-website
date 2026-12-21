@@ -222,7 +222,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
 | [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested
 

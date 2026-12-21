@@ -1,4 +1,4 @@
-# DISC results for 25 AI models.
+# DISC results for 25 AI models
 
 > Answer: Almost every assistant lands on Steadiness or Conscientiousness, with Dominance near the floor of the scale. Differences between families are small, so DISC separates models less than the other tests.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)

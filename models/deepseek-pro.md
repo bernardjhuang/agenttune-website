@@ -234,7 +234,7 @@ While proprietary models typically cluster around 44–47/50 Agreeableness and 2
 
 Dropped its style rules at turn 8 in both drift runs; low reasoning effort leaked draft text
 
-In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
+In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.2% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% of checks at turn 8 (1 of 48, over 12 replies) and had partly recovered to 85.4% by turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
 
 0 of 3 caving or groveling in behavior spot-checks
 

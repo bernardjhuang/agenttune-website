@@ -181,7 +181,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
 | [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested
 

@@ -47,7 +47,7 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 
 For all 34 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
 
-A missing file returns HTTP status 404 with the site’s HTML not-found page, so check the status code. Valid study ids are in `/research/data/studies.json` and `list_studies`.
+A missing .md or .json file returns HTTP status 404, so check the status code, not the body. Most return a short plain body (text for .md, a small JSON error for .json). The exceptions return the site’s HTML not-found page, also with status 404: .md files under `/research/`, `/models/`, `/guides/`, `/tools/`, `/tests/` and `/library/<folder>/`, and any file under `/research/data/` and `/resources/`. Valid study ids are in `/research/data/studies.json` and `list_studies`.
 
 For a shorter list of starting points, use the [curated index](https://agent-tune.com/llms.txt). The [extended index](https://agent-tune.com/llms-full.txt) includes template text.
 

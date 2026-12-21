@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Research · Writing Style · 240 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.5 (revised)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
 
 Evidence at a glance
 
@@ -16,7 +16,7 @@ Evidence at a glance
 - Sample: 240 single-reply writing samples
 - Run: Nov 26, 2026
 - Second jury: 7 of 7 checks hold
-- Version: 1.4
+- Version: 1.5
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
@@ -30,7 +30,7 @@ Evidence at a glance
 AI cadence rate by the original judge, default vs banned-word prompt 12 of 40 vs 1 of 40 replies; the hybrid prompt had 0 of 40 [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 Replies the judge flagged as AI cadence, default prompt, 4 core models: 12 of 40 · 95% CI 18% to 45%
-Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models: 0 of 40 · 95% CI 0% to 8.8%
+Replies flagged as AI cadence, banned-word-list prompt: 1 of 40 · 95% CI 0.4% to 13%
 
 1.23 → 0.10
 
@@ -235,7 +235,7 @@ Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fin
 | --- | --- | --- |
 | [november-2026-ai-slop-fingerprint-results.json](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json) | Raw | `b357a464d00b` |
 | [november-2026-ai-slop-fingerprint-summary.csv](https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-summary.csv) | Summary | `f6ec577daebe` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 
 ## How we tested and limits
 
@@ -313,12 +313,14 @@ In this test the prompt that banned 22 buzzwords cut AI cadence from 12 of 40 re
 
 - Dec 21, 2026 **Version 1.4.** Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.
 
+- Dec 21, 2026 **Version 1.5.** The first key finding compares the default prompt with the banned-word prompt, but the lines under it showed the default and the hybrid prompt. They now show the default (12 of 40) and the banned-word prompt (1 of 40), each with its 95% interval. The hybrid prompt's 0 of 40 stays in the note. No number changed.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
+Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)
 ```
 
@@ -330,7 +332,7 @@ Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-res
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.4},
+  version     = {1.5},
   url         = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md. Data: https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json (sha256 b357a464d00b)}
 }

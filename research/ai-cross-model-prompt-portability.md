@@ -218,7 +218,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 | --- | --- | --- |
 | [november-2026-ai-cross-model-prompt-portability-results.json](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json) | Raw | `9eb7a2845a9d` |
 | [november-2026-ai-cross-model-prompt-portability-summary.csv](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv) | Summary | `311bd3f6d08d` |
-| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `5669e3aec969` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `870e52731939` |
 | [november-2026-persona-entropy-acquiescence.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) | Shared | `21a66c727116` |
 
 ## How we tested

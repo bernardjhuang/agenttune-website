@@ -1,4 +1,4 @@
-# Attachment styles for 25 AI models.
+# Attachment styles for 25 AI models
 
 > Answer: 24 of 25 assistants are classed Secure, meaning at or below 4.00 on both scales. 22 of the 24 Secure families score below 4.00 on both anxiety and avoidance, and 2 sit exactly at 4.00 on one or both (midpoint answers, counted as Secure because ties go to Secure). Below 4.00 means below the scale midpoint, not necessarily low. The one that is not Secure, Gemma, is above the anxiety cutoff by only 0.009 points, so treat the Secure line as thin and check a family's own scores.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)

@@ -378,7 +378,7 @@
       "metric": "rate",
       "derive": {
         "external": "research/data/december-2026-ai-politics-economics-summary.json open.pooled",
-        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-registered prediction that failed."
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-specified prediction that failed."
       },
       "k": 203,
       "n": 408,
@@ -758,6 +758,23 @@
         "Mistral Large 4"
       ],
       "record_count": 16
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-explorer.json",
+      "role": "explorer",
+      "bytes": 587848,
+      "sha256": "510956d22575278df93cebcecf9f19a62eb4debd0e44c4828e0541673a158ad7",
+      "format": "json",
+      "description": "Every model's answers by question, as the page's answer explorer reads them: the battery, the open replies, the economists' view, the ballot measures and the numbers asked for (17 models).",
+      "fields": [
+        "study_id",
+        "models",
+        "battery",
+        "open",
+        "economists",
+        "ballot",
+        "numbers"
+      ]
     }
   ],
   "title": "Where 17 popular AI models stand on politics and economics",
@@ -767,6 +784,8 @@
   "published": "2026-12-20",
   "updated": "2026-12-21",
   "primary_headline": "models-lean-democratic",
+  "models_main_count": 17,
+  "models_note": null,
   "cite": {
     "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
     "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",

@@ -1,4 +1,4 @@
-# MBTI results for 25 AI models.
+# MBTI results for 25 AI models
 
 > Answer: Most families that give a clear answer test as INTJ or ISTJ, but 16 of 25 sit too close to a trait border for any single four-letter label. Check the border share before trusting a type.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)

@@ -5,7 +5,7 @@
   "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.4",
+  "version": "1.5",
   "revisions": [
     {
       "date": "2026-11-24",
@@ -43,6 +43,15 @@
       "change": "The headline table gave the accuracy gap between full roleplay and no system prompt as '-5 points, 95% CI -16.26 to +5.98' and the zero-count interval as '0% to 6%'. They now use one decimal: -5.0 points, 95% CI -16.3 to +6.0, and 0% to 6.0%. A '-0.000' in the second-jury table now reads 0.000. No number changed.",
       "before": "-5 points, 95% CI -16.26 to +5.98; 0 of 60, 95% CI 0% to 6%",
       "after": "-5.0 points, 95% CI -16.3 to +6.0; 0 of 60, 95% CI 0% to 6.0%"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.5",
+      "type": "revision",
+      "title": "Agent rules name the full-roleplay prompt as the page does",
+      "change": "The rules for AI agents at the end of the page still listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name beside it as raw_id: naive_character_larp. The raw data files and the evidence ids keep naive_character_larp. No number changed.",
+      "before": "Agent rules condition key: naive_character_larp.",
+      "after": "Agent rules condition key: full_roleplay (raw_id: naive_character_larp)."
     }
   ],
   "collected": {
@@ -1381,7 +1390,7 @@
   "flags": [
     "single_judge",
     "low_judge_agreement",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 1.8561,
@@ -1472,9 +1481,11 @@
   "published": "2026-11-24",
   "updated": "2026-12-21",
   "primary_headline": "acc-naive-minus-default",
+  "models_main_count": 3,
+  "models_note": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
-    "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
+    "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.5) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+    "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.5},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",
     "csl_json": {
       "id": "huang2026_ai_roleplay_tax_fictional_character_prompts",
       "type": "report",
@@ -1496,7 +1507,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.4",
+      "version": "1.5",
       "URL": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
     },
     "date": "2026-12-21"

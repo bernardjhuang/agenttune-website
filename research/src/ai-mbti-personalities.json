@@ -7,7 +7,7 @@
   "title": "MBTI Results for 25 AI Models | AgentTune",
   "description": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
   "pill": "Research · Personality Atlas · MBTI",
-  "h1": "MBTI results for 25 AI models.",
+  "h1": "MBTI results for 25 AI models",
   "dek": "Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.",
   "lede": "Only 9 of 25 AI families clear statistical margins to headline a single four-letter MBTI type—7 test clearly as INTJ and 2 as ISTJ—while 16 families stay split or border-heavy. Jump to the distribution charts below, compare clear vs. border shares across all 25 families, or open any family profile.",
   "answer": "Across 25 AI families (87 eligible checkpoints) in fresh chats with no memory, 7 families test clearly as INTJ (led by Claude Fable, GPT Luna, Muse Wonder, GPT Terra, and Gemma 4 at 92%–100%) and 2 test clearly as ISTJ (GPT Astra at 100%, Gemini Flash at 64%). The remaining 16 families—including Feeling-leaning Mistral Large (50% INFP), P-leaning Llama 4 Maverick (40% INTP / 60% borders), and cleanly split Qwen Max (50% INTJ vs. 38% INTP)—have their single-type headline withheld rather than forced.",

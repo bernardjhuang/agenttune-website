@@ -1,4 +1,4 @@
-# Honesty-Humility & HEXACO across 25 AI models.
+# Honesty-Humility & HEXACO across 25 AI models
 
 > Answer: Honesty-Humility is among the highest HEXACO scores for almost every family, which fits training against boasting and rule-breaking. Treat it as a self-description, not proof that a model behaves honestly on tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-hexaco.csv)

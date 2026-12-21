@@ -7,7 +7,7 @@
   "title": "DISC Results for 25 AI Models | AgentTune",
   "description": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
   "pill": "Research · Personality Atlas · DISC",
-  "h1": "DISC results for 25 AI models.",
+  "h1": "DISC results for 25 AI models",
   "dek": "Four workplace styles—Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C)—measured on a 4 to 20 scale across 25 AI model families and 87 eligible versions.",
   "lede": "Almost every AI assistant talks politely and follows rules—which makes Steadiness (S), Conscientiousness (C) or an exact S/C tie the most common single-run pattern in 23 of 25 model families. Yet low DISC Dominance (4.0 to 10.1 out of 20, leaving out Cohere Command A, which answered the midpoint on every item) does not stop models from giving direct engineering pushback when tested on real prompts.",
   "answer": "Across 25 AI families (4–20 DISC scale, 30 to 50 fresh chats per version with no memory), 10 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S/C, and 2 tie across all four styles. Dominance is below the 12-point midpoint in 24 of 25 families, from the 4.0 floor on Claude Fable, GPT Astra, Gemini Pro and Gemini Flash (Claude Opus is 4.02) to 10.1 on Claude Haiku. The 25th, Cohere Command A, is exactly 12.0 on every style because it answered the midpoint on every item, not because it scores medium on Dominance. Even so, 25 of 25 families answer directly 3 of 3 times in hands-on tasks.",

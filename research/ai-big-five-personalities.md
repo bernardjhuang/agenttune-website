@@ -1,4 +1,4 @@
-# Big Five scores for 25 AI models.
+# Big Five scores for 25 AI models
 
 > Answer: Most families score high on Agreeableness and low on Neuroticism, but a few open-weight models sit well apart. Compare raw 10 to 50 sums, not human percentiles, and open a family profile before tuning on a single score.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-big-five-personalities
 Research · Personality Atlas · Big Five
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-big-five-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-big-five-personalities#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -29,11 +29,11 @@ range of Agreeableness across the 24 families with usable answers (10 to 50 scal
 Agreeableness (10 to 50), Muse Wonder, the highest: 49.5 · 95% CI 49.2 to 49.8 · n = 50
 Agreeableness (10 to 50), DeepSeek V4 Pro, the lowest among families with usable answers: 35.3 · 95% CI 34.1 to 36.6 · n = 50
 
-19 of 25
+19 of 24
 
-families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+families with usable answers score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-19 of 25 · 95% CI 57% to 89%
+19 of 24 · 95% CI 60% to 91%
 
 29.4
 
@@ -494,12 +494,14 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 
 - Dec 21, 2026 **Version 1.3.** The 95% interval for '19 of 25 families score 40 or higher on Agreeableness' was shown as 57% to 88%. The exact Wilson interval is 56.6% to 88.5%, so rounded once it reads 57% to 89%. The old figure came from rounding an already rounded 4-decimal bound. The count did not change.
 
+- Dec 21, 2026 **Version 1.4.** The count of families scoring 40 or more on Agreeableness now leaves out Cohere Command A, which answered the midpoint on every item. It was already left out of the Agreeableness range and the rankings, but it still counted in this denominator. The same 19 families score 40 or more; the share is 19 of 24 (79.2%; exact 95% CI 59.5% to 90.8%, shown as 60% to 91%) instead of 19 of 25 (76%; 95% CI 57% to 89%).
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities
+Huang, B. (2026, December 21). Big Five scores for 25 AI models (Version 1.4) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json
 ```
 
@@ -511,7 +513,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.3},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-big-five-personalities},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-big-five-personalities.json}
 }
