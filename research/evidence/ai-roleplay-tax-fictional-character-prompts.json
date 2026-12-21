@@ -934,7 +934,7 @@
   "flags": [
     "single_judge",
     "low_judge_agreement",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 1.8561,

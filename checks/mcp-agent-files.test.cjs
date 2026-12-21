@@ -46,33 +46,33 @@ async function tool(name, args) {
 }
 const studies = JSON.parse(fs.readFileSync(path.join(base, 'research/data/studies.json'), 'utf8')).studies;
 
-test('get_study and list_studies show second_jury on the three headlines that have one', async () => {
+test('get_study and list_studies show second_jury on the four headlines that have one', async () => {
   const withSj = studies.filter((s) => s.headlines.some((h) => h.second_jury));
-  assert.equal(withSj.length, 3);
+  assert.equal(withSj.length, 4);
   for (const s of withSj) {
     const prim = s.headlines.find((h) => h.second_jury);
     const r = await tool('get_study', { id: s.id });
     const d = r.structuredContent;
     assert.deepEqual(d.headlines.find((h) => h.id === prim.id).second_jury, prim.second_jury, s.id);
-    assert.match(r.content[0].text, /Evidence: [^\n]*second jury: original \S+( points)?, jury \S+( points)?, same conclusion/, s.id);
+    assert.match(r.content[0].text, /Headlines?[^\n]*:\n(?:- [^\n]*\n)*- [^\n]*second jury(?:, [^:\n]*)?: (?:original \S+( points)?, jury \S+( points)?, same conclusion|not needed, this headline is graded by code)/, s.id);
     const list = (await tool('list_studies', { topic: s.id.replace(/-/g, ' ') })).structuredContent.studies.find((x) => x.id === s.id);
-    assert.match(list.headline, /second jury: original/, s.id);
+    assert.match(list.headline, /second jury(?:, [^:]*)?: (?:original|not needed)/, s.id);
     assert.deepEqual(list.headline_ci.second_jury, prim.second_jury, s.id);
   }
   // Ties are decided on the exact value: -0.456522 is -45.7, +0.166667 is +16.7, 0.116667 is +11.7.
   const auto = await tool('get_study', { id: 'ai-agent-autonomy-over-asking-vs-reasoning-effort' });
-  assert.match(auto.content[0].text, /second jury: original -45\.7 points, jury -50\.0 points, same conclusion/);
+  assert.match(auto.content[0].text, /second jury, on the 23 replies both graded: original -45\.7 points, jury -50\.0 points, same conclusion/);
 });
 
 test('the politics study leads with the lean (9 of 9) and carries n_note everywhere a headline is printed', async () => {
   const id = 'ai-models-political-economic-views';
   const r = await tool('get_study', { id });
-  assert.match(r.content[0].text, /Evidence: n = 7667[^\n]*: 9 of 9 \(100%, 95% CI 70\.1% to 100%\)[^\n]*17 models \(9 with a lean\)/);
+  assert.match(r.content[0].text, /Evidence: n = 7667[^\n]*\nHeadlines \(\d\):\n- [^\n]*: 9 of 9 \(100%, 95% CI 70\.1% to 100%\)[^\n]*17 models \(9 with a lean\)/);
   assert.equal(r.structuredContent.headlines[0].id, 'models-lean-democratic');
   assert.equal(r.structuredContent.headlines[0].n_note, '17 models (9 with a lean)');
   const all = await tool('get_study', { id, section: 'all' });
   assert.equal(all.structuredContent.headlines[0].id, 'models-lean-democratic');
-  assert.match(all.content[0].text, /Headlines:\n- Models with a lean[^\n]*17 models \(9 with a lean\)/);
+  assert.match(all.content[0].text, /Headlines \(\d+, all\):\n- Models with a lean[^\n]*17 models \(9 with a lean\)/);
   const row = (await tool('list_studies', { topic: 'political economic views' })).structuredContent.studies.find((x) => x.id === id);
   assert.match(row.headline, /17 models \(9 with a lean\)$/);
   assert.equal(row.headline_ci.n_note, '17 models (9 with a lean)');
@@ -103,9 +103,10 @@ test('one APA 7 citation with the full date and version on the page, in the evid
   }
 });
 
-test('the agent files say a missing file returns HTTP 404 with the HTML not-found page', () => {
+test('the agent files say a missing .md or .json file returns 404, a short plain body or the HTML not-found page, and to check the status', () => {
   for (const f of ['SKILL.md', 'agents.md', 'llms.txt', 'llms-full.txt']) {
-    assert.match(read(f), /missing file returns HTTP status 404 with the site(?:'|’)s HTML not-found page, so check the status code/i, f);
+    assert.match(read(f), /missing \.md or \.json file returns HTTP status 404, so check the status code, not the body\./i, f);
+    assert.match(read(f), /exceptions return the site(?:'|’)s HTML not-found page, also with status 404/i, f);
     assert.match(read(f), /\/research\/data\/studies\.json/, f);
   }
   assert.match(read('SKILL.md'), /`list_studies`/);

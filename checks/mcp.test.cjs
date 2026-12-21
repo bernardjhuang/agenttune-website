@@ -96,9 +96,9 @@ test('MCP free tools discovery returns the public catalog in both structured and
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.10.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
+test('MCP 1.11.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.10.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
+  assert.equal(init.result.serverInfo.version,'1.11.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
   const getInfo=await (await call(null,{method:'GET'})).text();

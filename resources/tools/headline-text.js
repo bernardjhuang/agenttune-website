@@ -28,7 +28,8 @@ const pctFixed = (x, dp = 1) => fixedHalfEven(x, dp, 2);
 const roundHalfEven = (x, dp = 0) => { const v = Number(x); return Number.isFinite(v) ? Number(fixedHalfEven(v, dp)) : NaN; };
 // A 0-1 rate as percent text, trailing zeros dropped ("30%", "6.2%"); a 0-1 difference as signed points.
 const pct = (x) => (typeof x === "number" && Number.isFinite(x) ? `${Number(pctFixed(x, 1))}%` : null);
-const fmtPts = (x) => { const t = Number(pctFixed(x, 1)); return `${t > 0 ? "+" : ""}${t}`; };
+// A 0-1 difference as signed points, always one decimal (the pages print the same): -5.0, +6.0, +46.0, -100.0.
+const fmtPts = (x) => { const t = pctFixed(x, 1); return `${Number(t) > 0 ? "+" : ""}${t}`; };
 // One value of a second-jury check, by the check's scale.
 function checkValue(scale, v) {
   if (!Number.isFinite(v)) return "n/a";
@@ -40,7 +41,14 @@ function checkValue(scale, v) {
     default: return `${Number(pctFixed(v, 1))}%`;
   }
 }
-const secondJuryText = (sj) => (sj && typeof sj === "object" ? `second jury: original ${checkValue(sj.scale, sj.original)}, jury ${checkValue(sj.scale, sj.jury)}, ${sj.same_conclusion === true ? "same conclusion" : "conclusion differs"}` : "");
+// "second jury: original -45.7 points, jury -50.0 points, same conclusion". When the check graded fewer replies than the
+// headline counts, sj.basis says so ("on the 23 replies both graded"). A check on a code-graded headline says it is identical.
+function secondJuryText(sj) {
+  if (!sj || typeof sj !== "object") return "";
+  const both = `original ${checkValue(sj.scale, sj.original)}, jury ${checkValue(sj.scale, sj.jury)}`;
+  if (sj.deterministic === true) return `second jury: not needed, this headline is graded by code and is the same under any jury (${both})`;
+  return `second jury${sj.basis ? `, ${sj.basis}` : ""}: ${both}, ${sj.same_conclusion === true ? "same conclusion" : "conclusion differs"}`;
+}
 // An interval over fewer than 5 units (2 release years, 2 extreme models) is not meaningful: no interval is printed.
 function fewUnits(h) {
   if (!h) return false;
@@ -49,7 +57,8 @@ function fewUnits(h) {
 }
 const NOT_MEANINGFUL = "interval not meaningful with fewer than 5 units";
 // "k of n (value, 95% CI lo to hi)" for one headline, in the house style. The same text is written to /research/findings.md.
-function headlineText(h) {
+// opts.labelMax cuts only the label (at a word, with an ellipsis), never the value or the interval.
+function headlineText(h, opts = {}) {
   if (!h) return "";
   const rateDiff = h.metric === "difference" && h.a && h.b;
   const asPct = h.metric === "rate" || h.metric === undefined || h.scale === "percent";
@@ -59,8 +68,8 @@ function headlineText(h) {
   let bits = "", v = null, ci = null;
   if (rateDiff) {
     bits = `${h.a.k} of ${h.a.n} vs ${h.b.k} of ${h.b.n}`;
-    v = Number.isFinite(h.value) ? `${fmtPts(h.value)} pts` : null;
-    ci = hasCi ? `95% CI ${fmtPts(h.ci95[0])} to ${fmtPts(h.ci95[1])} pts` : null;
+    v = Number.isFinite(h.value) ? `${fmtPts(h.value)} points` : null;
+    ci = hasCi ? `95% CI ${fmtPts(h.ci95[0])} to ${fmtPts(h.ci95[1])} points` : null;
   } else {
     if (Number.isFinite(h.k) && Number.isFinite(h.n)) bits = `${h.k} of ${h.n}`;
     else if (few && Number.isFinite(h.n)) bits = `n = ${h.n}`;
@@ -71,7 +80,13 @@ function headlineText(h) {
   if (few) ci = NOT_MEANINGFUL;
   const inner = [v, ci].filter(Boolean).join(", ");
   const head = bits ? bits + (inner ? ` (${inner})` : "") : inner;
-  const label = String(h.label || "").replace(/:\s*$/, "");
+  let label = String(h.label || "").replace(/:\s*$/, "");
+  const max = opts.labelMax;
+  if (Number.isFinite(max) && label.length > max) {
+    let cut = label.slice(0, max).replace(/[\s,;:(]+\S*$/, "");
+    if (cut.split("(").length > cut.split(")").length) cut = cut.slice(0, cut.lastIndexOf("("));
+    label = cut.replace(/[\s,;:(]+$/, "") + "…";
+  }
   const extra = [h.n_note ? String(h.n_note) : "", secondJuryText(h.second_jury)].filter(Boolean).join("; ");
   return `${label ? label + (head ? ": " : "") : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}${extra ? `; ${extra}` : ""}`.trim();
 }

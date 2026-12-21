@@ -33,10 +33,10 @@ test('the default get_study answer is a digest under about 3 KB for every study,
   for (const s of studies) {
     const res = (await tool('get_study', { id: s.id })).result;
     const d = res.structuredContent;
-    // About 3 KB: persona drift names two runs and their data files, and labels are no longer cut mid-phrase, so the budget is 3.7 KB (the old summary was 19.6 KB).
-    assert.ok(size(d) < 3700, `${s.id} digest is ${size(d)} bytes`);
+    // About 3 KB: persona drift names two runs and their data files, and labels are no longer cut mid-phrase, so the budget is 3.7 KB (the old summary was 19.6 KB); the tuning digest now also carries the INTJ-minus-plain headline and a models note, so the budget is 4 KB.
+    assert.ok(size(d) < 4000, `${s.id} digest is ${size(d)} bytes`);
     for (const k of ['question', 'n_total', 'unit', 'collected', 'judge_tier', 'headlines', 'flags', 'limit_titles', 'cite', 'data_urls']) assert.ok(k in d, `${s.id} has ${k}`);
-    assert.ok(d.headlines.length >= 1 && d.headlines.length <= 4, s.id);
+    assert.ok(d.headlines.length >= 1 && d.headlines.length <= 5, s.id);
     assert.ok(['jury', 'single_judge', 'computed'].includes(d.judge_tier), s.id);
     assert.ok(d.cite.apa.startsWith('Huang, B. ('), s.id);
     assert.equal('rejudge' in (d.judge || {}), false, 'full second-jury data stays in section=evidence');
@@ -47,11 +47,11 @@ test('the default get_study answer is a digest under about 3 KB for every study,
   assert.ok(ev.judge.rejudge.labels.length && ev.judge.rejudge.headline_check.length);
 });
 
-test('the Evidence line uses the primary headline and shows the judge-family limit when the flags include it', async () => {
+test('the text lists the primary headline and shows the judge-family limit when the flags include it', async () => {
   const s = studies.find((x) => x.id === 'ai-persona-half-life-context-drift');
   const prim = s.headlines.find((h) => h.primary === true) || s.headlines.find((h) => h.finding === 0) || s.headlines[0];
   const res = (await tool('get_study', { id: s.id })).result;
-  assert.match(res.content[0].text, new RegExp('Evidence: [^\\n]*' + prim.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, 30)));
+  assert.match(res.content[0].text, new RegExp('Headlines \\(\\d+\\):\\n- ' + prim.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, 30)));
   assert.ok(s.flags.includes('judge_family_overlap'));
   assert.match(res.content[0].text, /shares a family|same family|family/i);
   assert.match(res.content[0].text, /Limits: .*\| [^\n]*(judge|family)/i);

@@ -165,7 +165,7 @@ test('tool list has 21 tools, matches site facts, and routing text names the new
   const facts = require('../tools/site-facts.json').counts;
   const request = new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
   const init = await (await onRequest({ request, env: makeEnv() })).json();
-  assert.equal(init.result.serverInfo.version, '1.10.0'); assert.equal(facts.mcp_version, '1.10.0');
+  assert.equal(init.result.serverInfo.version, '1.11.0'); assert.equal(facts.mcp_version, '1.11.0');
   assert.match(init.result.instructions, /list_studies/); assert.match(init.result.instructions, /get_changes/); assert.match(init.result.instructions, /section="cite"|section:"cite"/);
   const list = await (await onRequest({ request: new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) }), env: makeEnv() })).json();
   assert.equal(list.result.tools.length, 21); assert.equal(facts.mcp_tools, 21);

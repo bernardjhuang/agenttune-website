@@ -78,7 +78,7 @@ puts it in one checked place that the study page, the studies table, the MCP ser
     { "cite": "Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.",
       "url": "https://arxiv.org/abs/2310.13548", "relation": "extends", "note": "..." }
   ],
-  "flags": [ "single_judge", "judge_family_overlap", "not_preregistered", "one_run" ],
+  "flags": [ "single_judge", "judge_family_overlap", "not_pre_specified", "one_run" ],
   "cost_usd": 1.80,
   "data_files": [ { "path": "research/data/november-2026-sycophancy-pushback-results.json", "role": "raw" } ]
 }
@@ -111,6 +111,21 @@ Each study has one primary headline: the number its answer line rests on. Prefer
   `derive` block (`a` and `b` rate derives, or `external` for a number the raw data cannot reproduce).
 - The studies table, the research hub, `research/findings.md` and MCP show the primary headline. Rows with 0 to 1 scores
   use `"scale": "percent"`, and a headline over fewer than 5 units shows "not meaningful" in place of an interval.
+
+### second jury on the primary headline
+
+Where a second-jury headline check re-grades the primary headline (same contrast and counts, listed by hand in `JURY_CHECK`
+in `tools/build-evidence.js`), the built primary headline carries `second_jury`: `check_id`, `scale`, `original`, `jury`,
+`same_conclusion`. Two optional fields: `basis` ("on the 23 replies both graded") when the check graded other counts than
+the headline (with `checked_counts` and `headline_counts`), and `deterministic: true` when the headline is graded by code,
+so the jury figure is the original by construction. Every surface that prints the check reads these fields. A study with no
+check on its primary headline has no `second_jury`; its other checks stay in `judge.rejudge.headline_check`.
+
+### models and main models
+
+`models[]` may carry a `note` on a model. A note that says "... only" (a side check or pilot, not "Part 1 only") marks a model
+that is not one of the main models. The build adds `models_main_count` (the count without those models) and `models_note`
+("plus Claude Opus 5.5: 72-reply check and September pilot only", or `null`). Tables and MCP show the main count and the note.
 
 ### judge.tier
 
@@ -145,7 +160,7 @@ not list the labels file in the source evidence.
 | `judge_family_overlap` | Judge shares a family with a tested model |
 | `low_judge_agreement` | Judge agreement below 0.67 on a headline label |
 | `small_cells` | Some cells under 20 |
-| `not_preregistered` | Exploratory, not pre-specified |
+| `not_pre_specified` | Exploratory, not pre-specified |
 | `one_run` | One run, not replicated |
 | `ceiling_effect` | Most cells at 0% or 100% |
 | `self_report_instrument` | Questionnaire answers, not behaviour |

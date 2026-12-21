@@ -866,7 +866,7 @@
     "mixed_sampling",
     "low_judge_agreement",
     "small_cells",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 1.2749,

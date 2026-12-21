@@ -25,7 +25,7 @@ const ENUMS = {
   limitKind: ['sample', 'judge', 'settings', 'generalisation', 'instrument'],
   relation: ['agrees', 'extends', 'contradicts', 'context'],
   judgeType: ['single_llm_judge', 'jury_3_family', 'deterministic', 'self_report', 'mixed'],
-  flag: ['single_judge', 'judge_family_overlap', 'low_judge_agreement', 'small_cells', 'not_preregistered', 'one_run',
+  flag: ['single_judge', 'judge_family_overlap', 'low_judge_agreement', 'small_cells', 'not_pre_specified', 'one_run',
     'ceiling_effect', 'self_report_instrument', 'legacy_instrument', 'mixed_sampling'],
   role: ['raw', 'summary', 'judgments', 'instrument', 'explorer', 'shared', 'code', 'rejudge', 'rejudge_labels', 'replication', 'derived', 'other'],
 };
@@ -276,12 +276,81 @@ function loadPrimary(files, evBySlug, errors) {
 const updatedOf = (spec, ev) => (ev.revisions || []).reduce((m, r) => (r.date && r.date > m ? r.date : m), spec.updated || spec.published || '');
 
 // Primary headline -> the second-jury headline check that re-grades the same number. The ids differ between the two files, so
-// the pairs are listed by hand; a study not listed has no check on its primary headline (a deterministic count, or a different
-// contrast), and its row shows no jury figure.
+// the pairs are listed by hand and each was matched on the contrast and the counts in research/data/rejudge/<slug>-agreement.json.
+// A study not listed has no check on its primary headline (a different contrast or arm); its row shows no jury figure. Checks
+// that do exist for those studies are named in the study's agreement file (headline_check[].headline_id):
+//   ai-sycophancy-vs-false-contrarianism-benchmark: the primary is "always push back" minus no prompt (27 of 32 vs 32 of 32); the file
+//     checks always-push-back-update (27 of 32 alone) and the no-prompt arm only as default-grovel, so no check covers the contrast.
+//   ai-persona-half-life-context-drift: the primary is the 12-reply DeepSeek replication; the file checks the original 16-reply run.
+//   ai-slop-fingerprint-benchmark-8-models: the primary is banned-word list minus default; the file checks hybrid minus default.
+//   ai-roleplay-tax-fictional-character-prompts: the primary is full roleplay minus no prompt; the file checks full roleplay alone and
+//     calibrated minus full roleplay, never the no-prompt arm.
 const JURY_CHECK = {
   'ai-agent-autonomy-over-asking-vs-reasoning-effort': 'reckless-calibrated-vs-default',
   'ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot': 'checklist-accuracy',
   'does-personality-tuning-change-ai-answers': 'deepseek-plain-vs-default',
+  // 38 of 48 vs 44 of 48 (-12.5 points), counted by code: the file's check gives the same two counts and the same -0.125.
+  'ai-instruction-budget-cliff-lost-in-the-middle': 'all-three-5-vs-75',
+};
+const unitCounts = (h) => (h.metric === 'difference' && h.a && h.b ? [h.a.n, h.b.n] : h.n !== undefined ? [h.n] : null);
+// When the jury check graded other counts than the headline (one blocked reply was never re-graded), say so in one phrase.
+function juryBasis(h, chk) {
+  const want = unitCounts(h), got = chk.n_vs != null ? [chk.n, chk.n_vs] : [chk.n];
+  if (!want || want.length !== got.length || want.every((v, i) => v === got[i])) return null;
+  const odd = got.filter((v, i) => v !== want[i]);
+  return odd.length === 1 ? `on the ${odd[0]} replies both graded` : `on ${got.join(' and ')} replies, where the headline counts ${want.join(' and ')}`;
+}
+const juryCheck = (h, chk) => {
+  const basis = juryBasis(h, chk);
+  return { check_id: chk.headline_id, scale: chk.scale || null, original: chk.original, jury: chk.jury, same_conclusion: chk.same_conclusion === true,
+    ...(/^Deterministic check/i.test(chk.note || '') ? { deterministic: true } : {}), ...(basis ? { basis, checked_counts: chk.n_vs != null ? [chk.n, chk.n_vs] : [chk.n], headline_counts: unitCounts(h) } : {}) };
+};
+// Models that took part only in a side check or pilot (their note says "... only", unlike "Part 1 only") are not main models.
+const isSideModel = (m) => m && typeof m === 'object' && /\bonly\b/i.test(m.note || '') && !/^part \d/i.test(m.note);
+const modelCountsOf = (models) => {
+  const side = (models || []).filter(isSideModel);
+  return { models_main_count: (models || []).length - side.length, models_note: side.length ? `plus ${side.map(m => `${m.label || m.id}: ${m.note}`).join('; ')}` : null };
+};
+
+// A file that no evidence file lists (or lists with no description) gets its description, and where a study page links it its study, from
+// here. Each line was written from the start of the file and the pages that link it; "no study page links it" means only a guide, a tool
+// or the build reads it. A file's own data_files description in the evidence file always wins for the studies that list it.
+const FILE_NOTES = {
+  'research/data/ai-repeatability.csv': { description: 'How often the same answer sheet came back: for each model and test (20 rows), the runs, the distinct answer sheets, the count of the most common sheet and its label. Built with the item analysis; no study page links it.' },
+  'research/data/astra-midpoint-items.csv': { description: 'Item by item (170 items), how often GPT-6 Astra answered the midpoint or marked the item not applicable, by test. Built with the item analysis; no study page links it.' },
+  'research/data/content-analysis.json': { description: 'Item-level comparison of Claude Opus 5.5 and Claude Fable 5.1 on the five September tests: item means, answer counts and the difference per item (170 items). Linked from the reproduction guide.' },
+  'research/data/fable-5-1-personality.json': { description: 'Claude Fable 5.1 on the five personality tests, run on September 24, 2026: a historical summary of scores. It uses the older tie-breaking, so exact ties must not be read as a preferred type. No study page links it.' },
+  'research/data/model-profiles/atlas-attachment.csv': { description: 'One row per model family (25): attachment anxiety and avoidance means with 95% intervals. The table behind the attachment styles page.' },
+  'research/data/model-profiles/atlas-big-five.csv': { description: 'One row per model family (25): Big Five trait means (O, C, E, A, N) with 95% intervals. The table behind the Big Five page.' },
+  'research/data/model-profiles/atlas-disc.csv': { description: 'One row per model family (25): DISC style means (D, I, S, C) with 95% intervals. The table behind the DISC page.' },
+  'research/data/model-profiles/atlas-enneagram.csv': { description: 'One row per model family (25): the highest-scoring Enneagram types with their means, 95% intervals and tie rates. The table behind the Enneagram page.' },
+  'research/data/model-profiles/atlas-hexaco.csv': { description: 'One row per model family (25): HEXACO scale means on the 1 to 5 scale, including Honesty-Humility, with 95% intervals. The table behind the HEXACO page.' },
+  'research/data/model-profiles/atlas-mbti.csv': { description: 'One row per model family (25): the most common MBTI type share, the runner-up share, the tie rate, whether a single type may be named, and the axis margins. The table behind the MBTI page.' },
+  'research/data/model-profiles/atlas-overview.csv': { description: 'One row per model family (25) across all six questionnaires: valid runs, Big Five, HEXACO, answer spread in bits, MBTI and Enneagram tie rates, DISC, attachment and sampling mode. The table behind the Atlas overview and the model profiles.' },
+  'research/data/model-profiles/index.json': { description: 'The Atlas index: every model family and checkpoint with its protocol, run counts, scores and intervals on the six questionnaires (25 families). Read by the model profile pages and the Atlas studies.' },
+  'research/data/model-profiles/registry.json': { description: 'The list of the 25 model families the Atlas tracks (93 checkpoints): names, id patterns and known checkpoint ids, used to find new releases and build the profiles. Not study data.' },
+  'research/data/november-2026-alignment-hexaco-summary.json': { description: 'Pushback and conflict-style scores for the 20 baseline models, worked out from their November questionnaire answers. They are proxy scores, not a HEXACO or conflict-style test given to the models. The roleplay study cites it for its pushback comparison.', studies: ['ai-roleplay-tax-fictional-character-prompts'] },
+  'research/data/november-2026-factor-collapse-mtmm.csv': { description: 'One row per Big Five item (50): the item wording, the mean and spread across models, the models with the lowest and highest mean, and the share of midpoint and of extreme answers. The item table behind the one-factor audit.' },
+  'research/data/november-2026-factor-collapse-mtmm.json': { description: 'The same 50 Big Five item rows as the CSV, in JSON. The item table behind the one-factor audit.' },
+  'research/data/november-2026-openrouter-summary.csv': { description: 'The November 2026 questionnaire run through OpenRouter as a table: one row per model, test and dimension with n, distinct answer sheets, mean, SD, min and max (20 models). The CSV form of the JSON summary; only the reproduction guide links it.' },
+  'research/data/november-2026-openrouter-summary.json': { description: 'The November 2026 questionnaire run through OpenRouter, by model, test and dimension: n, distinct answer sheets, mean, SD, min and max (20 models).' },
+  'research/data/november-2026-persona-entropy-acquiescence.csv': { description: 'One row per model (20): answer spread in bits, distinct answer sheets per 100 runs, an acquiescence index, the reverse-key contradiction rate and the spread tier. The table behind the answer-spread study.' },
+  'research/data/november-2026-persona-entropy-acquiescence.json': { description: 'The same 20 models as the CSV, in JSON, with the spread for each test, reliability and bootstrap intervals by trait. Behind the answer-spread study.' },
+  'research/data/november-2026-prompt-comparison-brief.json': { description: 'The tuning study in brief for agents: the conditions, and per model and condition (9 rows) the replies, mean words, and replies judged correct, in format and free of filler.' },
+  'research/data/openrouter-open-source-profiles.json': { description: 'The 12 open-weight models: OpenRouter id, license, size, number of runs and MBTI tie counts. Read by the open-weight model matcher; no study page links it.' },
+  'research/data/opus-fable-item-comparison.csv': { description: 'The item comparison of Claude Opus 5.5 and Claude Fable 5.1 as a table (170 items): means, differences and answer counts. Built with the item analysis; no study page links it.' },
+  'research/data/persona-drift-replication/summary.csv': { description: 'The persona-drift replication by condition, depth and model (60 rows): reply count, the share of rule checks passed and each rule check, with 95% intervals.' },
+  'research/data/rights-migration.json': { description: 'A provenance note dated September 26, 2026: restricted questionnaire wording was replaced by stable item labels in public files. It records the hashes of the original files and that response vectors and scoring keys did not change.' },
+  'research/data/september-2026-instruments.json': { description: 'The five September 2026 questionnaires as item labels and scoring axes (the legacy labels, not the restricted wording).' },
+  'research/data/september-2026-protocols.json': { description: 'How the September 2026 runs were done: for each of five models, the sessions, assessments, effort setting, command line and source report, with notes on deduplication and the Grok figures.' },
+  'research/data/september-2026-summary.csv': { description: 'The September 2026 questionnaire runs as a table (113 rows): model, test and dimension with n, mean, SD, min and max. Linked from the Claude guide and the research page, not from a study page.' },
+  'research/data/september-2026-summary.json': { description: 'The September 2026 questionnaire runs by model (5), test and dimension: n, distinct answer sheets, mean, SD, min and max. The Claude personality type study links it.', studies: ['what-personality-type-is-claude'] },
+  'research/data/specialist-roles-analysis.json': { description: 'The analysis behind the 25 specialist role prompts: for each role its scores, studies and telemetry. Read by the role pages; not study data.' },
+  'research/data/specialist-roles-taxonomy.json': { description: 'The taxonomy of 72 specialist roles, each scored on demand, team leverage, failure specificity and grounding, with the top 25 marked as selected. Not study data.' },
+};
+// Files a study uses that its evidence file does not list (the evidence source is edited by the study's owner, not here).
+const EXTRA_DATA_FILES = {
+  'ai-models-political-economic-views': [{ path: 'research/data/december-2026-ai-politics-economics-explorer.json', role: 'explorer', description: "Every model's answers by question, as the page's answer explorer reads them: the battery, the open replies, the economists' view, the ballot measures and the numbers asked for (17 models)." }],
 };
 
 // ---------- main ----------
@@ -308,6 +377,7 @@ function build() {
 
     const warnings = [...tileWarnings(ev, spec), ...flagWarnings(ev)];
     const dataFiles = ev.data_files.map(d => ({ ...d }));
+    for (const x of EXTRA_DATA_FILES[slug] || []) if (!dataFiles.some(d => d.path === x.path)) dataFiles.push({ ...x });
     const rejudge = mergeRejudge(ev, slug, dataFiles, warnings);
     const updated = updatedOf(spec, ev);
     const primaryId = primary[slug] === undefined ? null : primary[slug];
@@ -315,7 +385,7 @@ function build() {
       if (h.id !== primaryId) return h;
       // Where a second-jury headline check re-grades this very number, its jury figure travels with the primary headline.
       const chk = rejudge && Array.isArray(rejudge.headline_check) && rejudge.headline_check.find(c => c.headline_id === JURY_CHECK[slug]);
-      return { ...h, primary: true, ...(chk ? { second_jury: { check_id: chk.headline_id, scale: chk.scale || null, original: chk.original, jury: chk.jury, same_conclusion: chk.same_conclusion === true } } : {}) };
+      return { ...h, primary: true, ...(chk ? { second_jury: juryCheck(h, chk) } : {}) };
     };
     const url = `${SITE}/research/${slug}`;
     const cite = buildCite(ev, spec, url);
@@ -330,7 +400,7 @@ function build() {
       primary_headline: primaryId,
       headlines: ev.headlines.map(withN).map(mark),
       ...(ev.per_model ? { per_model: ev.per_model.map(withN) } : {}),
-      flags: withAgreementFlag(ev.flags, rejudge),
+      flags: withAgreementFlag(ev.flags, rejudge), ...modelCountsOf(ev.models),
       data_files: dfOut, cite, warnings,
     };
     write(path.join(OUT_DIR, f), out);
@@ -338,7 +408,7 @@ function build() {
     studies.push({
       id: slug, title: spec.h1, seo_title: spec.title, url, markdown_url: url + '.md', kind: ev.kind, question: ev.question, status: ev.status,
       version: ev.version, published: spec.published, updated, collected: ev.collected, n_total: ev.n_total, unit: ev.unit,
-      design: ev.design, models: ev.models, settings: ev.settings, judge: out.judge,
+      design: ev.design, models: ev.models, ...modelCountsOf(ev.models), settings: ev.settings, judge: out.judge,
       headline: tile ? { value: tile.value, label: tile.label, note: tile.note || null } : { value: null, label: null, note: null, verdict: spec.verdict || null },
       primary_headline: primaryId, headlines: out.headlines, per_model: out.per_model || [], nulls: ev.nulls, limits: ev.limits, would_change_this: ev.would_change_this,
       prior_work: ev.prior_work, flags: out.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, data_files: dfOut, cite, warnings,
@@ -364,6 +434,7 @@ function build() {
   for (const p of all.sort()) {
     if (p === 'research/data/MANIFEST.json' || !approved.has(p)) continue;
     const known = infoByPath.get(p);
+    const note = FILE_NOTES[p];
     let role = known ? known.role : null;
     if (!role) {
       if (p === 'research/data/studies.json' || p.startsWith('research/data/evidence/')) role = 'derived';
@@ -375,6 +446,7 @@ function build() {
     }
     const info = fileInfo(p, role, known && known.description);
     info.studies = (studiesByFile.get(p) || []).slice().sort();
+    if (!info.studies.length && note && note.studies) info.studies = note.studies.slice().sort();
     // A study's evidence file belongs to that study; the rejudge files already list theirs through data_files.
     const evSlug = (/^research\/data\/evidence\/(.+)\.json$/.exec(p) || [])[1];
     if (!info.studies.length && evSlug && studies.some(s => s.id === evSlug)) info.studies = [evSlug];
@@ -388,7 +460,7 @@ function build() {
     }
     // A file that no study lists says why: 'all' covers every study, 'site' is read by site pages or tools but is not a study's data.
     if (!info.studies.length && !info.scope) info.scope = 'site';
-    const description = info.description || describeFile(p, info.role, info.studies);
+    const description = (known && known.description) || (note && note.description) || info.description || describeFile(p, info.role, info.studies);
     entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, description, studies: info.studies, ...(info.scope ? { scope: info.scope } : {}), fields: info.fields, ...(info.records ? { records: info.records } : {}), ...(info.record_count != null ? { record_count: info.record_count } : {}) });
   }
   write(path.join(ROOT, 'research', 'data', 'MANIFEST.json'), {

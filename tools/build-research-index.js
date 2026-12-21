@@ -65,7 +65,7 @@ const JUDGE_SHORT = { single_llm_judge: 'one LLM judge', jury_3_family: 'three-f
 const TOPIC_LABEL = { behavioral: 'Behavior and prompts', forensics: 'Personality tests', profiles: 'Models and labs', evolution: 'Evolution and thinking' };
 const FLAG_LABEL = {
   single_judge: 'One LLM judge', judge_family_overlap: 'Judge shares a family with a tested model', low_judge_agreement: 'Judge agreement below 0.67 on a headline label',
-  small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not pre-specified', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
+  small_cells: 'Some cells under 20', not_pre_specified: 'Exploratory, not pre-specified', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
   self_report_instrument: 'Questionnaire answers, not behavior', legacy_instrument: 'Adapted or substituted items', mixed_sampling: 'Settings differ across models'
 };
 // "pre_specified" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.
@@ -138,7 +138,9 @@ function formatHeadline(h) {
     : tooFew && h.metric === 'mean' ? `n = ${num(h.n)}` : null;
   const ciPart = tooFew ? 'interval not meaningful with fewer than 5 units' : (ciText || (ci ? null : '95% CI not recorded'));
   if (tooFew) ciText = null;
-  const sj = h.second_jury ? { check_id: h.second_jury.check_id, same: h.second_jury.same_conclusion === true, text: checkValue({ scale: h.second_jury.scale, note: '', description: '' }, h.second_jury.jury) } : null;
+  const sjv = (v) => checkValue({ scale: h.second_jury.scale, note: '', description: '' }, v);
+  // The jury figure alone, unless the check graded other counts than the headline: then both figures and the counts' basis.
+  const sj = h.second_jury ? { check_id: h.second_jury.check_id, same: h.second_jury.same_conclusion === true, deterministic: h.second_jury.deterministic === true, basis: h.second_jury.basis || null, text: h.second_jury.basis ? `original ${sjv(h.second_jury.original)}, jury ${sjv(h.second_jury.jury)}` : sjv(h.second_jury.jury) } : null;
   return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), nNote: h.n_note || null, secondJury: sj, ciText, sort: Number.isFinite(sort) ? sort : null };
 }
 
@@ -154,7 +156,7 @@ function rejudgeSummary(e, root) {
 function evidenceToRow(e, root = ROOT) {
   // Only the primary headline (research/evidence-primary.json, marked "primary": true in studies.json) stands for a study.
   const hl = (e.headlines || []).find((h) => h.primary) || (e.headline && e.headline.metric ? e.headline : null);
-  const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id }));
+  const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id, note: m.note || null }));
   const judgeType = (e.judge && e.judge.type) || e.judge_type || null;
   return {
     kind: e.kind || null,
@@ -165,7 +167,8 @@ function evidenceToRow(e, root = ROOT) {
     unit: e.unit || null,
     n: e.n_total != null ? e.n_total : e.n != null ? e.n : null,
     models: models.length ? models : null,
-    modelCount: e.model_count != null ? e.model_count : models.length || null,
+    modelCount: e.model_count != null ? e.model_count : Number.isFinite(e.models_main_count) ? e.models_main_count : models.length || null,
+    modelsNote: e.models_note || null,
     judgeType,
     judgeTier: (e.judge && e.judge.tier) || null,
     secondJury: rejudgeSummary(e, root),
@@ -443,16 +446,18 @@ const breadcrumbLd = (name, route) => ({
 // ---------- /research/studies ----------
 const missing = (t = NOT_RECORDED) => `<span class="rx-missing">${esc(t)}</span>`;
 
+// A model named only for a side check or pilot carries its note, so the count of main models and the list agree.
+const modelText = (m) => (m.note && /\bonly\b/i.test(m.note) && !/^part \d/i.test(m.note) ? `${m.label} (${m.note})` : m.label);
 function studiesRow(r) {
   const kind = r.kind || 'experiment';
   const hl = r.headline;
   const hlCell = hl
-    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ` <span class="rx-exp">exploratory, n under 20${hl.nNote ? `: ${esc(hl.nNote)}` : ''}</span>` : ''}${hl.secondJury ? `<span class="rx-hl-ci">Second jury: ${esc(hl.secondJury.text)}, ${hl.secondJury.same ? 'same conclusion' : 'different conclusion'}</span>` : ''}`
+    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ` <span class="rx-exp">exploratory, n under 20${hl.nNote ? `: ${esc(hl.nNote)}` : ''}</span>` : ''}${hl.secondJury ? `<span class="rx-hl-ci">${hl.secondJury.deterministic ? `Second jury: not needed, graded by code (${esc(hl.secondJury.text)})` : `Second jury${hl.secondJury.basis ? `, ${esc(hl.secondJury.basis)}` : ''}: ${esc(hl.secondJury.text)}, ${hl.secondJury.same ? 'same conclusion' : 'different conclusion'}`}</span>` : ''}`
     : r.verdict ? `<span class="rx-verdict">${esc(r.verdict)}</span>` : missing();
   const nCell = r.n != null ? `${num(r.n)} ${r.unit ? esc(pluralUnit(r.unit, r.n)) : missing('unit not recorded')}` : missing();
   const modelsCell = r.modelCount
     ? (r.models && r.models.length
-      ? `<details><summary title="${escAttr(r.models.map((m) => m.label).join(', '))}">${r.modelCount} models<span class="sr-only">: </span></summary><p>${esc(r.models.map((m) => m.label).join(', '))}</p></details>`
+      ? `<details><summary title="${escAttr(r.models.map(modelText).join(', '))}">${r.modelCount} models<span class="sr-only">: </span></summary><p>${esc(r.models.map(modelText).join(', '))}</p></details>`
       : `${r.modelCount} models`)
     : missing();
   const runCell = r.collected ? esc(fmtRange(r.collected)) : missing();
@@ -593,7 +598,8 @@ ${rows.map(studiesRow).join('\n')}
       <section class="rx-cite guide-prose" id="how-to-cite" aria-labelledby="cite-heading">
         <h2 id="cite-heading">How to cite</h2>
         <p>Cite the study page and its version, and name the model versions and the number of replies behind the number you quote.</p>
-        <pre>Huang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug] (accessed [date])</pre>
+        <pre>Huang, B. (YYYY, Month D). [Study title] (Version [n]) [Technical report]. AgentTune. https://agent-tune.com/research/[study-slug]</pre>
+        <p>Each study page's cite box gives the exact date and version.</p>
         <p>To cite this table: AgentTune (2026). All studies at a glance. https://agent-tune.com/research/studies${newest ? ` (data as of ${fmtDate(newest)})` : ''}. The same rows are in <a href="/research/data/studies.json">studies.json</a>. Each data file's size and sha256 are in the <a href="/research/data/MANIFEST.json">manifest</a>. More on reuse and licenses: <a href="/about#cite-h2">how to cite and what you can reuse</a>.</p>
         <p>Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. Each one is logged in the <a href="/research/changelog">changelog</a>.</p>
       </section>

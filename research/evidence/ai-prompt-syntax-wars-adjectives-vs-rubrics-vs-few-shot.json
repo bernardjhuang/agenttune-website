@@ -1021,7 +1021,7 @@
   "flags": [
     "single_judge",
     "judge_family_overlap",
-    "not_preregistered",
+    "not_pre_specified",
     "one_run"
   ],
   "cost_usd": 1.8409,
