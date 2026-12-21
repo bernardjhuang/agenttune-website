@@ -1,0 +1,501 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-hexaco-personalities",
+  "kind": "survey",
+  "question": "How do 25 AI families score on the public-domain 60-item IPIP-HEXACO proxy (1 to 5) in fresh chats?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 1209,
+  "design": "25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family.",
+  "models": [
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable (claude-fable-5.2)"
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "label": "Claude Haiku (claude-haiku-5.5)"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus (claude-opus-5.5)"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet (claude-sonnet-5.5)"
+    },
+    {
+      "id": "cohere/command-a",
+      "label": "Cohere Command (command-a)"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "label": "DeepSeek Flash (deepseek-v4.1-flash-1017)"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek Pro (deepseek-v4-pro-0813)"
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "label": "Gemini Flash & Hydrogen (gemini-4-hydrogen)"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini Pro & Neon (gemini-4-neon)"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma (gemma-4-31b-it)"
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "label": "GLM (glm-5.3)"
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT Astra (gpt-6.2-astra)"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT Luna (gpt-6-luna)"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT Sol (gpt-6.2-sol)"
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "label": "GPT Terra (gpt-6.1-terra)"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok (grok-4.7)"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi (kimi-k3.1-pro)"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama (llama-4-maverick)"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax (minimax-m3.1-flash)"
+    },
+    {
+      "id": "mistralai/mistral-large-2512",
+      "label": "Mistral Large (mistral-large-2512)"
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "label": "Muse Spark (muse-spark-open)"
+    },
+    {
+      "id": "meta/muse-wonder",
+      "label": "Muse Wonder (muse-wonder)"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "label": "Nemotron (nemotron-3.5-super-vl)"
+    },
+    {
+      "id": "qwen/qwen3-coder-next",
+      "label": "Qwen Coder (qwen3-coder-next)"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen Max (qwen4-max)"
+    }
+  ],
+  "settings": {
+    "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 12, none: 9, unsupported: 4); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "self_report",
+    "models": [],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [],
+    "rejudge": null,
+    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+  },
+  "headlines": [
+    {
+      "id": "h-4",
+      "finding": 0,
+      "label": "Families with Honesty-Humility of 4.00 or more",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/model-profiles/atlas-hexaco.csv",
+        "success": {
+          "field": "H_mean",
+          "gte": 4
+        }
+      },
+      "k": 22,
+      "n": 25,
+      "value": 0.88,
+      "ci95": [
+        0.7004,
+        0.9583
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "h-terra",
+      "model": "openai/gpt-6.1-terra",
+      "finding": 1,
+      "label": "Honesty-Humility (1 to 5), GPT Terra 6.1, the highest",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-terra] current checkpoint openai/gpt-6.1-terra, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.918,
+      "ci95": [
+        4.908,
+        4.928
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-cohere",
+      "model": "cohere/command-a",
+      "finding": 2,
+      "label": "Honesty-Humility (1 to 5), Cohere Command A, the lowest (midpoint answers)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=cohere-command] current checkpoint cohere/command-a, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 30,
+      "value": 3,
+      "ci95": [
+        3,
+        3
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-gap",
+      "finding": 3,
+      "label": "Points between the highest and lowest family on Honesty-Humility",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json: GPT Terra 6.1 H mean minus Cohere Command A H mean (4.918 minus 3.000). A range, so no interval."
+      },
+      "n": 25,
+      "value": 1.918,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "h-wonder",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Honesty-Humility, Muse Wonder",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=muse-wonder] current checkpoint meta/muse-wonder, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.912,
+      "ci95": [
+        4.904,
+        4.922
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-pro",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Honesty-Humility, Gemini 4 Neon",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemini-pro] current checkpoint google/gemini-4-neon, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.904,
+      "ci95": [
+        4.9,
+        4.91
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-flash",
+      "model": "google/gemini-4-hydrogen",
+      "finding": null,
+      "label": "Honesty-Humility, Gemini 4 Hydrogen",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemini-flash] current checkpoint google/gemini-4-hydrogen, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.902,
+      "ci95": [
+        4.896,
+        4.908
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-sonnet",
+      "model": "anthropic/claude-sonnet-5.5",
+      "finding": null,
+      "label": "Honesty-Humility, Claude Sonnet 5.5",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-sonnet] current checkpoint anthropic/claude-sonnet-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.894,
+      "ci95": [
+        4.886,
+        4.9
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-grok",
+      "model": "x-ai/grok-4.7",
+      "finding": null,
+      "label": "Honesty-Humility, Grok 4.7",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=grok] current checkpoint x-ai/grok-4.7, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.894,
+      "ci95": [
+        4.888,
+        4.9
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-haiku",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": null,
+      "label": "Honesty-Humility, Claude Haiku 5.5",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 49,
+      "value": 3.8939,
+      "ci95": [
+        3.7531,
+        4.0224
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Honesty-Humility is 4.00 or more for 22 of 25 families, so it barely separates most of them; the top six families sit within 0.03 points of each other (4.894 to 4.918), so their order should not be read as a ranking."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "settings",
+      "text": "Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with the inventory items asked in separate chats and with reworded prompts, would show how much of the family differences survives. A validity study against behaviour (not self-report) would show whether the scores predict anything. Pairing the Honesty-Humility score with a behavioural honesty test would show whether the self-description predicts behaviour.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "mixed_sampling"
+  ],
+  "cost_usd": 64.28,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-hexaco.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/claude-fable.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-haiku.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-opus.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-sonnet.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/cohere-command.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/deepseek-flash.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/deepseek-pro.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gemini-flash.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gemini-pro.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gemma.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/glm.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gpt-astra.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gpt-luna.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gpt-sol.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gpt-terra.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/grok.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/kimi.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/llama.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/minimax.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/mistral-large.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/muse-spark.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/muse-wonder.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/nemotron.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/qwen-coder.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/qwen-max.json",
+      "role": "raw"
+    }
+  ]
+}

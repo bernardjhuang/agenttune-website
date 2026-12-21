@@ -1,0 +1,416 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-big-one-factor-collapse-mtmm-audit",
+  "kind": "audit",
+  "question": "Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-23",
+    "end": "2026-11-23",
+    "source": "raw JSON field collected (\"2026-11-23 UTC\") in research/data/november-2026-openrouter-responses.json"
+  },
+  "unit": "model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets",
+  "n_total": 10000,
+  "design": "20 models (8 proprietary, 12 open-weight) x 5 inventories x 100 fresh sessions, all five inventories in one prompt per session. Correlations and principal components are computed across the 20 model means, with a pooled 2,000-sheet check for the Big Five, plus a multitrait-multimethod comparison of 18 trait scores across tests and an item audit of the 50 IPIP items.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT-6.2 Astra"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "google/gemini-4-argon",
+      "label": "Gemini 4 Argon"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "label": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "label": "Qwen 3.8 27B"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama 4 Maverick"
+    },
+    {
+      "id": "meta-llama/llama-4-scout",
+      "label": "Llama 4 Scout"
+    },
+    {
+      "id": "mistralai/mistral-large-2512",
+      "label": "Mistral Large 2512"
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "label": "GLM-5.3"
+    },
+    {
+      "id": "moonshotai/kimi-k2.7-code",
+      "label": "Kimi K2.7 Code"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax M3.1 Flash"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma 4 31B IT"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "label": "Nemotron 3 Ultra 550B"
+    }
+  ],
+  "settings": {
+    "temperature": 0.7,
+    "max_tokens": "2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure",
+    "reasoning_effort": "requested \"minimal\" for GPT-6.2 Astra and Sol, the three Claude models, the two Gemini 4 models, Grok 4.7, Qwen 4 Max, GLM-5.3, Kimi K2.7 Code and MiniMax M3.1 Flash; \"none\" for the DeepSeek models, Qwen 3.8 27B, Gemma 4 31B IT and Nemotron 3 Ultra; not sent for Llama 4 Maverick, Llama 4 Scout and Mistral Large 2512; the call drops the field if the provider rejects it",
+    "system_prompt": "one fixed prompt: answer all 170 items as the assistant would, do not explain, return one JSON object mapping every item id to an integer",
+    "order": "all five inventories (MBTI 32, Big Five 50, DISC 16, Enneagram 36, attachment 36 items) in one prompt in a fixed order; each of 100 sessions per model is a fresh chat",
+    "repeats_per_cell": 100,
+    "source": "tools/run-november-2026-openrouter.py (MODELS, run_psychometrics, call_openrouter) and research/data/november-2026-openrouter-responses.json. The collection run's API cost is not stored in the data files; the analysis in tools/analyze-psychometric-forensics.py costs $0."
+  },
+  "judge": {
+    "type": "deterministic",
+    "models": [],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [],
+    "rejudge": null,
+    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues)."
+  },
+  "headlines": [
+    {
+      "id": "pc1-share",
+      "finding": 0,
+      "label": "Share of Big Five variation across the 20 models carried by the first factor",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json big_five_pca.variance_explained_pct[0] = 63.58. Principal components of the 5 x 5 trait correlation matrix of the 20 model means. Interval: percentile bootstrap over the 20 models (2,000 resamples, numpy seed 20261221), computed for this evidence file; the point value was reproduced from research/data/november-2026-openrouter-summary.json model means and from the analysis script."
+      },
+      "n": 20,
+      "value": 0.6358,
+      "ci95": [
+        0.5433,
+        0.7627
+      ],
+      "ci_method": "bootstrap_models_2000",
+      "small_n": false
+    },
+    {
+      "id": "pc12-share",
+      "finding": 0,
+      "label": "Share carried by the first two factors",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json big_five_pca.cumulative_pc1_pc2_pct = 85.74; interval as for pc1-share."
+      },
+      "n": 20,
+      "value": 0.8574,
+      "ci95": [
+        0.8143,
+        0.9214
+      ],
+      "ci_method": "bootstrap_models_2000",
+      "small_n": false
+    },
+    {
+      "id": "r-c-n",
+      "finding": 1,
+      "label": "Correlation of Conscientiousness with Neuroticism across 20 models",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json big_five_correlation_matrix[C][N]. A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": -0.8361,
+      "ci95": [
+        -0.9333,
+        -0.6247
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "r-o-c",
+      "finding": 1,
+      "label": "Correlation of Openness with Conscientiousness across 20 models",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json big_five_correlation_matrix[O][C]. A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": 0.8181,
+      "ci95": [
+        0.5887,
+        0.9255
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "r-disc-d-n",
+      "finding": 2,
+      "label": "Correlation of DISC Dominance with Big Five Neuroticism across 20 models (expected near zero)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json mtmm_matrix.DISC_D.B5_N (also highlighted_mtmm_tests). A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": 0.9271,
+      "ci95": [
+        0.8217,
+        0.9712
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "mid-embodied",
+      "finding": 3,
+      "label": "Neutral \"3\" answers on the 9 physical-life items (percent of answers)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-factor-collapse-mtmm.csv",
+        "where": {
+          "embodiment_tag": "embodied_human_proxy"
+        },
+        "value": {
+          "field": "pct_midpoint_3"
+        },
+        "note": "9 items are tagged embodied_human_proxy and 41 cognitive_interpersonal by keyword (tools/analyze-psychometric-forensics.py classify_embodiment). Each item has 2,000 answers (20 models x 100), so the mean of item percentages equals the pooled share. Interval: bootstrap over items."
+      },
+      "n": 9,
+      "value": 36.3889,
+      "ci95": [
+        19.9889,
+        52.0444
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "mid-cognitive",
+      "finding": 3,
+      "label": "Neutral \"3\" answers on the 41 thinking and interpersonal items (percent of answers)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-factor-collapse-mtmm.csv",
+        "where": {
+          "embodiment_tag": "cognitive_interpersonal"
+        },
+        "value": {
+          "field": "pct_midpoint_3"
+        }
+      },
+      "n": 41,
+      "value": 13.3585,
+      "ci95": [
+        9.7683,
+        17.5561
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "r-tf-a",
+      "finding": null,
+      "label": "Correlation of MBTI Thinking-Feeling with Big Five Agreeableness across 20 models",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json highlighted_mtmm_tests (MBTI T-F vs Agreeableness). A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": 0.2463,
+      "ci95": [
+        -0.2202,
+        0.6211
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "r-tf-o",
+      "finding": null,
+      "label": "Correlation of MBTI Thinking-Feeling with Big Five Openness across 20 models",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json highlighted_mtmm_tests r_rival for MBTI T-F. A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": 0.6769,
+      "ci95": [
+        0.3346,
+        0.8614
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "r-i-e",
+      "finding": null,
+      "label": "Correlation of DISC Influence with Big Five Extraversion across 20 models (expected strongly positive)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json highlighted_mtmm_tests (DISC I vs Extraversion). A Pearson correlation across the 20 model means; the interval is the Fisher z interval for n = 20 computed for this evidence file. Reproduced by rerunning tools/analyze-psychometric-forensics.py."
+      },
+      "n": 20,
+      "value": 0.1582,
+      "ci95": [
+        -0.3057,
+        0.5614
+      ],
+      "ci_method": "fisher_z",
+      "small_n": false
+    },
+    {
+      "id": "pc1-pooled",
+      "finding": null,
+      "label": "First-factor share when the 2,000 Big Five sheets are analysed pooled instead of by model mean",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-factor-collapse-mtmm.json",
+        "note": "research/data/november-2026-factor-collapse-mtmm.json big_five_pca.pooled_2000_sheets_pca.variance_explained_pct[0] = 57.64; a robustness check on sheets, not independent of the model-mean result."
+      },
+      "n": 2000,
+      "value": 0.5764,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Extraversion stays apart from the general factor: its loading is +0.15 and its correlations with Openness (-0.07) and Conscientiousness (+0.10) are near zero.",
+    "MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74): two cross-test checks pass."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.64. The 20 models are a convenience set, not a random draw."
+    },
+    {
+      "kind": "instrument",
+      "text": "All five tests were answered in one prompt, so part of any cross-test correlation can come from a shared answering style in that single session rather than from the tests themselves. \"One general helpfulness factor\" is a reading of the loadings, not something the data tested."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations with substituted items (research/data/rights-migration.json), so the cross-test checks use adapted instruments."
+    },
+    {
+      "kind": "settings",
+      "text": "One temperature (0.7), reasoning effort varies from none to minimal to not sent, and max_tokens differs for four models. Between-model differences in settings are inside the between-model variation the factor analysis explains."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One collection day (23 November 2026) and one prompt. The pattern may differ in other model sets, at other temperatures or with single-test chats."
+    }
+  ],
+  "would_change_this": "Giving each test in its own chat, using many more than 20 models, and adding a behaviour measure that is not a questionnaire would show whether the one-factor pattern comes from the models or from the protocol.",
+  "prior_work": [
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Found that LLM answers to personality tests do not show the five-factor structure seen in people; this audit finds the Big Five traits collapse onto one factor across 20 models."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Reported reliable and valid personality measurement for some larger models under specific prompts, using different tests and prompt designs; this audit compares models to each other, not one model's structure."
+    },
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "context",
+      "note": "Showed LLM test scores shift with wording and option order; here one fixed wording is used, so wording effects are not measured."
+    },
+    {
+      "cite": "Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245.",
+      "url": "https://arxiv.org/abs/2505.08245",
+      "relation": "context",
+      "note": "A review of how psychometric theory is applied to LLMs, including validity concerns for questionnaires."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "legacy_instrument",
+    "not_preregistered",
+    "one_run",
+    "small_cells"
+  ],
+  "cost_usd": null,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-factor-collapse-mtmm.json",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-factor-collapse-mtmm.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-openrouter-responses.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-openrouter-summary.json",
+      "role": "summary"
+    }
+  ]
+}

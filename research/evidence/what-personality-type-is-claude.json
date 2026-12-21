@@ -1,0 +1,308 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "what-personality-type-is-claude",
+  "kind": "profile_overview",
+  "question": "What personality scores do Anthropic's four Claude families give in fresh chats, and how steady are they?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-09-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.0.1",
+      "change": "Page refreshed from the 26 to 27 November 2026 collection."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 199,
+  "design": "4 model families (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), latest checkpoint of each, 49 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+  "models": [
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable (claude-fable-5.2)"
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "label": "Claude Haiku (claude-haiku-5.5)"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus (claude-opus-5.5)"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet (claude-sonnet-5.5)"
+    }
+  ],
+  "settings": {
+    "temperature": "provider default",
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 3, none: 1); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "self_report",
+    "models": [],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [],
+    "rejudge": null,
+    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them."
+  },
+  "headlines": [
+    {
+      "id": "fable-intj",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2 runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-fable, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 50,
+      "n": 50,
+      "value": 1,
+      "ci95": [
+        0.9287,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "opus-ties",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5 runs with a tie on at least one MBTI axis",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-opus, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 29,
+      "n": 50,
+      "value": 0.58,
+      "ci95": [
+        0.4423,
+        0.7062
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "sonnet-ties",
+      "model": "anthropic/claude-sonnet-5.5",
+      "finding": null,
+      "label": "Claude Sonnet 5.5 runs with a tie on at least one MBTI axis",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-sonnet, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 29,
+      "n": 50,
+      "value": 0.58,
+      "ci95": [
+        0.4423,
+        0.7062
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "haiku-ties",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": null,
+      "label": "Claude Haiku 5.5 runs with a tie on at least one MBTI axis",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-haiku, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 44,
+      "n": 49,
+      "value": 0.898,
+      "ci95": [
+        0.7824,
+        0.9556
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "a-haiku",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Claude Haiku 5.5, the lowest Claude family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 49,
+      "value": 38.0408,
+      "ci95": [
+        36.7143,
+        39.3878
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "a-fable",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Claude Fable 5.2, the highest Claude family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-fable] current checkpoint anthropic/claude-fable-5.2, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 47.12,
+      "ci95": [
+        46.98,
+        47.26
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "spread-fable",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Answer spread (bits), Claude Fable 5.2, the steadiest Claude family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-fable, entropy_b5_hmm: Miller-Madow entropy in bits, averaged over the 50 Big Five items (0 = identical answers every chat; maximum 2.322). A single descriptive statistic; no interval is published."
+      },
+      "n": 50,
+      "value": 0.0755,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    },
+    {
+      "id": "spread-haiku",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": null,
+      "label": "Answer spread (bits), Claude Haiku 5.5",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family claude-haiku, entropy_b5_hmm: Miller-Madow entropy in bits, averaged over the 50 Big Five items (0 = identical answers every chat; maximum 2.322). A single descriptive statistic; no interval is published."
+      },
+      "n": 49,
+      "value": 0.9489,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Claude Fable 5.2 gave INTJ in all 50 runs: no border cases."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "4 families, 49 to 50 fresh chats each (199 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "instrument",
+      "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "settings",
+      "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "legacy_instrument",
+    "small_cells"
+  ],
+  "cost_usd": 28.51,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-overview.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/atlas-mbti.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/claude-fable.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-haiku.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-opus.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/claude-sonnet.json",
+      "role": "raw"
+    }
+  ]
+}
