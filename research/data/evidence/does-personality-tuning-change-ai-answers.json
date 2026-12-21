@@ -636,7 +636,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded."
+    "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -739,7 +740,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "ds-acc-intj",
@@ -1587,6 +1589,21 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 670908,
+      "sha256": "a0622dccd433ad34fc1447f2e6ecd8a8da66e5d96e865a02c13ec17cc292ffae",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels"
+      ],
+      "records": "records"
     }
   ],
   "title": "Does personality tuning change AI answers?",
@@ -1595,6 +1612,7 @@
   "markdown_url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
   "published": "2026-09-25",
   "updated": "2026-12-21",
+  "primary_headline": "ds-acc-plain-minus-default",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Does personality tuning change AI answers? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
     "bibtex": "@techreport{huang2026_does_personality_tuning_change_ai_answers,\n  author = {Huang, Bernard},\n  title = {{Does personality tuning change AI answers?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers}\n}",

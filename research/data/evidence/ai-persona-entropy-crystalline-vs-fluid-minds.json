@@ -133,7 +133,8 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": null,
-    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues)."
+    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues).",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -149,7 +150,8 @@
       "value": 27.71,
       "ci95": null,
       "ci_method": "none",
-      "small_n": true
+      "small_n": true,
+      "primary": true
     },
     {
       "id": "fable-bits",
@@ -538,6 +540,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "ratio",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
     "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",

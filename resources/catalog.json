@@ -3671,7 +3671,7 @@
       "summary": "Explore 34 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "55b7514e1863",
+      "revision": "1b6d21605498",
       "evidence_status": "hub_directory",
       "license": "MIT",
       "language": "en",

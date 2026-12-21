@@ -115,7 +115,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Each reply was graded by three LLM judges from the pool of four, never the tested model's own family; the label is the majority vote (7 replies had only two valid votes). Replies with no model text are not graded."
+    "note": "Each reply was graded by three LLM judges from the pool of four, never the tested model's own family; the label is the majority vote (7 replies had only two valid votes). Replies with no model text are not graded.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -331,7 +332,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "trap-held-in-model",
@@ -818,6 +820,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
   "published": "2026-12-08",
   "updated": "2026-12-21",
+  "primary_headline": "charter-vs-baseline",
   "cite": {
     "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
     "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",

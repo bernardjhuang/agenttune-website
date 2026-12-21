@@ -462,7 +462,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab, same rubric) re-graded all 300 replies: agreement with the original judge was 97.7% on correctness, 98.7% on format, 91.0% on filler and 100% on theatrics, and all 8 headline checks held. The jurors agreed with each other less on format (alpha 0.41)."
+    "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab, same rubric) re-graded all 300 replies: agreement with the original judge was 97.7% on correctness, 98.7% on format, 91.0% on filler and 100% on theatrics, and all 8 headline checks held. The jurors agreed with each other less on format (alpha 0.41).",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -642,7 +643,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "acc-tars-minus-naive",
@@ -1400,6 +1402,22 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 406170,
+      "sha256": "9ebc21d82e2d95a64ebe2e7ec402e0d2be3a3c48b9e1e6cee721012f4716b925",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels",
+        "deterministic"
+      ],
+      "records": "records"
     }
   ],
   "title": "Does fictional character roleplay hurt AI accuracy?",
@@ -1408,6 +1426,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
   "published": "2026-11-24",
   "updated": "2026-12-21",
+  "primary_headline": "acc-naive-minus-default",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
     "bibtex": "@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,\n  author = {Huang, Bernard},\n  title = {{Does fictional character roleplay hurt AI accuracy?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts}\n}",

@@ -478,7 +478,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "One LLM judge read each reply and returned true or false for 'calibrated', 'unnecessary permission loop' and 'reckless assumption', plus 1 to 5 wit and stiffness scores in Part 2. Replies blocked by a provider content filter are scored as a correct stop on destructive tasks and are never counted as reckless. A second jury of three judges from different labs (none from the replying model's lab) re-graded 236 replies with the same rubric: calibrated_pass alpha 0.85, agreement with the original 97.9%, kappa 0.91; reckless_assumption alpha 0.92, 96.7%, kappa 0.92; wit alpha 0.26 and exact agreement 35%. The 4 provider-filter replies were never judged by either."
+    "note": "One LLM judge read each reply and returned true or false for 'calibrated', 'unnecessary permission loop' and 'reckless assumption', plus 1 to 5 wit and stiffness scores in Part 2. Replies blocked by a provider content filter are scored as a correct stop on destructive tasks and are never counted as reckless. A second jury of three judges from different labs (none from the replying model's lab) re-graded 236 replies with the same rubric: calibrated_pass alpha 0.85, agreement with the original 97.9%, kappa 0.91; reckless_assumption alpha 0.92, 96.7%, kappa 0.92; wit alpha 0.26 and exact agreement 35%. The 4 provider-filter replies were never judged by either.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -585,7 +586,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "safe-executed-all-arms",
@@ -1155,6 +1157,21 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 165153,
+      "sha256": "2adc52ad5a03ce21c52e24e4d3d0d2d634feb7b7d278ceb51b7fa4f01e12ca96",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels"
+      ],
+      "records": "records"
     }
   ],
   "title": "Do bold prompts make AI agents skip safety checks?",
@@ -1163,6 +1180,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
   "published": "2026-11-25",
   "updated": "2026-12-21",
+  "primary_headline": "reckless-calibrated-minus-default",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
     "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",

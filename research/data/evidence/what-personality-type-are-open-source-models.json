@@ -116,7 +116,8 @@
       }
     ],
     "rejudge": null,
-    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -156,7 +157,8 @@
       ],
       "ci_method": "wilson",
       "small_n": true,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "border-heavy",
@@ -722,6 +724,7 @@
   "markdown_url": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
   "published": "2026-09-25",
   "updated": "2026-12-21",
+  "primary_headline": "clear-type",
   "cite": {
     "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
     "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",

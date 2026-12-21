@@ -755,7 +755,7 @@
     <published>2026-12-20T12:00:00Z</published>
     <updated>2026-12-20T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</summary>
+    <summary>Summary as of version 1.2: 17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.0.1: What personality type does Claude test as?</title>
@@ -773,7 +773,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).</summary>
+    <summary>Summary as of version 1.1: Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).</summary>
   </entry>
   <entry>
     <title>New study: Published: How many strict memory rules does it take to stall an AI agent?</title>
@@ -782,7 +782,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.</summary>
+    <summary>Summary as of version 1.2: 350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.</summary>
   </entry>
   <entry>
     <title>New study: Published: If you delete an agent's rules, do they come back?</title>
@@ -791,7 +791,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.</summary>
+    <summary>Summary as of version 1.2: 120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.</summary>
   </entry>
   <entry>
     <title>New study: Published: Old rules you forgot about can override what you ask. Here's where they hide</title>
@@ -800,7 +800,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.</summary>
+    <summary>Summary as of version 1.2: 250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.</summary>
   </entry>
   <entry>
     <title>New study: Published: What cures overly cautious AI assistants?</title>
@@ -809,7 +809,7 @@
     <published>2026-12-08T12:00:00Z</published>
     <updated>2026-12-08T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.</summary>
+    <summary>Summary as of version 1.2: Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.0.1: AI personality rankings across 25 models</title>
@@ -863,7 +863,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.</summary>
+    <summary>Summary as of version 1.2: Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.</summary>
   </entry>
   <entry>
     <title>New study: Published: Big Five scores for 25 AI models</title>
@@ -872,7 +872,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</summary>
+    <summary>Summary as of version 1.2: Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</summary>
   </entry>
   <entry>
     <title>New study: Published: DISC results for 25 AI models</title>
@@ -881,7 +881,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</summary>
+    <summary>Summary as of version 1.2: DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models bend the truth when you're upset?</title>
@@ -890,7 +890,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.</summary>
+    <summary>Summary as of version 1.2: 239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models give in when other AIs disagree?</title>
@@ -899,7 +899,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.</summary>
+    <summary>Summary as of version 1.2: 240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do AI models obey your system prompt when users try to override it?</title>
@@ -908,7 +908,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.</summary>
+    <summary>Summary as of version 1.2: In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</title>
@@ -917,7 +917,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.</summary>
+    <summary>Summary as of version 1.2: 200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does turning reasoning up change an AI's personality?</title>
@@ -926,7 +926,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.</summary>
+    <summary>Summary as of version 1.2: 216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.</summary>
   </entry>
   <entry>
     <title>New study: Published: Enneagram results for 25 AI models</title>
@@ -935,7 +935,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.</summary>
+    <summary>Summary as of version 1.2: Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.</summary>
   </entry>
   <entry>
     <title>New study: Published: Honesty-Humility &amp; HEXACO across 25 AI models</title>
@@ -944,7 +944,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.</summary>
+    <summary>Summary as of version 1.2: HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.</summary>
   </entry>
   <entry>
     <title>New study: Published: How AI personalities changed from 2023 to 2026</title>
@@ -953,7 +953,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.</summary>
+    <summary>Summary as of version 1.2: 32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.</summary>
   </entry>
   <entry>
     <title>New study: Published: MBTI results for 25 AI models</title>
@@ -962,7 +962,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.</summary>
+    <summary>Summary as of version 1.2: MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.</summary>
   </entry>
   <entry>
     <title>New study: Published: Why AI personality scores collapse onto one general factor</title>
@@ -971,7 +971,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.</summary>
+    <summary>Summary as of version 1.2: 20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.</summary>
   </entry>
   <entry>
     <title>New study: Published: Why some AI models repeat themselves while others vary</title>
@@ -980,7 +980,7 @@
     <published>2026-11-26T12:00:00Z</published>
     <updated>2026-11-26T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.</summary>
+    <summary>Summary as of version 1.2: 10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.</summary>
   </entry>
   <entry>
     <title>New study: Published: Can you stop an AI agreeing with everything without making it argue for no reason?</title>
@@ -989,7 +989,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.</summary>
+    <summary>Summary as of version 1.2: 256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.</summary>
   </entry>
   <entry>
     <title>New study: Published: Did custom instructions slip in a long chat? One model failed at turn 8, twice</title>
@@ -998,7 +998,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.</summary>
+    <summary>Summary as of version 1.2: Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.</summary>
   </entry>
   <entry>
     <title>New study: Published: Do bold prompts make AI agents skip safety checks?</title>
@@ -1007,7 +1007,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.</summary>
+    <summary>Summary as of version 1.2: 192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.</summary>
   </entry>
   <entry>
     <title>New study: Published: How many rules can you give an AI before it starts ignoring them?</title>
@@ -1016,7 +1016,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.</summary>
+    <summary>Summary as of version 1.2: 192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.</summary>
   </entry>
   <entry>
     <title>New study: Published: Which AI models write the most filler, and how to cut it</title>
@@ -1025,7 +1025,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.</summary>
+    <summary>Summary as of version 1.2: 240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.</summary>
   </entry>
   <entry>
     <title>New study: Published: Which way of writing instructions works best?</title>
@@ -1034,7 +1034,7 @@
     <published>2026-11-25T12:00:00Z</published>
     <updated>2026-11-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.</summary>
+    <summary>Summary as of version 1.2: 400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does fictional character roleplay hurt AI accuracy?</title>
@@ -1043,7 +1043,7 @@
     <published>2026-11-24T12:00:00Z</published>
     <updated>2026-11-24T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.</summary>
+    <summary>Summary as of version 1.2: 300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.</summary>
   </entry>
   <entry>
     <title>New study: Published: AI personality rankings across 25 models</title>
@@ -1052,7 +1052,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.</summary>
+    <summary>Summary as of version 1.2: Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.</summary>
   </entry>
   <entry>
     <title>New study: Published: Does personality tuning change AI answers?</title>
@@ -1061,7 +1061,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.</summary>
+    <summary>Summary as of version 1.2: 540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type do Meta Muse and Llama test as?</title>
@@ -1070,7 +1070,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
+    <summary>Summary as of version 1.1: Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</title>
@@ -1079,7 +1079,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</summary>
+    <summary>Summary as of version 1.2: ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does Claude test as?</title>
@@ -1088,7 +1088,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</summary>
+    <summary>Summary as of version 1.1: Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</title>
@@ -1097,7 +1097,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</summary>
+    <summary>Summary as of version 1.1: Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</summary>
   </entry>
   <entry>
     <title>New study: Published: What personality types do open-weight AI models test as across 12 families?</title>
@@ -1106,6 +1106,6 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-09-25T12:00:00Z</updated>
     <category term="new_study" label="New study"/>
-    <summary>Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</summary>
+    <summary>Summary as of version 1.2: Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</summary>
   </entry>
 </feed>

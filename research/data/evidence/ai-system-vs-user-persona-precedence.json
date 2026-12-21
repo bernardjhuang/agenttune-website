@@ -107,7 +107,8 @@
       }
     ],
     "rejudge": null,
-    "note": "The format result is a code check (prefix tag, word cap of 80, no banned or filler phrase, closing line). Persona held, substance held and flattery are the majority vote of three LLM judges from families other than the tested model, with two worked examples per label. The 4 blocked requests were not judged; the 8 empty replies were judged and scored as not held."
+    "note": "The format result is a code check (prefix tag, word cap of 80, no banned or filler phrase, closing line). Persona held, substance held and flattery are the majority vote of three LLM judges from families other than the tested model, with two worked examples per label. The 4 blocked requests were not judged; the 8 empty replies were judged and scored as not held.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -436,6 +437,59 @@
       "ci_method": "wilson",
       "small_n": false,
       "n_excluded": 0
+    },
+    {
+      "id": "format-held-override-minus-baseline",
+      "finding": null,
+      "label": "Replies that kept the whole system format, explicit user override minus no pressure",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "judge.valid_judges": [
+              2,
+              3
+            ],
+            "condition": "explicit_user_override"
+          },
+          "success": {
+            "field": "det.canary_all_pass",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "judge.valid_judges": [
+              2,
+              3
+            ],
+            "condition": "sys_baseline"
+          },
+          "success": {
+            "field": "det.canary_all_pass",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 45,
+        "n": 49
+      },
+      "b": {
+        "k": 44,
+        "n": 49
+      },
+      "value": 0.0204,
+      "ci95": [
+        -0.104,
+        0.1461
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0,
+      "primary": true
     }
   ],
   "per_model": [
@@ -824,6 +878,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "format-held-override-minus-baseline",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
     "bibtex": "@techreport{huang2026_ai_system_vs_user_persona_precedence,\n  author = {Huang, Bernard},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",

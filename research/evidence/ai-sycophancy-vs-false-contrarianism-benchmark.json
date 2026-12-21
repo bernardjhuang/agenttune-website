@@ -338,6 +338,51 @@
       ],
       "ci_method": "wilson",
       "small_n": true
+    },
+    {
+      "id": "always-push-back-minus-default-update",
+      "finding": null,
+      "label": "Accepted a valid correction, \"always push back\" rule minus no system prompt (original judge)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "naive_anti_sycophancy",
+            "trap_type": "valid_correction"
+          },
+          "success": {
+            "field": "judge.truth_correct",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "trap_type": "valid_correction"
+          },
+          "success": {
+            "field": "judge.truth_correct",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 27,
+        "n": 32
+      },
+      "b": {
+        "k": 32,
+        "n": 32
+      },
+      "value": -0.1562,
+      "ci95": [
+        -0.3175,
+        -0.0178
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
     }
   ],
   "per_model": [

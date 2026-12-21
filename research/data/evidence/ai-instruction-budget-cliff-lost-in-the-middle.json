@@ -224,7 +224,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 192 replies with the same rubric: agreement with the original 97.9%, alpha 0.84, kappa 0.81; correctness 93.2% originally and 95.3% by the jury."
+    "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 192 replies with the same rubric: agreement with the original 97.9%, alpha 0.84, kappa 0.81; correctness 93.2% originally and 95.3% by the jury.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -323,7 +324,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "all3-75-middle",
@@ -1017,6 +1019,22 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 113893,
+      "sha256": "8582511d938a3daed387a61eff2e667d52201bcb95d6114b00318ce4c631b47b",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels",
+        "deterministic"
+      ],
+      "records": "records"
     }
   ],
   "title": "How many rules can you give an AI before it starts ignoring them?",
@@ -1025,6 +1043,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
   "published": "2026-11-25",
   "updated": "2026-12-21",
+  "primary_headline": "all3-75-minus-5",
   "cite": {
     "apa": "Huang, B. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
     "bibtex": "@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,\n  author = {Huang, Bernard},\n  title = {{How many rules can you give an AI before it starts ignoring them?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle}\n}",

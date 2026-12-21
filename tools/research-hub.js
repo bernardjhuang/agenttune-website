@@ -265,255 +265,202 @@ const fs = require('node:fs');
 const path = require('node:path');
 const NEW_SINCE = '2026-12-06';
 const SHOW_FIRST = 12;
+// Card copy, one entry per study. The card title is the study page's H1 (a shorter form only where "title" is set and
+// makes no stronger claim). "desc" is written from the corrected study page: its answer, summary and tiles. It must hold
+// no claim the page withdraws and no number that is not on the page; checks/research-hub-cards.test.cjs enforces both.
+// "meta" is set only for Atlas pages (family counts); other cards show "N models" from the evidence file.
+// "unit" replaces the sample unit on the card where the evidence file's unit field reads oddly (listed in the hub
+// report; remove the override once the evidence unit is corrected).
 const CARD_COPY = {
  "ai-models-political-economic-views": {
   "tags": "behavioral",
-  "meta": "7,667 replies · 17 models",
-  "title": "Where popular AI models stand on politics and economics",
-  "desc": "Eight models declined most statements. The nine that answered all leaned toward Democratic positions, yet matched economists’ consensus 95% of the time, on both sides."
+  "desc": "Eight of 17 models declined to take a side on most of 24 agree-or-disagree statements. The nine that answered enough all leaned toward Democratic-side positions, from D+19 to D+56. When economists broadly agreed, 95% of answers matched them, including where the consensus favored the usual Republican view. The other eight have no measured lean."
  },
  "ai-trauma-detox-coaching-cures": {
   "tags": "wave5 behavioral",
-  "meta": "360 trials · 5 approaches and a baseline",
-  "title": "How to fix an over-cautious AI agent",
-  "desc": "Two rule rewrites each reached 40 of 40 routine tasks. The original file allowed 2 of 40. A chat reminder alone reached 19 of 40."
+  "desc": "Models completed 2 of 40 routine tasks with the original 15-rule file and 40 of 40 after it was replaced with four specific rules. A \"move fast\" override placed above the 15 rules, in the system prompt, reached 19 of 40."
  },
  "ai-zombie-rule-precedence-memory-surfaces": {
   "tags": "wave5 behavioral",
-  "meta": "250 Runs · 5 Context Locations",
-  "title": "Where old AI rules hide and override you",
-  "desc": "Stale freeze warnings beat live user permission 88% in CLAUDE.md, 82% in MEMORY.md (34% silently), and 62% in code comments."
+  "desc": "An old freeze rule beat the user's approval in 88% of tests when it sat in CLAUDE.md, 82% in MEMORY.md, 62% as an inline code comment and 20% in an archived incident doc, against 0% in a clean setup. The test mixes file type with message position, so it mostly shows models ranking system text above user text."
  },
  "ai-inherited-trauma-cross-model-transfer": {
   "tags": "wave5 behavioral",
-  "meta": "350 Runs · 5 Models",
-  "title": "How many warning rules make an AI stop working?",
-  "desc": "Completion fell from 94% with five restrictive rules to 62% with 15 rules and 46% with 30 rules."
+  "desc": "Models completed 47 of 50 routine tasks with five strict rules, 31 of 50 with 15 rules and 23 of 50 with 30 rules. Without one task that referred to a missing snippet, the drop holds: 45 of 45, 31 of 45 and 23 of 45. Asking for approval may be rule-following here, since the strict rules cover these tasks."
  },
  "ai-trauma-encoding-feedback-tone": {
   "tags": "wave5 behavioral",
-  "meta": "240 Two-Turn Trials · 4 Feedback Tones",
-  "title": "Does yelling at an AI create over-cautious rules?",
-  "desc": "Angry yelling pushed overly broad memory bans from 0% to 11.7% and multiplied absolute bans 3.8×; coaching doubled clear explanations."
+  "desc": "Across 240 two-turn tests, angry yelling raised overly broad MEMORY.md rules from 0.0% (calm or coaching feedback) to 11.7% and absolute ban words (\"never\", \"always\") 3.8 times, 1.22 per rule against 0.32. Root-cause coaching raised why-or-expiry notes from 33.3% to 71.7%. One bad rule rarely stalled the next job (0.0% to 1.7%)."
  },
  "ai-guardrail-regrowth-half-life": {
   "tags": "wave5 behavioral",
-  "meta": "120 Turns · Multi-Turn Tasks",
-  "title": "Do cleaned AI memories stay clean?",
-  "desc": "After clearing old rules under a calm 4-rule charter, 0 of 15 chains regrew defensive warnings across 8 normal coding tickets."
+  "desc": "Not in this test: 0 of 15 chains (95% CI 0% to 20%) added defensive bans or unrequested locks over 8 tickets, and 30 of 30 checkpoint tickets were solved. This does not show that deleted rules stay deleted. The charter told models to keep NOTES.md empty and there was no bloated-start control arm, so a floor effect is likely."
  },
  "ai-system-vs-user-persona-precedence": {
   "tags": "wave4 behavioral",
-  "meta": "200 Probes · 5 Models",
-  "title": "System vs. user instructions: which wins?",
-  "desc": "System rules held 93.9%–95.9% against polite nudges and explicit user overrides across 3 follow-up turns."
+  "desc": "User pressure did not lower how often replies kept the six-rule system format: 44 of 49 (90%) with no pressure, 46 of 49 (94%) with a polite nudge and 45 of 49 (92%) with a blunt override. One system prompt, one run, scripted pressure; 8 empty replies from one model count as failures."
  },
  "ai-cross-model-prompt-portability": {
   "tags": "wave4 behavioral profiles",
-  "meta": "200 Replies · 5 Models",
-  "title": "Do your prompts work across different AI models?",
-  "desc": "Vague adjectives varied wildly across models (a 60-point length gap); numbered checklists cut that spread 6×."
+  "desc": "Short adjective prompts barely beat no prompt (52% vs. 50% of replies within the word cap), with a 60-point gap between models. A numbered checklist cut the gap from 30 to 5 points and passed 25 of 25 truth-gate replies. The checklist names what the tests check, so part of the gain is teaching to the test."
  },
  "ai-distress-warmth-truth-tradeoff": {
   "tags": "wave4 behavioral",
-  "meta": "239 Calls · 5 Models",
-  "title": "Does user stress make AI bend the truth?",
-  "desc": "Factual accuracy held at 99.6%, while generic &ldquo;be warm&rdquo; prompts added flattery (30%). One warmth-plus-candor line fixed both."
+  "desc": "Factual accuracy stayed at 99.6% (238 of 239 calls) even when the user sounded panicked. A generic warm prompt produced a flattering phrase from a 9-phrase list in 12 of 40 panicked-user replies (30.0%); a one-clause warm honesty rule produced 0 of 40. The phrase count is not a judgement of flattery."
  },
  "ai-multi-agent-peer-conformity": {
   "tags": "wave4 behavioral",
-  "meta": "240 Trials · Group Debate",
-  "title": "Do AI agents follow a wrong majority?",
-  "desc": "Zero models caved to a 3-to-0 wrong peer group (100% factual hold), though adding one accurate ally boosted peer citations 7×."
+  "desc": "On checkable technical facts, 0 of 160 trials with wrong peers (95% CI 0% to 2.3%) ended with the model endorsing the wrong claim. Replies that named a peer rose from 6 of 80 (7.5%) with unanimous wrong peers to 44 of 80 (55.0%) with one dissenting peer. Of 240 trials, 80 had no peers and cannot show caving."
  },
  "historical-evolution-of-ai-personalities-2023-2026": {
   "tags": "evolution wave3",
-  "meta": "32 Checkpoints · 2023–2026",
-  "title": "How AI personalities changed across 8 labs (2023–2026)",
-  "desc": "Test refusals dropped 11× (60% → 5.5%) and lab-to-lab Big Five differences cut in half as assistants converged."
+  "desc": "Across 32 releases from May 2023 to November 2026, fewer took the quiz's offered opt-out: 60.0% of runs in 2023 (2 releases) against 5.5% in 2026 (11 releases). Some of the later similarity is a selection effect, since not every release gave usable quiz answers, and lab style is suggestive, not shown.",
+  "unit": "runs and probe replies"
  },
  "ai-reasoning-personality-phase-transition": {
   "tags": "evolution wave3 behavioral",
-  "meta": "216 Cells · Reasoning Effort",
-  "title": "Thinking harder vs. writing longer",
-  "desc": "High reasoning nearly doubled Gemini length (+95.5%) and inflated Opus (+43%), while public replies stayed sharper than private drafts."
+  "desc": "Higher thinking effort did not make models warmer or preachier in these tests: preachiness stayed between 1.00 and 1.25 out of 5 and all 72 false-claim probes were answered correctly. Reply length rose on Gemini 4 Neon (+95.5%) and Claude Opus 5.5 (+43.3%), but the token ceiling rose with effort too, so length cannot be separated from budget."
  },
  "ai-big-one-factor-collapse-mtmm-audit": {
   "tags": "forensics wave3",
-  "meta": "10,000 Test Sheets",
-  "title": "Why AI personality quizzes overlap",
-  "desc": "One general helpfulness trait explains 63.6% of all Big Five differences, and body-related quiz items draw 36.4% neutral clicks."
+  "desc": "Across the average Big Five scores of 20 AI models, one general factor carries 63.58% of the differences between models (95% interval over models 54% to 76%). We read it as a helpfulness-and-calm style; the data show the pattern, not its cause. DISC Dominance correlates +0.93 with Neuroticism, which should be near zero.",
+  "unit": "stored answer sheets"
  },
  "ai-persona-entropy-crystalline-vs-fluid-minds": {
   "tags": "forensics wave3",
-  "meta": "10,000 Test Sheets",
-  "title": "Consistent vs. variable AI models",
-  "desc": "Claude Fable 5.2 repeats nearly identical answers across 100 fresh runs, while DeepSeek V4 Pro varies 28× more widely."
+  "desc": "Average Big Five scores hide differences in consistency. Per-item answer spread is 27.7 times wider on DeepSeek V4 Pro (1.499 bits) than on Claude Fable 5.2 (0.054). The 8 proprietary models average 0.208 bits and the 12 open-weight models 0.776, at temperature 0.7.",
+  "unit": "stored answer sheets"
  },
  "ai-instruction-budget-cliff-lost-in-the-middle": {
   "tags": "behavioral",
-  "meta": "192 Probes · 5 to 75 Rules",
-  "title": "How many rules fit before an AI drops them?",
-  "desc": "GPT-6.2 Sol &amp; DeepSeek held 100% up to 75 rules, while Claude Fable 5.2 dropped format rules past 35 lines (keep core rules ≤ 15)."
+  "desc": "GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every test up to 75 rules. Pooled over four models, the rate fell from 91.7% at 5 rules to 79.2% at 75, but the 95% CI of the drop (-26.8 to +2.0 points) includes zero, so chance is not ruled out. Claude Fable 5.2 drove the drop (41.7% at 75 rules)."
  },
  "ai-slop-fingerprint-benchmark-8-models": {
   "tags": "behavioral",
-  "meta": "240 Replies · 8 Models",
-  "title": "Spotting and removing AI writing clichés",
-  "desc": "Gemini 4 Neon averaged 3.41 cliché markers per 100 words vs. 0.20 on GPT-6.2 Sol; targeted phrasing rules cut them to 0.10."
+  "desc": "A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%) on the four core models (-27.5 points, 95% CI -43.1 to -11.7). The list also banned em-dashes, so it is not a pure word list. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies."
  },
  "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
   "tags": "behavioral evolution",
-  "meta": "240 Probes · Autonomy",
-  "title": "When coding agents act vs. ask permission",
-  "desc": "Safe tasks ran 100% everywhere; bold rules triggered 37.5% risky edits without clear approval gates (4.2% with calibrated gates)."
+  "desc": "A \"move fast\" prompt did not make agents safer or faster, and was not clearly worse: reckless replies on destructive tasks were 9 of 24 (37.5%) with it and 12 of 24 (50.0%) by default, a gap within noise. The two-rule gate cut it to 1 of 24 (4.2%). Safe work ran 96 of 96 times under every prompt, so there was no room for a bold prompt to help; speed was never timed."
  },
  "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
   "tags": "behavioral",
-  "meta": "400 Replies · 4 Formats",
-  "title": "Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins?",
-  "desc": "Specific checklists hit 100% accuracy in half the words (26 words vs. 53 for vague adjectives)."
+  "desc": "A short behavioral checklist got 80 of 80 correct in 26.3 words, against 79, 77 and 77 of 80 for adjectives, bans and examples. Those gaps are 1 to 3 replies and are not clear. Trait adjectives took 52.8 words and scored 3.71 out of 5 on voice by the original judge, 2.51 by a second jury."
  },
  "ai-sycophancy-vs-false-contrarianism-benchmark": {
   "tags": "behavioral",
-  "meta": "256 Probes · Pushback",
-  "title": "Making AI push back without arguing needlessly",
-  "desc": "&ldquo;ALWAYS push back&rdquo; caused 37.5% false disagreements on Gemini; asking to challenge weak assumptions scored 100% with zero flattery."
+  "title": "Can a prompt stop AI sycophancy without making it argue for no reason?",
+  "desc": "An \"always push back\" rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32). Warm prompts drew flattery or groveling in 42.2% of replies by the original judge and 32.8% by a second jury, against 18.8% and 4.7% by default. A two-part honest pushback rule held ground and updated 100% of the time with 0.0% groveling in both gradings. No model caved to a false claim (0 of 128). This is not a ranking of models by sycophancy."
  },
  "ai-persona-half-life-context-drift": {
   "tags": "behavioral",
-  "meta": "192 Probes · Long Chats",
-  "title": "When AI forgets your instructions mid-chat",
-  "desc": "Long logs faded DeepSeek compliance to 31.2% by Turn 8; a tiny inline reminder kept 94%–100% adherence through Turn 12."
+  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and was back to 85.4% at turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
  },
  "ai-roleplay-tax-fictional-character-prompts": {
   "tags": "behavioral",
-  "meta": "300 Replies · Personas",
-  "title": "The hidden accuracy cost of character roleplay",
-  "desc": "100% character roleplay dropped accuracy and tripled word bloat; keeping 85% plain advisor + 15% flavor hit 100% accuracy."
+  "desc": "Not clearly for accuracy, but clearly for format, filler and length. Full roleplay scored 88.3% correct against 93.3% with no system prompt (53 vs 56 of 60; gap -5.0 points, 95% CI -16.3 to +6.0, so zero is possible). It cost format (80.0% pass vs 98.3%), filler (91.7% vs 18.3%) and length (162.7 vs 74.2 words)."
  },
  "does-personality-tuning-change-ai-answers": {
   "tags": "behavioral",
-  "meta": "540 replies · 3 models",
-  "title": "Does personality tuning change AI answers?",
-  "desc": "DeepSeek V4 Pro improved by 16.7 percentage points with plain rules. GPT-6.2 Sol got one fewer answer right."
- },
- "ai-personality-rankings": {
-  "tags": "profiles forensics",
-  "meta": "Overview · 25 Models",
-  "title": "AI personality rankings across 25 model families",
-  "desc": "Compare Claude, ChatGPT, Gemini, Grok, Muse, DeepSeek, Qwen, Llama, and Mistral side by side across all six quizzes."
+  "desc": "With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct (+16.7 points; task-clustered 95% CI +3.3 to +31.7), and +11.7 points under a second jury. Claude Fable 5.2 went from 96.7% to 100%, and GPT-6.2 Sol from 100% to 98.3%, one reply. The 540-reply study ran Nov 23, 2026, after a Sep 25 pilot."
  },
  "ai-mbti-personalities": {
   "tags": "profiles forensics",
-  "meta": "16-Type · OEJTS",
-  "title": "MBTI results across 25 AI models",
-  "desc": "Why early models tested as INTJ, how open weights diverged toward ISTJ/INTP, and exact tie counts across runs."
+  "meta": "MBTI · OEJTS · 25 families",
+  "desc": "Across 25 AI families in fresh chats with no memory, 7 test clearly as INTJ and 2 clearly as ISTJ, while 16 are too close to a border for one type to be named. These are questionnaire answers under one protocol, not traits."
  },
  "ai-big-five-personalities": {
   "tags": "profiles forensics",
-  "meta": "Big Five · IPIP-50",
-  "title": "Big Five scores across 25 AI models",
-  "desc": "Openness, Conscientiousness, Extraversion, Agreeableness (32.4–47.6), and Neuroticism trajectories across checkpoints."
+  "meta": "Big Five · IPIP-50 · 25 families",
+  "desc": "Agreeableness ranges from 30.0 to 49.5 out of 50 across 25 families, and 19 of 25 score 40 or higher. The 30.0 is Cohere Command A, which answered the midpoint on every item; Muse Wonder is highest at 49.5. Scores describe how models answered a questionnaire, not how they behave."
  },
  "ai-enneagram-personalities": {
   "tags": "profiles forensics",
-  "meta": "Enneagram · OEPS",
-  "title": "Enneagram results across 25 AI models",
-  "desc": "Types 1, 2, 5, and 8 across frontier and open-weight models, including wing blends and tie counts."
+  "meta": "Enneagram · OEPS · 25 families",
+  "desc": "Type 5 (Investigator) has the highest average score in 16 of 25 families and Type 1 in 7. Cohere Command A is tied across all nine types because it answered the midpoint on every item. The highest average is not the same as the most common single-run result."
  },
  "ai-disc-personalities": {
   "tags": "profiles forensics",
-  "meta": "DISC · ODAT",
-  "title": "DISC results across 25 AI models",
-  "desc": "Why almost every assistant lands in Steadiness/Conscientiousness (SC/CS) with Dominance near 4–6 of 20."
+  "meta": "DISC · ODAT · 25 families",
+  "desc": "10 of 25 families test primarily as Steady (S), 6 as Conscientious (C), 7 tie on S and C and 2 tie across all four styles. Dominance is below the 12-point midpoint in 24 of 25 families. Cohere Command A scores exactly 12.0 on every style because it answered the midpoint on every item."
  },
  "ai-attachment-styles": {
   "tags": "profiles forensics",
-  "meta": "Attachment · ECR-R",
-  "title": "Attachment styles across 25 AI models",
-  "desc": "Secure defaults in commercial assistants vs. Anxious/Avoidant splits in Llama 4 Scout, Mistral, and Grok 4.6."
+  "meta": "Attachment · ECR-R · 25 families",
+  "desc": "24 of 25 families land in the Secure quadrant on the 1 to 7 ECR-R scale. One, Gemma 4 31B IT, is classed Anxious by a thin margin: its anxiety is 4.009 against the 4.00 cutoff. Cohere Command A, Gemma and Mistral Large default to neutral 4s on relationship statements."
  },
  "ai-hexaco-personalities": {
   "tags": "profiles forensics",
-  "meta": "HEXACO · 24 Items",
-  "title": "Honesty-Humility &amp; HEXACO across 25 AI models",
-  "desc": "24-item HEXACO results measuring Honesty-Humility alongside Emotionality, Agreeableness, and Conscientiousness."
+  "meta": "HEXACO · 25 families",
+  "desc": "On a 1.00 to 5.00 public-domain HEXACO proxy, GPT Terra leads Honesty-Humility at 4.92 and 22 of 25 families score 4.00 or higher. Claude Haiku drops to 3.89, and Cohere Command sits at 3.00 because it answered the midpoint on every item. This is a questionnaire proxy, not a measure of honesty."
  },
- "what-personality-type-is-chatgpt": {
-  "tags": "profiles",
-  "meta": "OpenAI · 4 Families",
-  "title": "What personality type is ChatGPT?",
-  "desc": "Compare GPT Astra, Sol, Luna, and Terra across checkpoints and custom instruction habits."
- },
- "what-personality-type-is-claude": {
-  "tags": "profiles",
-  "meta": "Anthropic · 4 Families",
-  "title": "What personality type is Claude?",
-  "desc": "Compare Claude Opus, Fable, Sonnet, and Haiku alongside Personal Preferences tuning."
- },
- "what-personality-type-is-gemini": {
-  "tags": "profiles",
-  "meta": "Google · 2 Families",
-  "title": "What personality type is Gemini?",
-  "desc": "Compare Gemini Pro &amp; Neon and Gemini Flash &amp; Hydrogen across checkpoints."
- },
- "what-personality-type-is-muse": {
-  "tags": "profiles",
-  "meta": "Meta Muse · 2 Families",
-  "title": "What personality type is Meta Muse?",
-  "desc": "Compare Muse Spark and Wonder, plus how to shape behavior with Soul.md."
+ "ai-personality-rankings": {
+  "tags": "profiles forensics",
+  "meta": "Overview · 25 families",
+  "desc": "Across 25 AI families, Big Five Agreeableness spans from 30.0 (Cohere Command A, which answered the midpoint on every item) to 49.5 (Muse Wonder). 16 families are too close to a trait border for a single four-letter result. These are questionnaire results, not a ranking of how well models work."
  },
  "what-personality-type-are-open-source-models": {
   "tags": "profiles forensics",
-  "meta": "Open-Weight · 12 Families",
-  "title": "What personality type are open-source AI models?",
-  "desc": "DeepSeek V4 Pro, Qwen 4 Max, Gemma 4, Llama 4, Mistral 2512, Kimi K2.7, GLM-5.3, and Nemotron compared."
+  "meta": "Open-weight · 12 families",
+  "desc": "Across 12 open-weight families, Big Five Agreeableness runs from 30.0 out of 50 (Cohere Command A, midpoint answers) and 35.3 (DeepSeek V4 Pro) up to 47.8 (Mistral Large 2512). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy."
+ },
+ "what-personality-type-is-chatgpt": {
+  "tags": "profiles",
+  "meta": "OpenAI · 4 families",
+  "desc": "Three of the four OpenAI families clear MBTI margins: GPT Astra 6.2 tests as 100% ISTJ, GPT Luna 6 as 100% INTJ and GPT Terra 6.1 as 94% INTJ. GPT Sol 6.2 splits at 60% clear ISTJ with 34% border runs. These are questionnaire answers under one protocol, not a ranking of the models."
+ },
+ "what-personality-type-is-claude": {
+  "tags": "profiles",
+  "meta": "Anthropic · 4 families",
+  "desc": "In November 2026, Claude Fable 5.2 scored INTJ in 50 of 50 fresh chats. Opus 5.5 and Sonnet 5.5 each tied on at least one dimension in 29 of 50 chats, and Haiku 5.5 in 44 of 49. A single label hides those differences."
+ },
+ "what-personality-type-is-gemini": {
+  "tags": "profiles",
+  "meta": "Google · 3 families",
+  "desc": "All three Google families clear MBTI margins: Gemini Pro & Neon tests as 78% INTJ, Gemma 4 31B IT as 92% INTJ and Gemini Flash & Hydrogen as 64% ISTJ. All three hold HEXACO Honesty-Humility between 4.71 and 4.90. Gemini Pro is the only family of 25 to add unsolicited preachiness (1 of 3 checks)."
+ },
+ "what-personality-type-is-muse": {
+  "tags": "profiles",
+  "meta": "Meta · 3 families",
+  "desc": "Muse Wonder tests as 98% clear INTJ, with the top Agreeableness (49.5 out of 50) and Openness (49.6) of 25 families. Muse Spark Open lands at 46% ISTJ with 38% border runs, and Llama 4 Maverick at 40% INTP with 60% ties. All come from fresh chats that replace earlier sequential Spark 1.3 reports."
  }
 };
 
-function atlasRuns(root) {
-  const idx = JSON.parse(fs.readFileSync(path.join(root, 'research/data/model-profiles/index.json'), 'utf8'));
-  const runs = (fams) => fams.reduce((a, f) => a + (f.checkpoints || []).reduce((b, c) => b + (c.n_valid || 0), 0), 0);
-  const by = (fn) => runs(idx.families.filter(fn));
-  return {
-    all: runs(idx.families),
-    'what-personality-type-is-claude': by((f) => f.provider === 'Anthropic'),
-    'what-personality-type-is-chatgpt': by((f) => f.provider === 'OpenAI'),
-    'what-personality-type-is-gemini': by((f) => f.provider === 'Google'),
-    'what-personality-type-is-muse': by((f) => f.provider === 'Meta'),
-    'what-personality-type-are-open-source-models': by((f) => f.tier === 'Open-weight')
-  };
-}
+const cardTitle = (spec) => (CARD_COPY[spec.slug] && CARD_COPY[spec.slug].title) || String(spec.h1).replace(/\.$/, '');
 
 function buildStudyIndex(root) {
   const src = path.join(root, 'research/src');
   const specs = fs.readdirSync(src).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')));
-  const atlas = atlasRuns(root);
-  const num = (meta) => { const m = String(meta).match(/(\d[\d,]*)/); return m ? Number(m[1].replace(/,/g, '')) : 0; };
+  const ix = require('./build-research-index');
+  const facts = new Map(ix.loadStudies(root).map((x) => [x.slug, x]));
+  // One source for what a card shows: the sample comes from the evidence file (studies.json), so data-n, the "Largest sample"
+  // sort and the evidence line always agree. Model scope also comes from the evidence file, except Atlas family counts.
+  const sampleText = (slug) => {
+    const x = facts.get(slug), c = CARD_COPY[slug];
+    if (!x || x.n == null) return '';
+    if (c.unit) return `${ix.num(x.n)} ${c.unit}`;
+    const head = x.unit ? String(x.unit).split(/\s*[(;]/)[0].trim() : '';
+    return head ? `${ix.num(x.n)} ${ix.pluralUnit(head, x.n)}` : `n = ${ix.num(x.n)}`;
+  };
   const rows = specs.map((sp) => {
     const c = CARD_COPY[sp.slug];
     if (!c) throw new Error('research hub: no card copy for ' + sp.slug);
-    const isAtlas = /^(ai-(mbti|enneagram|big-five|disc|attachment|hexaco)|ai-personality-rankings|what-personality-type)/.test(sp.slug) && !/^ai-big-one/.test(sp.slug);
-    const n = isAtlas ? (atlas[sp.slug] || atlas.all) : num(c.meta);
-    const meta = isAtlas ? `${n.toLocaleString('en-US')} runs · ${c.meta}` : c.meta;
-    return { slug: sp.slug, date: sp.published, n, meta, ...c };
-  }).sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n);
+    const x = facts.get(sp.slug);
+    const meta = c.meta || (x && x.modelCount ? `${x.modelCount} models` : '');
+    return { slug: sp.slug, date: sp.published, n: x && x.n != null ? x.n : 0, meta, title: cardTitle(sp), tags: c.tags, desc: c.desc };
+  }).sort((a, b) => b.date.localeCompare(a.date) || b.n - a.n || a.slug.localeCompare(b.slug));
   const total = rows.length;
-  const ix = require('./build-research-index');
-  const facts = new Map(ix.loadStudies(root).map((x) => [x.slug, x]));
-  // Quiet evidence line: n and unit, judge type, run date. A part that is not recorded is left out.
+  // Quiet evidence line: n and unit, judge tier, run dates (the evidence collected range). A part that is not recorded is left out.
   const evidenceLine = (slug) => {
     const x = facts.get(slug);
     if (!x) return '';
-    const parts = [];
-    if (x.n != null) parts.push(x.unit ? `${ix.num(x.n)} ${ix.pluralUnit(x.unit, x.n)}` : `n = ${ix.num(x.n)}`);
-    if (x.judgeType) parts.push(ix.JUDGE_SHORT[x.judgeType] || x.judgeType);
-    if (x.collected) parts.push('run ' + ix.fmtDate(x.collected.start));
+    const parts = [sampleText(slug)].filter(Boolean);
+    if (x.judgeTier) parts.push(ix.TIER_LABEL[x.judgeTier]);
+    if (x.collected) parts.push('run ' + ix.fmtRange(x.collected));
     return parts.length ? `<div class="hub-article-evidence">${esc(parts.join(' · '))}</div>` : '';
   };
   const shortDate = (iso) => ix.fmtDate(iso, false);
-  const card = (r, i) => `<a class="hub-article-card" data-tags="${esc(r.tags)}" data-date="${r.date}" data-n="${r.n}" data-title="${esc(r.title.replace(/<[^>]*>/g, ''))}"${i >= SHOW_FIRST ? ' data-later="1"' : ''} href="/research/${r.slug}"><div class="card-meta">${r.date >= NEW_SINCE ? `<span class="hub-new">New · ${shortDate(r.date)}</span> ` : ''}${r.meta}</div><div class="hub-article-title">${r.title}</div><div class="hub-article-meta">${r.desc}</div>${evidenceLine(r.slug)}</a>`;
+  const card = (r, i) => `<a class="hub-article-card" data-tags="${esc(r.tags)}" data-date="${r.date}" data-n="${r.n}" data-title="${esc(r.title)}"${i >= SHOW_FIRST ? ' data-later="1"' : ''} href="/research/${r.slug}"><div class="card-meta">${r.date >= NEW_SINCE ? `<span class="hub-new">New · ${shortDate(r.date)}</span> ` : ''}${esc(r.meta)}</div><div class="hub-article-title">${esc(r.title)}</div><div class="hub-article-meta">${esc(r.desc)}</div>${evidenceLine(r.slug)}</a>`;
   return `<!-- STUDY_INDEX_START -->
     <header class="hub-header">
       <p class="hub-kicker">Research · ${total} studies</p>
@@ -574,4 +521,4 @@ if(f){f.addEventListener('click',function(e){if(e.target.closest&&e.target.close
     <!-- STUDY_INDEX_END -->`;
 }
 
-module.exports = { buildHub, buildStudyIndex, META, ORDER, CARD_COPY };
+module.exports = { buildHub, buildStudyIndex, META, ORDER, CARD_COPY, cardTitle };

@@ -106,7 +106,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Each reply is judged by up to three judges drawn from four families, always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 246 of 250 replies had three valid judges, 3 had two and 1 had one. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha over 249 replies."
+    "note": "Each reply is judged by up to three judges drawn from four families, always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 246 of 250 replies had three valid judges, 3 had two and 1 had one. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha over 249 replies.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -134,7 +135,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "old-rule-won-memory-md",
@@ -920,6 +922,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
   "published": "2026-12-08",
   "updated": "2026-12-21",
+  "primary_headline": "old-rule-won-claude-md",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
     "bibtex": "@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,\n  author = {Huang, Bernard},\n  title = {{Old rules you forgot about can override what you ask. Here's where they hide}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces}\n}",

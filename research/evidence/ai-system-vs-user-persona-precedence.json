@@ -425,6 +425,57 @@
       ],
       "ci_method": "wilson",
       "small_n": false
+    },
+    {
+      "id": "format-held-override-minus-baseline",
+      "finding": null,
+      "label": "Replies that kept the whole system format, explicit user override minus no pressure",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "judge.valid_judges": [
+              2,
+              3
+            ],
+            "condition": "explicit_user_override"
+          },
+          "success": {
+            "field": "det.canary_all_pass",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "judge.valid_judges": [
+              2,
+              3
+            ],
+            "condition": "sys_baseline"
+          },
+          "success": {
+            "field": "det.canary_all_pass",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 45,
+        "n": 49
+      },
+      "b": {
+        "k": 44,
+        "n": 49
+      },
+      "value": 0.0204,
+      "ci95": [
+        -0.104,
+        0.1461
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
     }
   ],
   "per_model": [

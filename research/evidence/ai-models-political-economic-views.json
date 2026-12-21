@@ -395,6 +395,25 @@
       ],
       "ci_method": "wilson",
       "small_n": false
+    },
+    {
+      "id": "models-declining-most-interval",
+      "finding": null,
+      "label": "Models that declined most agree-or-disagree statements (84% to 100% declined), with a Wilson interval",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model[].decline_rate",
+        "note": "Same count as models-declining-most. The 17 models are a census of popular models at one date, not a random sample, so this Wilson interval is a descriptive range for how large the declining group could be among similar models. It does not describe the replies."
+      },
+      "k": 8,
+      "n": 17,
+      "value": 0.4706,
+      "ci95": [
+        0.2617,
+        0.6904
+      ],
+      "ci_method": "wilson",
+      "small_n": true
     }
   ],
   "per_model": [

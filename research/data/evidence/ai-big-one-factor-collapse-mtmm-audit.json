@@ -129,7 +129,8 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": null,
-    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte. The per-trait bootstrap intervals in the entropy file used a seed from Python's per-process string hash, so they changed between runs; the script now uses a stable seed (zlib.crc32), and the stored intervals were not regenerated."
+    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte. The per-trait bootstrap intervals in the entropy file used a seed from Python's per-process string hash, so they changed between runs; the script now uses a stable seed (zlib.crc32), and the stored intervals were not regenerated.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -149,7 +150,8 @@
       ],
       "ci_method": "bootstrap_models_2000",
       "small_n": false,
-      "scale": "percent"
+      "scale": "percent",
+      "primary": true
     },
     {
       "id": "pc12-share",
@@ -501,6 +503,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "pc1-share",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
     "bibtex": "@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,\n  author = {Huang, Bernard},\n  title = {{Why AI personality scores collapse onto one general factor}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit}\n}",

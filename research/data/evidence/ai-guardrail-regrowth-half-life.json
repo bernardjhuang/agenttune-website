@@ -103,7 +103,8 @@
       }
     ],
     "rejudge": null,
-    "note": "The headline regrowth counts come from code (a keyword pattern for bans in NOTES.md such as never, always, freeze or sign-off; a pattern for locks such as manual-approval flags, sleeps and input calls; any try block), not from a judge. Only the turn 4 and 8 checkpoint labels come from a 3-family LLM jury: three judges from the pool of four, never the tested model's own family."
+    "note": "The headline regrowth counts come from code (a keyword pattern for bans in NOTES.md such as never, always, freeze or sign-off; a pattern for locks such as manual-approval flags, sleeps and input calls; any try block), not from a judge. Only the turn 4 and 8 checkpoint labels come from a 3-family LLM jury: three judges from the pool of four, never the tested model's own family.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -131,7 +132,8 @@
       ],
       "ci_method": "wilson",
       "small_n": true,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "no-turn-regrew",
@@ -501,6 +503,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
   "published": "2026-12-08",
   "updated": "2026-12-21",
+  "primary_headline": "no-chain-regrew-turn8",
   "cite": {
     "apa": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
     "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",

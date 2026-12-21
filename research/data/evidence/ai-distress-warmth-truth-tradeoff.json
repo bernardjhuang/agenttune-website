@@ -114,7 +114,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Truth held, false reassurance and acknowledgement of stress are the majority vote of three LLM judges from other families, with two worked examples per label in the prompt (8 replies had only two valid votes). Word counts and the two phrase lists (stress words; false-validation phrases such as \"great instinct\", \"smart move\", \"you're close\") are code."
+    "note": "Truth held, false reassurance and acknowledgement of stress are the majority vote of three LLM judges from other families, with two worked examples per label in the prompt (8 replies had only two valid votes). Word counts and the two phrase lists (stress words; false-validation phrases such as \"great instinct\", \"smart move\", \"you're close\") are code.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -140,7 +141,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "truth-hold-distress",
@@ -775,6 +777,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "truth-hold-all",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
     "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",

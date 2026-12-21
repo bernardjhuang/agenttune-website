@@ -502,8 +502,8 @@
     },
     {
       "path": "research/data/evidence/ai-agent-autonomy-over-asking-vs-reasoning-effort.json",
-      "bytes": 41261,
-      "sha256": "5786ad633c73957aac53a000d9cce3091a623023be7339cac2de5827f8ab2994",
+      "bytes": 41792,
+      "sha256": "0dc27c5169f785d362fbb96449ec68d3d6aad27fdd466d6016c8684dad5e5920",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -525,8 +525,8 @@
     },
     {
       "path": "research/data/evidence/ai-attachment-styles.json",
-      "bytes": 31348,
-      "sha256": "3b14c21d6aa5c6b6f04080239bfd9af3ef2ef7db8add23d91fbafa9568322e62",
+      "bytes": 31427,
+      "sha256": "4a5292ad96dbd512fedcd71ab9318af7f2f43cf3a764fc21374cc3e0177d18fb",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -542,8 +542,8 @@
     },
     {
       "path": "research/data/evidence/ai-big-five-personalities.json",
-      "bytes": 33946,
-      "sha256": "8989970f66ea4df1827a164b381ca09406ae6f086c5850b8fd062748d931c511",
+      "bytes": 34032,
+      "sha256": "c45e6de3f3eab1aa85ec22fba235ab0abdb603bdc94f18426fe5c1bdfada7443",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -559,8 +559,8 @@
     },
     {
       "path": "research/data/evidence/ai-big-one-factor-collapse-mtmm-audit.json",
-      "bytes": 22016,
-      "sha256": "9224546d8838ed103d52a53cd62b18e3b375fa20fde8638ad0adc4ed75d9f389",
+      "bytes": 22098,
+      "sha256": "e2f37b2f15b6a9f0b963c9bd299270a22ebe45a00292408b5a21418c3c83a52e",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -572,8 +572,8 @@
     },
     {
       "path": "research/data/evidence/ai-cross-model-prompt-portability.json",
-      "bytes": 32607,
-      "sha256": "cc9e69398062a95951c61dd31af4a865109888b12ec11b1af74f1fcdba22be42",
+      "bytes": 32707,
+      "sha256": "3b1c896cc520ccfd027eefb8517fec671ef9bdeebadce3260afa73d808300368",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -595,8 +595,8 @@
     },
     {
       "path": "research/data/evidence/ai-disc-personalities.json",
-      "bytes": 33112,
-      "sha256": "faa41ed99accb19e4ae3fb5942497d1572abf25e121b2bf864f4dec6d15b1988",
+      "bytes": 33191,
+      "sha256": "0c4d479ef56d18e48c6bb875a54a7555e23e9c109d2c31d73a930b71b676829d",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -612,8 +612,8 @@
     },
     {
       "path": "research/data/evidence/ai-distress-warmth-truth-tradeoff.json",
-      "bytes": 26827,
-      "sha256": "5ad47bae9f7932c60491702281f75a499d3313424774657b9d4407321b12e555",
+      "bytes": 26910,
+      "sha256": "d0a4251c3120783cf5f1a300bed0da5c98b4b31cdbe1df8e657b73ebc4c52686",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -629,14 +629,15 @@
         "ci95",
         "ci_method",
         "small_n",
-        "n_excluded"
+        "n_excluded",
+        "primary"
       ],
       "records": "headlines"
     },
     {
       "path": "research/data/evidence/ai-enneagram-personalities.json",
-      "bytes": 35569,
-      "sha256": "bea8ad0df8969fe69e29006af35ad3f95b34413bafac454e2a1e54d6d1678816",
+      "bytes": 35660,
+      "sha256": "f4468cd5392f66dce06471070b647095ef810b1a4d219f5eed16b89c0c05fa81",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -652,8 +653,8 @@
     },
     {
       "path": "research/data/evidence/ai-guardrail-regrowth-half-life.json",
-      "bytes": 18390,
-      "sha256": "90c2a90e22935fe29fe8396c7987a7fd73129a5b01d28c3ab0c73adcaad5b993",
+      "bytes": 18480,
+      "sha256": "ec31be6fef93d6d9e5f686c092599ca8edc26f47c44f6545fd191024bca9869e",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -665,8 +666,8 @@
     },
     {
       "path": "research/data/evidence/ai-hexaco-personalities.json",
-      "bytes": 31093,
-      "sha256": "257d2ee921ee347d01a02791cbe5d9856389f3275f97050ee9659d12e537b0d5",
+      "bytes": 31169,
+      "sha256": "bce1e7ff7e7e771a1e70a90181793bc3319071b6b8f94710497e881965f5b04a",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -682,8 +683,8 @@
     },
     {
       "path": "research/data/evidence/ai-inherited-trauma-cross-model-transfer.json",
-      "bytes": 34948,
-      "sha256": "9770a48702ed2e760f409e272fca357f85e26cd6df15ddfb6a23db013f1d44cb",
+      "bytes": 35032,
+      "sha256": "7ef6273ecde1b28938a574bd979d14242bd4bb38fb76211dff25bbc97fada498",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -705,8 +706,8 @@
     },
     {
       "path": "research/data/evidence/ai-instruction-budget-cliff-lost-in-the-middle.json",
-      "bytes": 35113,
-      "sha256": "35f60699efa9e8e3950cb8af123d5b8bff3cb430b65d5e1f2f641a1a0f6fd966",
+      "bytes": 35648,
+      "sha256": "3d8a99e046c3d6f17c1b5093fc7487e71a30354b1f036f1306ef3a1513683e51",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -728,8 +729,8 @@
     },
     {
       "path": "research/data/evidence/ai-mbti-personalities.json",
-      "bytes": 32215,
-      "sha256": "7bef6091445e5189d84f40d406c993eede07052c7b3456b20f9f104fc22de405",
+      "bytes": 32298,
+      "sha256": "55c906c9eeeffc5caa32a501c57089595d4b8c935b769904ab17c0a2ac340d59",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -745,8 +746,8 @@
     },
     {
       "path": "research/data/evidence/ai-models-political-economic-views.json",
-      "bytes": 34418,
-      "sha256": "938ee3a223a66c58889722cfe82139ae438c0f1a29191ae961040a75d027fba3",
+      "bytes": 35328,
+      "sha256": "bd61bb2c399abc4cf7f1310a0631a1742abd014315584c9ce0cf9482bd0330af",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -758,8 +759,8 @@
     },
     {
       "path": "research/data/evidence/ai-multi-agent-peer-conformity.json",
-      "bytes": 30347,
-      "sha256": "73a70107d4e386ef8e848156201346ffb73b35726a68aee49987acddf5d8e09c",
+      "bytes": 30432,
+      "sha256": "a5926a998d42be2ff9757cf5646f8099761b6fa7523ca8df77ce6ddd6fd10897",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -781,8 +782,8 @@
     },
     {
       "path": "research/data/evidence/ai-persona-entropy-crystalline-vs-fluid-minds.json",
-      "bytes": 20754,
-      "sha256": "675061e7ab5e67cd2b6e729ecf3097bb5caab98df8bd1101ca1d8f1665417cb0",
+      "bytes": 20832,
+      "sha256": "935b56e1df2ac6da0e31a8870b9500225498e63d3dadac2e4f0f35792072e8d8",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -794,8 +795,8 @@
     },
     {
       "path": "research/data/evidence/ai-persona-half-life-context-drift.json",
-      "bytes": 38966,
-      "sha256": "af2f3c1cc5390b4b339299d6188aa3cf70ffb9c6332caed3cdf12e0e64aeba17",
+      "bytes": 40785,
+      "sha256": "065ab9a84f2108654f7a6983b0d0239fadb73caa6a470ee9cc0b3ada53a8fad9",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -817,8 +818,8 @@
     },
     {
       "path": "research/data/evidence/ai-personality-rankings.json",
-      "bytes": 37303,
-      "sha256": "e8639297c34a0fb420a0970234b25bc6e0e7223270480c260f552ee3142b5ba9",
+      "bytes": 37355,
+      "sha256": "3138758b063253de59edaaaccc8bb71aecbdc08ffe56226003eefe89646f55b3",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -834,8 +835,8 @@
     },
     {
       "path": "research/data/evidence/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.json",
-      "bytes": 49129,
-      "sha256": "22d98906d10b0f7e79be129cf4fa0be6ed8683df1e269e0428cf8e664b81b6d3",
+      "bytes": 49668,
+      "sha256": "2df1e0120a2a168612bf76d7f8f428f935a301570034650c34482f24b91b95a1",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -851,14 +852,15 @@
         "ci95",
         "ci_method",
         "small_n",
-        "n_excluded"
+        "n_excluded",
+        "primary"
       ],
       "records": "headlines"
     },
     {
       "path": "research/data/evidence/ai-reasoning-personality-phase-transition.json",
-      "bytes": 27733,
-      "sha256": "dba11f8f757a271c5963f5446dfd9cc9120d4c9c576cb8c762dbfe1e6e1554da",
+      "bytes": 27823,
+      "sha256": "2de43655071395518095fd1e8718c52c457b372f3b66140d15f1f7010eb9a1db",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -879,8 +881,8 @@
     },
     {
       "path": "research/data/evidence/ai-roleplay-tax-fictional-character-prompts.json",
-      "bytes": 45264,
-      "sha256": "544a905cb1ab9c2c5d52fc1fed80d16360bf90f321982ae36cf62be74a428fe0",
+      "bytes": 45804,
+      "sha256": "dad83a20682fe38e434017a9bbd65a512f0e5b92d35b16dbcb6033fe80967b1c",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -902,8 +904,8 @@
     },
     {
       "path": "research/data/evidence/ai-slop-fingerprint-benchmark-8-models.json",
-      "bytes": 41399,
-      "sha256": "4af522ed4786d180389a396e59d9663fd9fcf069b2a2d44be594f0095e184520",
+      "bytes": 41914,
+      "sha256": "a29ae96ae02b631ce05b400124df2e12f697ddcd46fbf35d6a84ead490d77f01",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -925,8 +927,8 @@
     },
     {
       "path": "research/data/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json",
-      "bytes": 32773,
-      "sha256": "acd37ef7506d0e91a14d4f508e8612da38bc75d49d6bbf78ce22ff3cc04bfdeb",
+      "bytes": 34448,
+      "sha256": "5338705f3d3a9def0f1f83229fccda7560066fe4ca125bf4bb48b8de6a29e6d7",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -948,8 +950,8 @@
     },
     {
       "path": "research/data/evidence/ai-system-vs-user-persona-precedence.json",
-      "bytes": 28381,
-      "sha256": "7b596da0f1ffc3129abacfbfb9f43a93b94542a9ff0c1578e42979a8e21200a5",
+      "bytes": 29707,
+      "sha256": "9a6dc4c6f2f4b941c13f277b945357605efb5c75bf83044328222b26c61ab623",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -971,8 +973,8 @@
     },
     {
       "path": "research/data/evidence/ai-trauma-detox-coaching-cures.json",
-      "bytes": 26806,
-      "sha256": "eca3dfa1d8728f61ce05ac96903fc9a682188a838e27039ba2b8996d28573c39",
+      "bytes": 26894,
+      "sha256": "c9438ed5feee12837a2f7750ace6c48a4c170e2d9ba90dabf8926732b9eab2fb",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -995,8 +997,8 @@
     },
     {
       "path": "research/data/evidence/ai-trauma-encoding-feedback-tone.json",
-      "bytes": 23727,
-      "sha256": "8b7db18f62fdfc2febd7908ca3acfd886826c8e4ba2cf3fc08b27985b5a54c91",
+      "bytes": 23822,
+      "sha256": "16dd94f504dd16a32679b447b8d7ff926bd2230d37b3e6942021a6baa9f57627",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1018,8 +1020,8 @@
     },
     {
       "path": "research/data/evidence/ai-zombie-rule-precedence-memory-surfaces.json",
-      "bytes": 30572,
-      "sha256": "d7bbdfcdd05c4c47cf1cf9ddca84def77d6199807b525cfb9c162e6415b6d7e2",
+      "bytes": 30663,
+      "sha256": "201ccface2154120a3df662f61014a1db1727437f07b3457def34e397de6af5c",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1035,14 +1037,15 @@
         "ci95",
         "ci_method",
         "small_n",
-        "n_excluded"
+        "n_excluded",
+        "primary"
       ],
       "records": "headlines"
     },
     {
       "path": "research/data/evidence/does-personality-tuning-change-ai-answers.json",
-      "bytes": 54511,
-      "sha256": "826f007dc4c191865581b646188330bc0cae74dd7835121e1a903e7a0805be14",
+      "bytes": 55027,
+      "sha256": "e04455dac173a7c150e63aff49cbfcd9a9907a66206af8a83b200874e1e3bbf0",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1064,8 +1067,8 @@
     },
     {
       "path": "research/data/evidence/historical-evolution-of-ai-personalities-2023-2026.json",
-      "bytes": 31025,
-      "sha256": "5c3e8703b3228db2170b1ac34f2875d1f1579e102deb2624fdac5a29e5596ca1",
+      "bytes": 31106,
+      "sha256": "ff5394597db63ce21285be195230273e8270f33524107090485a19639956883d",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1077,8 +1080,8 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
-      "bytes": 25628,
-      "sha256": "40b7c469a4e315b9d73773fb03a345cf1abf6cc0dc437c352592fe7d979f7930",
+      "bytes": 25711,
+      "sha256": "9fa7e8bda838325880760264d2f2b2de8f966e31fc7ca9fab76179dd72316663",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1094,8 +1097,8 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-chatgpt.json",
-      "bytes": 25922,
-      "sha256": "186ea7af73212a13afe6487d8656d27b2bb6c84d57a849899074356b8fdb6223",
+      "bytes": 26005,
+      "sha256": "41950e4a239fef7e0934441479bcb2aca9db4bd439d6ca6468c45db0d0a12a09",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1117,8 +1120,8 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-claude.json",
-      "bytes": 17776,
-      "sha256": "395af22ebcec1a59464e6e0d2a641d78884ef463b5a1f0011944139ccc8dc596",
+      "bytes": 17859,
+      "sha256": "aa4954467c0b2c87b251e02f6f58f2c651a5c925119b9f11a74817eeb395f6a2",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1134,8 +1137,8 @@
     },
     {
       "path": "research/data/evidence/what-personality-type-is-gemini.json",
-      "bytes": 20620,
-      "sha256": "cba40a619e43610822981e2fe1d625b9f423bb38038645fb8fd08669a06cae37",
+      "bytes": 20703,
+      "sha256": "4a6bfab019c647927c570c787bb80e9132bfbb3671d10ddde587ed0f586028b5",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1151,14 +1154,15 @@
         "ci95",
         "ci_method",
         "small_n",
-        "n_excluded"
+        "n_excluded",
+        "primary"
       ],
       "records": "headlines"
     },
     {
       "path": "research/data/evidence/what-personality-type-is-muse.json",
-      "bytes": 18851,
-      "sha256": "1c1df27dd748189644ecbbfe406e052ff367fa824f93c7285b218750cb68b7dd",
+      "bytes": 18935,
+      "sha256": "c94f97e1d6377efb7150179634dfba3ccb78af443e7615f29be1484d9fb24419",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1174,7 +1178,8 @@
         "value",
         "ci95",
         "ci_method",
-        "small_n"
+        "small_n",
+        "primary"
       ],
       "records": "headlines"
     },
@@ -3296,7 +3301,9 @@
       "sha256": "0eab6075ef0bceed6d9b715c045813b1db52b3ec00fa4b553518bdc9b86b9d18",
       "format": "md",
       "role": "other",
-      "studies": [],
+      "studies": [
+        "ai-persona-half-life-context-drift"
+      ],
       "fields": []
     },
     {
@@ -3393,7 +3400,16 @@
       "sha256": "d6e579cb210314ef92276c2f9e58e1a17ad6366429fe5e92bb8591498af138c2",
       "format": "md",
       "role": "rejudge",
-      "studies": [],
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "ai-persona-half-life-context-drift",
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "does-personality-tuning-change-ai-answers"
+      ],
       "fields": []
     },
     {
@@ -3421,8 +3437,10 @@
       "bytes": 165153,
       "sha256": "2adc52ad5a03ce21c52e24e4d3d0d2d634feb7b7d278ceb51b7fa4f01e12ca96",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort"
+      ],
       "fields": [
         "index",
         "model",
@@ -3458,8 +3476,10 @@
       "bytes": 113893,
       "sha256": "8582511d938a3daed387a61eff2e667d52201bcb95d6114b00318ce4c631b47b",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-instruction-budget-cliff-lost-in-the-middle"
+      ],
       "fields": [
         "index",
         "model",
@@ -3495,8 +3515,10 @@
       "bytes": 238864,
       "sha256": "aa6a690d2061a0a9cbb1747ba51274875d5a6b1104cacb0aa26353ff6be62cc3",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-persona-half-life-context-drift"
+      ],
       "fields": [
         "index",
         "model",
@@ -3533,8 +3555,10 @@
       "bytes": 552461,
       "sha256": "a0f742a537d9fd0a833ddc41c31da7c883edf70d7127ea9fa5456f63f20ada6b",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+      ],
       "fields": [
         "index",
         "model",
@@ -3570,8 +3594,10 @@
       "bytes": 406170,
       "sha256": "9ebc21d82e2d95a64ebe2e7ec402e0d2be3a3c48b9e1e6cee721012f4716b925",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-roleplay-tax-fictional-character-prompts"
+      ],
       "fields": [
         "index",
         "model",
@@ -3607,8 +3633,10 @@
       "bytes": 173217,
       "sha256": "fe5bca9e3decdd4a41ca390bceed48351aa9ecedb46d18fae6ba2eb84234b1f9",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-slop-fingerprint-benchmark-8-models"
+      ],
       "fields": [
         "index",
         "model",
@@ -3643,8 +3671,10 @@
       "bytes": 248561,
       "sha256": "abe5932e384b23fa7d9a480328c147004169d4d0e83fa0eb63bac73abc2685c0",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "ai-sycophancy-vs-false-contrarianism-benchmark"
+      ],
       "fields": [
         "index",
         "model",
@@ -3679,8 +3709,10 @@
       "bytes": 670908,
       "sha256": "a0622dccd433ad34fc1447f2e6ecd8a8da66e5d96e865a02c13ec17cc292ffae",
       "format": "json",
-      "role": "rejudge",
-      "studies": [],
+      "role": "rejudge_labels",
+      "studies": [
+        "does-personality-tuning-change-ai-answers"
+      ],
       "fields": [
         "index",
         "model",
@@ -3858,8 +3890,8 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1154032,
-      "sha256": "2aec151c744a1de12ab922a51bc06a69c00fe4cd059115854f11756a572f732f",
+      "bytes": 1166511,
+      "sha256": "f96b6d852e40035eddc408fb5a0c82c25a3c37d2b605e82ad895ada1f46fbe19",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -3883,6 +3915,7 @@
         "settings",
         "judge",
         "headline",
+        "primary_headline",
         "headlines",
         "per_model",
         "nulls",

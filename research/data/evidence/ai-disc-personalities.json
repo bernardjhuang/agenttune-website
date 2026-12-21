@@ -175,7 +175,8 @@
       }
     ],
     "rejudge": null,
-    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -195,7 +196,8 @@
         0.9778
       ],
       "ci_method": "wilson",
-      "small_n": false
+      "small_n": false,
+      "primary": true
     },
     {
       "id": "s-top",
@@ -1012,6 +1014,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-disc-personalities.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "s-or-c",
   "cite": {
     "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
     "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",

@@ -149,7 +149,8 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": null,
-    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -169,7 +170,8 @@
         49.76
       ],
       "ci_method": "bootstrap",
-      "small_n": false
+      "small_n": false,
+      "primary": true
     },
     {
       "id": "a-cohere",
@@ -1019,6 +1021,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-big-five-personalities.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "a-muse-wonder",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Big Five scores for 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-big-five-personalities",
     "bibtex": "@techreport{huang2026_ai_big_five_personalities,\n  author = {Huang, Bernard},\n  title = {{Big Five scores for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-big-five-personalities}\n}",

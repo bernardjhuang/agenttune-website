@@ -75,7 +75,8 @@
       }
     ],
     "rejudge": null,
-    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -106,7 +107,8 @@
       ],
       "ci_method": "wilson",
       "small_n": true,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "a-gemma",
@@ -535,7 +537,8 @@
   "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
   "markdown_url": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
   "published": "2026-09-25",
-  "updated": "2026-11-26",
+  "updated": "2026-12-21",
+  "primary_headline": "clear-type",
   "cite": {
     "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
     "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",

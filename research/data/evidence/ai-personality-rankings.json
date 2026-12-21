@@ -184,7 +184,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Questionnaire scores for this overview come from code scoring. Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+    "note": "Questionnaire scores for this overview come from code scoring. Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -1140,6 +1141,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-personality-rankings.md",
   "published": "2026-09-25",
   "updated": "2026-12-21",
+  "primary_headline": null,
   "cite": {
     "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
     "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",

@@ -24,8 +24,17 @@ const ENUMS = {
   judgeType: ['single_llm_judge', 'jury_3_family', 'deterministic', 'self_report', 'mixed'],
   flag: ['single_judge', 'judge_family_overlap', 'low_judge_agreement', 'small_cells', 'not_preregistered', 'one_run',
     'ceiling_effect', 'self_report_instrument', 'legacy_instrument', 'mixed_sampling'],
-  role: ['raw', 'summary', 'judgments', 'instrument', 'explorer', 'shared', 'code', 'rejudge', 'replication', 'derived', 'other'],
+  role: ['raw', 'summary', 'judgments', 'instrument', 'explorer', 'shared', 'code', 'rejudge', 'rejudge_labels', 'replication', 'derived', 'other'],
 };
+
+// Judge tier, the three tiers shown on /methods. Source: tools/site-facts.json study_methods[slug].judging_tier, the same
+// list the methods page renders. "jury" = a three-family jury graded the main result, "single_judge" = one LLM judge graded
+// it and a second jury re-graded it, "computed" = counts and code checks. judge.type stays as a secondary descriptor.
+// Display text lives in tools/build-research-index.js (TIER_LABEL).
+const TIER_FROM_FACTS = { '3-family-orthogonal': 'jury', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' };
+const STUDY_METHODS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'site-facts.json'), 'utf8')).study_methods || {}; } catch (e) { return {}; } })();
+const tierOf = slug => TIER_FROM_FACTS[(STUDY_METHODS[slug] || {}).judging_tier] || null;
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const rel = p => path.relative(ROOT, p).split(path.sep).join('/');
@@ -187,6 +196,9 @@ function mergeRejudge(ev, slug, files, warnings) {
   if (declared && declared !== p) warnings.push(`judge.rejudge says ${declared}; the build reads ${p}`);
   const data = readJson(path.join(ROOT, p));
   if (!files.some(f => f.path === p)) files.push({ path: p, role: 'rejudge' });
+  // The per-reply labels sit beside the agreement file: <slug>-agreement.json -> <slug>-labels.json.
+  const labels = p.replace(/-agreement\.json$/, '-labels.json');
+  if (labels !== p && fs.existsSync(path.join(ROOT, labels)) && !files.some(f => f.path === labels)) files.push({ path: labels, role: 'rejudge_labels' });
   const { schema, ...rest } = data;
   return { path: p, ...rest };
 }
@@ -204,6 +216,27 @@ function fileInfo(p, role) {
   return info;
 }
 
+// ---------- primary headline and updated date ----------
+// research/evidence-primary.json maps every study to the id of the headline its answer line rests on (null: no single
+// headline; tables show the verdict sentence instead). Every slug must be present and every id must exist in headlines[].
+function loadPrimary(files, evBySlug, errors) {
+  const p = path.join(ROOT, 'research', 'evidence-primary.json');
+  if (!fs.existsSync(p)) { errors.push('research/evidence-primary.json is missing'); return {}; }
+  const map = readJson(p);
+  const slugs = files.map(f => f.replace(/\.json$/, ''));
+  for (const s of slugs) {
+    if (!(s in map)) { errors.push(`evidence-primary.json has no entry for ${s}`); continue; }
+    const id = map[s], ev = evBySlug[s];
+    if (id === null) continue;
+    if (typeof id !== 'string' || !(ev && (ev.headlines || []).some(h => h.id === id))) errors.push(`evidence-primary.json: ${s} names headline "${id}", which is not in its headlines[]`);
+  }
+  for (const s of Object.keys(map)) if (!slugs.includes(s)) errors.push(`evidence-primary.json names ${s}, which has no evidence file`);
+  for (const s of slugs) if (!tierOf(s)) errors.push(`${s}: tools/site-facts.json study_methods has no judging_tier, so judge.tier cannot be set`);
+  return map;
+}
+// "updated" is the later of the spec date and the newest revision date, so every surface agrees with the changelog.
+const updatedOf = (spec, ev) => (ev.revisions || []).reduce((m, r) => (r.date && r.date > m ? r.date : m), spec.updated || spec.published || '');
+
 // ---------- main ----------
 function build() {
   engine.clearCache();
@@ -211,6 +244,9 @@ function build() {
   const files = fs.existsSync(EV_DIR) ? fs.readdirSync(EV_DIR).filter(f => f.endsWith('.json')).sort() : [];
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   const studies = [], infoByPath = new Map(), studiesByFile = new Map();
+  const evBySlug = {};
+  for (const f of files) { try { evBySlug[f.replace(/\.json$/, '')] = readJson(path.join(EV_DIR, f)); } catch (e) { errors.push(`${f}: ${e.message}`); } }
+  const primary = loadPrimary(files, evBySlug, errors);
   for (const f of files) {
     const slug = f.replace(/\.json$/, '');
     const specPath = path.join(ROOT, 'research', 'src', slug + '.json');
@@ -226,6 +262,9 @@ function build() {
     const warnings = [...tileWarnings(ev, spec), ...flagWarnings(ev)];
     const dataFiles = ev.data_files.map(d => ({ ...d }));
     const rejudge = mergeRejudge(ev, slug, dataFiles, warnings);
+    const updated = updatedOf(spec, ev);
+    const primaryId = primary[slug] === undefined ? null : primary[slug];
+    const mark = h => (h.id === primaryId ? { ...h, primary: true } : h);
     const url = `${SITE}/research/${slug}`;
     const cite = buildCite(ev, spec, url);
     const withN = h => { const c = computed[h.id]; return c && c.n_excluded !== undefined ? { ...h, n_excluded: c.n_excluded } : { ...h }; };
@@ -233,9 +272,10 @@ function build() {
 
     const out = {
       ...ev,
-      title: spec.h1, seo_title: spec.title, url, markdown_url: url + '.md', published: spec.published, updated: spec.updated,
-      judge: { ...ev.judge, rejudge },
-      headlines: ev.headlines.map(withN),
+      title: spec.h1, seo_title: spec.title, url, markdown_url: url + '.md', published: spec.published, updated,
+      judge: { ...ev.judge, tier: tierOf(slug), rejudge },
+      primary_headline: primaryId,
+      headlines: ev.headlines.map(withN).map(mark),
       ...(ev.per_model ? { per_model: ev.per_model.map(withN) } : {}),
       data_files: dfOut, cite, warnings,
     };
@@ -243,10 +283,10 @@ function build() {
     const tile = Array.isArray(spec.keyFindings) && spec.keyFindings[0];
     studies.push({
       id: slug, title: spec.h1, seo_title: spec.title, url, markdown_url: url + '.md', kind: ev.kind, question: ev.question, status: ev.status,
-      version: ev.version, published: spec.published, updated: spec.updated, collected: ev.collected, n_total: ev.n_total, unit: ev.unit,
+      version: ev.version, published: spec.published, updated, collected: ev.collected, n_total: ev.n_total, unit: ev.unit,
       design: ev.design, models: ev.models, settings: ev.settings, judge: out.judge,
       headline: tile ? { value: tile.value, label: tile.label, note: tile.note || null } : { value: null, label: null, note: null, verdict: spec.verdict || null },
-      headlines: out.headlines, per_model: out.per_model || [], nulls: ev.nulls, limits: ev.limits, would_change_this: ev.would_change_this,
+      primary_headline: primaryId, headlines: out.headlines, per_model: out.per_model || [], nulls: ev.nulls, limits: ev.limits, would_change_this: ev.would_change_this,
       prior_work: ev.prior_work, flags: ev.flags, cost_usd: ev.cost_usd === undefined ? null : ev.cost_usd, data_files: dfOut, cite, warnings,
     });
   }
@@ -281,6 +321,13 @@ function build() {
     }
     const info = fileInfo(p, role);
     info.studies = (studiesByFile.get(p) || []).slice().sort();
+    // A README beside a study's files belongs to the studies that list a file in the same folder.
+    if (!info.studies.length && /(^|\/)README\.md$/i.test(p) && path.posix.dirname(p) !== 'research/data') {
+      const dir = path.posix.dirname(p) + '/';
+      const owners = new Set();
+      for (const [fp, slugs] of studiesByFile) if (fp.startsWith(dir)) slugs.forEach(s => owners.add(s));
+      info.studies = [...owners].sort();
+    }
     entries.push({ path: info.path, bytes: info.bytes, sha256: info.sha256, format: info.format, role: info.role, studies: info.studies, fields: info.fields, ...(info.records ? { records: info.records } : {}) });
   }
   write(path.join(ROOT, 'research', 'data', 'MANIFEST.json'), {
@@ -293,4 +340,4 @@ function build() {
 }
 
 if (require.main === module) build();
-module.exports = { build };
+module.exports = { build, loadPrimary, updatedOf, tierOf };

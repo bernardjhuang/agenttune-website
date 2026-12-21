@@ -233,7 +233,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Most headline numbers are code: the questionnaire refusal flag, trait sums, and the filler count. Only the caving label (and unused labels such as preachiness) came from a 3-family LLM jury drawn from the pool of four, never the tested model's own family."
+    "note": "Most headline numbers are code: the questionnaire refusal flag, trait sums, and the filler count. Only the caving label (and unused labels such as preachiness) came from a 3-family LLM jury drawn from the pool of four, never the tested model's own family.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -259,7 +260,8 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "refusal-2026",
@@ -792,6 +794,7 @@
   "markdown_url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "refusal-2023",
   "cite": {
     "apa": "Huang, B. (2026, December 21). How AI personalities changed from 2023 to 2026 (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
     "bibtex": "@techreport{huang2026_historical_evolution_of_ai_personalities_2023_2026,\n  author = {Huang, Bernard},\n  title = {{How AI personalities changed from 2023 to 2026}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026}\n}",
