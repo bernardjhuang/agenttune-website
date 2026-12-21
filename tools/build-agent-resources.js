@@ -308,8 +308,8 @@ const extraResearchLines=resources.filter(r=>r.kind==='research'&&!highlightedUr
 const researchHighlightsText=researchHighlights.map(([u,desc])=>{const idx=desc.indexOf(':');return idx===-1?`- [${desc}](${u}) ([Markdown](${u}.md))`:`- [${desc.slice(0,idx).trim()}](${u}) ([Markdown](${u}.md)): ${desc.slice(idx+1).trim()}`;}).join('\n');
 
 const atlasLinks=[
-  ['AI Personality Rankings Across 25 Model Families','https://agent-tune.com/research/ai-personality-rankings','Overview across 93 checkpoints and 6 surveys with 95% CIs.'],
-  ['AI MBTI Personalities Across 25 Model Families','https://agent-tune.com/research/ai-mbti-personalities','OEJTS typology and unresolved axis ties across 93 checkpoints.'],
+  ['AI Personality Rankings Across 25 Model Families','https://agent-tune.com/research/ai-personality-rankings','Overview of 25 families (87 ranked checkpoints) on 6 questionnaires, with 95% intervals.'],
+  ['AI MBTI Personalities Across 25 Model Families','https://agent-tune.com/research/ai-mbti-personalities','OEJTS types and unresolved axis ties across 87 ranked checkpoints.'],
   ['AI Big Five Personalities Across 25 Model Families','https://agent-tune.com/research/ai-big-five-personalities','IPIP-50 Big Five trait scores across 25 families.'],
   ['AI Enneagram Personalities Across 25 Model Families','https://agent-tune.com/research/ai-enneagram-personalities','OEPS Types 1/2/5/8 rankings and tie rates across 25 families.'],
   ['AI DISC Personalities Across 25 Model Families','https://agent-tune.com/research/ai-disc-personalities','ODAT dominance and SC/CS clustering across 25 families.'],
@@ -317,8 +317,8 @@ const atlasLinks=[
   ['AI HEXACO Personalities & Honesty-Humility','https://agent-tune.com/research/ai-hexaco-personalities','24-item IPIP-HEXACO profiles across 25 model families.'],
   ['What Personality Type Is ChatGPT?','https://agent-tune.com/research/what-personality-type-is-chatgpt','GPT Astra, Sol, Luna and Terra profiles.'],
   ['What Personality Type Is Claude?','https://agent-tune.com/research/what-personality-type-is-claude','Claude Opus, Fable, Sonnet, and Haiku across 6 surveys.'],
-  ['What Personality Type Is Gemini?','https://agent-tune.com/research/what-personality-type-is-gemini','Gemini Pro, Neon, Flash, and Hydrogen baselines.'],
-  ['What Personality Type Is Meta Muse?','https://agent-tune.com/research/what-personality-type-is-muse','Muse Spark and Wonder profiles.'],
+  ['What Personality Type Is Gemini?','https://agent-tune.com/research/what-personality-type-is-gemini','Gemini Pro & Neon, Gemini Flash & Hydrogen and Gemma 4 (3 Google families).'],
+  ['What Personality Type Is Meta Muse?','https://agent-tune.com/research/what-personality-type-is-muse','Muse Wonder, Muse Spark and Llama 4 Maverick (3 Meta families).'],
   ['What Personality Type Are Open-Source AI Models?','https://agent-tune.com/research/what-personality-type-are-open-source-models','12 open-weight families, from DeepSeek to Kimi.']
 ].map(([title,url,desc])=>`- [${title}](${url}) ([.md](${url}.md)): ${desc}`).join('\n');
 
