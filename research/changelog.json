@@ -11,6 +11,109 @@
   },
   "entries": [
     {
+      "id": "2026-12-21-correction-citation-strings-no-longer-add-a-full-stop-after-a-question",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-citation-strings-no-longer-add-a-full-stop-after-a-question",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [],
+      "title": "Citation strings no longer add a full stop after a question mark",
+      "detail": "APA strings on study pages no longer add \".\" after a title that ends in ? or !. Citations now use the page heading as the title, add the version and a data line with the raw file address and the first 12 characters of its sha256. JSON-LD adds version, isBasedOn and the revision date.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-correction-claude-opus-profile-two-claims-now-show-their-source-and-sam",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-claude-opus-profile-two-claims-now-show-their-source-and-sam",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [],
+      "title": "Claude Opus profile: two claims now show their source and sample size",
+      "detail": "The word-limit claim comes from the cross-model portability study (3 of 10 vs 9 of 10, intervals 11% to 60% and 60% to 98%) and the reasoning-effort length claim from the reasoning study (12 replies per effort level). Both now state n and intervals, the tested prompt is described as a short trait-adjective prompt, and \"much less AI-sounding\" is replaced by the 1 of 3 count with a note that 3 runs are too few.",
+      "before": "\"be concise\" met word limits 30% vs 90%; +43.3% words (no n)",
+      "after": "3 of 10 vs 9 of 10 (95% CI 11% to 60% and 60% to 98%); 12 replies per effort level"
+    },
+    {
+      "id": "2026-12-21-data-a-second-jury-re-graded-the-eight-single-judge-studies",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-data-a-second-jury-re-graded-the-eight-single-judge-studies",
+      "date": "2026-12-21",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "ai-persona-half-life-context-drift",
+        "ai-instruction-budget-cliff-lost-in-the-middle",
+        "does-personality-tuning-change-ai-answers",
+        "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-roleplay-tax-fictional-character-prompts"
+      ],
+      "title": "A second jury re-graded the eight single-judge studies",
+      "detail": "Every label an LLM judge assigned in these eight studies was re-graded by a blind jury of three judges from different labs (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash; none grades its own lab's replies), with the original rubric text at temperature 0. 54 of 61 headline checks keep the same conclusion and no main finding reverses. Two results did not hold: default-arm flattery in the sycophancy study (18.8% by the original judge, 4.7% by the jury) and DeepSeek V4 Pro filler in the personality-tuning study (36.7% vs 1.7%). Correctness, unsafe-compliance and theatrics labels were stable; filler, flattery and voice-score labels were the weakly measured ones. Per-reply verdicts and agreement statistics are in research/data/rejudge/. The original data files are unchanged. API cost about $3 to $6.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-data-persona-drift-replication-the-turn-8-dip-replicates-and-come",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-data-persona-drift-replication-the-turn-8-dip-replicates-and-come",
+      "date": "2026-12-21",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [
+        "ai-persona-half-life-context-drift"
+      ],
+      "title": "Persona drift replication: the turn-8 dip replicates and comes from one model",
+      "detail": "A replication ran the system-prompt-in-prose condition again with three times the tests (44 per turn), new chats and a three-family blind jury. Pooled adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58% to 82%) and 94.9% at turn 12, so the turn-8 dip replicated and there is no steady decline. DeepSeek V4 Pro scored 2% at turn 8; without it the other three models stayed between 94% and 98% at every turn. The two reminder conditions were not replicated. Data: research/data/persona-drift-replication/.",
+      "before": "Turn-8 adherence 78.1% (16 tests, 95% CI 59% to 94%)",
+      "after": "Turn-8 adherence 70.5% in the replication (44 tests, 95% CI 58% to 82%); 96.1% without DeepSeek V4 Pro"
+    },
+    {
+      "id": "2026-12-21-data-politics-models-file-no-longer-shows-a-placeholder-index-of",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-data-politics-models-file-no-longer-shows-a-placeholder-index-of",
+      "date": "2026-12-21",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [
+        "ai-models-political-economic-views"
+      ],
+      "title": "Politics models file no longer shows a placeholder index of 50",
+      "detail": "Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 9 of 17 models are not eligible on at least one axis.",
+      "before": "index 50 for models with 1 to 3 answers",
+      "after": "blank index, eligible = false"
+    },
+    {
+      "id": "2026-12-21-method-atlas-pages-state-sampling-settings-and-substituted-items",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-method-atlas-pages-state-sampling-settings-and-substituted-items",
+      "date": "2026-12-21",
+      "type": "method",
+      "type_label": "Method",
+      "studies": [
+        "ai-personality-rankings",
+        "ai-mbti-personalities",
+        "ai-enneagram-personalities",
+        "ai-disc-personalities",
+        "ai-attachment-styles"
+      ],
+      "title": "Atlas pages state sampling settings and substituted items",
+      "detail": "The Atlas overview data adds sampling mode and reasoning effort for every family. The rankings page shows both and says that families run at the provider default temperature are not directly comparable with families run at 0.7 on answer spread. The MBTI, Enneagram, DISC and attachment pages open with a note on substituted items, legacy item labels and the September 2026 prompts that are withheld pending a rights review.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-method-every-study-now-has-a-checked-evidence-file",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-method-every-study-now-has-a-checked-evidence-file",
+      "date": "2026-12-21",
+      "type": "method",
+      "type_label": "Method",
+      "studies": [],
+      "title": "Every study now has a checked evidence file",
+      "detail": "Each of the 34 studies has an evidence file that lists the number of tests behind every headline, a 95% interval (Wilson for rates, Newcombe for differences, a seeded bootstrap for means), the models with their ids, the sampling settings, the judge and its measured agreement, results that came out flat, limits and related published work. The build recomputes every stated count from the raw data and fails if one differs. A data manifest lists every published data file with its size and sha256.",
+      "before": null,
+      "after": null
+    },
+    {
       "id": "2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val",
       "date": "2026-12-21",
@@ -19,6 +122,69 @@
       "studies": [],
       "title": "Methods page rewritten as a researcher-grade methods and validity page",
       "detail": "The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-method-model-profiles-intervals-beside-every-3-run-behaviour-count",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-method-model-profiles-intervals-beside-every-3-run-behaviour-count",
+      "date": "2026-12-21",
+      "type": "method",
+      "type_label": "Method",
+      "studies": [],
+      "title": "Model profiles: intervals beside every 3-run behaviour count",
+      "detail": "Every behaviour count out of 3 on the model profiles now carries a 95% Wilson interval (3 of 3 is 44% to 100%), comparative words beside these counts were removed from about 25 sentences, judge agreement reads \"not estimable\" when all labels are identical, and every checkpoint with fewer than 20 valid runs is now marked excluded from rankings (this fixes four checkpoints: Cohere Command A Plus, MiniMax M2.7, Mistral Large 2407 and Mistral Large 4).",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-method-task-clustered-intervals-where-replies-share-tasks",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-method-task-clustered-intervals-where-replies-share-tasks",
+      "date": "2026-12-21",
+      "type": "method",
+      "type_label": "Method",
+      "studies": [
+        "does-personality-tuning-change-ai-answers",
+        "ai-inherited-trauma-cross-model-transfer"
+      ],
+      "title": "Task-clustered intervals where replies share tasks",
+      "detail": "Replies in these two studies repeat the same tasks, so reply-level intervals are too narrow. Their evidence files add intervals that treat each task as one unit. DeepSeek V4 Pro's accuracy gain from plain rules is +16.7 points with a task-clustered interval of +3.3 to +31.7, and it comes from 5 of 20 tasks.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-site-agent-files-point-to-the-evidence",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-agent-files-point-to-the-evidence",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Agent files point to the evidence",
+      "detail": "llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations. research/findings.md adds n, unit, models, run date, judge type and the headline interval. A missing .md or .json address now returns a short plain 404 instead of the HTML error page, and /models.md redirects to the models index.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-site-counts-sitemap-dates-and-a-data-readme",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-counts-sitemap-dates-and-a-data-readme",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Counts, sitemap dates and a data README",
+      "detail": "README counts are now checked against the site facts by a test. Sitemap dates for research and guide pages come from each page's updated date. research/data/README.md explains the file families, units and the two cost fields.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-site-mcp-server-1-9-0-evidence-in-one-call-a-table-of-all-studies",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-mcp-server-1-9-0-evidence-in-one-call-a-table-of-all-studies",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "MCP server 1.9.0: evidence in one call, a table of all studies and a change feed",
+      "detail": "get_study accepts plain words such as \"sycophancy\" and returns the answer first, then n, 95% intervals, models with ids, sampling settings, the judge and its agreement, the second-jury result where there is one, limits, a ready citation and data hashes. New tools: list_studies (every study in one table) and get_changes (what changed since a date). get_model_profile adds per-checkpoint sample size, sampling settings and spread, and labels the verdict as family-level.",
       "before": null,
       "after": null
     },

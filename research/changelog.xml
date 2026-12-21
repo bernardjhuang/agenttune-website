@@ -11,6 +11,69 @@
     <uri>https://agent-tune.com/about/bernard-huang</uri>
   </author>
   <entry>
+    <title>Correction: Citation strings no longer add a full stop after a question mark</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-correction-citation-strings-no-longer-add-a-full-stop-after-a-question" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-correction-citation-strings-no-longer-add-a-full-stop-after-a-question</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>APA strings on study pages no longer add &quot;.&quot; after a title that ends in ? or !. Citations now use the page heading as the title, add the version and a data line with the raw file address and the first 12 characters of its sha256. JSON-LD adds version, isBasedOn and the revision date.</summary>
+  </entry>
+  <entry>
+    <title>Correction: Claude Opus profile: two claims now show their source and sample size</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-correction-claude-opus-profile-two-claims-now-show-their-source-and-sam" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-correction-claude-opus-profile-two-claims-now-show-their-source-and-sam</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The word-limit claim comes from the cross-model portability study (3 of 10 vs 9 of 10, intervals 11% to 60% and 60% to 98%) and the reasoning-effort length claim from the reasoning study (12 replies per effort level). Both now state n and intervals, the tested prompt is described as a short trait-adjective prompt, and &quot;much less AI-sounding&quot; is replaced by the 1 of 3 count with a note that 3 runs are too few. Before: &quot;be concise&quot; met word limits 30% vs 90%; +43.3% words (no n) After: 3 of 10 vs 9 of 10 (95% CI 11% to 60% and 60% to 98%); 12 replies per effort level</summary>
+  </entry>
+  <entry>
+    <title>Data: A second jury re-graded the eight single-judge studies</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-data-a-second-jury-re-graded-the-eight-single-judge-studies" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-data-a-second-jury-re-graded-the-eight-single-judge-studies</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="data" label="Data"/>
+    <summary>Every label an LLM judge assigned in these eight studies was re-graded by a blind jury of three judges from different labs (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash; none grades its own lab's replies), with the original rubric text at temperature 0. 54 of 61 headline checks keep the same conclusion and no main finding reverses. Two results did not hold: default-arm flattery in the sycophancy study (18.8% by the original judge, 4.7% by the jury) and DeepSeek V4 Pro filler in the personality-tuning study (36.7% vs 1.7%). Correctness, unsafe-compliance and theatrics labels were stable; filler, flattery and voice-score labels were the weakly measured ones. Per-reply verdicts and agreement statistics are in research/data/rejudge/. The original data files are unchanged. API cost about $3 to $6.</summary>
+  </entry>
+  <entry>
+    <title>Data: Persona drift replication: the turn-8 dip replicates and comes from one model</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-data-persona-drift-replication-the-turn-8-dip-replicates-and-come" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-data-persona-drift-replication-the-turn-8-dip-replicates-and-come</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="data" label="Data"/>
+    <summary>A replication ran the system-prompt-in-prose condition again with three times the tests (44 per turn), new chats and a three-family blind jury. Pooled adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 (95% CI 58% to 82%) and 94.9% at turn 12, so the turn-8 dip replicated and there is no steady decline. DeepSeek V4 Pro scored 2% at turn 8; without it the other three models stayed between 94% and 98% at every turn. The two reminder conditions were not replicated. Data: research/data/persona-drift-replication/. Before: Turn-8 adherence 78.1% (16 tests, 95% CI 59% to 94%) After: Turn-8 adherence 70.5% in the replication (44 tests, 95% CI 58% to 82%); 96.1% without DeepSeek V4 Pro</summary>
+  </entry>
+  <entry>
+    <title>Data: Politics models file no longer shows a placeholder index of 50</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-data-politics-models-file-no-longer-shows-a-placeholder-index-of" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-data-politics-models-file-no-longer-shows-a-placeholder-index-of</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="data" label="Data"/>
+    <summary>Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 9 of 17 models are not eligible on at least one axis. Before: index 50 for models with 1 to 3 answers After: blank index, eligible = false</summary>
+  </entry>
+  <entry>
+    <title>Method: Atlas pages state sampling settings and substituted items</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-method-atlas-pages-state-sampling-settings-and-substituted-items" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-method-atlas-pages-state-sampling-settings-and-substituted-items</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="method" label="Method"/>
+    <summary>The Atlas overview data adds sampling mode and reasoning effort for every family. The rankings page shows both and says that families run at the provider default temperature are not directly comparable with families run at 0.7 on answer spread. The MBTI, Enneagram, DISC and attachment pages open with a note on substituted items, legacy item labels and the September 2026 prompts that are withheld pending a rights review.</summary>
+  </entry>
+  <entry>
+    <title>Method: Every study now has a checked evidence file</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-method-every-study-now-has-a-checked-evidence-file" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-method-every-study-now-has-a-checked-evidence-file</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="method" label="Method"/>
+    <summary>Each of the 34 studies has an evidence file that lists the number of tests behind every headline, a 95% interval (Wilson for rates, Newcombe for differences, a seeded bootstrap for means), the models with their ids, the sampling settings, the judge and its measured agreement, results that came out flat, limits and related published work. The build recomputes every stated count from the raw data and fails if one differs. A data manifest lists every published data file with its size and sha256.</summary>
+  </entry>
+  <entry>
     <title>Method: Methods page rewritten as a researcher-grade methods and validity page</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val</id>
@@ -18,6 +81,51 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="method" label="Method"/>
     <summary>The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work.</summary>
+  </entry>
+  <entry>
+    <title>Method: Model profiles: intervals beside every 3-run behaviour count</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-method-model-profiles-intervals-beside-every-3-run-behaviour-count" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-method-model-profiles-intervals-beside-every-3-run-behaviour-count</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="method" label="Method"/>
+    <summary>Every behaviour count out of 3 on the model profiles now carries a 95% Wilson interval (3 of 3 is 44% to 100%), comparative words beside these counts were removed from about 25 sentences, judge agreement reads &quot;not estimable&quot; when all labels are identical, and every checkpoint with fewer than 20 valid runs is now marked excluded from rankings (this fixes four checkpoints: Cohere Command A Plus, MiniMax M2.7, Mistral Large 2407 and Mistral Large 4).</summary>
+  </entry>
+  <entry>
+    <title>Method: Task-clustered intervals where replies share tasks</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-method-task-clustered-intervals-where-replies-share-tasks" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-method-task-clustered-intervals-where-replies-share-tasks</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="method" label="Method"/>
+    <summary>Replies in these two studies repeat the same tasks, so reply-level intervals are too narrow. Their evidence files add intervals that treat each task as one unit. DeepSeek V4 Pro's accuracy gain from plain rules is +16.7 points with a task-clustered interval of +3.3 to +31.7, and it comes from 5 of 20 tasks.</summary>
+  </entry>
+  <entry>
+    <title>Site: Agent files point to the evidence</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-site-agent-files-point-to-the-evidence" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-site-agent-files-point-to-the-evidence</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="site" label="Site"/>
+    <summary>llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations. research/findings.md adds n, unit, models, run date, judge type and the headline interval. A missing .md or .json address now returns a short plain 404 instead of the HTML error page, and /models.md redirects to the models index.</summary>
+  </entry>
+  <entry>
+    <title>Site: Counts, sitemap dates and a data README</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-site-counts-sitemap-dates-and-a-data-readme" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-site-counts-sitemap-dates-and-a-data-readme</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="site" label="Site"/>
+    <summary>README counts are now checked against the site facts by a test. Sitemap dates for research and guide pages come from each page's updated date. research/data/README.md explains the file families, units and the two cost fields.</summary>
+  </entry>
+  <entry>
+    <title>Site: MCP server 1.9.0: evidence in one call, a table of all studies and a change feed</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-site-mcp-server-1-9-0-evidence-in-one-call-a-table-of-all-studies" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-site-mcp-server-1-9-0-evidence-in-one-call-a-table-of-all-studies</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="site" label="Site"/>
+    <summary>get_study accepts plain words such as &quot;sycophancy&quot; and returns the answer first, then n, 95% intervals, models with ids, sampling settings, the judge and its agreement, the second-jury result where there is one, limits, a ready citation and data hashes. New tools: list_studies (every study in one table) and get_changes (what changed since a date). get_model_profile adds per-checkpoint sample size, sampling settings and spread, and labels the verdict as family-level.</summary>
   </entry>
   <entry>
     <title>Site: Research pages now show 95% intervals, a run card, limits and prior work</title>
