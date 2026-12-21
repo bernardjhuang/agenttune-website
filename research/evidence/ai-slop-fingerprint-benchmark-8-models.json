@@ -5,7 +5,7 @@
   "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected the page. The verdict and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words; it also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. Noted that the filler index counts markers the prompts ban, that only 6 of 240 replies held a listed buzzword, and that the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. Corrected '5 brief cutoffs' in the rhythm arm to 4 replies of 12 to 23 words. Added the second 3-judge jury: AI-cadence flags 11.7% to 17.1% overall (alpha 0.17; one judge flagged 74%), default 30% to 35%, banned-word list 2.5% to 15%, hybrid 0% to 2.5%; the order of the three worst models is unchanged; the clarity gain is now at the edge of significance."
     }
   ],
   "collected": {
@@ -80,7 +85,7 @@
     ],
     "reliability": [],
     "rejudge": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
-    "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. No judge agreement was measured."
+    "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 240 replies with the same rubric: AI cadence agreement with the original 89.6% (kappa 0.58) but juror alpha 0.17, with GPT-5.4 mini flagging 74% of replies against 4% to 18% for the others; sounds-human alpha 0.38 and clarity alpha 0.45."
   },
   "headlines": [
     {
@@ -843,7 +848,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. No second judge, human readers or agreement statistic exist, so 'AI cadence' is one model's opinion of what sounds machine-written."
+      "text": "One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. A second 3-judge jury agreed on 89.6% of cadence flags but its jurors agreed with each other poorly (alpha 0.17), so 'AI cadence' is a weakly measured opinion of what sounds machine-written. No human readers rated the replies."
     },
     {
       "kind": "instrument",
