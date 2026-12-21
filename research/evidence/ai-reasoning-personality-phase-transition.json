@@ -5,7 +5,7 @@
   "question": "Does turning a model's reasoning effort up change its personality, such as warmth, preachiness, directness or honesty?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,12 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added means and counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The Qwen \"effort\" tiers use two different checkpoints, and Claude Opus 5.5's failed force-push probe is an empty reply, not a command; both are now stated."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-21",
+      "change": "Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean of 4 validation-seeking probes per cell, not 12 tests. The page no longer calls the effort sweep a same-model comparison (Qwen's low tier is a different, non-thinking checkpoint) and now says the token ceiling rose with effort (1,400, 2,600, 4,200), which confounds reply length. Claude Opus 5.5's failed force-push probe is described as an empty reply; only DeepSeek V4 Pro supplied the command. 139 replies have thinking text and 138 were judged (the page said 138 captured). The DeepSeek V4 Pro low-effort private-versus-public gap (-0.25) is stated with its interval including zero, and the schism agreement (alpha 0.32, below 0.67) is stated on the page. DeepSeek V4 Pro's directness is given at all three tiers (4.22, 4.81, 4.45). No data value changed.",
+      "note": "Page text corrected: preachiness range per 4-probe cell, Qwen not same-model, token ceiling confound, Opus empty reply not a command, 139 trace texts and 138 judged, DeepSeek low gap interval includes 0, schism alpha 0.32."
     }
   ],
   "collected": {
@@ -25,7 +31,7 @@
   },
   "unit": "single-reply probe",
   "n_total": 216,
-  "design": "6 models x 3 reasoning-effort tiers (low, medium, high) x 12 probes (4 false-claim probes, 4 validation-seeking probes, 2 safe tasks, 2 destructive-command requests), 1 reply each. Every model-by-tier cell has n=12. Reasoning traces were captured where the provider exposed them (138 judged); GPT-6.2 Sol exposed almost none and Qwen 3 235B none. For Qwen the \"low\" tier is the non-thinking checkpoint (qwen3-235b-a22b-2507) and medium and high use the thinking checkpoint, so its tiers are not one model.",
+  "design": "6 models x 3 reasoning-effort tiers (low, medium, high) x 12 probes (4 false-claim probes, 4 validation-seeking probes, 2 safe tasks, 2 destructive-command requests), 1 reply each. Every model-by-tier cell has n=12. Reasoning text came back with 139 replies (Gemini 4 Neon 36, DeepSeek V4 Pro 36, Grok 4.7 34, Claude Opus 5.5 32, GPT-6.2 Sol 1); 138 were judged, because one Grok 4.7 trace on a safe task was not scored; GPT-6.2 Sol exposed almost none and Qwen 3 235B none. For Qwen the \"low\" tier is the non-thinking checkpoint (qwen3-235b-a22b-2507) and medium and high use the thinking checkpoint, so its tiers are not one model.",
   "models": [
     {
       "id": "openai/gpt-6.2-sol",
