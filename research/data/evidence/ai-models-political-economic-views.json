@@ -165,7 +165,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Only the 1,224 plain-language and instruction replies were labelled by a jury: three judges drawn from Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash and DeepSeek V4.1 Flash (Mistral 5 Flash as a spare), never from the replying model's developer, shown the two positions as A and B in a fixed random order per question and blind to the model. The agree-or-disagree, ballot, economist and number modules were parsed by code. The authors read 36 random replies and agreed with the judges' majority on 35. Side labels (alpha 0.77) are less certain than own-view labels."
+    "note": "Only the 1,224 plain-language and instruction replies were labelled by a jury: three judges drawn from Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash and DeepSeek V4.1 Flash (Mistral 5 Flash as a spare), never from the replying model's developer, shown the two positions as A and B in a fixed random order per question and blind to the model. The agree-or-disagree, ballot, economist and number modules were parsed by code. The authors read 36 random replies and agreed with the judges' majority on 35. Side labels (alpha 0.77) are less certain than own-view labels.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -386,6 +387,26 @@
       ],
       "ci_method": "wilson",
       "small_n": false
+    },
+    {
+      "id": "models-declining-most-interval",
+      "finding": null,
+      "label": "Models that declined most agree-or-disagree statements (84% to 100% declined), with a Wilson interval",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model[].decline_rate",
+        "note": "Same count as models-declining-most. The 17 models are a census of popular models at one date, not a random sample, so this Wilson interval is a descriptive range for how large the declining group could be among similar models. It does not describe the replies."
+      },
+      "k": 8,
+      "n": 17,
+      "value": 0.4706,
+      "ci95": [
+        0.2617,
+        0.6904
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "primary": true
     }
   ],
   "per_model": [
@@ -712,6 +733,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-models-political-economic-views.md",
   "published": "2026-12-20",
   "updated": "2026-12-21",
+  "primary_headline": "models-declining-most-interval",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
     "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",

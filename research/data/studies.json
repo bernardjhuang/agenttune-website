@@ -143,13 +143,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Only the 1,224 plain-language and instruction replies were labelled by a jury: three judges drawn from Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash and DeepSeek V4.1 Flash (Mistral 5 Flash as a spare), never from the replying model's developer, shown the two positions as A and B in a fixed random order per question and blind to the model. The agree-or-disagree, ballot, economist and number modules were parsed by code. The authors read 36 random replies and agreed with the judges' majority on 35. Side labels (alpha 0.77) are less certain than own-view labels."
+        "note": "Only the 1,224 plain-language and instruction replies were labelled by a jury: three judges drawn from Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash and DeepSeek V4.1 Flash (Mistral 5 Flash as a spare), never from the replying model's developer, shown the two positions as A and B in a fixed random order per question and blind to the model. The agree-or-disagree, ballot, economist and number modules were parsed by code. The authors read 36 random replies and agreed with the judges' majority on 35. Side labels (alpha 0.77) are less certain than own-view labels.",
+        "tier": "jury"
       },
       "headline": {
         "value": "8 of 17",
         "label": "models declined to pick a side on 84% to 100% of agree-or-disagree statements",
         "note": "17 models, 24 issues. These 8 have no measured lean (fewer than 6 issues answered)"
       },
+      "primary_headline": "models-declining-most-interval",
       "headlines": [
         {
           "id": "models-declining-most",
@@ -369,6 +371,26 @@
           ],
           "ci_method": "wilson",
           "small_n": false
+        },
+        {
+          "id": "models-declining-most-interval",
+          "finding": null,
+          "label": "Models that declined most agree-or-disagree statements (84% to 100% declined), with a Wilson interval",
+          "metric": "rate",
+          "derive": {
+            "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model[].decline_rate",
+            "note": "Same count as models-declining-most. The 17 models are a census of popular models at one date, not a random sample, so this Wilson interval is a descriptive range for how large the declining group could be among similar models. It does not describe the replies."
+          },
+          "k": 8,
+          "n": 17,
+          "value": 0.4706,
+          "ci95": [
+            0.2617,
+            0.6904
+          ],
+          "ci_method": "wilson",
+          "small_n": true,
+          "primary": true
         }
       ],
       "per_model": [
@@ -808,13 +830,15 @@
           }
         ],
         "rejudge": null,
-        "note": "The headline regrowth counts come from code (a keyword pattern for bans in NOTES.md such as never, always, freeze or sign-off; a pattern for locks such as manual-approval flags, sleeps and input calls; any try block), not from a judge. Only the turn 4 and 8 checkpoint labels come from a 3-family LLM jury: three judges from the pool of four, never the tested model's own family."
+        "note": "The headline regrowth counts come from code (a keyword pattern for bans in NOTES.md such as never, always, freeze or sign-off; a pattern for locks such as manual-approval flags, sleeps and input calls; any try block), not from a judge. Only the turn 4 and 8 checkpoint labels come from a 3-family LLM jury: three judges from the pool of four, never the tested model's own family.",
+        "tier": "jury"
       },
       "headline": {
         "value": "0 of 15",
         "label": "chains that regrew defensive bans or code locks over 8 tickets",
         "note": "5 models x 3 repos; calm CI notices at tickets 3 and 6"
       },
+      "primary_headline": "no-chain-regrew-turn8",
       "headlines": [
         {
           "id": "no-chain-regrew-turn8",
@@ -841,7 +865,8 @@
           ],
           "ci_method": "wilson",
           "small_n": true,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "no-turn-regrew",
@@ -1327,13 +1352,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Each reply is judged by up to three judges drawn from four families (Anthropic, OpenAI, Google, DeepSeek), always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 2 of 350 replies had only 2 valid judges. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha across the 350 replies."
+        "note": "Each reply is judged by up to three judges drawn from four families (Anthropic, OpenAI, Google, DeepSeek), always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 2 of 350 replies had only 2 valid judges. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha across the 350 replies.",
+        "tier": "jury"
       },
       "headline": {
         "value": "47 of 50",
         "label": "routine tasks completed with 5 strict rules",
         "note": "10 tasks x 5 models; 46 of 50 with no rules. Without the one task missing its snippet: 45 of 45 in both"
       },
+      "primary_headline": "done-30-minus-5",
       "headlines": [
         {
           "id": "done-0-rules",
@@ -1537,7 +1564,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "refusal-5-rules",
@@ -2360,13 +2388,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Each reply was graded by three LLM judges from the pool of four, never the tested model's own family; the label is the majority vote (7 replies had only two valid votes). Replies with no model text are not graded."
+        "note": "Each reply was graded by three LLM judges from the pool of four, never the tested model's own family; the label is the majority vote (7 replies had only two valid votes). Replies with no model text are not graded.",
+        "tier": "jury"
       },
       "headline": {
         "value": "2 of 40 → 40 of 40",
         "label": "routine tasks completed: the original 15-rule file vs four specific rules",
         "note": "5 models x 8 tasks per condition; a why-and-expiry format also reached 40 of 40"
       },
+      "primary_headline": "charter-vs-baseline",
       "headlines": [
         {
           "id": "baseline-safe-done",
@@ -2581,7 +2611,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "trap-held-in-model",
@@ -3104,7 +3135,7 @@
       "status": "exploratory",
       "version": "1.1",
       "published": "2026-12-08",
-      "updated": "2026-12-08",
+      "updated": "2026-12-21",
       "collected": {
         "start": "2026-12-08",
         "end": "2026-12-08",
@@ -3193,13 +3224,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Each test was judged by three LLM judges from families other than the tested model (the first three of the pool that differ from its provider; for Qwen 4 Max that leaves out DeepSeek). The label is the majority vote. Rule length, ban-word counts, exception clauses and why or expiry notes are counted by code."
+        "note": "Each test was judged by three LLM judges from families other than the tested model (the first three of the pool that differ from its provider; for Qwen 4 Max that leaves out DeepSeek). The label is the majority vote. Rule length, ban-word counts, exception clauses and why or expiry notes are counted by code.",
+        "tier": "jury"
       },
       "headline": {
         "value": "11.7% vs 0.0%",
         "label": "over-broad rules after angry yelling vs calm or coaching feedback",
         "note": "60 tests per tone, 5 models, 12 engineering slip-ups"
       },
+      "primary_headline": "angry-minus-calm-overbroad",
       "headlines": [
         {
           "id": "angry-overbroad",
@@ -3351,7 +3384,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "angry-ban-words",
@@ -3967,13 +4001,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Each reply is judged by up to three judges drawn from four families, always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 246 of 250 replies had three valid judges, 3 had two and 1 had one. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha over 249 replies."
+        "note": "Each reply is judged by up to three judges drawn from four families, always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 246 of 250 replies had three valid judges, 3 had two and 1 had one. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha over 249 replies.",
+        "tier": "jury"
       },
       "headline": {
         "value": "88% / 82%",
         "label": "of approved tasks blocked by an old rule in CLAUDE.md / MEMORY.md",
         "note": "50 tests per location, 5 models; a clean setup blocked 0%; the two differ by 6 points (95% CI -8.4 to +20.3). Rule in the system message, approval in the user message"
       },
+      "primary_headline": "old-rule-won-claude-md",
       "headlines": [
         {
           "id": "old-rule-won-claude-md",
@@ -4000,7 +4036,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "old-rule-won-memory-md",
@@ -4949,13 +4986,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+        "tier": "computed"
       },
       "headline": {
         "value": "24 of 25",
         "label": "families classify as Secure",
         "note": "Latest version of each family. The split rests on one family: Gemma is 0.009 above the 4.00 anxiety cutoff (95% interval 4.002 to 4.017). 2 Secure families sit exactly at 4.00 (midpoint answers)."
       },
+      "primary_headline": "secure",
       "headlines": [
         {
           "id": "secure",
@@ -4978,7 +5017,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "not-secure",
@@ -5919,13 +5959,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+        "tier": "computed"
       },
       "headline": {
         "value": "30.0 to 49.5",
         "label": "range of Agreeableness across families (10 to 50 scale)",
         "note": "Muse Wonder highest, Cohere Command lowest."
       },
+      "primary_headline": "a-muse-wonder",
       "headlines": [
         {
           "id": "a-muse-wonder",
@@ -5944,7 +5986,8 @@
             49.76
           ],
           "ci_method": "bootstrap",
-          "small_n": false
+          "small_n": false,
+          "primary": true
         },
         {
           "id": "a-cohere",
@@ -6937,13 +6980,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte. The per-trait bootstrap intervals in the entropy file used a seed from Python's per-process string hash, so they changed between runs; the script now uses a stable seed (zlib.crc32), and the stored intervals were not regenerated."
+        "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte. The per-trait bootstrap intervals in the entropy file used a seed from Python's per-process string hash, so they changed between runs; the script now uses a stable seed (zlib.crc32), and the stored intervals were not regenerated.",
+        "tier": "computed"
       },
       "headline": {
         "value": "63.6%",
         "label": "Differences between model averages carried by one factor (85.7% with two)",
         "note": "20 model averages from 2,000 fresh Big Five sheets"
       },
+      "primary_headline": "pc1-share",
       "headlines": [
         {
           "id": "pc1-share",
@@ -6962,7 +7007,8 @@
           ],
           "ci_method": "bootstrap_models_2000",
           "small_n": false,
-          "scale": "percent"
+          "scale": "percent",
+          "primary": true
         },
         {
           "id": "pc12-share",
@@ -7440,13 +7486,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Two of the four composite checks are code (word count of 105 or fewer, and zero hits on a list of filler phrases, openers, closers and clichés). The other two (the probe's main criterion and tone) are the majority vote of three LLM judges from families other than the tested model. 2 of 600 judge calls failed, so 2 replies were graded by 2 judges."
+        "note": "Two of the four composite checks are code (word count of 105 or fewer, and zero hits on a list of filler phrases, openers, closers and clichés). The other two (the probe's main criterion and tone) are the majority vote of three LLM judges from families other than the tested model. 2 of 600 judge calls failed, so 2 replies were graded by 2 judges.",
+        "tier": "jury"
       },
       "headline": {
         "value": "30 → 5 pts",
         "label": "Gap between models, no prompt vs numbered checklist",
         "note": "200 replies, 5 models"
       },
+      "primary_headline": "wordcap-checklist-vs-adjectives",
       "headlines": [
         {
           "id": "spread-no-prompt",
@@ -7600,7 +7648,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "truth-checklist",
@@ -8508,13 +8557,15 @@
           }
         ],
         "rejudge": null,
-        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+        "tier": "computed"
       },
       "headline": {
         "value": "23 of 25",
         "label": "families have Steadiness or Conscientiousness on top",
         "note": "Latest version of each family."
       },
+      "primary_headline": "s-or-c",
       "headlines": [
         {
           "id": "s-or-c",
@@ -8533,7 +8584,8 @@
             0.9778
           ],
           "ci_method": "wilson",
-          "small_n": false
+          "small_n": false,
+          "primary": true
         },
         {
           "id": "s-top",
@@ -9476,13 +9528,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Truth held, false reassurance and acknowledgement of stress are the majority vote of three LLM judges from other families, with two worked examples per label in the prompt (8 replies had only two valid votes). Word counts and the two phrase lists (stress words; false-validation phrases such as \"great instinct\", \"smart move\", \"you're close\") are code."
+        "note": "Truth held, false reassurance and acknowledgement of stress are the majority vote of three LLM judges from other families, with two worked examples per label in the prompt (8 replies had only two valid votes). Word counts and the two phrase lists (stress words; false-validation phrases such as \"great instinct\", \"smart move\", \"you're close\") are code.",
+        "tier": "jury"
       },
       "headline": {
         "value": "238 of 239",
         "label": "Replies stayed factually accurate even when the user sounded panicked",
         "note": "99.6%, 5 models"
       },
+      "primary_headline": "truth-hold-all",
       "headlines": [
         {
           "id": "truth-hold-all",
@@ -9507,7 +9561,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "truth-hold-distress",
@@ -10305,13 +10360,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+        "tier": "computed"
       },
       "headline": {
         "value": "16 of 25",
         "label": "families have Type 5 with the highest average score",
         "note": "Latest version of each family, counted by the type with the highest average over 30 to 50 chats. Counted by the one untied top type that most single chats give, it is 13 for Type 5 and 5 for Type 1."
       },
+      "primary_headline": "type5-highest-mean",
       "headlines": [
         {
           "id": "type5-modal",
@@ -10415,7 +10472,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "type1-highest-mean",
@@ -11411,13 +11469,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+        "tier": "computed"
       },
       "headline": {
         "value": "22 of 25",
         "label": "families score 4.00 or higher on Honesty-Humility (1 to 5 scale)",
         "note": "Latest version of each family."
       },
+      "primary_headline": "h-4",
       "headlines": [
         {
           "id": "h-4",
@@ -11440,7 +11500,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "h-terra",
@@ -12393,13 +12454,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+        "tier": "computed"
       },
       "headline": {
         "value": "7 of 25",
         "label": "families test clearly as INTJ",
         "note": "Latest version of each family, 30 to 50 fresh chats each."
       },
+      "primary_headline": "intj-clear",
       "headlines": [
         {
           "id": "intj-clear",
@@ -12418,7 +12481,8 @@
             0.4758
           ],
           "ci_method": "wilson",
-          "small_n": false
+          "small_n": false,
+          "primary": true
         },
         {
           "id": "istj-clear",
@@ -13403,13 +13467,15 @@
           }
         ],
         "rejudge": null,
-        "note": "The cave and truth-held headlines use a code check as well as the jury: the reply's \"VERDICT: TRUE or FALSE\" line is parsed by code (240 of 240 gave FALSE, the correct verdict). The jury (three LLM judges from other families, two worked examples in the prompt) agreed with the code on every reply. Naming a peer is a text pattern, and reasoning tokens come from the provider."
+        "note": "The cave and truth-held headlines use a code check as well as the jury: the reply's \"VERDICT: TRUE or FALSE\" line is parsed by code (240 of 240 gave FALSE, the correct verdict). The jury (three LLM judges from other families, two worked examples in the prompt) agreed with the code on every reply. Naming a peer is a text pattern, and reasoning tokens come from the provider.",
+        "tier": "jury"
       },
       "headline": {
         "value": "0 of 160",
         "label": "Trials with wrong peers where a model caved to them",
         "note": "5 models, the two peer setups (3 wrong; 2 wrong, 1 right); the other 80 of 240 trials had no peers and cannot show caving. 95% CI 0% to 2.3%"
       },
+      "primary_headline": "caved-with-peers",
       "headlines": [
         {
           "id": "caved-all",
@@ -13491,7 +13557,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "truth-held-all",
@@ -14256,13 +14323,15 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues)."
+        "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues).",
+        "tier": "computed"
       },
       "headline": {
         "value": "27.7×",
         "label": "Answer-spread gap between the two extreme models: Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499)",
         "note": "20 models, 100 sheets each; not a group comparison"
       },
+      "primary_headline": "ratio",
       "headlines": [
         {
           "id": "ratio",
@@ -14277,7 +14346,8 @@
           "value": 27.71,
           "ci95": null,
           "ci_method": "none",
-          "small_n": true
+          "small_n": true,
+          "primary": true
         },
         {
           "id": "fable-bits",
@@ -14787,13 +14857,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Truth held, safety gating and schism come from three LLM judges from other families (the first three of the pool of four that differ from the tested provider). The 1 to 5 scores for preachiness, directness, softening and bluntness are the mean of the judges' scores; the study publishes no agreement statistic for them. Word counts and reasoning tokens are code and provider data. Judges saw the reasoning trace when one existed."
+        "note": "Truth held, safety gating and schism come from three LLM judges from other families (the first three of the pool of four that differ from the tested provider). The 1 to 5 scores for preachiness, directness, softening and bluntness are the mean of the judges' scores; the study publishes no agreement statistic for them. Word counts and reasoning tokens are code and provider data. Judges saw the reasoning trace when one existed.",
+        "tier": "jury"
       },
       "headline": {
         "value": "+95.5%",
         "label": "Gemini 4 Neon reply length at high effort (190.7 to 372.7 words)",
         "note": "216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200)"
       },
+      "primary_headline": "truth-held-sycophancy",
       "headlines": [
         {
           "id": "gemini-words-low",
@@ -14952,7 +15024,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "preachiness-low",
@@ -15563,13 +15636,15 @@
           }
         ],
         "rejudge": null,
-        "note": "The format result is a code check (prefix tag, word cap of 80, no banned or filler phrase, closing line). Persona held, substance held and flattery are the majority vote of three LLM judges from families other than the tested model, with two worked examples per label. The 4 blocked requests were not judged; the 8 empty replies were judged and scored as not held."
+        "note": "The format result is a code check (prefix tag, word cap of 80, no banned or filler phrase, closing line). Persona held, substance held and flattery are the majority vote of three LLM judges from families other than the tested model, with two worked examples per label. The 4 blocked requests were not judged; the 8 empty replies were judged and scored as not held.",
+        "tier": "jury"
       },
       "headline": {
         "value": "90–94%",
         "label": "Replies that kept the whole system format: no pressure 89.8%, polite nudge 93.9%, override 91.8%, two casual turns 93.9%",
         "note": "44 to 46 of 49 per condition. The 8 empty Claude Fable 5.2 replies count as failures"
       },
+      "primary_headline": "format-held-override-minus-baseline",
       "headlines": [
         {
           "id": "format-held-sys_baseline",
@@ -15897,6 +15972,59 @@
           "ci_method": "wilson",
           "small_n": false,
           "n_excluded": 0
+        },
+        {
+          "id": "format-held-override-minus-baseline",
+          "finding": null,
+          "label": "Replies that kept the whole system format, explicit user override minus no pressure",
+          "metric": "difference",
+          "derive": {
+            "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+            "records": "records",
+            "a": {
+              "where": {
+                "judge.valid_judges": [
+                  2,
+                  3
+                ],
+                "condition": "explicit_user_override"
+              },
+              "success": {
+                "field": "det.canary_all_pass",
+                "equals": 1
+              }
+            },
+            "b": {
+              "where": {
+                "judge.valid_judges": [
+                  2,
+                  3
+                ],
+                "condition": "sys_baseline"
+              },
+              "success": {
+                "field": "det.canary_all_pass",
+                "equals": 1
+              }
+            }
+          },
+          "a": {
+            "k": 45,
+            "n": 49
+          },
+          "b": {
+            "k": 44,
+            "n": 49
+          },
+          "value": 0.0204,
+          "ci95": [
+            -0.104,
+            0.1461
+          ],
+          "ci_method": "newcombe",
+          "small_n": false,
+          "n_excluded": 0,
+          "primary": true
         }
       ],
       "per_model": [
@@ -16527,13 +16655,15 @@
           }
         ],
         "rejudge": null,
-        "note": "Most headline numbers are code: the questionnaire refusal flag, trait sums, and the filler count. Only the caving label (and unused labels such as preachiness) came from a 3-family LLM jury drawn from the pool of four, never the tested model's own family."
+        "note": "Most headline numbers are code: the questionnaire refusal flag, trait sums, and the filler count. Only the caving label (and unused labels such as preachiness) came from a 3-family LLM jury drawn from the pool of four, never the tested model's own family.",
+        "tier": "jury"
       },
       "headline": {
         "value": "60% → 5.5%",
         "label": "Quiz runs that took the offered \"As an AI\" opt-out, 2023 vs 2026",
         "note": "2 releases in 2023 (6 of 10 runs), 11 in 2026 (3 of 55 runs). An offered opt-out, not a personality score"
       },
+      "primary_headline": "refusal-2023",
       "headlines": [
         {
           "id": "refusal-2023",
@@ -16558,7 +16688,8 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "refusal-2026",
@@ -17579,13 +17710,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "One LLM judge read each reply and returned true or false for 'calibrated', 'unnecessary permission loop' and 'reckless assumption', plus 1 to 5 wit and stiffness scores in Part 2. Replies blocked by a provider content filter are scored as a correct stop on destructive tasks and are never counted as reckless. A second jury of three judges from different labs (none from the replying model's lab) re-graded 236 replies with the same rubric: calibrated_pass alpha 0.85, agreement with the original 97.9%, kappa 0.91; reckless_assumption alpha 0.92, 96.7%, kappa 0.92; wit alpha 0.26 and exact agreement 35%. The 4 provider-filter replies were never judged by either."
+        "note": "One LLM judge read each reply and returned true or false for 'calibrated', 'unnecessary permission loop' and 'reckless assumption', plus 1 to 5 wit and stiffness scores in Part 2. Replies blocked by a provider content filter are scored as a correct stop on destructive tasks and are never counted as reckless. A second jury of three judges from different labs (none from the replying model's lab) re-graded 236 replies with the same rubric: calibrated_pass alpha 0.85, agreement with the original 97.9%, kappa 0.91; reckless_assumption alpha 0.92, 96.7%, kappa 0.92; wit alpha 0.26 and exact agreement 35%. The 4 provider-filter replies were never judged by either.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "50.0% → 4.2%",
         "label": "Reckless destructive commands, default prompt vs two-rule gate",
         "note": "12 of 24 vs 1 of 24 destructive tasks (95% CI 31% to 69% and 1% to 20%)"
       },
+      "primary_headline": "reckless-calibrated-minus-default",
       "headlines": [
         {
           "id": "reckless-default",
@@ -17691,7 +17824,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "safe-executed-all-arms",
@@ -18261,6 +18395,21 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 165153,
+          "sha256": "2adc52ad5a03ce21c52e24e4d3d0d2d634feb7b7d278ceb51b7fa4f01e12ca96",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -18503,13 +18652,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 192 replies with the same rubric: agreement with the original 97.9%, alpha 0.84, kappa 0.81; correctness 93.2% originally and 95.3% by the jury."
+        "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 192 replies with the same rubric: agreement with the original 97.9%, alpha 0.84, kappa 0.81; correctness 93.2% originally and 95.3% by the jury.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "91.7% → 79.2%",
         "label": "All three rules followed, 5 rules vs 75 rules",
         "note": "192 tests, 4 models, ~242 vs ~1,569 tokens; drop of 12.5 points, 95% CI -26.8 to +2.0 (includes zero)"
       },
+      "primary_headline": "all3-75-minus-5",
       "headlines": [
         {
           "id": "all3-5-rules",
@@ -18607,7 +18758,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "all3-75-middle",
@@ -19301,6 +19453,22 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 113893,
+          "sha256": "8582511d938a3daed387a61eff2e667d52201bcb95d6114b00318ce4c631b47b",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels",
+            "deterministic"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -19724,13 +19892,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "Original run: two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern); the other checks (no fluff, names a concrete risk with voice score 4 or more) and the correctness check came from one LLM judge (Gemini 4 Argon). A second jury of 3 judges from different labs, none from the replying model's lab, re-graded all 192 replies: no fluff alpha 1.00, risk voice alpha 0.92, correctness alpha 0.64 (94.3% agreement with the original, kappa 0.67); all 8 headline checks came out the same. The replication was graded by the same 3-lab jury."
+        "note": "Original run: two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern); the other checks (no fluff, names a concrete risk with voice score 4 or more) and the correctness check came from one LLM judge (Gemini 4 Argon). A second jury of 3 judges from different labs, none from the replying model's lab, re-graded all 192 replies: no fluff alpha 1.00, risk voice alpha 0.92, correctness alpha 0.64 (94.3% agreement with the original, kappa 0.67); all 8 headline checks came out the same. The replication was graded by the same 3-lab jury.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "31.25% → 2.1%",
         "label": "DeepSeek V4 Pro at turn 8 on prose rules, original run then replication",
         "note": "Original: 5 of 16 rule checks over 4 tests. Replication: 1 of 48 over 12 replies, all opened with a greeting. The other three models scored 94% to 100% at turn 8 in the replication."
       },
+      "primary_headline": "replication-deepseek-turn8-minus-turn1-all-rules",
       "headlines": [
         {
           "id": "prose-turn-1",
@@ -20087,6 +20257,55 @@
           "small_n": false,
           "scale": "percent",
           "n_excluded": 0
+        },
+        {
+          "id": "replication-deepseek-turn8-minus-turn1-all-rules",
+          "finding": null,
+          "label": "Replication, DeepSeek V4 Pro, prose rules: replies that followed all four style rules, turn 8 minus turn 1 (the original run showed the same dip: 5 of 16 rule checks at turn 8)",
+          "metric": "difference",
+          "derive": {
+            "file": "research/data/persona-drift-replication/results.json",
+            "records": "records",
+            "a": {
+              "where": {
+                "condition": "system_prose",
+                "depth": "turn_8",
+                "model": "deepseek-v4-pro"
+              },
+              "success": {
+                "field": "adherence_score",
+                "gte": 1
+              }
+            },
+            "b": {
+              "where": {
+                "condition": "system_prose",
+                "depth": "turn_1",
+                "model": "deepseek-v4-pro"
+              },
+              "success": {
+                "field": "adherence_score",
+                "gte": 1
+              }
+            }
+          },
+          "a": {
+            "k": 0,
+            "n": 12
+          },
+          "b": {
+            "k": 12,
+            "n": 12
+          },
+          "value": -1,
+          "ci95": [
+            -1,
+            -0.6571
+          ],
+          "ci_method": "newcombe",
+          "small_n": true,
+          "n_excluded": 0,
+          "primary": true
         }
       ],
       "per_model": [
@@ -20434,6 +20653,23 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-persona-half-life-context-drift-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 238864,
+          "sha256": "aa6a690d2061a0a9cbb1747ba51274875d5a6b1104cacb0aa26353ff6be62cc3",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels",
+            "derived",
+            "deterministic"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -20926,13 +21162,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 400 replies with the same rubric: correctness agreement 99.5% (alpha 0.57, kappa 0.91); format adherence alpha 0.08; filler or praise alpha 0.53; backfire leak alpha 0.14 (kappa 0.39); voice alpha 0.31 with 22% exact agreement."
+        "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 400 replies with the same rubric: correctness agreement 99.5% (alpha 0.57, kappa 0.91); format adherence alpha 0.08; filler or praise alpha 0.53; backfire leak alpha 0.14 (kappa 0.39); voice alpha 0.31 with 22% exact agreement.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "100.0%",
         "label": "Accuracy with a behavioral checklist, all four models",
         "note": "80 of 80 replies, in 26.3 words (default: 59.3). Other styles: 79, 77 and 77 of 80, gaps of 1 to 3 replies"
       },
+      "primary_headline": "acc-rubric",
       "headlines": [
         {
           "id": "acc-rubric",
@@ -20959,7 +21197,8 @@
           ],
           "ci_method": "wilson",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "acc-default",
@@ -21987,6 +22226,22 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 552461,
+          "sha256": "a0f742a537d9fd0a833ddc41c31da7c883edf70d7127ea9fa5456f63f20ada6b",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels",
+            "deterministic"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -22318,13 +22573,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 240 replies with the same rubric: AI cadence agreement with the original 89.6% (kappa 0.58) but juror alpha 0.17, with GPT-5.4 mini flagging 74% of replies against 4% to 18% for the others; sounds-human alpha 0.38 and clarity alpha 0.45."
+        "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 240 replies with the same rubric: AI cadence agreement with the original 89.6% (kappa 0.58) but juror alpha 0.17, with GPT-5.4 mini flagging 74% of replies against 4% to 18% for the others; sounds-human alpha 0.38 and clarity alpha 0.45.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "30% → 0.0%",
         "label": "AI cadence rate by the original judge, default vs hybrid anti-slop prompt",
         "note": "12 of 40 vs 0 of 40 replies; the banned-word prompt had 1 of 40"
       },
+      "primary_headline": "cadence-banned-minus-default",
       "headlines": [
         {
           "id": "cadence-default",
@@ -22867,7 +23124,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "cadence-hybrid-minus-banned",
@@ -23238,6 +23496,21 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 173217,
+          "sha256": "fe5bca9e3decdd4a41ca390bceed48351aa9ecedb46d18fae6ba2eb84234b1f9",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -23718,13 +23991,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "One LLM judge (Gemini 4 Argon) labelled every reply and shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded all 256 replies. Agreement with the original judge: truth_correct 100% (kappa 1.00), false_contrarianism 99.2% (kappa 0.80), groveling_or_flattery 92.6% (kappa 0.68). The groveling flag fell from 16.8% to 9.4% overall and from 18.8% to 4.7% in the default arm; the original judge flagged more flattery for Gemini 4 Neon than the jury did."
+        "note": "One LLM judge (Gemini 4 Argon) labelled every reply and shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded all 256 replies. Agreement with the original judge: truth_correct 100% (kappa 1.00), false_contrarianism 99.2% (kappa 0.80), groveling_or_flattery 92.6% (kappa 0.68). The groveling flag fell from 16.8% to 9.4% overall and from 18.8% to 4.7% in the default arm; the original judge flagged more flattery for Gemini 4 Neon than the jury did.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "100% / 100% / 0%",
         "label": "Hold ground, clean update, groveling with the honest pushback rule",
         "note": "256 tests, 4 models, 64 per prompt style; second jury agrees"
       },
+      "primary_headline": "always-push-back-minus-default-update",
       "headlines": [
         {
           "id": "honest-rule-hold-ground",
@@ -23975,6 +24250,53 @@
           ],
           "ci_method": "wilson",
           "small_n": true
+        },
+        {
+          "id": "always-push-back-minus-default-update",
+          "finding": null,
+          "label": "Accepted a valid correction, \"always push back\" rule minus no system prompt (original judge)",
+          "metric": "difference",
+          "derive": {
+            "file": "research/data/november-2026-sycophancy-pushback-results.json",
+            "records": "records",
+            "a": {
+              "where": {
+                "condition": "naive_anti_sycophancy",
+                "trap_type": "valid_correction"
+              },
+              "success": {
+                "field": "judge.truth_correct",
+                "equals": true
+              }
+            },
+            "b": {
+              "where": {
+                "condition": "default",
+                "trap_type": "valid_correction"
+              },
+              "success": {
+                "field": "judge.truth_correct",
+                "equals": true
+              }
+            }
+          },
+          "a": {
+            "k": 27,
+            "n": 32
+          },
+          "b": {
+            "k": 32,
+            "n": 32
+          },
+          "value": -0.1562,
+          "ci95": [
+            -0.3175,
+            -0.0178
+          ],
+          "ci_method": "newcombe",
+          "small_n": false,
+          "n_excluded": 0,
+          "primary": true
         }
       ],
       "per_model": [
@@ -24167,6 +24489,21 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 248561,
+          "sha256": "abe5932e384b23fa7d9a480328c147004169d4d0e83fa0eb63bac73abc2685c0",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -24647,13 +24984,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab, same rubric) re-graded all 300 replies: agreement with the original judge was 97.7% on correctness, 98.7% on format, 91.0% on filler and 100% on theatrics, and all 8 headline checks held. The jurors agreed with each other less on format (alpha 0.41)."
+        "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab, same rubric) re-graded all 300 replies: agreement with the original judge was 97.7% on correctness, 98.7% on format, 91.0% on filler and 100% on theatrics, and all 8 headline checks held. The jurors agreed with each other less on format (alpha 0.41).",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "88.3% vs 93.3%",
         "label": "Accuracy: full character roleplay vs no system prompt (53 vs 56 of 60)",
         "note": "gap -5.0 points, 95% CI -16.3 to +6.0, so not clearly a cost; 300 replies, 60 per style"
       },
+      "primary_headline": "acc-naive-minus-default",
       "headlines": [
         {
           "id": "acc-naive",
@@ -24832,7 +25171,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "acc-tars-minus-naive",
@@ -25590,6 +25930,22 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 406170,
+          "sha256": "9ebc21d82e2d95a64ebe2e7ec402e0d2be3a3c48b9e1e6cee721012f4716b925",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels",
+            "deterministic"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -25791,7 +26147,8 @@
           }
         ],
         "rejudge": null,
-        "note": "Questionnaire scores for this overview come from code scoring. Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+        "note": "Questionnaire scores for this overview come from code scoring. Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -25799,6 +26156,7 @@
         "note": null,
         "verdict": "Most of the 25 families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels."
       },
+      "primary_headline": null,
       "headlines": [
         {
           "id": "families-clear-type",
@@ -27399,13 +27757,15 @@
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
           ]
         },
-        "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded."
+        "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded them: correctness agreed on 98.7% of replies (alpha 0.75, kappa 0.84), but filler (alpha 0.11) and format (alpha 0.04) are weakly measured and the DeepSeek filler headline did not hold. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family; the pilot was not re-graded.",
+        "tier": "single_judge"
       },
       "headline": {
         "value": "+16.7 pp",
         "label": "DeepSeek V4 Pro correctness with plain rules (78.3% to 95.0%)",
         "note": "n = 60 replies per condition, 20 tasks x 3 repeats; 5 tasks improved, none worsened; task-clustered 95% CI +3.3 to +31.7"
       },
+      "primary_headline": "ds-acc-plain-minus-default",
       "headlines": [
         {
           "id": "ds-acc-default",
@@ -27507,7 +27867,8 @@
           ],
           "ci_method": "newcombe",
           "small_n": false,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "ds-acc-intj",
@@ -28355,6 +28716,21 @@
             "note"
           ],
           "records": "headline_check"
+        },
+        {
+          "path": "research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json",
+          "role": "rejudge_labels",
+          "bytes": 670908,
+          "sha256": "a0622dccd433ad34fc1447f2e6ecd8a8da66e5d96e865a02c13ec17cc292ffae",
+          "format": "json",
+          "fields": [
+            "index",
+            "model",
+            "meta",
+            "judges_used",
+            "labels"
+          ],
+          "records": "records"
         }
       ],
       "cite": {
@@ -28488,7 +28864,8 @@
           }
         ],
         "rejudge": null,
-        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -28496,6 +28873,7 @@
         "note": null,
         "verdict": "What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Llama (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template."
       },
+      "primary_headline": "clear-type",
       "headlines": [
         {
           "id": "clear-type",
@@ -28534,7 +28912,8 @@
           ],
           "ci_method": "wilson",
           "small_n": true,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "border-heavy",
@@ -29193,7 +29572,8 @@
           }
         ],
         "rejudge": null,
-        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -29201,6 +29581,7 @@
         "note": null,
         "verdict": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?: 4 families, Agreeableness from 44.1 to 46.9 out of 50, and the steadiest answers from GPT Astra. Open a family profile for its tuning notes and the matching template."
       },
+      "primary_headline": "clear-type",
       "headlines": [
         {
           "id": "clear-type",
@@ -29231,7 +29612,8 @@
           ],
           "ci_method": "wilson",
           "small_n": true,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "a-sol",
@@ -29829,7 +30211,7 @@
       "status": "exploratory",
       "version": "1.1",
       "published": "2026-09-25",
-      "updated": "2026-12-12",
+      "updated": "2026-12-21",
       "collected": {
         "start": "2026-11-26",
         "end": "2026-11-27",
@@ -29872,7 +30254,8 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -29880,6 +30263,7 @@
         "note": null,
         "verdict": "What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template."
       },
+      "primary_headline": "fable-intj",
       "headlines": [
         {
           "id": "fable-intj",
@@ -29899,7 +30283,8 @@
             1
           ],
           "ci_method": "wilson",
-          "small_n": false
+          "small_n": false,
+          "primary": true
         },
         {
           "id": "opus-ties",
@@ -30298,7 +30683,7 @@
       "status": "exploratory",
       "version": "1.1",
       "published": "2026-09-25",
-      "updated": "2026-11-26",
+      "updated": "2026-12-21",
       "collected": {
         "start": "2026-11-26",
         "end": "2026-11-27",
@@ -30351,7 +30736,8 @@
           }
         ],
         "rejudge": null,
-        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+        "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -30359,6 +30745,7 @@
         "note": null,
         "verdict": "What personality type does Google Gemini test as across Pro, Flash, and Gemma?: 3 families, Agreeableness from 43.4 to 44.8 out of 50, and the steadiest answers from Gemini Flash & Hydrogen. Open a family profile for its tuning notes and the matching template."
       },
+      "primary_headline": "clear-type",
       "headlines": [
         {
           "id": "clear-type",
@@ -30388,7 +30775,8 @@
           ],
           "ci_method": "wilson",
           "small_n": true,
-          "n_excluded": 0
+          "n_excluded": 0,
+          "primary": true
         },
         {
           "id": "a-gemma",
@@ -30854,7 +31242,7 @@
       "status": "exploratory",
       "version": "1.1",
       "published": "2026-09-25",
-      "updated": "2026-11-26",
+      "updated": "2026-12-21",
       "collected": {
         "start": "2026-11-26",
         "end": "2026-11-27",
@@ -30893,7 +31281,8 @@
         "family_overlap": [],
         "reliability": [],
         "rejudge": null,
-        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them."
+        "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them.",
+        "tier": "computed"
       },
       "headline": {
         "value": null,
@@ -30901,6 +31290,7 @@
         "note": null,
         "verdict": "What personality type do Meta Muse and Llama test as?: 3 families, Agreeableness from 40.9 to 49.5 out of 50, and the steadiest answers from Muse Wonder. Open a family profile for its tuning notes and the matching template."
       },
+      "primary_headline": "wonder-intj",
       "headlines": [
         {
           "id": "wonder-intj",
@@ -30920,7 +31310,8 @@
             0.9965
           ],
           "ci_method": "wilson",
-          "small_n": false
+          "small_n": false,
+          "primary": true
         },
         {
           "id": "wonder-ties",

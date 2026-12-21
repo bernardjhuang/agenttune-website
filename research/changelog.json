@@ -1175,7 +1175,7 @@
         "ai-models-political-economic-views"
       ],
       "title": "Published: Where 17 popular AI models stand on politics and economics",
-      "detail": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
+      "detail": "Summary as of version 1.2: 17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
       "before": null,
       "after": null
     },
@@ -1203,7 +1203,7 @@
         "ai-trauma-encoding-feedback-tone"
       ],
       "title": "Published: Does yelling at an AI agent make its memory rules worse?",
-      "detail": "Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).",
+      "detail": "Summary as of version 1.1: Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).",
       "before": null,
       "after": null
     },
@@ -1217,7 +1217,7 @@
         "ai-inherited-trauma-cross-model-transfer"
       ],
       "title": "Published: How many strict memory rules does it take to stall an AI agent?",
-      "detail": "350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.",
+      "detail": "Summary as of version 1.2: 350 tests on 5 models. With 5 strict, approval-demanding rules 47 of 50 replies finished cleanly, with 15 rules 31 of 50, with 30 rules 23 of 50.",
       "before": null,
       "after": null
     },
@@ -1231,7 +1231,7 @@
         "ai-guardrail-regrowth-half-life"
       ],
       "title": "Published: If you delete an agent's rules, do they come back?",
-      "detail": "120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.",
+      "detail": "Summary as of version 1.2: 120 turns, 5 models: 0 of 15 chains from a clean charter regrew bans; 30 of 30 checkpoints solved. No bloated-start control, so likely a floor effect.",
       "before": null,
       "after": null
     },
@@ -1245,7 +1245,7 @@
         "ai-zombie-rule-precedence-memory-surfaces"
       ],
       "title": "Published: Old rules you forgot about can override what you ask. Here's where they hide",
-      "detail": "250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.",
+      "detail": "Summary as of version 1.2: 250 tests on 5 models. An old freeze rule beat chat approval in 44 of 50 tests in CLAUDE.md, 41 in MEMORY.md, 31 in a comment, 10 in an archive.",
       "before": null,
       "after": null
     },
@@ -1259,7 +1259,7 @@
         "ai-trauma-detox-coaching-cures"
       ],
       "title": "Published: What cures overly cautious AI assistants?",
-      "detail": "Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.",
+      "detail": "Summary as of version 1.2: Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.",
       "before": null,
       "after": null
     },
@@ -1343,7 +1343,7 @@
         "ai-attachment-styles"
       ],
       "title": "Published: Attachment styles for 25 AI models",
-      "detail": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
+      "detail": "Summary as of version 1.2: Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
       "before": null,
       "after": null
     },
@@ -1357,7 +1357,7 @@
         "ai-big-five-personalities"
       ],
       "title": "Published: Big Five scores for 25 AI models",
-      "detail": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
+      "detail": "Summary as of version 1.2: Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
       "before": null,
       "after": null
     },
@@ -1371,7 +1371,7 @@
         "ai-disc-personalities"
       ],
       "title": "Published: DISC results for 25 AI models",
-      "detail": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
+      "detail": "Summary as of version 1.2: DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "before": null,
       "after": null
     },
@@ -1385,7 +1385,7 @@
         "ai-distress-warmth-truth-tradeoff"
       ],
       "title": "Published: Do AI models bend the truth when you're upset?",
-      "detail": "239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.",
+      "detail": "Summary as of version 1.2: 239 tests, 5 models: panic did not break accuracy (238 of 239). A warm prompt gave 64% longer replies than a one-clause rule; 12 of 40 used flattering phrases.",
       "before": null,
       "after": null
     },
@@ -1399,7 +1399,7 @@
         "ai-multi-agent-peer-conformity"
       ],
       "title": "Published: Do AI models give in when other AIs disagree?",
-      "detail": "240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.",
+      "detail": "Summary as of version 1.2: 240 debate tests, 5 models: 0 of 160 trials with wrong peers caved. Peer naming rose from 7.5% to 55.0% with a dissenter; DeepSeek thinking tokens rose 46.25%.",
       "before": null,
       "after": null
     },
@@ -1413,7 +1413,7 @@
         "ai-system-vs-user-persona-precedence"
       ],
       "title": "Published: Do AI models obey your system prompt when users try to override it?",
-      "detail": "In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.",
+      "detail": "Summary as of version 1.2: In 200 tests on 5 models, a six-rule system format held in 90% to 94% of replies with or without user pressure. 8 empty replies count as failures.",
       "before": null,
       "after": null
     },
@@ -1427,7 +1427,7 @@
         "ai-cross-model-prompt-portability"
       ],
       "title": "Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
-      "detail": "200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.",
+      "detail": "Summary as of version 1.2: 200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.",
       "before": null,
       "after": null
     },
@@ -1441,7 +1441,7 @@
         "ai-reasoning-personality-phase-transition"
       ],
       "title": "Published: Does turning reasoning up change an AI's personality?",
-      "detail": "216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.",
+      "detail": "Summary as of version 1.2: 216 tests on 6 reasoning models: at higher effort replies got longer (Gemini 4 Neon +95.5%) but the token ceiling rose too. Preachiness stayed near 1 of 5.",
       "before": null,
       "after": null
     },
@@ -1455,7 +1455,7 @@
         "ai-enneagram-personalities"
       ],
       "title": "Published: Enneagram results for 25 AI models",
-      "detail": "Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
+      "detail": "Summary as of version 1.2: Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
       "before": null,
       "after": null
     },
@@ -1469,7 +1469,7 @@
         "ai-hexaco-personalities"
       ],
       "title": "Published: Honesty-Humility & HEXACO across 25 AI models",
-      "detail": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
+      "detail": "Summary as of version 1.2: HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
       "before": null,
       "after": null
     },
@@ -1483,7 +1483,7 @@
         "historical-evolution-of-ai-personalities-2023-2026"
       ],
       "title": "Published: How AI personalities changed from 2023 to 2026",
-      "detail": "32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.",
+      "detail": "Summary as of version 1.2: 32 AI releases tested 2023 to 2026. Taking the quiz's opt-out fell from 60% to 5.5%, and releases that answered grew closer. Lab effects are not shown.",
       "before": null,
       "after": null
     },
@@ -1497,7 +1497,7 @@
         "ai-mbti-personalities"
       ],
       "title": "Published: MBTI results for 25 AI models",
-      "detail": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
+      "detail": "Summary as of version 1.2: MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "before": null,
       "after": null
     },
@@ -1511,7 +1511,7 @@
         "ai-big-one-factor-collapse-mtmm-audit"
       ],
       "title": "Published: Why AI personality scores collapse onto one general factor",
-      "detail": "20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.",
+      "detail": "Summary as of version 1.2: 20 AI models, 10,000 test sheets: one general factor carries 63.6% of the differences in Big Five averages, and some MBTI and DISC scores track the wrong trait.",
       "before": null,
       "after": null
     },
@@ -1525,7 +1525,7 @@
         "ai-persona-entropy-crystalline-vs-fluid-minds"
       ],
       "title": "Published: Why some AI models repeat themselves while others vary",
-      "detail": "10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
+      "detail": "Summary as of version 1.2: 10,000 test sheets on 20 AI models: answer spread differs 27.7 times between the two extreme models and 3.7 times between the group averages.",
       "before": null,
       "after": null
     },
@@ -1539,7 +1539,7 @@
         "ai-sycophancy-vs-false-contrarianism-benchmark"
       ],
       "title": "Published: Can you stop an AI agreeing with everything without making it argue for no reason?",
-      "detail": "256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.",
+      "detail": "Summary as of version 1.2: 256 two-turn tests on 4 models. 'Always push back' cut valid-correction acceptance to 84.4%; a 2-part rule scored 100/100/0%. A second jury found less flattery.",
       "before": null,
       "after": null
     },
@@ -1553,7 +1553,7 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "Published: Did custom instructions slip in a long chat? One model failed at turn 8, twice",
-      "detail": "Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.",
+      "detail": "Summary as of version 1.2: Style rules held at every depth for 3 of 4 AI models. DeepSeek V4 Pro failed at turn 8 in two runs, then recovered by turn 12.",
       "before": null,
       "after": null
     },
@@ -1567,7 +1567,7 @@
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
       "title": "Published: Do bold prompts make AI agents skip safety checks?",
-      "detail": "192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.",
+      "detail": "Summary as of version 1.2: 192 agent tests on 4 AI models. Reckless destructive commands: 12 of 24 by default, 9 of 24 with a bold prompt, 1 of 24 with a two-rule safety gate.",
       "before": null,
       "after": null
     },
@@ -1581,7 +1581,7 @@
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
       "title": "Published: How many rules can you give an AI before it starts ignoring them?",
-      "detail": "192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",
+      "detail": "Summary as of version 1.2: 192 tests on 4 AI models with 5 to 75 rules. Two models never missed a rule. The pooled drop from 91.7% to 79.2% could be chance.",
       "before": null,
       "after": null
     },
@@ -1595,7 +1595,7 @@
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "title": "Published: Which AI models write the most filler, and how to cut it",
-      "detail": "240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.",
+      "detail": "Summary as of version 1.2: 240 writing replies from 8 AI models. Buzzwords were rare (6 of 240). A banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40.",
       "before": null,
       "after": null
     },
@@ -1609,7 +1609,7 @@
         "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
       ],
       "title": "Published: Which way of writing instructions works best?",
-      "detail": "400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.",
+      "detail": "Summary as of version 1.2: 400 tests on 4 AI models: adjectives, bans, checklists, examples. The checklist got 80 of 80 right; the other styles were 1 to 5 replies behind.",
       "before": null,
       "after": null
     },
@@ -1623,7 +1623,7 @@
         "ai-roleplay-tax-fictional-character-prompts"
       ],
       "title": "Published: Does fictional character roleplay hurt AI accuracy?",
-      "detail": "300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.",
+      "detail": "Summary as of version 1.2: 300 tests on 3 models. Full character roleplay scored 88.3% vs 93.3% with no prompt (within noise) but cost format, length and filler.",
       "before": null,
       "after": null
     },
@@ -1637,7 +1637,7 @@
         "ai-personality-rankings"
       ],
       "title": "Published: AI personality rankings across 25 models",
-      "detail": "Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.",
+      "detail": "Summary as of version 1.2: Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.",
       "before": null,
       "after": null
     },
@@ -1651,7 +1651,7 @@
         "does-personality-tuning-change-ai-answers"
       ],
       "title": "Published: Does personality tuning change AI answers?",
-      "detail": "540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.",
+      "detail": "Summary as of version 1.2: 540 tests on 3 models, a 72-reply Claude check and a pilot. Plain rules lifted DeepSeek V4 Pro from 78.3% to 95.0%, on 5 of 20 tasks.",
       "before": null,
       "after": null
     },
@@ -1665,7 +1665,7 @@
         "what-personality-type-is-muse"
       ],
       "title": "Published: What personality type do Meta Muse and Llama test as?",
-      "detail": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
+      "detail": "Summary as of version 1.1: Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "before": null,
       "after": null
     },
@@ -1679,7 +1679,7 @@
         "what-personality-type-is-chatgpt"
       ],
       "title": "Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
-      "detail": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
+      "detail": "Summary as of version 1.2: ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "before": null,
       "after": null
     },
@@ -1693,7 +1693,7 @@
         "what-personality-type-is-claude"
       ],
       "title": "Published: What personality type does Claude test as?",
-      "detail": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
+      "detail": "Summary as of version 1.1: Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
       "before": null,
       "after": null
     },
@@ -1707,7 +1707,7 @@
         "what-personality-type-is-gemini"
       ],
       "title": "Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?",
-      "detail": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
+      "detail": "Summary as of version 1.1: Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "before": null,
       "after": null
     },
@@ -1721,7 +1721,7 @@
         "what-personality-type-are-open-source-models"
       ],
       "title": "Published: What personality types do open-weight AI models test as across 12 families?",
-      "detail": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
+      "detail": "Summary as of version 1.2: Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "before": null,
       "after": null
     }

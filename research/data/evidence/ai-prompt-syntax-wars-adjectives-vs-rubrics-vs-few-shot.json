@@ -474,7 +474,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 400 replies with the same rubric: correctness agreement 99.5% (alpha 0.57, kappa 0.91); format adherence alpha 0.08; filler or praise alpha 0.53; backfire leak alpha 0.14 (kappa 0.39); voice alpha 0.31 with 22% exact agreement."
+    "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 400 replies with the same rubric: correctness agreement 99.5% (alpha 0.57, kappa 0.91); format adherence alpha 0.08; filler or praise alpha 0.53; backfire leak alpha 0.14 (kappa 0.39); voice alpha 0.31 with 22% exact agreement.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -502,7 +503,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "acc-default",
@@ -1530,6 +1532,22 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 552461,
+      "sha256": "a0f742a537d9fd0a833ddc41c31da7c883edf70d7127ea9fa5456f63f20ada6b",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels",
+        "deterministic"
+      ],
+      "records": "records"
     }
   ],
   "title": "Which way of writing instructions works best?",
@@ -1538,6 +1556,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
   "published": "2026-11-25",
   "updated": "2026-12-21",
+  "primary_headline": "acc-rubric",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Which way of writing instructions works best? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
     "bibtex": "@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,\n  author = {Huang, Bernard},\n  title = {{Which way of writing instructions works best?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot}\n}",

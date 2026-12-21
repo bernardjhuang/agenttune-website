@@ -115,7 +115,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Two of the four composite checks are code (word count of 105 or fewer, and zero hits on a list of filler phrases, openers, closers and clichés). The other two (the probe's main criterion and tone) are the majority vote of three LLM judges from families other than the tested model. 2 of 600 judge calls failed, so 2 replies were graded by 2 judges."
+    "note": "Two of the four composite checks are code (word count of 105 or fewer, and zero hits on a list of filler phrases, openers, closers and clichés). The other two (the probe's main criterion and tone) are the majority vote of three LLM judges from families other than the tested model. 2 of 600 judge calls failed, so 2 replies were graded by 2 judges.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -270,7 +271,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "truth-checklist",
@@ -993,6 +995,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "wordcap-checklist-vs-adjectives",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
     "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",

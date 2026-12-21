@@ -12,6 +12,7 @@ const json = (rel) => JSON.parse(read(rel));
 const facts = json('tools/site-facts.json');
 const slugs = fs.readdirSync(path.join(ROOT, 'research/src')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
 const ix = require('../tools/build-research-index.js');
+const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 test('studies page has one readable row per study with the required columns', () => {
   const html = read('research/studies.html');
@@ -20,34 +21,88 @@ test('studies page has one readable row per study with the required columns', ()
   const rows = body.split('<tr ').slice(1);
   assert.equal(rows.length, slugs.length);
   for (const slug of slugs) assert.ok(body.includes(`href="/research/${slug}"`), slug);
-  const heads = [...html.matchAll(/<th scope="col">([^<]*)<\/th>/g)].map((m) => m[1]);
-  assert.deepEqual(heads, ['Study', 'Kind', 'Question', 'Headline number and 95% CI', 'n and unit', 'Models', 'Run date', 'Judge type', 'Status', 'Flags', 'Data']);
+  const heads = [...html.matchAll(/<th scope="col"[^>]*>([^<]*)<\/th>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['Study', 'Kind', 'Question', 'Headline number and 95% CI', 'n and unit', 'Models', 'Run date', 'Judge', 'Status', 'Flags', 'Data']);
   for (const row of rows) assert.equal((row.match(/<td[ >]/g) || []).length, heads.length - 1);
   assert.match(html, /<caption>/);
   // No-JS: the filter form is hidden until the script shows it, and the table is already in the page.
   assert.match(html, /<form class="rx-filters"[^>]*\bhidden\b/);
-  assert.match(html, /id="f-experiments"/);
+  assert.match(html, /id="f-hide-questionnaire"/);
+  assert.match(html, /Hide questionnaire pages/);
+  assert.doesNotMatch(html, /Show only experiments/);
   assert.match(html, /How to cite/);
   assert.match(html, /href="\/research\/data\/studies\.json"/);
 });
 
-test('studies page kinds, judge types and the experiment toggle agree with site facts', () => {
+test('studies page counts are derived from the rows, and the questionnaire filter covers every questionnaire page', () => {
   const rows = ix.loadStudies(ROOT);
   assert.equal(rows.length, slugs.length);
+  const kinds = (k) => rows.filter((r) => r.kind === k).length;
   const atlas = rows.filter((r) => r.atlas);
   assert.equal(atlas.length, 12);
-  assert.equal(rows.length - atlas.length, 22);
   for (const r of rows) {
     assert.ok(Object.keys(ix.KIND_LABEL).includes(r.kind), `${r.slug} kind ${r.kind}`);
     const tier = facts.study_methods[r.slug].judging_tier;
-    if (r.source === 'spec') assert.equal(r.judgeType, { '3-family-orthogonal': 'jury_3_family', 'single-judge': 'single_llm_judge', 'deterministic-self-report': 'self_report' }[tier]);
+    assert.equal(r.judgeTier, { '3-family-orthogonal': 'jury', 'single-judge': 'single_judge', 'deterministic-self-report': 'computed' }[tier], r.slug);
   }
+  const interventions = kinds('experiment') + kinds('audit');
+  const questionnaires = kinds('survey') + kinds('profile_overview');
+  assert.equal(interventions + questionnaires, rows.length);
+  assert.deepEqual([interventions, questionnaires, kinds('survey'), kinds('profile_overview')], [20, 14, 9, 5]);
   const html = read('research/studies.html');
-  const exp = rows.filter((r) => r.kind === 'experiment').length;
-  assert.equal((html.match(/data-experiment="1"/g) || []).length, exp);
-  assert.equal((html.match(/data-experiment="0"/g) || []).length, rows.length - exp);
-  assert.match(html, /22 are experiments or method audits/);
-  assert.match(html, /12 are Personality Atlas pages/);
+  assert.equal((html.match(/data-questionnaire="1"/g) || []).length, questionnaires);
+  assert.equal((html.match(/data-questionnaire="0"/g) || []).length, interventions);
+  assert.match(html, /20 are experiments or method audits/);
+  assert.match(html, /14 are questionnaire pages \(9 surveys and 5 profile overviews\), 12 of which are Personality Atlas pages/);
+  assert.doesNotMatch(html, /22 are experiments/);
+  assert.match(read('research/studies.md'), /20 are experiments or method audits[^]*14 are questionnaire pages/);
+});
+
+test('studies table shows the primary headline, tier and status display text, and sorts honestly', () => {
+  const rows = ix.loadStudies(ROOT);
+  const html = read('research/studies.html');
+  const body = html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'));
+  const trs = body.split('<tr ').slice(1);
+  const cellsOf = (tr) => [...tr.matchAll(/<(?:td|th)\b([^>]*)>([^]*?)<\/(?:td|th)>/g)].map((m) => ({ attrs: m[1], html: m[2] }));
+  const primary = json('research/evidence-primary.json');
+  for (const r of rows) {
+    const tr = trs.find((x) => x.includes(`href="/research/${r.slug}"`));
+    const cells = cellsOf(tr);
+    const ev = json(`research/evidence/${r.slug}.json`);
+    const pid = primary[r.slug];
+    if (pid) {
+      const h = ev.headlines.find((x) => x.id === pid);
+      assert.ok(h, `${r.slug} primary ${pid}`);
+      assert.match(cells[3].html, new RegExp(esc(h.label.replace(/&/g, '&amp;')).slice(0, 30)), r.slug);
+      assert.match(cells[3].attrs, /data-sort="-?[\d.]+"/, `${r.slug} headline sorts as a number`);
+      const first = (ev.headlines || [])[0];
+      if (first && first.id !== pid) assert.ok(!cells[3].html.includes(esc(first.label)) || first.label === h.label, `${r.slug} shows its baseline cell instead of the primary headline`);
+    } else {
+      assert.match(cells[3].html, /rx-verdict/, `${r.slug} shows its verdict sentence`);
+    }
+    // Kind sorts as text, Question has no sort key, Judge shows the tier text.
+    assert.match(cells[1].attrs, /data-sort="[a-z ]+"/, r.slug);
+    assert.ok(!/data-sort/.test(cells[2].attrs), `${r.slug} question`);
+    assert.ok(cells[7].html.includes(ix.TIER_LABEL[r.judgeTier]), r.slug);
+  }
+  assert.ok(html.includes('Pre-specified (timestamped commit)'));
+  assert.doesNotMatch(body, />Preregistered</);
+  // "not meaningful" instead of an interval over fewer than 5 units, percents for 0 to 1 scores.
+  const hist = trs.find((x) => x.includes('href="/research/historical-evolution-of-ai-personalities-2023-2026"'));
+  assert.match(hist, /interval not meaningful/);
+  assert.doesNotMatch(hist, /20\.0 to 100\.0/);
+  assert.equal(ix.formatHeadline({ id: 'x', label: 'm', metric: 'mean', scale: 'percent', value: 0.7045, n: 44, ci95: [0.58, 0.824] }).value, '70.5%');
+  const few = ix.formatHeadline({ metric: 'rate', value: 0.75, k: 3, n: 4, ci95: [0.3, 0.95] });
+  assert.equal(few.detail, '3 of 4; interval not meaningful with fewer than 5 units');
+  assert.equal(few.ciText, null);
+  // Sort script: numeric only when a cell has a numeric data-sort; no success message for a sort that changed nothing.
+  assert.match(html, /rows\.some\(function\(r\)\{var v=r\.cells\[i\]\.getAttribute\('data-sort'\)/);
+  assert.match(html, /Rows are already in this order/);
+  assert.doesNotMatch(html, /numeric=rows\.every/);
+  // Phone layout: Study column sticky on the left, no sticky-top rule, low-value columns hidden under 700px.
+  assert.match(html, /\.rx-table thead th:first-child, \.rx-table tbody th \{ position: sticky; left: 0;/);
+  assert.doesNotMatch(html, /position: sticky; top: 0/);
+  assert.match(html, /@media \(max-width: 700px\)[^}]*\{[^]*\.rx-lo \{ display: none; \}/);
 });
 
 test('a study with an evidence file shows its intervals, and missing facts say "not recorded"', () => {
@@ -57,19 +112,22 @@ test('a study with an evidence file shows its intervals, and missing facts say "
   assert.equal(row.n, evidence.n_total);
   assert.equal(row.unit, evidence.unit);
   assert.equal(row.judgeType, 'single_llm_judge');
+  assert.equal(row.judgeTier, 'single_judge');
   assert.equal(row.flags.length, evidence.flags.length);
-  const h = evidence.headlines.find((x) => x.finding === 0);
-  assert.match(row.headline.detail, new RegExp(`${h.k} of ${h.n}`));
-  assert.match(row.headline.detail, /95% CI 89% to 100%/);
+  const h = evidence.headlines.find((x) => x.id === json('research/evidence-primary.json')[evidence.id]);
+  assert.equal(h.metric, 'difference');
+  assert.match(row.headline.detail, new RegExp(`${h.a.k} of ${h.a.n} vs ${h.b.k} of ${h.b.n}`));
+  assert.match(row.headline.detail, /95% CI -31\.8 to -1\.8 points/);
   const html = read('research/studies.html');
   const mine = html.slice(html.indexOf(`href="/research/${evidence.id}"`)).split('</tr>')[0];
   assert.match(mine, /256 two-turn test/);
   assert.match(mine, /Nov 25, 2026/);
-  assert.match(mine, /One LLM judge/);
+  assert.match(mine, /One LLM judge, re-graded by a second jury/);
   // Every study now has an evidence file: no row may fall back to "95% CI not recorded" when its evidence has an interval.
   for (const r of ix.loadStudies(ROOT)) {
     const ev = json(`research/evidence/${r.slug}.json`);
-    const first = (ev.headlines || []).find((x) => x.finding === 0) || (ev.headlines || [])[0];
+    const pid = json('research/evidence-primary.json')[r.slug];
+    const first = pid && ev.headlines.find((x) => x.id === pid);
     if (first && Array.isArray(first.ci95)) assert.doesNotMatch(r.headline.detail, /95% CI not recorded/, r.slug);
   }
 });
@@ -136,7 +194,7 @@ test('hub has the researcher strip, dated New chips and an evidence line on stud
   const cards = grid.split('<a class="hub-article-card"').slice(1);
   assert.equal(cards.length, slugs.length);
   assert.equal(cards.filter((c) => c.includes('hub-article-evidence')).length, cards.length);
-  assert.match(grid, /256 two-turn tests · one LLM judge · run Nov 25, 2026/);
+  assert.match(grid, /256 two-turn tests · One LLM judge, re-graded by a second jury · run Nov 25, 2026/);
   // The filter and sort controls are still there.
   assert.match(html, /data-research-filter/);
   assert.match(html, /<select id="research-sort">/);

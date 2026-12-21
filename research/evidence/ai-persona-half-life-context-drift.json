@@ -418,6 +418,53 @@
       "ci_method": "bootstrap",
       "small_n": false,
       "scale": "percent"
+    },
+    {
+      "id": "replication-deepseek-turn8-minus-turn1-all-rules",
+      "finding": null,
+      "label": "Replication, DeepSeek V4 Pro, prose rules: replies that followed all four style rules, turn 8 minus turn 1 (the original run showed the same dip: 5 of 16 rule checks at turn 8)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "system_prose",
+            "depth": "turn_8",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "adherence_score",
+            "gte": 1
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "system_prose",
+            "depth": "turn_1",
+            "model": "deepseek-v4-pro"
+          },
+          "success": {
+            "field": "adherence_score",
+            "gte": 1
+          }
+        }
+      },
+      "a": {
+        "k": 0,
+        "n": 12
+      },
+      "b": {
+        "k": 12,
+        "n": 12
+      },
+      "value": -1,
+      "ci95": [
+        -1,
+        -0.6571
+      ],
+      "ci_method": "newcombe",
+      "small_n": true
     }
   ],
   "per_model": [

@@ -153,7 +153,8 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": null,
-    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report."
+    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). No LLM judge grades them, so there is no judge agreement to report.",
+    "tier": "computed"
   },
   "headlines": [
     {
@@ -177,7 +178,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "not-secure",
@@ -953,6 +955,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-attachment-styles.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "secure",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Attachment styles for 25 AI models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-attachment-styles",
     "bibtex": "@techreport{huang2026_ai_attachment_styles,\n  author = {Huang, Bernard},\n  title = {{Attachment styles for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-attachment-styles}\n}",

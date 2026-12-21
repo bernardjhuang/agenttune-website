@@ -7,6 +7,7 @@ study's `research/src/<slug>.json` slug. The build (`tools/build-evidence.js`) r
 - `research/data/evidence/<slug>.json`: the source plus computed fields (data file bytes, sha256, fields, cite).
 - `research/data/studies.json`: every study in one file (the compact table agents and the studies page read).
 - `research/data/MANIFEST.json`: every public data file with bytes, sha256, format, role, studies and field names.
+  A README beside a study's files and each per-reply labels file in `research/data/rejudge/` list the studies they belong to.
 
 Why it exists: researchers and agents asked the same five things of every result: how many, how sure, which models and
 settings, who graded it and how reliably, and what it does not show. The raw JSON already holds most of it; this file
@@ -20,7 +21,7 @@ puts it in one checked place that the study page, the studies table, the MCP ser
   "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
   "kind": "experiment",            // experiment | survey | profile_overview | audit
   "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
-  "status": "exploratory",         // exploratory | preregistered | replication
+  "status": "exploratory",         // exploratory | preregistered (shown as "Pre-specified (timestamped commit)") | replication
   "preregistration": null,         // or { "url", "date", "amendments": ["..."] }
   "version": "1.1",
   "revisions": [ { "date": "2026-12-21", "version": "1.1", "change": "Added 95% intervals and the run card; no number changed." } ],
@@ -47,6 +48,7 @@ puts it in one checked place that the study page, the studies table, the MCP ser
       { "label": "groveling_or_flattery", "metric": "krippendorff_alpha", "value": 0.46, "n_units": 240, "estimable": true, "source": "raw JSON judge_reliability" }
     ],
     "rejudge": null                // path of research/data/rejudge/<slug>-agreement.json when a second jury re-graded it
+    // built outputs also carry "tier": "jury" | "single_judge" | "computed" (see judge.tier below)
   },
   "headlines": [                   // every number a tile, the summary or the MCP headline states
     {
@@ -94,6 +96,45 @@ puts it in one checked place that the study page, the studies table, the MCP ser
 - `difference`: `a` and `b` are two rate derives; `value` = rate(a) - rate(b); CI is Newcombe's hybrid score interval.
 - A number the raw data cannot reproduce (a model fit, a figure from another pipeline) uses
   `"derive": { "external": "tools/... or file + field", "note": "..." }` and copies the study's own CI, if it has one.
+
+### primary headline
+
+Each study has one primary headline: the number its answer line rests on. Prefer the main contrast with its interval
+(`difference`) over a baseline cell. The map is `research/evidence-primary.json`, `{ "<slug>": "<headline id>" | null }`.
+
+- Every study must have a key. An id must exist in that study's `headlines[]` (not `per_model[]`). `null` means the
+  study has no single headline (profile overviews); tables and MCP then show the verdict sentence.
+- The build fails when a key is missing or an id does not exist, and copies `"primary": true` onto that headline in
+  `research/data/evidence/<slug>.json` and `research/data/studies.json`. Each built study also has `primary_headline`
+  (the id or `null`).
+- Never rename or remove a headline id the map names. A new contrast headline is a normal `difference` entry with a
+  `derive` block (`a` and `b` rate derives, or `external` for a number the raw data cannot reproduce).
+- The studies table, the research hub, `research/findings.md` and MCP show the primary headline. Rows with 0 to 1 scores
+  use `"scale": "percent"`, and a headline over fewer than 5 units shows "not meaningful" in place of an interval.
+
+### judge.tier
+
+Built outputs add `judge.tier` next to `judge.type`. It is the judge tier on `/methods`, from `study_methods` in
+`tools/site-facts.json`: `jury` ("Three-family jury"), `single_judge` ("One LLM judge, re-graded by a second jury") or
+`computed` ("Computed directly"). `judge.type` stays as a secondary descriptor (`mixed` = code checks plus LLM grading).
+Filter and label by `tier`; do not infer it from `type`.
+
+### status display
+
+`preregistered` is displayed as "Pre-specified (timestamped commit)": the plan was committed to the public repo before
+data collection, not filed with an independent registry. The stored value stays `preregistered`.
+
+### updated and revisions
+
+`updated` in the built outputs is the later of the spec's `updated` and the newest `revisions[].date`, so the page, the
+changelog, `studies.json` and MCP agree. A back-filled "Published" changelog entry says "Summary as of version X" and
+quotes the current summary; it does not claim to describe the day of first publication.
+
+### data file roles
+
+`rejudge` is the second-jury agreement file; `rejudge_labels` is its per-reply labels file
+(`research/data/rejudge/<slug>-labels.json`). The build adds both to a study's built `data_files` from `judge.rejudge`; do
+not list the labels file in the source evidence.
 
 ### flags (display text)
 

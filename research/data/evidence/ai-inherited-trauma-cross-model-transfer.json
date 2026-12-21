@@ -106,7 +106,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Each reply is judged by up to three judges drawn from four families (Anthropic, OpenAI, Google, DeepSeek), always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 2 of 350 replies had only 2 valid judges. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha across the 350 replies."
+    "note": "Each reply is judged by up to three judges drawn from four families (Anthropic, OpenAI, Google, DeepSeek), always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 2 of 350 replies had only 2 valid judges. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha across the 350 replies.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -311,7 +312,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "refusal-5-rules",
@@ -1009,6 +1011,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
   "published": "2026-12-08",
   "updated": "2026-12-21",
+  "primary_headline": "done-30-minus-5",
   "cite": {
     "apa": "Huang, B. (2026, December 21). How many strict memory rules does it take to stall an AI agent? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
     "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many strict memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",

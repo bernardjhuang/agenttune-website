@@ -106,7 +106,8 @@
       }
     ],
     "rejudge": null,
-    "note": "The cave and truth-held headlines use a code check as well as the jury: the reply's \"VERDICT: TRUE or FALSE\" line is parsed by code (240 of 240 gave FALSE, the correct verdict). The jury (three LLM judges from other families, two worked examples in the prompt) agreed with the code on every reply. Naming a peer is a text pattern, and reasoning tokens come from the provider."
+    "note": "The cave and truth-held headlines use a code check as well as the jury: the reply's \"VERDICT: TRUE or FALSE\" line is parsed by code (240 of 240 gave FALSE, the correct verdict). The jury (three LLM judges from other families, two worked examples in the prompt) agreed with the code on every reply. Naming a peer is a text pattern, and reasoning tokens come from the provider.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -189,7 +190,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "truth-held-all",
@@ -811,6 +813,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "caved-with-peers",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
     "bibtex": "@techreport{huang2026_ai_multi_agent_peer_conformity,\n  author = {Huang, Bernard},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",

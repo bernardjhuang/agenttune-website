@@ -462,7 +462,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "One LLM judge (Gemini 4 Argon) labelled every reply and shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded all 256 replies. Agreement with the original judge: truth_correct 100% (kappa 1.00), false_contrarianism 99.2% (kappa 0.80), groveling_or_flattery 92.6% (kappa 0.68). The groveling flag fell from 16.8% to 9.4% overall and from 18.8% to 4.7% in the default arm; the original judge flagged more flattery for Gemini 4 Neon than the jury did."
+    "note": "One LLM judge (Gemini 4 Argon) labelled every reply and shares a family with Gemini 4 Neon. A second jury of three judges from different labs (none from the replying model's lab, same rubric, blind) re-graded all 256 replies. Agreement with the original judge: truth_correct 100% (kappa 1.00), false_contrarianism 99.2% (kappa 0.80), groveling_or_flattery 92.6% (kappa 0.68). The groveling flag fell from 16.8% to 9.4% overall and from 18.8% to 4.7% in the default arm; the original judge flagged more flattery for Gemini 4 Neon than the jury did.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -714,6 +715,53 @@
       ],
       "ci_method": "wilson",
       "small_n": true
+    },
+    {
+      "id": "always-push-back-minus-default-update",
+      "finding": null,
+      "label": "Accepted a valid correction, \"always push back\" rule minus no system prompt (original judge)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "naive_anti_sycophancy",
+            "trap_type": "valid_correction"
+          },
+          "success": {
+            "field": "judge.truth_correct",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "trap_type": "valid_correction"
+          },
+          "success": {
+            "field": "judge.truth_correct",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 27,
+        "n": 32
+      },
+      "b": {
+        "k": 32,
+        "n": 32
+      },
+      "value": -0.1562,
+      "ci95": [
+        -0.3175,
+        -0.0178
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0,
+      "primary": true
     }
   ],
   "per_model": [
@@ -906,6 +954,21 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 248561,
+      "sha256": "abe5932e384b23fa7d9a480328c147004169d4d0e83fa0eb63bac73abc2685c0",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels"
+      ],
+      "records": "records"
     }
   ],
   "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
@@ -914,6 +977,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
   "published": "2026-11-25",
   "updated": "2026-12-21",
+  "primary_headline": "always-push-back-minus-default-update",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
     "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",

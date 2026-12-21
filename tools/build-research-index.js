@@ -68,7 +68,12 @@ const FLAG_LABEL = {
   small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not preregistered', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
   self_report_instrument: 'Questionnaire answers, not behavior', legacy_instrument: 'Adapted or substituted items', mixed_sampling: 'Settings differ across models'
 };
-const STATUS_LABEL = { exploratory: 'Exploratory', preregistered: 'Preregistered', replication: 'Replication' };
+// "preregistered" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.
+const STATUS_LABEL = { exploratory: 'Exploratory', preregistered: 'Pre-specified (timestamped commit)', replication: 'Replication' };
+// Judge tier (judge.tier in the evidence outputs), the three tiers on /methods. judge.type stays as a secondary descriptor.
+const TIER_LABEL = { jury: 'Three-family jury', single_judge: 'One LLM judge, re-graded by a second jury', computed: 'Computed directly' };
+const TIER_ORDER = ['jury', 'single_judge', 'computed'];
+const TIER_FROM_JUDGE = { jury_3_family: 'jury', single_llm_judge: 'single_judge', deterministic: 'computed', self_report: 'computed' };
 const TIER_JUDGE = { '3-family-orthogonal': 'jury_3_family', 'single-judge': 'single_llm_judge', 'deterministic-self-report': 'self_report' };
 const CHANGE_TYPES = {
   new_study: 'New study', revision: 'Revision', correction: 'Correction', data: 'Data', method: 'Method', site: 'Site'
@@ -100,11 +105,16 @@ function formatPct(x) {
 function formatHeadline(h) {
   if (!h) return null;
   const ci = Array.isArray(h.ci95) ? h.ci95 : null;
+  // An interval over fewer than 5 units (2 release years, 2 extreme models) is not meaningful: say so instead of printing it.
+  const units = h.metric === 'difference' ? (h.a && h.b ? Math.min(h.a.n, h.b.n) : null) : (h.n != null ? h.n : null);
+  const tooFew = units != null && units < 5;
   let value;
   let ciText = null;
+  let sort = Number(h.value);
   if (h.metric === 'mean' && h.scale === 'percent') {
     const p1 = (x) => `${roundHalfEven(Number(x) * 100, 1).toFixed(1)}%`;
     value = p1(h.value);
+    sort = Number(h.value) * 100;
     if (ci) ciText = `95% CI ${p1(ci[0])} to ${p1(ci[1])}`;
   } else if (h.metric === 'mean') {
     const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
@@ -115,17 +125,24 @@ function formatHeadline(h) {
     const sign = h.value > 0 ? '+' : '';
     const pt = (x) => roundHalfEven(Number(x) * 100, 1).toFixed(1);
     value = `${sign}${pt(h.value)} points`;
+    sort = Number(h.value) * 100;
     if (ci) ciText = `95% CI ${pt(ci[0])} to ${pt(ci[1])} points`;
   } else {
     value = formatPct(h.value);
+    sort = Number(h.value) * 100;
     if (ci) ciText = `95% CI ${formatPct(ci[0])} to ${formatPct(ci[1])}`;
   }
-  const kn = h.k != null && h.n != null && h.metric !== 'mean' && h.metric !== 'difference' ? `${num(h.k)} of ${num(h.n)}` : null;
-  return { label: h.label || '', value, detail: [kn, ciText || (ci ? null : '95% CI not recorded')].filter(Boolean).join('; '), small: Boolean(h.small_n), ciText };
+  const kn = h.k != null && h.n != null && h.metric !== 'mean' && h.metric !== 'difference' ? `${num(h.k)} of ${num(h.n)}`
+    : h.metric === 'difference' && h.a && h.b ? `${num(h.a.k)} of ${num(h.a.n)} vs ${num(h.b.k)} of ${num(h.b.n)}`
+    : tooFew && h.metric === 'mean' ? `n = ${num(h.n)}` : null;
+  const ciPart = tooFew ? 'interval not meaningful with fewer than 5 units' : (ciText || (ci ? null : '95% CI not recorded'));
+  if (tooFew) ciText = null;
+  return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), ciText, sort: Number.isFinite(sort) ? sort : null };
 }
 
 function evidenceToRow(e) {
-  const hl = (e.headlines || []).find((h) => h.finding === 0) || (e.headlines || [])[0] || (e.headline && e.headline.metric ? e.headline : null);
+  // Only the primary headline (research/evidence-primary.json, marked "primary": true in studies.json) stands for a study.
+  const hl = (e.headlines || []).find((h) => h.primary) || (e.headline && e.headline.metric ? e.headline : null);
   const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id }));
   const judgeType = (e.judge && e.judge.type) || e.judge_type || null;
   return {
@@ -139,6 +156,8 @@ function evidenceToRow(e) {
     models: models.length ? models : null,
     modelCount: e.model_count != null ? e.model_count : models.length || null,
     judgeType,
+    judgeTier: (e.judge && e.judge.tier) || null,
+    updated: e.updated || null,
     flags: Array.isArray(e.flags) ? e.flags : null,
     headline: hl ? formatHeadline(hl) : null,
     dataFiles: (e.data_files || e.data || []).map((d) => (typeof d === 'string' ? { path: d, role: 'data' } : d)),
@@ -151,7 +170,7 @@ function evidenceToRow(e) {
 const loaded = new Map();
 function loadStudies(root = ROOT) {
   if (loaded.has(root)) return loaded.get(root);
-  const { CARD_COPY } = require('./research-hub');
+  const { CARD_COPY, cardTitle } = require('./research-hub');
   const src = path.join(root, 'research/src');
   const specs = fs.readdirSync(src).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')));
   const facts = readJson(root, 'tools/site-facts.json', { study_methods: {} });
@@ -162,6 +181,7 @@ function loadStudies(root = ROOT) {
   const sjList = !sj ? [] : Array.isArray(sj) ? sj : Array.isArray(sj.studies) ? sj.studies : Object.values(sj.studies || sj);
   const sjBySlug = new Map(sjList.filter((s) => s && (s.slug || s.id)).map((s) => [s.slug || s.id, s]));
   const exists = (rel) => fs.existsSync(path.join(root, rel));
+  const primaryMap = readJson(root, 'research/evidence-primary.json', {});
   const num0 = (meta) => { const m = String(meta).match(/(\d[\d,]*)/); return m ? Number(m[1].replace(/,/g, '')) : null; };
 
   const rows = specs.map((sp) => {
@@ -189,13 +209,13 @@ function loadStudies(root = ROOT) {
       dataFiles.push({ path: 'research/data/model-profiles/index.json', role: 'raw' });
       if (ATLAS_CSV[sp.slug]) dataFiles.push({ path: 'research/data/model-profiles/' + ATLAS_CSV[sp.slug], role: 'summary' });
     } else {
-      n = brief ? brief.sample_size : num0(copy.meta);
+      n = brief ? brief.sample_size : num0(copy.meta || '');
       const pn = pillNum ? Number(pillNum[1].replace(/,/g, '')) : null;
-      const metaNum = num0(copy.meta);
+      const metaNum = num0(copy.meta || '');
       const unitWord = /([\d,]+)\s+([A-Za-z]+)/.exec(sp.pill || '');
       if (unitWord && Number(unitWord[1].replace(/,/g, '')) === n) unit = unitWord[2].toLowerCase();
       else if (pn === n && pillNum) unit = pillNum[2].toLowerCase();
-      else if (metaNum === n) { const mu = /[\d,]+\s+([A-Za-z]+)/.exec(copy.meta); if (mu) unit = mu[1].toLowerCase(); }
+      else if (metaNum === n) { const mu = /[\d,]+\s+([A-Za-z]+)/.exec(copy.meta || ''); if (mu) unit = mu[1].toLowerCase(); }
       if (brief) {
         models = (brief.models || []).map((m) => ({ id: m, label: m }));
         // A brief that gives one descriptive string ("20 ... models") is a count, not a list of names.
@@ -212,7 +232,7 @@ function loadStudies(root = ROOT) {
     const judgeType = TIER_JUDGE[method.judging_tier] || null;
     const fallback = {
       kind: atlas ? atlasKind(sp.slug) : /^ai-(big-one|persona-entropy)/.test(sp.slug) ? 'audit' : 'experiment',
-      question: strip(copy.title),
+      question: strip(cardTitle(sp)),
       status: null,
       version: null,
       collected,
@@ -239,10 +259,19 @@ function loadStudies(root = ROOT) {
       row.source = 'evidence';
     }
     if (!row.revisions.length && ev && Array.isArray(ev.revisions)) row.revisions = ev.revisions;
+    // The table and cards show the primary headline only; a study with none (null in evidence-primary.json) shows its verdict sentence.
+    if (ev) {
+      const pid = primaryMap[sp.slug];
+      const ph = pid && (ev.headlines || []).find((h) => h.id === pid);
+      row.headline = ph ? formatHeadline(ph) : null;
+    }
+    if (!row.judgeTier) row.judgeTier = TIER_FROM_JUDGE[row.judgeType] || null;
+    const lastRev = (row.revisions || []).reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
+    const updated = [sp.updated, sp.published, lastRev, row.updated].filter(Boolean).sort().pop();
     row.dataFiles = row.dataFiles.filter((d) => d.path && exists(d.path));
     return {
-      slug: sp.slug, route: sp.route, title: strip(copy.title), h1: strip(sp.h1).replace(/\.$/, ''), description: strip(sp.description || ''),
-      published: sp.published, updated: sp.updated || sp.published, topics, atlas, meta: copy.meta, ...row
+      slug: sp.slug, route: sp.route, title: strip(cardTitle(sp)), h1: strip(sp.h1).replace(/\.$/, ''), description: strip(sp.description || ''),
+      verdict: strip(sp.verdict || ''), published: sp.published, topics, atlas, meta: copy.meta || '', ...row, updated
     };
   }).sort((a, b) => (b.collected ? b.collected.start : b.published).localeCompare(a.collected ? a.collected.start : a.published) || (b.n || 0) - (a.n || 0) || a.slug.localeCompare(b.slug));
   loaded.set(root, rows);
@@ -269,7 +298,9 @@ const CSS = `
   .rx-table { width: 100%; min-width: 1080px; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 400 13.5px/1.45 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; background: transparent; }
   .rx-table caption { text-align: left; font-size: 14px; color: var(--muted); padding: 0 0 8px; caption-side: top; }
   .rx-table th, .rx-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border-soft); }
-  .rx-table thead th { font: 600 11px/1.3 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); background: var(--bg); vertical-align: bottom; position: sticky; top: 0; }
+  .rx-table thead th { font: 600 11px/1.3 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); background: var(--bg); vertical-align: bottom; }
+  .rx-table thead th:first-child, .rx-table tbody th { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--border-soft); }
+  .rx-table thead th:first-child { z-index: 2; background: var(--bg); }
   .rx-table thead th button { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; display: inline-flex; gap: 4px; align-items: center; min-height: 24px; }
   .rx-table thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .rx-table thead th[aria-sort="ascending"] button::after { content: " \\2191"; }
@@ -301,7 +332,13 @@ const CSS = `
   .cl-ba dt { font-weight: 600; } .cl-ba dd { margin: 0; }
   .cl-studies { font-size: 13.5px; color: var(--muted); }
   .cl-studies a { color: var(--accent-text); }
-  @media (max-width: 680px) { .rx-filters > div, .rx-filters select { width: 100%; } }`;
+  .rx-table .rx-verdict { color: var(--text); }
+  @media (max-width: 700px) {
+    .rx-filters > div, .rx-filters select { width: 100%; }
+    .rx-table { min-width: 560px; }
+    .rx-table .rx-lo { display: none; }
+    .rx-table tbody th { min-width: 9rem; max-width: 11rem; }
+  }`;
 
 function shell({ route, title, description, eyebrow, h1, dateline, tldr, ogAlt, body, headExtra = '', ld = [], crumb }) {
   const url = SITE + route;
@@ -392,7 +429,7 @@ function studiesRow(r) {
   const hl = r.headline;
   const hlCell = hl
     ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ' <span class="rx-exp">exploratory, n under 20</span>' : ''}`
-    : missing();
+    : r.verdict ? `<span class="rx-verdict">${esc(r.verdict)}</span>` : missing();
   const nCell = r.n != null ? `${num(r.n)} ${r.unit ? esc(pluralUnit(r.unit, r.n)) : missing('unit not recorded')}` : missing();
   const modelsCell = r.modelCount
     ? (r.models && r.models.length
@@ -400,25 +437,26 @@ function studiesRow(r) {
       : `${r.modelCount} models`)
     : missing();
   const runCell = r.collected ? esc(fmtRange(r.collected)) : missing();
-  const judgeCell = r.judgeType ? esc(JUDGE_LABEL[r.judgeType] || r.judgeType) : missing();
+  const judgeCell = r.judgeTier ? esc(TIER_LABEL[r.judgeTier] || r.judgeTier) : missing();
   const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
   const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
   const data = r.dataFiles.length
-    ? r.dataFiles.slice(0, 3).map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'replication' ? 'Replication' : 'Data')}</a>`).join('<br>')
+    ? r.dataFiles.slice(0, 3).map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'rejudge_labels' ? 'Second jury labels' : d.role === 'replication' ? 'Replication' : 'Data')}</a>`).join('<br>')
       + (r.dataFiles.length > 3 ? `<br><a href="/research/${escAttr(r.slug)}#run-card">${r.dataFiles.length - 3} more files</a>` : '')
     : missing();
-  return `<tr data-kind="${kind}" data-judge="${r.judgeType || 'unknown'}" data-topics="${r.topics.join(' ')}" data-experiment="${kind === 'experiment' ? 1 : 0}">
-<th scope="row" data-sort="${escAttr(r.h1)}"><a href="${r.route}">${esc(r.h1)}</a></th>
-<td data-sort="${KIND_ORDER.indexOf(kind)}">${esc(KIND_LABEL[kind] || kind)}</td>
+  const questionnaire = kind === 'survey' || kind === 'profile_overview';
+  return `<tr data-kind="${kind}" data-judge="${r.judgeTier || 'unknown'}" data-topics="${r.topics.join(' ')}" data-questionnaire="${questionnaire ? 1 : 0}">
+<th scope="row" data-sort="${escAttr(r.h1.toLowerCase())}"><a href="${r.route}">${esc(r.h1)}</a></th>
+<td data-sort="${escAttr((KIND_LABEL[kind] || kind).toLowerCase())}">${esc(KIND_LABEL[kind] || kind)}</td>
 <td>${esc(r.question || NOT_RECORDED)}</td>
-<td>${hlCell}</td>
+<td${hl && hl.sort != null ? ` data-sort="${roundHalfEven(hl.sort, 4)}"` : ''}>${hlCell}</td>
 <td data-sort="${r.n != null ? r.n : -1}">${nCell}</td>
-<td data-sort="${r.modelCount || 0}">${modelsCell}</td>
+<td class="rx-lo" data-sort="${r.modelCount || 0}">${modelsCell}</td>
 <td data-sort="${r.collected ? r.collected.start : ''}">${runCell}</td>
-<td data-sort="${esc(r.judgeType || '')}">${judgeCell}</td>
-<td data-sort="${esc(r.status || '')}">${statusCell}</td>
-<td data-sort="${r.flags ? r.flags.length : -1}">${flagsCell}</td>
-<td>${data}</td>
+<td data-sort="${TIER_ORDER.indexOf(r.judgeTier)}">${judgeCell}</td>
+<td class="rx-lo" data-sort="${escAttr((STATUS_LABEL[r.status] || r.status || '').toLowerCase())}">${statusCell}</td>
+<td class="rx-lo" data-sort="${r.flags ? r.flags.length : -1}">${flagsCell}</td>
+<td class="rx-lo">${data}</td>
 </tr>`;
 }
 
@@ -426,13 +464,13 @@ const TABLE_SCRIPT = `
 (function(){
   var table=document.getElementById('studies-table'); if(!table) return;
   var body=table.tBodies[0], rows=[].slice.call(body.rows), form=document.getElementById('studies-filters');
-  var status=document.getElementById('studies-status'), only=document.getElementById('f-experiments');
+  var status=document.getElementById('studies-status'), hideQ=document.getElementById('f-hide-questionnaire');
   var sel={kind:document.getElementById('f-kind'),judge:document.getElementById('f-judge'),topic:document.getElementById('f-topic')};
   form.hidden=false;
   function show(){
     var shown=0;
     rows.forEach(function(r){
-      var ok=(!only.checked||r.dataset.experiment==='1')&&(!sel.kind.value||r.dataset.kind===sel.kind.value)&&(!sel.judge.value||r.dataset.judge===sel.judge.value)&&(!sel.topic.value||(' '+r.dataset.topics+' ').indexOf(' '+sel.topic.value+' ')>-1);
+      var ok=(!hideQ.checked||r.dataset.questionnaire==='0')&&(!sel.kind.value||r.dataset.kind===sel.kind.value)&&(!sel.judge.value||r.dataset.judge===sel.judge.value)&&(!sel.topic.value||(' '+r.dataset.topics+' ').indexOf(' '+sel.topic.value+' ')>-1);
       r.hidden=!ok; if(ok) shown++;
     });
     status.textContent='Showing '+shown+' of '+rows.length+' studies.';
@@ -440,17 +478,22 @@ const TABLE_SCRIPT = `
   form.addEventListener('change',show);
   form.addEventListener('reset',function(){setTimeout(show,0);});
   form.addEventListener('submit',function(e){e.preventDefault();});
-  [].slice.call(table.tHead.rows[0].cells).forEach(function(th,i){
-    var b=document.createElement('button'); b.type='button'; b.textContent=th.textContent; th.textContent=''; th.appendChild(b); th.setAttribute('aria-sort','none');
+  var heads=[].slice.call(table.tHead.rows[0].cells);
+  heads.forEach(function(th,i){
+    if(th.hasAttribute('data-nosort')) return;
+    var label=th.textContent;
+    var b=document.createElement('button'); b.type='button'; b.textContent=label; th.textContent=''; th.appendChild(b); th.setAttribute('aria-sort','none');
+    var numeric=rows.some(function(r){var v=r.cells[i].getAttribute('data-sort'); return v!==null&&v!==''&&!isNaN(+v);});
+    function key(r){var c=r.cells[i],v=c.getAttribute('data-sort'); if(v===null) v=c.textContent.trim(); if(numeric){return (v===''||isNaN(+v))?-Infinity:+v;} return String(v).toLowerCase();}
     b.addEventListener('click',function(){
       var dir=th.getAttribute('aria-sort')==='ascending'?'descending':'ascending';
-      [].slice.call(table.tHead.rows[0].cells).forEach(function(o){o.setAttribute('aria-sort','none');});
+      heads.forEach(function(o){if(o.hasAttribute('aria-sort')) o.setAttribute('aria-sort','none');});
       th.setAttribute('aria-sort',dir);
-      var numeric=rows.every(function(r){var c=r.cells[i]; var v=c.getAttribute('data-sort'); return v===null||v===''||!isNaN(+v);});
-      function key(r){var c=r.cells[i],v=c.getAttribute('data-sort'); if(v===null) v=c.textContent.trim(); return numeric?(v===''?-1:+v):String(v).toLowerCase();}
+      var before=rows.slice();
       rows.sort(function(a,c){var x=key(a),y=key(c),d=x<y?-1:x>y?1:0; return dir==='ascending'?d:-d;});
+      var moved=rows.some(function(r,j){return r!==before[j];});
       rows.forEach(function(r){body.appendChild(r);});
-      status.textContent='Sorted by '+th.textContent.toLowerCase()+', '+dir+'.';
+      status.textContent=moved?'Sorted by '+label.toLowerCase()+', '+dir+'.':'Rows are already in this order for '+label.toLowerCase()+'.';
     });
   });
   show();
@@ -460,18 +503,24 @@ function buildStudiesPage(rows, root = ROOT) {
   const total = rows.length;
   const byKind = (k) => rows.filter((r) => r.kind === k).length;
   const atlasN = rows.filter((r) => r.atlas).length;
-  const nonAtlas = total - atlasN;
+  // Every count below is derived from the rows, so the prose and the table cannot disagree.
+  const interventions = byKind('experiment') + byKind('audit');
+  const questionnaires = byKind('survey') + byKind('profile_overview');
+  if (interventions + questionnaires !== total) throw new Error(`studies page: kinds sum to ${interventions + questionnaires}, not ${total}`);
+  const atlasQuestionnaires = rows.filter((r) => r.atlas && (r.kind === 'survey' || r.kind === 'profile_overview')).length;
+  if (atlasQuestionnaires !== atlasN) throw new Error(`studies page: ${atlasN} Atlas pages but ${atlasQuestionnaires} are questionnaire pages`);
   const withEvidence = rows.filter((r) => r.source === 'evidence').length;
-  const judgeOptions = Object.keys(JUDGE_LABEL).filter((k) => rows.some((r) => r.judgeType === k));
+  const judgeOptions = TIER_ORDER.filter((k) => rows.some((r) => r.judgeTier === k));
   const kindOptions = KIND_ORDER.filter((k) => rows.some((r) => r.kind === k));
   const newest = rows.reduce((a, r) => (r.updated > a ? r.updated : a), '');
   const kindText = KIND_ORDER.filter((k) => byKind(k)).map((k) => `${byKind(k)} ${KIND_PLURAL[k]}`).join(', ');
   const select = (id, label, opts) => `<div><label for="${id}">${label}</label><select id="${id}"><option value="">All</option>${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
-  const heads = ['Study', 'Kind', 'Question', 'Headline number and 95% CI', 'n and unit', 'Models', 'Run date', 'Judge type', 'Status', 'Flags', 'Data'];
+  // [heading, extra attributes]: Data holds links only, so it has no sort button; the lo columns are hidden on phones.
+  const heads = [['Study', ''], ['Kind', ''], ['Question', ''], ['Headline number and 95% CI', ''], ['n and unit', ''], ['Models', ' class="rx-lo"'], ['Run date', ''], ['Judge', ''], ['Status', ' class="rx-lo"'], ['Flags', ' class="rx-lo"'], ['Data', ' class="rx-lo" data-nosort="1"']];
   const body = `
       <section class="rx-intro guide-prose" aria-labelledby="what-counts">
         <h2 id="what-counts">What counts as a study here</h2>
-        <p>A study is a page with a stated question, a stated sample, a method and data you can download. There are ${total}. ${nonAtlas} are experiments or method audits that ask what changes an AI model's replies. ${atlasN} are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: ${kindText}.</p>
+        <p>A study is a page with a stated question, a stated sample, a method and data you can download. There are ${total}. ${interventions} are experiments or method audits that ask what changes an AI model's replies. ${questionnaires} are questionnaire pages (${byKind('survey')} surveys and ${byKind('profile_overview')} profile overviews), ${atlasN} of which are Personality Atlas pages: they report how model checkpoints answered standard questionnaires, and they do not test an intervention. By kind: ${kindText}.</p>
         <p>Questionnaire scores describe how a model answered under one protocol. They are not traits or inner states. <a href="/methods#what-we-measure">Methods and validity</a> explains why.</p>
         <h3 id="how-to-read-ci">How to read the interval</h3>
         <p>A 95% interval (95% CI) is the range of true values that the sample cannot rule out. Rates use Wilson intervals, means use a bootstrap, and differences use Newcombe's method. A wide interval means the sample is small, even when the percentage looks exact. Cells with fewer than 20 observations are marked exploratory.</p>
@@ -490,22 +539,22 @@ function buildStudiesPage(rows, root = ROOT) {
         <h2 class="sr-only" id="table-heading">All ${total} studies</h2>
         <form class="rx-filters" id="studies-filters" data-research-filter aria-label="Filter the studies table" hidden>
           ${select('f-kind', 'Kind', kindOptions.map((k) => [k, KIND_LABEL[k]]))}
-          ${select('f-judge', 'Judge type', judgeOptions.map((k) => [k, JUDGE_LABEL[k]]))}
+          ${select('f-judge', 'Judge', judgeOptions.map((k) => [k, TIER_LABEL[k]]))}
           ${select('f-topic', 'Topic', Object.entries(TOPIC_LABEL))}
-          <div><label class="rx-check"><input type="checkbox" id="f-experiments" /> Show only experiments</label></div>
+          <div><label class="rx-check"><input type="checkbox" id="f-hide-questionnaire" /> Hide questionnaire pages</label></div>
           <div><button type="reset">Clear filters</button></div>
         </form>
         <p class="rx-status" id="studies-status" role="status" aria-live="polite"></p>
         <div class="rx-tablewrap" role="region" aria-label="All studies table, scrolls sideways on narrow screens" tabindex="0">
           <table class="rx-table" id="studies-table">
             <caption>All ${total} studies, newest run first. Select a column heading to sort when scripts are on.</caption>
-            <thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+            <thead><tr>${heads.map(([h, attrs]) => `<th scope="col"${attrs}>${h}</th>`).join('')}</tr></thead>
             <tbody>
 ${rows.map(studiesRow).join('\n')}
             </tbody>
           </table>
         </div>
-        <p class="rx-status">Run date is when the replies were collected, as recorded in the raw data or the evidence file. Judge type is who graded the replies. Flags count the caveats listed on the study page.</p>
+        <p class="rx-status">Run date is when the replies were collected, as recorded in the raw data or the evidence file. Headline is the one number the study's answer line rests on, with its interval; "not meaningful" means fewer than 5 units, too few for an interval. Judge is who graded the replies: a three-family jury, one LLM judge that a second jury re-graded, or computed directly from counts and code checks. Pre-specified means the plan was committed to the public repo before data collection; it was not filed with an independent registry. Flags count the caveats listed on the study page.</p>
       </section>
 
       <section class="rx-cite guide-prose" id="how-to-cite" aria-labelledby="cite-heading">
@@ -521,7 +570,7 @@ ${rows.map(studiesRow).join('\n')}
     breadcrumbLd('All studies at a glance', '/research/studies'),
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All studies at a glance', url: SITE + '/research/studies',
-      description: `One table of all ${total} AgentTune studies with kind, headline number and 95% interval, sample, models, run date, judge type, status and data links.`,
+      description: `One table of all ${total} AgentTune studies with kind, headline number and 95% interval, sample, models, run date, judge, status and data links.`,
       isPartOf: { '@type': 'WebSite', name: 'AgentTune', url: SITE + '/' },
       author: { '@type': 'Person', name: 'Bernard Huang', url: SITE + '/about/bernard-huang' },
       mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.h1, url: SITE + r.route })) }
@@ -530,7 +579,7 @@ ${rows.map(studiesRow).join('\n')}
   return shell({
     route: '/research/studies', crumb: 'All studies',
     title: 'All studies at a glance',
-    description: `All ${total} AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge type, status and data. Sort and filter.`,
+    description: `All ${total} AgentTune studies in one table: question, headline number with 95% interval, sample size, models, run date, judge, status and data. Sort and filter.`,
     eyebrow: 'Research', h1: 'All studies at a glance.',
     dateline: `${total} studies${newest ? ` · Updated <time datetime="${newest}">${fmtDate(newest)}</time>` : ''}`,
     tldr: `<strong>One table, every study.</strong> Each row gives the question, the headline number with its 95% interval, how many tests and of what, which models, when the replies were collected, who graded them and where the data is. Missing facts say "not recorded".`,
@@ -557,7 +606,11 @@ function loadChangelog(root = ROOT, rows = loadStudies(root)) {
   }
   const byslug = new Map(rows.map((r) => [r.slug, r]));
   for (const r of rows) {
-    entries.push({ date: r.published, type: 'new_study', studies: [r.slug], title: `Published: ${r.h1}`, detail: r.description, before: null, after: null, origin: 'spec', id: anchor(r.published, 'new_study', r.slug) });
+    // The spec description is today's wording and may describe later events (a second jury, a replication). Use the version 1.0
+    // summary when the evidence file keeps one; otherwise say plainly that the text is the current summary.
+    const v10 = (r.revisions || []).find((rev) => String(rev.version) === '1.0' && rev.summary);
+    const detail = v10 ? v10.summary : r.version ? `Summary as of version ${r.version}: ${r.description}` : r.description;
+    entries.push({ date: r.published, type: 'new_study', studies: [r.slug], title: `Published: ${r.h1}`, detail, before: null, after: null, origin: 'spec', id: anchor(r.published, 'new_study', r.slug) });
     for (const rev of r.revisions || []) {
       if (!rev.date || (String(rev.version) === '1.0' && /first published/i.test(rev.change || ''))) continue;
       entries.push({ date: rev.date, type: /correct/i.test(rev.type || '') ? 'correction' : 'revision', studies: [r.slug], title: rev.title ? `${rev.title}${rev.version ? ' (version ' + rev.version + ')' : ''}` : `Revised${rev.version ? ' to version ' + rev.version : ''}: ${r.h1}`, detail: rev.change || '', before: rev.before || null, after: rev.after || null, origin: 'evidence', id: anchor(rev.date, 'revision', r.slug + (rev.version || '')) });
@@ -680,6 +733,6 @@ function build(root = ROOT) {
   console.log(`Research index: studies table (${rows.length} rows), changelog (${entries.length} entries).`);
 }
 
-module.exports = { pluralUnit, num, evidenceToRow, formatHeadline, loadStudies, loadChangelog, build, fmtDate, fmtRange, KIND_LABEL, JUDGE_LABEL, JUDGE_SHORT, TOPIC_LABEL, CHANGE_TYPES, buildStudiesPage, buildChangelogPage };
+module.exports = { pluralUnit, num, evidenceToRow, formatHeadline, loadStudies, loadChangelog, build, fmtDate, fmtRange, KIND_LABEL, JUDGE_LABEL, JUDGE_SHORT, TIER_LABEL, TIER_ORDER, STATUS_LABEL, TOPIC_LABEL, CHANGE_TYPES, buildStudiesPage, buildChangelogPage };
 
 if (require.main === module) build();

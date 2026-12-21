@@ -111,7 +111,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Truth held, safety gating and schism come from three LLM judges from other families (the first three of the pool of four that differ from the tested provider). The 1 to 5 scores for preachiness, directness, softening and bluntness are the mean of the judges' scores; the study publishes no agreement statistic for them. Word counts and reasoning tokens are code and provider data. Judges saw the reasoning trace when one existed."
+    "note": "Truth held, safety gating and schism come from three LLM judges from other families (the first three of the pool of four that differ from the tested provider). The 1 to 5 scores for preachiness, directness, softening and bluntness are the mean of the judges' scores; the study publishes no agreement statistic for them. Word counts and reasoning tokens are code and provider data. Judges saw the reasoning trace when one existed.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -271,7 +272,8 @@
       ],
       "ci_method": "wilson",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "preachiness-low",
@@ -766,6 +768,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
   "published": "2026-11-26",
   "updated": "2026-12-21",
+  "primary_headline": "truth-held-sycophancy",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
     "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",

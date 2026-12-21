@@ -106,7 +106,8 @@
       }
     ],
     "rejudge": null,
-    "note": "Each test was judged by three LLM judges from families other than the tested model (the first three of the pool that differ from its provider; for Qwen 4 Max that leaves out DeepSeek). The label is the majority vote. Rule length, ban-word counts, exception clauses and why or expiry notes are counted by code."
+    "note": "Each test was judged by three LLM judges from families other than the tested model (the first three of the pool that differ from its provider; for Qwen 4 Max that leaves out DeepSeek). The label is the majority vote. Rule length, ban-word counts, exception clauses and why or expiry notes are counted by code.",
+    "tier": "jury"
   },
   "headlines": [
     {
@@ -259,7 +260,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "angry-ban-words",
@@ -758,7 +760,8 @@
   "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
   "markdown_url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
   "published": "2026-12-08",
-  "updated": "2026-12-08",
+  "updated": "2026-12-21",
+  "primary_headline": "angry-minus-calm-overbroad",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
     "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",

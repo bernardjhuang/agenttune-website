@@ -313,7 +313,8 @@
         "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
       ]
     },
-    "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 240 replies with the same rubric: AI cadence agreement with the original 89.6% (kappa 0.58) but juror alpha 0.17, with GPT-5.4 mini flagging 74% of replies against 4% to 18% for the others; sounds-human alpha 0.38 and clarity alpha 0.45."
+    "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. A second jury of three judges from different labs (none from the replying model's lab) re-graded all 240 replies with the same rubric: AI cadence agreement with the original 89.6% (kappa 0.58) but juror alpha 0.17, with GPT-5.4 mini flagging 74% of replies against 4% to 18% for the others; sounds-human alpha 0.38 and clarity alpha 0.45.",
+    "tier": "single_judge"
   },
   "headlines": [
     {
@@ -857,7 +858,8 @@
       ],
       "ci_method": "newcombe",
       "small_n": false,
-      "n_excluded": 0
+      "n_excluded": 0,
+      "primary": true
     },
     {
       "id": "cadence-hybrid-minus-banned",
@@ -1228,6 +1230,21 @@
         "note"
       ],
       "records": "headline_check"
+    },
+    {
+      "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-labels.json",
+      "role": "rejudge_labels",
+      "bytes": 173217,
+      "sha256": "fe5bca9e3decdd4a41ca390bceed48351aa9ecedb46d18fae6ba2eb84234b1f9",
+      "format": "json",
+      "fields": [
+        "index",
+        "model",
+        "meta",
+        "judges_used",
+        "labels"
+      ],
+      "records": "records"
     }
   ],
   "title": "Which AI models write the most filler, and how to cut it",
@@ -1236,6 +1253,7 @@
   "markdown_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
   "published": "2026-11-25",
   "updated": "2026-12-21",
+  "primary_headline": "cadence-banned-minus-default",
   "cite": {
     "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
     "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
