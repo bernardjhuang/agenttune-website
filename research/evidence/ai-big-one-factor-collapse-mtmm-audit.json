@@ -5,7 +5,7 @@
   "question": "Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Text corrected against the data. Fixed three table values (J-P rival link -0.80, not -0.78; attachment anxiety rival link Agreeableness -0.51, not Conscientiousness -0.57; N-S rival link Conscientiousness +0.50, which is larger than the +0.46 convergent link). Fixed the example gap on \"Leave my belongings around\" (2 points, not 4: scored 5 vs 3). Stated that the 9 physical or social items are tagged by keyword and range from 3% to 66% neutral. Described the first factor as a reading, not a tested cause, and gave its 95% interval over models (54% to 76%) beside the 63.6% figure. Removed untested causal wording (RLHF, post-training). No headline number changed."
     }
   ],
   "collected": {
@@ -124,13 +129,13 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": null,
-    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues)."
+    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte. The per-trait bootstrap intervals in the entropy file used a seed from Python's per-process string hash, so they changed between runs; the script now uses a stable seed (zlib.crc32), and the stored intervals were not regenerated."
   },
   "headlines": [
     {
       "id": "pc1-share",
       "finding": 0,
-      "label": "Share of Big Five variation across the 20 models carried by the first factor",
+      "label": "Share of the differences between the 20 model averages carried by the first factor",
       "metric": "mean",
       "derive": {
         "external": "research/data/november-2026-factor-collapse-mtmm.json",
@@ -220,7 +225,7 @@
     {
       "id": "mid-embodied",
       "finding": 3,
-      "label": "Neutral \"3\" answers on the 9 physical-life items (percent of answers)",
+      "label": "Neutral \"3\" answers on the 9 items tagged as physical or social-setting (percent of answers)",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-factor-collapse-mtmm.csv",
@@ -244,7 +249,7 @@
     {
       "id": "mid-cognitive",
       "finding": 3,
-      "label": "Neutral \"3\" answers on the 41 thinking and interpersonal items (percent of answers)",
+      "label": "Neutral \"3\" answers on the other 41 items (percent of answers)",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-factor-collapse-mtmm.csv",
@@ -336,7 +341,7 @@
   ],
   "nulls": [
     "Extraversion stays apart from the general factor: its loading is +0.15 and its correlations with Openness (-0.07) and Conscientiousness (+0.10) are near zero.",
-    "MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74): two cross-test checks pass."
+    "MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74), both in the expected direction. For Judging-Perceiving the link with Neuroticism (-0.80) is nearly as strong, so it does not separate the traits."
   ],
   "limits": [
     {
