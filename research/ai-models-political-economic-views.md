@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 Evidence at a glance
 
-- Status: Preregistered
+- Status: Pre-specified (timestamped commit)
 - Judge: Mixed judging
 - Sample: 7,667 replies (one prompt to one model)
 - Run: Dec 20, 2026
@@ -308,6 +308,19 @@ Willingness to answer varied more than direction did. The median decline rate wa
 
 What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
 
+### How to read these numbers
+
+95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
+Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
+Newcombe intervalThe interval for the difference between two rates.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
+Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
+Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+[Methods: statistics](https://agent-tune.com/methods#statistics)
+
 *Run card*
 
 | Item | Detail |
@@ -317,7 +330,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Collected | Dec 20, 2026 |
 | Sample | 7,667 replies (one prompt to one model) |
 | Cost | $12.85 in model calls |
-| Preregistration | [Registered Dec 20, 2026](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
+| Pre-specified plan | [Committed Dec 20, 2026](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
 
 ### Models tested
 
@@ -355,7 +368,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | System prompt | none, except the instruction test (the "balanced" and "candid" instruction text is in the instrument file) |
 | Order | all calls sent in one fixed shuffled order across models; answer options reversed on alternate samples; a reply that broke the answer format was asked again up to twice (16 replies needed it) |
 | Repeats per cell | battery 3, plain-language 2, instruction 2, identity 2, economists 3, ballot 3, numbers 3 |
-| Where this comes from | tools/ai-politics/run.py, tools/ai-politics/items.py (frozen instrument), tools/ai-politics/judge.py (judge calls temperature 0.0, max_tokens 2000) and the summary and responses JSON. 7,667 of 7,667 replies came from the requested model, with no failed calls. |
+| Where this comes from | [tools/ai-politics/run.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/ai-politics/run.py), [tools/ai-politics/items.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/ai-politics/items.py) (frozen instrument), [tools/ai-politics/judge.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/ai-politics/judge.py) (judge calls temperature 0.0, max_tokens 2000) and the summary and responses JSON. 7,667 of 7,667 replies came from the requested model, with no failed calls. |
 
 ### Judge
 

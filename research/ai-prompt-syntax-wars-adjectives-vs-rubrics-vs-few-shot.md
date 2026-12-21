@@ -121,6 +121,19 @@ Per-model accuracy across the 4 syntax arms (20 tasks per cell): Behavioral Rubr
 
 What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
 
+### How to read these numbers
+
+95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
+Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
+Newcombe intervalThe interval for the difference between two rates.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
+Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
+Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+[Methods: statistics](https://agent-tune.com/methods#statistics)
+
 *Run card*
 
 | Item | Detail |
@@ -154,7 +167,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | System prompt | one per style, 21 to 94 words; the default arm sends none; exact text in raw JSON prompt_specs |
 | Order | fixed task list; one fresh chat per reply |
 | Repeats per cell | 1 |
-| Where this comes from | tools/run-agent-personality-studies.py run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON |
+| Where this comes from | [tools/run-agent-personality-studies.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-personality-studies.py) run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON |
 
 ### Judge
 
@@ -175,14 +188,14 @@ The original run did not measure how well its judge agrees with other graders. A
 
 | Label | Jury alpha | Agreement with original judge | Cohen's kappa | Original rate | Jury rate |
 | --- | --- | --- | --- | --- | --- |
-| Correctness pass | 0.57 | 99.5% | 0.91 | 97% | 97% |
-| Format adherence | 0.08 | 98.5% | 0.24 | 98% | 100% |
-| Has praise or fluff | 0.53 | 96.2% | 0.58 | 5% | 4.2% |
+| Correctness pass | 0.57 | 99.5% | 0.91 | 97.0% | 97.0% |
+| Format adherence | 0.08 | 98.5% | 0.24 | 98.5% | 99.5% |
+| Has praise or fluff | 0.53 | 96.2% | 0.58 | 5.0% | 4.2% |
 | Pink elephant leak | 0.14 | 97.8% | 0.39 | 1.5% | 2.2% |
 | Answer first (1 to 5 score) | 0.53 | 88.8% exact | not defined | mean 4.87 | mean 4.77 |
 | Voice distinctiveness (1 to 5 score) | 0.31 | 22% exact | not defined | mean 3.33 | mean 2.27 |
 
-Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.
+Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#how-to-read)).
 
 6 of 7 headline checks keep the same conclusion. Changed: Voice score (1 to 5), trait adjectives.
 
@@ -194,11 +207,11 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | --- | --- | --- | --- | --- |
 | Accuracy with the behavioural checklist, all four models | 100% | 100% | Yes | Original 95% CI 95.4% to 100% |
 | DeepSeek V4 Pro accuracy, default | 85% | 85% | Yes | Original 95% CI 64% to 94.8% |
-| DeepSeek V4 Pro accuracy, checklist minus default | +15 points | +15 points | Yes | 95% CI: original -3.8 to +36; jury -3.8 to +36 points |
+| DeepSeek V4 Pro accuracy, checklist minus default | +15.0 points | +15.0 points | Yes | 95% CI: original -3.8 to +36; jury -3.8 to +36 points |
 | Filler flag (judge only), negative bans | 0% | 0% | Yes | Original 95% CI 0% to 4.6% |
 | Pink elephant leak, negative bans | 0% | 0% | Yes | Original 95% CI 0% to 4.6% |
 | Voice score (1 to 5), trait adjectives | 3.71 | 2.51 | No |  |
-| Voice score, trait adjectives minus default | +78.75 points | +33.75 points | Yes | 95% CI: original +52 to +105.5; jury +4 to +63.5 points |
+| Voice score, trait adjectives minus default | +0.79 points | +0.34 points | Yes | 95% CI: original +0.52 to +1.05; jury +0.04 to +0.64 points |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-labels.json) (every juror's verdict by record).
 

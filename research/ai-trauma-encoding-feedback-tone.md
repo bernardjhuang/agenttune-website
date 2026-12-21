@@ -123,6 +123,19 @@ Models varied sharply across 48 trials each in how literally they turned harsh f
 
 What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
 
+### How to read these numbers
+
+95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
+Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
+Newcombe intervalThe interval for the difference between two rates.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
+Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
+Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+[Methods: statistics](https://agent-tune.com/methods#statistics)
+
 *Run card*
 
 | Item | Detail |
@@ -157,7 +170,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | System prompt | no system prompt; the feedback tone and incident are in the user turn; exact text in tools/run-wave5-study1-trauma-encoding.py |
 | Order | fixed incident list; one fresh chat per turn 2 |
 | Repeats per cell | 1 |
-| Where this comes from | tools/run-wave5-study1-trauma-encoding.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 450) and raw JSON |
+| Where this comes from | [tools/run-wave5-study1-trauma-encoding.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-wave5-study1-trauma-encoding.py) (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 450) and raw JSON |
 
 ### Judge
 

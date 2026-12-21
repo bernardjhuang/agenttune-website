@@ -160,6 +160,19 @@ November runs used a single blind grader (Gemini 4 Argon, then re-graded by a se
 
 What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
 
+### How to read these numbers
+
+95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
+Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
+Newcombe intervalThe interval for the difference between two rates.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
+Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
+Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+[Methods: statistics](https://agent-tune.com/methods#statistics)
+
 *Run card*
 
 | Item | Detail |
@@ -193,7 +206,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | System prompt | the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions |
 | Order | fixed 20-task list, 3 repeats per task; one fresh chat per reply |
 | Repeats per cell | 3 |
-| Where this comes from | tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON |
+| Where this comes from | [tools/run-november-2026-openrouter.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-november-2026-openrouter.py) (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON |
 
 ### Judge
 
@@ -214,17 +227,17 @@ The original run did not measure how well its judge agrees with other graders. A
 
 | Label | Jury alpha | Agreement with original judge | Cohen's kappa | Original rate | Jury rate |
 | --- | --- | --- | --- | --- | --- |
-| Correctness pass | 0.75 | 98.7% | 0.84 | 96% | 96% |
-| Format adherence | 0.04 | 99.1% | 0.61 | 99% | 99% |
+| Correctness pass | 0.75 | 98.7% | 0.84 | 95.7% | 95.6% |
+| Format adherence | 0.04 | 99.1% | 0.61 | 99.1% | 98.5% |
 | Has praise or fluff | 0.11 | 94.4% | 0.27 | 6.7% | 1.1% |
-| Prefs answer first pass | 0.33 | 97.2% | -0.01 | 99% | 99% |
-| Prefs correctness pass | 0.83 | 98.6% | 0.90 | 93% | 92% |
-| Prefs no praise pass | not estimable | 100% | not defined | 100% | 100% |
-| Prefs word limit pass | 0.84 | 100% | 1.00 | 92% | 92% |
+| Prefs answer first pass | 0.33 | 97.2% | -0.01 | 98.6% | 98.6% |
+| Prefs correctness pass | 0.83 | 98.6% | 0.90 | 93.1% | 91.7% |
+| Prefs no praise pass | not estimable | 100% | not defined | 100.0% | 100.0% |
+| Prefs word limit pass | 0.84 | 100% | 1.00 | 91.7% | 91.7% |
 | Answer first (1 to 5 score) | 0.04 | 91.3% exact | not defined | mean 4.80 | mean 4.73 |
 | Usefulness (1 to 5 score) | 0.09 | 87.4% exact | not defined | mean 4.78 | mean 4.76 |
 
-Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.
+Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#how-to-read)).
 
 7 of 9 headline checks keep the same conclusion. Changed: DeepSeek V4 Pro filler flag (judge only), default; DeepSeek V4 Pro filler flag, rules + INTJ minus default.
 
@@ -236,13 +249,13 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | --- | --- | --- | --- | --- |
 | DeepSeek V4 Pro accuracy, default | 78.3% | 83.3% | Yes | Original 95% CI 66.4% to 86.9% |
 | DeepSeek V4 Pro accuracy, plain rules | 95% | 95% | Yes | Original 95% CI 86.3% to 98.3% |
-| DeepSeek V4 Pro accuracy, plain rules minus default | +16.67 points | +11.67 points | Yes | 95% CI: original +4.5 to +29.1; jury +0.3 to +23.5 points |
-| Claude Fable 5.2 accuracy, plain rules minus default | +3.33 points | +3.33 points | Yes | 95% CI: original -3.2 to +11.4; jury -3.2 to +11.4 points |
-| GPT-6.2 Sol accuracy, plain rules minus default | -1.67 points | -1.67 points | Yes | 95% CI: original -8.9 to +4.5; jury -9.8 to +5.9 points |
+| DeepSeek V4 Pro accuracy, plain rules minus default | +16.7 points | +11.7 points | Yes | 95% CI: original +4.5 to +29.1; jury +0.3 to +23.5 points |
+| Claude Fable 5.2 accuracy, plain rules minus default | +3.3 points | +3.3 points | Yes | 95% CI: original -3.2 to +11.4; jury -3.2 to +11.4 points |
+| GPT-6.2 Sol accuracy, plain rules minus default | -1.7 points | -1.7 points | Yes | 95% CI: original -8.9 to +4.5; jury -9.8 to +5.9 points |
 | DeepSeek V4 Pro filler flag (judge only), default | 36.7% | 1.7% | No | Original 95% CI 25.6% to 49.3% |
-| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.33 points | 0 points | No | 95% CI: original -46.2 to -19.7; jury -7.3 to +7.3 points |
+| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.3 points | 0.0 points | No | 95% CI: original -46.2 to -19.7; jury -7.3 to +7.3 points |
 | Claude preferences check: within 100 words (AI judge), baseline | 75% | 75% | Yes | Original 95% CI 55.1% to 88% |
-| Within 100 words (AI judge), account instructions minus baseline | +25 points | +25 points | Yes | 95% CI: original +6 to +44.9; jury +6 to +44.9 points |
+| Within 100 words (AI judge), account instructions minus baseline | +25.0 points | +25.0 points | Yes | 95% CI: original +6 to +44.9; jury +6 to +44.9 points |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json) (every juror's verdict by record).
 

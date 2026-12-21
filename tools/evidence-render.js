@@ -91,7 +91,9 @@ function pluralUnit(unit, n) {
 }
 const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not recorded" : v);
 
-const STATUS = { exploratory: "Exploratory", preregistered: "Preregistered", replication: "Replication" };
+// "preregistered" in the data means the plan was committed to the public repo before data collection, not filed with
+// an independent registry, so it is shown as "Pre-specified (timestamped commit)".
+const STATUS = { exploratory: "Exploratory", preregistered: "Pre-specified (timestamped commit)", replication: "Replication" };
 const JUDGE_TYPE = {
   single_llm_judge: "One LLM judge",
   jury_3_family: "3-family blind jury",
@@ -210,6 +212,33 @@ const modelLabel = (ev, id) => {
 };
 const code = (s) => `<code>${esc(s)}</code>`;
 
+// ---------- plain-language glossary ----------
+// One short disclosure in every run card, so the terms in the tables are explained where they are used.
+const GLOSSARY = `<details class="evidence-glossary" id="how-to-read"><summary>How to read these numbers</summary><dl>
+<dt>95% interval (95% CI)</dt><dd>The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.</dd>
+<dt>Wilson interval</dt><dd>The interval for a rate such as 27 of 32. It stays between 0% and 100%.</dd>
+<dt>Newcombe interval</dt><dd>The interval for the difference between two rates.</dd>
+<dt>Bootstrap interval</dt><dd>Re-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.</dd>
+<dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
+<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
+<dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
+<dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
+</dl><p><a href="/methods#statistics">Methods: statistics</a></p></details>`;
+
+// Repository paths in a settings note become links to the public repo, when the file exists here.
+const REPO_URL = "https://github.com/bernardjhuang/agenttune-website/blob/main/";
+function linkScripts(text, root = ROOT) {
+  const re = /\b((?:tools|research|scripts)\/[\w./-]+\.(?:py|js|cjs|mjs|json|sh))\b/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index));
+    out += fs.existsSync(path.join(root, m[1])) ? `<a href="${escAttr(REPO_URL + m[1])}">${esc(m[1])}</a>` : esc(m[1]);
+    last = m.index + m[1].length;
+  }
+  return out + esc(text.slice(last));
+}
+
 // ---------- second jury ----------
 // Reads the agreement file named by judge.rejudge (a path), or an object already merged in by build-evidence.
 function loadRejudge(ev, root = ROOT) {
@@ -219,19 +248,31 @@ function loadRejudge(ev, root = ROOT) {
   try { return { data: JSON.parse(fs.readFileSync(path.join(root, rj), "utf8")), rel: rj }; } catch { return null; }
 }
 // Text of one value in a headline check, read from the check's note and description.
+// The scale of a headline check: the agreement file's "scale" field, or a reading of its note and description.
+function checkScale(h) {
+  if (h.scale) return h.scale;
+  const note = String(h.note || ""), desc = String(h.description || "");
+  const score = /\(1 to 5\)|\bscore\b/i.test(desc);
+  if (/^Difference/.test(note)) return score ? "score_difference_1_5" : "rate_difference";
+  if (/^Original mean/.test(note)) return score ? "score_1_5" : "share_0_1";
+  return "rate";
+}
 function checkValue(h, v) {
   if (v == null || !Number.isFinite(Number(v))) return "not recorded";
-  const note = String(h.note || ""), desc = String(h.description || "");
   const x = Number(v), sign = x > 0 ? "+" : "";
-  if (/^Difference/.test(note)) return /\(1 to 5\)/.test(desc) ? `${sign}${fmtNum(x)} points` : `${sign}${fmtNum(x * 100)} points`;
-  if (/^Original mean/.test(note) || /\(1 to 5\)/.test(desc)) return x.toFixed(2);
-  return x === 0 ? "0%" : `${roundHalfEven(x * 100, 1)}%`;
+  switch (checkScale(h)) {
+    case "score_difference_1_5": return `${sign}${roundHalfEven(x, 2).toFixed(2)} points`;
+    case "rate_difference": case "share_difference_0_1": return `${sign}${roundHalfEven(x * 100, 1).toFixed(1)} points`;
+    case "score_1_5": return roundHalfEven(x, 2).toFixed(2);
+    case "share_0_1": return `${roundHalfEven(x * 100, 1).toFixed(1)}%`;
+    default: return x === 0 ? "0%" : `${roundHalfEven(x * 100, 1)}%`;
+  }
 }
 // The note column of a headline check: the intervals behind the "same conclusion" call, in the units of the value
 // columns. The rule is stated once above the table and the point values sit in their own columns, so neither repeats.
 function checkNote(h) {
   const note = String(h.note || "").replace(/\s*Rule:.*$/, "").trim();
-  const scaled = /\(1 to 5\)/.test(String(h.description || ""));
+  const scaled = /score/.test(checkScale(h));
   const num = "([+-]?\\d+(?:\\.\\d+)?)";
   let m = new RegExp(`^Original ${num}% \\(95% CI ${num}% to ${num}%\\); jury ${num}%\\.?$`).exec(note);
   if (m) return `Original 95% CI ${roundHalfEven(m[2], 1)}% to ${roundHalfEven(m[3], 1)}%`;
@@ -262,7 +303,7 @@ function rejudgeBlock(ev, root = ROOT) {
       l.jury_alpha == null ? "not estimable" : esc(Number(l.jury_alpha).toFixed(2)),
       l.agreement_with_original_pct != null ? esc(`${fmtNum(l.agreement_with_original_pct)}%`) : "not recorded",
       l.cohen_kappa_vs_original == null ? "not defined" : esc(Number(l.cohen_kappa_vs_original).toFixed(2)),
-      esc(pctText(l.original_rate)), esc(pctText(l.jury_rate))]);
+      esc(pct1(l.original_rate)), esc(pct1(l.jury_rate))]);
   }
   for (const l of d.ordinal_labels || []) {
     labelRows.push([esc(`${humanize(l.label)} (1 to 5 score)`),
@@ -273,7 +314,7 @@ function rejudgeBlock(ev, root = ROOT) {
   }
   if (labelRows.length) {
     bits.push(table("Second jury: agreement by label", ["Label", "Jury alpha", "Agreement with original judge", "Cohen's kappa", "Original rate", "Jury rate"], labelRows));
-    bits.push(`<p>Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.</p>`);
+    bits.push(`<p>Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates (<a href="#how-to-read">how to read these numbers</a>).</p>`);
   }
   const hc = Array.isArray(d.headline_check) ? d.headline_check : [];
   if (hc.length) {
@@ -306,10 +347,11 @@ function runCardSection(ev, root = ROOT) {
   if (ev.n_total != null) rows.push(["Sample", `${esc(Number(ev.n_total).toLocaleString("en-US"))}${ev.unit ? " " + esc(pluralUnit(ev.unit, ev.n_total)) : ""}`]);
   if (ev.cost_usd != null && Number.isFinite(Number(ev.cost_usd))) rows.push(["Cost", `$${Number(ev.cost_usd).toFixed(2)} in model calls`]);
   if (ev.preregistration && ev.preregistration.url) {
-    rows.push(["Preregistration", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Registered ${shortDate(ev.preregistration.date)}` : "Registration")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.join("; "))}` : ""}`]);
+    rows.push(["Pre-specified plan", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Committed ${shortDate(ev.preregistration.date)}` : "Plan")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.join("; "))}` : ""}`]);
   }
   const parts = [];
   parts.push(`<p>What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".</p>`);
+  parts.push(GLOSSARY);
   if (rows.length) parts.push(table("Run card", ["Item", "Detail"], rows));
 
   if ((ev.models || []).length) {
@@ -326,7 +368,7 @@ function runCardSection(ev, root = ROOT) {
     ["Order", st.order],
     ["Repeats per cell", st.repeats_per_cell],
     ["Where this comes from", st.source]
-  ].map(([k, v]) => [esc(k), esc(String(notRecorded(v)))]);
+  ].map(([k, v]) => [esc(k), k === "Where this comes from" && v ? linkScripts(String(v), root) : esc(String(notRecorded(v)))]);
   parts.push(`<h3>Settings</h3>`);
   parts.push(table("Sampling settings", ["Setting", "Value"], settingRows));
 
@@ -441,7 +483,7 @@ function isBasedOn(ev, name, root = ROOT) {
 }
 
 module.exports = {
-  checkNote, roundHalfEven,
+  checkNote, roundHalfEven, checkValue, checkScale, linkScripts, GLOSSARY,
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
   dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT

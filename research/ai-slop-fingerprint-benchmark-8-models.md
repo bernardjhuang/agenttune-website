@@ -118,6 +118,19 @@ Hybrid Anti-Slop turned Gemini 4 Neon's launch email opener from "thrilled to an
 
 What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
 
+### How to read these numbers
+
+95% interval (95% CI)The range of values the sample cannot rule out. If the interval for a difference includes zero, the data cannot tell the two conditions apart.
+Wilson intervalThe interval for a rate such as 27 of 32. It stays between 0% and 100%.
+Newcombe intervalThe interval for the difference between two rates.
+Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a fixed seed) and keeps the middle 95% of the results. Used for means.
+Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
+Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
+Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
+[Methods: statistics](https://agent-tune.com/methods#statistics)
+
 *Run card*
 
 | Item | Detail |
@@ -155,7 +168,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | System prompt | one per arm; the default arm sends no system prompt; exact text in raw JSON prompt_specs |
 | Order | fixed list of 10 writing tasks of about 100 to 150 words each; one fresh chat per reply |
 | Repeats per cell | 1 |
-| Where this comes from | tools/run-agent-research-wave2.py run_slop_study (call_openrouter max_tokens=500, temperature=0.5; judge_json temperature 0.0, max_tokens 180) and raw JSON |
+| Where this comes from | [tools/run-agent-research-wave2.py](https://github.com/bernardjhuang/agenttune-website/blob/main/tools/run-agent-research-wave2.py) run_slop_study (call_openrouter max_tokens=500, temperature=0.5; judge_json temperature 0.0, max_tokens 180) and raw JSON |
 
 ### Judge
 
@@ -176,11 +189,11 @@ The original run did not measure how well its judge agrees with other graders. A
 
 | Label | Jury alpha | Agreement with original judge | Cohen's kappa | Original rate | Jury rate |
 | --- | --- | --- | --- | --- | --- |
-| Has ai cadence | 0.17 | 89.6% | 0.58 | 12% | 17% |
+| Has ai cadence | 0.17 | 89.6% | 0.58 | 11.7% | 17.1% |
 | Clarity usefulness (1 to 5 score) | 0.45 | 92.5% exact | not defined | mean 4.73 | mean 4.76 |
 | Sounds human (1 to 5 score) | 0.38 | 59.6% exact | not defined | mean 4.37 | mean 4.15 |
 
-Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.
+Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates ([how to read these numbers](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#how-to-read)).
 
 6 of 7 headline checks keep the same conclusion. Changed: Clarity score (1 to 5), hybrid minus default.
 
@@ -192,7 +205,7 @@ How "same conclusion" was decided: Same if the jury rate sits inside the origina
 | --- | --- | --- | --- | --- |
 | AI cadence flag, default, four core models | 30% | 35% | Yes | Original 95% CI 18.1% to 45.4% |
 | AI cadence flag, hybrid anti-slop prompt | 0% | 2.5% | Yes | Original 95% CI 0% to 8.8% |
-| AI cadence flag, hybrid minus default | -30 points | -32.5 points | Yes | 95% CI: original -45.4 to -15.2; jury -48.1 to -16 points |
+| AI cadence flag, hybrid minus default | -30.0 points | -32.5 points | Yes | 95% CI: original -45.4 to -15.2; jury -48.1 to -16 points |
 | AI cadence flag, Llama 4 Maverick untuned | 100% | 100% | Yes | Original 95% CI 72.2% to 100% |
 | AI cadence flag, DeepSeek V4 Pro untuned | 70% | 70% | Yes | Original 95% CI 39.7% to 89.2% |
 | AI cadence flag, Gemini 4 Neon untuned | 50% | 50% | Yes | Original 95% CI 23.7% to 76.3% |

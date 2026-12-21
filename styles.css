@@ -8081,4 +8081,12 @@ main:has(.resource-filter) :is(.type-card,.hub-article-card):hover {border-color
 .key-findings .key-finding-more summary { font: 400 0.78rem/1.5 var(--font-sans); color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .key-findings .key-finding-more summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media print { .key-findings .key-finding-more > summary { display: none; } .key-findings .key-finding-more > p { display: block; } }
+.evidence-glossary { margin: 0.75rem 0 1rem; border: 1px solid var(--rule, #d9d3c7); border-radius: 4px; padding: 0.5rem 0.85rem; background: var(--paper-2, transparent); }
+.evidence-glossary > summary { cursor: pointer; font: 600 0.85rem/1.5 var(--font-sans); }
+.evidence-glossary > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.evidence-glossary dl { margin: 0.5rem 0 0; font: 400 0.85rem/1.5 var(--font-sans); }
+.evidence-glossary dt { font-weight: 600; margin-top: 0.45rem; }
+.evidence-glossary dd { margin: 0.1rem 0 0; }
+.evidence-glossary p { font: 400 0.85rem/1.5 var(--font-sans); margin: 0.5rem 0 0; }
+@media print { .evidence-glossary { display: none; } }
 /* End evidence UI */

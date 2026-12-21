@@ -93,7 +93,7 @@ DataDec 21, 2026
 
 ### Politics models file no longer shows a placeholder index of 50
 
-Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 9 of 17 models are not eligible on at least one axis.
+Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 8 of 17 models are not eligible on at least one axis (9 are).
 
 Beforeindex 50 for models with 1 to 3 answersAfterblank index, eligible = false
 Study: [Where popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)

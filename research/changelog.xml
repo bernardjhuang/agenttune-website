@@ -71,7 +71,7 @@
     <published>2026-12-21T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="data" label="Data"/>
-    <summary>Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 9 of 17 models are not eligible on at least one axis. Before: index 50 for models with 1 to 3 answers After: blank index, eligible = false</summary>
+    <summary>Models that answered fewer than 6 issues on an axis now have a blank index and interval instead of 50, and the file adds issues answered per axis and an eligible column. 8 of 17 models are not eligible on at least one axis (9 are). Before: index 50 for models with 1 to 3 answers After: blank index, eligible = false</summary>
   </entry>
   <entry>
     <title>Method: Atlas pages state sampling settings and substituted items</title>
