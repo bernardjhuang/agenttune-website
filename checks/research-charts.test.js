@@ -33,7 +33,7 @@ test('every published study and the research hub include accessible, finite inli
   const researchDir = path.join(__dirname, '../research');
   const pages = [
     path.join(__dirname, '../research.html'),
-    ...fs.readdirSync(researchDir).filter((f) => f.endsWith('.html')).map((f) => path.join(researchDir, f))
+    ...fs.readdirSync(researchDir).filter((f) => f.endsWith('.html') && !['studies.html', 'changelog.html'].includes(f)).map((f) => path.join(researchDir, f))
   ];
   const activities = new Set(require('../tools/lab-registry').filter(e => e.section === 'research').map(e => e.slug + '.html'));
   assert.equal(pages.length - activities.size, require('../tools/site-facts.json').counts.studies + 1);

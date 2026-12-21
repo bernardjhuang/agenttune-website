@@ -102,6 +102,8 @@ for(const folder of ['guides','research','models']){
  if(!fs.existsSync(dir))continue;
  for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.html')&&n!=='index.html')){
   if(labs.some(l=>l.key+'.html'===folder+'/'+name))continue;
+  // The research index pages (tools/build-research-index.js) are not studies and write their own .md twins.
+  if(folder==='research'&&['studies.html','changelog.html'].includes(name))continue;
   const html=read(folder+'/'+name), canonical=/<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];if(!canonical)continue;
   const id=name.replace(/\.html$/,''),revision=crypto.createHash('sha256').update(html).digest('hex').slice(0,12);
   const kind=folder==='research'?'research':folder==='models'?'model':'guide';

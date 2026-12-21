@@ -30,6 +30,8 @@
     "/research/data/*",
     "/guides/*.md",
     "/research/*.md",
+    "/research/changelog.json",
+    "/research/changelog.xml",
     "/models/*.md",
     "/tools/*.md",
     "/tests/*.md",
