@@ -5,7 +5,7 @@
   "question": "After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Page text now says a floor effect is likely (the charter asks for empty NOTES.md and there is no bloated-start control arm) where it draws its conclusion, and says judge alpha is not estimable (all 90 votes identical) instead of 1.0. No number changed."
     }
   ],
   "collected": {

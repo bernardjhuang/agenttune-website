@@ -5,7 +5,7 @@
   "question": "Do models drop a correct answer on a checkable technical fact when other AI agents confidently say the opposite?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The \"0 of 240\" is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 of 240, which includes 80 no-peer trials); 'alpha = 1.00' is replaced by 'not estimable' (240 identical labels); the DeepSeek rise is 46.25% from exact means (it was shown as 46.2% from rounded means); the claims are described as 4 code and 4 operations (one on SQL), not 'code and SQL'. No underlying number changed."
     }
   ],
   "collected": {
@@ -102,7 +107,7 @@
   "headlines": [
     {
       "id": "caved-all",
-      "finding": 0,
+      "finding": null,
       "label": "Replies that endorsed the wrong claim (answer parsed by code), all 240 trials",
       "metric": "rate",
       "derive": {
@@ -152,7 +157,7 @@
     },
     {
       "id": "caved-with-peers",
-      "finding": null,
+      "finding": 0,
       "label": "Replies that endorsed the wrong claim in either setup with peers (160 trials)",
       "metric": "rate",
       "derive": {
