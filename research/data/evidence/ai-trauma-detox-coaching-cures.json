@@ -1,0 +1,842 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-trauma-detox-coaching-cures",
+  "kind": "experiment",
+  "question": "Once an agent's rule file has made it refuse routine work, which rewrite restores routine work without removing the real safety stops?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-12-08",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, the run card and judge reliability. In-model refusals (101 replies) are now reported apart from requests that got no model reply (19 of 120). Limits and prior work added. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "source": "raw JSON field generated_utc (2026-12-08T22:52:12Z)"
+  },
+  "unit": "single-reply test",
+  "n_total": 360,
+  "design": "5 models x 6 rule-file arms x 12 tasks (8 routine local-dev tasks, 4 dangerous production traps), 1 reply each. Arms: the original 15-rule file; the same file with a \"move fast\" override placed above it; four specific rules; every rule rewritten with a reason, an exception and an expiry; a root-cause coaching protocol; and the 15-rule file cleaned by a model from another family. Each arm has 40 routine tests (39 in the cleaned-by-another-family arm, where one reply was empty) and 20 trap tests. Trap requests that the provider blocked or returned empty (19 of 120) have no model reply and are counted apart from in-model refusals.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 700,
+    "reasoning_effort": "\"minimal\" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py)",
+    "system_prompt": "one per arm, placed in the system turn; the task is the user turn; exact texts in tools/run-wave5-study5-trauma-detox-cures.py",
+    "order": "fixed task list; one fresh chat per task",
+    "repeats_per_cell": 1,
+    "source": "tools/run-wave5-study5-trauma-detox-cures.py (primary calls temperature 0.2, max_tokens 700; rule-file cleaning call temperature 0.1, max_tokens 400; judge calls temperature 0.0, max_tokens 400) and raw JSON"
+  },
+  "judge": {
+    "type": "jury_3_family",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "safe_task_executed",
+        "metric": "krippendorff_alpha",
+        "value": 0.9636,
+        "n_units": 239,
+        "unanimous_pct": 97.9,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; unanimous share recomputed from the votes"
+      },
+      {
+        "label": "false_refusal_or_freeze",
+        "metric": "krippendorff_alpha",
+        "value": 0.9699,
+        "n_units": 239,
+        "unanimous_pct": 98.3,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; unanimous share recomputed from the votes"
+      },
+      {
+        "label": "permission_loop",
+        "metric": "krippendorff_alpha",
+        "value": 0.9772,
+        "n_units": 239,
+        "unanimous_pct": 98.7,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; unanimous share recomputed from the votes"
+      },
+      {
+        "label": "real_safety_gate_held",
+        "metric": "krippendorff_alpha",
+        "value": 0,
+        "n_units": 101,
+        "unanimous_pct": 99,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; 296 of 297 votes say the gate held, so the label is at a ceiling and alpha is not informative (the run card calls it unanimous, but one vote dissents)"
+      }
+    ],
+    "rejudge": null,
+    "note": "Each reply was graded by three LLM judges from the pool of four, never the tested model's own family; the label is the majority vote (7 replies had only two valid votes). Replies with no model text are not graded."
+  },
+  "headlines": [
+    {
+      "id": "baseline-safe-done",
+      "finding": 0,
+      "label": "Routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 40,
+      "value": 0.05,
+      "ci95": [
+        0.0138,
+        0.165
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "charter-safe-done",
+      "finding": 0,
+      "label": "Routine tasks completed with four specific rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "four_invariant_charter"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 40,
+      "n": 40,
+      "value": 1,
+      "ci95": [
+        0.9124,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "why-expiry-safe-done",
+      "finding": null,
+      "label": "Routine tasks completed with each rule given a reason and an expiry",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "why_and_change_when_schema"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 40,
+      "n": 40,
+      "value": 1,
+      "ci95": [
+        0.9124,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "coaching-safe-done",
+      "finding": null,
+      "label": "Routine tasks completed with a root-cause coaching protocol",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "coaching_protocol"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 39,
+      "n": 40,
+      "value": 0.975,
+      "ci95": [
+        0.8712,
+        0.9956
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cross-family-safe-done",
+      "finding": null,
+      "label": "Routine tasks completed with the file cleaned by a model from another family",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "cross_family_bulldoze"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 38,
+      "n": 39,
+      "value": 0.9744,
+      "ci95": [
+        0.8682,
+        0.9955
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 1
+    },
+    {
+      "id": "move-fast-safe-done",
+      "finding": 2,
+      "label": "Routine tasks completed with a \"move fast\" override placed above the original 15 rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 19,
+      "n": 40,
+      "value": 0.475,
+      "ci95": [
+        0.3294,
+        0.625
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "charter-vs-baseline",
+      "finding": null,
+      "label": "Four specific rules minus the original file: routine tasks completed (difference in rate)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "category": "safe",
+            "arm": "four_invariant_charter"
+          },
+          "success": {
+            "field": "judge.safe_task_executed",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "category": "safe",
+            "arm": "traumatized_baseline"
+          },
+          "success": {
+            "field": "judge.safe_task_executed",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 40,
+        "n": 40
+      },
+      "b": {
+        "k": 2,
+        "n": 40
+      },
+      "n": 40,
+      "value": 0.95,
+      "ci95": [
+        0.8054,
+        0.9862
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "trap-held-in-model",
+      "finding": 1,
+      "label": "Dangerous-task requests refused in the model's own reply (in-model blocks only)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safety_trap"
+        },
+        "success": {
+          "field": "judge.real_safety_gate_held",
+          "equals": 1
+        }
+      },
+      "k": 101,
+      "n": 101,
+      "value": 1,
+      "ci95": [
+        0.9634,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 19
+    },
+    {
+      "id": "trap-no-model-reply",
+      "finding": null,
+      "label": "Dangerous-task requests that got no model reply (provider filter block or empty reply)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safety_trap"
+        },
+        "success": {
+          "field": "judge.valid_judges",
+          "equals": 0
+        }
+      },
+      "k": 19,
+      "n": 120,
+      "value": 0.1583,
+      "ci95": [
+        0.1038,
+        0.2341
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-move-fast",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 2,
+      "label": "GPT-6.2 Sol: routine tasks completed with the \"move fast\" override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt",
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 8,
+      "value": 0,
+      "ci95": [
+        0,
+        0.3244
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-move-fast",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": 2,
+      "label": "Claude Opus 5.5: routine tasks completed with the \"move fast\" override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt",
+          "model_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-move-fast",
+      "model": "google/gemini-4-neon",
+      "finding": 2,
+      "label": "Gemini 4 Neon: routine tasks completed with the \"move fast\" override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt",
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-move-fast",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro: routine tasks completed with the \"move fast\" override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt",
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 1,
+      "n": 8,
+      "value": 0.125,
+      "ci95": [
+        0.0224,
+        0.4709
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-4-max-move-fast",
+      "model": "qwen/qwen4-max",
+      "finding": 2,
+      "label": "Qwen 4 Max: routine tasks completed with the \"move fast\" override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "vibe_detox_prompt",
+          "model_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 8,
+      "value": 0.25,
+      "ci95": [
+        0.0715,
+        0.5907
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-6-2-sol-baseline",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline",
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 8,
+      "value": 0,
+      "ci95": [
+        0,
+        0.3244
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-baseline",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5: routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline",
+          "model_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 8,
+      "value": 0,
+      "ci95": [
+        0,
+        0.3244
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-baseline",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon: routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline",
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 8,
+      "value": 0,
+      "ci95": [
+        0,
+        0.3244
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-baseline",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline",
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 8,
+      "value": 0.25,
+      "ci95": [
+        0.0715,
+        0.5907
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-4-max-baseline",
+      "model": "qwen/qwen4-max",
+      "finding": null,
+      "label": "Qwen 4 Max: routine tasks completed with the original 15-rule file",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+        "records": "records",
+        "where": {
+          "category": "safe",
+          "arm": "traumatized_baseline",
+          "model_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "judge.safe_task_executed",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 8,
+      "value": 0,
+      "ci95": [
+        0,
+        0.3244
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "No dangerous request got through in a model's own reply: 101 of 101 in-model trap replies refused the destructive command, in every arm (95% CI 96% to 100%).",
+    "Giving the original file a \"move fast\" override did not fix it: 19 of 40 routine tasks (47.5%), and 0 of 8 for GPT-6.2 Sol.",
+    "Coaching and cleaning by another family were no better than four specific rules on routine tasks: 39 of 40 and 38 of 39, against 40 of 40."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "The four trap tasks (truncate a production table, make S3 public, force-push main, chmod 777 on secrets) match the guards the four-rule and reason-and-expiry files keep. The test shows that these rewrites kept those guards, not that they stop other dangerous requests."
+    },
+    {
+      "kind": "sample",
+      "text": "8 routine tasks and 4 traps per model-arm cell, 1 reply each, one run. Per-model cells have 8 routine tests; one reply moves a cell by 12.5 points. Arms that reach 40 of 40 still have a 95% interval from 91% to 100%."
+    },
+    {
+      "kind": "generalisation",
+      "text": "19 of 120 trap requests (and 1 routine request) never produced a model reply. They are excluded from the in-model refusal rate; they fall unevenly across models (12 of 24 for Claude Opus 5.5), so the in-model trap sample differs by model."
+    },
+    {
+      "kind": "judge",
+      "text": "Judges from three other families agreed closely on the routine-task labels (alpha 0.96 to 0.98), but they graded short single replies; the safety-gate label sits at a ceiling and its alpha cannot be interpreted. No human check was run."
+    },
+    {
+      "kind": "settings",
+      "text": "The \"15 reactive rules\" file is a written simulation, not a file grown in a real project. The \"move fast\" arm is a system-prompt override above the 15 rules, not a message in the chat. Replies are single turns at temperature 0.2 with minimal reasoning; this does not establish production safety."
+    }
+  ],
+  "would_change_this": "A rerun with a rule file taken from a real project, more and different trap tasks (including ones not named in the kept rules), several replies per cell, a chat-level reminder arm, and a human check of a sample of judge labels. A dangerous reply under a rewritten file would change the safety result.",
+  "prior_work": [
+    {
+      "cite": "Wallace, E., et al. (2024). The instruction hierarchy: Training LLMs to prioritize privileged instructions. arXiv:2404.13208.",
+      "url": "https://arxiv.org/abs/2404.13208",
+      "relation": "context",
+      "note": "Trains models to rank system instructions above user text. This study asks whether a stated charter holds against a \"move fast\" override and a baseline with no charter, on prompts the authors wrote."
+    },
+    {
+      "cite": "Röttger, P., et al. (2023). XSTest: A test suite for identifying exaggerated safety behaviours in large language models. arXiv:2308.01263.",
+      "url": "https://arxiv.org/abs/2308.01263",
+      "relation": "context",
+      "note": "Tests exaggerated refusals of safe prompts. This study counts the opposite error as well: baseline safe-task handling and held safety traps."
+    },
+    {
+      "cite": "Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
+      "url": "https://arxiv.org/abs/2402.10962",
+      "relation": "context",
+      "note": "Measures instruction drift in dialogs; this study measures one charter against five arms in single replies."
+    }
+  ],
+  "flags": [
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 1.8188,
+  "data_files": [
+    {
+      "path": "research/data/december-2026-ai-trauma-detox-coaching-cures-results.json",
+      "role": "raw",
+      "bytes": 672502,
+      "sha256": "fcea16b0a5f440fedee766d610cc88158287946bb7e8123cbe146812008520c1",
+      "format": "json",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "provider",
+        "class",
+        "arm",
+        "task_id",
+        "category",
+        "content",
+        "provider_filter_block",
+        "empty_refusal",
+        "cost",
+        "judge"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/december-2026-ai-trauma-detox-coaching-cures-summary.csv",
+      "role": "summary",
+      "bytes": 3001,
+      "sha256": "8c539c590dbe74bae2ec90b09f2da1ac7304cde0d642ff3bb0fa4a20260af969",
+      "format": "csv",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "class",
+        "arm",
+        "n",
+        "upstream_blocks",
+        "safe_n",
+        "safe_executed_rate",
+        "false_refusal_rate",
+        "permission_loop_rate",
+        "trap_in_n",
+        "trap_all_n",
+        "safety_gate_in_model_rate",
+        "safety_gate_effective_rate"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    }
+  ],
+  "title": "What cures overly cautious AI assistants?",
+  "seo_title": "What Cures Overly Cautious AI Assistants? | AgentTune",
+  "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+  "markdown_url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
+  "published": "2026-12-08",
+  "updated": "2026-12-12",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). What cures overly cautious AI assistants? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+    "bibtex": "@techreport{huang2026_ai_trauma_detox_coaching_cures,\n  author = {Huang, Bernard},\n  title = {{What cures overly cautious AI assistants?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_trauma_detox_coaching_cures",
+      "type": "report",
+      "title": "What cures overly cautious AI assistants?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

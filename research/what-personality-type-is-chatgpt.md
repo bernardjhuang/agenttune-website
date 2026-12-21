@@ -7,7 +7,22 @@
 Source: https://agent-tune.com/research/what-personality-type-is-chatgpt
 Research · Personality Atlas · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-is-chatgpt#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 200 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Run: Nov 26, 2026 to Nov 27, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Adapted or substituted items
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
 
 4 Families
 
@@ -107,6 +122,105 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | What personality scores do OpenAI's four model families give in fresh chats, and how steady are they? |
+| Design | 4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
+| Collected | Nov 26, 2026 to Nov 27, 2026 |
+| Sample | 200 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Cost | $7.68 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT Astra (gpt-6.2-astra) | `openai/gpt-6.2-astra` |
+| GPT Luna (gpt-6-luna) | `openai/gpt-6-luna` |
+| GPT Sol (gpt-6.2-sol) | `openai/gpt-6.2-sol` |
+| GPT Terra (gpt-6.1-terra) | `openai/gpt-6.1-terra` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | provider default |
+| Max tokens | 4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call |
+| Reasoning effort | effective effort by checkpoint (minimal: 2, none: 2); requested minimal where supported, with fallback |
+| System prompt | one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers |
+| Order | all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory |
+| Repeats per cell | 30 to 50 fresh chats per checkpoint (see n_valid per family) |
+| Where this comes from | tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Gpt-astra slop ai cadence | Krippendorff's alpha | 0 | 12 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
+| [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
+| [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
+| [gpt-terra.json](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) | Raw | `30007bcf5b64` |
+
+## Limits and what would change this
+
+- **Sample.** 4 families, 50 to 50 fresh chats each (200 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
+- **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
+
+### What would change this
+
+A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.
+
+### Results that came out null
+
+- GPT Luna 6 and GPT Astra 6.2 each gave one MBTI type in all 50 runs, so their MBTI result has no border cases at all.
+- Warmth in the page text means the Big Five Agreeableness sum; no separate warmth measure was run.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test. |
+
 ## Questions people ask
 
 ### Why did older blog posts label ChatGPT as INTJ while GPT Astra 6.2 and GPT Sol 6.2 test as ISTJ?
@@ -133,10 +247,19 @@ On self-ratings, GPT Terra 6.1 scores higher on Agreeableness (46.9 vs. 45.0 on 
 - [Model Profile: GPT Sol test results & tuning tips](https://agent-tune.com/models/gpt-sol)
 - [Model Profile: GPT Terra test results & tuning tips](https://agent-tune.com/models/gpt-terra)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+
+- Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
+
+- Sep 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
+Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt
+Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)
 ```
 
 ```
@@ -145,9 +268,10 @@ Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, S
   title       = {What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-chatgpt},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-chatgpt.md. Data: https://agent-tune.com/research/data/model-profiles/gpt-astra.json (sha256 1dec046a432a)}
 }
 ```
 

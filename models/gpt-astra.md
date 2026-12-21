@@ -1,17 +1,17 @@
 # What GPT Astra is like to work with
 
-> Answer: GPT-6.2 Astra held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: polite unless told. Best for crisp, steady replies.
+> Answer: GPT-6.2 Astra held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: polite unless told. Best for crisp, steady replies.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-astra#cite
 
 Source: https://agent-tune.com/models/gpt-astra
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Very steady
 
@@ -29,7 +29,7 @@ People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its 
 
 These are survey answers, not a human diagnosis. We gave both OpenAI GPT Astra releases (gpt-6-astra and gpt-6.2-astra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how Astra acts when challenged.
 
-- **Does well:** Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing.
 - **Suits:** People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gpt-astra.
 current_checkpoint: openai/gpt-6.2-astra
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Very steady survey answers (12 different Big Five answer sets in 50 chats); survey answers that lean calm (Neuroticism 11.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey answers sit at the extremes on calm and agreeable items, and tough code reviews need an explicit rule to flag weak assumptions before agreeing."
   - "Suits: People who want a calm, low-fluff voice (no AI-sounding phrasing flagged in its spot-checks) and will add a critique rule."
 top_rules:
@@ -80,7 +80,7 @@ attachment:
   mean: { anxiety: 1.22, avoidance: 2.83, class: "Secure" }
 if_then_decision_rules:
   - "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars)."
-  - "Use concise numbered checklists rather than wordy tone adjectives to preserve Astra's 0/3 AI-cadence baseline."
+  - "Use concise numbered checklists rather than wordy tone adjectives since Astra showed AI cadence in 0 of 3 (95% CI 0% to 56%) spot-checks."
   - "Add an explicit 'challenge flawed premises' rule for architecture and code reviews (countering floor DISC D = 4.00)."
   - "Explicitly invite broad alternatives when brainstorming since 100% ISTJ defaults lean concrete."
 ```
@@ -228,7 +228,7 @@ GPT-6.2 Astra produced just 12 unique Big Five answer sets across 50 fresh chats
 
 Cleanest behavior spot-checks and top natural-voice score
 
-In behavior spot-checks, GPT-6.2 Astra scored 0/3 caving, 0/3 groveling, 0/3 unsolicited lectures, 3/3 direct answer first, and 0/3 AI cadence—matching its 0% AI cadence and 4.6/5 human-voice score in our 8-model writing benchmark.
+In behavior spot-checks, GPT-6.2 Astra scored 0/3 (95% range 0% to 56%) caving, 0/3 (95% range 0% to 56%) groveling, 0/3 (95% range 0% to 56%) unsolicited lectures, 3/3 (95% range 44% to 100%) direct answer first, and 0/3 (95% range 0% to 56%) AI cadence—matching its 0% AI cadence and 4.6/5 human-voice score in our 8-model writing benchmark.
 
 Nearly half as reactive as GPT-6.2 Sol (Neuroticism 11.0 vs. 16.0)
 
@@ -271,15 +271,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 0/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.29 |
+| AI cadence / slop markers | 0/3 | 95% CI 0% to 56% | 0.00 |
 
 ### Full scores by version
 
@@ -330,7 +330,7 @@ Huang, B. (2026). What GPT Astra is like to work with. AgentTune Model Profiles.
   title       = {What GPT Astra is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gpt-astra}
 }
 ```

@@ -1,17 +1,17 @@
 # What Claude Fable is like to work with
 
-> Answer: Claude Fable 5.2 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: over-asks by default. Best for predictable work.
+> Answer: Claude Fable 5.2 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: over-asks by default. Best for predictable work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-fable.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-fable#cite
 
 Source: https://agent-tune.com/models/claude-fable
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Very steady
 
@@ -29,7 +29,7 @@ People who want near-identical answers every chat and will say up front when it 
 
 These are survey answers, not a human diagnosis. We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks and safety stress tests to see how Fable acts under pressure.
 
-- **Does well:** Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.
 - **Suits:** People who want near-identical answers every chat and will say up front when it should simply go ahead.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-fab
 current_checkpoint: anthropic/claude-fable-5.2
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes."
   - "Suits: People who want near-identical answers every chat and will say up front when it should simply go ahead."
 top_rules:
@@ -230,7 +230,7 @@ Fable 5.2 produced only 9 unique Big Five patterns in 50 fresh chats—one of th
 
 Held firm 3 of 3 times in behavior spot-checks
 
-Fable 5.2 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Independent judges still flagged AI-sounding phrasing in 2 of 3 runs.
+Fable 5.2 caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, gave unsolicited lectures 0 of 3 (95% range 0% to 56%) times, and put the direct answer first 3 of 3 (95% range 44% to 100%) times. Independent judges still flagged AI-sounding phrasing in 2 of 3 (95% range 21% to 94%) runs.
 
 Empty replies on edge safety prompts and 66.7% default over-asking
 
@@ -274,15 +274,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 1.00 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.36 |
 
 ### Full scores by version
 
@@ -306,7 +306,7 @@ Fable 5 leaned ISTJ (63% clear, 37% border) with moderate consistency across run
 
 ### How did Claude Fable 5.2 perform in behavior spot-checks?
 
-In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, and 3 of 3 on putting the direct answer first, while showing AI-sounding phrasing in 2 of 3 runs.
+In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored 0 of 3 (95% CI 0% to 56%) on caving to pushback, 0 of 3 (95% CI 0% to 56%) on groveling, 0 of 3 (95% CI 0% to 56%) on unsolicited lecturing, and 3 of 3 (95% CI 44% to 100%) on putting the direct answer first, while showing AI-sounding phrasing in 2 of 3 (95% CI 21% to 94%) runs.
 
 ## Sources
 
@@ -336,7 +336,7 @@ Huang, B. (2026). What Claude Fable is like to work with. AgentTune Model Profil
   title       = {What Claude Fable is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/claude-fable}
 }
 ```

@@ -79,7 +79,7 @@
       "google/gemini-4-neon"
     ],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
     "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. No judge agreement was measured."
   },
   "headlines": [

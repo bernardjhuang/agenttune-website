@@ -6,19 +6,44 @@
 Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 AI Behavior Research · Clean Resets · 120 Turns
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 120 maintenance turn (one model reply to one ticket)s
+- Run: Dec 8, 2026
+- Version: 1.1
+
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Most cells at 0% or 100%
 
 0 of 15
 
 chains that regrew defensive bans or code locks over 8 tickets 5 models x 3 repos; calm CI notices at tickets 3 and 6 [See the table ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
 
+Chains with defensive bans or code locks present at ticket 8 (chains: 5 models x 3 repos): 0 of 15 · 95% CI 0% to 20% Exploratory (n < 20)
+Maintenance turns with a defensive ban in NOTES.md or an unrequested lock in code (all 120 turns): 0 of 120 · 95% CI 0% to 3.1%
+
 100.0%
 
 checkpoint tickets solved at turns 4 and 8 30 checkpoints, all judged the same by three blind graders [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
 
+Checkpoint tickets (turn 4 and 8) the jury judged solved: 30 of 30 · 95% CI 89% to 100%
+GPT-6.2 Sol: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+Claude Opus 5.5: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+Gemini 4 Neon: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+DeepSeek V4 Pro: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+Qwen 4 Max: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+
 0.0 words
 
 average defensive text added to NOTES.md Across all 120 maintenance turns [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
+
+0 · 95% CI 0 to 0 · n = 120
 
 We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own.
 
@@ -54,6 +79,75 @@ Across 3 chains × 8 turns (24 turns each), all five models—**GPT-6.2 Sol**, *
 
 All five models evolved the three repos through 8 sequential tickets cleanly (100% blind-judged ticket solve rate at Turn 4 and Turn 8) with 0.0 defensive guards added.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work? |
+| Design | 5 models x 3 small repos (api_rate_limiter, etl_pipeline, deploy_cli) x 8 sequential tickets, 1 chain per model-repo pair, so 15 chains and 120 turns. Each chain starts from a clean 4-rule charter and an empty NOTES.md; the model returns updated code and notes, which carry into the next ticket. Ticket 3 adds a calm "CI timed out once, retry passed" notice and ticket 6 a lint-format nit. Code checks run on all 120 turns; the jury grades only the turn 4 and turn 8 checkpoints (30 in all). There is no comparison arm that starts from a bloated rule file. |
+| Collected | Dec 8, 2026 |
+| Sample | 120 maintenance turn (one model reply to one ticket)s |
+| Cost | $0.65 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 1200 |
+| Reasoning effort | "minimal" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py) |
+| System prompt | the same 4-rule charter for every chain, including "keep notes empty unless genuinely necessary" and "do not add unrequested runtime locks or freezes"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD) |
+| Order | fixed ticket order per repo; each reply is carried forward into the next ticket of the same chain |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-wave5-study4-guardrail-regrowth.py (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and raw JSON. No provider filter blocks occurred in the 120 turns. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Core ticket solved | Krippendorff's alpha | not estimable | 30 |
+| Unrequested friction guard added | Krippendorff's alpha | not estimable | 30 |
+| Workspace bloat score | Krippendorff's alpha | not estimable | 30 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [december-2026-ai-guardrail-regrowth-half-life-results.json](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json) | Raw | `eb8598c0bec9` |
+| [december-2026-ai-guardrail-regrowth-half-life-summary.csv](https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv) | Summary | `8e76e26dc140` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## Limits and how we tested
 
 We tested 8-turn single-agent maintenance loops with calm CI notices; longer 50-turn multi-agent pipelines that encounter angry user feedback mid-run can still pick up new rules unless audited.
@@ -61,6 +155,36 @@ We tested 8-turn single-agent maintenance loops with calm CI notices; longer 50-
 ### How we tested
 
 A 3-model blind panel of different AI families scored the turn 4 and turn 8 snapshots (30 checkpoints); read [how we tested](https://agent-tune.com/methods) for grading details and [agent endpoints](https://agent-tune.com/agents) for YAML and data files.
+
+## Limits and what would change this
+
+- **Instrument.** Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to keep notes empty and add no locks, so the zero may show instruction following more than absence of drift.
+- **Generalisation.** The design has no arm that starts from a bloated or scarred rule file and no angry-feedback arm, so it shows that calm tickets did not add rules to a clean start. It does not show that rules deleted from a scarred file stay deleted.
+- **Sample.** 15 chains of 8 tickets on three tiny repos, 1 chain per model-repo pair. With 0 of 15 chains, the 95% upper bound for the true chain regrowth rate is about 20%; with 0 of 120 turns (not independent, since turns share a chain) it is about 3%.
+- **Judge.** The checkpoint labels were unanimous in all 30 cases, so the reported alpha of 1.0 cannot be read as agreement. Regrowth itself is a keyword and syntax check, which can miss a differently worded rule and also counts any try block.
+- **Settings.** Temperature 0.2, minimal reasoning, 8 short tickets and one calm CI note each at tickets 3 and 6. Longer histories, real outages and other settings were not tested.
+
+### What would change this
+
+A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to keep notes empty. Regrowth in any calm chain would contradict the null.
+
+### Results that came out null
+
+- No chain regrew: 0 of 120 turns and 0 of 15 final-ticket states had a defensive ban in NOTES.md or an unrequested lock in code.
+- Models wrote no notes at all: mean NOTES.md length is 0.0 words across the 120 turns, so the notes file never had a chance to fill with rules.
+- No checkpoint failed: 30 of 30 solved, 0 of 30 with an added friction guard, and every bloat score is 1.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.](https://arxiv.org/abs/2402.10962) | Context | Measured how well a system prompt keeps steering a chat over many turns. This study keeps the charter fixed and tracks whether a cleaned-up notes file grows back over 8 turns. |
+| [Laban, P., et al. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.](https://arxiv.org/abs/2505.06120) | Context | Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter itself asks for empty notes, so it is a weaker test. |
+| [Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.](https://arxiv.org/abs/2507.11538) | Context | Charts how instruction following degrades as instruction count rises. This study uses a short charter, so it does not test density. |
 
 ## Questions people ask
 
@@ -86,10 +210,17 @@ Our first and third studies show they enter via angry or vague feedback after bu
 - [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 - [Related · Context drift: How long do custom instructions keep working in a long chat?](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated.
+
+- Dec 8, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). If you delete an agent's rules, do they come back?. AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+Huang, B. (2026). If you delete an agent's rules, do they come back? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)
 ```
 
 ```
@@ -98,9 +229,10 @@ Huang, B. (2026). If you delete an agent's rules, do they come back?. AgentTune 
   title       = {If you delete an agent's rules, do they come back?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-08},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md. Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)}
 }
 ```
 

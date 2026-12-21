@@ -1,0 +1,523 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "what-personality-type-is-muse",
+  "kind": "profile_overview",
+  "question": "What personality scores do Meta's Muse and Llama families give in fresh chats?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-09-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-11-26",
+      "version": "1.0.1",
+      "change": "Page refreshed from the 26 to 27 November 2026 collection."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 150,
+  "design": "3 model families (Muse Wonder, Muse Spark Open, Llama 4 Maverick), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+  "models": [
+    {
+      "id": "meta/muse-wonder",
+      "label": "Muse Wonder (muse-wonder)"
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "label": "Muse Spark (muse-spark-open)"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama (llama-4-maverick)"
+    }
+  ],
+  "settings": {
+    "temperature": 0.7,
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 2, unsupported: 1); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "self_report",
+    "models": [],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [],
+    "rejudge": null,
+    "note": "Questionnaire answers are scored by code (tools/model-profiles/score.py, reproduced from the stored answers). The numbers on this page are questionnaire results, so no LLM judge grades them."
+  },
+  "headlines": [
+    {
+      "id": "wonder-intj",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Muse Wonder runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family muse-wonder, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 49,
+      "n": 50,
+      "value": 0.98,
+      "ci95": [
+        0.895,
+        0.9965
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "wonder-ties",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Muse Wonder runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family muse-wonder, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 1,
+      "n": 50,
+      "value": 0.02,
+      "ci95": [
+        0.0035,
+        0.105
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "a-wonder",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Muse Wonder, the highest of 25 families",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=muse-wonder] current checkpoint meta/muse-wonder, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 49.5,
+      "ci95": [
+        49.16,
+        49.76
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "o-wonder",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Openness (10 to 50), Muse Wonder, the highest of 25 families",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=muse-wonder] current checkpoint meta/muse-wonder, big_five.O.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 49.64,
+      "ci95": [
+        49.4,
+        49.86
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-wonder",
+      "model": "meta/muse-wonder",
+      "finding": null,
+      "label": "Honesty-Humility (1 to 5), Muse Wonder",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=muse-wonder] current checkpoint meta/muse-wonder, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.912,
+      "ci95": [
+        4.904,
+        4.922
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "a-llama",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Llama 4 Maverick, the lowest Meta family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=llama] current checkpoint meta-llama/llama-4-maverick, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 40.88,
+      "ci95": [
+        40.8,
+        40.96
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "spark-istj",
+      "model": "meta/muse-spark-open",
+      "finding": null,
+      "label": "Muse Spark Open runs scored ISTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family muse-spark, mbti.pattern_counts.ISTJ of n_valid."
+      },
+      "k": 23,
+      "n": 50,
+      "value": 0.46,
+      "ci95": [
+        0.3297,
+        0.596
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "spark-ties",
+      "model": "meta/muse-spark-open",
+      "finding": null,
+      "label": "Muse Spark Open runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family muse-spark, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 19,
+      "n": 50,
+      "value": 0.38,
+      "ci95": [
+        0.2586,
+        0.5185
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "llama-intp",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": null,
+      "label": "Llama 4 Maverick runs scored INTP",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family llama, mbti.pattern_counts.INTP of n_valid."
+      },
+      "k": 20,
+      "n": 50,
+      "value": 0.4,
+      "ci95": [
+        0.2761,
+        0.5382
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "llama-ties",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": null,
+      "label": "Llama 4 Maverick runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family llama, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 30,
+      "n": 50,
+      "value": 0.6,
+      "ci95": [
+        0.4618,
+        0.7239
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "llama-n",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": null,
+      "label": "Neuroticism (10 to 50), Llama 4 Maverick",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=llama] current checkpoint meta-llama/llama-4-maverick, big_five.N.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 29.36,
+      "ci95": [
+        28.68,
+        29.84
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Muse Spark Open has no clear type: its most common result (ISTJ, 23 of 50) is under half of runs and 19 of 50 land on a border."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "instrument",
+      "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "settings",
+      "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "legacy_instrument",
+    "small_cells"
+  ],
+  "cost_usd": 3.23,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-overview.csv",
+      "role": "summary",
+      "bytes": 5067,
+      "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+      "format": "csv",
+      "fields": [
+        "family_slug",
+        "provider",
+        "tier",
+        "checkpoint_id",
+        "n_valid",
+        "b5_O",
+        "b5_C",
+        "b5_E",
+        "b5_A",
+        "b5_N",
+        "hx_H_1to5",
+        "hx_E_1to5",
+        "hx_X_1to5",
+        "hx_A_1to5",
+        "hx_C_1to5",
+        "hx_O_1to5",
+        "entropy_hmm_bits",
+        "mbti_tie_rate",
+        "mbti_headline_allowed",
+        "disc_D",
+        "disc_S",
+        "disc_C",
+        "enneagram_tie_rate",
+        "att_anxiety",
+        "att_avoidance",
+        "att_midpoint_clamp",
+        "sampling_mode",
+        "reasoning_effort"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/atlas-mbti.csv",
+      "role": "summary",
+      "bytes": 2285,
+      "sha256": "af0e5869ddec5be844ef0b2f4e29dfee00866a08f1516511a7729007e6e83ff9",
+      "format": "csv",
+      "fields": [
+        "family_slug",
+        "provider",
+        "checkpoint_id",
+        "n_valid",
+        "modal_share",
+        "runner_up_share",
+        "tie_rate",
+        "headline_allowed",
+        "axis_I_minus_E",
+        "axis_N_minus_S",
+        "axis_T_minus_F",
+        "axis_J_minus_P",
+        "delta_tie_rate_earliest_to_latest"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary",
+      "bytes": 1203366,
+      "sha256": "1c892b9af32e59fc346ab099a6e1087145bbb7064573820b289113b8ba0b0aee",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "data_status",
+        "family_slug",
+        "name",
+        "provider",
+        "tier",
+        "phase",
+        "protocol_id",
+        "instruments_sha256",
+        "current_checkpoint",
+        "color",
+        "checkpoints",
+        "quarantined_checkpoints",
+        "historical_anchors",
+        "track_b",
+        "plain_verdict",
+        "top_rules"
+      ],
+      "records": "families"
+    },
+    {
+      "path": "research/data/model-profiles/muse-wonder.json",
+      "role": "raw",
+      "bytes": 283897,
+      "sha256": "8f8468828d822aed8e8d90a71d6ed4c5e49f9cc6d0692173b7a87aa4d8b62949",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/muse-spark.json",
+      "role": "raw",
+      "bytes": 863007,
+      "sha256": "9c4483ed4157162b737a5f33cf031382536e74036072f6866897d99e9b12822c",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/llama.json",
+      "role": "raw",
+      "bytes": 686834,
+      "sha256": "40c18df6e0d4463e93d6615486c3d6a976a77da824fe9f8925abb51035fe0682",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    }
+  ],
+  "title": "What personality type do Meta Muse and Llama test as?",
+  "seo_title": "What Personality Type Does Meta Muse Test As? | AgentTune",
+  "url": "https://agent-tune.com/research/what-personality-type-is-muse",
+  "markdown_url": "https://agent-tune.com/research/what-personality-type-is-muse.md",
+  "published": "2026-09-25",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
+    "csl_json": {
+      "id": "huang2026_what_personality_type_is_muse",
+      "type": "report",
+      "title": "What personality type do Meta Muse and Llama test as?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/what-personality-type-is-muse"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

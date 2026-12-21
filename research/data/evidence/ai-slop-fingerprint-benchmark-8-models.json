@@ -1,0 +1,1260 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-slop-fingerprint-benchmark-8-models",
+  "kind": "experiment",
+  "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field collected"
+  },
+  "unit": "single-reply writing sample",
+  "n_total": 240,
+  "design": "Part 1: 8 models x 10 workplace writing tasks with no system prompt = 80 replies (n=10 per model). Part 2: 4 core models (GPT-6.2 Sol, Claude Fable 5.2, Gemini 4 Neon, DeepSeek V4 Pro) x 10 tasks x 5 prompt arms (default, banned-word list, rhythm rubric, plain-spoken persona, hybrid) = 200 replies, of which the 40 default replies are the same ones counted in Part 1. Total 240 distinct replies; each arm has n=40 and each model-by-arm cell n=10.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT-6.2 Astra"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama 4 Maverick"
+    }
+  ],
+  "settings": {
+    "temperature": 0.5,
+    "max_tokens": 500,
+    "reasoning_effort": "requested \"minimal\" for every model except DeepSeek V4 Pro (\"none\") and Llama 4 Maverick (not sent); the call is retried without it if the provider rejects the field",
+    "system_prompt": "one per arm; the default arm sends no system prompt; exact text in raw JSON prompt_specs",
+    "order": "fixed list of 10 writing tasks of about 100 to 150 words each; one fresh chat per reply",
+    "repeats_per_cell": 1,
+    "source": "tools/run-agent-research-wave2.py run_slop_study (call_openrouter max_tokens=500, temperature=0.5; judge_json temperature 0.0, max_tokens 180) and raw JSON"
+  },
+  "judge": {
+    "type": "single_llm_judge",
+    "models": [
+      "google/gemini-4-argon"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "google/gemini-4-neon"
+    ],
+    "reliability": [],
+    "rejudge": {
+      "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
+      "study": "ai-slop-fingerprint-benchmark-8-models",
+      "protocol": "3-family blind jury, zero self-judging, original rubric",
+      "judges": {
+        "anthropic": "anthropic/claude-haiku-5.5",
+        "openai": "openai/gpt-5.4-mini",
+        "google": "google/gemini-3.8-flash",
+        "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+      },
+      "original_judge": "google/gemini-4-argon",
+      "judge_assignment": "Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, meta replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017, xai replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash",
+      "collected": "2026-12-21",
+      "cost_usd": 0.2155,
+      "n_records_regraded": 240,
+      "n_records_in_source": 240,
+      "labels": [
+        {
+          "label": "has_ai_cadence",
+          "n_units": 240,
+          "jury_alpha": 0.1729,
+          "jury_unanimous_pct": 50,
+          "original_rate": 0.1167,
+          "jury_rate": 0.1708,
+          "agreement_with_original_pct": 89.6,
+          "cohen_kappa_vs_original": 0.5794,
+          "original_rate_ci95": [
+            0.082,
+            0.1634
+          ],
+          "jury_rate_ci95": [
+            0.1285,
+            0.2235
+          ],
+          "ties_excluded": 0,
+          "per_judge_vs_original": {
+            "anthropic/claude-haiku-5.5": {
+              "n": 180,
+              "agreement_pct": 88.3,
+              "rate": 0.1778
+            },
+            "deepseek/deepseek-v4.1-flash-1017": {
+              "n": 170,
+              "agreement_pct": 97.1,
+              "rate": 0.0412
+            },
+            "google/gemini-3.8-flash": {
+              "n": 190,
+              "agreement_pct": 92.1,
+              "rate": 0.1474
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 180,
+              "agreement_pct": 40,
+              "rate": 0.7444
+            }
+          },
+          "by_model": {
+            "claude-fable-5-2": {
+              "n": 50,
+              "original_rate": 0,
+              "jury_rate": 0.06,
+              "agreement_pct": 94
+            },
+            "claude-opus-5-5": {
+              "n": 10,
+              "original_rate": 0.1,
+              "jury_rate": 0.5,
+              "agreement_pct": 60
+            },
+            "deepseek-v4-pro": {
+              "n": 50,
+              "original_rate": 0.22,
+              "jury_rate": 0.22,
+              "agreement_pct": 80
+            },
+            "gemini-4-neon": {
+              "n": 50,
+              "original_rate": 0.1,
+              "jury_rate": 0.18,
+              "agreement_pct": 88
+            },
+            "gpt-6-2-astra": {
+              "n": 10,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "gpt-6-2-sol": {
+              "n": 50,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "grok-4-7": {
+              "n": 10,
+              "original_rate": 0.1,
+              "jury_rate": 0.3,
+              "agreement_pct": 80
+            },
+            "llama-4-maverick": {
+              "n": 10,
+              "original_rate": 1,
+              "jury_rate": 1,
+              "agreement_pct": 100
+            }
+          }
+        }
+      ],
+      "ordinal_labels": [
+        {
+          "label": "clarity_usefulness",
+          "n_units": 240,
+          "jury_alpha_ordinal": 0.4492,
+          "original_mean": 4.733,
+          "jury_mean": 4.758,
+          "mean_diff_jury_minus_original": 0.025,
+          "exact_agreement_with_original_pct": 92.5,
+          "within_one_point_pct": 100,
+          "spearman_vs_original": 0.863
+        },
+        {
+          "label": "sounds_human",
+          "n_units": 240,
+          "jury_alpha_ordinal": 0.375,
+          "original_mean": 4.367,
+          "jury_mean": 4.146,
+          "mean_diff_jury_minus_original": -0.221,
+          "exact_agreement_with_original_pct": 59.6,
+          "within_one_point_pct": 99.2,
+          "spearman_vs_original": 0.599
+        }
+      ],
+      "headline_check": [
+        {
+          "headline_id": "cadence-default-core4",
+          "description": "AI cadence flag, default, four core models (page: 30%)",
+          "n": 40,
+          "original": 0.3,
+          "jury": 0.35,
+          "same_conclusion": true,
+          "note": "Original 30.0% (95% CI 18.1% to 45.4%); jury 35.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "cadence-hybrid-core4",
+          "description": "AI cadence flag, hybrid anti-slop prompt (page: 0.0%)",
+          "n": 40,
+          "original": 0,
+          "jury": 0.025,
+          "same_conclusion": true,
+          "note": "Original 0.0% (95% CI 0.0% to 8.8%); jury 2.5%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "cadence-hybrid-vs-default",
+          "description": "AI cadence flag, hybrid minus default (page: 30% to 0.0%)",
+          "n": 40,
+          "n_vs": 40,
+          "original": -0.3,
+          "jury": -0.325,
+          "same_conclusion": true,
+          "note": "Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "original_ci95": [
+            -0.4543,
+            -0.152
+          ],
+          "jury_ci95": [
+            -0.4813,
+            -0.1597
+          ]
+        },
+        {
+          "headline_id": "cadence-llama",
+          "description": "AI cadence flag, Llama 4 Maverick untuned (page: 100%)",
+          "n": 10,
+          "original": 1,
+          "jury": 1,
+          "same_conclusion": true,
+          "note": "Original 100.0% (95% CI 72.2% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "cadence-deepseek",
+          "description": "AI cadence flag, DeepSeek V4 Pro untuned (page: 70%)",
+          "n": 10,
+          "original": 0.7,
+          "jury": 0.7,
+          "same_conclusion": true,
+          "note": "Original 70.0% (95% CI 39.7% to 89.2%); jury 70.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "cadence-gemini",
+          "description": "AI cadence flag, Gemini 4 Neon untuned (page: 50%)",
+          "n": 10,
+          "original": 0.5,
+          "jury": 0.5,
+          "same_conclusion": true,
+          "note": "Original 50.0% (95% CI 23.7% to 76.3%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "clarity-hybrid-vs-default",
+          "description": "Clarity score (1 to 5), hybrid minus default (page: 4.75 to 4.97)",
+          "n": 40,
+          "n_vs": 40,
+          "original": 0.225,
+          "jury": 0.275,
+          "same_conclusion": false,
+          "note": "Difference original +0.225 (95% CI -0.030 to +0.480), jury +0.275 (95% CI +0.000 to +0.550). Rule: same if the direction matches and the interval excludes zero in both or in neither.",
+          "original_ci95": [
+            -0.0303,
+            0.4803
+          ],
+          "jury_ci95": [
+            0.0002,
+            0.5498
+          ]
+        }
+      ],
+      "notes": [
+        "has_ai_cadence is the only binary LLM label; sounds_human and clarity_usefulness are 1-to-5 scores (see ordinal_labels). The slop-marker counts on the page are deterministic.",
+        "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+        "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+        "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+        "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+        "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
+      ]
+    },
+    "note": "AI cadence, sounds-human (1 to 5) and clarity (1 to 5) come from one LLM judge. The filler markers per 100 words are counted in code with fixed word lists and patterns. No judge agreement was measured."
+  },
+  "headlines": [
+    {
+      "id": "cadence-default",
+      "finding": 0,
+      "label": "Replies the judge flagged as AI cadence, default prompt, 4 core models",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 12,
+      "n": 40,
+      "value": 0.3,
+      "ci95": [
+        0.1807,
+        0.4543
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-hybrid",
+      "finding": 0,
+      "label": "Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "hybrid_anti_slop",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 0,
+      "n": 40,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0876
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-hybrid-minus-default",
+      "finding": null,
+      "label": "AI cadence rate, hybrid minus default",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "hybrid_anti_slop",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 0,
+        "n": 40
+      },
+      "b": {
+        "k": 12,
+        "n": 40
+      },
+      "value": -0.3,
+      "ci95": [
+        -0.4543,
+        -0.152
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "slop-default",
+      "finding": 1,
+      "label": "Filler markers per 100 words, default prompt, 4 core models",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "markers.slop_index_per_100w"
+        }
+      },
+      "n": 40,
+      "value": 1.2328,
+      "ci95": [
+        0.427,
+        2.572
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "slop-hybrid",
+      "finding": 1,
+      "label": "Filler markers per 100 words, hybrid anti-slop prompt, 4 core models",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "hybrid_anti_slop",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "markers.slop_index_per_100w"
+        }
+      },
+      "n": 40,
+      "value": 0.0995,
+      "ci95": [
+        0,
+        0.249
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-llama-default",
+      "finding": 2,
+      "label": "Llama 4 Maverick, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "llama-4-maverick"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 10,
+      "n": 10,
+      "value": 1,
+      "ci95": [
+        0.7225,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-deepseek-default",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 7,
+      "n": 10,
+      "value": 0.7,
+      "ci95": [
+        0.3968,
+        0.8922
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-gemini-default",
+      "finding": 2,
+      "label": "Gemini 4 Neon, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 5,
+      "n": 10,
+      "value": 0.5,
+      "ci95": [
+        0.2366,
+        0.7634
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "clarity-hybrid",
+      "finding": 3,
+      "label": "Clarity score (1 to 5), hybrid anti-slop prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "hybrid_anti_slop",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "judge.clarity_usefulness"
+        }
+      },
+      "n": 40,
+      "value": 4.975,
+      "ci95": [
+        4.925,
+        5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "clarity-default",
+      "finding": 3,
+      "label": "Clarity score (1 to 5), default prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "judge.clarity_usefulness"
+        }
+      },
+      "n": 40,
+      "value": 4.75,
+      "ci95": [
+        4.5,
+        4.95
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "clarity-rhythm",
+      "finding": 3,
+      "label": "Clarity score (1 to 5), rhythm rubric alone",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "rhythm_rubric",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "judge.clarity_usefulness"
+        }
+      },
+      "n": 40,
+      "value": 4.525,
+      "ci95": [
+        4.125,
+        4.875
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "human-default",
+      "finding": null,
+      "label": "Sounds-human score (1 to 5), default prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "judge.sounds_human"
+        }
+      },
+      "n": 40,
+      "value": 3.875,
+      "ci95": [
+        3.575,
+        4.15
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "human-hybrid",
+      "finding": null,
+      "label": "Sounds-human score (1 to 5), hybrid anti-slop prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "hybrid_anti_slop",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "judge.sounds_human"
+        }
+      },
+      "n": 40,
+      "value": 4.85,
+      "ci95": [
+        4.725,
+        4.95
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-banned-list",
+      "finding": null,
+      "label": "Replies flagged as AI cadence, banned-word-list prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "banned_word_list",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 40,
+      "value": 0.025,
+      "ci95": [
+        0.0044,
+        0.1288
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "slop-banned-list",
+      "finding": null,
+      "label": "Filler markers per 100 words, banned-word-list prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "banned_word_list",
+          "model": [
+            "gpt-6-2-sol",
+            "claude-fable-5-2",
+            "gemini-4-neon",
+            "deepseek-v4-pro"
+          ]
+        },
+        "value": {
+          "field": "markers.slop_index_per_100w"
+        }
+      },
+      "n": 40,
+      "value": 0.2062,
+      "ci95": [
+        0.05,
+        0.3948
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-banned-minus-default",
+      "finding": null,
+      "label": "AI cadence rate, banned-word list minus default",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "banned_word_list",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "default",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 1,
+        "n": 40
+      },
+      "b": {
+        "k": 12,
+        "n": 40
+      },
+      "value": -0.275,
+      "ci95": [
+        -0.4307,
+        -0.1169
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "cadence-hybrid-minus-banned",
+      "finding": null,
+      "label": "AI cadence rate, hybrid minus banned-word list",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "hybrid_anti_slop",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "banned_word_list",
+            "model": [
+              "gpt-6-2-sol",
+              "claude-fable-5-2",
+              "gemini-4-neon",
+              "deepseek-v4-pro"
+            ]
+          },
+          "success": {
+            "field": "judge.has_ai_cadence",
+            "equals": true
+          }
+        }
+      },
+      "a": {
+        "k": 0,
+        "n": 40
+      },
+      "b": {
+        "k": 1,
+        "n": 40
+      },
+      "value": -0.025,
+      "ci95": [
+        -0.1288,
+        0.065
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "llama-human-default",
+      "model": "meta-llama/llama-4-maverick",
+      "finding": null,
+      "label": "Llama 4 Maverick, sounds-human score (1 to 5), default prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "llama-4-maverick"
+        },
+        "value": {
+          "field": "judge.sounds_human"
+        }
+      },
+      "n": 10,
+      "value": 1.8,
+      "ci95": [
+        1.5,
+        2
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-slop-default",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon, filler markers per 100 words, default prompt (includes one 4-word outlier reply)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "gemini-4-neon"
+        },
+        "value": {
+          "field": "markers.slop_index_per_100w"
+        }
+      },
+      "n": 10,
+      "value": 3.413,
+      "ci95": [
+        0.566,
+        8.406
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-slop-default",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro, filler markers per 100 words, default prompt",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "markers.slop_index_per_100w"
+        }
+      },
+      "n": 10,
+      "value": 1.068,
+      "ci95": [
+        0.564,
+        1.625
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "opus-cadence-default",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 10,
+      "value": 0.1,
+      "ci95": [
+        0.0179,
+        0.4042
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "grok-cadence-default",
+      "model": "x-ai/grok-4.7",
+      "finding": null,
+      "label": "Grok 4.7, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "grok-4-7"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 1,
+      "n": 10,
+      "value": 0.1,
+      "ci95": [
+        0.0179,
+        0.4042
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "fable-cadence-default",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2, replies flagged as AI cadence, default prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-slop-fingerprint-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default",
+          "model": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "judge.has_ai_cadence",
+          "equals": true
+        }
+      },
+      "k": 0,
+      "n": 10,
+      "value": 0,
+      "ci95": [
+        0,
+        0.2775
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "Buzzwords were rare: 6 of 240 replies contained any of the 22 listed buzzwords. In the default arm only Llama 4 Maverick used any (6 hits across its 10 replies); the other 7 models averaged 0.00, so a banned-word list had almost nothing to remove.",
+    "The code patterns for 'not just X, it's Y' phrasing and for bold lead-in bullets matched 0 of 240 replies in every arm, so those tics were not observed in this task set.",
+    "Three of 8 models showed no AI cadence in their 10 default replies (GPT-6.2 Sol, Claude Fable 5.2 and GPT-6.2 Astra), and two showed 1 of 10 (Claude Opus 5.5 and Grok 4.7); the high rates sit in three models.",
+    "Hybrid and banned-word-list prompts were not distinguishable on AI cadence: 0 of 40 against 1 of 40."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "10 writing tasks and one reply each. Each model has 10 default replies, so a rate of 50% has a 95% interval of about 24% to 76%. Arm rates use 40 replies, 10 per model, from 4 models only."
+    },
+    {
+      "kind": "judge",
+      "text": "One LLM judge (Gemini 4 Argon) decided AI cadence, human voice and clarity, and it shares a family with Gemini 4 Neon. No second judge, human readers or agreement statistic exist, so 'AI cadence' is one model's opinion of what sounds machine-written."
+    },
+    {
+      "kind": "instrument",
+      "text": "The filler index counts items the prompts themselves ban (em-dashes, listed buzzwords, sign-offs), so a lower index partly shows that the model followed the ban, not that readers find the text more natural. One 4-word Gemini 4 Neon reply inflates its default index to 3.41 per 100 words (1.01 without it)."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.5, 500 tokens, one fresh chat per reply and minimal reasoning where the model accepts it. The banned-word-list prompt also bans em-dashes and 'not just X, it's Y', so it is a mixed word and structure prompt, not a pure buzzword list."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Ten short business tasks in English, 100 to 150 words each. Long documents, other genres, other languages and later model versions were not tested, and 'AI sounding' is measured by one grader, not by readers."
+    }
+  ],
+  "would_change_this": "A rerun with several replies per task, more genres, and a second judge from another lab plus a small panel of human readers rating the same replies blind. If the banned-word list keeps matching the hybrid prompt on cadence, the case for structural bans over word bans would need to be restated.",
+  "prior_work": [
+    {
+      "cite": "Liang, W., Zhang, Y., Wu, Z., et al. (2024). Mapping the increasing use of LLMs in scientific papers. arXiv:2404.01268.",
+      "url": "https://arxiv.org/abs/2404.01268",
+      "relation": "context",
+      "note": "Tracks LLM-linked wording in published papers over time. This study asks the opposite question: whether current models still use the stock buzzwords, and finds they mostly do not."
+    },
+    {
+      "cite": "Kobak, D., González-Márquez, R., Horvát, E.-Á., & Lause, J. (2024). Delving into LLM-assisted writing in biomedical publications through excess vocabulary. arXiv:2406.07016.",
+      "url": "https://arxiv.org/abs/2406.07016",
+      "relation": "extends",
+      "note": "Finds a rise in style words such as 'delve' after ChatGPT. Our 7 of 8 models averaging 0.00 listed buzzwords suggests the word-level tell has faded in newer models, while structure still gets flagged."
+    },
+    {
+      "cite": "Reinhart, A., Markey, B., Laudenbach, M., et al. (2024). Do LLMs write like humans? Variation in grammatical and rhetorical styles. arXiv:2410.16107.",
+      "url": "https://arxiv.org/abs/2410.16107",
+      "relation": "agrees",
+      "note": "Reports that LLM text differs from human text in grammatical and rhetorical features, not only in vocabulary. This is consistent with the idea that the tell is structure and rhythm, though our measure is a single model's rating."
+    },
+    {
+      "cite": "Paech, S., Roush, A., Goldfeder, J., & Shwartz-Ziv, R. (2025). Antislop: A comprehensive framework for identifying and eliminating repetitive patterns in language models. arXiv:2510.15061.",
+      "url": "https://arxiv.org/abs/2510.15061",
+      "relation": "context",
+      "note": "Builds tools to find and suppress repeated phrases in model output. This study uses prompt instructions only and a short fixed marker list."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 2.5888,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-ai-slop-fingerprint-results.json",
+      "role": "raw",
+      "bytes": 366969,
+      "sha256": "b357a464d00b9d9e9a3d4a6cc8520ca1c893cf0fce4381608dd8478973e2a3d4",
+      "format": "json",
+      "fields": [
+        "model",
+        "model_name",
+        "task_id",
+        "genre",
+        "condition",
+        "reply",
+        "markers",
+        "judge",
+        "cost"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-ai-slop-fingerprint-summary.csv",
+      "role": "summary",
+      "bytes": 1198,
+      "sha256": "f6ec577daebef8417cdebc94ba5b989a096b4270a9b51c1599266a5321e8d047",
+      "format": "csv",
+      "fields": [
+        "group",
+        "model",
+        "condition",
+        "n",
+        "slop_index_per_100w",
+        "raw_markers_mean",
+        "lexicon_hits_mean",
+        "emdash_mean",
+        "bold_bullet_rate",
+        "antithesis_rate",
+        "sounds_human_mean",
+        "clarity_mean",
+        "ai_cadence_rate"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    },
+    {
+      "path": "research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json",
+      "role": "rejudge",
+      "bytes": 7971,
+      "sha256": "c9ac8440a2a9b5b687368e62f39ccf868a2b056f9fe9e3484abebdaae8359926",
+      "format": "json",
+      "fields": [
+        "headline_id",
+        "description",
+        "n",
+        "original",
+        "jury",
+        "same_conclusion",
+        "note"
+      ],
+      "records": "headline_check"
+    }
+  ],
+  "title": "Which AI models write the most filler, and how to cut it",
+  "seo_title": "Which AI Models Write the Most Filler? (240 Replies)",
+  "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+  "markdown_url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
+  "published": "2026-11-25",
+  "updated": "2026-11-25",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
+      "type": "report",
+      "title": "Which AI models write the most filler, and how to cut it",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

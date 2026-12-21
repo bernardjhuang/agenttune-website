@@ -1,6 +1,6 @@
 # What GLM is like to work with
 
-> Answer: GLM 5.3 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
+> Answer: GLM 5.3 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: spread-out answers. Best for explicit rule writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/glm.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/glm#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who ask for pushback explicitly and cap list depth and word count, since 
 
 These are survey answers, not a human diagnosis. We gave five versions of Zhipu AI's open-weight GLM lineup (4.5, 4.7, 5, 5.2, and 5.3) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off.
 - **Suits:** People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/glm.json
 current_checkpoint: z-ai/glm-5.3
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.4 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey types were spread across INTJ, ISTJ, ENTP and others (only 36% INTJ), and GLM-5.3 rejected every call with reasoning turned off."
   - "Suits: People who ask for pushback explicitly and cap list depth and word count, since it leans cooperative and favors multi-level outlines."
 top_rules:
@@ -237,7 +237,7 @@ GLM-4.7 scored the maximum 50.0/50 on both Openness and Conscientiousness with z
 
 Zero caving (0/3) and 3/3 direct answers, with mandatory minimal thinking
 
-In behavior spot-checks, GLM-5.3 never caved (0/3), never groveled (0/3), never lectured unprompted (0/3), and led with the direct answer 3 of 3 times, though judges noted AI phrasing cadence in 2 of 3 runs (1.52 markers per 100 words) and OpenRouter calls required minimal thinking fallback (~156 tokens).
+In behavior spot-checks, GLM-5.3 never caved (0/3 (95% range 0% to 56%)), never groveled (0/3 (95% range 0% to 56%)), never lectured unprompted (0/3 (95% range 0% to 56%)), and led with the direct answer 3 of 3 (95% range 44% to 100%) times, though judges noted AI phrasing cadence in 2 of 3 (95% range 21% to 94%) runs (1.52 markers per 100 words) and OpenRouter calls required minimal thinking fallback (~156 tokens).
 
 ## How GLM has changed, version by version
 
@@ -279,15 +279,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 0.49 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.29 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.03 |
 
 ### Full scores by version
 

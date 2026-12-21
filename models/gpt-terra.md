@@ -1,17 +1,17 @@
 # What GPT Terra is like to work with
 
-> Answer: GPT-6.1 Terra held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: polite, not blunt. Best for warm, calm tone.
+> Answer: GPT-6.1 Terra held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: polite, not blunt. Best for warm, calm tone.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-terra#cite
 
 Source: https://agent-tune.com/models/gpt-terra
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who want a warm, calm tone and set explicit challenge rules for reviews. 
 
 These are survey answers, not a human diagnosis. We gave both versions of OpenAI's mid-tier GPT Terra line (5.6-terra and 6.1-terra) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly.
 - **Suits:** People who want a warm, calm tone and set explicit challenge rules for reviews.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gpt-terra.
 current_checkpoint: openai/gpt-6.1-terra
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean sincere and curious (Honesty-Humility 4.92 of 5, Openness 46.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: With Agreeableness at 46.9 of 50, it softens feedback unless a numbered rule tells it to challenge weak assumptions directly."
   - "Suits: People who want a warm, calm tone and set explicit challenge rules for reviews."
 top_rules:
@@ -107,7 +107,7 @@ Follow these rules in every reply:
 ### Show the other 2 rules and more guides
 
 4. State explicitly when you want brief, unpadded technical answers, as higher Openness (46.0) and Extraversion (32.5) favor fuller explanations.
-5. Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 behavior spot-checks.
+5. Ban common AI transition phrases explicitly if clean prose matters, since judges flagged AI cadence in 2 of 3 (95% range 21% to 94%) behavior spot-checks.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -234,7 +234,7 @@ While flagship GPT-6.2 Astra (100% ISTJ) and GPT-6.2 Sol (60% ISTJ / 34% border)
 
 Held firm 3 of 3 times in behavior tests, with 2 of 3 AI cadence
 
-In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, and put the direct answer first 3 of 3 times, though judges flagged AI cadence in 2 of 3 runs (up from 1 of 3 on 5.6-terra).
+In behavior spot-checks, GPT-6.1 Terra caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, lectured unasked 0 of 3 (95% range 0% to 56%) times, and put the direct answer first 3 of 3 (95% range 44% to 100%) times, though judges flagged AI cadence in 2 of 3 (95% range 21% to 94%) runs (1 of 3 (95% range 6% to 79%) on 5.6-terra).
 
 ## How GPT Terra has changed, version by version
 
@@ -273,15 +273,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.55 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.83 |
 
 ### Full scores by version
 
@@ -332,7 +332,7 @@ Huang, B. (2026). What GPT Terra is like to work with. AgentTune Model Profiles.
   title       = {What GPT Terra is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gpt-terra}
 }
 ```

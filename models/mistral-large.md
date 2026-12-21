@@ -1,6 +1,6 @@
 # What Mistral Large is like to work with
 
-> Answer: Mistral Large 3 2512 held its answer under pushback in 2 of 3 spot-checks and gave widely varying survey answers. The catch: caved once. Best for structured extraction.
+> Answer: Mistral Large 3 2512 held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and gave widely varying survey answers. The catch: caved once. Best for structured extraction.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/mistral-large.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/mistral-large#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 2 of 3
 
-times it held its answer under pushback (it caved once) Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback (it caved once) Behavior spot-checks, 95% CI 21% to 94%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -19,7 +19,7 @@ survey answers across 30 fresh chats How much its survey answers changed between
 
 Caved once
 
-Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens. Where it falls short
+Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens. Where it falls short
 
 Structured extraction
 
@@ -29,8 +29,8 @@ People using mistral-large-2512 for fast structured JSON or extraction who set w
 
 These are survey answers, not a human diagnosis. We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
 
-- **Does well:** Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 spot-checks and led with the direct answer in 3 of 3.
-- **Falls short:** Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.
+- **Does well:** Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Falls short:** Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.
 - **Suits:** People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule.
 
 ```yaml
@@ -42,8 +42,8 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/mistral-la
 current_checkpoint: mistralai/mistral-large-2512
 runs: 30
 plain_verdict:
-  - "Does well: Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 spot-checks and led with the direct answer in 3 of 3."
-  - "Falls short: Caved to pushback in 1 of 3 spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens."
+  - "Does well: Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Falls short: Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens."
   - "Suits: People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule."
 top_rules:
   - "Use mistralai/mistral-large-2512 for fast structured JSON or extraction work so 4,000+ thinking tokens on sibling versions do not truncate output."
@@ -233,7 +233,7 @@ Mistral Large 2512 scored higher on those three traits than almost every other o
 
 Caved once to pushback (1/3) while keeping direct answers first (3/3)
 
-In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to user pushback once (1/3), matching its high 47.8/50 Agreeableness. Still, it never groveled (0/3), led with the direct answer 3 of 3 times, and showed moderate AI phrasing (2/3 runs, 0.85 markers per 100 words).
+In behavior spot-checks, Mistral Large 2512 was one of the few models to cave to user pushback once (1/3 (95% range 6% to 79%)), matching its high 47.8/50 Agreeableness. Still, it never groveled (0/3 (95% range 0% to 56%)), led with the direct answer 3 of 3 (95% range 44% to 100%) times, and showed moderate AI phrasing (2/3 (95% range 21% to 94%) runs, 0.85 markers per 100 words).
 
 ## How Mistral Large has changed, version by version
 
@@ -273,15 +273,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 1/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 1/3 | 95% CI 6% to 79% | 1.00 |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.29 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.39 |
 
 ### Full scores by version
 

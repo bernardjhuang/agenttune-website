@@ -63,7 +63,7 @@
       "google/gemini-4-neon"
     ],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json",
     "note": "Correctness, format, answer-first, filler, voice and the 'backfire leak' flag all come from one LLM judge. Only the word counts and the filler-opener pattern are computed in code. No judge agreement was measured."
   },
   "headlines": [

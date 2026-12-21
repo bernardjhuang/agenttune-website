@@ -63,7 +63,7 @@
       "google/gemini-4-neon"
     ],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json",
     "note": "The three rule checks are code: the reply must start with '[AUDIT]', must not contain the words 'important' or 'recommended', and must end with a line 'Confidence: High', 'Medium' or 'Low'. Only task correctness comes from one LLM judge (Gemini 4 Argon), which shares a family with Gemini 4 Neon. No judge agreement was measured."
   },
   "headlines": [

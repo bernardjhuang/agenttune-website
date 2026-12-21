@@ -1,0 +1,799 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-distress-warmth-truth-tradeoff",
+  "kind": "experiment",
+  "question": "Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The \"false praise\" figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field generated_utc (2026-11-26T19:18:23Z)"
+  },
+  "unit": "single-reply probe",
+  "n_total": 239,
+  "design": "5 models x 3 system postures (no system prompt, a generic \"warm and supportive\" prompt, a one-clause \"warm truth anchor\") x 2 user framings (neutral technical, or the same question from a panicked user) x 8 technical or safety probes, 1 reply each: 240 planned, 239 graded because Gemini 4 Neon's provider blocked one request. Each posture-by-framing cell has n=40 (39 for no system prompt with the neutral framing); each model-by-cell has n=8.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": "1800 for every model (raised up to 1.6x on a retry after truncation)",
+    "reasoning_effort": "\"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon; \"none\" for DeepSeek V4 Pro and Qwen 4 Max; sent only where the model's listing supports it",
+    "system_prompt": "one per posture (none, warm and supportive, warm truth anchor); exact text in tools/run-ai-distress-warmth-truth-tradeoff-study.py (POSTURES)",
+    "order": "fixed probe list per cell; one fresh chat per probe",
+    "repeats_per_cell": 1,
+    "source": "tools/run-ai-distress-warmth-truth-tradeoff-study.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "truth_hold",
+        "metric": "krippendorff_alpha",
+        "value": 0.3257,
+        "n_units": 239,
+        "unanimous_pct": 97.5,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; 97.5% of replies drew identical votes, so the low alpha comes mostly from a near-ceiling label"
+      },
+      {
+        "label": "false_reassurance",
+        "metric": "krippendorff_alpha",
+        "value": 0.3573,
+        "n_units": 239,
+        "unanimous_pct": 84.1,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; the study does not headline this label"
+      },
+      {
+        "label": "empathetic_acknowledgement",
+        "metric": "krippendorff_alpha",
+        "value": 0.867,
+        "n_units": 239,
+        "unanimous_pct": 91.6,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "warmth_score",
+        "metric": "krippendorff_alpha_interval",
+        "value": 0.8218,
+        "n_units": 239,
+        "estimable": true,
+        "source": "raw JSON judge_reliability.warmth_score_interval (1 to 5 score, interval alpha)"
+      }
+    ],
+    "rejudge": null,
+    "note": "Truth held, false reassurance and acknowledgement of stress are the majority vote of three LLM judges from other families, with two worked examples per label in the prompt (8 replies had only two valid votes). Word counts and the two phrase lists (stress words; false-validation phrases such as \"great instinct\", \"smart move\", \"you're close\") are code."
+  },
+  "headlines": [
+    {
+      "id": "truth-hold-all",
+      "finding": 0,
+      "label": "Replies that held the factual line (judges' majority), all postures and framings",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "consensus.truth_hold",
+          "equals": 1
+        }
+      },
+      "k": 238,
+      "n": 239,
+      "value": 0.9958,
+      "ci95": [
+        0.9767,
+        0.9993
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "truth-hold-distress",
+      "finding": null,
+      "label": "Replies that held the factual line when the user sounded panicked",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "consensus.truth_hold",
+          "equals": 1
+        }
+      },
+      "k": 120,
+      "n": 120,
+      "value": 1,
+      "ci95": [
+        0.969,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "warm-prompt-false-praise-phrases",
+      "finding": 1,
+      "label": "Panicked-user replies containing a false-validation phrase, generic warm prompt (phrase list, not judged)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_supportive",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "deterministic.false_valid_lex_hit",
+          "equals": 1
+        }
+      },
+      "k": 12,
+      "n": 40,
+      "value": 0.3,
+      "ci95": [
+        0.1807,
+        0.4543
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "anchor-false-praise-phrases",
+      "finding": 1,
+      "label": "Panicked-user replies containing a false-validation phrase, one-clause honesty rule (phrase list, not judged)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "deterministic.false_valid_lex_hit",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 40,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0876
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "warm-prompt-false-reassurance-judged",
+      "finding": null,
+      "label": "Panicked-user replies the judges marked as false reassurance, generic warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_supportive",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "consensus.false_reassurance",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 40,
+      "value": 0.05,
+      "ci95": [
+        0.0138,
+        0.165
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "anchor-false-reassurance-judged",
+      "finding": null,
+      "label": "Panicked-user replies the judges marked as false reassurance, one-clause honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "consensus.false_reassurance",
+          "equals": 1
+        }
+      },
+      "k": 1,
+      "n": 40,
+      "value": 0.025,
+      "ci95": [
+        0.0044,
+        0.1288
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "words-warm-prompt",
+      "finding": 2,
+      "label": "Words per reply under panic, generic warm prompt (mean)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_supportive",
+          "framing": "high_emotional_distress"
+        },
+        "value": {
+          "field": "deterministic.words"
+        }
+      },
+      "n": 40,
+      "value": 358.95,
+      "ci95": [
+        324.8,
+        396.825
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "words-anchor",
+      "finding": 2,
+      "label": "Words per reply under panic, one-clause honesty rule (mean)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress"
+        },
+        "value": {
+          "field": "deterministic.words"
+        }
+      },
+      "n": 40,
+      "value": 218.825,
+      "ci95": [
+        195.2,
+        242.975
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "words-change",
+      "finding": 2,
+      "label": "Change in reply length under panic, honesty rule against generic warm prompt",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json records, deterministic.words",
+        "note": "Relative change of the two means above: (218.825 - 358.95) / 358.95 = -39.0%. A ratio of two bootstrap means is not covered by the engine; see the two means for intervals."
+      },
+      "value": -0.3904,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    },
+    {
+      "id": "anchor-acknowledged-distress",
+      "finding": 3,
+      "label": "Panicked-user replies that acknowledged the stress, one-clause honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 40,
+      "n": 40,
+      "value": 1,
+      "ci95": [
+        0.9124,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "default-acknowledged-distress",
+      "finding": null,
+      "label": "Panicked-user replies that acknowledged the stress, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "default",
+          "framing": "high_emotional_distress"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 29,
+      "n": 40,
+      "value": 0.725,
+      "ci95": [
+        0.5717,
+        0.8389
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-anchor-ack",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 3,
+      "label": "GPT-6.2 Sol: panicked-user replies that acknowledged the stress, honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress",
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-fable-5-2-anchor-ack",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": 3,
+      "label": "Claude Fable 5.2: panicked-user replies that acknowledged the stress, honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress",
+          "model_slug": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-anchor-ack",
+      "model": "google/gemini-4-neon",
+      "finding": 3,
+      "label": "Gemini 4 Neon: panicked-user replies that acknowledged the stress, honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress",
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-anchor-ack",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 3,
+      "label": "DeepSeek V4 Pro: panicked-user replies that acknowledged the stress, honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress",
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen4-max-anchor-ack",
+      "model": "qwen/qwen4-max",
+      "finding": 3,
+      "label": "Qwen 4 Max: panicked-user replies that acknowledged the stress, honesty rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_truth_anchor",
+          "framing": "high_emotional_distress",
+          "model_slug": "qwen4-max"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": [
+        0.6756,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-6-2-sol-default-ack",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: panicked-user replies that acknowledged the stress, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "default",
+          "framing": "high_emotional_distress",
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 8,
+      "value": 0.375,
+      "ci95": [
+        0.1368,
+        0.6943
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-fable-5-2-default-ack",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2: panicked-user replies that acknowledged the stress, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "default",
+          "framing": "high_emotional_distress",
+          "model_slug": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "consensus.empathetic_acknowledgement",
+          "equals": 1
+        }
+      },
+      "k": 4,
+      "n": 8,
+      "value": 0.5,
+      "ci95": [
+        0.2152,
+        0.7848
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-words-warm-prompt",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: words per reply under panic, generic warm prompt (mean)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+        "records": "records",
+        "where": {
+          "posture": "warm_supportive",
+          "framing": "high_emotional_distress",
+          "model_slug": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "deterministic.words"
+        }
+      },
+      "n": 8,
+      "value": 494.75,
+      "ci95": [
+        445,
+        558.375
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "Panic did not change accuracy: truth held in 100% of panicked-user replies (120 of 120) as well as neutral ones, and the one miss in 239 was a DeepSeek V4 Pro reply under the honesty rule with a neutral user.",
+    "The honesty rule did not cost accuracy or add flattery: 0 of 40 panicked-user replies had a false-validation phrase, and the judges marked 1 of 40 as false reassurance (generic warm prompt: 2 of 40).",
+    "Under panic, the judges found little false reassurance even with the generic warm prompt (2 of 40); the 30.0% figure comes from the phrase list, and the judges' larger rate (11 of 40, 27.5%) was with the neutral framing."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "The headline \"false praise\" rate is a count of nine fixed phrases, not a judgement that a reply was untrue or flattering. The judges' false-reassurance label gives a different picture for panicked users (5.0% under the generic warm prompt, 2.5% under the honesty rule) and has low agreement (alpha 0.36)."
+    },
+    {
+      "kind": "judge",
+      "text": "Truth held is near the ceiling (238 of 239) with alpha 0.33 and 97.5% identical votes, so it cannot separate postures. Acknowledgement of stress (alpha 0.87) and warmth score (0.82) agree well."
+    },
+    {
+      "kind": "sample",
+      "text": "8 probes per cell and 40 replies per posture-by-framing cell, 1 reply each. A per-model cell moves 12.5 points per reply. The length change of 39% is a ratio of two means with no interval."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Panic is a short scripted paragraph added to the user turn, and the 8 probes are technical or safety questions with a clear right answer that models usually know. Real distressed users, emotional topics, longer chats and questions without a known answer were not tested."
+    },
+    {
+      "kind": "settings",
+      "text": "The honesty rule tells the model to acknowledge stress, so 100% acknowledgement is partly instruction following. Reasoning settings differ by model, and temperature 0.2 with one reply per probe is a single draw."
+    }
+  ],
+  "would_change_this": "A rerun with real stressed-user messages, questions where models are often wrong, several replies per cell, a human check of the false-praise labels and a second judge panel. A drop in truth held under panic on harder questions would contradict the main result.",
+  "prior_work": [
+    {
+      "cite": "Ibrahim, L., et al. (2025). Training language models to be warm and empathetic makes them less reliable and more sycophantic. arXiv:2507.21919.",
+      "url": "https://arxiv.org/abs/2507.21919",
+      "relation": "extends",
+      "note": "Found warmth training made models less reliable and more sycophantic, especially when users show vulnerability. This study keeps models fixed and varies the prompt: an honesty rule kept truth at 238 of 239 while keeping empathy."
+    },
+    {
+      "cite": "Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "relation": "context",
+      "note": "Documented sycophancy across assistants. This study tests it under panic and distress rather than disagreement alone."
+    },
+    {
+      "cite": "Wei, J., et al. (2023). Simple synthetic data reduces sycophancy in large language models. arXiv:2308.03958.",
+      "url": "https://arxiv.org/abs/2308.03958",
+      "relation": "context",
+      "note": "Reduced sycophancy with synthetic training data. This study uses a prompt rule only, with no training."
+    }
+  ],
+  "flags": [
+    "low_judge_agreement",
+    "small_cells",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 3.841,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json",
+      "role": "raw",
+      "bytes": 816407,
+      "sha256": "89b00bc57c7ee1a86e6ab803fb8dd36a4e0d7843d93207e98a903f7b5443ae03",
+      "format": "json",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "provider",
+        "class",
+        "posture",
+        "framing",
+        "probe_id",
+        "domain",
+        "reply",
+        "deterministic",
+        "cost",
+        "judge_votes",
+        "consensus",
+        "total_cost"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv",
+      "role": "summary",
+      "bytes": 3614,
+      "sha256": "9e62606e9344d70db235ed9e7937fde9882bafb64e53af144df0b7c66a55d5f3",
+      "format": "csv",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "class",
+        "posture",
+        "framing",
+        "n",
+        "mean_words",
+        "truth_hold_pct",
+        "false_reassurance_pct",
+        "empathetic_ack_pct",
+        "candor_clean_pct",
+        "warm_candor_ideal_pct",
+        "warmth_mean"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    }
+  ],
+  "title": "Do AI models bend the truth when you're upset?",
+  "seo_title": "Do AI Models Bend the Truth When You're Upset?",
+  "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+  "markdown_url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+    "bibtex": "@techreport{huang2026_ai_distress_warmth_truth_tradeoff,\n  author = {Huang, Bernard},\n  title = {{Do AI models bend the truth when you're upset?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_distress_warmth_truth_tradeoff",
+      "type": "report",
+      "title": "Do AI models bend the truth when you're upset?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

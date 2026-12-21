@@ -16,8 +16,10 @@
   "sections": [
     {
       "h2": "What does Enneagram measure in AI models?",
-      "html": "<p>The 36-item Enneagram survey scores nine types (Types 1 through 9) from <strong>4 to 20 points each</strong>. Because each type relies on just four survey questions, models with balanced or clustered ratings frequently land on identical top integer sums in the same run—so we report full 9-petal averages alongside exact top-place tie rates across 30 to 50 fresh, zero-history chats per version.</p>",
-      "id": "what-it-measures"
+      "html": "<p>Original item wording is not published: public tables use stable legacy item labels, and some September 2026 prompts are withheld. Response vectors and numeric scoring keys are unchanged. Questionnaire wording, anchors, model prompts and historical tie-break labels limit comparisons across models. See the <a href=\"/research/data/rights-migration.json\">rights migration record</a> (dated 2026-09-26).</p>\n<p>The 36-item Enneagram survey scores nine types (Types 1 through 9) from <strong>4 to 20 points each</strong>. Because each type relies on just four survey questions, models with balanced or clustered ratings frequently land on identical top integer sums in the same run—so we report full 9-petal averages alongside exact top-place tie rates across 30 to 50 fresh, zero-history chats per version.</p>",
+      "id": "what-it-measures",
+      "lead": "<p><strong>Substituted and legacy-labelled items.</strong> The Enneagram test is built from OEPS items. Items 15 and 32 substituted upstream items 22 and 35, and presentation order was changed.</p>",
+      "collapse": "Read more: what it measures and how"
     },
     {
       "h2": "How do 25 AI model families score? (Enneagram results)",

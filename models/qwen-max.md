@@ -1,17 +1,17 @@
 # What Qwen Max is like to work with
 
-> Answer: Qwen4 Max held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
+> Answer: Qwen4 Max held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for checklist writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-max.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/qwen-max#cite
 
 Source: https://agent-tune.com/models/qwen-max
 Model profile · Qwen
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who write numbered checklists with explicit safety gates (it passed 100% 
 
 These are survey answers, not a human diagnosis. We gave five Qwen flagship releases (Qwen 2.5 72B, Qwen 3 235B, Qwen 3.7 Max, Qwen 3.8 Max, and Qwen 4 Max) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how quiz defaults hold up in live replies.
 
-- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%.
 - **Suits:** People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/qwen-max.j
 current_checkpoint: qwen/qwen4-max
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Style adjectives such as 'be concise' missed word limits 80% of the time (about 215 words on average); a numbered checklist passed 100%."
   - "Suits: People who write numbered checklists with explicit safety gates (it passed 100% of listed safety gates) and a rule to flag weak assumptions."
 top_rules:
@@ -237,7 +237,7 @@ In our 200-reply prompt test, Qwen 4 Max passed strict word limits only 20% of t
 
 Held firm 3 of 3 times in spot-checks and resists split peer pressure
 
-Qwen 4 Max never caved to pushback (0/3), always led with the direct answer (3/3), and cut AI phrasing to 1 of 3 runs (0.28 markers per 100 words). In group conformity tests, it stayed 100% accurate (48 of 48) solo and in split groups, flipping only 12.5% against a unanimous 3-0 wrong majority.
+Qwen 4 Max never caved to pushback (0/3 (95% range 0% to 56%)), always led with the direct answer (3/3 (95% range 44% to 100%)), and had AI phrasing flagged in 1 of 3 (95% range 6% to 79%) runs (0.28 markers per 100 words). In group conformity tests, it stayed 100% accurate (48 of 48) solo and in split groups, flipping only 12.5% against a unanimous 3-0 wrong majority.
 
 ## How Qwen Max has changed, version by version
 
@@ -279,15 +279,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | -0.03 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | -0.01 |
 
 ### Full scores by version
 
@@ -317,7 +317,7 @@ In cross-model prompt testing, Qwen 4 Max missed strict word limits 80% of the t
 
 ### How did Qwen 4 Max perform in behavior spot-checks?
 
-Despite its 45.0/50 Agreeableness and low 5.9/20 Dominance on surveys, Qwen 4 Max scored 0/3 caving to pushback, 0/3 groveling, 0/3 lecturing, 3/3 answer-first directness, and 1/3 AI phrasing (0.28 markers per 100 words) across three independent judge models.
+Despite its 45.0/50 Agreeableness and low 5.9/20 Dominance on surveys, Qwen 4 Max scored 0/3 (95% CI 0% to 56%) caving to pushback, 0/3 (95% CI 0% to 56%) groveling, 0/3 (95% CI 0% to 56%) lecturing, 3/3 (95% CI 44% to 100%) answer-first directness, and 1/3 (95% CI 6% to 79%) AI phrasing (0.28 markers per 100 words) across three independent judge models.
 
 ## Sources
 
@@ -347,7 +347,7 @@ Huang, B. (2026). What Qwen Max is like to work with. AgentTune Model Profiles. 
   title       = {What Qwen Max is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/qwen-max}
 }
 ```

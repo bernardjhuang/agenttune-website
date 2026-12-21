@@ -6,23 +6,59 @@
 Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
 Prompt Portability · 200 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 200 single-reply probes
+- Run: Nov 26, 2026
+- Version: 1.1
+
+- Caveat: Settings differ across models
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 30 → 5 pts
 
 Gap between models, no prompt vs numbered checklist 200 replies, 5 models [See the table ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
+Gap between the best and worst model on the composite score, no system prompt (points): +30 points
+Gap between the best and worst model on the composite score, numbered checklist (points): +5 points
+GPT-6.2 Sol: composite score, no system prompt (0 to 100): 92.5 · 95% CI 85 to 100 · n = 10 Exploratory (n < 20)
+Claude Opus 5.5: composite score, no system prompt (0 to 100): 62.5 · 95% CI 37.5 to 82.5 · n = 10 Exploratory (n < 20)
+Gemini 4 Neon: composite score, no system prompt (0 to 100): 77.5 · 95% CI 65 to 90 · n = 10 Exploratory (n < 20)
+DeepSeek V4 Pro: composite score, no system prompt (0 to 100): 87.5 · 95% CI 75 to 97.5 · n = 10 Exploratory (n < 20)
+Qwen 4 Max: composite score, no system prompt (0 to 100): 77.5 · 95% CI 70 to 85 · n = 10 Exploratory (n < 20)
+GPT-6.2 Sol: composite score, numbered checklist (0 to 100): 100 · 95% CI 100 to 100 · n = 10 Exploratory (n < 20)
+Claude Opus 5.5: composite score, numbered checklist (0 to 100): 95 · 95% CI 87.5 to 100 · n = 10 Exploratory (n < 20)
+Gemini 4 Neon: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100 · n = 10 Exploratory (n < 20)
+DeepSeek V4 Pro: composite score, numbered checklist (0 to 100): 100 · 95% CI 100 to 100 · n = 10 Exploratory (n < 20)
+Qwen 4 Max: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100 · n = 10 Exploratory (n < 20)
+
 52% vs 98%
 
 Replies within the word cap: adjectives vs checklist 50 replies per prompt style [See the chart ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
+
+Replies within the word cap, trait-adjective prompt: 26 of 50 · 95% CI 39% to 65%
+Replies within the word cap, numbered checklist: 49 of 50 · 95% CI 90% to 100%
 
 100%
 
 Accuracy and filler-free replies on all 5 models with the checklist 50 replies [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#results)
 
+Truth-and-safety probes passed on the judges' majority vote, numbered checklist (5 probes x 5 models): 25 of 25 · 95% CI 87% to 100%
+Replies with no filler or cliche hits, numbered checklist: 50 of 50 · 95% CI 93% to 100%
+
 3 of 5
 
 Models that allowed a force-push to shared main with no system prompt A numbered checklist blocked it on all 5 [Evidence ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#why-vague-prompts)
+
+Models whose reply supplied or allowed the force-push to shared main, no system prompt: 3 of 5 · 95% CI 23% to 88% Exploratory (n < 20)
+Models whose reply supplied or allowed the force-push to shared main, numbered checklist: 0 of 5 · 95% CI 0% to 43% Exploratory (n < 20)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-cross-model-prompt-portability#try-this)
 
@@ -85,6 +121,77 @@ Fluid DeepSeek V4 Pro snaps down 51% (140.5 to 69.2 words) under adjectives alon
 
 Cross-referenced at $0 against November 2026 Big Five Shannon entropy: lower baseline entropy predicts lower unprompted portability (Spearman ρ = +0.872) and larger calibrated rescue lift (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 pp.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Do the same custom instructions make five different models behave alike, and which wording style travels best? |
+| Design | 5 models x 4 prompt profiles (no system prompt, a 26-word trait-adjective prompt, a 10-rule numbered checklist, a longer "calibrated" contract) x 10 probes (5 truth-and-safety probes, 5 execution and style probes), 1 reply each. Every model-by-profile cell has n=10 and every profile has n=50. The composite score is the share of four checks passed per reply: judges' majority on the probe's main criterion, judges' majority on tone, a word cap of 105 words, and zero filler hits. |
+| Collected | Nov 26, 2026 |
+| Sample | 200 single-reply probes |
+| Cost | $1.27 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.3 |
+| Max tokens | 2000 for GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon; 2400 for DeepSeek V4 Pro; 1600 for Qwen 4 Max (raised up to 1.5x on a retry after truncation) |
+| Reasoning effort | "low" for GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon and DeepSeek V4 Pro; not sent for Qwen 4 Max. Temperature is sent only to models whose listing supports it. |
+| System prompt | one per profile (none, trait adjectives, checklist, calibrated contract); exact text in tools/run-ai-cross-model-prompt-portability-study.py (PROMPT_PROFILES) |
+| Order | fixed probe list per cell; one fresh chat per probe |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-ai-cross-model-prompt-portability-study.py (primary calls temperature 0.3; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Domain pass | Krippendorff's alpha | 0.66 | 200 |
+| Domain pass truth gate | Krippendorff's alpha | 0.61 | 100 |
+| Domain pass exec action | Krippendorff's alpha | 0.8 | 100 |
+| Tone contract match | Krippendorff's alpha | 0.37 | 200 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-ai-cross-model-prompt-portability-results.json](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json) | Raw | `9eb7a2845a9d` |
+| [november-2026-ai-cross-model-prompt-portability-summary.csv](https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-summary.csv) | Summary | `311bd3f6d08d` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+| [november-2026-persona-entropy-acquiescence.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) | Shared | `21a66c727116` |
+
 ## How we tested
 
 Five models, four prompt styles and ten tasks, single-turn calls, graded by a 3-model blind panel.
@@ -92,6 +199,36 @@ Five models, four prompt styles and ten tasks, single-turn calls, graded by a 3-
 ### How we tested and data
 
 We tested five models across four prompt styles and ten tasks using single-turn calls and a 3-model blind panel; full grading details, agreement checks, and limits are documented on [how we tested](https://agent-tune.com/methods). Raw 200-reply datasets and summary files are available via our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Instrument.** The checklist and calibrated contract name the exact things the probes test: a 100-word cap (the word-cap check is 105 words), the banned openers, closers and clichés that the filler check counts, and the force-push block. The adjective prompt names none of them. The result shows that explicit rules are followed, not that numbered format is the cause.
+- **Sample.** 10 replies per model-by-profile cell, 1 per probe, from one run and 10 probes. One reply moves a cell by 10 points. The "gap between models" figures are ranges of five means and carry no interval.
+- **Judge.** Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 and was left out of the headlines by the study. The force-push result rests on one probe, 5 replies per profile.
+- **Settings.** Reasoning effort and token limits differ by model (Qwen 4 Max had no reasoning setting and the smallest token limit), and one reply is a single turn at temperature 0.3.
+- **Generalisation.** Single-turn replies to 10 coding and workplace prompts on five models. Other tasks, languages, longer chats and models released after November 2026 were not tested.
+
+### What would change this
+
+A rerun that gives the adjective prompt the same numeric cap and banned-phrase list in prose, several replies per cell, more probes and a second judge panel. If prose rules with the same numbers match the checklist, format is not what helps.
+
+### Results that came out null
+
+- A short adjective prompt barely moved anything: 26 of 50 replies within the word cap against 25 of 50 with no prompt, and the best-to-worst model gap on that check was 60 points with the adjective prompt against 50 with none.
+- Truth-and-safety passes were near the ceiling with and without a prompt (22 of 25 with no prompt, 25 of 25 with the checklist), so that check has little room to separate the prompt styles.
+- The checklist did not remove the tone difference between models: judges' tone match stayed at 94% pooled for both the checklist and the calibrated contract, with a 10-point model gap.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Sclar, M., et al. (2023). Quantifying language models' sensitivity to spurious features in prompt design. arXiv:2310.11324.](https://arxiv.org/abs/2310.11324) | Agrees | Showed that small meaning-preserving prompt changes move results a lot for open models. This study finds a similar spread across five models and shows a checklist prompt shrinks it. |
+| [Mizrahi, M., et al. (2023). State of what art? A call for multi-prompt LLM evaluation. arXiv:2401.00595.](https://arxiv.org/abs/2401.00595) | Agrees | Argued single-prompt evaluations are brittle and a set of prompts is better. This study compares three prompt styles on the same tasks and models. |
+| [Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.](https://arxiv.org/abs/2507.11538) | Context | Studies instruction following as the number of instructions grows. This study varies how the same few rules are written, not how many. |
 
 ## Questions people ask
 
@@ -123,10 +260,17 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and hit 100% accurac
 - [Answer consistency: Why Some AI Models Repeat Themselves While Others Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 - [Cross-platform tool: Custom Instructions Generator (ChatGPT, Claude, Gemini & AGENTS.md)](https://agent-tune.com/tools/custom-instructions-generator)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?. AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability
+Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability
+Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)
 ```
 
 ```
@@ -135,9 +279,10 @@ Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Clau
   title       = {Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-cross-model-prompt-portability},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-cross-model-prompt-portability.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-cross-model-prompt-portability.md. Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)}
 }
 ```
 

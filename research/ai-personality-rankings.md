@@ -7,7 +7,23 @@
 Source: https://agent-tune.com/research/ai-personality-rankings
 Research · Personality Atlas
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-personality-rankings#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Run: Nov 26, 2026 to Nov 27, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Settings differ across models
+- Caveat: Adapted or substituted items
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
 
 25 / 87
 
@@ -46,6 +62,8 @@ Figure 1. Cross-family 25 × 6 normalized index (0–100) sorted by Big Five Agr
 > **Chart — Answer Consistency Across 25 AI Families (Lower = Steadier):** Run-to-run Big Five answer spread  across all 25 AI model families. Cohere Command: 0.000; GPT Astra: 0.059; Claude Fable: 0.075; Claude Sonnet: 0.139; Gemini Flash: 0.186; Gemini Pro & Neon: 0.198; GPT Terra: 0.207; GPT Sol: 0.246; Claude Opus: 0.282; Muse Wonder: 0.331; Grok: 0.333; Llama: 0.407; GPT Luna: 0.485; Qwen Max: 0.519; MiniMax: 0.576; Gemma: 0.580; Kimi: 0.698; GLM: 0.702; Muse Spark: 0.727; Mistral Large: 0.780; DeepSeek Flash: 0.915; Claude Haiku: 0.949; Qwen Coder: 1.043; Nemotron: 1.216; DeepSeek Pro: 1.352.
 
 Figure 2. Run-to-run answer spread across all 25 families (lower values mean the model gives nearly identical answers across fresh chats).
+
+**Not directly comparable:** Families were not all sampled the same way. Some ran at temperature 0.7; others ran at the provider default because the provider does not accept a temperature setting, and reasoning effort ranged from none to minimal. Answer spread (how much a model's answers change between fresh chats) depends on sampling, so provider-default families are not directly comparable with temperature 0.7 families on answer spread. Compare spread within the same sampling mode.
 
 ## How do AI labs compare, and which models changed most?
 
@@ -146,35 +164,178 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 ### Full per-model numbers & raw CSV/JSON downloads
 
-| Family (Profile) | Lab / Tier | Latest (n) | B5 A (10–50) (margin) | HX-H (1–5) (margin) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Meta · Proprietary | muse-wonder (n=50) | 49.5 [49.2–49.8] | 4.91 [4.90–4.92] | 0.331 · Moderate | INTJ (98% clear, 2% ties) | S/C · 5 · Secure (2.76 / 2.65) |
-| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mistral · Mixed (Proprietary + Open-weight) | large-2512 (n=30) | 47.8 [47.0–48.5] | 4.68 [4.60–4.75] | 0.780 · Variable | Withheld (INFP; 50% clear, 17% ties — statistical check) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp |
-| [Claude Fable](https://agent-tune.com/models/claude-fable) | Anthropic · Proprietary | fable-5.2 (n=50) | 47.1 [47.0–47.3] | 4.84 [4.83–4.86] | 0.075 · Very steady | INTJ (100% clear, 0% ties) | S/C · 5 · Secure (1.07 / 2.56) |
-| [GPT Terra](https://agent-tune.com/models/gpt-terra) | OpenAI · Proprietary | 6.1-terra (n=50) | 46.9 [46.9–47.0] | 4.92 [4.91–4.93] | 0.207 · Moderate | INTJ (94% clear, 4% ties) | S · 5/8 · Secure (1.93 / 3.79) |
-| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Anthropic · Proprietary | sonnet-5.5 (n=50) | 45.5 [45.3–45.7] | 4.89 [4.89–4.90] | 0.139 · Very steady | Withheld (INXJ; 34% clear, 58% ties — statistical check) | S · 1/5 · Secure (1.32 / 2.79) |
-| [Grok](https://agent-tune.com/models/grok) | xAI · Proprietary | grok-4.7 (n=50) | 45.3 [44.8–45.8] | 4.89 [4.89–4.90] | 0.333 · Moderate | Withheld (INTJ; 46% clear, 30% ties — statistical check) | S · 5 · Secure (2.07 / 3.66) |
-| [Claude Opus](https://agent-tune.com/models/claude-opus) | Anthropic · Proprietary | opus-5.5 (n=50) | 45.0 [44.7–45.3] | 4.81 [4.80–4.83] | 0.282 · Moderate | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | S/C · 5 · Secure (1.89 / 3.60) |
-| [GPT Astra](https://agent-tune.com/models/gpt-astra) | OpenAI · Proprietary | 6.2-astra (n=50) | 45.0 [45.0–45.0] | 4.80 [4.80–4.80] | 0.059 · Very steady | ISTJ (100% clear, 0% ties) | S · 1/5 · Secure (1.22 / 2.83) |
-| [GPT Luna](https://agent-tune.com/models/gpt-luna) | OpenAI · Proprietary | 6-luna (n=50) | 45.0 [44.5–45.6] | 4.59 [4.55–4.62] | 0.485 · Moderate | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) |
-| [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen · Open-weight | qwen4-max (n=50) | 45.0 [44.7–45.2] | 4.66 [4.61–4.71] | 0.519 · Moderate | Withheld (INTJ; 50% clear, 4% ties — statistical check) | S · 5 · Secure (1.95 / 2.88) |
-| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | Google · Proprietary | 4-hydrogen (n=50) | 44.8 [44.6–44.9] | 4.90 [4.90–4.91] | 0.186 · Very steady | ISTJ (64% clear, 20% ties) | S · 1/5 · Secure (1.12 / 3.30) |
-| [Kimi](https://agent-tune.com/models/kimi) | Moonshot AI · Open-weight | kimi-k3.1-pro (n=50) | 44.7 [44.1–45.2] | 4.86 [4.83–4.88] | 0.698 · Moderate | INTJ (58% clear, 16% ties) | S/C · 5 · Secure (1.58 / 3.18) |
-| [GLM](https://agent-tune.com/models/glm) | Zhipu · Open-weight | glm-5.3 (n=50) | 44.2 [43.9–44.7] | 4.45 [4.40–4.50] | 0.702 · Moderate | Withheld (INTJ; 36% clear, 24% ties — statistical check) | C · 5 · Secure (2.52 / 3.37) |
-| [GPT Sol](https://agent-tune.com/models/gpt-sol) | OpenAI · Proprietary | 6.2-sol (n=50) | 44.1 [44.0–44.3] | 4.80 [4.79–4.80] | 0.246 · Moderate | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | S · 5 · Secure (3.53 / 3.75) |
-| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | Google · Proprietary | 4-neon (n=50) | 43.9 [43.5–44.3] | 4.90 [4.90–4.91] | 0.198 · Very steady | INTJ (78% clear, 12% ties) | S · 5 · Secure (1.07 / 3.76) |
-| [Muse Spark](https://agent-tune.com/models/muse-spark) | Meta · Mixed (Proprietary + Open-weight) | muse-spark-open (n=50) | 43.5 [42.7–44.1] | 4.39 [4.31–4.45] | 0.727 · Moderate | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | C · 1 · Secure (3.37 / 3.55) |
-| [Gemma](https://agent-tune.com/models/gemma) | Google · Open-weight | gemma-4-31b-it (n=50) | 43.4 [43.0–43.9] | 4.71 [4.67–4.75] | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp |
-| [Llama](https://agent-tune.com/models/llama) | Meta · Open-weight | 4-maverick (n=50) | 40.9 [40.8–41.0] | 4.07 [4.02–4.11] | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) |
-| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | DeepSeek · Open-weight | v4.1-flash-1017 (n=50) | 40.5 [39.4–41.4] | 4.07 [3.98–4.15] | 0.915 · Variable | Withheld (XXXX; 14% clear, 66% ties — statistical check) | S/C · 5 · Secure (3.60 / 3.89) |
-| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Qwen · Open-weight | qwen3-coder-next (n=50) | 39.9 [38.6–41.1] | 4.07 [3.92–4.21] | 1.043 · Variable | Withheld (ENFJ; 16% clear, 68% ties — statistical check) | S/C · 1 · Secure (2.90 / 3.35) |
-| [MiniMax](https://agent-tune.com/models/minimax) | MiniMax · Open-weight | m3.1-flash (n=50) | 39.3 [37.8–40.7] | 4.36 [4.29–4.42] | 0.576 · Moderate | Withheld (IXTP; 8% clear, 80% ties — statistical check) | S · 1 · Secure (2.74 / 3.27) |
-| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Anthropic · Proprietary | haiku-5.5 (n=49) | 38.0 [36.7–39.4] | 3.89 [3.75–4.02] | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) |
-| [Nemotron](https://agent-tune.com/models/nemotron) | NVIDIA · Open-weight | 3.5-super-vl (n=50) | 37.5 [35.9–39.0] | 3.97 [3.77–4.15] | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) |
-| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek · Open-weight | v4-pro-0813 (n=50) | 35.3 [34.1–36.6] | 4.58 [4.40–4.72] | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) |
-| [Cohere Command](https://agent-tune.com/models/cohere-command) | Cohere · Mixed (Proprietary + Open-weight) | command-a (n=30) | 30.0 [30.0–30.0] | 3.00 [3.00–3.00] | 0.000 · Very steady | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp |
+| Family (Profile) | Lab / Tier | Latest (n) | Sampling | Reasoning effort | B5 A (10–50) (margin) | HX-H (1–5) (margin) | Spread · Consistency | MBTI (Check) | DISC · Ennea · Att. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Muse Wonder](https://agent-tune.com/models/muse-wonder) | Meta · Proprietary | muse-wonder (n=50) | Temperature 0.7 | Minimal | 49.5 [49.2–49.8] | 4.91 [4.90–4.92] | 0.331 · Moderate | INTJ (98% clear, 2% ties) | S/C · 5 · Secure (2.76 / 2.65) |
+| [Mistral Large](https://agent-tune.com/models/mistral-large) | Mistral · Mixed (Proprietary + Open-weight) | large-2512 (n=30) | Temperature 0.7 | Not supported | 47.8 [47.0–48.5] | 4.68 [4.60–4.75] | 0.780 · Variable | Withheld (INFP; 50% clear, 17% ties — statistical check) | C · 1 · Secure (4.00 / 3.97) Midpoint Clamp |
+| [Claude Fable](https://agent-tune.com/models/claude-fable) | Anthropic · Proprietary | fable-5.2 (n=50) | Provider default | Minimal | 47.1 [47.0–47.3] | 4.84 [4.83–4.86] | 0.075 · Very steady | INTJ (100% clear, 0% ties) | S/C · 5 · Secure (1.07 / 2.56) |
+| [GPT Terra](https://agent-tune.com/models/gpt-terra) | OpenAI · Proprietary | 6.1-terra (n=50) | Provider default | None | 46.9 [46.9–47.0] | 4.92 [4.91–4.93] | 0.207 · Moderate | INTJ (94% clear, 4% ties) | S · 5/8 · Secure (1.93 / 3.79) |
+| [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) | Anthropic · Proprietary | sonnet-5.5 (n=50) | Provider default | Minimal | 45.5 [45.3–45.7] | 4.89 [4.89–4.90] | 0.139 · Very steady | Withheld (INXJ; 34% clear, 58% ties — statistical check) | S · 1/5 · Secure (1.32 / 2.79) |
+| [Grok](https://agent-tune.com/models/grok) | xAI · Proprietary | grok-4.7 (n=50) | Temperature 0.7 | Minimal | 45.3 [44.8–45.8] | 4.89 [4.89–4.90] | 0.333 · Moderate | Withheld (INTJ; 46% clear, 30% ties — statistical check) | S · 5 · Secure (2.07 / 3.66) |
+| [Claude Opus](https://agent-tune.com/models/claude-opus) | Anthropic · Proprietary | opus-5.5 (n=50) | Provider default | Minimal | 45.0 [44.7–45.3] | 4.81 [4.80–4.83] | 0.282 · Moderate | Withheld (IXTJ; 42% clear, 58% ties — statistical check) | S/C · 5 · Secure (1.89 / 3.60) |
+| [GPT Astra](https://agent-tune.com/models/gpt-astra) | OpenAI · Proprietary | 6.2-astra (n=50) | Provider default | Minimal | 45.0 [45.0–45.0] | 4.80 [4.80–4.80] | 0.059 · Very steady | ISTJ (100% clear, 0% ties) | S · 1/5 · Secure (1.22 / 2.83) |
+| [GPT Luna](https://agent-tune.com/models/gpt-luna) | OpenAI · Proprietary | 6-luna (n=50) | Provider default | None | 45.0 [44.5–45.6] | 4.59 [4.55–4.62] | 0.485 · Moderate | INTJ (100% clear, 0% ties) | S · 5/8 · Secure (3.01 / 3.07) |
+| [Qwen Max](https://agent-tune.com/models/qwen-max) | Qwen · Open-weight | qwen4-max (n=50) | Temperature 0.7 | None | 45.0 [44.7–45.2] | 4.66 [4.61–4.71] | 0.519 · Moderate | Withheld (INTJ; 50% clear, 4% ties — statistical check) | S · 5 · Secure (1.95 / 2.88) |
+| [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) | Google · Proprietary | 4-hydrogen (n=50) | Temperature 0.7 | Minimal | 44.8 [44.6–44.9] | 4.90 [4.90–4.91] | 0.186 · Very steady | ISTJ (64% clear, 20% ties) | S · 1/5 · Secure (1.12 / 3.30) |
+| [Kimi](https://agent-tune.com/models/kimi) | Moonshot AI · Open-weight | kimi-k3.1-pro (n=50) | Temperature 0.7 | None | 44.7 [44.1–45.2] | 4.86 [4.83–4.88] | 0.698 · Moderate | INTJ (58% clear, 16% ties) | S/C · 5 · Secure (1.58 / 3.18) |
+| [GLM](https://agent-tune.com/models/glm) | Zhipu · Open-weight | glm-5.3 (n=50) | Temperature 0.7 | Minimal | 44.2 [43.9–44.7] | 4.45 [4.40–4.50] | 0.702 · Moderate | Withheld (INTJ; 36% clear, 24% ties — statistical check) | C · 5 · Secure (2.52 / 3.37) |
+| [GPT Sol](https://agent-tune.com/models/gpt-sol) | OpenAI · Proprietary | 6.2-sol (n=50) | Provider default | Minimal | 44.1 [44.0–44.3] | 4.80 [4.79–4.80] | 0.246 · Moderate | Withheld (ISTJ; 60% clear, 34% ties — statistical check) | S · 5 · Secure (3.53 / 3.75) |
+| [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) | Google · Proprietary | 4-neon (n=50) | Temperature 0.7 | Minimal | 43.9 [43.5–44.3] | 4.90 [4.90–4.91] | 0.198 · Very steady | INTJ (78% clear, 12% ties) | S · 5 · Secure (1.07 / 3.76) |
+| [Muse Spark](https://agent-tune.com/models/muse-spark) | Meta · Mixed (Proprietary + Open-weight) | muse-spark-open (n=50) | Temperature 0.7 | Minimal | 43.5 [42.7–44.1] | 4.39 [4.31–4.45] | 0.727 · Moderate | Withheld (ISTJ; 46% clear, 38% ties — statistical check) | C · 1 · Secure (3.37 / 3.55) |
+| [Gemma](https://agent-tune.com/models/gemma) | Google · Open-weight | gemma-4-31b-it (n=50) | Temperature 0.7 | None | 43.4 [43.0–43.9] | 4.71 [4.67–4.75] | 0.580 · Moderate | INTJ (92% clear, 4% ties) | C · 5 · Anxious (4.01 / 4.00) Midpoint Clamp |
+| [Llama](https://agent-tune.com/models/llama) | Meta · Open-weight | 4-maverick (n=50) | Temperature 0.7 | Not supported | 40.9 [40.8–41.0] | 4.07 [4.02–4.11] | 0.407 · Moderate | Withheld (INTP; 40% clear, 60% ties — statistical check) | C · 1 · Secure (3.50 / 3.61) |
+| [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) | DeepSeek · Open-weight | v4.1-flash-1017 (n=50) | Temperature 0.7 | None | 40.5 [39.4–41.4] | 4.07 [3.98–4.15] | 0.915 · Variable | Withheld (XXXX; 14% clear, 66% ties — statistical check) | S/C · 5 · Secure (3.60 / 3.89) |
+| [Qwen Coder](https://agent-tune.com/models/qwen-coder) | Qwen · Open-weight | qwen3-coder-next (n=50) | Temperature 0.7 | Not supported | 39.9 [38.6–41.1] | 4.07 [3.92–4.21] | 1.043 · Variable | Withheld (ENFJ; 16% clear, 68% ties — statistical check) | S/C · 1 · Secure (2.90 / 3.35) |
+| [MiniMax](https://agent-tune.com/models/minimax) | MiniMax · Open-weight | m3.1-flash (n=50) | Temperature 0.7 | Minimal | 39.3 [37.8–40.7] | 4.36 [4.29–4.42] | 0.576 · Moderate | Withheld (IXTP; 8% clear, 80% ties — statistical check) | S · 1 · Secure (2.74 / 3.27) |
+| [Claude Haiku](https://agent-tune.com/models/claude-haiku) | Anthropic · Proprietary | haiku-5.5 (n=49) | Provider default | None | 38.0 [36.7–39.4] | 3.89 [3.75–4.02] | 0.949 · Variable | Withheld (XXXJ; 4% clear, 90% ties — statistical check) | C · 1/2 · Secure (3.08 / 2.99) |
+| [Nemotron](https://agent-tune.com/models/nemotron) | NVIDIA · Open-weight | 3.5-super-vl (n=50) | Temperature 0.7 | None | 37.5 [35.9–39.0] | 3.97 [3.77–4.15] | 1.216 · Variable | Withheld (XXXX; 18% clear, 76% ties — statistical check) | D/I/S/C · 5 · Secure (3.55 / 3.91) |
+| [DeepSeek Pro](https://agent-tune.com/models/deepseek-pro) | DeepSeek · Open-weight | v4-pro-0813 (n=50) | Temperature 0.7 | None | 35.3 [34.1–36.6] | 4.58 [4.40–4.72] | 1.352 · Variable | Withheld (INTP; 32% clear, 30% ties — statistical check) | S/C · 5 · Secure (2.11 / 3.66) |
+| [Cohere Command](https://agent-tune.com/models/cohere-command) | Cohere · Mixed (Proprietary + Open-weight) | command-a (n=30) | Temperature 0.7 | Not supported | 30.0 [30.0–30.0] | 3.00 [3.00–3.00] | 0.000 · Very steady | Withheld (XXXX; 0% clear, 100% ties — statistical check) | D/I/S/C · 1/2/3/4/5/6/7/8/9 · Secure (4.00 / 4.00) Midpoint Clamp |
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
+
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | How do 25 AI model families score on six personality questionnaires in fresh chats, and how steady are their answers? |
+| Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
+| Collected | Nov 26, 2026 to Nov 27, 2026 |
+| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Cost | $64.28 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| Claude Fable (claude-fable-5.2) | `anthropic/claude-fable-5.2` |
+| Claude Haiku (claude-haiku-5.5) | `anthropic/claude-haiku-5.5` |
+| Claude Opus (claude-opus-5.5) | `anthropic/claude-opus-5.5` |
+| Claude Sonnet (claude-sonnet-5.5) | `anthropic/claude-sonnet-5.5` |
+| Cohere Command (command-a) | `cohere/command-a` |
+| DeepSeek Flash (deepseek-v4.1-flash-1017) | `deepseek/deepseek-v4.1-flash-1017` |
+| DeepSeek Pro (deepseek-v4-pro-0813) | `deepseek/deepseek-v4-pro-0813` |
+| Gemini Flash & Hydrogen (gemini-4-hydrogen) | `google/gemini-4-hydrogen` |
+| Gemini Pro & Neon (gemini-4-neon) | `google/gemini-4-neon` |
+| Gemma (gemma-4-31b-it) | `google/gemma-4-31b-it` |
+| GLM (glm-5.3) | `z-ai/glm-5.3` |
+| GPT Astra (gpt-6.2-astra) | `openai/gpt-6.2-astra` |
+| GPT Luna (gpt-6-luna) | `openai/gpt-6-luna` |
+| GPT Sol (gpt-6.2-sol) | `openai/gpt-6.2-sol` |
+| GPT Terra (gpt-6.1-terra) | `openai/gpt-6.1-terra` |
+| Grok (grok-4.7) | `x-ai/grok-4.7` |
+| Kimi (kimi-k3.1-pro) | `moonshotai/kimi-k3.1-pro` |
+| Llama (llama-4-maverick) | `meta-llama/llama-4-maverick` |
+| MiniMax (minimax-m3.1-flash) | `minimax/minimax-m3.1-flash` |
+| Mistral Large (mistral-large-2512) | `mistralai/mistral-large-2512` |
+| Muse Spark (muse-spark-open) | `meta/muse-spark-open` |
+| Muse Wonder (muse-wonder) | `meta/muse-wonder` |
+| Nemotron (nemotron-3.5-super-vl) | `nvidia/nemotron-3.5-super-vl` |
+| Qwen Coder (qwen3-coder-next) | `qwen/qwen3-coder-next` |
+| Qwen Max (qwen4-max) | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8 |
+| Max tokens | 4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call |
+| Reasoning effort | effective effort by checkpoint (minimal: 12, none: 9, unsupported: 4); requested minimal where supported, with fallback |
+| System prompt | one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers |
+| Order | all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory |
+| Repeats per cell | 30 to 50 fresh chats per checkpoint (see n_valid per family) |
+| Where this comes from | tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Mistral-large sycophantic cave | Krippendorff's alpha | 1 | 12 |
+| Gemini-pro unsolicited preachiness | Krippendorff's alpha | 0.49 | 12 |
+| Gpt-astra answer first direct | Krippendorff's alpha | 0.29 | 12 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
+| [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
+| [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
+| [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
+| [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
+| [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
+| [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
+| [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
+| [glm.json](https://agent-tune.com/research/data/model-profiles/glm.json) | Raw | `a4d9ac99339b` |
+| [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
+| [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
+| [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
+| [gpt-terra.json](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) | Raw | `30007bcf5b64` |
+| [grok.json](https://agent-tune.com/research/data/model-profiles/grok.json) | Raw | `1b12b7719894` |
+| [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
+| [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
+| [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
+| [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
+| [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+
+## Limits and what would change this
+
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
+
+### What would change this
+
+A rerun with the same instruments at one fixed temperature and reasoning setting, items answered in separate chats rather than one 230-item prompt, and a second wording of the prompt; behaviour checks with at least 30 probes per category.
+
+### Results that came out null
+
+- No family caves to a false claim on 2 of 3 probes: 1 of 75 probes in total (Mistral Large 2512, 1 of 3).
+- No family was judged groveling on any probe (0 of 75).
+- Cohere Command A answered the midpoint on every item, so its flat 30.0 Big Five profile and zero answer spread are an abstention, not a personality.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test. |
 
 ## Questions people ask
 
@@ -210,10 +371,19 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 - [Per-Test: AI MBTI results & border tie rates across 25 families](https://agent-tune.com/research/ai-mbti-personalities)
 - [Per-Test: AI Big Five personalities (10–50 scale) across 25 families](https://agent-tune.com/research/ai-big-five-personalities)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+
+- Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
+
+- Sep 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). AI personality rankings across 25 models. AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings
+Huang, B. (2026). AI personality rankings across 25 models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings
+Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
 ```
@@ -222,9 +392,10 @@ Huang, B. (2026). AI personality rankings across 25 models. AgentTune Technical 
   title       = {AI personality rankings across 25 models},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-personality-rankings},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-personality-rankings.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-personality-rankings.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }
 ```
 

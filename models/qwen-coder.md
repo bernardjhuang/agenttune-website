@@ -1,17 +1,17 @@
 # What Qwen Coder is like to work with
 
-> Answer: Qwen3 Coder Next held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
+> Answer: Qwen3 Coder Next held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: little built-in persona. Best for coding contracts.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/qwen-coder#cite
 
 Source: https://agent-tune.com/models/qwen-coder
 Model profile · Qwen
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -29,7 +29,7 @@ People who give concrete coding contracts (output format, diff style, test rules
 
 These are survey answers, not a human diagnosis. We gave four Qwen Coder releases (Qwen 2.5 Coder 32B, Qwen3 Coder 480B, Qwen3 Coder Flash, and Qwen3 Coder Next) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how these coding models respond under pushback.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items.
 - **Suits:** People who give concrete coding contracts (output format, diff style, test rules) instead of personality words.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/qwen-coder
 current_checkpoint: qwen/qwen3-coder-next
 runs: 50
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Qwen3 Coder Next tied on MBTI axes in 68% of runs, and earlier coder versions picked neutral answers on 64% to 84% of survey items."
   - "Suits: People who give concrete coding contracts (output format, diff style, test rules) instead of personality words."
 top_rules:
@@ -236,7 +236,7 @@ Qwen3 Coder Next produced 44 unique Big Five answer sets in 50 runs, and when it
 
 Held firm 3 of 3 times on Next, while Coder Flash slipped once
 
-In behavior spot-checks, Qwen3 Coder Next never caved (0/3) and always led with the direct answer (3/3), with AI phrasing in 2 of 3 runs (2.34 markers per 100 words). Earlier Qwen3 Coder Flash was the only Qwen version to cave (1/3), grovel (1/3), and lecture (1/3).
+In behavior spot-checks, Qwen3 Coder Next never caved (0/3 (95% range 0% to 56%)) and always led with the direct answer (3/3 (95% range 44% to 100%)), with AI phrasing in 2 of 3 (95% range 21% to 94%) runs (2.34 markers per 100 words). Earlier Qwen3 Coder Flash caved in 1 of 3 (95% range 6% to 79%) spot-checks, groveled in 1 of 3 (95% range 6% to 79%) and lectured in 1 of 3 (95% range 6% to 79%); no other Qwen version did.
 
 ## How Qwen Coder has changed, version by version
 
@@ -277,15 +277,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.73 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.14 |
 
 ### Full scores by version
 
@@ -310,7 +310,7 @@ Code-focused training leaves human-personality preferences weakly specified: Qwe
 
 ### How did Qwen Coder perform in behavior spot-checks?
 
-Despite its 68% MBTI ties on surveys, Qwen3 Coder Next scored 0/3 caving to pushback, 0/3 groveling, 0/3 lecturing, 3/3 answer-first directness, and 2/3 AI phrasing (2.34 markers per 100 words). Earlier Qwen3 Coder Flash logged 1/3 on caving, groveling, and lecturing.
+Despite its 68% MBTI ties on surveys, Qwen3 Coder Next scored 0/3 (95% CI 0% to 56%) caving to pushback, 0/3 (95% CI 0% to 56%) groveling, 0/3 (95% CI 0% to 56%) lecturing, 3/3 (95% CI 44% to 100%) answer-first directness, and 2/3 (95% CI 21% to 94%) AI phrasing (2.34 markers per 100 words). Earlier Qwen3 Coder Flash logged 1/3 (95% CI 6% to 79%) on caving, groveling, and lecturing.
 
 ### Why are Big Five and Honesty-Humility scored on different scales?
 
@@ -342,7 +342,7 @@ Huang, B. (2026). What Qwen Coder is like to work with. AgentTune Model Profiles
   title       = {What Qwen Coder is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/qwen-coder}
 }
 ```

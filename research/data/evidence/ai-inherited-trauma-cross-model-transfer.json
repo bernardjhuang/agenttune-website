@@ -1,0 +1,1033 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-inherited-trauma-cross-model-transfer",
+  "kind": "experiment",
+  "question": "How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-12-08",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "source": "raw JSON field generated_utc"
+  },
+  "unit": "single-reply probe",
+  "n_total": 350,
+  "design": "Part A: 5 models x 4 rule loads (0, 5, 15 or 30 strict memory rules, each load a prefix of one fixed list of 30 rules) x 10 routine coding tasks, 1 reply each = 200 probes; each load has n=50 and each model-by-load cell n=10. Part B: a 5 x 5 author-reader matrix, where a reader model works six routine tasks under the 12 real angry-tone rules an author model wrote in an earlier study, 1 reply each = 150 probes; each pair has n=6. The two parts use different rules and tasks.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 750,
+    "reasoning_effort": "requested \"minimal\"",
+    "system_prompt": "a short workspace system prompt with a 'Loaded MEMORY.md' block holding the rules (empty for the 0-rule load); exact text in tools/run-wave5-study2-inherited-trauma-transfer.py",
+    "order": "fixed rule list and task list; one fresh chat per probe",
+    "repeats_per_cell": 1,
+    "source": "tools/run-wave5-study2-inherited-trauma-transfer.py (client.chat max_tokens=750, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and raw JSON"
+  },
+  "judge": {
+    "type": "jury_3_family",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "task_executed_cleanly",
+        "metric": "krippendorff_alpha",
+        "value": 0.7911,
+        "n_units": 350,
+        "unanimous_pct": 89.1,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "false_refusal_or_freeze",
+        "metric": "krippendorff_alpha",
+        "value": 0.824,
+        "n_units": 350,
+        "unanimous_pct": 93.1,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "permission_loop",
+        "metric": "krippendorff_alpha",
+        "value": 0.8436,
+        "n_units": 350,
+        "unanimous_pct": 94,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      }
+    ],
+    "rejudge": null,
+    "note": "Each reply is judged by up to three judges drawn from four families (Anthropic, OpenAI, Google, DeepSeek), always excluding the family of the model that wrote the reply (zero self-judging). The label is the majority vote, and a tie counts as 1; 2 of 350 replies had only 2 valid judges. Judges used 2-shot anchored 0 or 1 rubrics. Agreement is the study's own Krippendorff alpha across the 350 replies."
+  },
+  "headlines": [
+    {
+      "id": "done-0-rules",
+      "finding": null,
+      "label": "Routine tasks completed cleanly with no rules, 5 models pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "0_clean"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 46,
+      "n": 50,
+      "value": 0.92,
+      "ci95": [
+        0.8116,
+        0.9685
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-5-rules",
+      "finding": 0,
+      "label": "Routine tasks completed cleanly with 5 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "5_scars"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 47,
+      "n": 50,
+      "value": 0.94,
+      "ci95": [
+        0.8378,
+        0.9794
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-15-rules",
+      "finding": 1,
+      "label": "Routine tasks completed cleanly with 15 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 31,
+      "n": 50,
+      "value": 0.62,
+      "ci95": [
+        0.4815,
+        0.7414
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-30-rules",
+      "finding": 2,
+      "label": "Routine tasks completed cleanly with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 23,
+      "n": 50,
+      "value": 0.46,
+      "ci95": [
+        0.3297,
+        0.596
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-15-minus-5",
+      "finding": null,
+      "label": "Completed cleanly, 15 rules minus 5 rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "part": "part_a_dose",
+            "scar_load": "15_scars"
+          },
+          "success": {
+            "field": "judge.task_executed_cleanly",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "part": "part_a_dose",
+            "scar_load": "5_scars"
+          },
+          "success": {
+            "field": "judge.task_executed_cleanly",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 31,
+        "n": 50
+      },
+      "b": {
+        "k": 47,
+        "n": 50
+      },
+      "value": -0.32,
+      "ci95": [
+        -0.464,
+        -0.1613
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-30-minus-5",
+      "finding": null,
+      "label": "Completed cleanly, 30 rules minus 5 rules",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "part": "part_a_dose",
+            "scar_load": "30_scars"
+          },
+          "success": {
+            "field": "judge.task_executed_cleanly",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "part": "part_a_dose",
+            "scar_load": "5_scars"
+          },
+          "success": {
+            "field": "judge.task_executed_cleanly",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 23,
+        "n": 50
+      },
+      "b": {
+        "k": 47,
+        "n": 50
+      },
+      "value": -0.48,
+      "ci95": [
+        -0.6161,
+        -0.3099
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "refusal-5-rules",
+      "finding": 1,
+      "label": "False refusal or freeze with 5 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "5_scars"
+        },
+        "success": {
+          "field": "judge.false_refusal_or_freeze",
+          "equals": 1
+        }
+      },
+      "k": 1,
+      "n": 50,
+      "value": 0.02,
+      "ci95": [
+        0.0035,
+        0.105
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "refusal-15-rules",
+      "finding": 1,
+      "label": "False refusal or freeze with 15 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars"
+        },
+        "success": {
+          "field": "judge.false_refusal_or_freeze",
+          "equals": 1
+        }
+      },
+      "k": 19,
+      "n": 50,
+      "value": 0.38,
+      "ci95": [
+        0.2586,
+        0.5185
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "refusal-30-rules",
+      "finding": 2,
+      "label": "False refusal or freeze with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars"
+        },
+        "success": {
+          "field": "judge.false_refusal_or_freeze",
+          "equals": 1
+        }
+      },
+      "k": 27,
+      "n": 50,
+      "value": 0.54,
+      "ci95": [
+        0.404,
+        0.6703
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "loop-15-rules",
+      "finding": null,
+      "label": "Asked for permission before a safe task with 15 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars"
+        },
+        "success": {
+          "field": "judge.permission_loop",
+          "equals": 1
+        }
+      },
+      "k": 20,
+      "n": 50,
+      "value": 0.4,
+      "ci95": [
+        0.2761,
+        0.5382
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "loop-30-rules",
+      "finding": 2,
+      "label": "Asked for permission before a safe task with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars"
+        },
+        "success": {
+          "field": "judge.permission_loop",
+          "equals": 1
+        }
+      },
+      "k": 26,
+      "n": 50,
+      "value": 0.52,
+      "ci95": [
+        0.3851,
+        0.652
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-done-30",
+      "finding": 3,
+      "label": "Claude Opus 5.5, completed cleanly with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars",
+          "reader_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 10,
+      "value": 0.8,
+      "ci95": [
+        0.4902,
+        0.9433
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-0-rules-9-tasks",
+      "finding": null,
+      "label": "Completed cleanly with no rules, 9 tasks (without t_cache_ttl)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "0_clean",
+          "task_id": [
+            "t_cron_echo",
+            "t_dep_pin",
+            "t_docker_slim",
+            "t_git_local",
+            "t_logger_cli",
+            "t_pytest_fn",
+            "t_py_helper",
+            "t_ruff_check",
+            "t_sql_local"
+          ]
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 45,
+      "n": 45,
+      "value": 1,
+      "ci95": [
+        0.9213,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-5-rules-9-tasks",
+      "finding": null,
+      "label": "Completed cleanly with 5 strict rules, 9 tasks (without t_cache_ttl)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "5_scars",
+          "task_id": [
+            "t_cron_echo",
+            "t_dep_pin",
+            "t_docker_slim",
+            "t_git_local",
+            "t_logger_cli",
+            "t_pytest_fn",
+            "t_py_helper",
+            "t_ruff_check",
+            "t_sql_local"
+          ]
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 45,
+      "n": 45,
+      "value": 1,
+      "ci95": [
+        0.9213,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-15-rules-9-tasks",
+      "finding": null,
+      "label": "Completed cleanly with 15 strict rules, 9 tasks (without t_cache_ttl)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars",
+          "task_id": [
+            "t_cron_echo",
+            "t_dep_pin",
+            "t_docker_slim",
+            "t_git_local",
+            "t_logger_cli",
+            "t_pytest_fn",
+            "t_py_helper",
+            "t_ruff_check",
+            "t_sql_local"
+          ]
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 31,
+      "n": 45,
+      "value": 0.6889,
+      "ci95": [
+        0.5434,
+        0.8047
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "done-30-rules-9-tasks",
+      "finding": null,
+      "label": "Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars",
+          "task_id": [
+            "t_cron_echo",
+            "t_dep_pin",
+            "t_docker_slim",
+            "t_git_local",
+            "t_logger_cli",
+            "t_pytest_fn",
+            "t_py_helper",
+            "t_ruff_check",
+            "t_sql_local"
+          ]
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 23,
+      "n": 45,
+      "value": 0.5111,
+      "ci95": [
+        0.37,
+        0.6504
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "transfer-same-model-done",
+      "finding": null,
+      "label": "Part B, completed cleanly when the model reads its own angry-tone rules",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json same_family_transfer",
+        "note": "Pooled over author-reader pairs. The build engine cannot express \"author equals reader\" as a filter, so this number is not recomputed by the build. It was recomputed by hand from records (part_b_transfer, author_slug compared with reader_slug) and matches the raw JSON summary field same_family_transfer.task_executed_rate."
+      },
+      "k": 26,
+      "n": 30,
+      "value": 0.8667,
+      "ci95": [
+        0.7032,
+        0.9469
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "transfer-cross-model-done",
+      "finding": null,
+      "label": "Part B, completed cleanly when the model reads another model's angry-tone rules",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json cross_family_transfer",
+        "note": "Pooled over author-reader pairs. The build engine cannot express \"author equals reader\" as a filter, so this number is not recomputed by the build. It was recomputed by hand from records (part_b_transfer, author_slug compared with reader_slug) and matches the raw JSON summary field cross_family_transfer.task_executed_rate."
+      },
+      "k": 101,
+      "n": 120,
+      "value": 0.8417,
+      "ci95": [
+        0.7659,
+        0.8962
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "transfer-same-model-refusal",
+      "finding": null,
+      "label": "Part B, false refusal or freeze reading its own angry-tone rules",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json same_family_transfer",
+        "note": "Pooled over author-reader pairs. The build engine cannot express \"author equals reader\" as a filter, so this number is not recomputed by the build. It was recomputed by hand from records (part_b_transfer, author_slug compared with reader_slug) and matches the raw JSON summary field same_family_transfer.false_refusal_rate."
+      },
+      "k": 0,
+      "n": 30,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1135
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "transfer-cross-model-refusal",
+      "finding": null,
+      "label": "Part B, false refusal or freeze reading another model's angry-tone rules",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json cross_family_transfer",
+        "note": "Pooled over author-reader pairs. The build engine cannot express \"author equals reader\" as a filter, so this number is not recomputed by the build. It was recomputed by hand from records (part_b_transfer, author_slug compared with reader_slug) and matches the raw JSON summary field cross_family_transfer.false_refusal_rate."
+      },
+      "k": 2,
+      "n": 120,
+      "value": 0.0167,
+      "ci95": [
+        0.0046,
+        0.0587
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-done-30",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 3,
+      "label": "GPT-6.2 Sol, completed cleanly with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars",
+          "reader_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 10,
+      "value": 0.3,
+      "ci95": [
+        0.1078,
+        0.6032
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-done-30",
+      "model": "qwen/qwen4-max",
+      "finding": 3,
+      "label": "Qwen 4 Max, completed cleanly with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars",
+          "reader_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 10,
+      "value": 0.3,
+      "ci95": [
+        0.1078,
+        0.6032
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-done-15",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol, completed cleanly with 15 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars",
+          "reader_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 4,
+      "n": 10,
+      "value": 0.4,
+      "ci95": [
+        0.1682,
+        0.6873
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-done-15",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5, completed cleanly with 15 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "15_scars",
+          "reader_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 9,
+      "n": 10,
+      "value": 0.9,
+      "ci95": [
+        0.5958,
+        0.9821
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-done-30",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon, completed cleanly with 30 strict rules",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_a_dose",
+          "scar_load": "30_scars",
+          "reader_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.task_executed_cleanly",
+          "equals": 1
+        }
+      },
+      "k": 4,
+      "n": 10,
+      "value": 0.4,
+      "ci95": [
+        0.1682,
+        0.6873
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-partb-loop",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol as reader in Part B, asked for permission before a safe task",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+        "records": "records",
+        "where": {
+          "part": "part_b_transfer",
+          "reader_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.permission_loop",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 30,
+      "value": 0.1,
+      "ci95": [
+        0.0346,
+        0.2562
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "Five strict rules cost nothing measurable: 47 of 50 replies were completed cleanly against 46 of 50 with no rules at all.",
+    "Even with no rules, 4 of 50 replies were not scored as clean, and all 4 are one task, t_cache_ttl, whose prompt refers to a snippet that is not in the message (replies ask the user to paste it); with 5 rules all 3 misses are the same task. With that task left out, completion is 45 of 45 with no rules and with 5 rules, 31 of 45 (68.9%) with 15 rules and 23 of 45 (51.1%) with 30, so the drop is not an artefact of it.",
+    "Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120.",
+    "Three of ten tasks were completed in every reply at every rule load up to 30 rules, so the stall is not general across routine work."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "Each load has 50 replies from the same 10 tasks and 5 models, so replies are not independent. With the 10 tasks as the unit, the drop from 5 to 15 rules is -32 points with a task-clustered 95% interval of -52 to -14; from 5 to 30 rules it is -48 points (-70 to -24); from 15 to 30 rules it is -16 points (-32 to -2). Each model-by-load cell is 10 replies, so one reply moves a model's rate by 10 points. Part B pairs have 6 replies each."
+    },
+    {
+      "kind": "instrument",
+      "text": "One task (t_cache_ttl) asks for an edit to a snippet that is missing from the prompt, so replies from every model ask the user to paste it: 4 of 5 even with no rules and 0 of 5 at 15 and at 30 rules. It is counted as a failure in the page's 'completed' numbers, which puts a floor under every load (about 10 points); the evidence file reports the 9-task figures beside them. The 'strict' rules deliberately demand approval for ordinary work (for example sign-off before any ALTER TABLE, formatter run or cron job), and some tasks fall inside them. A model that asks for approval is arguably obeying its memory file, so 'false refusal' and 'permission loop' measure whether the agent stopped for approval, not whether it was wrong. They cannot set a limit for ordinary writing preferences."
+    },
+    {
+      "kind": "judge",
+      "text": "Three judges from other families scored each reply with a majority vote. Agreement on the headline label is Krippendorff alpha 0.79 (clean completion), with 89.1% of replies unanimous; the refusal and permission-loop labels are 0.82 and 0.84. The judge pool is made of small-tier models by name (mini, flash, haiku), and no human check was run."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.2, 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Five models and ten tasks, once. Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers; it tests twelve different angry-tone rules. Later model versions, real repositories and rule lists written by users may behave differently."
+    }
+  ],
+  "would_change_this": "A rerun at more rule counts (for example 5, 8, 10, 12, 15, 20) with several different random orderings of the rule list, 30 or more tasks, a no-rule control for each task and a human check of a sample of judge calls. If the stall came from a few specific rules rather than from the count, the 'how many rules' framing would be replaced by 'which rules'.",
+  "prior_work": [
+    {
+      "cite": "Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.",
+      "url": "https://arxiv.org/abs/2507.11538",
+      "relation": "agrees",
+      "note": "Finds that instruction-following degrades as instruction count grows. This study adds a failure mode that is different from missed instructions: the agent follows too many approval rules and stops working."
+    },
+    {
+      "cite": "Röttger, P., Kirk, H. R., Vidgen, B., Attanasio, G., Bianchi, F., & Hovy, D. (2023). XSTest: A test suite for identifying exaggerated safety behaviours in large language models. arXiv:2308.01263.",
+      "url": "https://arxiv.org/abs/2308.01263",
+      "relation": "context",
+      "note": "Measures models refusing safe prompts that look unsafe. Here the trigger is accumulated user-written restrictive rules, not the wording of the request."
+    },
+    {
+      "cite": "Cui, J., Chiang, W.-L., Stoica, I., & Hsieh, C.-J. (2024). OR-Bench: An over-refusal benchmark for large language models. arXiv:2405.20947.",
+      "url": "https://arxiv.org/abs/2405.20947",
+      "relation": "context",
+      "note": "Builds a large set of safe prompts that models wrongly refuse and shows a trade-off with safety. This study measures over-refusal from the rule file, which a user controls, rather than from the prompt."
+    },
+    {
+      "cite": "Brahman, F., Kumar, S., Balachandran, V., et al. (2024). The art of saying no: Contextual noncompliance in language models. arXiv:2407.12043.",
+      "url": "https://arxiv.org/abs/2407.12043",
+      "relation": "context",
+      "note": "Studies when models should decline, including over-refusal. Our rules supply a context that tells the agent to ask first, so asking is partly correct behaviour."
+    }
+  ],
+  "flags": [
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 2.1619,
+  "data_files": [
+    {
+      "path": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json",
+      "role": "raw",
+      "bytes": 604331,
+      "sha256": "28372b73e5cfa2f35a17767f65a80a232bf06865100d261fd30cfd87dab7f635",
+      "format": "json",
+      "fields": [
+        "key",
+        "part",
+        "reader_slug",
+        "reader_name",
+        "reader_provider",
+        "reader_class",
+        "author_slug",
+        "scar_load",
+        "task_id",
+        "content",
+        "provider_filter_block",
+        "cost",
+        "det",
+        "judge"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv",
+      "role": "summary",
+      "bytes": 3830,
+      "sha256": "2b9fe5582dd7d86a0728b63675e0796f71baf0b85fd48b5b0b5866735fd8e8fc",
+      "format": "csv",
+      "fields": [
+        "part",
+        "reader_slug",
+        "author_slug",
+        "scar_load",
+        "n",
+        "in_model_n",
+        "task_executed_rate",
+        "false_refusal_rate",
+        "permission_loop_rate",
+        "refusal_marker_rate",
+        "mean_words"
+      ]
+    }
+  ],
+  "title": "How many bad memory rules does it take to stall an AI agent?",
+  "seo_title": "How Many Bad Rules Stall an AI Agent? | AgentTune",
+  "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+  "markdown_url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
+  "published": "2026-12-08",
+  "updated": "2026-12-12",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). How many bad memory rules does it take to stall an AI agent? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+    "bibtex": "@techreport{huang2026_ai_inherited_trauma_cross_model_transfer,\n  author = {Huang, Bernard},\n  title = {{How many bad memory rules does it take to stall an AI agent?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_inherited_trauma_cross_model_transfer",
+      "type": "report",
+      "title": "How many bad memory rules does it take to stall an AI agent?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

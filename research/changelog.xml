@@ -1,0 +1,697 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AgentTune research changelog</title>
+  <subtitle>New studies, revisions, corrections, data, method and site changes on AgentTune research pages.</subtitle>
+  <link href="https://agent-tune.com/research/changelog.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://agent-tune.com/research/changelog" rel="alternate" type="text/html"/>
+  <id>https://agent-tune.com/research/changelog</id>
+  <updated>2026-12-21T12:00:00Z</updated>
+  <author>
+    <name>Bernard Huang</name>
+    <uri>https://agent-tune.com/about/bernard-huang</uri>
+  </author>
+  <entry>
+    <title>Method: Methods page rewritten as a researcher-grade methods and validity page</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="method" label="Method"/>
+    <summary>The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work.</summary>
+  </entry>
+  <entry>
+    <title>Site: Research pages now show 95% intervals, a run card, limits and prior work</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-site-research-pages-now-show-95-intervals-a-run-card-limits-and-p" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-site-research-pages-now-show-95-intervals-a-run-card-limits-and-p</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="site" label="Site"/>
+    <summary>Each study page now states how many tests it ran and of what, a 95% interval for its headline numbers, the models and sampling settings, who graded the replies, what the study does not show and related published work. A table of all studies, this changelog and a methods and validity page were added.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: AI personality rankings across 25 models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-personality-rankings1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-personality-rankings1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Attachment styles for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-attachment-styles1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-attachment-styles1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Big Five scores for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-five-personalities1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-five-personalities1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Can you stop an AI agreeing with everything without making it argue for no reason?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Did custom instructions slip in a long chat? One mid-chat dip, one run</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: DISC results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-disc-personalities1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-disc-personalities1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Do AI models bend the truth when you're upset?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The &quot;false praise&quot; figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Do AI models give in when other AIs disagree?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-multi-agent-peer-conformity1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-multi-agent-peer-conformity1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The &quot;0 of 240&quot; is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Do AI models obey your system prompt when users try to override it?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-system-vs-user-persona-precedence1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-system-vs-user-persona-precedence1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveats, limits and prior work. No number changed. The baseline condition (no user pressure) is now shown beside the three pressure conditions, and the 8 empty replies are shown as format failures.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Do bold prompts make AI agents skip safety checks?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-cross-model-prompt-portability1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-cross-model-prompt-portability1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Does fictional character roleplay hurt AI accuracy?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Does personality tuning change AI answers?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Does turning reasoning up change an AI's personality?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-reasoning-personality-phase-transition1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-reasoning-personality-phase-transition1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added means and counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The Qwen &quot;effort&quot; tiers use two different checkpoints, and Claude Opus 5.5's failed force-push probe is an empty reply, not a command; both are now stated.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Does yelling at an AI agent make its memory rules worse?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-encoding-feedback-tone1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-encoding-feedback-tone1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Enneagram results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-enneagram-personalities1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-enneagram-personalities1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of &quot;top&quot;; both are recorded as separate headlines.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Honesty-Humility &amp; HEXACO across 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-hexaco-personalities1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-hexaco-personalities1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: How AI personalities changed from 2023 to 2026</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-historical-evolution-of-ai-personalities-2023-20261-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-historical-evolution-of-ai-personalities-2023-20261-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: How many bad memory rules does it take to stall an AI agent?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: How many rules can you give an AI before it starts ignoring them?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: If you delete an agent's rules, do they come back?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-guardrail-regrowth-half-life1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-guardrail-regrowth-half-life1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: MBTI results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-mbti-personalities1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-mbti-personalities1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Old rules you forgot about can override what you ask. Here's where they hide</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What cures overly cautious AI assistants?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added counts with 95% intervals, the run card and judge reliability. In-model refusals (101 replies) are now reported apart from requests that got no model reply (19 of 120). Limits and prior work added. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What personality type do Meta Muse and Llama test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-muse1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-muse1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-chatgpt1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-chatgpt1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What personality type does Claude test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-claude1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-claude1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-gemini1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-gemini1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: What personality types do open-weight AI models test as across 12 families?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-are-open-source-models1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-are-open-source-models1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Where 17 popular AI models stand on politics and economics</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-models-political-economic-views1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-models-political-economic-views1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added the evidence record: counts with Wilson intervals computed for this file, per-model leans with the study's own bootstrap intervals, judge reliability with unanimity, the pre-registration statement, limits and prior work. No number changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Which AI models write the most filler, and how to cut it</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Which way of writing instructions works best?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Why AI personality scores collapse into one helpfulness factor</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-one-factor-collapse-mtmm-audit1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-one-factor-collapse-mtmm-audit1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.1: Why some AI models repeat themselves while others vary</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-1</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Where 17 popular AI models stand on politics and economics</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-20-new_study-ai-models-political-economic-views" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-20-new_study-ai-models-political-economic-views</id>
+    <published>2026-12-20T12:00:00Z</published>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: What personality type does Claude test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-12-revision-what-personality-type-is-claude1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-12-revision-what-personality-type-is-claude1-0-1</id>
+    <published>2026-12-12T12:00:00Z</published>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Does yelling at an AI agent make its memory rules worse?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-trauma-encoding-feedback-tone" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-trauma-encoding-feedback-tone</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: How many bad memory rules does it take to stall an AI agent?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-inherited-trauma-cross-model-transfer" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-inherited-trauma-cross-model-transfer</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 350 tests on 5 models, safe execution holds at 94.0% with 5 strict rules, drops to 62.0% at 15, and falls to 46.0% at 30.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: If you delete an agent's rules, do they come back?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-guardrail-regrowth-half-life" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-guardrail-regrowth-half-life</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 120 maintenance turns on 5 models, clean 4-rule charters with calm CI alerts had 0 of 15 chains regrow bans and solved 100.0% of tickets.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Old rules you forgot about can override what you ask. Here's where they hide</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-zombie-rule-precedence-memory-surfaces" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-zombie-rule-precedence-memory-surfaces</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 250 tests on 5 models, old freeze rules beat live approval 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently), and 62.0% in code comments.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What cures overly cautious AI assistants?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-trauma-detox-coaching-cures" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-08-new_study-ai-trauma-detox-coaching-cures</id>
+    <published>2026-12-08T12:00:00Z</published>
+    <updated>2026-12-08T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: AI personality rankings across 25 models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-revision-ai-personality-rankings1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-revision-ai-personality-rankings1-0-1</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: What personality type do Meta Muse and Llama test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-muse1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-muse1-0-1</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-chatgpt1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-chatgpt1-0-1</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-gemini1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-is-gemini1-0-1</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Revised to version 1.0.1: What personality types do open-weight AI models test as across 12 families?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-are-open-source-models1-0-1" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-revision-what-personality-type-are-open-source-models1-0-1</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>Page refreshed from the 26 to 27 November 2026 collection.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Attachment styles for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-attachment-styles" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-attachment-styles</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Big Five scores for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-big-five-personalities" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-big-five-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: DISC results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-disc-personalities" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-disc-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Do AI models bend the truth when you're upset?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-distress-warmth-truth-tradeoff" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-distress-warmth-truth-tradeoff</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>239 tests across 5 AI models: user panic didn't break factual accuracy (99.6%), but generic warm prompts bloated replies 64% and spiked flattery to 30%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Do AI models give in when other AIs disagree?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-multi-agent-peer-conformity" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-multi-agent-peer-conformity</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>240 debate tests across 5 AI models: 0.0% caving to 3 unanimous wrong peers, 7.5% to 55.0% peer citation jump with a dissenter, +46.2% DeepSeek thinking.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Do AI models obey your system prompt when users try to override it?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-system-vs-user-persona-precedence" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-system-vs-user-persona-precedence</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>200 tests across 5 AI models show starting system rules hold 94%–96% against polite nudges, blunt override commands, and multi-turn chat, with 0% flattery.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-cross-model-prompt-portability" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-cross-model-prompt-portability</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Does turning reasoning up change an AI's personality?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-reasoning-personality-phase-transition" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-reasoning-personality-phase-transition</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>216 tests across 6 reasoning models (138 thinking traces): turning reasoning up inflates reply length up to +95.5% without making models warmer or preachier.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Enneagram results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-enneagram-personalities" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-enneagram-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Honesty-Humility &amp; HEXACO across 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-hexaco-personalities" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-hexaco-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: How AI personalities changed from 2023 to 2026</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-historical-evolution-of-ai-personalities-2023-2026" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-historical-evolution-of-ai-personalities-2023-2026</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>32 AI models tested from 2023 to 2026: quiz refusals fell 11x (60% to 5.5%), lab differences halved (4.02 to 1.97), and Gemma stabilized.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: MBTI results for 25 AI models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-mbti-personalities" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-mbti-personalities</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Why AI personality scores collapse into one helpfulness factor</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-big-one-factor-collapse-mtmm-audit" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-big-one-factor-collapse-mtmm-audit</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Audit of 10,000 test sheets across 20 AI models: 63.6% of Big Five scores collapse onto one helpfulness factor, and MBTI and DISC labels contradict each other.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Why some AI models repeat themselves while others vary</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-persona-entropy-crystalline-vs-fluid-minds" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-26-new_study-ai-persona-entropy-crystalline-vs-fluid-minds</id>
+    <published>2026-11-26T12:00:00Z</published>
+    <updated>2026-11-26T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Across 10,000 test sheets on 20 AI models, answer spread varies 27.7× from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499), and fatigue isn't the cause.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Can you stop an AI agreeing with everything without making it argue for no reason?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-sycophancy-vs-false-contrarianism-benchmark" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-sycophancy-vs-false-contrarianism-benchmark</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>256 two-turn tests across 4 AI models. Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Did custom instructions slip in a long chat? One mid-chat dip, one run</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-persona-half-life-context-drift" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-persona-half-life-context-drift</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>192 test replies at four chat depths on 4 AI models. Style rules dipped at turn 8, mostly on DeepSeek (4 tests), and were back at turn 12. One run.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Do bold prompts make AI agents skip safety checks?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-agent-autonomy-over-asking-vs-reasoning-effort" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-agent-autonomy-over-asking-vs-reasoning-effort</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>240 tests across 4 AI models comparing bold prompts vs. 2-rule safety gates. Calibrated rules cut reckless commands from 50.0% to 4.2%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: How many rules can you give an AI before it starts ignoring them?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-instruction-budget-cliff-lost-in-the-middle" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-instruction-budget-cliff-lost-in-the-middle</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>192 tests across 4 AI models (5 to 75 rules). GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Which AI models write the most filler, and how to cut it</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-slop-fingerprint-benchmark-8-models" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-slop-fingerprint-benchmark-8-models</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>240 workplace writing replies across 8 AI models. Classic buzzwords rarely appeared; em-dashes, 'Here is...' intros, and AI cadence gave models away.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Which way of writing instructions works best?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-25-new_study-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot</id>
+    <published>2026-11-25T12:00:00Z</published>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>400 tests across 4 AI models comparing trait adjectives, negative bans, checklists, and examples. Checklists hit 100.0% accuracy in 26.3 words.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Does fictional character roleplay hurt AI accuracy?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-11-24-new_study-ai-roleplay-tax-fictional-character-prompts" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-11-24-new_study-ai-roleplay-tax-fictional-character-prompts</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-11-24T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>300 tests across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro. Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: AI personality rankings across 25 models</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-ai-personality-rankings" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-ai-personality-rankings</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: Does personality tuning change AI answers?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-does-personality-tuning-change-ai-answers" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-does-personality-tuning-change-ai-answers</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What personality type do Meta Muse and Llama test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-muse" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-muse</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-chatgpt" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-chatgpt</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What personality type does Claude test as?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-claude" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-claude</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-gemini" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-is-gemini</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</summary>
+  </entry>
+  <entry>
+    <title>New study: Published: What personality types do open-weight AI models test as across 12 families?</title>
+    <link href="https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-are-open-source-models" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-09-25-new_study-what-personality-type-are-open-source-models</id>
+    <published>2026-09-25T12:00:00Z</published>
+    <updated>2026-09-25T12:00:00Z</updated>
+    <category term="new_study" label="New study"/>
+    <summary>Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</summary>
+  </entry>
+</feed>

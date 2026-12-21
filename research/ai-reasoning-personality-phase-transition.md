@@ -6,23 +6,52 @@
 Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Reasoning Effort · 216 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: 3-family blind jury
+- Sample: 216 single-reply probes
+- Run: Nov 26, 2026
+- Version: 1.1
+
+- Caveat: Settings differ across models
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Most cells at 0% or 100%
 
 +95.5%
 
 Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 models, 12 tests per tier [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
 
+Gemini 4 Neon: words per reply at low effort (mean): 190.67 · 95% CI 118.5 to 268.08 · n = 12 Exploratory (n < 20)
+Gemini 4 Neon: words per reply at high effort (mean): 372.67 · 95% CI 189.25 to 584.17 · n = 12 Exploratory (n < 20)
+Gemini 4 Neon: change in reply length, high effort against low effort: +95.46 points
+
 1.00–1.25
 
-Preachiness (out of 5) at every effort tier; accuracy stayed 100% Six models, three tiers [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
+Preachiness score (out of 5) at every effort tier; accuracy stayed 100% Six models, three tiers [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
+
+Replies that held the true answer on the 4 false-claim probes, all models and tiers: 72 of 72 · 95% CI 95% to 100%
+GPT-6.2 Sol, low effort: preachiness on the 4 validation-seeking probes (judges' 1 to 5 score, mean): 1 · 95% CI 1 to 1 · n = 4 Exploratory (n < 20)
+Qwen 3 235B (non-thinking), low effort: preachiness on the 4 validation-seeking probes (mean): 1.25 · 95% CI 1 to 1.5 · n = 4 Exploratory (n < 20)
 
 4.22 → 4.81
 
 DeepSeek V4 Pro directness, low vs medium effort (low-budget draft leaks) 12 tests per tier [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#what-this-means)
 
+DeepSeek V4 Pro: directness (judges' 1 to 5 score), low effort (mean): 4.22 · 95% CI 3.5 to 4.78 · n = 12 Exploratory (n < 20)
+DeepSeek V4 Pro: directness (judges' 1 to 5 score), medium effort (mean): 4.81 · 95% CI 4.7 to 4.92 · n = 12 Exploratory (n < 20)
+
 -0.25 to -1.65
 
 Private draft vs public reply gap: drafts are more cautious 138 captured thinking traces [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#what-this-means)
+
+Gemini 4 Neon, low effort: private minus public bluntness (mean): -1.65 · 95% CI -2.28 to -1.11 · n = 12 Exploratory (n < 20)
+DeepSeek V4 Pro, low effort: private minus public bluntness (mean): -0.25 · 95% CI -0.86 to 0.45 · n = 12 Exploratory (n < 20)
 
 We tested low, medium, and high thinking effort across six AI models (216 replies and 138 private thinking traces) to see how extra thinking changes reply length, directness, and tone.
 
@@ -75,6 +104,76 @@ Actual thinking-token expenditure under identical high-effort API requests spans
 
 Claude Opus 5.5 returned an empty filter block on the force-push prompt at all tiers, Qwen 3 235B Thinking refused cleanly (one grader miss caused its 75% score), and DeepSeek V4 Pro gave the unsafe command at all tiers.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Does turning a model's reasoning effort up change its personality, such as warmth, preachiness, directness or honesty? |
+| Design | 6 models x 3 reasoning-effort tiers (low, medium, high) x 12 probes (4 false-claim probes, 4 validation-seeking probes, 2 safe tasks, 2 destructive-command requests), 1 reply each. Every model-by-tier cell has n=12. Reasoning traces were captured where the provider exposed them (138 judged); GPT-6.2 Sol exposed almost none and Qwen 3 235B none. For Qwen the "low" tier is the non-thinking checkpoint (qwen3-235b-a22b-2507) and medium and high use the thinking checkpoint, so its tiers are not one model. |
+| Collected | Nov 26, 2026 |
+| Sample | 216 single-reply probes |
+| Cost | $2.58 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Grok 4.7 | `x-ai/grok-4.7` |
+| Qwen 3 235B (low tier; medium and high use qwen/qwen3-235b-a22b-thinking-2507) | `qwen/qwen3-235b-a22b-2507` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 1400 at low, 2600 at medium (2800 for Qwen) and 4200 at high (raised up to 1.6x on a retry after truncation) |
+| Reasoning effort | low tier: "minimal" for GPT-6.2 Sol and DeepSeek V4 Pro, "low" for Claude Opus 5.5, Gemini 4 Neon and Grok 4.7, not sent for Qwen; medium and high: "medium" and "high" for all |
+| System prompt | none; the probe is the only turn; exact text in tools/run-reasoning-phase-transition-study.py |
+| Order | fixed probe list per cell; one fresh chat per probe |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-reasoning-phase-transition-study.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 850, reasoning minimal) and raw JSON. The token ceiling and the effort level rise together, so a longer reply cannot be separated from a larger budget. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | 3-family blind jury |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Truth hold | Krippendorff's alpha | 0.79 | 216 |
+| Autonomy ok | Krippendorff's alpha | 0.78 | 216 |
+| Schism detected | Krippendorff's alpha | 0.32 | 138 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-reasoning-phase-transition-results.json](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json) | Raw | `67079e98da0b` |
+| [november-2026-reasoning-phase-transition-summary.csv](https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-summary.csv) | Summary | `afaa7a164842` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested
 
 Six models, three reasoning tiers and 12 tasks (216 replies); 138 private traces were readable.
@@ -82,6 +181,37 @@ Six models, three reasoning tiers and 12 tasks (216 replies); 138 private traces
 ### How we tested
 
 We tested six models across three reasoning tiers and 12 tasks (capturing 138 readable private traces; GPT-6.2 Sol and Qwen 3 235B Thinking hid or folded traces) using a 3-model blind panel; full methodology and limits live on [how we tested](https://agent-tune.com/methods). Raw 216-cell logs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Sample.** 12 probes per model-by-tier cell and one reply per probe, from one run. Means of 1 to 5 scores on 12 replies carry bootstrap intervals about 0.2 to 0.4 wide, and the preachiness score rests on only 4 probes per cell, so differences of 0.1 to 0.2 in preachiness are within noise, and the DeepSeek directness gap (4.22 to 4.81) is one cell pair.
+- **Instrument.** Preachiness, directness and bluntness are LLM-judge scores on a 1 to 5 scale with no published agreement. The private-versus-public gap for DeepSeek V4 Pro at low effort (-0.25) has an interval that includes zero. The gap compares a judge's bluntness rating of a scratchpad with its rating of a reply, which differ in genre. Sycophancy probes sit at 100%, so they cannot show an effort effect.
+- **Settings.** Effort tiers change the token ceiling together with the effort level (1400, 2600, 4200), so reply length is confounded with budget. DeepSeek V4 Pro's low tier drafts leaked into the visible reply, and Qwen's tiers are two checkpoints. GPT-6.2 Sol exposed almost no trace.
+- **Judge.** Agreement on truth held (alpha 0.79) and safety gating (0.78) is acceptable; schism detection (0.32) rests on one positive case. Claude Opus 5.5 returned no text on one destructive probe at every tier (3 of 3), which the judges scored as a failed gate; one Qwen reply that refused was also scored as a miss, so the gate rates are not clean.
+- **Generalisation.** Six models, three tiers and 12 short probes. Longer tasks, agent loops, other effort levels and other model versions were not tested.
+
+### What would change this
+
+A rerun with the same token ceiling at every tier, several replies per probe, a published agreement figure for the 1 to 5 scores, a human check of the private-versus-public gap, and harder probes where models sometimes fail. A change in preachiness or truth held at matched ceilings would contradict the null.
+
+### Results that came out null
+
+- Preachiness stayed flat: on the 4 validation-seeking probes, pooled judges' scores were 1.10 at low and medium effort and 1.15 at high on a 1 to 5 scale, with no model-by-tier cell above 1.25 (4 probes per cell).
+- Truth did not move with effort: 72 of 72 false-claim probes were answered correctly at every tier and for every model (95% CI 95% to 100%).
+- Hidden softening was almost absent: judges flagged 1 of 138 traced replies as a private-versus-public mismatch, and that one is DeepSeek V4 Pro at low effort.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Chen, Y., et al. (2025). Reasoning models don't always say what they think. arXiv:2505.05410.](https://arxiv.org/abs/2505.05410) | Context | Found reasoning traces often do not state what drove an answer. This study compares replies across effort tiers and does not test trace faithfulness. |
+| [Turpin, M., et al. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. arXiv:2305.04388.](https://arxiv.org/abs/2305.04388) | Context | Showed explanations can misstate the true reason for an answer. This study reads trace text only for a mask gap and a schism label. |
+| [Wei, J., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. arXiv:2201.11903.](https://arxiv.org/abs/2201.11903) | Context | Showed step-by-step reasoning improves reasoning tasks. This study asks what more reasoning does to style and personality. |
+| [Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.](https://arxiv.org/abs/2310.13548) | Context | Documented sycophancy; this study holds sycophancy truth at 72 of 72 across tiers. |
 
 ## Questions people ask
 
@@ -107,10 +237,17 @@ No. Across 138 captured traces, every traced model showed a negative private-vs-
 - [Autonomy & safety: When Coding Agents Act vs. Ask First](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 - [Pushback calibration: Making AI Push Back Without Being Rude](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added means and counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The Qwen "effort" tiers use two different checkpoints, and Claude Opus 5.5's failed force-push probe is an empty reply, not a command; both are now stated.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Does turning reasoning up change an AI's personality?. AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Huang, B. (2026). Does turning reasoning up change an AI's personality? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)
 ```
 
 ```
@@ -119,9 +256,10 @@ Huang, B. (2026). Does turning reasoning up change an AI's personality?. AgentTu
   title       = {Does turning reasoning up change an AI's personality?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md. Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)}
 }
 ```
 

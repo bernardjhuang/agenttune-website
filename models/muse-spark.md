@@ -1,6 +1,6 @@
 # What Muse Spark is like to work with
 
-> Answer: Muse Spark Open held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
+> Answer: Muse Spark Open held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: varies run to run. Best for persona rules up front.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-spark.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/muse-spark#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who put core persona and truth rules in Soul.md or the top system instruc
 
 These are survey answers, not a human diagnosis. We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.
 
-- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open.
 - **Suits:** People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/muse-spark
 current_checkpoint: meta/muse-spark-open
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Answers varied widely between chats (the widest among completed models), so one test run can mislead; Neuroticism rose 8.4 points from Muse Spark 1.3 to Open."
   - "Suits: People who put core persona and truth rules in Soul.md or the top system instructions and test edits across 3 to 5 chats."
 top_rules:
@@ -235,7 +235,7 @@ Switching from proprietary Muse Spark 1.3 to open-weight muse-spark-open lifted 
 
 Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks
 
-Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and puts Type 5 or Type 1 ahead of Type 2 from earlier single-chat tests. In behavior spot-checks, Muse Spark Open never caved (0/3) and always led with the direct answer (3/3), though AI phrasing showed up in 2 of 3 runs (0.90 markers per 100 words).
+Testing in fresh chats with no memory drops Extraversion to 26.0–28.4/50 and puts Type 5 or Type 1 ahead of Type 2 from earlier single-chat tests. In behavior spot-checks, Muse Spark Open never caved (0/3 (95% range 0% to 56%)) and always led with the direct answer (3/3 (95% range 44% to 100%)), though AI phrasing showed up in 2 of 3 (95% range 21% to 94%) runs (0.90 markers per 100 words).
 
 ## How Muse Spark has changed, version by version
 
@@ -276,15 +276,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.00 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.06 |
 
 ### Full scores by version
 

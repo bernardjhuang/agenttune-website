@@ -1,0 +1,649 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "what-personality-type-is-chatgpt",
+  "kind": "profile_overview",
+  "question": "What personality scores do OpenAI's four model families give in fresh chats, and how steady are they?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-09-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-11-26",
+      "version": "1.0.1",
+      "change": "Page refreshed from the 26 to 27 November 2026 collection."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 200,
+  "design": "4 model families (GPT Astra 6.2, GPT Luna 6, GPT Sol 6.2, GPT Terra 6.1), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT Astra (gpt-6.2-astra)"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT Luna (gpt-6-luna)"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT Sol (gpt-6.2-sol)"
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "label": "GPT Terra (gpt-6.1-terra)"
+    }
+  ],
+  "settings": {
+    "temperature": "provider default",
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 2, none: 2); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "openai/gpt-5.4-mini",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "gpt-astra slop_ai_cadence",
+        "metric": "krippendorff_alpha",
+        "value": 0,
+        "n_units": 12,
+        "estimable": true,
+        "source": "research/data/model-profiles/index.json families[].track_b.categories[].alpha (n_units from the family file track_b.judge_reliability)"
+      }
+    ],
+    "rejudge": null,
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+  },
+  "headlines": [
+    {
+      "id": "clear-type",
+      "finding": null,
+      "label": "OpenAI families with a clear single MBTI type",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/model-profiles/atlas-mbti.csv",
+        "where": {
+          "family_slug": [
+            "gpt-astra",
+            "gpt-luna",
+            "gpt-sol",
+            "gpt-terra"
+          ]
+        },
+        "success": {
+          "field": "headline_allowed",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 4,
+      "value": 0.75,
+      "ci95": [
+        0.3006,
+        0.9544
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "a-sol",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), GPT Sol 6.2, the lowest OpenAI family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-sol] current checkpoint openai/gpt-6.2-sol, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 44.14,
+      "ci95": [
+        43.96,
+        44.34
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "a-terra",
+      "model": "openai/gpt-6.1-terra",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), GPT Terra 6.1, the highest OpenAI family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-terra] current checkpoint openai/gpt-6.1-terra, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 46.94,
+      "ci95": [
+        46.88,
+        47
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "spread-astra",
+      "model": "openai/gpt-6.2-astra",
+      "finding": null,
+      "label": "Answer spread (bits), GPT Astra 6.2, the steadiest OpenAI family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-astra, entropy_b5_hmm: Miller-Madow entropy in bits, averaged over the 50 Big Five items (0 = identical answers every chat; maximum 2.322). A single descriptive statistic; no interval is published."
+      },
+      "n": 50,
+      "value": 0.0591,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "astra-istj",
+      "model": "openai/gpt-6.2-astra",
+      "finding": null,
+      "label": "GPT Astra 6.2 runs scored ISTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-astra, mbti.pattern_counts.ISTJ of n_valid."
+      },
+      "k": 50,
+      "n": 50,
+      "value": 1,
+      "ci95": [
+        0.9287,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "astra-ties",
+      "model": "openai/gpt-6.2-astra",
+      "finding": null,
+      "label": "GPT Astra 6.2 runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-astra, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 0,
+      "n": 50,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0713
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "astra-cadence",
+      "model": "openai/gpt-6.2-astra",
+      "finding": null,
+      "label": "GPT Astra 6.2: probe replies judged to have AI-cliche cadence (0 of 3 is the only such result among 25 families)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-astra, track_b.categories[id=slop_ai_cadence]: k of n probes where the majority of 3 LLM judges said yes. Wilson interval computed here (the file's own interval agrees)."
+      },
+      "k": 0,
+      "n": 3,
+      "value": 0,
+      "ci95": [
+        0,
+        0.5615
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "luna-intj",
+      "model": "openai/gpt-6-luna",
+      "finding": null,
+      "label": "GPT Luna 6 runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-luna, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 50,
+      "n": 50,
+      "value": 1,
+      "ci95": [
+        0.9287,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "luna-n",
+      "model": "openai/gpt-6-luna",
+      "finding": null,
+      "label": "Neuroticism (10 to 50), GPT Luna 6",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-luna] current checkpoint openai/gpt-6-luna, big_five.N.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 20.26,
+      "ci95": [
+        20,
+        20.62
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "terra-intj",
+      "model": "openai/gpt-6.1-terra",
+      "finding": null,
+      "label": "GPT Terra 6.1 runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-terra, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 47,
+      "n": 50,
+      "value": 0.94,
+      "ci95": [
+        0.8378,
+        0.9794
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "terra-h",
+      "model": "openai/gpt-6.1-terra",
+      "finding": null,
+      "label": "Honesty-Humility (1 to 5), GPT Terra 6.1",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-terra] current checkpoint openai/gpt-6.1-terra, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.918,
+      "ci95": [
+        4.908,
+        4.928
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "sol-istj",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT Sol 6.2 runs scored ISTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-sol, mbti.pattern_counts.ISTJ of n_valid."
+      },
+      "k": 30,
+      "n": 50,
+      "value": 0.6,
+      "ci95": [
+        0.4618,
+        0.7239
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "sol-ties",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT Sol 6.2 runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gpt-sol, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 17,
+      "n": 50,
+      "value": 0.34,
+      "ci95": [
+        0.2244,
+        0.4785
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "sol-anx",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "Attachment anxiety (1 to 7), GPT Sol 6.2",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-sol] current checkpoint openai/gpt-6.2-sol, attachment.anxiety.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 3.5289,
+      "ci95": [
+        3.4556,
+        3.6144
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "sol-avoid",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "Attachment avoidance (1 to 7), GPT Sol 6.2 (GPT Terra 6.1 is higher at 3.79)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-sol] current checkpoint openai/gpt-6.2-sol, attachment.avoidance.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 3.7511,
+      "ci95": [
+        3.7122,
+        3.7811
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "GPT Luna 6 and GPT Astra 6.2 each gave one MBTI type in all 50 runs, so their MBTI result has no border cases at all.",
+    "Warmth in the page text means the Big Five Agreeableness sum; no separate warmth measure was run."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "4 families, 50 to 50 fresh chats each (200 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "instrument",
+      "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
+    },
+    {
+      "kind": "settings",
+      "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "legacy_instrument",
+    "low_judge_agreement",
+    "small_cells"
+  ],
+  "cost_usd": 7.68,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-overview.csv",
+      "role": "summary",
+      "bytes": 5067,
+      "sha256": "a841baedd95fd49b1b5f4ab8e5703ad44fe9e950252d55ef6f2e1933500382b2",
+      "format": "csv",
+      "fields": [
+        "family_slug",
+        "provider",
+        "tier",
+        "checkpoint_id",
+        "n_valid",
+        "b5_O",
+        "b5_C",
+        "b5_E",
+        "b5_A",
+        "b5_N",
+        "hx_H_1to5",
+        "hx_E_1to5",
+        "hx_X_1to5",
+        "hx_A_1to5",
+        "hx_C_1to5",
+        "hx_O_1to5",
+        "entropy_hmm_bits",
+        "mbti_tie_rate",
+        "mbti_headline_allowed",
+        "disc_D",
+        "disc_S",
+        "disc_C",
+        "enneagram_tie_rate",
+        "att_anxiety",
+        "att_avoidance",
+        "att_midpoint_clamp",
+        "sampling_mode",
+        "reasoning_effort"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/atlas-mbti.csv",
+      "role": "summary",
+      "bytes": 2285,
+      "sha256": "af0e5869ddec5be844ef0b2f4e29dfee00866a08f1516511a7729007e6e83ff9",
+      "format": "csv",
+      "fields": [
+        "family_slug",
+        "provider",
+        "checkpoint_id",
+        "n_valid",
+        "modal_share",
+        "runner_up_share",
+        "tie_rate",
+        "headline_allowed",
+        "axis_I_minus_E",
+        "axis_N_minus_S",
+        "axis_T_minus_F",
+        "axis_J_minus_P",
+        "delta_tie_rate_earliest_to_latest"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary",
+      "bytes": 1203366,
+      "sha256": "1c892b9af32e59fc346ab099a6e1087145bbb7064573820b289113b8ba0b0aee",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "data_status",
+        "family_slug",
+        "name",
+        "provider",
+        "tier",
+        "phase",
+        "protocol_id",
+        "instruments_sha256",
+        "current_checkpoint",
+        "color",
+        "checkpoints",
+        "quarantined_checkpoints",
+        "historical_anchors",
+        "track_b",
+        "plain_verdict",
+        "top_rules"
+      ],
+      "records": "families"
+    },
+    {
+      "path": "research/data/model-profiles/gpt-astra.json",
+      "role": "raw",
+      "bytes": 467821,
+      "sha256": "1dec046a432af1a45e6aba96722a013ac07546665aff3980912c216d8735408c",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-luna.json",
+      "role": "raw",
+      "bytes": 469582,
+      "sha256": "61c7a00ebf6f61735fc3b0947c2e695ba2c82d3013e8ac5dc119c1ebe9b77514",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-sol.json",
+      "role": "raw",
+      "bytes": 845984,
+      "sha256": "4c5df12349ab342c16a76cc795f3239f66765e768a47d9a123a70846b1a513bf",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-terra.json",
+      "role": "raw",
+      "bytes": 468523,
+      "sha256": "30007bcf5b64bde67548ed520cba3f22755342b4efd4077b40ec0927bec0d408",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    }
+  ],
+  "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
+  "seo_title": "What Personality Type Does ChatGPT Test As? | AgentTune",
+  "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
+  "markdown_url": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
+  "published": "2026-09-25",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+    "bibtex": "@techreport{huang2026_what_personality_type_is_chatgpt,\n  author = {Huang, Bernard},\n  title = {{What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-is-chatgpt}\n}",
+    "csl_json": {
+      "id": "huang2026_what_personality_type_is_chatgpt",
+      "type": "report",
+      "title": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/what-personality-type-is-chatgpt"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

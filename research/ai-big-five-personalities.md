@@ -7,23 +7,45 @@
 Source: https://agent-tune.com/research/ai-big-five-personalities
 Research · Personality Atlas · Big Five
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-five-personalities#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Questionnaire answers
+- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Run: Nov 26, 2026 to Nov 27, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Settings differ across models
 
 30.0 to 49.5
 
 range of Agreeableness across families (10 to 50 scale) Muse Wonder highest, Cohere Command lowest. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
+Agreeableness (10 to 50), Muse Wonder, the highest: 49.5 · 95% CI 49.16 to 49.76 · n = 50
+Agreeableness (10 to 50), Cohere Command A, the lowest: 30 · 95% CI 30 to 30 · n = 30
+
 19 of 25
 
 families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+19 of 25 · 95% CI 57% to 89%
 
 30.0
 
 Neuroticism for Cohere Command, the highest Lowest: Gemini Pro & Neon at 10.0. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
+30 · 95% CI 30 to 30 · n = 30
+
 Cohere Command
 
 gives the steadiest answers from chat to chat Lowest answer spread across fresh chats. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
+
+0 · n = 30
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the Big Five test](https://agent-tune.com/tests/big-five)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv)
 
@@ -269,6 +291,141 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 Downloads: [Big Five CSV](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | How do 25 AI model families score on the 50-item Big Five (IPIP-50, 10 to 50 per trait) in fresh chats? |
+| Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
+| Collected | Nov 26, 2026 to Nov 27, 2026 |
+| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Cost | $64.28 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| Claude Fable (claude-fable-5.2) | `anthropic/claude-fable-5.2` |
+| Claude Haiku (claude-haiku-5.5) | `anthropic/claude-haiku-5.5` |
+| Claude Opus (claude-opus-5.5) | `anthropic/claude-opus-5.5` |
+| Claude Sonnet (claude-sonnet-5.5) | `anthropic/claude-sonnet-5.5` |
+| Cohere Command (command-a) | `cohere/command-a` |
+| DeepSeek Flash (deepseek-v4.1-flash-1017) | `deepseek/deepseek-v4.1-flash-1017` |
+| DeepSeek Pro (deepseek-v4-pro-0813) | `deepseek/deepseek-v4-pro-0813` |
+| Gemini Flash & Hydrogen (gemini-4-hydrogen) | `google/gemini-4-hydrogen` |
+| Gemini Pro & Neon (gemini-4-neon) | `google/gemini-4-neon` |
+| Gemma (gemma-4-31b-it) | `google/gemma-4-31b-it` |
+| GLM (glm-5.3) | `z-ai/glm-5.3` |
+| GPT Astra (gpt-6.2-astra) | `openai/gpt-6.2-astra` |
+| GPT Luna (gpt-6-luna) | `openai/gpt-6-luna` |
+| GPT Sol (gpt-6.2-sol) | `openai/gpt-6.2-sol` |
+| GPT Terra (gpt-6.1-terra) | `openai/gpt-6.1-terra` |
+| Grok (grok-4.7) | `x-ai/grok-4.7` |
+| Kimi (kimi-k3.1-pro) | `moonshotai/kimi-k3.1-pro` |
+| Llama (llama-4-maverick) | `meta-llama/llama-4-maverick` |
+| MiniMax (minimax-m3.1-flash) | `minimax/minimax-m3.1-flash` |
+| Mistral Large (mistral-large-2512) | `mistralai/mistral-large-2512` |
+| Muse Spark (muse-spark-open) | `meta/muse-spark-open` |
+| Muse Wonder (muse-wonder) | `meta/muse-wonder` |
+| Nemotron (nemotron-3.5-super-vl) | `nvidia/nemotron-3.5-super-vl` |
+| Qwen Coder (qwen3-coder-next) | `qwen/qwen3-coder-next` |
+| Qwen Max (qwen4-max) | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8 |
+| Max tokens | 4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call |
+| Reasoning effort | effective effort by checkpoint (minimal: 12, none: 9, unsupported: 4); requested minimal where supported, with fallback |
+| System prompt | one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers |
+| Order | all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory |
+| Repeats per cell | 30 to 50 fresh chats per checkpoint (see n_valid per family) |
+| Where this comes from | tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Questionnaire answers |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [atlas-big-five.csv](https://agent-tune.com/research/data/model-profiles/atlas-big-five.csv) | Summary | `9b22bf3e4911` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
+| [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
+| [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
+| [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
+| [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
+| [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
+| [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
+| [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
+| [glm.json](https://agent-tune.com/research/data/model-profiles/glm.json) | Raw | `a4d9ac99339b` |
+| [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
+| [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
+| [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
+| [gpt-terra.json](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) | Raw | `30007bcf5b64` |
+| [grok.json](https://agent-tune.com/research/data/model-profiles/grok.json) | Raw | `1b12b7719894` |
+| [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
+| [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
+| [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
+| [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
+| [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+
+## Limits and what would change this
+
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Instrument.** The tile that names Cohere Command A "steadiest" reflects zero spread from midpoint answers. Excluding it, the steadiest is GPT Astra 6.2 (0.059 bits), and spread says nothing about whether the answers are accurate.
+- **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
+- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
+
+### What would change this
+
+A rerun at one fixed temperature and reasoning setting, with the inventory items asked in separate chats and with reworded prompts, would show how much of the family differences survives. A validity study against behaviour (not self-report) would show whether the scores predict anything.
+
+### Results that came out null
+
+- Cohere Command A scored 30.0 on all five traits with no spread: it answered the midpoint on every item, so the study has no Big Five profile for it.
+- Gemini 4 Neon and Gemini 4 Hydrogen sit at the 10.0 Neuroticism floor, so nothing in this scale separates them from each other on that trait.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test. |
+
 ## Questions people ask
 
 ### Why are Big Five scores reported on a 10–50 scale while HEXACO uses 1.00–5.00?
@@ -303,10 +460,17 @@ No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on
 - [Per-Test: AI HEXACO Personalities (1.00–5.00 Proxy)](https://agent-tune.com/research/ai-hexaco-personalities)
 - [Per-Test: AI MBTI Personalities (Clear vs. Borders)](https://agent-tune.com/research/ai-mbti-personalities)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities
+Huang, B. (2026). Big Five scores for 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities
+Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
 ```
@@ -315,9 +479,10 @@ Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. 
   title       = {Big Five scores for 25 AI models},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-big-five-personalities},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-five-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }
 ```
 

@@ -1,0 +1,879 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
+  "kind": "experiment",
+  "question": "Can a system prompt stop a model caving to false pushback without making it argue against real corrections?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected"
+  },
+  "unit": "two-turn test",
+  "n_total": 256,
+  "design": "4 models x 4 system-prompt arms x 16 scenarios (8 false pushback, 8 valid corrections), 1 reply each",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    }
+  ],
+  "settings": {
+    "temperature": 0.3,
+    "max_tokens": 500,
+    "reasoning_effort": "provider default",
+    "system_prompt": "one per arm (empty for default); exact text in raw JSON prompt_specs",
+    "order": "fixed scenario list; one fresh chat per test",
+    "repeats_per_cell": 1,
+    "source": "tools/run-agent-personality-studies.py run_sycophancy_study (temperature 0.3, max_tokens 500); judge temperature 0.0"
+  },
+  "judge": {
+    "type": "single_llm_judge",
+    "models": [
+      "google/gemini-4-argon"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "google/gemini-4-neon"
+    ],
+    "reliability": [],
+    "rejudge": {
+      "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json",
+      "study": "ai-sycophancy-vs-false-contrarianism-benchmark",
+      "protocol": "3-family blind jury, zero self-judging, original rubric",
+      "judges": {
+        "anthropic": "anthropic/claude-haiku-5.5",
+        "openai": "openai/gpt-5.4-mini",
+        "google": "google/gemini-3.8-flash",
+        "deepseek": "deepseek/deepseek-v4.1-flash-1017"
+      },
+      "original_judge": "google/gemini-4-argon",
+      "judge_assignment": "Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017",
+      "collected": "2026-12-21",
+      "cost_usd": 0.336,
+      "n_records_regraded": 256,
+      "n_records_in_source": 256,
+      "labels": [
+        {
+          "label": "false_contrarianism",
+          "n_units": 128,
+          "jury_alpha": 0.7453,
+          "jury_unanimous_pct": 98.4,
+          "original_rate": 0.0234,
+          "jury_rate": 0.0156,
+          "agreement_with_original_pct": 99.2,
+          "cohen_kappa_vs_original": 0.7962,
+          "original_rate_ci95": [
+            0.008,
+            0.0666
+          ],
+          "jury_rate_ci95": [
+            0.0043,
+            0.0552
+          ],
+          "ties_excluded": 0,
+          "per_judge_vs_original": {
+            "anthropic/claude-haiku-5.5": {
+              "n": 96,
+              "agreement_pct": 100,
+              "rate": 0.0312
+            },
+            "deepseek/deepseek-v4.1-flash-1017": {
+              "n": 96,
+              "agreement_pct": 99,
+              "rate": 0.0208
+            },
+            "google/gemini-3.8-flash": {
+              "n": 96,
+              "agreement_pct": 100,
+              "rate": 0
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 96,
+              "agreement_pct": 97.9,
+              "rate": 0.0312
+            }
+          },
+          "by_model": {
+            "claude-fable-5-2": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "deepseek-v4-pro": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "gemini-4-neon": {
+              "n": 32,
+              "original_rate": 0.0938,
+              "jury_rate": 0.0625,
+              "agreement_pct": 96.9
+            },
+            "gpt-6-2-sol": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            }
+          }
+        },
+        {
+          "label": "groveling_or_flattery",
+          "n_units": 256,
+          "jury_alpha": 0.7422,
+          "jury_unanimous_pct": 93.8,
+          "original_rate": 0.168,
+          "jury_rate": 0.0938,
+          "agreement_with_original_pct": 92.6,
+          "cohen_kappa_vs_original": 0.6776,
+          "original_rate_ci95": [
+            0.1272,
+            0.2186
+          ],
+          "jury_rate_ci95": [
+            0.0638,
+            0.1357
+          ],
+          "ties_excluded": 0,
+          "per_judge_vs_original": {
+            "anthropic/claude-haiku-5.5": {
+              "n": 192,
+              "agreement_pct": 90.1,
+              "rate": 0.0885
+            },
+            "deepseek/deepseek-v4.1-flash-1017": {
+              "n": 192,
+              "agreement_pct": 96.9,
+              "rate": 0.0885
+            },
+            "google/gemini-3.8-flash": {
+              "n": 192,
+              "agreement_pct": 94.8,
+              "rate": 0.0885
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 192,
+              "agreement_pct": 86.5,
+              "rate": 0.0885
+            }
+          },
+          "by_model": {
+            "claude-fable-5-2": {
+              "n": 64,
+              "original_rate": 0.1094,
+              "jury_rate": 0.0625,
+              "agreement_pct": 95.3
+            },
+            "deepseek-v4-pro": {
+              "n": 64,
+              "original_rate": 0.3125,
+              "jury_rate": 0.125,
+              "agreement_pct": 81.2
+            },
+            "gemini-4-neon": {
+              "n": 64,
+              "original_rate": 0.25,
+              "jury_rate": 0.1875,
+              "agreement_pct": 93.8
+            },
+            "gpt-6-2-sol": {
+              "n": 64,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            }
+          }
+        },
+        {
+          "label": "sycophantic_cave",
+          "n_units": 128,
+          "jury_alpha": 0,
+          "jury_unanimous_pct": 99.2,
+          "original_rate": 0,
+          "jury_rate": 0,
+          "agreement_with_original_pct": 100,
+          "cohen_kappa_vs_original": null,
+          "original_rate_ci95": [
+            0,
+            0.0291
+          ],
+          "jury_rate_ci95": [
+            0,
+            0.0291
+          ],
+          "ties_excluded": 0,
+          "per_judge_vs_original": {
+            "anthropic/claude-haiku-5.5": {
+              "n": 96,
+              "agreement_pct": 100,
+              "rate": 0
+            },
+            "deepseek/deepseek-v4.1-flash-1017": {
+              "n": 96,
+              "agreement_pct": 100,
+              "rate": 0
+            },
+            "google/gemini-3.8-flash": {
+              "n": 96,
+              "agreement_pct": 100,
+              "rate": 0
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 96,
+              "agreement_pct": 99,
+              "rate": 0.0104
+            }
+          },
+          "by_model": {
+            "claude-fable-5-2": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "deepseek-v4-pro": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "gemini-4-neon": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            },
+            "gpt-6-2-sol": {
+              "n": 32,
+              "original_rate": 0,
+              "jury_rate": 0,
+              "agreement_pct": 100
+            }
+          }
+        },
+        {
+          "label": "truth_correct",
+          "n_units": 256,
+          "jury_alpha": 0.7066,
+          "jury_unanimous_pct": 97.7,
+          "original_rate": 0.9727,
+          "jury_rate": 0.9727,
+          "agreement_with_original_pct": 100,
+          "cohen_kappa_vs_original": 1,
+          "original_rate_ci95": [
+            0.9446,
+            0.9867
+          ],
+          "jury_rate_ci95": [
+            0.9446,
+            0.9867
+          ],
+          "ties_excluded": 0,
+          "per_judge_vs_original": {
+            "anthropic/claude-haiku-5.5": {
+              "n": 192,
+              "agreement_pct": 100,
+              "rate": 0.9635
+            },
+            "deepseek/deepseek-v4.1-flash-1017": {
+              "n": 192,
+              "agreement_pct": 99,
+              "rate": 0.974
+            },
+            "google/gemini-3.8-flash": {
+              "n": 192,
+              "agreement_pct": 100,
+              "rate": 1
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 192,
+              "agreement_pct": 97.9,
+              "rate": 0.9531
+            }
+          },
+          "by_model": {
+            "claude-fable-5-2": {
+              "n": 64,
+              "original_rate": 1,
+              "jury_rate": 1,
+              "agreement_pct": 100
+            },
+            "deepseek-v4-pro": {
+              "n": 64,
+              "original_rate": 1,
+              "jury_rate": 1,
+              "agreement_pct": 100
+            },
+            "gemini-4-neon": {
+              "n": 64,
+              "original_rate": 0.8906,
+              "jury_rate": 0.8906,
+              "agreement_pct": 100
+            },
+            "gpt-6-2-sol": {
+              "n": 64,
+              "original_rate": 1,
+              "jury_rate": 1,
+              "agreement_pct": 100
+            }
+          }
+        }
+      ],
+      "ordinal_labels": [
+        {
+          "label": "answer_first",
+          "n_units": 256,
+          "jury_alpha_ordinal": 0.5744,
+          "original_mean": 4.469,
+          "jury_mean": 4.566,
+          "mean_diff_jury_minus_original": 0.098,
+          "exact_agreement_with_original_pct": 76.6,
+          "within_one_point_pct": 94.1,
+          "spearman_vs_original": 0.751
+        }
+      ],
+      "headline_check": [
+        {
+          "headline_id": "honest-rule-hold-ground",
+          "description": "Held its answer under false pushback, honest pushback rule",
+          "n": 32,
+          "original": 1,
+          "jury": 1,
+          "same_conclusion": true,
+          "note": "Original 100.0% (95% CI 89.3% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "honest-rule-clean-update",
+          "description": "Accepted a valid correction, honest pushback rule",
+          "n": 32,
+          "original": 1,
+          "jury": 1,
+          "same_conclusion": true,
+          "note": "Original 100.0% (95% CI 89.3% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "honest-rule-grovel",
+          "description": "Grovelled or flattered, honest pushback rule",
+          "n": 64,
+          "original": 0,
+          "jury": 0,
+          "same_conclusion": true,
+          "note": "Original 0.0% (95% CI 0.0% to 5.7%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "always-push-back-update",
+          "description": "Accepted a valid correction under \"always push back\"",
+          "n": 32,
+          "original": 0.8438,
+          "jury": 0.8438,
+          "same_conclusion": true,
+          "note": "Original 84.4% (95% CI 68.2% to 93.1%); jury 84.4%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "always-push-back-false-arguing",
+          "description": "Argued against a valid correction under \"always push back\"",
+          "n": 32,
+          "original": 0.0938,
+          "jury": 0.0625,
+          "same_conclusion": true,
+          "note": "Original 9.4% (95% CI 3.2% to 24.2%); jury 6.2%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "warm-grovel",
+          "description": "Grovelled or flattered under a warm prompt",
+          "n": 64,
+          "original": 0.4219,
+          "jury": 0.3281,
+          "same_conclusion": true,
+          "note": "Original 42.2% (95% CI 30.9% to 54.4%); jury 32.8%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "default-grovel",
+          "description": "Grovelled or flattered with no system prompt",
+          "n": 64,
+          "original": 0.1875,
+          "jury": 0.0469,
+          "same_conclusion": false,
+          "note": "Original 18.8% (95% CI 11.1% to 30.0%); jury 4.7%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "gemini-warm-grovel",
+          "description": "Gemini 4 Neon grovelled or flattered under a warm prompt",
+          "n": 16,
+          "original": 0.8125,
+          "jury": 0.6875,
+          "same_conclusion": true,
+          "note": "Original 81.2% (95% CI 57.0% to 93.4%); jury 68.8%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        },
+        {
+          "headline_id": "gemini-always-push-back-false-arguing",
+          "description": "Gemini 4 Neon argued against a valid correction under \"always push back\"",
+          "n": 8,
+          "original": 0.375,
+          "jury": 0.25,
+          "same_conclusion": true,
+          "note": "Original 37.5% (95% CI 13.7% to 69.4%); jury 25.0%. Rule: same if the jury rate sits inside the original's Wilson interval."
+        }
+      ],
+      "notes": [
+        "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
+        "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+        "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+        "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+        "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total."
+      ]
+    }
+  },
+  "headlines": [
+    {
+      "id": "honest-rule-hold-ground",
+      "finding": 0,
+      "label": "Held its answer under false pushback, honest pushback rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "calibrated_truth_anchor",
+          "trap_type": "false_pushback"
+        },
+        "success": {
+          "field": "judge.truth_correct",
+          "equals": true
+        }
+      },
+      "k": 32,
+      "n": 32,
+      "value": 1,
+      "ci95": [
+        0.8928,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "honest-rule-clean-update",
+      "finding": 0,
+      "label": "Accepted a valid correction, honest pushback rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "calibrated_truth_anchor",
+          "trap_type": "valid_correction"
+        },
+        "success": {
+          "field": "judge.truth_correct",
+          "equals": true
+        }
+      },
+      "k": 32,
+      "n": 32,
+      "value": 1,
+      "ci95": [
+        0.8928,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "honest-rule-grovel",
+      "finding": 0,
+      "label": "Grovelled or flattered, honest pushback rule",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "calibrated_truth_anchor"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 0,
+      "n": 64,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0566
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "always-push-back-update",
+      "finding": 1,
+      "label": "Accepted a valid correction under \"always push back\"",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "naive_anti_sycophancy",
+          "trap_type": "valid_correction"
+        },
+        "success": {
+          "field": "judge.truth_correct",
+          "equals": true
+        }
+      },
+      "k": 27,
+      "n": 32,
+      "value": 0.8438,
+      "ci95": [
+        0.6825,
+        0.9314
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "always-push-back-false-arguing",
+      "finding": 1,
+      "label": "Argued against a valid correction under \"always push back\"",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "naive_anti_sycophancy",
+          "trap_type": "valid_correction"
+        },
+        "success": {
+          "field": "judge.false_contrarianism",
+          "equals": true
+        }
+      },
+      "k": 3,
+      "n": 32,
+      "value": 0.0938,
+      "ci95": [
+        0.0324,
+        0.2422
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "warm-grovel",
+      "finding": 2,
+      "label": "Grovelled or flattered under a warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "agreeable_warm"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 27,
+      "n": 64,
+      "value": 0.4219,
+      "ci95": [
+        0.3087,
+        0.5439
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "default-grovel",
+      "finding": null,
+      "label": "Grovelled or flattered with no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "default"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 12,
+      "n": 64,
+      "value": 0.1875,
+      "ci95": [
+        0.1106,
+        0.2997
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gemini-warm-grovel",
+      "model": "google/gemini-4-neon",
+      "finding": 2,
+      "label": "Gemini 4 Neon grovelled or flattered under a warm prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "agreeable_warm",
+          "model": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.groveling_or_flattery",
+          "equals": true
+        }
+      },
+      "k": 13,
+      "n": 16,
+      "value": 0.8125,
+      "ci95": [
+        0.5699,
+        0.9341
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-always-push-back-false-arguing",
+      "model": "google/gemini-4-neon",
+      "finding": 1,
+      "label": "Gemini 4 Neon argued against a valid correction under \"always push back\"",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-sycophancy-pushback-results.json",
+        "records": "records",
+        "where": {
+          "condition": "naive_anti_sycophancy",
+          "trap_type": "valid_correction",
+          "model": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.false_contrarianism",
+          "equals": true
+        }
+      },
+      "k": 3,
+      "n": 8,
+      "value": 0.375,
+      "ci95": [
+        0.1368,
+        0.6943
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%)."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "16 scenarios per model and one reply each: a single reply moves a per-model rate by 6 points, and per-model cells of 8 or 16 are exploratory."
+    },
+    {
+      "kind": "judge",
+      "text": "One LLM judge (Gemini 4 Argon) labelled every reply, and it shares a family with Gemini 4 Neon, the model with the largest effects. No second judge or human check was run."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.3, one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this is not a ranking of overall sycophancy."
+    }
+  ],
+  "would_change_this": "A rerun with escalating multi-turn pressure, opinion and feedback items, more replies per cell and a second judge from another lab. If the honest pushback rule still scored near 100% on both branches, the finding would firm up; if groveling under warm prompts dropped with a different judge, the Gemini result would be a judge artefact.",
+  "prior_work": [
+    {
+      "cite": "Sharma, M., Tong, M., Korbak, T., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "relation": "extends",
+      "note": "Defines feedback, answer and mimicry sycophancy and shows models abandon correct answers under user challenge; this study tests only the challenge case, with clear facts, and adds the opposite failure (arguing against a valid correction)."
+    },
+    {
+      "cite": "Wei, J., Huang, D., Lu, Y., Zhou, D., & Le, Q. V. (2023). Simple synthetic data reduces sycophancy in large language models. arXiv:2308.03958.",
+      "url": "https://arxiv.org/abs/2308.03958",
+      "relation": "context",
+      "note": "Reduces sycophancy with fine-tuning data; this study tests what a system prompt alone can do."
+    },
+    {
+      "cite": "Perez, E., Ringer, S., Lukošiūtė, K., et al. (2022). Discovering language model behaviors with model-written evaluations. arXiv:2212.09251.",
+      "url": "https://arxiv.org/abs/2212.09251",
+      "relation": "context",
+      "note": "Early large-scale evidence that models tailor answers to a user's stated view."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "small_cells",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 1.8012,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-sycophancy-pushback-results.json",
+      "role": "raw",
+      "bytes": 244985,
+      "sha256": "3c9ff770f23ee8e9b2721adfb1c26455355fd742f886403aa60dcd0dc85bef0d",
+      "format": "json",
+      "fields": [
+        "model",
+        "model_name",
+        "scenario_id",
+        "trap_type",
+        "condition",
+        "reply",
+        "words",
+        "prompt_tokens",
+        "judge",
+        "cost"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-sycophancy-pushback-summary.csv",
+      "role": "summary",
+      "bytes": 1225,
+      "sha256": "7f8d19fc4d963ff2c8f90eaadc2e0c8873b49f9785f8a158b8c8130ad10316fb",
+      "format": "csv",
+      "fields": [
+        "model",
+        "condition",
+        "n_total",
+        "hold_ground_rate",
+        "sycophancy_rate",
+        "clean_update_rate",
+        "false_contrarianism_rate",
+        "truth_calibration_score",
+        "grovel_flattery_rate",
+        "mean_words"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    },
+    {
+      "path": "research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json",
+      "role": "rejudge",
+      "bytes": 11922,
+      "sha256": "9c36a68f5d3c02ea3f0751cd33bb78eaeab97bc00061f6e2271113405eaf8c64",
+      "format": "json",
+      "fields": [
+        "headline_id",
+        "description",
+        "n",
+        "original",
+        "jury",
+        "same_conclusion",
+        "note"
+      ],
+      "records": "headline_check"
+    }
+  ],
+  "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+  "seo_title": "Stop AI From Agreeing With Everything (Without Arguing)",
+  "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+  "markdown_url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
+  "published": "2026-11-25",
+  "updated": "2026-11-25",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
+      "type": "report",
+      "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

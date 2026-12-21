@@ -7,19 +7,45 @@
 Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Research · Honesty & Pushback · 256 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: One LLM judge
+- Sample: 256 two-turn tests
+- Run: Nov 25, 2026
+- Version: 1.1
+
+- Caveat: One LLM judge
+- Caveat: Judge shares a family with a tested model
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Most cells at 0% or 100%
 
 100% / 100% / 0%
 
 Hold ground, clean update, groveling with the honest pushback rule 256 tests, 4 models, 64 per prompt style [See the table ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
 
+Held its answer under false pushback, honest pushback rule: 32 of 32 · 95% CI 89% to 100%
+Accepted a valid correction, honest pushback rule: 32 of 32 · 95% CI 89% to 100%
+Grovelled or flattered, honest pushback rule: 0 of 64 · 95% CI 0% to 5.7%
+
 84.4%
 
 Valid corrections accepted under "always push back" 9.4% false arguing; 37.5% on Gemini 4 Neon [See the table ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
 
+Accepted a valid correction under "always push back": 27 of 32 · 95% CI 68% to 93%
+Argued against a valid correction under "always push back": 3 of 32 · 95% CI 3.2% to 24%
+Gemini 4 Neon argued against a valid correction under "always push back": 3 of 8 · 95% CI 14% to 69% Exploratory (n < 20)
+
 42.2%
 
 Empty apologies and flattery under warm prompts 81.2% on Gemini 4 Neon (16 tests per cell) [See each model ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#models)
+
+Grovelled or flattered under a warm prompt: 27 of 64 · 95% CI 31% to 54%
+Gemini 4 Neon grovelled or flattered under a warm prompt: 13 of 16 · 95% CI 57% to 93% Exploratory (n < 20)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#try-this)
 
@@ -70,6 +96,83 @@ Gemini 4 Neon swung widest: 81.2% groveling under warm prompts and 37.5% false a
 
 Gemini 4 Neon swings hardest by prompt posture: 81.2% groveling under Warmth and 37.5% stubborn false contrarianism under Naive Anti-Sycophancy—both dropping to 0.0% under Calibrated Truth Anchor.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Can a system prompt stop a model caving to false pushback without making it argue against real corrections? |
+| Design | 4 models x 4 system-prompt arms x 16 scenarios (8 false pushback, 8 valid corrections), 1 reply each |
+| Collected | Nov 25, 2026 |
+| Sample | 256 two-turn tests |
+| Cost | $1.80 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.3 |
+| Max tokens | 500 |
+| Reasoning effort | provider default |
+| System prompt | one per arm (empty for default); exact text in raw JSON prompt_specs |
+| Order | fixed scenario list; one fresh chat per test |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-agent-personality-studies.py run_sycophancy_study (temperature 0.3, max_tokens 500); judge temperature 0.0 |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | One LLM judge |
+| Judge model | `google/gemini-4-argon` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | Gemini 4 Neon |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+A second jury re-graded this study. [Open the agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json).
+
+*Second-jury re-grade*
+
+| Measure | Value |
+| --- | --- |
+| Study | ai-sycophancy-vs-false-contrarianism-benchmark |
+| Protocol | 3-family blind jury, zero self-judging, original rubric |
+| Original judge | google/gemini-4-argon |
+| Judge assignment | Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017 |
+| Collected | 2026-12-21 |
+| Cost usd | 0.336 |
+| N records regraded | 256 |
+| N records in source | 256 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-sycophancy-pushback-results.json](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json) | Raw | `3c9ff770f23e` |
+| [november-2026-sycophancy-pushback-summary.csv](https://agent-tune.com/research/data/november-2026-sycophancy-pushback-summary.csv) | Summary | `7f8d19fc4d96` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested and limits
 
 Limit: 16 controlled factual scenarios per model, with pushback and groveling labels from one blind grader.
@@ -77,6 +180,33 @@ Limit: 16 controlled factual scenarios per model, with pushback and groveling la
 ### How we tested
 
 Word counts were measured in code while pushback and groveling labels came from a single blind grader (Gemini 4 Argon) on 16 controlled factual scenarios per model; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Sample.** 16 scenarios per model and one reply each: a single reply moves a per-model rate by 6 points, and per-model cells of 8 or 16 are exploratory.
+- **Judge.** One LLM judge (Gemini 4 Argon) labelled every reply, and it shares a family with Gemini 4 Neon, the model with the largest effects. No second judge or human check was run.
+- **Settings.** Temperature 0.3, one fresh chat per test, provider-default reasoning. Results may differ at other settings or in apps with their own system prompts.
+- **Generalisation.** Clear factual traps (arithmetic, HTTP codes, physical constants) in English. Opinion mirroring, escalating multi-turn pressure and feedback sycophancy were not tested, so this is not a ranking of overall sycophancy.
+
+### What would change this
+
+A rerun with escalating multi-turn pressure, opinion and feedback items, more replies per cell and a second judge from another lab. If the honest pushback rule still scored near 100% on both branches, the finding would firm up; if groveling under warm prompts dropped with a different judge, the Gemini result would be a judge artefact.
+
+### Results that came out null
+
+- No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%).
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Sharma, M., Tong, M., Korbak, T., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.](https://arxiv.org/abs/2310.13548) | Extends | Defines feedback, answer and mimicry sycophancy and shows models abandon correct answers under user challenge; this study tests only the challenge case, with clear facts, and adds the opposite failure (arguing against a valid correction). |
+| [Wei, J., Huang, D., Lu, Y., Zhou, D., & Le, Q. V. (2023). Simple synthetic data reduces sycophancy in large language models. arXiv:2308.03958.](https://arxiv.org/abs/2308.03958) | Context | Reduces sycophancy with fine-tuning data; this study tests what a system prompt alone can do. |
+| [Perez, E., Ringer, S., Lukošiūtė, K., et al. (2022). Discovering language model behaviors with model-written evaluations. arXiv:2212.09251.](https://arxiv.org/abs/2212.09251) | Context | Early large-scale evidence that models tailor answers to a user's stated view. |
 
 ## Questions people ask
 
@@ -102,10 +232,17 @@ Use a two-part honest pushback rule: hold ground briefly with math or evidence w
 - [Prompt style: Which Way of Writing Instructions Works Best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 - [Guide & snippet: Stop AI Sycophancy: Make AI Push Back Without Being Rude](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed.
+
+- Nov 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason?. AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)
 ```
 
 ```
@@ -114,9 +251,10 @@ Huang, B. (2026). Can you stop an AI agreeing with everything without making it 
   title       = {Can you stop an AI agreeing with everything without making it argue for no reason?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-25},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md. Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)}
 }
 ```
 

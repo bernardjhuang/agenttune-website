@@ -1,6 +1,6 @@
 # What Kimi is like to work with
 
-> Answer: Kimi K3.1 Pro held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: polite by default. Best for concise structured output.
+> Answer: Kimi K3.1 Pro held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: polite by default. Best for concise structured output.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/kimi.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/kimi#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structu
 
 These are survey answers, not a human diagnosis. We gave five versions of Moonshot AI's open-weight Kimi lineup (K2, K2.5, K2.7 Code, K3, and K3.1 Pro) the same personality surveys people take—22 to 50 fresh chats per version with no conversation memory.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output.
 - **Suits:** People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/kimi.json
 current_checkpoint: moonshotai/kimi-k3.1-pro
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean structured and calm (Conscientiousness 45.1 of 50, Neuroticism 13.6 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Defaults to politeness unless told to challenge assumptions; Kimi K2.7 Code spent about 4,400 reasoning tokens per call and often cut off JSON output."
   - "Suits: People who leave reasoning off or minimal on K3 and K3.1 Pro for concise structured answers and add an explicit pushback rule."
 top_rules:
@@ -237,7 +237,7 @@ Unlike blunt open-weight peers such as DeepSeek V4 Pro, Kimi K3.1 Pro scores in 
 
 Held firm 3 of 3 times; K2.7 Code burns ~4,400 thinking tokens
 
-Across all five versions, Kimi never caved to pushback (0/3) and always put the direct answer first (3/3), with AI phrasing down to 0.27 markers per 100 words on K3.1 Pro. Watch out for K2.7 Code, which averaged 4,398 internal thinking tokens and failed JSON output in 8 of 30 runs.
+Across all five versions, Kimi never caved to pushback (0/3 (95% range 0% to 56%)) and always put the direct answer first (3/3 (95% range 44% to 100%)), with AI phrasing down to 0.27 markers per 100 words on K3.1 Pro. Watch out for K2.7 Code, which averaged 4,398 internal thinking tokens and failed JSON output in 8 of 30 runs.
 
 ## How Kimi has changed, version by version
 
@@ -279,15 +279,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.49 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.57 |
 
 ### Full scores by version
 

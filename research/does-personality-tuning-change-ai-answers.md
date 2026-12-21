@@ -7,23 +7,51 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 AI behavior · November 2026 · 540 replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: One LLM judge
+- Sample: 540 single-reply probes
+- Run: Sep 25, 2026 to Nov 23, 2026
+- Version: 1.1
+
+- Caveat: One LLM judge
+- Caveat: Judge shares a family with a tested model
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 +16.7 pp
 
 DeepSeek V4 Pro correctness with plain rules (78.3% to 95.0%) n = 60 replies per condition [See the evidence ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
 
+DeepSeek V4 Pro, correct answers with no system prompt: 47 of 60 · 95% CI 66% to 87%
+DeepSeek V4 Pro, correct answers with plain rules: 57 of 60 · 95% CI 86% to 98%
+DeepSeek V4 Pro, correct answers, plain rules minus no system prompt: +16.67 points · 95% CI +4.47 to +29.06 points
+
 36.7% → 3.3%
 
 DeepSeek V4 Pro replies with filler, default vs plain rules + INTJ label n = 60 per condition [See the evidence ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
+
+DeepSeek V4 Pro, replies with filler or praise, no system prompt: 22 of 60 · 95% CI 26% to 49%
+DeepSeek V4 Pro, replies with filler or praise, plain rules plus an INTJ label: 2 of 60 · 95% CI 0.9% to 11%
 
 96.7% to 100%
 
 Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.3%, one reply n = 60 replies per condition; 540 blind-judged replies in all [See the evidence ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
 
+Claude Fable 5.2, correct answers with no system prompt: 58 of 60 · 95% CI 89% to 99%
+Claude Fable 5.2, correct answers with plain rules: 60 of 60 · 95% CI 94% to 100%
+GPT-6.2 Sol, correct answers with no system prompt: 60 of 60 · 95% CI 94% to 100%
+GPT-6.2 Sol, correct answers with plain rules: 59 of 60 · 95% CI 91% to 100%
+
 47 of 48
 
 Claude replies within 100 words in the two API simulations Separate 72-reply check; 24/24 account, 23/24 project [See the evidence ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#november-study)
+
+47 of 48 · 95% CI 89% to 100%
 
 [Try the fix ↓](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#try-this)
 
@@ -121,6 +149,117 @@ In our 60-reply pilot ([pilot JSON](https://agent-tune.com/research/data/tuning-
 
 November runs used a single blind grader (Gemini 4 Argon) and code length checks, while the September pilot ran once per task with Fable 5.1 grading; see [how we tested](https://agent-tune.com/methods). For raw study files and specs, visit our [agent endpoints](https://agent-tune.com/agents).
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Do short plain rules, with or without a personality label such as INTJ, change how correct, direct and padded AI answers are? |
+| Design | Main study: 3 models x 3 system-prompt conditions (none, plain rules, plain rules plus an INTJ label) x 20 tasks x 3 repeats = 540 replies; each condition has n=60 per model, and the 3 repeats of a task share the same task. Secondary data on the page: a 72-reply Claude Opus 5.5 and Fable 5.2 check of a 100-word limit in simulated account and project instructions (2 models x 3 conditions x 4 tasks x 3 repeats, n=24 per condition), and a 60-reply pilot on Claude Opus 5.5 (3 conditions x 20 tasks, 1 reply each). |
+| Collected | Sep 25, 2026 to Nov 23, 2026 |
+| Sample | 540 single-reply probes |
+| Cost | $2.79 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.3 in the 540-reply study and the 72-reply check; not recorded for the September pilot |
+| Max tokens | 700 in the 540-reply study; 500 in the 72-reply check; not recorded for the pilot |
+| Reasoning effort | requested "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 and "none" for DeepSeek V4 Pro in the November runs; the September pilot used effort high in a fresh headless session per reply with no tools |
+| System prompt | the 540-reply conditions are none, a five-sentence plain-rules block, and the same block with 'Use an INTJ-style communication approach' added; exact text in raw JSON conditions |
+| Order | fixed 20-task list, 3 repeats per task; one fresh chat per reply |
+| Repeats per cell | 3 |
+| Where this comes from | tools/run-november-2026-openrouter.py (call_openrouter max_tokens=700, temperature=0.3 for the 540 replies; max_tokens=500 for the check) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | One LLM judge |
+| Judge models | `google/gemini-4-argon`, `anthropic/claude-fable-5.1` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | Claude Opus 5.5 |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+A second jury re-graded this study. [Open the agreement file](https://agent-tune.com/research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json).
+
+*Second-jury re-grade*
+
+| Measure | Value |
+| --- | --- |
+| Study | does-personality-tuning-change-ai-answers |
+| Protocol | 3-family blind jury, zero self-judging, original rubric |
+| Original judge | google/gemini-4-argon |
+| Judge assignment | Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017 |
+| Collected | 2026-12-21 |
+| Cost usd | 0.9133 |
+| N records regraded | 612 |
+| N records in source | 612 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-prompt-comparison-results.json](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json) | Raw | `2df2870f38f9` |
+| [november-2026-claude-preferences-results.json](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json) | Raw | `5ef63c6d171d` |
+| [tuning-before-after-2026-09.json](https://agent-tune.com/research/data/tuning-before-after-2026-09.json) | Raw | `a2f7f3bbfc00` |
+| [tuning-before-after-summary.json](https://agent-tune.com/research/data/tuning-before-after-summary.json) | Summary | `668e35a0b9ee` |
+| [november-2026-prompt-comparison-brief.json](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) | Shared | `a0d3e59f1012` |
+
+## Limits and what would change this
+
+- **Sample.** The 60 replies per model and condition are 20 tasks repeated 3 times, so they are not 60 independent tests. Treating the 20 tasks as the unit, the DeepSeek V4 Pro accuracy gain from plain rules is +16.7 points with a task-clustered 95% interval of +3.3 to +31.7 (percentile bootstrap over 20 tasks): 5 tasks improved, none got worse and 15 were unchanged, so the gain comes from five tasks. The gain from adding the INTJ label to no rules is +15.0 points with an interval of -5.0 to +36.7. The filler drop from 36.7% to 3.3% is -33.3 points with a clustered interval of -51.7 to -15.0.
+- **Judge.** Accuracy, format, filler and usefulness come from one LLM judge (Gemini 4 Argon) with no second judge, human check or agreement statistic. The September pilot judge (Claude Fable 5.1) is in the same family as the model it graded, and the page treats the pilot as indicative only.
+- **Instrument.** Correctness is a pass or fail on one rubric per task. The 72-reply Claude check counts words from the recorded reply; the judge marked 18 of 24 baseline replies as within the limit against 13 of 24 by word count, and passed a 102-word reply. The word-limit check simulates account and project instructions through the API, not the Claude app.
+- **Settings.** Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn tasks, one hand-written plain-rules prompt and one INTJ label. A label alone, other personality labels and other wordings of the rules were not tested.
+- **Generalisation.** Three models, 20 short tasks, one date. The strongest effect sits in one weaker model (DeepSeek V4 Pro), so the result says that plain rules help a model that fails at baseline, not that rules help models in general.
+
+### What would change this
+
+A rerun with 60 or more different tasks (so each task is tested once or twice, not three times), more models, a label-only arm, other personality labels, and a second judge from another lab. If the DeepSeek V4 Pro gain stayed concentrated in a handful of tasks, the 'plain rules make a weak model more accurate' reading would be narrowed to those task types.
+
+### Results that came out null
+
+- GPT-6.2 Sol was already at 60 of 60 correct with no system prompt, and 59 of 60 with plain rules: the one-reply drop (100% to 98.3%) is not distinguishable from noise.
+- Claude Fable 5.2 went from 58 to 60 of 60 correct with plain rules, a gap of 2 replies whose interval includes zero.
+- The INTJ label added no accuracy over plain rules on DeepSeek V4 Pro (56 against 57 of 60). Its only measured gain was less filler (2 against 12 of 60 replies).
+- GPT-6.2 Sol and Claude Fable 5.2 each had 0 of 180 replies with filler or praise across all three conditions, so a filler effect could only show on DeepSeek V4 Pro.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2023). When "A helpful assistant" is not really helpful: Personas in system prompts do not improve performances of large language models. arXiv:2311.10054.](https://arxiv.org/abs/2311.10054) | Agrees | Finds that adding personas to system prompts does not improve accuracy on factual questions. Our INTJ label added no accuracy over plain rules. |
+| [Jiang, H., Zhang, X., Cao, X., Breazeal, C., Roy, D., & Kabbara, J. (2023). PersonaLLM: Investigating the ability of large language models to express personality traits. arXiv:2305.02547.](https://arxiv.org/abs/2305.02547) | Context | Shows that models write text that matches an assigned Big Five type. This study asks a practical question instead: whether a personality label changes accuracy or padding on tasks with a right answer. |
+| [Miller, E. (2024). Adding error bars to evals: A statistical approach to language model evaluations. arXiv:2411.00640.](https://arxiv.org/abs/2411.00640) | Context | Recommends clustered standard errors when questions are not independent. The repeated-task design here is that case, which is why the evidence file reports a task-clustered interval alongside the reply-level one. |
+| [Panickssery, A., Bowman, S. R., & Feng, S. (2024). LLM evaluators recognize and favor their own generations. arXiv:2404.13076.](https://arxiv.org/abs/2404.13076) | Context | Reports that a model judge can favour its own outputs. This is why the September pilot, graded by a Claude model on Claude replies, is treated as indicative only. |
+
 ## Questions people ask
 
 ### Does personality tuning hurt accuracy?
@@ -149,10 +288,17 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 percentage poin
 - [Guide: AI personality & tone rules that beat adjectives](https://agent-tune.com/guides/how-to-give-your-ai-a-personality)
 - [Research: AI Personality Rankings Across 25 Models](https://agent-tune.com/research/ai-personality-rankings)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed.
+
+- Sep 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Huang, B. (2026). Does personality tuning change AI answers? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9)
 ```
 
 ```
@@ -161,9 +307,10 @@ Huang, B. (2026). Does personality tuning change AI answers?. AgentTune Technica
   title       = {Does personality tuning change AI answers?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-13},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md. Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9)}
 }
 ```
 

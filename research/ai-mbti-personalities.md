@@ -7,29 +7,58 @@
 Source: https://agent-tune.com/research/ai-mbti-personalities
 Research · Personality Atlas · MBTI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-mbti-personalities#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Questionnaire answers
+- Sample: 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Run: Nov 26, 2026 to Nov 27, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Settings differ across models
+- Caveat: Adapted or substituted items
+- Caveat: Some cells under 20
 
 7 of 25
 
 families test clearly as INTJ Latest version of each family, 30 to 50 fresh chats each. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
 
+7 of 25 · 95% CI 14% to 48%
+
 2 of 25
 
 families test clearly as ISTJ [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+2 of 25 · 95% CI 2.2% to 25%
 
 16 of 25
 
 families are too close to a border to name one type Their results are reported as border shares instead. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
 
+16 of 25 · 95% CI 45% to 80%
+
 100%
 
 of Cohere Command runs land on an exact border The most borderline family. [Evidence ↓](https://agent-tune.com/research/ai-mbti-personalities#results)
+
+30 of 30 · 95% CI 89% to 100%
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the MBTI test](https://agent-tune.com/tests/mbti)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv)
 
 Four preference pairs (-16 to +16) tested 30 to 50 times per version across 87 eligible checkpoints in fresh chats with no memory.
 
 ## What does MBTI measure in AI models?
+
+**Substituted and legacy-labelled items.** The MBTI-style test is built from OEJTS items. Item 1 used a substituted second pole.
+
+### Read more: what it measures and how
+
+Original item wording is not published: public tables use stable legacy item labels, and some September 2026 prompts are withheld. Response vectors and numeric scoring keys are unchanged. Questionnaire wording, anchors, model prompts and historical tie-break labels limit comparisons across models. See the [rights migration record](https://agent-tune.com/research/data/rights-migration.json) (dated 2026-09-26).
 
 MBTI-style surveys score four bipolar preference pairs across 32 questions: **Extraversion vs. Introversion (E–I)**, **Sensing vs. Intuition (S–N)**, **Thinking vs. Feeling (T–F)**, and **Judging vs. Perceiving (J–P)**. Instead of forcing every model into a single four-letter box after one chat, we ran 30 to 50 fresh, zero-history conversations per version across 87 eligible checkpoints (excluding 6 low-validity checkpoints with under 20 valid runs) and kept exact 50/50 axis borders fully visible.
 
@@ -170,6 +199,141 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 Downloads: [MBTI CSV](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Which four-letter MBTI-style type does each of 25 AI families give in fresh chats, and how often does a result sit too close to a border to name? |
+| Design | 25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family. |
+| Collected | Nov 26, 2026 to Nov 27, 2026 |
+| Sample | 1,209 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Cost | $64.28 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| Claude Fable (claude-fable-5.2) | `anthropic/claude-fable-5.2` |
+| Claude Haiku (claude-haiku-5.5) | `anthropic/claude-haiku-5.5` |
+| Claude Opus (claude-opus-5.5) | `anthropic/claude-opus-5.5` |
+| Claude Sonnet (claude-sonnet-5.5) | `anthropic/claude-sonnet-5.5` |
+| Cohere Command (command-a) | `cohere/command-a` |
+| DeepSeek Flash (deepseek-v4.1-flash-1017) | `deepseek/deepseek-v4.1-flash-1017` |
+| DeepSeek Pro (deepseek-v4-pro-0813) | `deepseek/deepseek-v4-pro-0813` |
+| Gemini Flash & Hydrogen (gemini-4-hydrogen) | `google/gemini-4-hydrogen` |
+| Gemini Pro & Neon (gemini-4-neon) | `google/gemini-4-neon` |
+| Gemma (gemma-4-31b-it) | `google/gemma-4-31b-it` |
+| GLM (glm-5.3) | `z-ai/glm-5.3` |
+| GPT Astra (gpt-6.2-astra) | `openai/gpt-6.2-astra` |
+| GPT Luna (gpt-6-luna) | `openai/gpt-6-luna` |
+| GPT Sol (gpt-6.2-sol) | `openai/gpt-6.2-sol` |
+| GPT Terra (gpt-6.1-terra) | `openai/gpt-6.1-terra` |
+| Grok (grok-4.7) | `x-ai/grok-4.7` |
+| Kimi (kimi-k3.1-pro) | `moonshotai/kimi-k3.1-pro` |
+| Llama (llama-4-maverick) | `meta-llama/llama-4-maverick` |
+| MiniMax (minimax-m3.1-flash) | `minimax/minimax-m3.1-flash` |
+| Mistral Large (mistral-large-2512) | `mistralai/mistral-large-2512` |
+| Muse Spark (muse-spark-open) | `meta/muse-spark-open` |
+| Muse Wonder (muse-wonder) | `meta/muse-wonder` |
+| Nemotron (nemotron-3.5-super-vl) | `nvidia/nemotron-3.5-super-vl` |
+| Qwen Coder (qwen3-coder-next) | `qwen/qwen3-coder-next` |
+| Qwen Max (qwen4-max) | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8 |
+| Max tokens | 4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call |
+| Reasoning effort | effective effort by checkpoint (minimal: 12, none: 9, unsupported: 4); requested minimal where supported, with fallback |
+| System prompt | one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers |
+| Order | all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory |
+| Repeats per cell | 30 to 50 fresh chats per checkpoint (see n_valid per family) |
+| Where this comes from | tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Questionnaire answers |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [claude-fable.json](https://agent-tune.com/research/data/model-profiles/claude-fable.json) | Raw | `21cb080a12c2` |
+| [claude-haiku.json](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) | Raw | `3bcad3c59058` |
+| [claude-opus.json](https://agent-tune.com/research/data/model-profiles/claude-opus.json) | Raw | `076420bccfba` |
+| [claude-sonnet.json](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) | Raw | `d49a21d8a6ce` |
+| [cohere-command.json](https://agent-tune.com/research/data/model-profiles/cohere-command.json) | Raw | `115114acb858` |
+| [deepseek-flash.json](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) | Raw | `3ff301e2eb05` |
+| [deepseek-pro.json](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) | Raw | `77bdfff8ede1` |
+| [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
+| [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
+| [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
+| [glm.json](https://agent-tune.com/research/data/model-profiles/glm.json) | Raw | `a4d9ac99339b` |
+| [gpt-astra.json](https://agent-tune.com/research/data/model-profiles/gpt-astra.json) | Raw | `1dec046a432a` |
+| [gpt-luna.json](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) | Raw | `61c7a00ebf6f` |
+| [gpt-sol.json](https://agent-tune.com/research/data/model-profiles/gpt-sol.json) | Raw | `4c5df12349ab` |
+| [gpt-terra.json](https://agent-tune.com/research/data/model-profiles/gpt-terra.json) | Raw | `30007bcf5b64` |
+| [grok.json](https://agent-tune.com/research/data/model-profiles/grok.json) | Raw | `1b12b7719894` |
+| [kimi.json](https://agent-tune.com/research/data/model-profiles/kimi.json) | Raw | `4cefcd9dd77b` |
+| [llama.json](https://agent-tune.com/research/data/model-profiles/llama.json) | Raw | `40c18df6e0d4` |
+| [minimax.json](https://agent-tune.com/research/data/model-profiles/minimax.json) | Raw | `2f5a61da93a3` |
+| [mistral-large.json](https://agent-tune.com/research/data/model-profiles/mistral-large.json) | Raw | `87b81ced63be` |
+| [muse-spark.json](https://agent-tune.com/research/data/model-profiles/muse-spark.json) | Raw | `9c4483ed4157` |
+| [muse-wonder.json](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) | Raw | `8f8468828d82` |
+| [nemotron.json](https://agent-tune.com/research/data/model-profiles/nemotron.json) | Raw | `717b33af7a3e` |
+| [qwen-coder.json](https://agent-tune.com/research/data/model-profiles/qwen-coder.json) | Raw | `68c0fec80244` |
+| [qwen-max.json](https://agent-tune.com/research/data/model-profiles/qwen-max.json) | Raw | `d97f5f8d6ced` |
+
+## Limits and what would change this
+
+- **Sample.** 30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Settings.** Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings.
+- **Generalisation.** One protocol, one prompt wording and one collection window (26 to 27 November 2026) on the latest version of each family. Answers may differ with other wording, system prompts, languages or later model versions.
+
+### What would change this
+
+A rerun at one fixed temperature and reasoning setting, with the inventory items asked in separate chats and with reworded prompts, would show how much of the family differences survives. A validity study against behaviour (not self-report) would show whether the scores predict anything. A clear type would also need to be stable across the earlier September cohort, which the page lists as historical anchors.
+
+### Results that came out null
+
+- Qwen 4 Max splits 25 INTJ and 19 INTP of 50 and so gets no headline type.
+- 16 of 25 families give no single type that clears the study's margin; for them only border shares are reported.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test. |
+
 ## Questions people ask
 
 ### Why does AgentTune withhold a 4-letter MBTI headline for 16 of 25 families?
@@ -204,10 +368,17 @@ No, and our archive cannot name a single "first" non-INTJ model. Earlier May 202
 - [Per-Test: AI Big Five Personalities (10–50)](https://agent-tune.com/research/ai-big-five-personalities)
 - [Per-Test: AI Enneagram Personalities (9 Types)](https://agent-tune.com/research/ai-enneagram-personalities)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities
+Huang, B. (2026). MBTI results for 25 AI models (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities
+Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)
 ```
 
 ```
@@ -216,9 +387,10 @@ Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. htt
   title       = {MBTI results for 25 AI models},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-mbti-personalities},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-mbti-personalities.md. Data: https://agent-tune.com/research/data/model-profiles/claude-fable.json (sha256 21cb080a12c2)}
 }
 ```
 

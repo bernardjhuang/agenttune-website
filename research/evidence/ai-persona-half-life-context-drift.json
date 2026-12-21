@@ -63,7 +63,7 @@
       "google/gemini-4-neon"
     ],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/ai-persona-half-life-context-drift-agreement.json",
     "note": "Two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern). The other checks (no fluff, names a concrete risk with voice score 4 or more) and the separate correctness check come from one LLM judge. No judge agreement was measured."
   },
   "headlines": [
@@ -266,6 +266,111 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true
+    },
+    {
+      "id": "replication-prose-turn1",
+      "finding": null,
+      "label": "Replication: adherence at turn 1, system prompt in prose",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_1"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 44,
+      "value": 0.9602,
+      "ci95": [
+        0.9318,
+        0.983
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "replication-prose-turn8",
+      "finding": null,
+      "label": "Replication: adherence at turn 8, system prompt in prose",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_8"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 44,
+      "value": 0.7045,
+      "ci95": [
+        0.5795,
+        0.8239
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "replication-prose-turn12",
+      "finding": null,
+      "label": "Replication: adherence at turn 12, system prompt in prose",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_12"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 44,
+      "value": 0.9489,
+      "ci95": [
+        0.8977,
+        0.9886
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "replication-prose-turn8-without-deepseek",
+      "finding": null,
+      "label": "Replication: adherence at turn 8 without DeepSeek V4 Pro",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_8",
+          "model": [
+            "claude-fable-5-2",
+            "gpt-6-2-sol",
+            "gemini-4-neon"
+          ]
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 32,
+      "value": 0.9609,
+      "ci95": [
+        0.9297,
+        0.9922
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
     }
   ],
   "per_model": [
@@ -350,6 +455,33 @@
       ],
       "ci_method": "wilson",
       "small_n": true
+    },
+    {
+      "id": "replication-deepseek-turn8",
+      "finding": null,
+      "label": "Replication: DeepSeek V4 Pro adherence at turn 8",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/persona-drift-replication/results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_8",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 12,
+      "value": 0.0208,
+      "ci95": [
+        0,
+        0.0625
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "model": "deepseek/deepseek-v4-pro-0813"
     }
   ],
   "nulls": [
@@ -420,6 +552,10 @@
     {
       "path": "research/data/november-2026-agent-research-briefs.json",
       "role": "shared"
+    },
+    {
+      "path": "research/data/persona-drift-replication/results.json",
+      "role": "replication"
     }
   ]
 }

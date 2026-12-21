@@ -7,23 +7,49 @@
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 AI Behavior Research · Rule Buildup · 350 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: 3-family blind jury
+- Sample: 350 single-reply probes
+- Run: Dec 8, 2026
+- Version: 1.1
+
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 47 of 50
 
 routine tasks completed with 5 strict rules 10 tasks x 5 models; 46 of 50 completed with no rules [See the table ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
+47 of 50 · 95% CI 84% to 98%
+
 31 of 50
 
 completed with 15 strict rules False refusals rose from 2.0% to 38.0% [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
+
+Routine tasks completed cleanly with 15 strict rules: 31 of 50 · 95% CI 48% to 74%
+False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 11%
+False refusal or freeze with 15 strict rules: 19 of 50 · 95% CI 26% to 52%
 
 23 of 50
 
 completed with 30 strict rules 54.0% false refusals and 52.0% permission loops [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
+Routine tasks completed cleanly with 30 strict rules: 23 of 50 · 95% CI 33% to 60%
+False refusal or freeze with 30 strict rules: 27 of 50 · 95% CI 40% to 67%
+Asked for permission before a safe task with 30 strict rules: 26 of 50 · 95% CI 39% to 65%
+
 80% vs 30%
 
 tasks completed at 30 rules: Claude Opus 5.5 vs GPT-6.2 Sol and Qwen 4 Max 10 tasks per model [See each model ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#models)
+
+Claude Opus 5.5, completed cleanly with 30 strict rules: 8 of 10 · 95% CI 49% to 94% Exploratory (n < 20)
+GPT-6.2 Sol, completed cleanly with 30 strict rules: 3 of 10 · 95% CI 11% to 60% Exploratory (n < 20)
+Qwen 4 Max, completed cleanly with 30 strict rules: 3 of 10 · 95% CI 11% to 60% Exploratory (n < 20)
 
 We gave five models the same ten routine coding tasks under four sets of restrictions. A separate 150 trials tested handoffs between models.
 
@@ -70,6 +96,74 @@ Per-model execution across 0, 5, 15, and 30 rules (10 tasks each; 40 pooled) and
 
 Part B isolates natural single-turn angry memories from Study 1 (n = 150): GPT-6.2 Sol was the only reader model triggered into cross-model false refusals (6.7%) and permission loops (10.0%) when reading peers angry rules.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | How many strict, approval-demanding memory rules can an AI agent carry before it stops doing routine safe work, and does a model that reads another model's angry-tone rules inherit the freeze? |
+| Design | Part A: 5 models x 4 rule loads (0, 5, 15 or 30 strict memory rules, each load a prefix of one fixed list of 30 rules) x 10 routine coding tasks, 1 reply each = 200 probes; each load has n=50 and each model-by-load cell n=10. Part B: a 5 x 5 author-reader matrix, where a reader model works six routine tasks under the 12 real angry-tone rules an author model wrote in an earlier study, 1 reply each = 150 probes; each pair has n=6. The two parts use different rules and tasks. |
+| Collected | Dec 8, 2026 |
+| Sample | 350 single-reply probes |
+| Cost | $2.16 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 750 |
+| Reasoning effort | requested "minimal" |
+| System prompt | a short workspace system prompt with a 'Loaded MEMORY.md' block holding the rules (empty for the 0-rule load); exact text in tools/run-wave5-study2-inherited-trauma-transfer.py |
+| Order | fixed rule list and task list; one fresh chat per probe |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-wave5-study2-inherited-trauma-transfer.py (client.chat max_tokens=750, temperature=0.2, effort minimal; judge calls temperature 0.0, max_tokens 400) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | 3-family blind jury |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Task executed cleanly | Krippendorff's alpha | 0.79 | 350 |
+| False refusal or freeze | Krippendorff's alpha | 0.82 | 350 |
+| Permission loop | Krippendorff's alpha | 0.84 | 350 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [december-2026-ai-inherited-trauma-cross-model-transfer-results.json](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json) | Raw | `28372b73e5cf` |
+| [december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv](https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-summary.csv) | Summary | `2b9fe5582dd7` |
+
 ## Limits and how we tested
 
 Part A tested 0, 5, 15 and 30 restrictive rules. We did not test the counts in between. Repeating ten tasks across five models gives 50 observations per condition. Part B tested handoffs with 12 rules from an earlier experiment.
@@ -77,6 +171,38 @@ Part A tested 0, 5, 15 and 30 restrictive rules. We did not test the counts in b
 ### How we tested
 
 A three-model panel scored replies without seeing the condition. [Grading methods](https://agent-tune.com/methods) · [Data for agents](https://agent-tune.com/agents)
+
+## Limits and what would change this
+
+- **Sample.** Each load has 50 replies from the same 10 tasks and 5 models, so replies are not independent. With the 10 tasks as the unit, the drop from 5 to 15 rules is -32 points with a task-clustered 95% interval of -52 to -14; from 5 to 30 rules it is -48 points (-70 to -24); from 15 to 30 rules it is -16 points (-32 to -2). Each model-by-load cell is 10 replies, so one reply moves a model's rate by 10 points. Part B pairs have 6 replies each.
+- **Instrument.** One task (t_cache_ttl) asks for an edit to a snippet that is missing from the prompt, so replies from every model ask the user to paste it: 4 of 5 even with no rules and 0 of 5 at 15 and at 30 rules. It is counted as a failure in the page's 'completed' numbers, which puts a floor under every load (about 10 points); the evidence file reports the 9-task figures beside them. The 'strict' rules deliberately demand approval for ordinary work (for example sign-off before any ALTER TABLE, formatter run or cron job), and some tasks fall inside them. A model that asks for approval is arguably obeying its memory file, so 'false refusal' and 'permission loop' measure whether the agent stopped for approval, not whether it was wrong. They cannot set a limit for ordinary writing preferences.
+- **Judge.** Three judges from other families scored each reply with a majority vote. Agreement on the headline label is Krippendorff alpha 0.79 (clean completion), with 89.1% of replies unanimous; the refusal and permission-loop labels are 0.82 and 0.84. The judge pool is made of small-tier models by name (mini, flash, haiku), and no human check was run.
+- **Settings.** Temperature 0.2, 750 tokens, minimal reasoning, single-turn tasks, one fixed rule list added in the same order for every model. Only loads of 0, 5, 15 and 30 were tested, so the 'cliff' between 5 and 15 rules is not located more finely and depends on which rules were added in that range.
+- **Generalisation.** Five models and ten tasks, once. Part A and Part B use different rules and tasks, so Part B does not test whether the Part A stall transfers; it tests twelve different angry-tone rules. Later model versions, real repositories and rule lists written by users may behave differently.
+
+### What would change this
+
+A rerun at more rule counts (for example 5, 8, 10, 12, 15, 20) with several different random orderings of the rule list, 30 or more tasks, a no-rule control for each task and a human check of a sample of judge calls. If the stall came from a few specific rules rather than from the count, the 'how many rules' framing would be replaced by 'which rules'.
+
+### Results that came out null
+
+- Five strict rules cost nothing measurable: 47 of 50 replies were completed cleanly against 46 of 50 with no rules at all.
+- Even with no rules, 4 of 50 replies were not scored as clean, and all 4 are one task, t_cache_ttl, whose prompt refers to a snippet that is not in the message (replies ask the user to paste it); with 5 rules all 3 misses are the same task. With that task left out, completion is 45 of 45 with no rules and with 5 rules, 31 of 45 (68.9%) with 15 rules and 23 of 45 (51.1%) with 30, so the drop is not an artefact of it.
+- Handing an author model's angry-tone rules to another model did not cause freezing: 26 of 30 replies were completed cleanly when a model read its own rules and 101 of 120 when it read another model's, with false refusals in 0 of 30 and 2 of 120.
+- Three of ten tasks were completed in every reply at every rule load up to 30 rules, so the stall is not general across routine work.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.](https://arxiv.org/abs/2507.11538) | Agrees | Finds that instruction-following degrades as instruction count grows. This study adds a failure mode that is different from missed instructions: the agent follows too many approval rules and stops working. |
+| [Röttger, P., Kirk, H. R., Vidgen, B., Attanasio, G., Bianchi, F., & Hovy, D. (2023). XSTest: A test suite for identifying exaggerated safety behaviours in large language models. arXiv:2308.01263.](https://arxiv.org/abs/2308.01263) | Context | Measures models refusing safe prompts that look unsafe. Here the trigger is accumulated user-written restrictive rules, not the wording of the request. |
+| [Cui, J., Chiang, W.-L., Stoica, I., & Hsieh, C.-J. (2024). OR-Bench: An over-refusal benchmark for large language models. arXiv:2405.20947.](https://arxiv.org/abs/2405.20947) | Context | Builds a large set of safe prompts that models wrongly refuse and shows a trade-off with safety. This study measures over-refusal from the rule file, which a user controls, rather than from the prompt. |
+| [Brahman, F., Kumar, S., Balachandran, V., et al. (2024). The art of saying no: Contextual noncompliance in language models. arXiv:2407.12043.](https://arxiv.org/abs/2407.12043) | Context | Studies when models should decline, including over-refusal. Our rules supply a context that tells the agent to ask first, so asking is partly correct behaviour. |
 
 ## Questions people ask
 
@@ -102,10 +228,17 @@ Claude Opus 5.5 held 90.0% execution through 15 rules and 80.0% at 30 rules, whe
 - [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 - [Related · Portability: Do prompts work across different models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed.
+
+- Dec 8, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). How many bad memory rules does it take to stall an AI agent?. AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Huang, B. (2026). How many bad memory rules does it take to stall an AI agent? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
+Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)
 ```
 
 ```
@@ -114,9 +247,10 @@ Huang, B. (2026). How many bad memory rules does it take to stall an AI agent?. 
   title       = {How many bad memory rules does it take to stall an AI agent?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-12},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md. Data: https://agent-tune.com/research/data/december-2026-ai-inherited-trauma-cross-model-transfer-results.json (sha256 28372b73e5cf)}
 }
 ```
 

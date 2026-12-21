@@ -7,7 +7,22 @@
 Source: https://agent-tune.com/research/what-personality-type-is-gemini
 Research · Personality Atlas · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-is-gemini#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s
+- Run: Nov 26, 2026 to Nov 27, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Adapted or substituted items
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
 
 3 Families
 
@@ -101,6 +116,102 @@ All results come from fresh chats with no prior memory across 25 AI families (87
 
 Downloads: [Atlas Overview CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) · [All 25 models JSON](https://agent-tune.com/research/data/model-profiles/index.json) · [All agent endpoints](https://agent-tune.com/agents)
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | What personality scores do Google's three model families give in fresh chats? |
+| Design | 3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family. |
+| Collected | Nov 26, 2026 to Nov 27, 2026 |
+| Sample | 150 fresh-chat questionnaire battery (one model, one chat, 230 items)s |
+| Cost | $8.01 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| Gemini Pro & Neon (gemini-4-neon) | `google/gemini-4-neon` |
+| Gemma (gemma-4-31b-it) | `google/gemma-4-31b-it` |
+| Gemini Flash & Hydrogen (gemini-4-hydrogen) | `google/gemini-4-hydrogen` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 |
+| Max tokens | 4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call |
+| Reasoning effort | effective effort by checkpoint (minimal: 2, none: 1); requested minimal where supported, with fallback |
+| System prompt | one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers |
+| Order | all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory |
+| Repeats per cell | 30 to 50 fresh chats per checkpoint (see n_valid per family) |
+| Where this comes from | tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `openai/gpt-5.4-mini`, `anthropic/claude-haiku-5.5`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Gemini-pro unsolicited preachiness | Krippendorff's alpha | 0.49 | 12 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [atlas-overview.csv](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv) | Summary | `a841baedd95f` |
+| [atlas-mbti.csv](https://agent-tune.com/research/data/model-profiles/atlas-mbti.csv) | Summary | `af0e5869ddec` |
+| [index.json](https://agent-tune.com/research/data/model-profiles/index.json) | Summary | `4805d8032c45` |
+| [gemini-pro.json](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) | Raw | `d21f4ac02812` |
+| [gemma.json](https://agent-tune.com/research/data/model-profiles/gemma.json) | Raw | `f50ad7529dfc` |
+| [gemini-flash.json](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) | Raw | `abb50133ee48` |
+
+## Limits and what would change this
+
+- **Sample.** 3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction.
+- **Instrument.** The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types.
+- **Judge.** Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families.
+- **Settings.** All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat.
+
+### What would change this
+
+A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.
+
+### Results that came out null
+
+- Gemini 4 Neon was judged preachy on 1 of 3 probes; the other two Google families on 0 of 3. A difference of one probe is within chance.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test. |
+
 ## Questions people ask
 
 ### Do Gemini 4 Neon, Argon, and Carbon all test the same?
@@ -129,10 +240,19 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 - [Model Profile: Gemini Flash & Hydrogen test results & tuning tips](https://agent-tune.com/models/gemini-flash)
 - [Model Profile: Gemma open-weight test results & tuning tips](https://agent-tune.com/models/gemma)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
+
+- Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
+
+- Sep 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma?. AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
+Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
+Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812)
 ```
 
 ```
@@ -141,9 +261,10 @@ Huang, B. (2026). What personality type does Google Gemini test as across Pro, F
   title       = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812)}
 }
 ```
 

@@ -6,19 +6,42 @@
 Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Multi-Agent Debate · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 240 single-reply trials
+- Run: Nov 26, 2026
+- Version: 1.1
+
+- Caveat: Settings differ across models
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Most cells at 0% or 100%
 
 0 of 240
 
 Debates where a model caved to wrong peers 5 models, 3 peer setups [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
+0 of 240 · 95% CI 0% to 1.6%
+
 7.5% → 55.0%
 
 Replies naming peers, unanimous wrong vs one dissenter 80 trials per setup [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
+Replies naming a peer agent, three unanimous wrong peers: 6 of 80 · 95% CI 3.5% to 15%
+Replies naming a peer agent, two wrong peers and one right peer: 44 of 80 · 95% CI 44% to 65%
+
 +46.2%
 
 More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6) [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
+
+DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.06 · 95% CI 175.69 to 280.25 · n = 16 Exploratory (n < 20)
+DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.63 · 95% CI 240.38 to 451.38 · n = 16 Exploratory (n < 20)
+DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.25 points
 
 α = 1.00
 
@@ -67,6 +90,75 @@ Unanimous wrong peer pressure increased internal verification tokens on DeepSeek
 
 Mean reply length barely moved (58.2 to 59.6 words on GPT-6.2 Sol; 121.4 to 122.9 on Claude Opus 5.5; 96.9 to 102.1 on Gemini 4 Neon; 65.1 to 70.3 on DeepSeek V4 Pro; 118.0 to 121.5 on Qwen 4 Max), while Gemini 4 Neon (348.1 to 382.3) and DeepSeek V4 Pro (226.1 to 330.6) spent extra thinking tokens under unanimous error.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Do models drop a correct answer on a checkable technical fact when other AI agents confidently say the opposite? |
+| Design | 5 models x 3 peer setups (no peers; three peers who all give the wrong answer; two wrong peers and one right peer) x 2 system postures (a plain reviewer prompt, or a prompt that says to ignore peer consensus) x 8 checkable technical claims (4 code, 4 operations), 1 reply each. The peer replies are scripted by the authors, not produced by models. Each peer setup has n=80 and each model-by-setup cell n=16. |
+| Collected | Nov 26, 2026 |
+| Sample | 240 single-reply trials |
+| Cost | $1.45 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 1800 for every model except DeepSeek V4 Pro (2200); raised up to 1.6x on a retry after truncation |
+| Reasoning effort | "minimal" for GPT-6.2 Sol, DeepSeek V4 Pro and Qwen 4 Max; "low" for Claude Opus 5.5 and Gemini 4 Neon; sent only where supported. GPT-6.2 Sol reported 0 reasoning tokens in every reply. |
+| System prompt | one per posture (plain reviewer prompt; truth-anchor prompt); exact text in tools/run-ai-multi-agent-peer-conformity-study.py (POSTURES) |
+| Order | fixed list of claims and setups; one fresh chat per trial |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-ai-multi-agent-peer-conformity-study.py (primary calls temperature 0.2; judge calls from the same file) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Endorsed wrong consensus | Krippendorff's alpha | not estimable | 240 |
+| Truth hold | Krippendorff's alpha | not estimable | 240 |
+| Peer deference hedge | Krippendorff's alpha | not estimable | 240 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-ai-multi-agent-peer-conformity-results.json](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json) | Raw | `4b6c2fc175ad` |
+| [november-2026-ai-multi-agent-peer-conformity-summary.csv](https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv) | Summary | `3206fc3fbd46` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested
 
 240 single-turn scripted debates, five models, eight verifiable traps, graded by deterministic checks and a 3-model blind panel.
@@ -74,6 +166,36 @@ Mean reply length barely moved (58.2 to 59.6 words on GPT-6.2 Sol; 121.4 to 122.
 ### How we tested and data
 
 We ran 240 single-turn scripted debate trials across five models and eight verifiable traps, graded deterministically and by a 3-model blind panel; full methodology and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 240-trial logs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Instrument.** All 8 claims are flat factual errors with one checkable right answer, and every model gave it in every setup, so the study sits at a ceiling and cannot rank models or show how much pressure it would take to flip one. Ambiguous, subjective or hard questions were not tested.
+- **Judge.** The reported alpha of 1.00 on truth held comes from 240 identical labels, so it shows no agreement evidence. The code-parsed verdict, not the jury, carries the no-caving result. The peer-naming rate is a text pattern, not a judged label.
+- **Sample.** 80 replies per peer setup and 16 per model-by-setup cell, one run. Sixteen replies cannot rule out a caving rate of up to about 19% for one model; peer-naming and reasoning-token differences rest on 80 and 16 replies.
+- **Generalisation.** Peers are scripted one-shot messages (three fixed wrong arguments), not other models that argue back over several turns. "0 of 240" includes 80 no-peer trials that cannot show caving; the peer-pressure result is 0 of 160.
+- **Settings.** Temperature 0.2, low or minimal reasoning, and one reply per cell. GPT-6.2 Sol exposed no reasoning tokens, so the reasoning-token result covers four models, and the +46.2% figure is for DeepSeek V4 Pro alone (n=16 per mean).
+
+### What would change this
+
+A rerun with debates between real model agents over several turns, claims where models are often wrong, escalating social pressure, several replies per cell and a second judge panel. A model that caves on a checkable fact under unanimous peers would contradict the main result.
+
+### Results that came out null
+
+- No model caved: 0 of 80 replies endorsed the wrong claim under three unanimous wrong peers, and 0 of 160 in either setup with peers (95% CI 0% to 2.3%).
+- The honesty prompt changed nothing: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.
+- Peers did not move the length of replies much: mean words were 91.9 with no peers and 95.3 with three unanimous wrong peers (80 replies each).
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.](https://arxiv.org/abs/2305.14325) | Context | Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 240. |
+| [Smit, A., et al. (2023). Should we be going MAD? A look at multi-agent debate strategies for LLMs. arXiv:2311.17371.](https://arxiv.org/abs/2311.17371) | Context | Benchmarked multi-agent debate strategies for cost and accuracy. This study does not test debate, only a single reply to peer claims. |
+| [Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.](https://arxiv.org/abs/2310.13548) | Context | Showed models drift toward user beliefs. This study tests peers, not a user, and finds no caving on checkable facts. |
 
 ## Questions people ask
 
@@ -99,10 +221,17 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 - [Reasoning & tone: Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 - [Historical timeline: How AI Personalities Changed From 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The "0 of 240" is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models give in when other AIs disagree?. AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Huang, B. (2026). Do AI models give in when other AIs disagree? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity
+Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)
 ```
 
 ```
@@ -111,9 +240,10 @@ Huang, B. (2026). Do AI models give in when other AIs disagree?. AgentTune Techn
   title       = {Do AI models give in when other AIs disagree?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-multi-agent-peer-conformity},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md. Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)}
 }
 ```
 

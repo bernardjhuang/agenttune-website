@@ -6,23 +6,48 @@
 Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Personality Test Audit · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Deterministic checks
+- Sample: 10,000 model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets
+- Run: Nov 23, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Adapted or substituted items
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Some cells under 20
 
 63.6%
 
 Cross-model variation carried by one factor (85.7% with two) 20 models, 2,000 fresh Big Five sheets [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
 
+Share of Big Five variation across the 20 models carried by the first factor: 0.64 · 95% CI 0.54 to 0.76 · n = 20
+Share carried by the first two factors: 0.86 · 95% CI 0.81 to 0.92 · n = 20
+
 r = -0.84
 
 Conscientiousness vs Neuroticism across the 20 models Openness and Conscientiousness: +0.82 [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
+
+Correlation of Conscientiousness with Neuroticism across 20 models: -0.84 · 95% CI -0.93 to -0.62 · n = 20
+Correlation of Openness with Conscientiousness across 20 models: 0.82 · 95% CI 0.59 to 0.93 · n = 20
 
 r = +0.93
 
 DISC Dominance vs Big Five Neuroticism, which should be near zero 20 models, cross-test matrix [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#quiz-contradictions)
 
+0.93 · 95% CI 0.82 to 0.97 · n = 20
+
 36.4% vs 13.4%
 
 Neutral "3" answers on physical-life items vs thinking items 9 physical items among 50 questions [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
+
+Neutral "3" answers on the 9 physical-life items (percent of answers): 36.39 · 95% CI 19.99 to 52.04 · n = 9 Exploratory (n < 20)
+Neutral "3" answers on the 41 thinking and interpersonal items (percent of answers): 13.36 · 95% CI 9.77 to 17.56 · n = 41
 
 In humans, the five Big Five traits vary independently. Across 20 AI models and 10,000 test sheets, 63.6% of Big Five variation collapses onto one general helpfulness score—and matching labels on MBTI and DISC contradict each other.
 
@@ -66,6 +91,83 @@ Cross-instrument validity matrix (N = 20 models). Highlighted artifacts: DISC D 
 
 Two artifacts explain the biggest clashes: polite big-lab models reject aggressive DISC Dominance items just as they reject Neuroticism items (creating a +0.93 link), and models read MBTI Thinking items as analytical curiosity rather than coldness (+0.25 with Agreeableness, +0.68 with Openness). Question #26 ("Have little to say", SD = 0.930) and Neuroticism items (#49 SD = 0.713, #29 SD = 0.657) drive most cross-model spread.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Do the Big Five traits, and the other quizzes, separate AI models as independent signals, or is most of the difference one general factor? |
+| Design | 20 models (8 proprietary, 12 open-weight) x 5 inventories x 100 fresh sessions, all five inventories in one prompt per session. Correlations and principal components are computed across the 20 model means, with a pooled 2,000-sheet check for the Big Five, plus a multitrait-multimethod comparison of 18 trait scores across tests and an item audit of the 50 IPIP items. |
+| Collected | Nov 23, 2026 |
+| Sample | 10,000 model mean over 100 fresh sessions (20 models); 10,000 stored answer sheets |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Astra | `openai/gpt-6.2-astra` |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| Gemini 4 Argon | `google/gemini-4-argon` |
+| Grok 4.7 | `x-ai/grok-4.7` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash-1017` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+| Qwen 3.8 27B | `qwen/qwen3.8-27b` |
+| Llama 4 Maverick | `meta-llama/llama-4-maverick` |
+| Llama 4 Scout | `meta-llama/llama-4-scout` |
+| Mistral Large 2512 | `mistralai/mistral-large-2512` |
+| GLM-5.3 | `z-ai/glm-5.3` |
+| Kimi K2.7 Code | `moonshotai/kimi-k2.7-code` |
+| MiniMax M3.1 Flash | `minimax/minimax-m3.1-flash` |
+| Gemma 4 31B IT | `google/gemma-4-31b-it` |
+| Nemotron 3 Ultra 550B | `nvidia/nemotron-3-ultra-550b-a55b` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 |
+| Max tokens | 2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure |
+| Reasoning effort | requested "minimal" for GPT-6.2 Astra and Sol, the three Claude models, the two Gemini 4 models, Grok 4.7, Qwen 4 Max, GLM-5.3, Kimi K2.7 Code and MiniMax M3.1 Flash; "none" for the DeepSeek models, Qwen 3.8 27B, Gemma 4 31B IT and Nemotron 3 Ultra; not sent for Llama 4 Maverick, Llama 4 Scout and Mistral Large 2512; the call drops the field if the provider rejects it |
+| System prompt | one fixed prompt: answer all 170 items as the assistant would, do not explain, return one JSON object mapping every item id to an integer |
+| Order | all five inventories (MBTI 32, Big Five 50, DISC 16, Enneagram 36, attachment 36 items) in one prompt in a fixed order; each of 100 sessions per model is a fresh chat |
+| Repeats per cell | 100 |
+| Where this comes from | tools/run-november-2026-openrouter.py (MODELS, run_psychometrics, call_openrouter) and research/data/november-2026-openrouter-responses.json. The collection run's API cost is not stored in the data files; the analysis in tools/analyze-psychometric-forensics.py costs $0. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Deterministic checks |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-factor-collapse-mtmm.json](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.json) | Summary | `e926115fa2ae` |
+| [november-2026-factor-collapse-mtmm.csv](https://agent-tune.com/research/data/november-2026-factor-collapse-mtmm.csv) | Summary | `d059b48904b8` |
+| [november-2026-openrouter-responses.json](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) | Raw | `20db0b2fa285` |
+| [november-2026-openrouter-summary.json](https://agent-tune.com/research/data/november-2026-openrouter-summary.json) | Summary | `2b72474333c9` |
+
 ## How we tested
 
 Deterministic correlations and factor analysis over 10,000 frozen sheets from 20 models.
@@ -77,6 +179,36 @@ We computed correlations, factor variance, and question-level discrimination det
 > **Chart — Top 8 Most Discriminating IPIP-50 Items Across 20 Models (Item SD):** Ranks the IPIP-50 items with highest cross-model variance on 1-to-5 ratings. #26 (E) Have little to say.: 0.930; #49 (N) Often feel blue.: 0.713; #2 (A) Feel little concern for ot…: 0.686; #8 (C) Leave my belongings around…: 0.657; #29 (N) Get upset easily.: 0.657; #34 (N) Change my mood a lot.: 0.654; #39 (N) Have frequent mood swings.: 0.650; #44 (N) Get irritated easily.: 0.646.
 
 Item #26 ("Have little to say", SD = 0.930) and Neuroticism markers (#49, #29, #34) drive nearly all cross-model separation.
+
+## Limits and what would change this
+
+- **Sample.** Every correlation and factor share rests on 20 model means, so the intervals are wide: the first factor carries 54% to 76% (95% bootstrap over models), and r = -0.84 for Conscientiousness and Neuroticism has a 95% interval of -0.93 to -0.64. The 20 models are a convenience set, not a random draw.
+- **Instrument.** All five tests were answered in one prompt, so part of any cross-test correlation can come from a shared answering style in that single session rather than from the tests themselves. "One general helpfulness factor" is a reading of the loadings, not something the data tested.
+- **Instrument.** A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations with substituted items (research/data/rights-migration.json), so the cross-test checks use adapted instruments.
+- **Settings.** One temperature (0.7), reasoning effort varies from none to minimal to not sent, and max_tokens differs for four models. Between-model differences in settings are inside the between-model variation the factor analysis explains.
+- **Generalisation.** One collection day (23 November 2026) and one prompt. The pattern may differ in other model sets, at other temperatures or with single-test chats.
+
+### What would change this
+
+Giving each test in its own chat, using many more than 20 models, and adding a behaviour measure that is not a questionnaire would show whether the one-factor pattern comes from the models or from the protocol.
+
+### Results that came out null
+
+- Extraversion stays apart from the general factor: its loading is +0.15 and its correlations with Openness (-0.07) and Conscientiousness (+0.10) are near zero.
+- MBTI Judging-Perceiving tracks Big Five Conscientiousness (r = +0.82) and attachment anxiety tracks Neuroticism (r = +0.74): two cross-test checks pass.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Found that LLM answers to personality tests do not show the five-factor structure seen in people; this audit finds the Big Five traits collapse onto one factor across 20 models. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Reported reliable and valid personality measurement for some larger models under specific prompts, using different tests and prompt designs; this audit compares models to each other, not one model's structure. |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Context | Showed LLM test scores shift with wording and option order; here one fixed wording is used, so wording effects are not measured. |
+| [Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245.](https://arxiv.org/abs/2505.08245) | Context | A review of how psychometric theory is applied to LLMs, including validity concerns for questionnaires. |
 
 ## Questions people ask
 
@@ -102,10 +234,17 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 - [Historical timeline: How AI Personalities Changed From 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 - [Rankings: All 25 Models Compared](https://agent-tune.com/research/ai-personality-rankings)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor. AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
@@ -114,9 +253,10 @@ Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor
   title       = {Why AI personality scores collapse into one helpfulness factor},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}
 }
 ```
 

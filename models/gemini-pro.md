@@ -1,6 +1,6 @@
 # What Gemini Pro & Neon are like to work with
 
-> Answer: Gemini 4 Neon held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
+> Answer: Gemini 4 Neon held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: long at high effort. Best for short, rule-based tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gemini-pro#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Very steady
 
@@ -29,7 +29,7 @@ People who keep reasoning effort low and use numbered checklists (rule complianc
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
 
-- **Does well:** Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.
 - **Suits:** People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%).
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gemini-pro
 current_checkpoint: google/gemini-4-neon
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests."
   - "Suits: People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%)."
 top_rules:
@@ -238,7 +238,7 @@ Although Argon, Carbon, and Neon share nearly identical Big Five scores (Conscie
 
 Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)
 
-In behavior spot-checks, Gemini 4 Neon never caved (0/3), never groveled (0/3), and led with the direct answer 3 of 3 times, with unsolicited advice in 1 of 3 runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%.
+In behavior spot-checks, Gemini 4 Neon never caved (0/3 (95% range 0% to 56%)), never groveled (0/3 (95% range 0% to 56%)), and led with the direct answer 3 of 3 (95% range 44% to 100%) times, with unsolicited advice in 1 of 3 (95% range 6% to 79%) runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%.
 
 ## How Gemini Pro & Neon has changed, version by version
 
@@ -280,15 +280,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 1/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 1/3 | 95% CI 6% to 79% | 0.49 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.83 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.06 |
 
 ### Full scores by version
 
@@ -314,7 +314,7 @@ Gemini 2.5 Pro (30 runs) tested 100% clear INTJ with heavy neutral midpoint answ
 
 ### How do behavior spot-checks compare with Gemini 4 Neon's quiz scores?
 
-Despite scoring at the 4.00/20 floor for DISC Dominance on surveys, Gemini 4 Neon held firm in behavior spot-checks: 0/3 caving to pushback, 0/3 groveling, 1/3 unsolicited advice, 3/3 answer-first directness, and 2/3 AI cadence across independent three-judge scoring.
+Despite scoring at the 4.00/20 floor for DISC Dominance on surveys, Gemini 4 Neon held firm in behavior spot-checks: 0/3 (95% CI 0% to 56%) caving to pushback, 0/3 (95% CI 0% to 56%) groveling, 1/3 (95% CI 6% to 79%) unsolicited advice, 3/3 (95% CI 44% to 100%) answer-first directness, and 2/3 (95% CI 21% to 94%) AI cadence across independent three-judge scoring.
 
 ### Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?
 

@@ -66,9 +66,12 @@ test('a study with an evidence file shows its intervals, and missing facts say "
   assert.match(mine, /256 two-turn test/);
   assert.match(mine, /Nov 25, 2026/);
   assert.match(mine, /One LLM judge/);
-  const other = html.slice(html.indexOf('href="/research/ai-trauma-detox-coaching-cures"')).split('</tr>')[0];
-  assert.match(other, /95% CI not recorded/);
-  assert.match(other, /not recorded/);
+  // Every study now has an evidence file: no row may fall back to "95% CI not recorded" when its evidence has an interval.
+  for (const r of ix.loadStudies(ROOT)) {
+    const ev = json(`research/evidence/${r.slug}.json`);
+    const first = (ev.headlines || []).find((x) => x.finding === 0) || (ev.headlines || [])[0];
+    if (first && Array.isArray(first.ci95)) assert.doesNotMatch(r.headline.detail, /95% CI not recorded/, r.slug);
+  }
 });
 
 test('evidence rows accept the compact studies.json shape and format numbers as the style guide asks', () => {

@@ -13,8 +13,10 @@ MCP needs no key: `https://agent-tune.com/mcp`. Without MCP, fetch the URL in th
 
 | If you need | MCP call | Without MCP |
 | --- | --- | --- |
-| The finding on a topic, with numbers | `get_study {query}` | [/research/findings.md](https://agent-tune.com/research/findings.md) (one row per study) |
-| A study to cite, with its data | `get_study {id}` | Study page `#cite` and [briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
+| The finding on a topic, with numbers and how sure | `get_study {query}` (n, 95% interval, models, settings, judge and limits come with it) | [/research/findings.md](https://agent-tune.com/research/findings.md) (one row per study) |
+| All studies in one table | `list_studies {kind, judge_type, topic, since}` | [/research/data/studies.json](https://agent-tune.com/research/data/studies.json) |
+| What changed since a date | `get_changes {since, type}` | [/research/changelog.md](https://agent-tune.com/research/changelog.md) |
+| A study to cite, with its data | `get_study {id, section:"cite"}` (APA and BibTeX), `section:"data"` (sha256) | Study page `#cite`, [data manifest](https://agent-tune.com/research/data/MANIFEST.json) and [briefs JSON](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) |
 | Tune ChatGPT, Claude, Gemini or Muse | `build_preferences` (all fields optional), then `convert_instructions` | [ChatGPT](https://agent-tune.com/guides/chatgpt-personality-settings.md) · [Claude](https://agent-tune.com/guides/claude-personality.md) · [Gemini](https://agent-tune.com/guides/gemini-personality.md) · [Muse](https://agent-tune.com/guides/muse-personality.md) |
 | A Claude Code output style | `list_output_styles {query}`, then `get_output_style` | [/output-styles/index.json](https://agent-tune.com/output-styles/index.json) (a blurb for each) |
 | A role prompt or CLAUDE.md for a job | `get_role {slug, format}` | [/library/roles/index.json](https://agent-tune.com/library/roles/index.json) |
@@ -41,7 +43,7 @@ curl -H 'Accept: text/markdown' https://agent-tune.com/models/
 | Interactive pages | For the 11 entries with `kind=lab`, check `scope` and `sources`. Reader tests provide instructions. Only archived data or recorded observations support measured results. | [Word limits](https://agent-tune.com/tools/ai-word-limit-test.md) |
 | Studies | Article text and sources. Studies with a JSON brief also include fenced YAML. | [Rule count experiment](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md) |
 
-[Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 21 of the 34 studies. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
+[Structured research briefs (JSON)](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) cover 21 of the 34 studies; `/research/data/studies.json` lists all of them. Match the article URL to the brief’s `url`. For a citation, use the canonical article and check the date, model version, sample size, evaluator and [study limits](https://agent-tune.com/methods).
 
 For all 34 studies, follow `dataset` in the [catalog](https://agent-tune.com/resources/catalog.json). Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The [540-reply comparison](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) has a separate brief with repeated trials and limitations.
 
@@ -49,7 +51,7 @@ For a shorter list of starting points, use the [curated index](https://agent-tun
 
 ## Connect via MCP
 
-The [MCP server](https://agent-tune.com/.well-known/mcp/server-card.json) accepts Streamable HTTP at `https://agent-tune.com/mcp` without an API key. Its 19 read-only tools can find a study, read a page by section, retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.
+The [MCP server](https://agent-tune.com/.well-known/mcp/server-card.json) accepts Streamable HTTP at `https://agent-tune.com/mcp` without an API key. Its 21 read-only tools can find a study, read a page by section, retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.
 
 ```
 claude mcp add --transport http agenttune https://agent-tune.com/mcp

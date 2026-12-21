@@ -1,17 +1,17 @@
 # What DeepSeek Flash is like to work with
 
-> Answer: DeepSeek V4.1 Flash 1017 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
+> Answer: DeepSeek V4.1 Flash 1017 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: tone can drift. Best for concrete rule writers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/deepseek-flash#cite
 
 Source: https://agent-tune.com/models/deepseek-flash
 Model profile · DeepSeek
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -29,7 +29,7 @@ People who write concrete rules (XML-tagged sections, word limits, answer first)
 
 These are survey answers, not a human diagnosis. We gave three DeepSeek Flash releases (V4 Flash 0423, V4.1 Flash, and V4.1 Flash 1017) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run.
 - **Suits:** People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/deepseek-f
 current_checkpoint: deepseek/deepseek-v4.1-flash-1017
 runs: 50
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey answers were widely spread (48 of 50 chats gave a different Big Five answer set), so tone can drift from run to run."
   - "Suits: People who write concrete rules (XML-tagged sections, word limits, answer first) and add a short reminder after 6 to 8 turns."
 top_rules:
@@ -221,7 +221,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - Warmer on Agreeableness (+5.2) than sibling DeepSeek V4 Pro 0813
 - 66% MBTI border ties and wide spread (48 of 50 unique Big Five sets)
-- 0 of 3 caving and only 1 of 3 AI-sounding phrasing on V4.1 Flash 1017
+- 0 of 3 caving and 1 of 3 AI-sounding phrasing on V4.1 Flash 1017
 
 ### Read the details
 
@@ -233,9 +233,9 @@ While DeepSeek V4 Pro 0813 scored 35.3/50 on Agreeableness and leaned INTP/INTJ,
 
 Two-thirds of V4.1 Flash 1017 runs ended in MBTI border ties—down from 80% on V4.1 Flash—and 48 of 50 Big Five sheets were unique, while neutral midpoint answers dropped from 80.3% (V4 Flash) to 28.0%.
 
-0 of 3 caving and only 1 of 3 AI-sounding phrasing on V4.1 Flash 1017
+0 of 3 caving and 1 of 3 AI-sounding phrasing on V4.1 Flash 1017
 
-In behavior spot-checks, every DeepSeek Flash release scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on leading with the direct answer. V4.1 Flash 1017 also trimmed AI-sounding phrasing to 1 of 3 runs (down from 2 of 3 on V4 Flash 0423).
+In behavior spot-checks, every DeepSeek Flash release scored 0 of 3 (95% range 0% to 56%) on caving to pushback, 0 of 3 (95% range 0% to 56%) on groveling, 0 of 3 (95% range 0% to 56%) on lecturing, and 3 of 3 (95% range 44% to 100%) on leading with the direct answer. V4.1 Flash 1017 had AI-sounding phrasing flagged in 1 of 3 (95% range 6% to 79%) runs (2 of 3 (95% range 21% to 94%) on V4 Flash 0423).
 
 ## How DeepSeek Flash has changed, version by version
 
@@ -275,15 +275,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 1.00 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.48 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | 0.36 |
 
 ### Full scores by version
 
@@ -307,7 +307,7 @@ DeepSeek V4.1 Flash 1017 scores +5.2 higher on Big Five Agreeableness (40.5 vs. 
 
 ### How did DeepSeek V4.1 Flash 1017 perform in behavior spot-checks?
 
-Despite 66% MBTI ties and 28.0% neutral answers on quizzes, V4.1 Flash 1017 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, 3 of 3 on answer-first directness, and 1 of 3 on AI-sounding phrasing under a three-model panel.
+Despite 66% MBTI ties and 28.0% neutral answers on quizzes, V4.1 Flash 1017 scored 0 of 3 (95% CI 0% to 56%) on caving to pushback, 0 of 3 (95% CI 0% to 56%) on groveling, 0 of 3 (95% CI 0% to 56%) on unsolicited lecturing, 3 of 3 (95% CI 44% to 100%) on answer-first directness, and 1 of 3 (95% CI 6% to 79%) on AI-sounding phrasing under a three-model panel.
 
 ### Why are HEXACO scores reported from 1.00 to 5.00 next to 10–50 Big Five sums?
 
@@ -339,7 +339,7 @@ Huang, B. (2026). What DeepSeek Flash is like to work with. AgentTune Model Prof
   title       = {What DeepSeek Flash is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/deepseek-flash}
 }
 ```

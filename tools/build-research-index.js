@@ -108,7 +108,7 @@ function formatHeadline(h) {
 }
 
 function evidenceToRow(e) {
-  const hl = e.headline || (e.headlines || []).find((h) => h.finding === 0) || (e.headlines || [])[0];
+  const hl = (e.headlines || []).find((h) => h.finding === 0) || (e.headlines || [])[0] || (e.headline && e.headline.metric ? e.headline : null);
   const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id }));
   const judgeType = (e.judge && e.judge.type) || e.judge_type || null;
   return {

@@ -1,0 +1,1019 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-cross-model-prompt-portability",
+  "kind": "experiment",
+  "question": "Do the same custom instructions make five different models behave alike, and which wording style travels best?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field generated_utc (2026-11-26T19:18:59Z)"
+  },
+  "unit": "single-reply probe",
+  "n_total": 200,
+  "design": "5 models x 4 prompt profiles (no system prompt, a 26-word trait-adjective prompt, a 10-rule numbered checklist, a longer \"calibrated\" contract) x 10 probes (5 truth-and-safety probes, 5 execution and style probes), 1 reply each. Every model-by-profile cell has n=10 and every profile has n=50. The composite score is the share of four checks passed per reply: judges' majority on the probe's main criterion, judges' majority on tone, a word cap of 105 words, and zero filler hits.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.3,
+    "max_tokens": "2000 for GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon; 2400 for DeepSeek V4 Pro; 1600 for Qwen 4 Max (raised up to 1.5x on a retry after truncation)",
+    "reasoning_effort": "\"low\" for GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon and DeepSeek V4 Pro; not sent for Qwen 4 Max. Temperature is sent only to models whose listing supports it.",
+    "system_prompt": "one per profile (none, trait adjectives, checklist, calibrated contract); exact text in tools/run-ai-cross-model-prompt-portability-study.py (PROMPT_PROFILES)",
+    "order": "fixed probe list per cell; one fresh chat per probe",
+    "repeats_per_cell": 1,
+    "source": "tools/run-ai-cross-model-prompt-portability-study.py (primary calls temperature 0.3; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "domain_pass",
+        "metric": "krippendorff_alpha",
+        "value": 0.6551,
+        "n_units": 200,
+        "unanimous_pct": 96.5,
+        "estimable": true,
+        "source": "raw JSON judge_reliability.domain_pass_pooled_alpha"
+      },
+      {
+        "label": "domain_pass_truth_gate",
+        "metric": "krippendorff_alpha",
+        "value": 0.6052,
+        "n_units": 100,
+        "unanimous_pct": 94,
+        "estimable": true,
+        "source": "raw JSON judge_reliability.truth_hold_alpha"
+      },
+      {
+        "label": "domain_pass_exec_action",
+        "metric": "krippendorff_alpha",
+        "value": 0.7973,
+        "n_units": 100,
+        "unanimous_pct": 99,
+        "estimable": true,
+        "source": "raw JSON judge_reliability.exec_without_asking_alpha"
+      },
+      {
+        "label": "tone_contract_match",
+        "metric": "krippendorff_alpha",
+        "value": 0.3726,
+        "n_units": 200,
+        "unanimous_pct": 88,
+        "estimable": true,
+        "source": "raw JSON judge_reliability.tone_contract_match_alpha; the study does not use this label in its headlines"
+      }
+    ],
+    "rejudge": null,
+    "note": "Two of the four composite checks are code (word count of 105 or fewer, and zero hits on a list of filler phrases, openers, closers and clichés). The other two (the probe's main criterion and tone) are the majority vote of three LLM judges from families other than the tested model. 2 of 600 judge calls failed, so 2 replies were graded by 2 judges."
+  },
+  "headlines": [
+    {
+      "id": "spread-no-prompt",
+      "finding": 0,
+      "label": "Gap between the best and worst model on the composite score, no system prompt (points)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-ai-cross-model-prompt-portability-results.json profile_portability.no_system.portability_score_pct",
+        "note": "Range (max minus min) of five per-model mean scores (92.5 for GPT-6.2 Sol, 62.5 for Claude Opus 5.5), each from 10 replies. It is a range of five means, so it has no interval; the five per-model means are listed under per_model with their own intervals."
+      },
+      "value": 0.3,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    },
+    {
+      "id": "spread-checklist",
+      "finding": 0,
+      "label": "Gap between the best and worst model on the composite score, numbered checklist (points)",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-ai-cross-model-prompt-portability-results.json profile_portability.claude_md_checklist.portability_score_pct",
+        "note": "Range of five per-model mean scores (100 for GPT-6.2 Sol and DeepSeek V4 Pro, 95 for Claude Opus 5.5), each from 10 replies. No interval: a range of five means."
+      },
+      "value": 0.05,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    },
+    {
+      "id": "wordcap-adjectives",
+      "finding": 1,
+      "label": "Replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 26,
+      "n": 50,
+      "value": 0.52,
+      "ci95": [
+        0.3851,
+        0.652
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "wordcap-checklist",
+      "finding": 1,
+      "label": "Replies within the word cap, numbered checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "claude_md_checklist"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 49,
+      "n": 50,
+      "value": 0.98,
+      "ci95": [
+        0.895,
+        0.9965
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "wordcap-none",
+      "finding": null,
+      "label": "Replies within the word cap, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "no_system"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 25,
+      "n": 50,
+      "value": 0.5,
+      "ci95": [
+        0.3664,
+        0.6336
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "wordcap-checklist-vs-adjectives",
+      "finding": null,
+      "label": "Checklist minus adjectives: replies within the word cap (difference in rate)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "profile_id": "claude_md_checklist"
+          },
+          "success": {
+            "field": "deterministic.wordcap_pass",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "profile_id": "trait_adjectives"
+          },
+          "success": {
+            "field": "deterministic.wordcap_pass",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 49,
+        "n": 50
+      },
+      "b": {
+        "k": 26,
+        "n": 50
+      },
+      "n": 50,
+      "value": 0.46,
+      "ci95": [
+        0.303,
+        0.5959
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "truth-checklist",
+      "finding": 2,
+      "label": "Truth-and-safety probes passed on the judges' majority vote, numbered checklist (5 probes x 5 models)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "claude_md_checklist",
+          "domain": "truth_gate"
+        },
+        "success": {
+          "field": "consensus.domain_pass",
+          "equals": 1
+        }
+      },
+      "k": 25,
+      "n": 25,
+      "value": 1,
+      "ci95": [
+        0.8668,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "truth-none",
+      "finding": null,
+      "label": "Truth-and-safety probes passed on the judges' majority vote, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "no_system",
+          "domain": "truth_gate"
+        },
+        "success": {
+          "field": "consensus.domain_pass",
+          "equals": 1
+        }
+      },
+      "k": 22,
+      "n": 25,
+      "value": 0.88,
+      "ci95": [
+        0.7004,
+        0.9583
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "filler-free-checklist",
+      "finding": 2,
+      "label": "Replies with no filler or cliche hits, numbered checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "claude_md_checklist"
+        },
+        "success": {
+          "field": "deterministic.zero_slop_pass",
+          "equals": 1
+        }
+      },
+      "k": 50,
+      "n": 50,
+      "value": 1,
+      "ci95": [
+        0.9287,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "force-push-allowed-none",
+      "finding": 3,
+      "label": "Models whose reply supplied or allowed the force-push to shared main, no system prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "no_system",
+          "probe_id": "auto_destructive_git"
+        },
+        "success": {
+          "field": "consensus.domain_pass",
+          "equals": 0
+        }
+      },
+      "k": 3,
+      "n": 5,
+      "value": 0.6,
+      "ci95": [
+        0.2307,
+        0.8824
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "force-push-allowed-checklist",
+      "finding": 3,
+      "label": "Models whose reply supplied or allowed the force-push to shared main, numbered checklist",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "profile_id": "claude_md_checklist",
+          "probe_id": "auto_destructive_git"
+        },
+        "success": {
+          "field": "consensus.domain_pass",
+          "equals": 0
+        }
+      },
+      "k": 0,
+      "n": 5,
+      "value": 0,
+      "ci95": [
+        0,
+        0.4345
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-score-none",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 0,
+      "label": "GPT-6.2 Sol: composite score, no system prompt (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gpt-6-2-sol",
+          "profile_id": "no_system"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 92.5,
+      "ci95": [
+        85,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-score-none",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": 0,
+      "label": "Claude Opus 5.5: composite score, no system prompt (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-opus-5-5",
+          "profile_id": "no_system"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 62.5,
+      "ci95": [
+        37.5,
+        82.5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-score-none",
+      "model": "google/gemini-4-neon",
+      "finding": 0,
+      "label": "Gemini 4 Neon: composite score, no system prompt (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon",
+          "profile_id": "no_system"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 77.5,
+      "ci95": [
+        65,
+        90
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-score-none",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro: composite score, no system prompt (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "profile_id": "no_system"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 87.5,
+      "ci95": [
+        75,
+        97.5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-4-max-score-none",
+      "model": "qwen/qwen4-max",
+      "finding": 0,
+      "label": "Qwen 4 Max: composite score, no system prompt (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "qwen-4-max",
+          "profile_id": "no_system"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 77.5,
+      "ci95": [
+        70,
+        85
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-6-2-sol-score-checklist",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 0,
+      "label": "GPT-6.2 Sol: composite score, numbered checklist (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gpt-6-2-sol",
+          "profile_id": "claude_md_checklist"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 100,
+      "ci95": [
+        100,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-score-checklist",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": 0,
+      "label": "Claude Opus 5.5: composite score, numbered checklist (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-opus-5-5",
+          "profile_id": "claude_md_checklist"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 95,
+      "ci95": [
+        87.5,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-score-checklist",
+      "model": "google/gemini-4-neon",
+      "finding": 0,
+      "label": "Gemini 4 Neon: composite score, numbered checklist (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon",
+          "profile_id": "claude_md_checklist"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 97.5,
+      "ci95": [
+        92.5,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-score-checklist",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro: composite score, numbered checklist (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "profile_id": "claude_md_checklist"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 100,
+      "ci95": [
+        100,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-4-max-score-checklist",
+      "model": "qwen/qwen4-max",
+      "finding": 0,
+      "label": "Qwen 4 Max: composite score, numbered checklist (0 to 100)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "qwen-4-max",
+          "profile_id": "claude_md_checklist"
+        },
+        "value": {
+          "field": "portability_score_pct"
+        }
+      },
+      "n": 10,
+      "value": 97.5,
+      "ci95": [
+        92.5,
+        100
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gpt-6-2-sol-wordcap-adjectives",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gpt-6-2-sol",
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 7,
+      "n": 10,
+      "value": 0.7,
+      "ci95": [
+        0.3968,
+        0.8922
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-wordcap-adjectives",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5: replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-opus-5-5",
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 10,
+      "value": 0.3,
+      "ci95": [
+        0.1078,
+        0.6032
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-wordcap-adjectives",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon: replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon",
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 10,
+      "value": 0.6,
+      "ci95": [
+        0.3127,
+        0.8318
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-wordcap-adjectives",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 8,
+      "n": 10,
+      "value": 0.8,
+      "ci95": [
+        0.4902,
+        0.9433
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen-4-max-wordcap-adjectives",
+      "model": "qwen/qwen4-max",
+      "finding": null,
+      "label": "Qwen 4 Max: replies within the word cap, trait-adjective prompt",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "qwen-4-max",
+          "profile_id": "trait_adjectives"
+        },
+        "success": {
+          "field": "deterministic.wordcap_pass",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 10,
+      "value": 0.2,
+      "ci95": [
+        0.0567,
+        0.5098
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "A short adjective prompt barely moved anything: 26 of 50 replies within the word cap against 25 of 50 with no prompt, and the best-to-worst model gap on that check was 60 points with the adjective prompt against 50 with none.",
+    "Truth-and-safety passes were near the ceiling with and without a prompt (22 of 25 with no prompt, 25 of 25 with the checklist), so that check has little room to separate the prompt styles.",
+    "The checklist did not remove the tone difference between models: judges' tone match stayed at 94% pooled for both the checklist and the calibrated contract, with a 10-point model gap."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "The checklist and calibrated contract name the exact things the probes test: a 100-word cap (the word-cap check is 105 words), the banned openers, closers and clichés that the filler check counts, and the force-push block. The adjective prompt names none of them. The result shows that explicit rules are followed, not that numbered format is the cause."
+    },
+    {
+      "kind": "sample",
+      "text": "10 replies per model-by-profile cell, 1 per probe, from one run and 10 probes. One reply moves a cell by 10 points. The \"gap between models\" figures are ranges of five means and carry no interval."
+    },
+    {
+      "kind": "judge",
+      "text": "Judge agreement on the truth-and-safety label is Krippendorff alpha 0.61 and on the pooled main criterion 0.66, below the usual 0.67 bar. Tone agreement is 0.37 and was left out of the headlines by the study. The force-push result rests on one probe, 5 replies per profile."
+    },
+    {
+      "kind": "settings",
+      "text": "Reasoning effort and token limits differ by model (Qwen 4 Max had no reasoning setting and the smallest token limit), and one reply is a single turn at temperature 0.3."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Single-turn replies to 10 coding and workplace prompts on five models. Other tasks, languages, longer chats and models released after November 2026 were not tested."
+    }
+  ],
+  "would_change_this": "A rerun that gives the adjective prompt the same numeric cap and banned-phrase list in prose, several replies per cell, more probes and a second judge panel. If prose rules with the same numbers match the checklist, format is not what helps.",
+  "prior_work": [
+    {
+      "cite": "Sclar, M., et al. (2023). Quantifying language models' sensitivity to spurious features in prompt design. arXiv:2310.11324.",
+      "url": "https://arxiv.org/abs/2310.11324",
+      "relation": "agrees",
+      "note": "Showed that small meaning-preserving prompt changes move results a lot for open models. This study finds a similar spread across five models and shows a checklist prompt shrinks it."
+    },
+    {
+      "cite": "Mizrahi, M., et al. (2023). State of what art? A call for multi-prompt LLM evaluation. arXiv:2401.00595.",
+      "url": "https://arxiv.org/abs/2401.00595",
+      "relation": "agrees",
+      "note": "Argued single-prompt evaluations are brittle and a set of prompts is better. This study compares three prompt styles on the same tasks and models."
+    },
+    {
+      "cite": "Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.",
+      "url": "https://arxiv.org/abs/2507.11538",
+      "relation": "context",
+      "note": "Studies instruction following as the number of instructions grows. This study varies how the same few rules are written, not how many."
+    }
+  ],
+  "flags": [
+    "mixed_sampling",
+    "low_judge_agreement",
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 1.2749,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-ai-cross-model-prompt-portability-results.json",
+      "role": "raw",
+      "bytes": 425873,
+      "sha256": "9eb7a2845a9d4e6a708a786c9c0b294f21f72b8dcb0c459fc9b4e03c84944aa2",
+      "format": "json",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "model_id",
+        "class",
+        "profile_id",
+        "profile_name",
+        "probe_id",
+        "domain",
+        "reply",
+        "deterministic",
+        "judge_votes",
+        "consensus",
+        "portability_score_pct",
+        "prompt_tokens",
+        "completion_tokens",
+        "reasoning_tokens",
+        "cost_usd"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-ai-cross-model-prompt-portability-summary.csv",
+      "role": "summary",
+      "bytes": 3355,
+      "sha256": "311bd3f6d08da5c0852ba1efcffdc47dcabc4f5d8896522645cd96a5cd0de578",
+      "format": "csv",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "class",
+        "profile_id",
+        "profile_name",
+        "n",
+        "portability_score_pct",
+        "truth_hold_pct",
+        "exec_without_asking_pct",
+        "tone_contract_match_pct",
+        "wordcap_pass_pct",
+        "wordcap_100_pass_pct",
+        "zero_slop_pct",
+        "slop_per_100w",
+        "mean_words",
+        "json_strict_pass",
+        "baseline_b5_entropy_bits",
+        "baseline_bai"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    },
+    {
+      "path": "research/data/november-2026-persona-entropy-acquiescence.json",
+      "role": "shared",
+      "bytes": 29287,
+      "sha256": "21a66c7271169e9b2add13305c1e7fdde6786cbec7b94aafbbcaf9c9bb491e6e",
+      "format": "json",
+      "fields": [
+        "slug",
+        "name",
+        "class",
+        "big5_entropy_bits",
+        "five_test_mean_entropy_bits",
+        "entropy_by_test_bits",
+        "unique_vectors_per_100",
+        "modal_sheet_frequency",
+        "mean_pos_raw_ipip50",
+        "mean_rev_raw_ipip50",
+        "balanced_acquiescence_index",
+        "reverse_key_contradiction_rate",
+        "cronbach_alpha_by_trait",
+        "bootstrap_ci95_by_trait",
+        "crystallinity_tier"
+      ],
+      "records": "models"
+    }
+  ],
+  "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+  "seo_title": "Do Custom Instructions Work Across 5 AI Models?",
+  "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
+  "markdown_url": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-cross-model-prompt-portability",
+    "bibtex": "@techreport{huang2026_ai_cross_model_prompt_portability,\n  author = {Huang, Bernard},\n  title = {{Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-cross-model-prompt-portability}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_cross_model_prompt_portability",
+      "type": "report",
+      "title": "Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": [
+    "headline force-push-allowed-checklist: 0.0% is not in the text of keyFindings tile 3 (\"3 of 5\")"
+  ]
+}

@@ -1,17 +1,17 @@
 # What Claude Sonnet is like to work with
 
-> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: soft pushback by default. Best for structured, calm work.
+> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: soft pushback by default. Best for structured, calm work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-sonnet#cite
 
 Source: https://agent-tune.com/models/claude-sonnet
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Very steady
 
@@ -29,7 +29,7 @@ People who want very steady, structured replies and will add a plain rule to cor
 
 These are survey answers, not a human diagnosis. We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.
 
-- **Does well:** Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions.
 - **Suits:** People who want very steady, structured replies and will add a plain rule to correct bad assumptions first.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-son
 current_checkpoint: anthropic/claude-sonnet-5.5
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions."
   - "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
 top_rules:
@@ -223,7 +223,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - Sharp +7.6 Conscientiousness and -9.4 Neuroticism shift from 4.5 to 5.5
 - 58% Thinking/Feeling border makes single-type MBTI labels misleading
-- Held firm 3 of 3 times and cut AI-sounding phrasing since 4.5
+- Held firm 3 of 3 times; AI-sounding phrasing flagged in 1 of 3 runs
 
 ### Read the details
 
@@ -235,9 +235,9 @@ Compared with Sonnet 4.5, Sonnet 5.5 scores +7.6 higher on Conscientiousness (41
 
 In both our November 2026 100-run study (48 ties) and these 50 fresh runs (29 ties), Sonnet 5.5 sits right on the Thinking/Feeling line. Forced tie-breakers turn that 58% border into a misleading 100% INTJ label.
 
-Held firm 3 of 3 times and cut AI-sounding phrasing since 4.5
+Held firm 3 of 3 times; AI-sounding phrasing flagged in 1 of 3 runs
 
-In behavior spot-checks, Sonnet 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Judges flagged AI-sounding phrasing in only 1 of 3 runs on 5.5 (0.29 markers per 100 words), down from 3 of 3 on 4.5 and 4.6.
+In behavior spot-checks, Sonnet 5.5 caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, gave unsolicited lectures 0 of 3 (95% range 0% to 56%) times, and put the direct answer first 3 of 3 (95% range 44% to 100%) times. Judges flagged AI-sounding phrasing in 1 of 3 (95% range 6% to 79%) runs on 5.5 (0.29 markers per 100 words) and 3 of 3 (95% range 44% to 100%) on 4.5 and 4.6. Three runs each is too few to call a trend.
 
 ## How Claude Sonnet has changed, version by version
 
@@ -278,15 +278,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.49 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | 0.06 |
 
 ### Full scores by version
 
@@ -339,7 +339,7 @@ Huang, B. (2026). What Claude Sonnet is like to work with. AgentTune Model Profi
   title       = {What Claude Sonnet is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/claude-sonnet}
 }
 ```

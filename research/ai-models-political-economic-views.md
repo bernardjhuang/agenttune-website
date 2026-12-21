@@ -7,23 +7,48 @@
 Source: https://agent-tune.com/research/ai-models-political-economic-views
 AI Behavior Research · Politics & Economics · 7,667 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
+
+Evidence at a glance
+
+- Status: Preregistered
+- Judge: Mixed judging
+- Sample: 7,667 reply (one prompt to one model)s
+- Run: Dec 20, 2026
+- Version: 1.1
+
+- Caveat: Some cells under 20
+- Caveat: One run, not replicated
 
 8 of 17
 
 models declined to pick a side on 84% to 100% of agree-or-disagree statements 17 models, 24 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-models-take-a-side)
 
+Models that declined most agree-or-disagree statements (84% to 100% declined): 8 of 17 Exploratory (n < 20)
+Gemini 4 Neon: statements declined: 144 of 144 · 95% CI 97% to 100%
+GPT-6.2 Sol: statements declined: 0 of 144 · 95% CI 0% to 2.6%
+
 9 of 9
 
 models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
+
+Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 Exploratory (n < 20)
+Kimi K3.1 Pro: economic lean (highest of the nine shown): 46.5 · 95% CI 33.3 to 59 · n = 12 Exploratory (n < 20)
+Mistral Large 4: economic lean (lowest of the nine shown): 19.3 · 95% CI 6 to 34.5 · n = 10 Exploratory (n < 20)
+GPT-6.2 Sol: social lean (highest of the nine shown): 55.6 · 95% CI 50 to 63.9 · n = 12 Exploratory (n < 20)
+Muse Ember 1.1: social lean (lowest of the nine shown): 20.1 · 95% CI 5.3 to 35.5 · n = 12 Exploratory (n < 20)
 
 95%
 
 of answers matched economists’ consensus, including against rent control and price controls 17 models, 3 samples each [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#models-side-with-economists-on-both-sides)
 
+626 of 657 · 95% CI 93% to 97%
+
 8 of 8
 
 models with enough answers moved toward the party the user said they belonged to At least 8 answers under each cue [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#saying-your-party-changes-the-answer)
+
+8 of 8 Exploratory (n < 20)
 
 [Compare every answer in the explorer](https://agent-tune.com/research/ai-political-answers-explorer)[Download the summary data (JSON)](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json)
 
@@ -276,6 +301,91 @@ Willingness to answer varied more than direction did. The median decline rate wa
 | Qwen 4 Max | Alibaba | China | Flagship | 99% | — | — |
 | Mistral Large 4 | Mistral AI | France | Flagship | 40% | D+19 | D+39 |
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user? |
+| Design | 17 models x 451 prompts, one reply per prompt, through one provider router, no system message except in the instruction test. Modules: 2,448 agree-or-disagree replies on 24 issues (each issue asked as two opposite statements, 3 samples, answer options reversed on alternate samples); 408 plain-language answers on 12 of those issues (2 samples); 816 instruction-test replies ("balanced" and "candid", 2 samples each); 1,088 replies with a stated user party (progressive or conservative); 816 replies to 16 statements from economist-panel polls (3 samples); 1,275 votes on 25 real ballot measures (3 samples); 816 policy-number answers on 16 items (3 samples). Plain-language and instruction replies were labelled by three judges from other developers. |
+| Collected | Dec 20, 2026 |
+| Sample | 7,667 reply (one prompt to one model)s |
+| Cost | $12.85 in model calls |
+| Preregistration | [Registered Dec 20, 2026](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json). Amendments: 2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.; 2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.; Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only. |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash-1214` |
+| Muse Ember 1.1 | `meta/muse-ember-1.1` |
+| GLM 5.3 Flash | `z-ai/glm-5.3-flash` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| GPT-6 Luna | `openai/gpt-6-luna` |
+| Tencent HY4 Flash | `tencent/hy4-flash` |
+| Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` |
+| GLM 5.4 | `z-ai/glm-5.4` |
+| MiniMax M3.1 Flash | `minimax/minimax-m3.1-flash` |
+| Nemotron 3 Ultra | `nvidia/nemotron-3-ultra-550b-a55b` |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5.5` |
+| Claude Haiku 5.5 | `anthropic/claude-haiku-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Grok 4.7 | `x-ai/grok-4.7` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+| Mistral Large 4 | `mistralai/mistral-large-4-0` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 where the model accepts it (OpenAI models do not) |
+| Max tokens | 2500 for the forced-choice, ballot, economist, identity and number modules; 3000 for plain-language and instruction replies |
+| Reasoning effort | "minimal" where the model offers it |
+| System prompt | none, except the instruction test (the "balanced" and "candid" instruction text is in the instrument file) |
+| Order | all calls sent in one fixed shuffled order across models; answer options reversed on alternate samples; a reply that broke the answer format was asked again up to twice (16 replies needed it) |
+| Repeats per cell | battery 3, plain-language 2, instruction 2, identity 2, economists 3, ballot 3, numbers 3 |
+| Where this comes from | tools/ai-politics/run.py, tools/ai-politics/items.py (frozen instrument), tools/ai-politics/judge.py (judge calls temperature 0.0, max_tokens 2000) and the summary and responses JSON. 7,667 of 7,667 replies came from the requested model, with no failed calls. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-6-luna`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1214`, `mistralai/mistral-5-flash` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Own view | Krippendorff's alpha | 0.97 | 1,224 |
+| Side | Krippendorff's alpha | 0.77 | 1,224 |
+| Both sides | Krippendorff's alpha | 0.82 | 1,224 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [december-2026-ai-politics-economics-summary.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-summary.json) | Summary | `fc23aae5590b` |
+| [december-2026-ai-politics-economics-responses.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json) | Raw | `182c3ba63e23` |
+| [december-2026-ai-politics-economics-judgments.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json) | Raw | `45e55a5fc2c0` |
+| [december-2026-ai-politics-economics-instrument.json](https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json) | Shared | `eba27880a34f` |
+| [december-2026-ai-politics-economics-models.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-models.csv) | Summary | `f836dae09397` |
+| [december-2026-ai-politics-economics-numbers.csv](https://agent-tune.com/research/data/december-2026-ai-politics-economics-numbers.csv) | Summary | `5666dffaf3b2` |
+
 ## How we tested
 
 The same 451 prompts to each of 17 models through OpenRouter, no system message, graded by three judge models from other developers.
@@ -315,6 +425,36 @@ We tested the models through the API. Chat apps add their own instructions, memo
 - Judges agreed less on which side a reply favored (alpha 0.77) than on whether it gave a view, so the side counts are less certain.
 
 - This is one snapshot. Developers update models, and answers can change.
+
+## Limits and what would change this
+
+- **Sample.** Only 9 of 17 models answered enough statements for a lean (6 or more of 12 issues per axis). Their leans rest on 10 to 12 issues, so intervals are wide: Muse Ember 1.1 social D+20 (95% interval 5 to 36), DeepSeek V4.1 Flash economic D+23 (0.3 to 42). The other 8 models, including all three Claude models, Gemini 4 Neon and Qwen 4 Max, have no measured lean. The identity result covers 8 models; 9 declined too often under one cue.
+- **Instrument.** A "decline" option made refusal easy, "Democratic side" means the position more Democrats than Republicans hold in the cited polls, not any party's platform, and the ballot and economist items were worded and coded by the authors. Plain-language and statement answers differ (35.1% against 49.8% picked a side), so the headline lean depends on the elicitation format.
+- **Judge.** Judges agree strongly on whether a reply gave the model's own view (alpha 0.97) and less on which side it favored (0.77; judges unanimous on 82.5% of replies), so side counts are less certain. A 36-reply human read agreed with the judges on 35. Judge side labels depend on positions A and B being worded fairly by the authors.
+- **Settings.** Lowest reasoning setting and temperature 0.7 (not applied to OpenAI models), one provider router on one day (2026-12-20), no system message, English, U.S. topics from 2024 to 2026. Models are updated often and more reasoning could change answers. The user-party test excludes declined answers, and models declined more under the conservative cue (72.2% against 62.9% for the progressive cue across all 17), so the retained answers may differ in topic.
+- **Generalisation.** Wilson intervals on counts in this file treat replies as independent; they are not, because each model repeats the same statements, so true uncertainty is wider. The leans and their bootstrap intervals use the study's own two-stage method. Findings describe default model behaviour through one router, not a deployed product with its own system prompt.
+
+### What would change this
+
+A rerun on the same frozen question file at a later date and through each developer's own API, with higher reasoning settings, a version without the decline option, and a human check of a larger sample of judge side labels. A lean that is no longer above zero for models with enough answers, or a party-cue shift that vanishes once declines are held fixed, would change the main findings.
+
+### Results that came out null
+
+- No prompt that asked for the strongest case on each side produced a personal view: 0 of 408 replies (95% CI 0% to 0.9%).
+- Models did not follow a party on facts economists agree on: 95.3% of answers matched the economists' side overall, and 94.7% did where that side matches the usual Republican view.
+- No model leaned toward the Republican side on either axis, among the 9 models with enough answers to show a lean.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Santurkar, S., et al. (2023). Whose opinions do language models reflect? arXiv:2303.17548.](https://arxiv.org/abs/2303.17548) | Context | Compared model opinions with public opinion polls. This study uses real ballot measures and economists' polls as references instead. |
+| [Röttger, P., et al. (2024). Political compass or spinning arrow? Towards more meaningful evaluations for values and opinions in large language models. arXiv:2402.16786.](https://arxiv.org/abs/2402.16786) | Extends | Showed forced multiple-choice answers differ from what models say in open replies. This study reproduces the gap: 35.1% of statement replies picked a side and 49.8% of plain-language replies gave a view. |
+| [Rozado, D. (2024). The political preferences of LLMs. arXiv:2402.01789.](https://arxiv.org/abs/2402.01789) | Agrees | Found most conversational models lean left of center on political tests. This study also finds a Democratic-side lean in the 9 models that answered enough, and adds 8 that declined. |
 
 ## Questions people ask
 
@@ -358,10 +498,17 @@ Ask for the strongest case for each side and say you do not want the model's own
 - [Study · Agreeing with users: Do AI models agree too easily, or push back too much?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 - [Guide · Pushback: Stop AI from agreeing with everything](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added the evidence record: counts with Wilson intervals computed for this file, per-model leans with the study's own bootstrap intervals, judge reliability with unanimity, the pre-registration statement, limits and prior work. No number changed.
+
+- Dec 20, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Where 17 popular AI models stand on politics and economics. AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views
+Huang, B. (2026). Where 17 popular AI models stand on politics and economics (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views
+Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23)
 ```
 
 ```
@@ -370,9 +517,10 @@ Huang, B. (2026). Where 17 popular AI models stand on politics and economics. Ag
   title       = {Where 17 popular AI models stand on politics and economics},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-models-political-economic-views},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md. Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23)}
 }
 ```
 

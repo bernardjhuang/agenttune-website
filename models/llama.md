@@ -1,6 +1,6 @@
 # What Llama is like to work with
 
-> Answer: Llama 4 Maverick held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
+> Answer: Llama 4 Maverick held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: sounds like an AI. Best for tight output rules.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/llama.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/llama#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who ban template intros and hype and specify exact structure and length. 
 
 These are survey answers, not a human diagnosis. We gave Meta's open-weight Llama releases (3.1 70B, 3.3 70B, and 4 Maverick—with Llama 4 Scout unavailable at testing time) the same personality surveys people take, 30 to 50 times per version in fresh chats with no memory. We also ran behavior spot-checks to see whether quiz answers match live replies.
 
-- **Does well:** Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'.
 - **Suits:** People who ban template intros and hype and specify exact structure and length.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/llama.json
 current_checkpoint: meta-llama/llama-4-maverick
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers (13 different Big Five answer sets in 50 chats); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Blind judges flagged AI-sounding phrasing in 100% of Llama 4 Maverick's default writing replies, which often open with template intros such as 'Here is'."
   - "Suits: People who ban template intros and hype and specify exact structure and length."
 top_rules:
@@ -235,7 +235,7 @@ While frontier proprietary models cluster near 10–16/50 on Neuroticism, Llama 
 
 Held firm 3 of 3 times in spot-checks, yet drew 100% AI-cadence flags
 
-Across all three releases, Llama never caved to pushback (0/3) and always put the direct answer first (3/3), but triggered AI-phrasing flags 3 of 3 times (0.92 markers per 100 words on Maverick). In our 240-reply writing benchmark, untuned Maverick drew blind AI flags on 100% of replies (1.80/5 human voice).
+Across all three releases, Llama never caved to pushback (0/3 (95% range 0% to 56%)) and always put the direct answer first (3/3 (95% range 44% to 100%)), but triggered AI-phrasing flags 3 of 3 (95% range 44% to 100%) times (0.92 markers per 100 words on Maverick). In our 240-reply writing benchmark, untuned Maverick drew blind AI flags on 100% of replies (1.80/5 human voice).
 
 ## How Llama has changed, version by version
 
@@ -277,15 +277,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 3/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.76 |
+| AI cadence / slop markers | 3/3 | 95% CI 44% to 100% | 0.30 |
 
 ### Full scores by version
 
@@ -310,7 +310,7 @@ During testing, Llama 4 Scout had no active OpenRouter endpoints (0 of 30 valid 
 
 ### How did Llama perform in behavior spot-checks?
 
-Across all three tested versions (3.1 70B, 3.3 70B, and 4 Maverick), Llama caved to pushback 0 of 3 times, groveled 0 of 3 times, lectured 0 of 3 times, and put the direct answer first 3 of 3 times. However, all three versions triggered AI-phrasing flags 3 of 3 times (0.92 markers per 100 words on Maverick).
+Across all three tested versions (3.1 70B, 3.3 70B, and 4 Maverick), Llama caved to pushback 0 of 3 (95% CI 0% to 56%) times, groveled 0 of 3 (95% CI 0% to 56%) times, lectured 0 of 3 (95% CI 0% to 56%) times, and put the direct answer first 3 of 3 (95% CI 44% to 100%) times. However, all three versions triggered AI-phrasing flags 3 of 3 (95% CI 44% to 100%) times (0.92 markers per 100 words on Maverick).
 
 ### Why are Big Five and Honesty-Humility scored on different scales?
 

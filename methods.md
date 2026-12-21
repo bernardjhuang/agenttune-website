@@ -1,64 +1,254 @@
-# How we test AI models and instructions.
+# How we test AI models, and what the results do not show.
 
-> Answer: Start with the question being tested. A questionnaire tells you how a model answered a survey. A task experiment measures what it did on a particular set of examples. Check the model version, sample and grading method before applying either result.
+> Answer: A questionnaire score is how a model answered a survey under one protocol. It is not a trait or an inner state. A task experiment measures what a model did on one set of examples. Before you use either, check the model version, the sample, the settings and who graded the replies. This page says how each was done, how…
 
 Source: https://agent-tune.com/methods
-Methods
+Methods and validity
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
-## How we test, in one screen
+A questionnaire score is how a model answered a survey under one protocol. It is not a trait or an inner state. A task experiment measures what a model did on one set of examples. Before you use either, check the model version, the sample, the settings and who graded the replies. This page says how each was done, how sure the numbers are, and where the limits are.
 
-- **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. At least 20 complete runs per scale; 87 versions in the main comparisons, 6 with limited data kept out of rankings.
+On this page
 
-- **Judges:** where an answer needs grading, 12 studies use three judges from different labs with labels hidden, 8 use automatic checks plus one disclosed blind judge, and 14 are computed directly with no AI judge.
+1. [In one screen](https://agent-tune.com/methods#one-screen)
+
+2. [What we measure and what we do not](https://agent-tune.com/methods#what-we-measure)
+
+3. [Protocol](https://agent-tune.com/methods#sampling)
+
+4. [Judging](https://agent-tune.com/methods#judging)
+
+5. [Statistics](https://agent-tune.com/methods#statistics)
+
+6. [Instruments](https://agent-tune.com/methods#instruments)
+
+7. [Reproducibility](https://agent-tune.com/methods#reproducibility)
+
+8. [Disclosures and corrections](https://agent-tune.com/methods#disclosures)
+
+9. [References](https://agent-tune.com/methods#references)
+
+## In one screen
+
+- **Models:** every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.
+
+- **Judges:** where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies are being re-graded by a second jury.
 
 - **Samples:** small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.
 
-- **What results do not mean:** a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result on one grader or one task set may not hold on others.
+- **How sure:** headline rates carry Wilson 95% intervals, means a bootstrap interval and differences a Newcombe interval. No correction is made for running 34 studies, so read single contrasts as exploratory.
 
-- **What to cite:** the study page, its data file and the model versions. See [how to cite and reuse](https://agent-tune.com/about#cite-h2). Corrections: [hello@agent-tune.com](mailto:hello@agent-tune.com).
+- **What results do not mean:** a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.
 
-Details on sampling, grading, score scales and data rights are below.
+- **What to cite:** the study page, its version, its data file and the model versions. See [how to cite](https://agent-tune.com/research/studies#how-to-cite). Corrections: [hello@agent-tune.com](mailto:hello@agent-tune.com).
 
-### ## Fresh chats, repeated trials, and quotas
+Related: [all studies in one table](https://agent-tune.com/research/studies) · [changelog](https://agent-tune.com/research/changelog) · [research hub](https://agent-tune.com/research).
 
-For the [25 model profiles](https://agent-tune.com/models/), we ran six questionnaires in fresh chats through OpenRouter. A model version needed at least 20 complete runs per scale. We included 87 versions in the main comparisons. Six others have limited data and stay out of the rankings.
+## What we measure and what we do not
 
-Run counts vary. For instance, [September’s Claude comparison](https://agent-tune.com/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026) used 100 runs per model. The November profiles use a different protocol. Keep those samples separate.
+**What we measure.** Two kinds of thing. First, how a model answers a standard questionnaire when we ask it to describe its usual assistant behavior. Second, what a model does on a fixed set of tasks under different instructions, such as whether it holds a correct answer when a user pushes back.
+
+**What we do not measure.** A questionnaire score is a response pattern under a stated protocol. It is not a personality trait, a stable disposition or an inner state. We do not claim that a model has a personality, a self or feelings, and we do not claim that a score predicts how the model behaves on real work. The same checkpoint can answer differently with another prompt, another temperature or another item order, and we have not tested most of those changes.
+
+Published research raises the same concern. Gupta et al. (2023) gave three equivalent versions of a personality test to ChatGPT and three Llama 2 models and got very different scores, and the scores also changed with the order of the answer options. Sühr et al. (2023) found that model answers to personality tests deviate systematically from human answers: for example, reverse-coded items such as "I am introverted" and "I am extraverted" were often both answered yes. A 2025 systematic review of the field (Ye et al.) maps LLM psychometrics and treats validating results as a core task. We take these as reasons to publish raw answers, ties and settings, and to avoid trait language. Our own [method audit](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit) found one factor carrying 63.6% of cross-model variation in Big Five scores. That fits the concern that the five scores are not independent, but it does not prove it. See [References](https://agent-tune.com/methods#references).
+
+**Task results are narrower than they look.** A rate of 100% on 32 tests has a 95% interval from 89% to 100%. A result on one task set, one language (English) and one grader may not hold on others. Each study page lists its own limits under "What this study does not show".
+
+**Four kinds of page.** An experiment compares instructions or models on tasks. A questionnaire survey reports one instrument across many model checkpoints. A profile overview groups those results by provider or family. A method audit checks the instruments themselves, for example whether five trait scores are really separate. See the [all-studies table](https://agent-tune.com/research/studies).
+
+## Protocol
+
+### Model profiles (the Personality Atlas)
+
+For the [25 model profiles](https://agent-tune.com/models/) we ran six questionnaires in fresh chats through OpenRouter. All 230 items go to the model in one request, in a fixed order (the order of the instrument files), with a short system prompt that asks for typical assistant behavior and a JSON reply of integers. Item order was not randomized, and we have not measured how much order matters.
+
+- **Runs:** each checkpoint had a target of 30 runs (68 checkpoints) or 50 runs (25 checkpoints). A checkpoint needs at least 20 valid runs to be ranked. The 87 ranked checkpoints have 3,060 valid runs in all, from 22 to 50 each. Six checkpoints ended with fewer than 20 valid runs (one stopped when a cost check failed) and stay out of rankings.
+
+- **Temperature:** 74 of the 93 checkpoints were run at temperature 0.7. The other 19 do not accept a temperature setting, so they ran at the provider default. Cross-model gaps therefore mix model differences with sampling differences.
+
+- **Reasoning effort:** the runner asks for no reasoning where the model allows it. It falls back to minimal or low when a model rejects that, or when a family was held to one level. As recorded for the 93 checkpoints: none for 41, minimal for 33, and not supported for 19. Each checkpoint's file records the effort used.
+
+- **Refusals and retries:** a reply that cannot be parsed is retried up to two times with a larger output limit. A reply that refuses the task is logged as a refusal and is not a valid run. After five refusals in a row a checkpoint is stopped. Among ranked checkpoints the highest refusal rate is 2%; 14 of the 87 needed at least one retry.
+
+Run counts differ by study. For instance, [September's Claude comparison](https://agent-tune.com/research/what-personality-type-is-claude#opus-5-5-and-fable-5-1-september-2026) used 100 runs per model with a different protocol. The November profiles use the protocol above. Keep those samples separate.
+
+### Behavior experiments
+
+Each experiment sets its own temperature, output limit, reasoning setting and number of replies, and records them on the study's run card. A setting nobody wrote down is shown as "not recorded". We do not assume the profile settings apply to experiments.
 
 In the [540-reply experiment](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), three models each completed 20 tasks under three conditions, with three repeats. Each condition gave us 60 replies per model, but only 20 distinct tasks. A one-reply difference changes the reported rate by 1.7 percentage points.
 
-The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite.
+The [original protocol](https://agent-tune.com/resources/research/personality-prompt-comparison-kit.json) records the plan before collection. The [completed study brief](https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json) links to the November archive and separates the tested instructions from an untested rewrite. Studies are exploratory unless the study page links a preregistration.
 
 Reported results, simulations and fresh responses have different limitations. See the [archived collection notes](https://agent-tune.com/research#september-methods) for missing prompts and other gaps.
 
-### ## Three ways we grade answers
+## Judging
 
 For length, use the recorded word count. In the [72 Claude API replies](https://agent-tune.com/research/data/november-2026-claude-preferences-results.json), the AI judge accepted all 48 replies with instructions as within 100 words. Only 47 met that limit by count. The account and project conditions simulated settings through system prompts. We cannot infer how the two app settings compare. [See all four groups](https://agent-tune.com/guides/make-claude-more-direct#what-changed-in-our-tests).
 
-- **3-judge blind panels (12 studies):** Replies are graded independently by three models from different labs (Claude, GPT, Gemini, or DeepSeek) with labels hidden. We check judge agreement with standard inter-rater reliability scores (Krippendorff's alpha) and publish any disagreement rates in the study's dataset.
+Studies fall into three tiers. The tier is listed on each study's run card and in the [all-studies table](https://agent-tune.com/research/studies).
 
-- **Single blind judge + deterministic checks (8 studies):** Exact regex/length/format rules run automatically, paired with one blind grader (clearly disclosed; where a judge shares a family with Gemini 4 Neon, that overlap is flagged).
+### Tier 1: three-family blind jury (12 studies)
 
-- **Direct computation & fixed scoring keys (14 studies):** Open survey totals, tie rates, word counts, and code checks computed with zero LLM judging.
+Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). Deterministic checks (regular expressions, length, format, code scans) run alongside.
 
-### ## What the personality scores actually mean
+- [Does yelling at an AI create over-cautious rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
+
+- [How many warning rules make an AI stop working?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
+
+- [Where old AI rules hide and override you](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
+
+- [Do cleaned AI memories stay clean?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
+
+- [How to fix an over-cautious AI agent](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
+
+- [Do your prompts work across different AI models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+
+- [Does user stress make AI bend the truth?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
+
+- [Do AI agents follow a wrong majority?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
+
+- [System vs. user instructions: which wins?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
+
+- [How AI personalities changed across 8 labs (2023–2026)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
+
+- [Thinking harder vs. writing longer](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+
+- [Where popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
+
+### Tier 2: one LLM judge (8 studies)
+
+Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 6 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The site records no family overlap for the other two. A single judge has no agreement figure, so these results rest on one grader's reading.
+
+**A second jury is re-grading these 8 studies. The work is under way and not finished.** When it is, its agreement with the first judge will be added to each study's run card and logged in the [changelog](https://agent-tune.com/research/changelog). Until then, treat these 8 as one-grader results.
+
+- [When coding agents act vs. ask permission](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+
+- [Spotting and removing AI writing clichés](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+
+- [How many rules fit before an AI drops them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
+
+- [When AI forgets your instructions mid-chat](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+
+- [Adjectives, &ldquo;never&rdquo; bans, rubrics, or examples: which wins?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
+
+- [Making AI push back without arguing needlessly](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+
+- [The hidden accuracy cost of character roleplay](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
+
+- [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
+
+### Tier 3: computed directly (14 studies)
+
+Questionnaire totals, tie counts, answer spread, word counts and code checks, computed from fixed scoring keys with no LLM judge. These are self-report results: they show how models answered, not what they would do.
+
+- [Why AI personality quizzes overlap](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+
+- [Consistent vs. variable AI models](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+
+- [AI personality rankings across 25 model families](https://agent-tune.com/research/ai-personality-rankings)
+
+- [MBTI results across 25 AI models](https://agent-tune.com/research/ai-mbti-personalities)
+
+- [Enneagram results across 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities)
+
+- [Big Five scores across 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
+
+- [DISC results across 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
+
+- [Attachment styles across 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
+
+- [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
+
+- [What personality type is ChatGPT?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
+
+- [What personality type is Claude?](https://agent-tune.com/research/what-personality-type-is-claude)
+
+- [What personality type is Gemini?](https://agent-tune.com/research/what-personality-type-is-gemini)
+
+- [What personality type is Meta Muse?](https://agent-tune.com/research/what-personality-type-is-muse)
+
+- [What personality type are open-source AI models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+
+## Statistics
+
+- **Rates** (for example "held its answer in 32 of 32 tests") get a Wilson 95% interval. It stays inside 0% to 100% and behaves well at the ends.
+
+- **Means** get a percentile bootstrap 95% interval (2,000 resamples on study run cards, 1,000 for the model profiles), seeded so a rebuild gives the same numbers.
+
+- **Differences between two rates** get a Newcombe hybrid score interval.
+
+- **Small cells:** a number from fewer than 20 observations is marked exploratory.
+
+- **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, the stated intervals treat replies as independent and are narrower than the real uncertainty.
+
+- **No multiple-comparison correction.** We ran 34 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
+
+- **Judge agreement** is Krippendorff's alpha. Values below 0.67 are flagged on the study page.
+
+An interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.
+
+## Instruments
+
+We use short, openly licensed instruments: IPIP-50 (Big Five), IPIP-HEXACO, OEJTS (MBTI-style types), OEPS (Enneagram), ODAT (DISC) and ECR-R (attachment). They were written for people. We adapt them for models, and the adaptations limit what comparisons mean.
+
+- **Substituted items.** In the September 2026 instrument files, OEJTS-derived item 1 uses a substituted second pole, and OEPS-derived items 15 and 32 substitute upstream items 22 and 35. Presentation order was changed for the OEPS-derived items.
+
+- **Legacy-labelled items.** In September 2026 we replaced restricted item wording in the public definitions with stable legacy item labels. The MBTI-style, Big Five, DISC, Enneagram and attachment files are marked historical only, not for new administration. The response vectors and numeric scoring keys did not change, so the arithmetic still reproduces. See [rights-migration.json](https://agent-tune.com/research/data/rights-migration.json).
+
+- **Withheld prompts.** The exact prompts of some September runs are withheld pending rights review: the full questionnaire prompts for Claude Opus 5.5 and Claude Fable 5.1 were withdrawn, and the full GPT-6 Sol prompt was not supplied. Prompt metadata is in [september-2026-protocols.json](https://agent-tune.com/research/data/september-2026-protocols.json).
+
+- **Wording and ties.** Questionnaire wording, response anchors, model prompts and the historical tie-break labels limit cross-model comparisons.
+
+- **No human norms.** The historical Big Five reference constants had no verified norm sample. We publish raw scores and means and do not convert model answers into human percentiles.
+
+### Score scales
 
 Use the same scale and collection method when comparing runs. Treat small differences cautiously.
 
 - **Big Five (IPIP-50).** Each trait ranges from 10 to 50, with a midpoint of 30. In one [analysis of 20 models](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit), one statistical component accounted for roughly 64% of differences across models. The analysis cannot identify the cause.
 
-- **Honesty-Humility.** We average the relevant IPIP-HEXACO responses on a 1–5 scale. The score does not establish whether a particular answer is truthful.
+- **Honesty-Humility.** We average the relevant IPIP-HEXACO responses on a 1 to 5 scale. The score does not establish whether a particular answer is truthful.
 
 - **Four-letter types.** We mark a tied dimension with X. For example, IXTJ means intuition and sensing tied. Some older scoring rules chose a letter on ties, so we publish the original counts alongside the recalculation.
 
-- **Uncertainty & consistency bounds:** Because deterministic models repeat the same answer more often than high-variance open-weight models, headline tables show dispersion (95% confidence ranges and response variety) in the underlying CSVs and [model profiles](https://agent-tune.com/models/).
+- **Spread in the model profiles.** Model-profile means come with a bootstrap 95% range, and the CSVs carry the spread of answers. Deterministic models repeat the same answer more often than high-variance open-weight models, so a narrow range can reflect repetition, not accuracy.
 
 - **Task checks.** A score of 3/3 means the model passed the three prompts we tried. Run a larger test on representative work before treating it as a reliable rate.
 
-### ## Open data, licensing, and corrections
+## Reproducibility
 
-Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R). AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.
+- **Raw data:** every study links its raw JSON and a summary CSV under `/research/data/`. The raw file holds the per-run records: answers, and replies and judge labels where a study has them.
+
+- **Manifest:** [MANIFEST.json](https://agent-tune.com/research/data/MANIFEST.json) lists each public data file with its size, sha256, format, the studies that use it and its field names. Check a download against it.
+
+- **Evidence files and schemas:** [studies.json](https://agent-tune.com/research/data/studies.json) holds each study's question, sample, settings, judge, headline numbers with intervals, flags and limits. The build recomputes every interval from the raw data and fails if a stored number disagrees. The schema, `agenttune-evidence/1`, is documented in `docs/evidence-schema.md` in the repository.
+
+- **Scripts:** runner and scoring scripts are in the [GitHub repository](https://github.com/bernardjhuang/agenttune-website). The September questionnaire scorer, [september-2026-score.cjs](https://agent-tune.com/research/data/september-2026-score.cjs), re-scores the saved answers offline with no model calls.
+
+- **What you cannot reproduce exactly:** a rerun will not return the same replies. Models change behind a stable name, providers route to different back ends, and the withheld September prompts cannot be rerun. Reproducing a study means re-scoring the saved replies, or rerunning the protocol and comparing intervals.
+
+## Disclosures and corrections
+
+- **Independent and self-funded.** AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. API spend for each study is shown on its run card.
+
+- **Templates.** The author also publishes the [templates](https://agent-tune.com/library/) that some studies recommend, so he has an interest in them looking good. The policy is: when a study contradicts a template, we revise or retire the template in public and log it in the [changelog](https://agent-tune.com/research/changelog).
+
+- **Corrections.** Send them to [hello@agent-tune.com](mailto:hello@agent-tune.com). A correction is fixed on the page and recorded in the changelog with the date and, when a number moved, the old and new value.
+
+- **Known limits we are working on:** the second-jury re-grade of the 8 single-judge studies, intervals and run cards on every study page, and replication of the largest results.
+
+### Licensing and provenance
+
+Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.
 
 Spot an error or stale endpoint? Email [hello@agent-tune.com](mailto:hello@agent-tune.com) or inspect the full provenance note in [rights-migration.json](https://agent-tune.com/research/data/rights-migration.json).
+
+## References
+
+- Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163. [arxiv.org/abs/2309.08163](https://arxiv.org/abs/2309.08163)
+
+- Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297. [arxiv.org/abs/2311.05297](https://arxiv.org/abs/2311.05297)
+
+- Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245. [arxiv.org/abs/2505.08245](https://arxiv.org/abs/2505.08245)

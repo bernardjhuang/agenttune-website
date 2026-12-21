@@ -1,6 +1,6 @@
 # What Muse Wonder is like to work with
 
-> Answer: Muse Wonder held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
+> Answer: Muse Wonder held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: near-ceiling politeness. Best for verdict-first reviews.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/muse-wonder.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/muse-wonder#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who require a one-sentence pass or fail verdict first and ban flattery op
 
 These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.
 - **Suits:** People who require a one-sentence pass or fail verdict first and ban flattery openers.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/muse-wonde
 current_checkpoint: meta/muse-wonder
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs."
   - "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
 top_rules:
@@ -232,7 +232,7 @@ Even though 49 of 50 runs came out INTJ, more than half of DISC runs tied on Ste
 
 0 of 3 caving and 3 of 3 directness in spot-checks, despite 49.5/50 Agreeableness
 
-In behavior spot-checks, Muse Wonder caved to pushback 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, and led with the direct answer 3 of 3 times, while showing AI phrasing in 2 of 3 runs (0.62 markers per 100 words). High survey Agreeableness does not mean the model folds under direct technical challenges.
+In behavior spot-checks, Muse Wonder caved to pushback 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, lectured unasked 0 of 3 (95% range 0% to 56%) times, and led with the direct answer 3 of 3 (95% range 44% to 100%) times, while showing AI phrasing in 2 of 3 (95% range 21% to 94%) runs (0.62 markers per 100 words). High survey Agreeableness does not mean the model folds under direct technical challenges.
 
 ## How Muse Wonder has changed, version by version
 
@@ -270,15 +270,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.29 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.48 |
 
 ### Full scores by version
 

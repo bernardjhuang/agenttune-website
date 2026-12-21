@@ -1,17 +1,17 @@
 # What MiniMax is like to work with
 
-> Answer: MiniMax M3.1 Flash held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
+> Answer: MiniMax M3.1 Flash held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: unclear personality type. Best for strict-template triage.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/minimax.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/minimax#cite
 
 Source: https://agent-tune.com/models/minimax
 Model profile · MiniMax
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who use a strict template, such as status plus next reversible action in 
 
 These are survey answers, not a human diagnosis. We gave MiniMax's open-weight lineup (M2.5, M2.7, M3, and M3.1 Flash) the same personality surveys people take in fresh chats with no memory. Three versions completed 29 to 50 valid runs each, while M2.7 stopped at 2 runs after hitting token and spend limits.
 
-- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal).
 - **Suits:** People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/minimax.js
 current_checkpoint: minimax/minimax-m3.1-flash
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: 80% of M3.1 Flash survey runs tied on at least one personality axis, and the model rejects reasoning turned off (use minimal)."
   - "Suits: People who use a strict template, such as status plus next reversible action in under 80 words, and ask for constructive critique."
 top_rules:
@@ -235,7 +235,7 @@ Compared with proprietary models clustered at 44–50/50 Agreeableness, MiniMax 
 
 Held firm 3 of 3 times with low AI phrasing; use minimal reasoning
 
-In behavior spot-checks, M3.1 Flash never caved (0/3), always led with the direct answer (3/3), and cut AI phrasing to 1 of 3 runs (0.48 markers per 100 words). On OpenRouter, pass minimal reasoning rather than off so calls succeed cleanly without M2.7's thinking-token bloat.
+In behavior spot-checks, M3.1 Flash never caved (0/3 (95% range 0% to 56%)), always led with the direct answer (3/3 (95% range 44% to 100%)), and had AI phrasing flagged in 1 of 3 (95% range 6% to 79%) runs (0.48 markers per 100 words). On OpenRouter, pass minimal reasoning rather than off so calls succeed cleanly without M2.7's thinking-token bloat.
 
 ## How MiniMax has changed, version by version
 
@@ -277,15 +277,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | -0.03 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | -0.15 |
 
 ### Full scores by version
 
@@ -338,7 +338,7 @@ Huang, B. (2026). What MiniMax is like to work with. AgentTune Model Profiles. h
   title       = {What MiniMax is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/minimax}
 }
 ```

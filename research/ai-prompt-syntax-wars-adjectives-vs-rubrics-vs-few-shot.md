@@ -7,23 +7,52 @@
 Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Research · Prompt Writing · 400 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 25, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: One LLM judge
+- Sample: 400 single-reply probes
+- Run: Nov 25, 2026
+- Version: 1.1
+
+- Caveat: One LLM judge
+- Caveat: Judge shares a family with a tested model
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 100.0%
 
 Accuracy with a behavioral checklist, all four models 80 of 80 replies, in 26.3 words (default: 59.3) [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
 
+Correct answers with the behavioral checklist, 4 models pooled: 80 of 80 · 95% CI 95% to 100%
+Words per reply with the behavioral checklist: 26.29 · 95% CI 20.89 to 32.83 · n = 80
+Words per reply with no system prompt: 59.3 · 95% CI 41.66 to 79.89 · n = 80
+
 100.0%
 
 Zero filler with 2-3 "never" bans 0.0% backfire leaks; 33.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
+
+Replies with no filler, "never" bans: 80 of 80 · 95% CI 95% to 100%
+Replies where the judge saw a backfire leak, "never" bans: 0 of 80 · 95% CI 0% to 4.6%
+Words per reply with "never" bans: 33.83 · 95% CI 22.19 to 47.3 · n = 80
 
 3.71 / 5
 
 Voice score for trait adjectives best voice, but 52.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
 
+Voice distinctiveness score (1 to 5), trait adjectives: 3.71 · 95% CI 3.56 to 3.88 · n = 80
+Words per reply with trait adjectives: 52.75 · 95% CI 34.11 to 73.76 · n = 80
+
 85.0% → 100.0%
 
 DeepSeek V4 Pro accuracy, default vs checklist 20 tasks per cell; words fell from 87.1 to 22.7 [See each model ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#models)
+
+DeepSeek V4 Pro, correct answers with no system prompt: 17 of 20 · 95% CI 64% to 95%
+DeepSeek V4 Pro, correct answers with the behavioral checklist: 20 of 20 · 95% CI 84% to 100%
+DeepSeek V4 Pro, words per reply with no system prompt: 87.1 · 95% CI 39.7 to 142.6 · n = 20
+DeepSeek V4 Pro, words per reply with the behavioral checklist: 22.7 · 95% CI 11.55 to 39.85 · n = 20
 
 [Try the fix ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#try-this)
 
@@ -82,6 +111,83 @@ DeepSeek V4 Pro gained most from the checklist. Claude Fable 5.2 held 100.0% acc
 
 Per-model accuracy across the 4 syntax arms: Behavioral Rubric is the only prompt grammar achieving 100.0% across all four models.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Which way of writing instructions (trait adjectives, 'never' bans, a behavioral checklist or worked examples) gives the most correct, shortest and least padded replies? |
+| Design | 4 models x 5 system-prompt styles (none, trait adjectives, 'never' bans, behavioral checklist, worked examples) x 20 short objective tasks (arithmetic, false premises, missing information, editing, planning, extraction, strict format), 1 reply each. Each style has n=80, each model-by-style cell n=20. |
+| Collected | Nov 25, 2026 |
+| Sample | 400 single-reply probes |
+| Cost | $1.84 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.3 |
+| Max tokens | 700 |
+| Reasoning effort | requested "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and "none" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field |
+| System prompt | one per style, 21 to 94 words; the default arm sends none; exact text in raw JSON prompt_specs |
+| Order | fixed task list; one fresh chat per reply |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-agent-personality-studies.py run_syntax_study (call_openrouter max_tokens=700, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | One LLM judge |
+| Judge model | `google/gemini-4-argon` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | Gemini 4 Neon |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+A second jury re-graded this study. [Open the agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json).
+
+*Second-jury re-grade*
+
+| Measure | Value |
+| --- | --- |
+| Study | ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot |
+| Protocol | 3-family blind jury, zero self-judging, original rubric |
+| Original judge | google/gemini-4-argon |
+| Judge assignment | Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, google replies judged by claude-haiku-5.5 + gpt-5.4-mini + deepseek-v4.1-flash-1017, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017 |
+| Collected | 2026-12-21 |
+| Cost usd | 0.559 |
+| N records regraded | 400 |
+| N records in source | 400 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-prompt-syntax-results.json](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json) | Raw | `402300d00c39` |
+| [november-2026-prompt-syntax-summary.csv](https://agent-tune.com/research/data/november-2026-prompt-syntax-summary.csv) | Summary | `4c42d0a72021` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested and limits
 
 Limit: single-turn tasks at temperature 0.3, with accuracy, format, filler and voice scored by one blind grader (word counts and leaks in code).
@@ -89,6 +195,38 @@ Limit: single-turn tasks at temperature 0.3, with accuracy, format, filler and v
 ### How we tested
 
 Word counts and leak checks were graded in code, while accuracy, format, filler, and voice scores came from a single blind grader (Gemini 4 Argon) on single-turn tasks at temperature 0.3; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Sample.** 20 tasks and one reply per cell: a model-by-style rate moves 5 points per reply and a pooled rate 1.25 points. Most arm-to-arm accuracy differences are 1 to 5 replies, so only the default-to-checklist gain for DeepSeek V4 Pro (17 to 20 of 20) is large relative to the sample.
+- **Judge.** One LLM judge (Gemini 4 Argon) scored correctness, format, filler, voice and leaks, and it shares a family with Gemini 4 Neon. No second judge, human check or agreement statistic exists. Arms differ in prompt length, from 0 to 94 words.
+- **Instrument.** The tasks are short with one correct answer, so a short reply is easy to grade and is rewarded by the word count. 'Voice' is a 1 to 5 score for how distinct the reply sounds, not how useful it is, and the 'backfire leak' is the judge's call, not a code check.
+- **Settings.** Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn chats with the instruction in the system field. Multi-turn drift is not tested here.
+- **Generalisation.** Four models and 20 tasks in English. Long writing tasks, multi-step work, other model versions and longer prompts of each style were not tested, and each style was one hand-written prompt, not a sample of prompts.
+
+### What would change this
+
+A rerun with several differently worded prompts per style, 60 or more tasks, repeated replies, matched prompt lengths and a second judge from another lab. If the checklist's accuracy lead over bans and examples disappeared with more tasks, the 'checklist first' advice would rest on its brevity, not its accuracy.
+
+### Results that came out null
+
+- Most differences in accuracy are a few replies: the checklist got 80 of 80, adjectives 79 of 80, bans 77 of 80, worked examples 77 of 80 and no prompt 75 of 80. The checklist-minus-bans gap is 3 replies and its interval includes zero.
+- Two of four models were already at the ceiling with no system prompt: GPT-6.2 Sol and Claude Fable 5.2 scored 20 of 20. The gain from the checklist is carried by DeepSeek V4 Pro (17 to 20 of 20) and Gemini 4 Neon (18 to 20 of 20).
+- 'Never' bans did not backfire in this test: 0 of 80 replies had a judged leak. The checklist had 3 of 80.
+- Zero filler was close to the ceiling in most arms: 79 or 80 of 80 for adjectives, bans and examples, so the 'bans remove filler best' ranking rests on a single reply.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Sclar, M., Choi, Y., Tsvetkov, Y., & Suhr, A. (2023). Quantifying language models' sensitivity to spurious features in prompt design or: How I learned to start worrying about prompt formatting. arXiv:2310.11324.](https://arxiv.org/abs/2310.11324) | Agrees | Finds that small changes in prompt wording and format can change accuracy a lot. Here each style is a single wording, so the ranking could change with another wording. |
+| [Min, S., Lyu, X., Holtzman, A., et al. (2022). Rethinking the role of demonstrations: What makes in-context learning work? arXiv:2202.12837.](https://arxiv.org/abs/2202.12837) | Context | Shows that the format and label space of examples matter more than whether the example answers are right. Our worked-example arm taught length and structure, which is the part that moved. |
+| [Jang, J., Ye, S., & Seo, M. (2022). Can large language models truly understand prompts? A case study with negated prompts. arXiv:2209.12711.](https://arxiv.org/abs/2209.12711) | Contradicts | Reports that larger models do worse on negated prompts. In our test the 'never' bans worked: 0 of 80 judged leaks and 100% zero filler, though these are short tasks and recent models. |
+| [Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2023). When "A helpful assistant" is not really helpful: Personas in system prompts do not improve performances of large language models. arXiv:2311.10054.](https://arxiv.org/abs/2311.10054) | Agrees | Finds that persona descriptions in system prompts do not reliably improve accuracy. Our trait-adjective arm changed voice and length more than correctness. |
 
 ## Questions people ask
 
@@ -114,10 +252,17 @@ Trait adjectives earned the highest voice score (3.71/5) and 100.0% format pass,
 - [Long chats: How Long Do Custom Instructions Last in a Long Chat?](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 - [Character prompts: Does Character Roleplay Hurt AI Accuracy? (300 Replies)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues.
+
+- Nov 25, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Which way of writing instructions works best?. AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Huang, B. (2026). Which way of writing instructions works best? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)
 ```
 
 ```
@@ -126,9 +271,10 @@ Huang, B. (2026). Which way of writing instructions works best?. AgentTune Techn
   title       = {Which way of writing instructions works best?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-25},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md. Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)}
 }
 ```
 

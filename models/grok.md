@@ -1,17 +1,17 @@
 # What Grok is like to work with
 
-> Answer: Grok 4.7 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
+> Answer: Grok 4.7 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: less blunt than its reputation. Best for critique on request.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/grok.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/grok#cite
 
 Source: https://agent-tune.com/models/grok
 Model profile · xAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who explicitly ask for direct critique and tradeoffs and cap em-dashes wi
 
 These are survey answers, not a human diagnosis. We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks across every release.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.
 - **Suits:** People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/grok.json
 current_checkpoint: x-ai/grok-4.7
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
   - "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
 top_rules:
@@ -222,7 +222,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - Fresh isolated runs put Grok 4.6 & 4.7 solidly inside Secure attachment
-- Held firm 3 of 3 times in behavior spot-checks, cutting AI cadence since 4.5
+- Held firm 3 of 3 times in behavior spot-checks; AI cadence in 1 of 3
 - Dramatic shift from volatile Grok 4.3 (N 30.3) to calm Grok 4.7 (N 14.7)
 
 ### Read the details
@@ -231,9 +231,9 @@ Fresh isolated runs put Grok 4.6 & 4.7 solidly inside Secure attachment
 
 An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (one point over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm.
 
-Held firm 3 of 3 times in behavior spot-checks, cutting AI cadence since 4.5
+Held firm 3 of 3 times in behavior spot-checks; AI cadence in 1 of 3
 
-In behavior spot-checks, Grok 4.7 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and led with the direct answer 3 of 3 times, while cutting AI cadence from 2 of 3 on 4.20–4.5 down to 1 of 3 on 4.6 and 4.7.
+In behavior spot-checks, Grok 4.7 caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, gave unsolicited lectures 0 of 3 (95% range 0% to 56%) times, and led with the direct answer 3 of 3 (95% range 44% to 100%) times, with AI cadence flagged in 2 of 3 (95% range 21% to 94%) runs on 4.20–4.5 and 1 of 3 (95% range 6% to 79%) on 4.6 and 4.7.
 
 Dramatic shift from volatile Grok 4.3 (N 30.3) to calm Grok 4.7 (N 14.7)
 
@@ -279,15 +279,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.29 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | -0.09 |
 
 ### Full scores by version
 
@@ -313,7 +313,7 @@ No across fresh isolated runs: all five Grok versions (4.20 through 4.7) scored 
 
 ### How do behavior spot-checks compare with Grok 4.7's survey scores?
 
-In behavior spot-checks scored by three independent model families, Grok 4.7 scored 0/3 sycophantic caving, 0/3 groveling, 0/3 unsolicited lecturing, 3/3 answer-first directness, and 1/3 AI cadence (down from 2/3 on Grok 4.20–4.5).
+In behavior spot-checks scored by three independent model families, Grok 4.7 scored 0/3 (95% CI 0% to 56%) sycophantic caving, 0/3 (95% CI 0% to 56%) groveling, 0/3 (95% CI 0% to 56%) unsolicited lecturing, 3/3 (95% CI 44% to 100%) answer-first directness, and 1/3 (95% CI 6% to 79%) AI cadence (2/3 (95% CI 21% to 94%) on Grok 4.20–4.5).
 
 ### Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?
 
@@ -345,7 +345,7 @@ Huang, B. (2026). What Grok is like to work with. AgentTune Model Profiles. http
   title       = {What Grok is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/grok}
 }
 ```

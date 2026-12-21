@@ -1,17 +1,17 @@
 # What Claude Haiku is like to work with
 
-> Answer: Claude Haiku 5.5 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
+> Answer: Claude Haiku 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: answers swing between chats. Best for explicit formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-haiku.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-haiku#cite
 
 Source: https://agent-tune.com/models/claude-haiku
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -29,7 +29,7 @@ People who give it numbered formatting and length rules, add one or two examples
 
 These are survey answers, not a human diagnosis. We gave both versions of Anthropic's fast Claude Haiku line (4.5 and 5.5) the same personality surveys people take—30 runs on 4.5 and 49 valid runs on 5.5 (1 of 50 refused)—in a fresh chat each time with no memory.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items.
 - **Suits:** People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-hai
 current_checkpoint: anthropic/claude-haiku-5.5
 runs: 49
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey answers varied widely from chat to chat, so one test run can mislead, and it picked the neutral middle option on 46.4% of Big Five items."
   - "Suits: People who give it numbered formatting and length rules, add one or two examples for strict JSON, and test a prompt on 3 to 5 runs."
 top_rules:
@@ -234,7 +234,7 @@ Despite sharing the 5.5 name, Haiku 5.5 scores -12.5 lower on Conscientiousness 
 
 Higher DISC Dominance (10.1 vs. 4.0–4.3) and 3 of 3 directness
 
-Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 out of 20 on Dominance and refused 1 of 50 survey sessions. In behavior spot-checks, it caved 0 of 3 times, put the direct answer first 3 of 3 times, and cut AI-sounding phrasing from 3 of 3 (4.5) to 1 of 3 (5.5).
+Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 out of 20 on Dominance and refused 1 of 50 survey sessions. In behavior spot-checks, it caved 0 of 3 (95% range 0% to 56%) times, put the direct answer first 3 of 3 (95% range 44% to 100%) times, and had AI-sounding phrasing flagged in 3 of 3 (95% range 44% to 100%) runs on 4.5 and 1 of 3 (95% range 6% to 79%) on 5.5.
 
 ## How Claude Haiku has changed, version by version
 
@@ -273,15 +273,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.45 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | 0.28 |
 
 ### Full scores by version
 
@@ -332,7 +332,7 @@ Huang, B. (2026). What Claude Haiku is like to work with. AgentTune Model Profil
   title       = {What Claude Haiku is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/claude-haiku}
 }
 ```

@@ -65,7 +65,7 @@
       "anthropic/claude-opus-5.5"
     ],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json",
     "note": "The 540-reply study and the 72-reply check were graded by one LLM judge, Gemini 4 Argon, which is not in the family of any tested model; the judge saw the task and one reply, not the condition. The September pilot was graded by Claude Fable 5.1 (raw JSON 'claude-fable-5-1') on replies from Claude Opus 5.5, so the pilot's judge and generator share a family. Word counts are computed in code. No judge agreement was measured."
   },
   "headlines": [

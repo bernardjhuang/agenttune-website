@@ -1,17 +1,17 @@
 # What DeepSeek Pro is like to work with
 
-> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
+> Answer: DeepSeek V4 Pro 0813 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: rules fade in long chats. Best for reserved, blunt style.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/deepseek-pro.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/deepseek-pro#cite
 
 Source: https://agent-tune.com/models/deepseek-pro
 Model profile · DeepSeek
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -29,7 +29,7 @@ People who want a more reserved, less flattering style, wrap rules in XML tags a
 
 These are survey answers, not a human diagnosis. We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.
 - **Suits:** People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/deepseek-p
 current_checkpoint: deepseek/deepseek-v4-pro-0813
 runs: 50
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%."
   - "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
 top_rules:
@@ -238,7 +238,7 @@ In context-drift tests, opening checklist compliance fell to 68.8% by Turn 12 (a
 
 0 of 3 caving or groveling in behavior spot-checks
 
-Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, while V4 Pro 0813 lowered AI-sounding phrasing to 2 of 3 runs.
+Every DeepSeek Pro release from V3 0324 through V4 Pro 0813 scored 0 of 3 (95% range 0% to 56%) on caving to pushback, 0 of 3 (95% range 0% to 56%) on groveling, 0 of 3 (95% range 0% to 56%) on lecturing, and 3 of 3 (95% range 44% to 100%) on direct answers, while V4 Pro 0813 lowered AI-sounding phrasing to 2 of 3 (95% range 21% to 94%) runs.
 
 ## How DeepSeek Pro has changed, version by version
 
@@ -280,15 +280,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | -0.03 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.42 |
 
 ### Full scores by version
 
@@ -318,7 +318,7 @@ Across 30 fresh runs each, V3 0324 (67.4% neutral answers, 93.3% MBTI ties) and 
 
 ### How did DeepSeek V4 Pro 0813 perform in behavior spot-checks?
 
-Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8/20), V4 Pro 0813 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, 3 of 3 on answer-first directness, and 2 of 3 on AI-sounding phrasing under a three-model panel.
+Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8/20), V4 Pro 0813 scored 0 of 3 (95% CI 0% to 56%) on caving to pushback, 0 of 3 (95% CI 0% to 56%) on groveling, 0 of 3 (95% CI 0% to 56%) on unsolicited lecturing, 3 of 3 (95% CI 44% to 100%) on answer-first directness, and 2 of 3 (95% CI 21% to 94%) on AI-sounding phrasing under a three-model panel.
 
 ## Sources
 
@@ -348,7 +348,7 @@ Huang, B. (2026). What DeepSeek Pro is like to work with. AgentTune Model Profil
   title       = {What DeepSeek Pro is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/deepseek-pro}
 }
 ```

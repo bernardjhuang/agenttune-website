@@ -57,7 +57,7 @@
     "blind": true,
     "family_overlap": [],
     "reliability": [],
-    "rejudge": null,
+    "rejudge": "research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json",
     "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. No judge agreement was measured."
   },
   "headlines": [

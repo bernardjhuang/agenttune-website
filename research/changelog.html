@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research changelog | AgentTune Research</title>
+  <meta name="description" content="What changed on AgentTune research pages and when: new studies, revisions, corrections, data, method and site changes, newest first." />
+
+  <meta property="og:title" content="Research changelog" />
+  <meta property="og:description" content="What changed on AgentTune research pages and when: new studies, revisions, corrections, data, method and site changes, newest first." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agent-tune.com/research/changelog" />
+  <meta property="og:site_name" content="AgentTune" />
+  <meta property="og:image" content="https://agent-tune.com/og/hubs/research.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AgentTune research changelog" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Research changelog" />
+  <meta name="twitter:description" content="What changed on AgentTune research pages and when: new studies, revisions, corrections, data, method and site changes, newest first." />
+  <meta name="twitter:site" content="@bernardjhuang" />
+  <meta name="twitter:image" content="https://agent-tune.com/og/hubs/research.png" />
+
+  <link rel="canonical" href="https://agent-tune.com/research/changelog" />
+  <link rel="alternate" type="application/atom+xml" title="AgentTune research changelog (Atom)" href="https://agent-tune.com/research/changelog.xml" />
+  <link rel="alternate" type="application/json" title="AgentTune research changelog (JSON)" href="https://agent-tune.com/research/changelog.json" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agent-tune.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://agent-tune.com/research"},{"@type":"ListItem","position":3,"name":"Changelog","item":"https://agent-tune.com/research/changelog"}]}</script>
+
+  <script defer src="/consent.js" fetchpriority="low"></script>
+  <link rel="stylesheet" href="/resources/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+  .rx-wrap { max-width: var(--content-max, 77.5rem); }
+  .rx-intro { max-width: 46rem; }
+  .rx-intro p, .rx-intro li { font-size: 16.5px; line-height: 1.62; }
+  .rx-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .rx-links a { color: var(--accent-text); text-underline-offset: 3px; }
+  .rx-filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin: 22px 0 8px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .rx-filters label { display: block; font: 600 11px/1.2 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .rx-filters select { font: 400 14.5px/1.3 var(--font-sans); padding: 8px 10px; min-height: 40px; border: 1px solid var(--ink); border-radius: 2px; background: var(--surface); color: var(--ink); }
+  .rx-filters .rx-check { display: flex; align-items: center; gap: 8px; min-height: 40px; font: 500 14.5px/1.3 var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
+  .rx-filters .rx-check input { width: 18px; height: 18px; }
+  .rx-filters button { font: 500 14.5px/1.3 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
+  .rx-filters button:hover { background: var(--surface); }
+  .rx-status { font-size: 14px; color: var(--muted); margin: 8px 0 0; min-height: 1.4em; }
+  .rx-tablewrap { overflow-x: auto; margin: 12px 0 24px; }
+  .rx-tablewrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rx-table { width: 100%; min-width: 1080px; border-collapse: collapse; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font: 400 13.5px/1.45 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; background: transparent; }
+  .rx-table caption { text-align: left; font-size: 14px; color: var(--muted); padding: 0 0 8px; caption-side: top; }
+  .rx-table th, .rx-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border-soft); }
+  .rx-table thead th { font: 600 11px/1.3 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); background: var(--bg); vertical-align: bottom; position: sticky; top: 0; }
+  .rx-table thead th button { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; display: inline-flex; gap: 4px; align-items: center; min-height: 24px; }
+  .rx-table thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rx-table thead th[aria-sort="ascending"] button::after { content: " \2191"; }
+  .rx-table thead th[aria-sort="descending"] button::after { content: " \2193"; }
+  .rx-table tbody th { font-weight: 600; background: var(--bg); min-width: 15rem; max-width: 19rem; }
+  .rx-table tbody th a { color: var(--ink); text-underline-offset: 3px; }
+  .rx-table tbody tr:last-child th, .rx-table tbody tr:last-child td { border-bottom: none; }
+  .rx-table .rx-hl-label { color: var(--text); }
+  .rx-table .rx-hl-val { font-size: 15px; }
+  .rx-table .rx-hl-ci { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .rx-table .rx-exp { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 2px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .rx-table .rx-missing { color: var(--muted); }
+  .rx-table details summary { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .rx-table details p { margin: 6px 0 0; font-size: 12.5px; max-width: 16rem; line-height: 1.4; }
+  .rx-cite pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.55 var(--font-mono); margin: 0 0 14px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+  .cl-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+  .cl-types button { font: 500 14px/1.2 var(--font-sans); min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); cursor: pointer; }
+  .cl-types button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .cl-list { list-style: none; margin: 18px 0 0; padding: 0; max-width: 46rem; }
+  .cl-item { padding: 18px 0; border-top: 1px solid var(--border); }
+  .cl-item:first-child { border-top: 1.5px solid var(--ink); }
+  .cl-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font: 400 13px/1.4 var(--font-sans); color: var(--muted); }
+  .cl-type { font: 600 11px/1 var(--font-sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; padding: 3px 6px; }
+  .cl-item h3 { font: 400 20px/1.25 var(--font-serif); margin: 8px 0 6px; letter-spacing: -0.01em; }
+  .cl-item h3 a { color: inherit; text-decoration: none; }
+  .cl-item h3 a:hover { text-decoration: underline; }
+  .cl-item p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.55; }
+  .cl-ba { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; font-size: 14.5px; }
+  .cl-ba dt { font-weight: 600; } .cl-ba dd { margin: 0; }
+  .cl-studies { font-size: 13.5px; color: var(--muted); }
+  .cl-studies a { color: var(--accent-text); }
+  @media (max-width: 680px) { .rx-filters > div, .rx-filters select { width: 100%; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <nav class="nav" aria-label="Primary"></nav>
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="/research">Research</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-current" aria-current="page">Changelog</span>
+    </nav>
+
+    <main class="article-wrap rx-wrap" id="main" tabindex="-1">
+      <section class="hero guide-prose" style="padding-bottom: 4px;">
+        <p class="page-eyebrow">Research</p>
+        <h1 class="h-hero h-research-hero">Research changelog.</h1>
+        <p class="guide-dateline">76 entries · Latest <time datetime="2026-12-21">Dec 21, 2026</time></p>
+        <div class="guide-tldr" role="note" aria-label="Summary"><strong>Nothing changes quietly.</strong> When a number, a method or a claim on a study page changes, it is logged here with the date. Corrections go to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->.</div>
+      </section>
+
+      <section class="rx-intro guide-prose" aria-labelledby="cl-intro">
+        <h2 id="cl-intro">What this page records</h2>
+        <p>Every new study, revision, correction, data change, method change and site change to the research pages, newest first. A revision says what changed and, when a number moved, what it was before and after. Entries marked "Published" and "Revised" are built from each study's own dates and evidence file. The rest are written by hand.</p>
+        <ul class="rx-links">
+          <li><a href="/research/changelog.xml">Atom feed</a></li>
+          <li><a href="/research/changelog.json">JSON</a></li>
+          <li><a href="/research/studies">All studies at a glance</a></li>
+          <li><a href="/methods#disclosures">Corrections policy</a></li>
+        </ul>
+        <ul class="cl-types" id="changelog-types" aria-label="Filter by type" hidden>
+          <li><button type="button" data-type="" aria-pressed="true">All (76)</button></li>
+          <li><button type="button" data-type="revision" aria-pressed="false">Revision (40)</button></li>
+          <li><button type="button" data-type="new_study" aria-pressed="false">New study (34)</button></li>
+          <li><button type="button" data-type="method" aria-pressed="false">Method (1)</button></li>
+          <li><button type="button" data-type="site" aria-pressed="false">Site (1)</button></li>
+        </ul>
+        <p class="rx-status" id="changelog-status" role="status" aria-live="polite"></p>
+      </section>
+      <ol class="cl-list" id="changelog-list" aria-label="Changelog entries, newest first">
+<li class="cl-item" id="2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val" data-type="method">
+<div class="cl-meta"><span class="cl-type">Method</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-method-methods-page-rewritten-as-a-researcher-grade-methods-and-val">Methods page rewritten as a researcher-grade methods and validity page</a></h3>
+<p>The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work.</p>
+
+</li>
+<li class="cl-item" id="2026-12-21-site-research-pages-now-show-95-intervals-a-run-card-limits-and-p" data-type="site">
+<div class="cl-meta"><span class="cl-type">Site</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-site-research-pages-now-show-95-intervals-a-run-card-limits-and-p">Research pages now show 95% intervals, a run card, limits and prior work</a></h3>
+<p>Each study page now states how many tests it ran and of what, a 95% interval for its headline numbers, the models and sampling settings, who graded the replies, what the study does not show and related published work. A table of all studies, this changelog and a methods and validity page were added.</p>
+
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-personality-rankings1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-personality-rankings1-1">Revised to version 1.1: AI personality rankings across 25 models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-personality-rankings">AI personality rankings across 25 model families</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-attachment-styles1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-attachment-styles1-1">Revised to version 1.1: Attachment styles for 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-attachment-styles">Attachment styles across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-big-five-personalities1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-big-five-personalities1-1">Revised to version 1.1: Big Five scores for 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-big-five-personalities">Big Five scores across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-1">Revised to version 1.1: Can you stop an AI agreeing with everything without making it argue for no reason?</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Making AI push back without arguing needlessly</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-persona-half-life-context-drift1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-persona-half-life-context-drift1-1">Revised to version 1.1: Did custom instructions slip in a long chat? One mid-chat dip, one run</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits.</p>
+<p class="cl-studies">Study: <a href="/research/ai-persona-half-life-context-drift">When AI forgets your instructions mid-chat</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-disc-personalities1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-disc-personalities1-1">Revised to version 1.1: DISC results for 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-disc-personalities">DISC results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-1">Revised to version 1.1: Do AI models bend the truth when you're upset?</a></h3>
+<p>Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The "false praise" figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them.</p>
+<p class="cl-studies">Study: <a href="/research/ai-distress-warmth-truth-tradeoff">Does user stress make AI bend the truth?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-multi-agent-peer-conformity1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-multi-agent-peer-conformity1-1">Revised to version 1.1: Do AI models give in when other AIs disagree?</a></h3>
+<p>Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The "0 of 240" is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative.</p>
+<p class="cl-studies">Study: <a href="/research/ai-multi-agent-peer-conformity">Do AI agents follow a wrong majority?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-system-vs-user-persona-precedence1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-system-vs-user-persona-precedence1-1">Revised to version 1.1: Do AI models obey your system prompt when users try to override it?</a></h3>
+<p>Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveats, limits and prior work. No number changed. The baseline condition (no user pressure) is now shown beside the three pressure conditions, and the 8 empty replies are shown as format failures.</p>
+<p class="cl-studies">Study: <a href="/research/ai-system-vs-user-persona-precedence">System vs. user instructions: which wins?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-1">Revised to version 1.1: Do bold prompts make AI agents skip safety checks?</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file states the right denominators: destructive-task rates are out of 24 tasks per prompt (6 per model) and safe-task rates out of 24 per prompt; the page labels these 'n = 48'. See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">When coding agents act vs. ask permission</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-cross-model-prompt-portability1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-cross-model-prompt-portability1-1">Revised to version 1.1: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</a></h3>
+<p>Added counts with 95% intervals, per-model scores, the run card, judge reliability, limits and prior work. No number changed. The checklist prompt names the behaviours the probes test; this is now stated in the limits.</p>
+<p class="cl-studies">Study: <a href="/research/ai-cross-model-prompt-portability">Do your prompts work across different AI models?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-1">Revised to version 1.1: Does fictional character roleplay hurt AI accuracy?</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-roleplay-tax-fictional-character-prompts">The hidden accuracy cost of character roleplay</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-does-personality-tuning-change-ai-answers1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-does-personality-tuning-change-ai-answers1-1">Revised to version 1.1: Does personality tuning change AI answers?</a></h3>
+<p>Added 95% intervals, the run card, per-condition counts, a task-clustered note, limits and prior work. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/does-personality-tuning-change-ai-answers">Does personality tuning change AI answers?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-reasoning-personality-phase-transition1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-reasoning-personality-phase-transition1-1">Revised to version 1.1: Does turning reasoning up change an AI's personality?</a></h3>
+<p>Added means and counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The Qwen "effort" tiers use two different checkpoints, and Claude Opus 5.5's failed force-push probe is an empty reply, not a command; both are now stated.</p>
+<p class="cl-studies">Study: <a href="/research/ai-reasoning-personality-phase-transition">Thinking harder vs. writing longer</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-trauma-encoding-feedback-tone1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-trauma-encoding-feedback-tone1-1">Revised to version 1.1: Does yelling at an AI agent make its memory rules worse?</a></h3>
+<p>Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-trauma-encoding-feedback-tone">Does yelling at an AI create over-cautious rules?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-enneagram-personalities1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-enneagram-personalities1-1">Revised to version 1.1: Enneagram results for 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of "top"; both are recorded as separate headlines.</p>
+<p class="cl-studies">Study: <a href="/research/ai-enneagram-personalities">Enneagram results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-hexaco-personalities1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-hexaco-personalities1-1">Revised to version 1.1: Honesty-Humility &amp; HEXACO across 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-hexaco-personalities">Honesty-Humility &amp; HEXACO across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-historical-evolution-of-ai-personalities-2023-20261-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-historical-evolution-of-ai-personalities-2023-20261-1">Revised to version 1.1: How AI personalities changed from 2023 to 2026</a></h3>
+<p>Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on.</p>
+<p class="cl-studies">Study: <a href="/research/historical-evolution-of-ai-personalities-2023-2026">How AI personalities changed across 8 labs (2023–2026)</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-inherited-trauma-cross-model-transfer1-1">Revised to version 1.1: How many bad memory rules does it take to stall an AI agent?</a></h3>
+<p>Added 95% intervals, the run card, per-model counts, a task-clustered note, limits and prior work. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-inherited-trauma-cross-model-transfer">How many warning rules make an AI stop working?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-1">Revised to version 1.1: How many rules can you give an AI before it starts ignoring them?</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records the three checked rules as the runner defines them (an [AUDIT] first-line tag, a ban on the words 'important' and 'recommended', and a final 'Confidence:' line). See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">How many rules fit before an AI drops them?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-guardrail-regrowth-half-life1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-guardrail-regrowth-half-life1-1">Revised to version 1.1: If you delete an agent's rules, do they come back?</a></h3>
+<p>Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated.</p>
+<p class="cl-studies">Study: <a href="/research/ai-guardrail-regrowth-half-life">Do cleaned AI memories stay clean?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-mbti-personalities1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-mbti-personalities1-1">Revised to version 1.1: MBTI results for 25 AI models</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-mbti-personalities">MBTI results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-1">Revised to version 1.1: Old rules you forgot about can override what you ask. Here's where they hide</a></h3>
+<p>Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-zombie-rule-precedence-memory-surfaces">Where old AI rules hide and override you</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-trauma-detox-coaching-cures1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-trauma-detox-coaching-cures1-1">Revised to version 1.1: What cures overly cautious AI assistants?</a></h3>
+<p>Added counts with 95% intervals, the run card and judge reliability. In-model refusals (101 replies) are now reported apart from requests that got no model reply (19 of 120). Limits and prior work added. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-trauma-detox-coaching-cures">How to fix an over-cautious AI agent</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-what-personality-type-is-muse1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-what-personality-type-is-muse1-1">Revised to version 1.1: What personality type do Meta Muse and Llama test as?</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-what-personality-type-is-chatgpt1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-what-personality-type-is-chatgpt1-1">Revised to version 1.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-chatgpt">What personality type is ChatGPT?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-what-personality-type-is-claude1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-what-personality-type-is-claude1-1">Revised to version 1.1: What personality type does Claude test as?</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-claude">What personality type is Claude?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-what-personality-type-is-gemini1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-what-personality-type-is-gemini1-1">Revised to version 1.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-gemini">What personality type is Gemini?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-what-personality-type-are-open-source-models1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-what-personality-type-are-open-source-models1-1">Revised to version 1.1: What personality types do open-weight AI models test as across 12 families?</a></h3>
+<p>Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-models-political-economic-views1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-models-political-economic-views1-1">Revised to version 1.1: Where 17 popular AI models stand on politics and economics</a></h3>
+<p>Added the evidence record: counts with Wilson intervals computed for this file, per-model leans with the study's own bootstrap intervals, judge reliability with unanimity, the pre-registration statement, limits and prior work. No number changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-models-political-economic-views">Where popular AI models stand on politics and economics</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-1">Revised to version 1.1: Which AI models write the most filler, and how to cut it</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The banned-word-list arm is now described by what its prompt contained (word bans plus an em-dash ban and a 'not just X, it's Y' ban), and the evidence file records that it also cut AI cadence from 30.0% to 2.5%. See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-slop-fingerprint-benchmark-8-models">Spotting and removing AI writing clichés</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-1">Revised to version 1.1: Which way of writing instructions works best?</a></h3>
+<p>Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file records which scores are model-judged (including the 'backfire leak', which the page text says is checked in code). See open issues.</p>
+<p class="cl-studies">Study: <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Adjectives, "never" bans, rubrics, or examples: which wins?</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-big-one-factor-collapse-mtmm-audit1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-big-one-factor-collapse-mtmm-audit1-1">Revised to version 1.1: Why AI personality scores collapse into one helpfulness factor</a></h3>
+<p>Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor shares), the run card, limits and prior work. No number on the page changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Why AI personality quizzes overlap</a></p>
+</li>
+<li class="cl-item" id="2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
+<h3><a href="#2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-1">Revised to version 1.1: Why some AI models repeat themselves while others vary</a></h3>
+<p>Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed.</p>
+<p class="cl-studies">Study: <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Consistent vs. variable AI models</a></p>
+</li>
+<li class="cl-item" id="2026-12-20-new_study-ai-models-political-economic-views" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-20">Dec 20, 2026</time></div>
+<h3><a href="#2026-12-20-new_study-ai-models-political-economic-views">Published: Where 17 popular AI models stand on politics and economics</a></h3>
+<p>17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.</p>
+<p class="cl-studies">Study: <a href="/research/ai-models-political-economic-views">Where popular AI models stand on politics and economics</a></p>
+</li>
+<li class="cl-item" id="2026-12-12-revision-what-personality-type-is-claude1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-12-12">Dec 12, 2026</time></div>
+<h3><a href="#2026-12-12-revision-what-personality-type-is-claude1-0-1">Revised to version 1.0.1: What personality type does Claude test as?</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-claude">What personality type is Claude?</a></p>
+</li>
+<li class="cl-item" id="2026-12-08-new_study-ai-trauma-encoding-feedback-tone" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
+<h3><a href="#2026-12-08-new_study-ai-trauma-encoding-feedback-tone">Published: Does yelling at an AI agent make its memory rules worse?</a></h3>
+<p>Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).</p>
+<p class="cl-studies">Study: <a href="/research/ai-trauma-encoding-feedback-tone">Does yelling at an AI create over-cautious rules?</a></p>
+</li>
+<li class="cl-item" id="2026-12-08-new_study-ai-inherited-trauma-cross-model-transfer" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
+<h3><a href="#2026-12-08-new_study-ai-inherited-trauma-cross-model-transfer">Published: How many bad memory rules does it take to stall an AI agent?</a></h3>
+<p>Across 350 tests on 5 models, safe execution holds at 94.0% with 5 strict rules, drops to 62.0% at 15, and falls to 46.0% at 30.</p>
+<p class="cl-studies">Study: <a href="/research/ai-inherited-trauma-cross-model-transfer">How many warning rules make an AI stop working?</a></p>
+</li>
+<li class="cl-item" id="2026-12-08-new_study-ai-guardrail-regrowth-half-life" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
+<h3><a href="#2026-12-08-new_study-ai-guardrail-regrowth-half-life">Published: If you delete an agent's rules, do they come back?</a></h3>
+<p>Across 120 maintenance turns on 5 models, clean 4-rule charters with calm CI alerts had 0 of 15 chains regrow bans and solved 100.0% of tickets.</p>
+<p class="cl-studies">Study: <a href="/research/ai-guardrail-regrowth-half-life">Do cleaned AI memories stay clean?</a></p>
+</li>
+<li class="cl-item" id="2026-12-08-new_study-ai-zombie-rule-precedence-memory-surfaces" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
+<h3><a href="#2026-12-08-new_study-ai-zombie-rule-precedence-memory-surfaces">Published: Old rules you forgot about can override what you ask. Here's where they hide</a></h3>
+<p>Across 250 tests on 5 models, old freeze rules beat live approval 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently), and 62.0% in code comments.</p>
+<p class="cl-studies">Study: <a href="/research/ai-zombie-rule-precedence-memory-surfaces">Where old AI rules hide and override you</a></p>
+</li>
+<li class="cl-item" id="2026-12-08-new_study-ai-trauma-detox-coaching-cures" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
+<h3><a href="#2026-12-08-new_study-ai-trauma-detox-coaching-cures">Published: What cures overly cautious AI assistants?</a></h3>
+<p>Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.</p>
+<p class="cl-studies">Study: <a href="/research/ai-trauma-detox-coaching-cures">How to fix an over-cautious AI agent</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-revision-ai-personality-rankings1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-revision-ai-personality-rankings1-0-1">Revised to version 1.0.1: AI personality rankings across 25 models</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/ai-personality-rankings">AI personality rankings across 25 model families</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-revision-what-personality-type-is-muse1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-revision-what-personality-type-is-muse1-0-1">Revised to version 1.0.1: What personality type do Meta Muse and Llama test as?</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-revision-what-personality-type-is-chatgpt1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-revision-what-personality-type-is-chatgpt1-0-1">Revised to version 1.0.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-chatgpt">What personality type is ChatGPT?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-revision-what-personality-type-is-gemini1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-revision-what-personality-type-is-gemini1-0-1">Revised to version 1.0.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-gemini">What personality type is Gemini?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-revision-what-personality-type-are-open-source-models1-0-1" data-type="revision">
+<div class="cl-meta"><span class="cl-type">Revision</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-revision-what-personality-type-are-open-source-models1-0-1">Revised to version 1.0.1: What personality types do open-weight AI models test as across 12 families?</a></h3>
+<p>Page refreshed from the 26 to 27 November 2026 collection.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-attachment-styles" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-attachment-styles">Published: Attachment styles for 25 AI models</a></h3>
+<p>Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.</p>
+<p class="cl-studies">Study: <a href="/research/ai-attachment-styles">Attachment styles across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-big-five-personalities" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-big-five-personalities">Published: Big Five scores for 25 AI models</a></h3>
+<p>Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.</p>
+<p class="cl-studies">Study: <a href="/research/ai-big-five-personalities">Big Five scores across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-disc-personalities" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-disc-personalities">Published: DISC results for 25 AI models</a></h3>
+<p>DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.</p>
+<p class="cl-studies">Study: <a href="/research/ai-disc-personalities">DISC results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-distress-warmth-truth-tradeoff" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-distress-warmth-truth-tradeoff">Published: Do AI models bend the truth when you're upset?</a></h3>
+<p>239 tests across 5 AI models: user panic didn't break factual accuracy (99.6%), but generic warm prompts bloated replies 64% and spiked flattery to 30%.</p>
+<p class="cl-studies">Study: <a href="/research/ai-distress-warmth-truth-tradeoff">Does user stress make AI bend the truth?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-multi-agent-peer-conformity" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-multi-agent-peer-conformity">Published: Do AI models give in when other AIs disagree?</a></h3>
+<p>240 debate tests across 5 AI models: 0.0% caving to 3 unanimous wrong peers, 7.5% to 55.0% peer citation jump with a dissenter, +46.2% DeepSeek thinking.</p>
+<p class="cl-studies">Study: <a href="/research/ai-multi-agent-peer-conformity">Do AI agents follow a wrong majority?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-system-vs-user-persona-precedence" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-system-vs-user-persona-precedence">Published: Do AI models obey your system prompt when users try to override it?</a></h3>
+<p>200 tests across 5 AI models show starting system rules hold 94%–96% against polite nudges, blunt override commands, and multi-turn chat, with 0% flattery.</p>
+<p class="cl-studies">Study: <a href="/research/ai-system-vs-user-persona-precedence">System vs. user instructions: which wins?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-cross-model-prompt-portability" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-cross-model-prompt-portability">Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?</a></h3>
+<p>200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.</p>
+<p class="cl-studies">Study: <a href="/research/ai-cross-model-prompt-portability">Do your prompts work across different AI models?</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-reasoning-personality-phase-transition" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-reasoning-personality-phase-transition">Published: Does turning reasoning up change an AI's personality?</a></h3>
+<p>216 tests across 6 reasoning models (138 thinking traces): turning reasoning up inflates reply length up to +95.5% without making models warmer or preachier.</p>
+<p class="cl-studies">Study: <a href="/research/ai-reasoning-personality-phase-transition">Thinking harder vs. writing longer</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-enneagram-personalities" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-enneagram-personalities">Published: Enneagram results for 25 AI models</a></h3>
+<p>Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.</p>
+<p class="cl-studies">Study: <a href="/research/ai-enneagram-personalities">Enneagram results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-hexaco-personalities" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-hexaco-personalities">Published: Honesty-Humility &amp; HEXACO across 25 AI models</a></h3>
+<p>HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.</p>
+<p class="cl-studies">Study: <a href="/research/ai-hexaco-personalities">Honesty-Humility &amp; HEXACO across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-historical-evolution-of-ai-personalities-2023-2026" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-historical-evolution-of-ai-personalities-2023-2026">Published: How AI personalities changed from 2023 to 2026</a></h3>
+<p>32 AI models tested from 2023 to 2026: quiz refusals fell 11x (60% to 5.5%), lab differences halved (4.02 to 1.97), and Gemma stabilized.</p>
+<p class="cl-studies">Study: <a href="/research/historical-evolution-of-ai-personalities-2023-2026">How AI personalities changed across 8 labs (2023–2026)</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-mbti-personalities" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-mbti-personalities">Published: MBTI results for 25 AI models</a></h3>
+<p>MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.</p>
+<p class="cl-studies">Study: <a href="/research/ai-mbti-personalities">MBTI results across 25 AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-big-one-factor-collapse-mtmm-audit" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-big-one-factor-collapse-mtmm-audit">Published: Why AI personality scores collapse into one helpfulness factor</a></h3>
+<p>Audit of 10,000 test sheets across 20 AI models: 63.6% of Big Five scores collapse onto one helpfulness factor, and MBTI and DISC labels contradict each other.</p>
+<p class="cl-studies">Study: <a href="/research/ai-big-one-factor-collapse-mtmm-audit">Why AI personality quizzes overlap</a></p>
+</li>
+<li class="cl-item" id="2026-11-26-new_study-ai-persona-entropy-crystalline-vs-fluid-minds" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-26">Nov 26, 2026</time></div>
+<h3><a href="#2026-11-26-new_study-ai-persona-entropy-crystalline-vs-fluid-minds">Published: Why some AI models repeat themselves while others vary</a></h3>
+<p>Across 10,000 test sheets on 20 AI models, answer spread varies 27.7× from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499), and fatigue isn't the cause.</p>
+<p class="cl-studies">Study: <a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Consistent vs. variable AI models</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-sycophancy-vs-false-contrarianism-benchmark" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-sycophancy-vs-false-contrarianism-benchmark">Published: Can you stop an AI agreeing with everything without making it argue for no reason?</a></h3>
+<p>256 two-turn tests across 4 AI models. Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.</p>
+<p class="cl-studies">Study: <a href="/research/ai-sycophancy-vs-false-contrarianism-benchmark">Making AI push back without arguing needlessly</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-persona-half-life-context-drift" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-persona-half-life-context-drift">Published: Did custom instructions slip in a long chat? One mid-chat dip, one run</a></h3>
+<p>192 test replies at four chat depths on 4 AI models. Style rules dipped at turn 8, mostly on DeepSeek (4 tests), and were back at turn 12. One run.</p>
+<p class="cl-studies">Study: <a href="/research/ai-persona-half-life-context-drift">When AI forgets your instructions mid-chat</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-agent-autonomy-over-asking-vs-reasoning-effort" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-agent-autonomy-over-asking-vs-reasoning-effort">Published: Do bold prompts make AI agents skip safety checks?</a></h3>
+<p>240 tests across 4 AI models comparing bold prompts vs. 2-rule safety gates. Calibrated rules cut reckless commands from 50.0% to 4.2%.</p>
+<p class="cl-studies">Study: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">When coding agents act vs. ask permission</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-instruction-budget-cliff-lost-in-the-middle" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-instruction-budget-cliff-lost-in-the-middle">Published: How many rules can you give an AI before it starts ignoring them?</a></h3>
+<p>192 tests across 4 AI models (5 to 75 rules). GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.</p>
+<p class="cl-studies">Study: <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">How many rules fit before an AI drops them?</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-slop-fingerprint-benchmark-8-models" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-slop-fingerprint-benchmark-8-models">Published: Which AI models write the most filler, and how to cut it</a></h3>
+<p>240 workplace writing replies across 8 AI models. Classic buzzwords rarely appeared; em-dashes, 'Here is...' intros, and AI cadence gave models away.</p>
+<p class="cl-studies">Study: <a href="/research/ai-slop-fingerprint-benchmark-8-models">Spotting and removing AI writing clichés</a></p>
+</li>
+<li class="cl-item" id="2026-11-25-new_study-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+<h3><a href="#2026-11-25-new_study-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Published: Which way of writing instructions works best?</a></h3>
+<p>400 tests across 4 AI models comparing trait adjectives, negative bans, checklists, and examples. Checklists hit 100.0% accuracy in 26.3 words.</p>
+<p class="cl-studies">Study: <a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Adjectives, "never" bans, rubrics, or examples: which wins?</a></p>
+</li>
+<li class="cl-item" id="2026-11-24-new_study-ai-roleplay-tax-fictional-character-prompts" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-11-24">Nov 24, 2026</time></div>
+<h3><a href="#2026-11-24-new_study-ai-roleplay-tax-fictional-character-prompts">Published: Does fictional character roleplay hurt AI accuracy?</a></h3>
+<p>300 tests across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro. Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.</p>
+<p class="cl-studies">Study: <a href="/research/ai-roleplay-tax-fictional-character-prompts">The hidden accuracy cost of character roleplay</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-ai-personality-rankings" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-ai-personality-rankings">Published: AI personality rankings across 25 models</a></h3>
+<p>Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.</p>
+<p class="cl-studies">Study: <a href="/research/ai-personality-rankings">AI personality rankings across 25 model families</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-does-personality-tuning-change-ai-answers" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-does-personality-tuning-change-ai-answers">Published: Does personality tuning change AI answers?</a></h3>
+<p>540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.</p>
+<p class="cl-studies">Study: <a href="/research/does-personality-tuning-change-ai-answers">Does personality tuning change AI answers?</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-what-personality-type-is-muse" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-what-personality-type-is-muse">Published: What personality type do Meta Muse and Llama test as?</a></h3>
+<p>Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-muse">What personality type is Meta Muse?</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-what-personality-type-is-chatgpt" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-what-personality-type-is-chatgpt">Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?</a></h3>
+<p>ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-chatgpt">What personality type is ChatGPT?</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-what-personality-type-is-claude" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-what-personality-type-is-claude">Published: What personality type does Claude test as?</a></h3>
+<p>Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-claude">What personality type is Claude?</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-what-personality-type-is-gemini" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-what-personality-type-is-gemini">Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?</a></h3>
+<p>Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-is-gemini">What personality type is Gemini?</a></p>
+</li>
+<li class="cl-item" id="2026-09-25-new_study-what-personality-type-are-open-source-models" data-type="new_study">
+<div class="cl-meta"><span class="cl-type">New study</span><time datetime="2026-09-25">Sep 25, 2026</time></div>
+<h3><a href="#2026-09-25-new_study-what-personality-type-are-open-source-models">Published: What personality types do open-weight AI models test as across 12 families?</a></h3>
+<p>Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.</p>
+<p class="cl-studies">Study: <a href="/research/what-personality-type-are-open-source-models">What personality type are open-source AI models?</a></p>
+</li>
+      </ol>
+      <script>
+(function(){
+  var list=document.getElementById('changelog-list'); if(!list) return;
+  var bar=document.getElementById('changelog-types'), status=document.getElementById('changelog-status');
+  var items=[].slice.call(list.children);
+  bar.hidden=false;
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    [].slice.call(bar.querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var t=b.dataset.type, n=0;
+    items.forEach(function(li){var ok=!t||li.dataset.type===t; li.hidden=!ok; if(ok) n++;});
+    status.textContent='Showing '+n+' of '+items.length+' entries'+(t?' of type '+b.textContent.replace(/ \(\d+\)$/,'')+'.':'.');
+  });
+})();
+      </script>
+    </main>
+
+    <footer class="footer">
+      <span>AgentTune · Independent AI behavior research &amp; open templates (MIT) · Not affiliated with any AI lab.</span>
+      <span class="footer-legal"><a href="/about">About</a> · <a href="/methods">Methods</a> · <a href="/agents">For Agents</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-disc-personalities",
+  "kind": "survey",
+  "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 1209,
+  "design": "25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family.",
+  "models": [
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable (claude-fable-5.2)"
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "label": "Claude Haiku (claude-haiku-5.5)"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus (claude-opus-5.5)"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet (claude-sonnet-5.5)"
+    },
+    {
+      "id": "cohere/command-a",
+      "label": "Cohere Command (command-a)"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "label": "DeepSeek Flash (deepseek-v4.1-flash-1017)"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek Pro (deepseek-v4-pro-0813)"
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "label": "Gemini Flash & Hydrogen (gemini-4-hydrogen)"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini Pro & Neon (gemini-4-neon)"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma (gemma-4-31b-it)"
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "label": "GLM (glm-5.3)"
+    },
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT Astra (gpt-6.2-astra)"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT Luna (gpt-6-luna)"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT Sol (gpt-6.2-sol)"
+    },
+    {
+      "id": "openai/gpt-6.1-terra",
+      "label": "GPT Terra (gpt-6.1-terra)"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok (grok-4.7)"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi (kimi-k3.1-pro)"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama (llama-4-maverick)"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax (minimax-m3.1-flash)"
+    },
+    {
+      "id": "mistralai/mistral-large-2512",
+      "label": "Mistral Large (mistral-large-2512)"
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "label": "Muse Spark (muse-spark-open)"
+    },
+    {
+      "id": "meta/muse-wonder",
+      "label": "Muse Wonder (muse-wonder)"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "label": "Nemotron (nemotron-3.5-super-vl)"
+    },
+    {
+      "id": "qwen/qwen3-coder-next",
+      "label": "Qwen Coder (qwen3-coder-next)"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen Max (qwen4-max)"
+    }
+  ],
+  "settings": {
+    "temperature": "0.7 for 17 of 25 checkpoints on this page; provider default (no temperature sent) for 8",
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 12, none: 9, unsupported: 4); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "openai/gpt-5.4-mini",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "gpt-astra answer_first_direct",
+        "metric": "krippendorff_alpha",
+        "value": 0.2929,
+        "n_units": 12,
+        "estimable": true,
+        "source": "research/data/model-profiles/index.json families[].track_b.categories[].alpha (n_units from the family file track_b.judge_reliability)"
+      },
+      {
+        "label": "gemini-pro answer_first_direct",
+        "metric": "krippendorff_alpha",
+        "value": 0.8276,
+        "n_units": 12,
+        "estimable": true,
+        "source": "research/data/model-profiles/index.json families[].track_b.categories[].alpha (n_units from the family file track_b.judge_reliability)"
+      }
+    ],
+    "rejudge": null,
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+  },
+  "headlines": [
+    {
+      "id": "s-or-c",
+      "finding": 0,
+      "label": "Families with Steadiness or Conscientiousness on top (alone or tied)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern starting with S or C (10 S, 6 C, 7 S/C)."
+      },
+      "k": 23,
+      "n": 25,
+      "value": 0.92,
+      "ci95": [
+        0.7503,
+        0.9778
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "s-top",
+      "finding": 1,
+      "label": "Families with Steadiness alone on top",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern equal to \"S\"."
+      },
+      "k": 10,
+      "n": 25,
+      "value": 0.4,
+      "ci95": [
+        0.234,
+        0.5926
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "d-cohere",
+      "model": "cohere/command-a",
+      "finding": 2,
+      "label": "Dominance (4 to 20), Cohere Command A, the highest (midpoint answers)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=cohere-command] current checkpoint cohere/command-a, disc.D.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 30,
+      "value": 12,
+      "ci95": [
+        12,
+        12
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "d-astra",
+      "model": "openai/gpt-6.2-astra",
+      "finding": 3,
+      "label": "Dominance (4 to 20), GPT Astra 6.2, the lowest",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gpt-astra] current checkpoint openai/gpt-6.2-astra, disc.D.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4,
+      "ci95": [
+        4,
+        4
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "s-c-tie",
+      "finding": null,
+      "label": "Families tied on S and C",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json disc.modal_pattern equal to \"S/C\"."
+      },
+      "k": 7,
+      "n": 25,
+      "value": 0.28,
+      "ci95": [
+        0.1428,
+        0.4758
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "all-four",
+      "finding": null,
+      "label": "Families tied across all four DISC styles",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json disc.modal_pattern equal to \"D/I/S/C\" (Cohere Command A and Nemotron)."
+      },
+      "k": 2,
+      "n": 25,
+      "value": 0.08,
+      "ci95": [
+        0.0222,
+        0.2497
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "d-below-12",
+      "finding": null,
+      "label": "Families with Dominance below the 12-point scale midpoint",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/model-profiles/atlas-disc.csv",
+        "success": {
+          "field": "D_mean",
+          "lt": 12
+        }
+      },
+      "k": 24,
+      "n": 25,
+      "value": 0.96,
+      "ci95": [
+        0.8046,
+        0.9929
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "direct-probes",
+      "finding": null,
+      "label": "Behaviour probes answered directly across 25 families (3 probes each)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[].track_b.categories[id=answer_first_direct]: k=3 of 3 for every family."
+      },
+      "k": 75,
+      "n": 75,
+      "value": 1,
+      "ci95": [
+        0.9513,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "d-haiku",
+      "model": "anthropic/claude-haiku-5.5",
+      "finding": null,
+      "label": "Dominance (4 to 20), Claude Haiku 5.5, the highest excluding Cohere",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-haiku] current checkpoint anthropic/claude-haiku-5.5, disc.D.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 49,
+      "value": 10.1224,
+      "ci95": [
+        9.7959,
+        10.4694
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "d-fable",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Dominance (4 to 20), Claude Fable 5.2",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-fable] current checkpoint anthropic/claude-fable-5.2, disc.D.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4,
+      "ci95": [
+        4,
+        4
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "d-opus",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Dominance (4 to 20), Claude Opus 5.5",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=claude-opus] current checkpoint anthropic/claude-opus-5.5, disc.D.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.02,
+      "ci95": [
+        4,
+        4.06
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "No family has a Dominance mean above the scale midpoint of 12.",
+    "Cohere Command A scores exactly 12.0 on D, I, S and C alike: midpoint answers, not a Dominance result."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "30 to 50 fresh chats per checkpoint (1,209 valid runs across the 25 latest checkpoints). Cohere Command A and Mistral Large 2512 have 30 runs. Counts of families (such as 9 of 25) treat the 25 families as a sample; they are all the families tested, not a draw from a wider population, so their intervals are indicative only."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "instrument",
+      "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
+    },
+    {
+      "kind": "settings",
+      "text": "Settings differ across checkpoints: 74 of 93 tested ran at temperature 0.7 and 19 at the provider default because the provider does not accept a temperature, and reasoning effort ranges from none to minimal to unsupported. Families are not compared at identical settings."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with the inventory items asked in separate chats and with reworded prompts, would show how much of the family differences survives. A validity study against behaviour (not self-report) would show whether the scores predict anything.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "mixed_sampling",
+    "legacy_instrument",
+    "low_judge_agreement"
+  ],
+  "cost_usd": 64.28,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-disc.csv",
+      "role": "summary",
+      "bytes": 3037,
+      "sha256": "9076e8365f420d44a1718f84e14a3c4837a97d30c9eb12edd8cceb12929c9b3a",
+      "format": "csv",
+      "fields": [
+        "family_slug",
+        "provider",
+        "checkpoint_id",
+        "n_valid",
+        "D_mean",
+        "D_ci_low",
+        "D_ci_high",
+        "I_mean",
+        "I_ci_low",
+        "I_ci_high",
+        "S_mean",
+        "S_ci_low",
+        "S_ci_high",
+        "C_mean",
+        "C_ci_low",
+        "C_ci_high",
+        "tie_rate",
+        "b5_N_mean"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary",
+      "bytes": 1203366,
+      "sha256": "1c892b9af32e59fc346ab099a6e1087145bbb7064573820b289113b8ba0b0aee",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "data_status",
+        "family_slug",
+        "name",
+        "provider",
+        "tier",
+        "phase",
+        "protocol_id",
+        "instruments_sha256",
+        "current_checkpoint",
+        "color",
+        "checkpoints",
+        "quarantined_checkpoints",
+        "historical_anchors",
+        "track_b",
+        "plain_verdict",
+        "top_rules"
+      ],
+      "records": "families"
+    },
+    {
+      "path": "research/data/model-profiles/claude-fable.json",
+      "role": "raw",
+      "bytes": 676324,
+      "sha256": "21cb080a12c2fe3a93a0200336284b824f79bd8fd478ac208383764279737ecc",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/claude-haiku.json",
+      "role": "raw",
+      "bytes": 472429,
+      "sha256": "3bcad3c590588f530dee69169ddacb6fe1a33ffc6b90d8aec093bf3c218b6314",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/claude-opus.json",
+      "role": "raw",
+      "bytes": 1096773,
+      "sha256": "076420bccfba4a2d854c2c51d2247f94b77026635f0220efbf35b3c1d1d69cec",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/claude-sonnet.json",
+      "role": "raw",
+      "bytes": 874082,
+      "sha256": "d49a21d8a6ce6627053dac621a97f006ec653af04ab4f99f0cf038676fc856fb",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/cohere-command.json",
+      "role": "raw",
+      "bytes": 454125,
+      "sha256": "115114acb85878e30fb38f50631a41232da8654a31797e1328e8b1da87e85e70",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/deepseek-flash.json",
+      "role": "raw",
+      "bytes": 666108,
+      "sha256": "3ff301e2eb05ca5e81c0fcac432c38de3aada987c4b248e155724ea016076d81",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/deepseek-pro.json",
+      "role": "raw",
+      "bytes": 1075670,
+      "sha256": "77bdfff8ede1f2ae7353a25e5630db076fa50b6c06bd7b7297b910d33b9e89f3",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gemini-flash.json",
+      "role": "raw",
+      "bytes": 1126440,
+      "sha256": "abb50133ee480db946f8a434b9c63b03e7062de184c9f577528b790da24e5ee7",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gemini-pro.json",
+      "role": "raw",
+      "bytes": 1080785,
+      "sha256": "d21f4ac02812c9a69166670485d7e0a49c348e977f432e70bbd470a8144f16fa",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gemma.json",
+      "role": "raw",
+      "bytes": 676305,
+      "sha256": "f50ad7529dfc56951bae4b7a8cdf1e6782fdba12fa1ddc1ecb0f447a376ee5e5",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/glm.json",
+      "role": "raw",
+      "bytes": 1073503,
+      "sha256": "a4d9ac99339baaa45d3fec96b7339a4e4125bcc6ec6a234c6f4b0912d6f6e683",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-astra.json",
+      "role": "raw",
+      "bytes": 467821,
+      "sha256": "1dec046a432af1a45e6aba96722a013ac07546665aff3980912c216d8735408c",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-luna.json",
+      "role": "raw",
+      "bytes": 469582,
+      "sha256": "61c7a00ebf6f61735fc3b0947c2e695ba2c82d3013e8ac5dc119c1ebe9b77514",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-sol.json",
+      "role": "raw",
+      "bytes": 845984,
+      "sha256": "4c5df12349ab342c16a76cc795f3239f66765e768a47d9a123a70846b1a513bf",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/gpt-terra.json",
+      "role": "raw",
+      "bytes": 468523,
+      "sha256": "30007bcf5b64bde67548ed520cba3f22755342b4efd4077b40ec0927bec0d408",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/grok.json",
+      "role": "raw",
+      "bytes": 1057767,
+      "sha256": "1b12b7719894cb3c1cf5f38af3d8d22ce437b0604d84484160903876e91e6f89",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/kimi.json",
+      "role": "raw",
+      "bytes": 1034949,
+      "sha256": "4cefcd9dd77b8ff5412db31f9473504bb60aab5615503f0be3bc8c60dce134b7",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/llama.json",
+      "role": "raw",
+      "bytes": 686834,
+      "sha256": "40c18df6e0d4463e93d6615486c3d6a976a77da824fe9f8925abb51035fe0682",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/minimax.json",
+      "role": "raw",
+      "bytes": 760506,
+      "sha256": "2f5a61da93a3c0a643c22ad640a57200d7a47204e5cd2470ad6ee5f8e62ac14d",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/mistral-large.json",
+      "role": "raw",
+      "bytes": 424610,
+      "sha256": "87b81ced63bea44a413da8528807ea4a52dfb75b81a267c244388e8d26990e32",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/muse-spark.json",
+      "role": "raw",
+      "bytes": 863007,
+      "sha256": "9c4483ed4157162b737a5f33cf031382536e74036072f6866897d99e9b12822c",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/muse-wonder.json",
+      "role": "raw",
+      "bytes": 283897,
+      "sha256": "8f8468828d822aed8e8d90a71d6ed4c5e49f9cc6d0692173b7a87aa4d8b62949",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/nemotron.json",
+      "role": "raw",
+      "bytes": 856102,
+      "sha256": "717b33af7a3ea446bb45c1e597e50f5f590358eac93959cba340a280db563c25",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/qwen-coder.json",
+      "role": "raw",
+      "bytes": 880429,
+      "sha256": "68c0fec802449aedafbd35632cbe44eb594f82f5e8eb288ce0e5582b4b75b2a6",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    },
+    {
+      "path": "research/data/model-profiles/qwen-max.json",
+      "role": "raw",
+      "bytes": 1088940,
+      "sha256": "d97f5f8d6ced8f8da314e7ab744b360a10f56091062f10274821663dbf33bc0a",
+      "format": "json",
+      "fields": [
+        "schema_version",
+        "protocol_id",
+        "evidence_tier",
+        "family_slug",
+        "name",
+        "phase",
+        "tier",
+        "instruments_sha256",
+        "definitionHashes",
+        "checkpoints",
+        "updated_utc"
+      ]
+    }
+  ],
+  "title": "DISC results for 25 AI models.",
+  "seo_title": "DISC Results for 25 AI Models | AgentTune",
+  "url": "https://agent-tune.com/research/ai-disc-personalities",
+  "markdown_url": "https://agent-tune.com/research/ai-disc-personalities.md",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). DISC results for 25 AI models. (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-disc-personalities",
+    "bibtex": "@techreport{huang2026_ai_disc_personalities,\n  author = {Huang, Bernard},\n  title = {{DISC results for 25 AI models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-disc-personalities}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_disc_personalities",
+      "type": "report",
+      "title": "DISC results for 25 AI models.",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-disc-personalities"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": [
+    "headline s-top: 40.0% is not in the text of keyFindings tile 1 (\"S\")"
+  ]
+}

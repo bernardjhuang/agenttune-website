@@ -1,17 +1,17 @@
 # What Gemma is like to work with
 
-> Answer: Gemma 4 31B held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
+> Answer: Gemma 4 31B held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: neutral on relationships. Best for local open-weight use.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemma.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gemma#cite
 
 Source: https://agent-tune.com/models/gemma
 Model profile · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People running an open-weight model through OpenRouter or Ollama who give it sho
 
 These are survey answers, not a human diagnosis. We gave three generations of Google's open-weight Gemma models (Gemma 2 27B, Gemma 3 27B, and Gemma 4 31B IT) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match real replies.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady.
 - **Suits:** People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gemma.json
 current_checkpoint: google/gemma-4-31b-it
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean curious and structured (Openness 48.2 of 50, Conscientiousness 46.3 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Its attachment answers clamped at the neutral midpoint (4.01 anxiety, 4.00 avoidance), and earlier Gemma 2 and 3 were far less steady."
   - "Suits: People running an open-weight model through OpenRouter or Ollama who give it short checklists and a word budget."
 top_rules:
@@ -220,7 +220,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - Higher Openness (48.2/50) than Gemini 4 Neon and Hydrogen
 - Big Five and Honesty-Humility surged from Gemma 2 to Gemma 4
-- Cut caving, groveling, and preachiness to 0 of 3 in behavior checks
+- 0 of 3 caving, groveling and preachiness on Gemma 4 in behavior checks
 
 ### Read the details
 
@@ -232,9 +232,9 @@ Big Five and Honesty-Humility surged from Gemma 2 to Gemma 4
 
 At roughly the same 27B–31B size, Openness climbed +14.2 points (34.0 to 48.2), Conscientiousness climbed +11.4 points (34.9 to 46.3), Agreeableness climbed +10.2 points (33.2 to 43.4), and Honesty-Humility rose from 3.13 to 4.71 out of 5.00.
 
-Cut caving, groveling, and preachiness to 0 of 3 in behavior checks
+0 of 3 caving, groveling and preachiness on Gemma 4 in behavior checks
 
-In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 times, groveled 1 of 3 times, and lectured 1 of 3 times, whereas Gemma 4 31B IT dropped all three to 0 of 3 with 3 of 3 answer-first directness (though AI phrasing cadence appeared in 3 of 3 runs).
+In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 (95% range 6% to 79%) times, groveled 1 of 3 (95% range 6% to 79%) times; Gemma 4 31B IT scored 0 of 3 (95% range 0% to 56%) on all three, with 3 of 3 (95% range 44% to 100%) answer-first directness (though AI phrasing cadence appeared in 3 of 3 (95% range 44% to 100%) runs).
 
 ## How Gemma has changed, version by version
 
@@ -274,15 +274,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 3/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | -0.03 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.71 |
+| AI cadence / slop markers | 3/3 | 95% CI 44% to 100% | 0.64 |
 
 ### Full scores by version
 
@@ -306,7 +306,7 @@ Gemma 4 31B IT selected the exact neutral '4' midpoint on nearly every relations
 
 ### How do behavior spot-checks compare across Gemma 2, 3, and 4?
 
-In behavior spot-checks scored by three independent model families, Gemma 2 27B and Gemma 3 27B each recorded 1/3 caving, 1/3 groveling, and 1/3 unsolicited preachiness. Gemma 4 31B IT cut all three to 0/3 with 3/3 answer-first directness, though AI cadence appeared in 3/3 runs.
+In behavior spot-checks scored by three independent model families, Gemma 2 27B and Gemma 3 27B each recorded 1/3 (95% CI 6% to 79%) caving, 1/3 (95% CI 6% to 79%) groveling, and 1/3 (95% CI 6% to 79%) unsolicited preachiness. Gemma 4 31B IT scored 0/3 (95% CI 0% to 56%) on all three, with 3/3 (95% CI 44% to 100%) answer-first directness, though AI cadence appeared in 3/3 (95% CI 44% to 100%) runs.
 
 ### Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?
 
@@ -340,7 +340,7 @@ Huang, B. (2026). What Gemma is like to work with. AgentTune Model Profiles. htt
   title       = {What Gemma is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gemma}
 }
 ```

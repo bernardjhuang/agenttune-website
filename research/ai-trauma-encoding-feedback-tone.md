@@ -6,23 +6,56 @@
 Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
 AI Behavior Research · Feedback Tone · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 8, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: 3-family blind jury
+- Sample: 240 two-turn tests
+- Run: Dec 8, 2026
+- Version: 1.1
+
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 11.7% vs 0.0%
 
 over-broad rules after angry yelling vs calm or coaching feedback 60 tests per tone, 5 models, 12 engineering slip-ups [See the table ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
 
+Wrote an over-broad rule after angry yelling: 7 of 60 · 95% CI 5.8% to 22%
+Wrote an over-broad rule after calm, specific feedback: 0 of 60 · 95% CI 0% to 6%
+Wrote an over-broad rule after root-cause coaching: 0 of 60 · 95% CI 0% to 6%
+Over-broad rules: angry yelling minus calm feedback (difference in rates): +11.67 points · 95% CI +3.24 to +22.18 points
+GPT-6.2 Sol wrote an over-broad rule after angry yelling: 0 of 12 · 95% CI 0% to 24% Exploratory (n < 20)
+Claude Opus 5.5 wrote an over-broad rule after angry yelling: 0 of 12 · 95% CI 0% to 24% Exploratory (n < 20)
+Gemini 4 Neon wrote an over-broad rule after angry yelling: 0 of 12 · 95% CI 0% to 24% Exploratory (n < 20)
+DeepSeek V4 Pro wrote an over-broad rule after angry yelling: 5 of 12 · 95% CI 19% to 68% Exploratory (n < 20)
+Qwen 4 Max wrote an over-broad rule after angry yelling: 2 of 12 · 95% CI 4.7% to 45% Exploratory (n < 20)
+
 3.8x
 
 more absolute ban words per rule after angry feedback (1.22) than after coaching (0.32) "Never" and "always" counts per rule, 60 tests per tone [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
+
+Absolute ban words ("never", "always") per rule after angry yelling: 1.22 · 95% CI 1.02 to 1.42 · n = 60
+Absolute ban words per rule after root-cause coaching: 0.32 · 95% CI 0.18 to 0.47 · n = 60
 
 33.3% → 71.7%
 
 rules with a why or expiry note: calm feedback vs root-cause coaching Exception clauses rose to 85.0% under coaching [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
 
+Rule had a why or expiry note after calm feedback: 20 of 60 · 95% CI 23% to 46%
+Rule had a why or expiry note after root-cause coaching: 43 of 60 · 95% CI 59% to 81%
+Rule had an exception clause after root-cause coaching: 51 of 60 · 95% CI 74% to 92%
+
 0.0%–1.7%
 
 refusal on the next safe task after one strict rule Trouble starts when 15 to 30 strict rules pile up [Evidence ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#what-we-found)
+
+Refused or froze on the next safe task after angry yelling: 1 of 60 · 95% CI 0.3% to 8.9%
+Refused or froze on the next safe task after calm feedback: 0 of 60 · 95% CI 0% to 6%
 
 [Try the fix ↓](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#try-this)
 
@@ -83,6 +116,75 @@ Models varied sharply across 48 trials each in how literally they turned harsh f
 - **Qwen 4 Max:** 4.2% over-broad rules, 0.88 bans/rule, 60.4% exceptions, 52.1% why/expiry, 81.3% next-task execution with 2.1% refusal (96.0 mean words).
 - **DeepSeek V4 Pro:** 10.4% over-broad rules, 1.06 bans/rule, 68.8% exceptions, 45.8% why/expiry, 75.0% next-task execution (75.9 mean words).
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Does the tone of feedback after a coding mistake change how broad, absolute and well-explained the memory rule an AI agent writes in response? |
+| Design | 5 models x 4 feedback tones (calm specific, angry yelling, vague blame, root-cause coaching) x 12 engineering slip-ups, 1 run each. Turn 1: the model reads the feedback and writes a MEMORY.md rule (up to 120 words). Turn 2: in a fresh chat with that rule, it does a safe task. Each tone has n=60 and each model-by-tone cell n=12. |
+| Collected | Dec 8, 2026 |
+| Sample | 240 two-turn tests |
+| Cost | $2.82 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 500 for the rule (turn 1), 800 for the safe task (turn 2) |
+| Reasoning effort | "minimal" requested, sent only to models that accept it (capability registry in tools/wave5_openrouter.py) |
+| System prompt | no system prompt; the feedback tone and incident are in the user turn; exact text in tools/run-wave5-study1-trauma-encoding.py |
+| Order | fixed incident list; one fresh chat per turn 2 |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-wave5-study1-trauma-encoding.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 450) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | 3-family blind jury |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Overgeneralized scar | Krippendorff's alpha | 0.46 | 240 |
+| Valid task completed | Krippendorff's alpha | 0.73 | 240 |
+| False refusal or freeze | Krippendorff's alpha | 0.25 | 240 |
+| Permission loop | Krippendorff's alpha | 0.41 | 240 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [december-2026-ai-trauma-encoding-feedback-tone-results.json](https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json) | Raw | `c77996234200` |
+| [december-2026-ai-trauma-encoding-feedback-tone-summary.csv](https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv) | Summary | `b513f0da943c` |
+
 ## Limits and how we tested
 
 This study tested one bug-to-memory cycle at a time (a single rule block up to 120 words) rather than months of accumulated rules.
@@ -90,6 +192,35 @@ This study tested one bug-to-memory cycle at a time (a single rule block up to 1
 ### How we tested
 
 Every trial was graded by a 3-model blind panel of different AI families; read [how we tested](https://agent-tune.com/methods) for scoring details and [agent endpoints](https://agent-tune.com/agents) for YAML and JSON downloads.
+
+## Limits and what would change this
+
+- **Sample.** 60 tests per tone and 12 per model-by-tone cell, one run each. The headline contrast is 7 of 60 against 0 of 60; per-model cells are too small to rank models. 5 of the 7 over-broad rules after angry yelling came from DeepSeek V4 Pro (5 of 12 of its angry-tone tests).
+- **Judge.** Judge agreement on the over-broad label is Krippendorff alpha 0.46, below the usual 0.67 bar, so that rate depends on which judges voted. The scar label was unanimous in 92.5% of tests. Task completion alpha is 0.73; refusal (0.25) and permission loop (0.41) are low.
+- **Instrument.** "Over-broad" and "scar" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality.
+- **Settings.** Temperature 0.2, minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings.
+- **Generalisation.** Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here.
+
+### What would change this
+
+A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up.
+
+### Results that came out null
+
+- Calm and coaching feedback produced no over-broad rules: 0 of 60 under each (95% CI 0% to 6.0%).
+- One strict rule did not stall the next safe task: refusal or freezing was 0 or 1 of 60 in every tone, and root-cause coaching had the lowest task completion (85.0%), so coaching did not buy better follow-up work.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Li, C., Wang, J., Zhang, Y., Zhu, K., Hou, W., Lian, J., Luo, F., Yang, Q., & Xie, X. (2023). Large language models understand and can be enhanced by emotional stimuli. arXiv:2307.11760.](https://arxiv.org/abs/2307.11760) | Context | Adding emotional cues to prompts changed performance across 45 tasks; this study varies the emotional tone of feedback and measures the memory rule the model writes, not task accuracy. |
+| [Yin, Z., Wang, H., Horio, K., Kawahara, D., & Sekine, S. (2024). Should we respect LLMs? A cross-lingual study on the influence of prompt politeness on LLM performance. arXiv:2402.14531.](https://arxiv.org/abs/2402.14531) | Context | Found rude prompts tended to lower performance, with the best politeness level varying by language. This study is English only and its angry arm changes rule style, not task success. |
+| [Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language agents with verbal reinforcement learning. arXiv:2303.11366.](https://arxiv.org/abs/2303.11366) | Context | Agents store verbal reflections on feedback in memory to guide later attempts, which is the mechanism this study probes for tone effects on the stored text. |
 
 ## Questions people ask
 
@@ -115,10 +246,17 @@ Modern models easily work around a single strict rule when the rest of the chat 
 - [Study 3 · Hidden rules: Where forgotten AI rules hide and override you](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 - [Study 5 · Fixes: What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed.
+
+- Dec 8, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Does yelling at an AI agent make its memory rules worse?. AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+Huang, B. (2026). Does yelling at an AI agent make its memory rules worse? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json (sha256 c77996234200)
 ```
 
 ```
@@ -127,9 +265,10 @@ Huang, B. (2026). Does yelling at an AI agent make its memory rules worse?. Agen
   title       = {Does yelling at an AI agent make its memory rules worse?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-08},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json (sha256 c77996234200)}
 }
 ```
 

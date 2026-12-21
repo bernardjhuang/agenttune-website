@@ -37,7 +37,7 @@ test('glance chips show status, judge, sample, run date, version and only the fl
   assert.match(g, /Version:<\/span> 1\.1/);
   assert.match(g, /Judge shares a family with a tested model/);
   assert.match(g, /Most cells at 0% or 100%/);
-  assert.doesNotMatch(g, /Questionnaire answers|Some cells under 20|Settings differ/);
+  assert.doesNotMatch(g, /Questionnaire answers|Settings differ/);
   assert.ok(page.indexOf('class="evidence-glance"') < page.indexOf('class="guide-tldr"'), 'chips sit between the byline and the summary');
 });
 

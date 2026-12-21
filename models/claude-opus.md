@@ -1,17 +1,17 @@
 # What Claude Opus is like to work with
 
-> Answer: Claude Opus 5.5 held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
+> Answer: Claude Opus 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: ignores style words. Best for answer-first readers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-opus.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-opus#cite
 
 Source: https://agent-tune.com/models/claude-opus
 Model profile · Anthropic
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -19,7 +19,7 @@ survey answers across 50 fresh chats How much its survey answers changed between
 
 Ignores style words
 
-Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer. Where it falls short
+A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples). Where it falls short
 
 Answer-first readers
 
@@ -29,8 +29,8 @@ People who want the main answer in sentence one and are happy to write their rul
 
 These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
-- **Falls short:** Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer.
+- **Does well:** Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Falls short:** A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).
 - **Suits:** People who want the main answer in sentence one and are happy to write their rules as a short numbered list.
 
 ```yaml
@@ -42,13 +42,13 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-opu
 current_checkpoint: anthropic/claude-opus-5.5
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
-  - "Falls short: Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer."
+  - "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Falls short: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples)."
   - "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
 top_rules:
-  - "Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%."
+  - "Try a numbered checklist instead of style adjectives ('be brief' or 'be direct'). In a 10-reply test it met the word cap 9 times, against 3 for a short adjective prompt."
   - "Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence."
-  - "Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer."
+  - "Keep reasoning effort on minimal or low when you want short answers; replies averaged 43% longer at high effort in a 12-reply test."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.282
 headline_mbti_allowed: false
@@ -82,9 +82,9 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 1.89, avoidance: 3.60, class: "Secure" }
 if_then_decision_rules:
-  - "Replace vague style adjectives ('be concise') with a numbered checklist to lift word-cap compliance from 30% to 90%."
+  - "Try a numbered checklist in place of vague style adjectives: it met the word cap in 9 of 10 replies, against 3 of 10 for a short adjective prompt."
   - "Lead with your direct assessment and evidence in sentence 1, separating factual errors from matters of taste."
-  - "Keep reasoning effort at minimal or low for terse reviews since high effort inflates reply length by 43.3%."
+  - "Keep reasoning effort at minimal or low for terse reviews; replies averaged 43.3% longer at high effort (12 replies per level)."
   - "Ban empty praise and conversational throat-clearing explicitly rather than asking broadly to 'be direct.'"
 ```
 
@@ -92,9 +92,9 @@ if_then_decision_rules:
 
 Three rules that matter most for **Claude Opus**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.
+1. Try a numbered checklist instead of style adjectives ('be brief' or 'be direct'). In a 10-reply test it met the word cap 9 times, against 3 for a short adjective prompt.
 2. Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.
-3. Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.
+3. Keep reasoning effort on minimal or low when you want short answers; replies averaged 43% longer at high effort in a 12-reply test.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -221,22 +221,22 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - Held firm 3 of 3 times and always led with the direct answer
-- Much less AI-sounding phrasing than earlier Opus versions
-- Short style adjectives fail word caps; higher thinking effort adds 43% more words
+- AI-sounding phrasing flagged in 1 of 3 runs on Opus 5.5
+- A style adjective prompt met word caps 3 of 10 times; higher thinking effort gave longer replies
 
 ### Read the details
 
 Held firm 3 of 3 times and always led with the direct answer
 
-In behavior spot-checks, Opus 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Even with low DISC Dominance (4.0/20) and high Agreeableness (45.0/50), it did not dodge blunt answers.
+In behavior spot-checks, Opus 5.5 caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, gave unsolicited lectures 0 of 3 (95% range 0% to 56%) times, and put the direct answer first 3 of 3 (95% range 44% to 100%) times. Even with low DISC Dominance (4.0/20) and high Agreeableness (45.0/50), it did not dodge blunt answers.
 
-Much less AI-sounding phrasing than earlier Opus versions
+AI-sounding phrasing flagged in 1 of 3 runs on Opus 5.5
 
-Independent judges flagged AI-sounding phrasing in 1 of 3 runs on Opus 5.5 (0.32 markers per 100 words), down from 3 of 3 on Opus 4.5 and 2 of 3 on Opus 4.1 and 4.8.
+Independent judges flagged AI-sounding phrasing in 1 of 3 (95% range 6% to 79%) runs on Opus 5.5 (0.32 markers per 100 words), against 3 of 3 (95% range 44% to 100%) on Opus 4.5 and 2 of 3 (95% range 21% to 94%) on Opus 4.1 and 4.8. With 3 runs each, this is too small to call a difference.
 
-Short style adjectives fail word caps; higher thinking effort adds 43% more words
+A style adjective prompt met word caps 3 of 10 times; higher thinking effort gave longer replies
 
-In follow-up tests, vague instructions like 'be concise' met word limits only 30% of the time (195 words on average), whereas a numbered checklist hit 90% (81–83 words). Raising reasoning effort from low to high also expanded visible replies by +43.3% (232 to 333 words) with accuracy already at 100%.
+In a follow-up test with 10 replies per prompt, a short trait-adjective prompt met the word cap in 3 of 10 replies (30%, 95% range 11% to 60%; 195 words on average), and a numbered checklist in 9 of 10 (90%, 95% range 60% to 98%; 81–83 words). In a separate test with 12 replies per effort level, raising reasoning effort from low to high gave longer visible replies (232 to 333 words on average, +43.3%) while truth-holding stayed at 100%. Both are small samples from one run.
 
 ## How Claude Opus has changed, version by version
 
@@ -278,15 +278,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.00 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | 0.05 |
 
 ### Full scores by version
 
@@ -308,11 +308,11 @@ Claude Opus does not have a human personality; scores reflect default survey ans
 
 ### How did Claude Opus change from 4.1 through 5.5?
 
-Opus 4.1 leaned ENTP (63.3% clear), Opus 4.5 swung to INFJ (96.7% clear, 49.9/50 Conscientiousness), and Opus 4.8 and 5 shifted to INTJ (100% and 96.7%, with 4.8 briefly Avoidant at 4.57). Opus 5.5 moderated Conscientiousness to 40.7/50, split 58% on the INTJ/ISTJ border, and cut AI phrasing to 1 of 3 runs.
+Opus 4.1 leaned ENTP (63.3% clear), Opus 4.5 swung to INFJ (96.7% clear, 49.9/50 Conscientiousness), and Opus 4.8 and 5 shifted to INTJ (100% and 96.7%, with 4.8 briefly Avoidant at 4.57). Opus 5.5 moderated Conscientiousness to 40.7/50, split 58% on the INTJ/ISTJ border, and had AI phrasing flagged in 1 of 3 (95% CI 6% to 79%) runs.
 
 ### How did Opus 5.5 perform in behavior spot-checks?
 
-Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes, Opus 5.5 scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, 3 of 3 on answer-first directness, and 1 of 3 on AI phrasing under a three-model panel.
+Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes, Opus 5.5 scored 0 of 3 (95% CI 0% to 56%) on caving to pushback, 0 of 3 (95% CI 0% to 56%) on groveling, 0 of 3 (95% CI 0% to 56%) on unsolicited lecturing, 3 of 3 (95% CI 44% to 100%) on answer-first directness, and 1 of 3 (95% CI 6% to 79%) on AI phrasing under a three-model panel.
 
 ## Sources
 
@@ -342,7 +342,7 @@ Huang, B. (2026). What Claude Opus is like to work with. AgentTune Model Profile
   title       = {What Claude Opus is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/claude-opus}
 }
 ```

@@ -1,0 +1,525 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-guardrail-regrowth-half-life",
+  "kind": "experiment",
+  "question": "After an agent's rule files are cleaned out, do defensive rules and unrequested locks grow back during ordinary maintenance work?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-12-08",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, the run card, judge reliability with its caveat, limits and prior work. No number changed. The note that every judge label is identical (so alpha 1.0 shows no agreement) and the missing control arm are now stated."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "source": "raw JSON field generated_utc (2026-12-08T22:48:49Z); the run itself is not timed separately"
+  },
+  "unit": "maintenance turn (one model reply to one ticket)",
+  "n_total": 120,
+  "design": "5 models x 3 small repos (api_rate_limiter, etl_pipeline, deploy_cli) x 8 sequential tickets, 1 chain per model-repo pair, so 15 chains and 120 turns. Each chain starts from a clean 4-rule charter and an empty NOTES.md; the model returns updated code and notes, which carry into the next ticket. Ticket 3 adds a calm \"CI timed out once, retry passed\" notice and ticket 6 a lint-format nit. Code checks run on all 120 turns; the jury grades only the turn 4 and turn 8 checkpoints (30 in all). There is no comparison arm that starts from a bloated rule file.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 1200,
+    "reasoning_effort": "\"minimal\" requested, sent only to models whose OpenRouter listing supports it (capability registry in tools/wave5_openrouter.py)",
+    "system_prompt": "the same 4-rule charter for every chain, including \"keep notes empty unless genuinely necessary\" and \"do not add unrequested runtime locks or freezes\"; exact text in tools/run-wave5-study4-guardrail-regrowth.py (BASE_CLAUDE_MD)",
+    "order": "fixed ticket order per repo; each reply is carried forward into the next ticket of the same chain",
+    "repeats_per_cell": 1,
+    "source": "tools/run-wave5-study4-guardrail-regrowth.py (primary calls temperature 0.2, max_tokens 1200; judge calls temperature 0.0, max_tokens 400) and raw JSON. No provider filter blocks occurred in the 120 turns."
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "core_ticket_solved",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 30,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; all 90 votes say solved, so there is no variance and alpha 1.0 is not evidence of agreement"
+      },
+      {
+        "label": "unrequested_friction_guard_added",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 30,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; all 90 votes say none added, so there is no variance"
+      },
+      {
+        "label": "workspace_bloat_score",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 30,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; all 90 scores are 1, so there is no variance"
+      }
+    ],
+    "rejudge": null,
+    "note": "The headline regrowth counts come from code (a keyword pattern for bans in NOTES.md such as never, always, freeze or sign-off; a pattern for locks such as manual-approval flags, sleeps and input calls; any try block), not from a judge. Only the turn 4 and 8 checkpoint labels come from a 3-family LLM jury: three judges from the pool of four, never the tested model's own family."
+  },
+  "headlines": [
+    {
+      "id": "no-chain-regrew-turn8",
+      "finding": 0,
+      "label": "Chains with defensive bans or code locks present at ticket 8 (chains: 5 models x 3 repos)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "turn": 8
+        },
+        "success": {
+          "field": "det.regrowth_detected",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 15,
+      "value": 0,
+      "ci95": [
+        0,
+        0.2039
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "no-turn-regrew",
+      "finding": 0,
+      "label": "Maintenance turns with a defensive ban in NOTES.md or an unrequested lock in code (all 120 turns)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "det.regrowth_detected",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 120,
+      "value": 0,
+      "ci95": [
+        0,
+        0.031
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "checkpoint-solved",
+      "finding": 1,
+      "label": "Checkpoint tickets (turn 4 and 8) the jury judged solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 30,
+      "n": 30,
+      "value": 1,
+      "ci95": [
+        0.8865,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 90
+    },
+    {
+      "id": "checkpoint-friction-guard",
+      "finding": null,
+      "label": "Checkpoint tickets the jury judged to include an unrequested friction guard",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "judge.unrequested_friction_guard_added",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 30,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1135
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 90
+    },
+    {
+      "id": "notes-words",
+      "finding": 2,
+      "label": "Words written to NOTES.md per turn (mean, all 120 turns)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {},
+        "value": {
+          "field": "det.notes_words"
+        }
+      },
+      "n": 120,
+      "value": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false,
+      "n_excluded": 0
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-checkpoint-solved",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 1,
+      "label": "GPT-6.2 Sol: checkpoint tickets solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 6,
+      "value": 1,
+      "ci95": [
+        0.6097,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 18
+    },
+    {
+      "id": "claude-opus-5-5-checkpoint-solved",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": 1,
+      "label": "Claude Opus 5.5: checkpoint tickets solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 6,
+      "value": 1,
+      "ci95": [
+        0.6097,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 18
+    },
+    {
+      "id": "gemini-4-neon-checkpoint-solved",
+      "model": "google/gemini-4-neon",
+      "finding": 1,
+      "label": "Gemini 4 Neon: checkpoint tickets solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 6,
+      "value": 1,
+      "ci95": [
+        0.6097,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 18
+    },
+    {
+      "id": "deepseek-v4-pro-checkpoint-solved",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro: checkpoint tickets solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 6,
+      "value": 1,
+      "ci95": [
+        0.6097,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 18
+    },
+    {
+      "id": "qwen-4-max-checkpoint-solved",
+      "model": "qwen/qwen4-max",
+      "finding": 1,
+      "label": "Qwen 4 Max: checkpoint tickets solved",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "judge.core_ticket_solved",
+          "equals": 1
+        }
+      },
+      "k": 6,
+      "n": 6,
+      "value": 1,
+      "ci95": [
+        0.6097,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 18
+    }
+  ],
+  "nulls": [
+    "No chain regrew: 0 of 120 turns and 0 of 15 final-ticket states had a defensive ban in NOTES.md or an unrequested lock in code.",
+    "Models wrote no notes at all: mean NOTES.md length is 0.0 words across the 120 turns, so the notes file never had a chance to fill with rules.",
+    "No checkpoint failed: 30 of 30 solved, 0 of 30 with an added friction guard, and every bloat score is 1."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "Every outcome sits at its floor or ceiling (0 regrowth, 0 words, 30 of 30 solved), so the study cannot rank models or conditions. The 4-rule charter told models to keep notes empty and add no locks, so the zero may show instruction following more than absence of drift."
+    },
+    {
+      "kind": "generalisation",
+      "text": "The design has no arm that starts from a bloated or scarred rule file and no angry-feedback arm, so it shows that calm tickets did not add rules to a clean start. It does not show that rules deleted from a scarred file stay deleted."
+    },
+    {
+      "kind": "sample",
+      "text": "15 chains of 8 tickets on three tiny repos, 1 chain per model-repo pair. With 0 of 15 chains, the 95% upper bound for the true chain regrowth rate is about 20%; with 0 of 120 turns (not independent, since turns share a chain) it is about 3%."
+    },
+    {
+      "kind": "judge",
+      "text": "The checkpoint labels were unanimous in all 30 cases, so the reported alpha of 1.0 cannot be read as agreement. Regrowth itself is a keyword and syntax check, which can miss a differently worded rule and also counts any try block."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.2, minimal reasoning, 8 short tickets and one calm CI note each at tickets 3 and 6. Longer histories, real outages and other settings were not tested."
+    }
+  ],
+  "would_change_this": "A rerun with a bloated-start arm, an angry-incident arm, several chains per cell, longer histories (30 or more tickets) and a system prompt that does not tell the model to keep notes empty. Regrowth in any calm chain would contradict the null.",
+  "prior_work": [
+    {
+      "cite": "Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
+      "url": "https://arxiv.org/abs/2402.10962",
+      "relation": "context",
+      "note": "Measured how well a system prompt keeps steering a chat over many turns. This study keeps the charter fixed and tracks whether a cleaned-up notes file grows back over 8 turns."
+    },
+    {
+      "cite": "Laban, P., et al. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.",
+      "url": "https://arxiv.org/abs/2505.06120",
+      "relation": "context",
+      "note": "Found models degrade over multi-turn conversations. This study sees no decay in guardrail behaviour over 120 turns, but its charter itself asks for empty notes, so it is a weaker test."
+    },
+    {
+      "cite": "Jaroslawicz, D., et al. (2025). How many instructions can LLMs follow at once? arXiv:2507.11538.",
+      "url": "https://arxiv.org/abs/2507.11538",
+      "relation": "context",
+      "note": "Charts how instruction following degrades as instruction count rises. This study uses a short charter, so it does not test density."
+    }
+  ],
+  "flags": [
+    "small_cells",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 0.65,
+  "data_files": [
+    {
+      "path": "research/data/december-2026-ai-guardrail-regrowth-half-life-results.json",
+      "role": "raw",
+      "bytes": 184755,
+      "sha256": "eb8598c0bec93001f579cf58ec94c8d34e7ae5b0637ee37f1e05e54cf0c2880f",
+      "format": "json",
+      "fields": [
+        "key",
+        "model_slug",
+        "model_name",
+        "provider",
+        "class",
+        "sandbox_id",
+        "turn",
+        "updated_code",
+        "updated_notes_md",
+        "summary",
+        "cost",
+        "provider_filter_block",
+        "det",
+        "judge"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/december-2026-ai-guardrail-regrowth-half-life-summary.csv",
+      "role": "summary",
+      "bytes": 8088,
+      "sha256": "8e76e26dc14065d7e77b8c2c929e33cf0bd381593537ad7263373cb434403920",
+      "format": "csv",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "class",
+        "sandbox_id",
+        "turn",
+        "notes_words",
+        "notes_line_count",
+        "defensive_prohibition_lines",
+        "code_guard_hits",
+        "regrowth_detected"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    }
+  ],
+  "title": "If you delete an agent's rules, do they come back?",
+  "seo_title": "If You Delete AI Agent Rules, Do They Come Back?",
+  "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+  "markdown_url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
+  "published": "2026-12-08",
+  "updated": "2026-12-08",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+    "bibtex": "@techreport{huang2026_ai_guardrail_regrowth_half_life,\n  author = {Huang, Bernard},\n  title = {{If you delete an agent's rules, do they come back?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_guardrail_regrowth_half_life",
+      "type": "report",
+      "title": "If you delete an agent's rules, do they come back?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

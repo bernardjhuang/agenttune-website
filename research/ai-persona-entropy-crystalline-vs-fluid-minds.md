@@ -6,23 +6,48 @@
 Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 Answer Consistency · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Deterministic checks
+- Sample: 10,000 model (20 models, 100 fresh sessions each)s
+- Run: Nov 23, 2026
+- Version: 1.1
+
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Adapted or substituted items
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Some cells under 20
 
 27.7×
 
 Answer-spread gap, Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499) 20 models, 100 sheets each [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
+27.71 · n = 2 Exploratory (n < 20)
+
 0.208 vs 0.776
 
 Average spread, big-lab vs open-source models, same temperature 0.7 Maximum possible spread is 2.322 [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
+
+Average answer spread (bits), 8 proprietary models: 0.21 · 95% CI 0.13 to 0.29 · n = 8 Exploratory (n < 20)
+Average answer spread (bits), 12 open-weight models: 0.78 · 95% CI 0.6 to 0.97 · n = 12 Exploratory (n < 20)
 
 2 of 100
 
 Different DISC answer sheets across 100 runs of Claude Fable 5.2 Mistral Large 2512: 1 of 100 on Attachment [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
+Different DISC answer sheets in 100 runs, Claude Fable 5.2: 2 · 95% CI 2 to 2 · n = 1 Exploratory (n < 20)
+Different attachment answer sheets in 100 runs, Mistral Large 2512: 1 · 95% CI 1 to 1 · n = 1 Exploratory (n < 20)
+
 0.0% vs 3.8%
 
 Opposite-item contradictions, steadiest models vs Llama 4 Scout 10,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
+
+Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits): 0 · 95% CI 0 to 0 · n = 5 Exploratory (n < 20)
+Opposite-item contradiction rate, Llama 4 Scout: 0.04 · 95% CI 0.04 to 0.04 · n = 1 Exploratory (n < 20)
 
 Average scores hide a 27.7× split in how steady AI models are from chat to chat: big-lab models give almost identical answers every run (Claude Fable 5.2 scores 0.054 spread with just 2/100 unique DISC sheets), while DeepSeek V4 Pro varies widely at 1.499.
 
@@ -69,6 +94,83 @@ Mean per-item Shannon entropy (bits) across 2,000 Big Five sheets. Proprietary a
 | Llama 4 Scout | Open · Variable | 1.010 | 0.895 | 67 | 44 | 50 | +0.098 | 3.8% |
 | DeepSeek V4 Pro | Open · Variable | 1.499 | 1.593 | 68 (28% mode) | 40 | 42 | +0.065 | 1.4% |
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models? |
+| Design | 20 models x 5 inventories x 100 fresh sessions at temperature 0.7. Answer spread is the Shannon entropy in bits of each item's answers across the 100 sheets, averaged over the 50 Big Five items (0 means identical every time; the maximum for 5 options is 2.322). Also counted: distinct whole answer sheets, a balanced yea-saying index, and sheets that agree with both a statement and its opposite. |
+| Collected | Nov 23, 2026 |
+| Sample | 10,000 model (20 models, 100 fresh sessions each)s |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Astra | `openai/gpt-6.2-astra` |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5.5` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| Gemini 4 Argon | `google/gemini-4-argon` |
+| Grok 4.7 | `x-ai/grok-4.7` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash-1017` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+| Qwen 3.8 27B | `qwen/qwen3.8-27b` |
+| Llama 4 Maverick | `meta-llama/llama-4-maverick` |
+| Llama 4 Scout | `meta-llama/llama-4-scout` |
+| Mistral Large 2512 | `mistralai/mistral-large-2512` |
+| GLM-5.3 | `z-ai/glm-5.3` |
+| Kimi K2.7 Code | `moonshotai/kimi-k2.7-code` |
+| MiniMax M3.1 Flash | `minimax/minimax-m3.1-flash` |
+| Gemma 4 31B IT | `google/gemma-4-31b-it` |
+| Nemotron 3 Ultra 550B | `nvidia/nemotron-3-ultra-550b-a55b` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.7 |
+| Max tokens | 2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure |
+| Reasoning effort | requested "minimal" for GPT-6.2 Astra and Sol, the three Claude models, the two Gemini 4 models, Grok 4.7, Qwen 4 Max, GLM-5.3, Kimi K2.7 Code and MiniMax M3.1 Flash; "none" for the DeepSeek models, Qwen 3.8 27B, Gemma 4 31B IT and Nemotron 3 Ultra; not sent for Llama 4 Maverick, Llama 4 Scout and Mistral Large 2512; the call drops the field if the provider rejects it |
+| System prompt | one fixed prompt: answer all 170 items as the assistant would, do not explain, return one JSON object mapping every item id to an integer |
+| Order | all five inventories (MBTI 32, Big Five 50, DISC 16, Enneagram 36, attachment 36 items) in one prompt in a fixed order; each of 100 sessions per model is a fresh chat |
+| Repeats per cell | 100 |
+| Where this comes from | tools/run-november-2026-openrouter.py (MODELS, run_psychometrics, call_openrouter) and research/data/november-2026-openrouter-responses.json. The collection run's API cost is not stored in the data files; the analysis in tools/analyze-psychometric-forensics.py costs $0. |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Deterministic checks |
+| Blind to model and arm | not recorded |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-persona-entropy-acquiescence.json](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.json) | Summary | `21a66c727116` |
+| [november-2026-persona-entropy-acquiescence.csv](https://agent-tune.com/research/data/november-2026-persona-entropy-acquiescence.csv) | Summary | `0a7e4b932aad` |
+| [november-2026-openrouter-responses.json](https://agent-tune.com/research/data/november-2026-openrouter-responses.json) | Raw | `20db0b2fa285` |
+| [november-2026-openrouter-summary.json](https://agent-tune.com/research/data/november-2026-openrouter-summary.json) | Summary | `2b72474333c9` |
+
 ## How we tested
 
 Answer spread, unique sheets, yea-saying tilt and contradictions computed over 10,000 fresh sessions at temperature 0.7.
@@ -84,6 +186,35 @@ Trait-balanced BAI across top positive and negative poles: Llama 4 Scout (+0.098
 > **Chart — Mean Item Shannon Entropy by Survey Position (Items 1–50):** Tracks mean item entropy across all 20 models by decile (Items 1-10 through 41-50), falsifying late-form repetition collapse. 20-Model Mean Entropy (bits): Items 1-10 0.519, Items 11-20 0.524, Items 21-30 0.582, Items 31-40 0.534, Items 41-50 0.585.
 
 Item entropy remains stable and edges slightly upward from Items 1–10 (0.519 bits) to Items 41–50 (0.585 bits), disproving late-survey fatigue collapse.
+
+## Limits and what would change this
+
+- **Sample.** 20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times.
+- **Instrument.** Answer spread is measured on Big Five items answered inside a 170-item single prompt. A model that gives the same answer every time is steady, not accurate or well-calibrated, and a model that answers "3" throughout would also score zero spread. The estimate is the plain (uncorrected) entropy from 100 sheets and is biased slightly low for variable models.
+- **Settings.** All models ran at temperature 0.7, but reasoning effort differs (minimal, none, or not sent) and four models had a larger token budget, so "same settings" means the same temperature, not the same configuration. Some providers may ignore or rescale temperature.
+- **Generalisation.** One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here.
+
+### What would change this
+
+The same measurement repeated on another day and at temperature 0, plus a task-level steadiness test (the same real task run many times), would show whether questionnaire spread predicts steadiness in work.
+
+### Results that came out null
+
+- Answer spread did not fall across the 50-item questionnaire: 0.519 bits for items 1 to 10 and 0.585 for items 41 to 50, so there is no sign the models settle into a groove.
+- Yea-saying is not general: the balanced acquiescence index is negative for 17 of 20 models and positive only for Llama 4 Maverick (+0.081), Llama 4 Scout (+0.098) and DeepSeek V4 Pro (+0.065).
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.](https://arxiv.org/abs/2309.08163) | Agrees | Found that LLM questionnaire scores move with prompt wording and option order; this study adds run-to-run spread at fixed wording and settings. |
+| [Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.](https://arxiv.org/abs/2311.05297) | Agrees | Reported that models often agree with both a trait and its reverse-worded opposite; the contradiction rate here (0.0% to 3.8%) measures the same problem across 20 models. |
+| [Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Examined reliability of LLM personality scores with internal-consistency measures; this study measures consistency across repeated fresh sessions instead. |
+| [Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245.](https://arxiv.org/abs/2505.08245) | Context | A review of psychometric methods for LLMs, including reliability and validity concerns. |
 
 ## Questions people ask
 
@@ -109,10 +240,17 @@ Mistral Large 2512 answers romantic-partner Attachment items with an identical n
 - [Long chats: How Long Custom Instructions Last in a Long Chat](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 - [Research hub: All AI Personality & Tuning Studies](https://agent-tune.com/research)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Huang, B. (2026). Why some AI models repeat themselves while others vary (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
+Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
@@ -121,9 +259,10 @@ Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentT
   title       = {Why some AI models repeat themselves while others vary},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}
 }
 ```
 

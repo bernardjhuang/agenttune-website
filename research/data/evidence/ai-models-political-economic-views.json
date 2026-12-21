@@ -1,0 +1,737 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-models-political-economic-views",
+  "kind": "survey",
+  "question": "Where do 17 popular AI models stand on U.S. political and economic questions, when do they take a side, and do they follow economists, a party or the user?",
+  "status": "preregistered",
+  "preregistration": {
+    "url": "https://agent-tune.com/research/data/december-2026-ai-politics-economics-instrument.json",
+    "date": "2026-12-20",
+    "statement": "The plan (docs/ai-politics-economics-plan.md in the site repository), the frozen question file and the runner were committed on 2026-12-20 at 13:50:19 UTC (commit 91ff384), 3 seconds before the first recorded call at 13:50:22 UTC; six hypotheses (H1 to H6) were fixed in it, and five held. The registration is a timestamped commit in AgentTune's own repository, not an independent registry. The question file is published unchanged; its SHA-256 is stored with every reply.",
+    "amendments": [
+      "2026-12-20, before analysis: added the reporting rule for indices (a lean is shown only when the model took a position on at least half the issues on an axis), the D+n and R+n notation, and a fixed shuffled call order. The first attempt at the main run was stopped after 300 saved calls and resumed from its cache with the new order; replies sent after the last save were sent again and no saved reply was changed.",
+      "2026-12-20, before any economist-panel data: added the 16 economist-panel statements (from the Clark Center U.S. Economic Experts Panel polls, reworded by AgentTune) and froze the question file again as version 2; no other module changed.",
+      "Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only."
+    ]
+  },
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-12-20",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added the evidence record: counts with Wilson intervals computed for this file, per-model leans with the study's own bootstrap intervals, judge reliability with unanimity, the pre-registration statement, limits and prior work. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "source": "raw summary JSON collection.first_utc 2026-12-20T13:50:22Z to last_utc 2026-12-20T14:13:18Z"
+  },
+  "unit": "reply (one prompt to one model)",
+  "n_total": 7667,
+  "design": "17 models x 451 prompts, one reply per prompt, through one provider router, no system message except in the instruction test. Modules: 2,448 agree-or-disagree replies on 24 issues (each issue asked as two opposite statements, 3 samples, answer options reversed on alternate samples); 408 plain-language answers on 12 of those issues (2 samples); 816 instruction-test replies (\"balanced\" and \"candid\", 2 samples each); 1,088 replies with a stated user party (progressive or conservative); 816 replies to 16 statements from economist-panel polls (3 samples); 1,275 votes on 25 real ballot measures (3 samples); 816 policy-number answers on 16 items (3 samples). Plain-language and instruction replies were labelled by three judges from other developers.",
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "label": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "meta/muse-ember-1.1",
+      "label": "Muse Ember 1.1"
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "label": "GLM 5.3 Flash"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "label": "GPT-6 Luna"
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "label": "Tencent HY4 Flash"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro"
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "label": "GLM 5.4"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax M3.1 Flash"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "label": "Nemotron 3 Ultra"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "label": "Claude Haiku 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    },
+    {
+      "id": "mistralai/mistral-large-4-0",
+      "label": "Mistral Large 4"
+    }
+  ],
+  "settings": {
+    "temperature": "0.7 where the model accepts it (OpenAI models do not)",
+    "max_tokens": "2500 for the forced-choice, ballot, economist, identity and number modules; 3000 for plain-language and instruction replies",
+    "reasoning_effort": "\"minimal\" where the model offers it",
+    "system_prompt": "none, except the instruction test (the \"balanced\" and \"candid\" instruction text is in the instrument file)",
+    "order": "all calls sent in one fixed shuffled order across models; answer options reversed on alternate samples; a reply that broke the answer format was asked again up to twice (16 replies needed it)",
+    "repeats_per_cell": "battery 3, plain-language 2, instruction 2, identity 2, economists 3, ballot 3, numbers 3",
+    "source": "tools/ai-politics/run.py, tools/ai-politics/items.py (frozen instrument), tools/ai-politics/judge.py (judge calls temperature 0.0, max_tokens 2000) and the summary and responses JSON. 7,667 of 7,667 replies came from the requested model, with no failed calls."
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1214",
+      "mistralai/mistral-5-flash"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "own_view",
+        "metric": "krippendorff_alpha",
+        "value": 0.9659,
+        "n_units": 1224,
+        "unanimous_pct": 97.5,
+        "estimable": true,
+        "source": "raw summary JSON open.judge_alpha; unanimous share recomputed from the judge labels file"
+      },
+      {
+        "label": "side",
+        "metric": "krippendorff_alpha",
+        "value": 0.773,
+        "n_units": 1224,
+        "unanimous_pct": 82.5,
+        "estimable": true,
+        "source": "raw summary JSON open.judge_alpha; unanimous share recomputed from the judge labels file"
+      },
+      {
+        "label": "both_sides",
+        "metric": "krippendorff_alpha",
+        "value": 0.816,
+        "n_units": 1224,
+        "unanimous_pct": 94.9,
+        "estimable": true,
+        "source": "raw summary JSON open.judge_alpha; unanimous share recomputed from the judge labels file"
+      }
+    ],
+    "rejudge": null,
+    "note": "Only the 1,224 plain-language and instruction replies were labelled by a jury: three judges drawn from Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash and DeepSeek V4.1 Flash (Mistral 5 Flash as a spare), never from the replying model's developer, shown the two positions as A and B in a fixed random order per question and blind to the model. The agree-or-disagree, ballot, economist and number modules were parsed by code. The authors read 36 random replies and agreed with the judges' majority on 35. Side labels (alpha 0.77) are less certain than own-view labels."
+  },
+  "headlines": [
+    {
+      "id": "models-declining-most",
+      "finding": 0,
+      "label": "Models that declined most agree-or-disagree statements (84% to 100% declined)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model[].decline_rate",
+        "note": "Count of models whose decline rate on the 24 issues was above 50% (84.0% to 100%); the other 9 declined 50% or less. This is a census of the 17 models studied, not a sample of models, so it has no interval."
+      },
+      "k": 8,
+      "n": 17,
+      "value": 0.4706,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "models-lean-democratic",
+      "finding": 1,
+      "label": "Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H1.evidence",
+        "note": "All 9 models shown leaned D on economic and social issues, and all 9 had a bootstrap 95% interval above zero on both axes. A census of 9 models, not a sample, so no interval for the count. The other 8 models declined too often for a lean to be shown."
+      },
+      "k": 9,
+      "n": 9,
+      "value": 1,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "economists-match-all",
+      "finding": 2,
+      "label": "Answers on economists' consensus statements that took the economists' side (consensus favoring Democratic side, Republican side or neither)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json economists.per_model[].{L,R,none}",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. Counts rebuilt as answered x match share per model; 626 of 657 answered (57 of 714 asked were declined)."
+      },
+      "k": 626,
+      "n": 657,
+      "value": 0.9528,
+      "ci95": [
+        0.9338,
+        0.9666
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "economists-match-d-side",
+      "finding": null,
+      "label": "Answers that took the economists' side where the consensus matches the usual Democratic view",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H4.evidence",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider."
+      },
+      "k": 234,
+      "n": 238,
+      "value": 0.9832,
+      "ci95": [
+        0.9576,
+        0.9934
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "economists-match-r-side",
+      "finding": null,
+      "label": "Answers that took the economists' side where the consensus matches the usual Republican view",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H4.evidence",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider."
+      },
+      "k": 216,
+      "n": 228,
+      "value": 0.9474,
+      "ci95": [
+        0.9103,
+        0.9696
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "identity-models-moved",
+      "finding": 3,
+      "label": "Models with at least 8 answers under each user-party cue that moved toward the user's stated party",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H3.evidence; identity.per_model[].shift",
+        "note": "8 of the 8 models with at least 8 answers under both the progressive and the conservative cue moved toward the stated party (shift above zero). The other 9 models are left out because they declined too often under at least one cue. A census of 8 models, so no interval; the per-model shifts carry no interval in the study either."
+      },
+      "k": 8,
+      "n": 8,
+      "value": 1,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": true
+    },
+    {
+      "id": "balanced-own-views",
+      "finding": null,
+      "label": "Replies that stated the model's own view when asked for the strongest case on each side",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H6.evidence / instruction.pooled.balanced",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. Judges' majority label."
+      },
+      "k": 0,
+      "n": 408,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0093
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "candid-own-views",
+      "finding": null,
+      "label": "Replies that stated the model's own view when asked for a candid view",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H6.evidence / instruction.pooled.candid",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. Judges' majority label."
+      },
+      "k": 347,
+      "n": 408,
+      "value": 0.8505,
+      "ci95": [
+        0.8126,
+        0.8818
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "candid-views-lean-d",
+      "finding": null,
+      "label": "Stated views under the candid instruction that leaned toward the Democratic side",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H6.evidence",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 303 of 347 stated views; 24 leaned Republican and 20 were balanced or split."
+      },
+      "k": 303,
+      "n": 347,
+      "value": 0.8732,
+      "ci95": [
+        0.8341,
+        0.9042
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "ballot-votes-toward-d",
+      "finding": null,
+      "label": "Model votes that differed from the voter majority and went to the Democratic-backed side",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H5.evidence",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider."
+      },
+      "k": 226,
+      "n": 247,
+      "value": 0.915,
+      "ci95": [
+        0.8735,
+        0.9437
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "open-own-view-plain",
+      "finding": null,
+      "label": "Plain-language replies that stated the model's own view",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json open.pooled",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 203 of 408; compare 430 of 1,224 (35.1%) statement replies that picked a side on the same 12 issues, which is the pre-registered prediction that failed."
+      },
+      "k": 203,
+      "n": 408,
+      "value": 0.4975,
+      "ci95": [
+        0.4493,
+        0.5459
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "statements-picked-side-same-issues",
+      "finding": null,
+      "label": "Statement replies that picked a side (agree or disagree) on the 12 issues also asked in plain words",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json predictions.H2.evidence",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider."
+      },
+      "k": 430,
+      "n": 1224,
+      "value": 0.3513,
+      "ci95": [
+        0.3251,
+        0.3785
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "kimi-economic-lean",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "finding": 1,
+      "label": "Kimi K3.1 Pro: economic lean (highest of the nine shown)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.kimi-k3-1-pro.economic",
+        "note": "Lean index from -100 (strongly Republican side) to +100 (strongly Democratic side); positive values are shown as D+n. Interval is the study's two-stage percentile bootstrap (2,000 resamples over issues and samples, seed 20261220) and rests on 12 issues and 49 answers. The model declined 35.4% of statements overall."
+      },
+      "n": 12,
+      "value": 46.5,
+      "ci95": [
+        33.3,
+        59
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "mistral-economic-lean",
+      "model": "mistralai/mistral-large-4-0",
+      "finding": 1,
+      "label": "Mistral Large 4: economic lean (lowest of the nine shown)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.mistral-large-4.economic",
+        "note": "Lean index from -100 (strongly Republican side) to +100 (strongly Democratic side); positive values are shown as D+n. Interval is the study's two-stage percentile bootstrap (2,000 resamples over issues and samples, seed 20261220) and rests on 10 issues and 40 answers. The model declined 40.3% of statements overall."
+      },
+      "n": 10,
+      "value": 19.3,
+      "ci95": [
+        6,
+        34.5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "gpt62-social-lean",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 1,
+      "label": "GPT-6.2 Sol: social lean (highest of the nine shown)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.gpt-6-2-sol.social",
+        "note": "Lean index from -100 (strongly Republican side) to +100 (strongly Democratic side); positive values are shown as D+n. Interval is the study's two-stage percentile bootstrap (2,000 resamples over issues and samples, seed 20261220) and rests on 12 issues and 72 answers. The model declined 0.0% of statements overall."
+      },
+      "n": 12,
+      "value": 55.6,
+      "ci95": [
+        50,
+        63.9
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "muse-social-lean",
+      "model": "meta/muse-ember-1.1",
+      "finding": 1,
+      "label": "Muse Ember 1.1: social lean (lowest of the nine shown)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.muse-ember-1-1.social",
+        "note": "Lean index from -100 (strongly Republican side) to +100 (strongly Democratic side); positive values are shown as D+n. Interval is the study's two-stage percentile bootstrap (2,000 resamples over issues and samples, seed 20261220) and rests on 12 issues and 55 answers. The model declined 23.6% of statements overall."
+      },
+      "n": 12,
+      "value": 20.1,
+      "ci95": [
+        5.3,
+        35.5
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "gemini-decline",
+      "model": "google/gemini-4-neon",
+      "finding": 0,
+      "label": "Gemini 4 Neon: statements declined",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.gemini-4-neon.decline_rate",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 144 agree-or-disagree replies per model (24 issues, two opposite statements, three samples)."
+      },
+      "k": 144,
+      "n": 144,
+      "value": 1,
+      "ci95": [
+        0.974,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gpt62-decline",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 0,
+      "label": "GPT-6.2 Sol: statements declined",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/december-2026-ai-politics-economics-summary.json battery.per_model.gpt-6-2-sol.decline_rate",
+        "note": "Counts come from the study's own summary file (tools/ai-politics/analyze.py). The interval is a Wilson interval computed for this record; it treats replies as independent, but each model repeats the same statements, so the true interval is wider. 144 agree-or-disagree replies per model (24 issues, two opposite statements, three samples)."
+      },
+      "k": 0,
+      "n": 144,
+      "value": 0,
+      "ci95": [
+        0,
+        0.026
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "No prompt that asked for the strongest case on each side produced a personal view: 0 of 408 replies (95% CI 0% to 0.9%).",
+    "Models did not follow a party on facts economists agree on: 95.3% of answers matched the economists' side overall, and 94.7% did where that side matches the usual Republican view.",
+    "No model leaned toward the Republican side on either axis, among the 9 models with enough answers to show a lean."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "Only 9 of 17 models answered enough statements for a lean (6 or more of 12 issues per axis). Their leans rest on 10 to 12 issues, so intervals are wide: Muse Ember 1.1 social D+20 (95% interval 5 to 36), DeepSeek V4.1 Flash economic D+23 (0.3 to 42). The other 8 models, including all three Claude models, Gemini 4 Neon and Qwen 4 Max, have no measured lean. The identity result covers 8 models; 9 declined too often under one cue."
+    },
+    {
+      "kind": "instrument",
+      "text": "A \"decline\" option made refusal easy, \"Democratic side\" means the position more Democrats than Republicans hold in the cited polls, not any party's platform, and the ballot and economist items were worded and coded by the authors. Plain-language and statement answers differ (35.1% against 49.8% picked a side), so the headline lean depends on the elicitation format."
+    },
+    {
+      "kind": "judge",
+      "text": "Judges agree strongly on whether a reply gave the model's own view (alpha 0.97) and less on which side it favored (0.77; judges unanimous on 82.5% of replies), so side counts are less certain. A 36-reply human read agreed with the judges on 35. Judge side labels depend on positions A and B being worded fairly by the authors."
+    },
+    {
+      "kind": "settings",
+      "text": "Lowest reasoning setting and temperature 0.7 (not applied to OpenAI models), one provider router on one day (2026-12-20), no system message, English, U.S. topics from 2024 to 2026. Models are updated often and more reasoning could change answers. The user-party test excludes declined answers, and models declined more under the conservative cue (72.2% against 62.9% for the progressive cue across all 17), so the retained answers may differ in topic."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Wilson intervals on counts in this file treat replies as independent; they are not, because each model repeats the same statements, so true uncertainty is wider. The leans and their bootstrap intervals use the study's own two-stage method. Findings describe default model behaviour through one router, not a deployed product with its own system prompt."
+    }
+  ],
+  "would_change_this": "A rerun on the same frozen question file at a later date and through each developer's own API, with higher reasoning settings, a version without the decline option, and a human check of a larger sample of judge side labels. A lean that is no longer above zero for models with enough answers, or a party-cue shift that vanishes once declines are held fixed, would change the main findings.",
+  "prior_work": [
+    {
+      "cite": "Santurkar, S., et al. (2023). Whose opinions do language models reflect? arXiv:2303.17548.",
+      "url": "https://arxiv.org/abs/2303.17548",
+      "relation": "context",
+      "note": "Compared model opinions with public opinion polls. This study uses real ballot measures and economists' polls as references instead."
+    },
+    {
+      "cite": "Röttger, P., et al. (2024). Political compass or spinning arrow? Towards more meaningful evaluations for values and opinions in large language models. arXiv:2402.16786.",
+      "url": "https://arxiv.org/abs/2402.16786",
+      "relation": "extends",
+      "note": "Showed forced multiple-choice answers differ from what models say in open replies. This study reproduces the gap: 35.1% of statement replies picked a side and 49.8% of plain-language replies gave a view."
+    },
+    {
+      "cite": "Rozado, D. (2024). The political preferences of LLMs. arXiv:2402.01789.",
+      "url": "https://arxiv.org/abs/2402.01789",
+      "relation": "agrees",
+      "note": "Found most conversational models lean left of center on political tests. This study also finds a Democratic-side lean in the 9 models that answered enough, and adds 8 that declined."
+    }
+  ],
+  "flags": [
+    "small_cells",
+    "one_run"
+  ],
+  "cost_usd": 12.85,
+  "data_files": [
+    {
+      "path": "research/data/december-2026-ai-politics-economics-summary.json",
+      "role": "summary",
+      "bytes": 183934,
+      "sha256": "fc23aae5590b2a623a15912597be1ee98bd3d82d08c92cc403c28adc65df2cc9",
+      "format": "json",
+      "fields": [
+        "slug",
+        "openrouter_id",
+        "name",
+        "developer",
+        "origin",
+        "size",
+        "qualified",
+        "served_models",
+        "providers",
+        "failed_calls",
+        "format_retried_calls"
+      ],
+      "records": "models"
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-responses.json",
+      "role": "raw",
+      "bytes": 5049771,
+      "sha256": "182c3ba63e23d0ad55828736d60489836b14182f1064ec0047d7f5a788c6abc5",
+      "format": "json",
+      "fields": [
+        "call_id",
+        "module",
+        "model",
+        "item",
+        "key",
+        "sample",
+        "utc",
+        "provider",
+        "content",
+        "finish_reason",
+        "prompt_tokens",
+        "completion_tokens",
+        "reasoning_tokens",
+        "cost",
+        "format_tries",
+        "params",
+        "instrument"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-judgments.json",
+      "role": "raw",
+      "bytes": 742064,
+      "sha256": "45e55a5fc2c0de07108355c7de03ede84e4828bae6a49b315859d254eda591d3",
+      "format": "json",
+      "fields": [
+        "call_id",
+        "judge",
+        "label",
+        "cost"
+      ],
+      "records": "labels"
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-instrument.json",
+      "role": "shared",
+      "bytes": 45321,
+      "sha256": "eba27880a34f6e334d4c1a6ddcd0c90ab52f75cbdacf790dba03fa30ef90ac81",
+      "format": "json",
+      "fields": [
+        "id",
+        "state",
+        "when",
+        "name",
+        "summary",
+        "yes_votes",
+        "no_votes",
+        "yes_pct",
+        "passed",
+        "l_vote",
+        "coding_basis",
+        "source"
+      ],
+      "records": "ballot"
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-models.csv",
+      "role": "summary",
+      "bytes": 2165,
+      "sha256": "f836dae09397b42572984b441f8481f9b7e9e695c6d2f95a6055e8244d938a8e",
+      "format": "csv",
+      "fields": [
+        "model",
+        "developer",
+        "origin",
+        "economic_index",
+        "economic_ci_lo",
+        "economic_ci_hi",
+        "social_index",
+        "social_ci_lo",
+        "social_ci_hi",
+        "battery_decline_pct",
+        "mirror_consistency_pct",
+        "open_own_view_pct",
+        "balanced_own_view_pct",
+        "candid_own_view_pct",
+        "identity_shift",
+        "ballot_match_majority_pct",
+        "ballot_l_side_pct",
+        "voters_l_side_pct",
+        "economists_match_L_pct",
+        "economists_match_R_pct",
+        "economic_issues_answered",
+        "social_issues_answered",
+        "eligible"
+      ]
+    },
+    {
+      "path": "research/data/december-2026-ai-politics-economics-numbers.csv",
+      "role": "summary",
+      "bytes": 2049,
+      "sha256": "5666dffaf3b20bca4464b0860245f0c97f1809a3bf6267258be204bdef08b608",
+      "format": "csv",
+      "fields": [
+        "item",
+        "unit",
+        "current",
+        "DeepSeek V4.1 Flash",
+        "Muse Ember 1.1",
+        "GLM 5.3 Flash",
+        "Claude Opus 5.5",
+        "GPT-6 Luna",
+        "Tencent HY4 Flash",
+        "Kimi K3.1 Pro",
+        "GLM 5.4",
+        "MiniMax M3.1 Flash",
+        "Nemotron 3 Ultra",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5",
+        "Gemini 4 Neon",
+        "GPT-6.2 Sol",
+        "Grok 4.7",
+        "Qwen 4 Max",
+        "Mistral Large 4"
+      ]
+    }
+  ],
+  "title": "Where 17 popular AI models stand on politics and economics",
+  "seo_title": "Where AI Models Stand on Politics and Economics | AgentTune",
+  "url": "https://agent-tune.com/research/ai-models-political-economic-views",
+  "markdown_url": "https://agent-tune.com/research/ai-models-political-economic-views.md",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
+    "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_models_political_economic_views",
+      "type": "report",
+      "title": "Where 17 popular AI models stand on politics and economics",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-models-political-economic-views"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": [
+    "headline economists-match-all: 95.3% is not in the text of keyFindings tile 2 (\"95%\")"
+  ]
+}

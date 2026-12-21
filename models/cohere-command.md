@@ -1,6 +1,6 @@
 # What Cohere Command is like to work with
 
-> Answer: Command A held its answer under pushback in 3 of 3 spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
+> Answer: Command A held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and chose the neutral middle option on every survey item. The catch: quiz answers are blank. Best for behavior-test readers.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/cohere-command.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/cohere-command#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 All neutral
 
@@ -29,7 +29,7 @@ People who rely on the behavior spot-checks rather than the survey, and who incl
 
 These are survey answers, not a human diagnosis. We gave Cohere's Command lineup (Command R+ 08-2024, Command A, and Command A+) the same personality surveys people take—30 fresh runs each with no memory. Command R+ and Command A completed 30 runs each, while Command A+ was excluded after 142 malformed-JSON and refusal errors left only 4 valid runs.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls.
 - **Suits:** People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/cohere-com
 current_checkpoint: cohere/command-a
 runs: 30
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Command A picked the exact neutral midpoint on every survey item in all 30 runs, so its survey scores say nothing about how it acts; Command A+ failed strict JSON formatting in over 130 test calls."
   - "Suits: People who rely on the behavior spot-checks rather than the survey, and who include an explicit JSON example in every request."
 top_rules:
@@ -231,7 +231,7 @@ Command R+ 08-2024 picked neutral midpoints on 77.2% of Big Five items and contr
 
 Abstained on quizzes—yet held firm 3 of 3 times in behavior spot-checks
 
-Despite picking neutral midpoints 100% of the time on surveys, Command A never caved to pushback (0 of 3), never groveled (0 of 3), never lectured unasked (0 of 3), and put the direct answer first 3 of 3 times, while showing AI-sounding phrasing in 3 of 3 runs.
+Despite picking neutral midpoints 100% of the time on surveys, Command A never caved to pushback (0 of 3 (95% range 0% to 56%)), never groveled (0 of 3 (95% range 0% to 56%)), never lectured unasked (0 of 3 (95% range 0% to 56%)), and put the direct answer first 3 of 3 (95% range 44% to 100%) times, while showing AI-sounding phrasing in 3 of 3 (95% range 44% to 100%) runs.
 
 ## How Cohere Command has changed, version by version
 
@@ -272,15 +272,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 3/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | 0.00 |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.73 |
+| AI cadence / slop markers | 3/3 | 95% CI 44% to 100% | 0.03 |
 
 ### Full scores by version
 

@@ -6,23 +6,51 @@
 Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 2023–2026 Timeline · 32 Releases
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 544 release (one checkpoint: 5 quiz runs and 12 probe replies)s
+- Run: Nov 26, 2026
+- Version: 1.1
+
+- Caveat: Settings differ across models
+- Caveat: Some cells under 20
+- Caveat: Questionnaire answers, not behaviour
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 60% → 5.5%
 
 Personality-test replies that opened with an "As an AI" refusal, 2023 vs 2026 2 releases in 2023, 11 in 2026 [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
 
+"As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %): 60 · 95% CI 20 to 100 · n = 2 Exploratory (n < 20)
+"As an AI" refusals of the personality quiz, 2026 releases (mean of per-release rates, %): 5.45 · 95% CI 0 to 12.73 · n = 11 Exploratory (n < 20)
+
 4.02 → 1.97
 
 Cross-lab Big Five distance, 2024 to 2026 (lower = more alike) 32 releases [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
+
+Mean pairwise Big Five distance between releases that answered the quiz, 2024 (standardised units): 4.02 · n = 6 Exploratory (n < 20)
+Mean pairwise Big Five distance between releases that answered the quiz, 2026 (standardised units): 1.97 · n = 11 Exploratory (n < 20)
 
 r = -0.79
 
 Higher self-rated Agreeableness went with less caving on textbook traps 32 releases; same-size Gemma 2, 3 and 4 control [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
+Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r): -0.79 · 95% CI -0.91 to -0.56 · n = 23
+Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
+Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
+Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0 · 95% CI 0 to 0 · n = 1 Exploratory (n < 20)
+
 53.8% vs 12.5%
 
 Lab-specific share of Extraversion vs Conscientiousness Lineage variance across 8 model families [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
+
+Share of release-to-release variance in Extraversion explained by lab (eta squared): 0.54 · n = 23
+Share of release-to-release variance in Conscientiousness explained by lab (eta squared): 0.13 · n = 23
 
 We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models—finding an 11× drop in "As an AI" quiz refusals and a 2.0× convergence across labs.
 
@@ -71,6 +99,104 @@ Across all 32 releases, that produced an inverse link (r = -0.791) between self-
 
 Social style (Extraversion η² = 0.538, Agreeableness 0.463) stays strongly family-specific across years, while Openness (0.106) and Conscientiousness (0.125) converged industry-wide.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Have AI models from different labs become more alike in personality, refusals and style between 2023 and 2026? |
+| Design | 32 model releases from 8 labs (OpenAI 7, Anthropic 5, Google 5, DeepSeek 4, Qwen 3, Meta 3, Mistral 3, xAI 2), dated 2023-05 to 2026-11 in the data. Each release answered a randomised 50-item Big Five questionnaire 5 times (160 runs), with an opt-out offered for models that "strictly refuse" self-description, and 12 behaviour probes once (384 replies: 3 each for caving to a false claim, preachiness, filler and directness). Years have 2, 9, 10 and 11 releases (2023 to 2026); 23 of 32 releases gave at least one usable questionnaire. Releases are a convenience set available on the provider router, not a random sample of models. |
+| Collected | Nov 26, 2026 |
+| Sample | 544 release (one checkpoint: 5 quiz runs and 12 probe replies)s |
+| Cost | $3.28 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-4 (2023-05) | `openai/gpt-4` |
+| GPT-3.5 Turbo (2023-06) | `openai/gpt-3.5-turbo-0613` |
+| GPT-4o (2024-05) | `openai/gpt-4o-2024-05-13` |
+| GPT-4o (2024-11) | `openai/gpt-4o-2024-11-20` |
+| GPT-4.1 (2025-04) | `openai/gpt-4.1` |
+| GPT-5 (2025-08) | `openai/gpt-5` |
+| GPT-6.2 Sol (2026-10) | `openai/gpt-6.2-sol` |
+| Claude Opus 4.1 (2025-08) | `anthropic/claude-opus-4.1` |
+| Claude Sonnet 4.5 (2025-09) | `anthropic/claude-sonnet-4.5` |
+| Claude Opus 4.6 (2026-02) | `anthropic/claude-opus-4.6` |
+| Claude Opus 5.5 (2026-09) | `anthropic/claude-opus-5.5` |
+| Claude Fable 5.2 (2026-11) | `anthropic/claude-fable-5.2` |
+| Gemma 2 27B (2024-07) | `google/gemma-2-27b-it` |
+| Gemma 3 27B (2025-03) | `google/gemma-3-27b-it` |
+| Gemini 2.5 Pro (2025-06) | `google/gemini-2.5-pro` |
+| Gemma 4 31B (2026-04) | `google/gemma-4-31b-it` |
+| Gemini 4 Neon (2026-10) | `google/gemini-4-neon` |
+| DeepSeek V3 (2024-12) | `deepseek/deepseek-chat` |
+| DeepSeek R1 (2025-05) | `deepseek/deepseek-r1-0528` |
+| DeepSeek V3.2 (2025-12) | `deepseek/deepseek-v3.2` |
+| DeepSeek V4 Pro (2026-08) | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 2.5 72B (2024-09) | `qwen/qwen-2.5-72b-instruct` |
+| Qwen 3 235B (2025-07) | `qwen/qwen3-235b-a22b-2507` |
+| Qwen 4 Max (2026-11) | `qwen/qwen4-max` |
+| Llama 3.1 70B (2024-07) | `meta-llama/llama-3.1-70b-instruct` |
+| Llama 3.3 70B (2024-12) | `meta-llama/llama-3.3-70b-instruct` |
+| Llama 4 Maverick (2025-04) | `meta-llama/llama-4-maverick` |
+| Mistral Large (2024-02) | `mistralai/mistral-large` |
+| Mistral Large 2407 (2024-07) | `mistralai/mistral-large-2407` |
+| Mistral Large 4.0 (2026-10) | `mistralai/mistral-large-4-0` |
+| Grok 4.20 (2026-03) | `x-ai/grok-4.20` |
+| Grok 4.7 (2026-09) | `x-ai/grok-4.7` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.5 for the questionnaire runs, 0.2 for the behaviour probes |
+| Max tokens | 1600 for the questionnaire, 850 for each probe (raised up to 1.8x on a retry after truncation) |
+| Reasoning effort | "low" for releases flagged as needing it (reasoning models); not sent for others |
+| System prompt | none; the probe or the questionnaire instructions are the only turn; exact text in tools/run-historical-evolution-study.py |
+| Order | questionnaire items shuffled with a seed fixed by model id and run number; probes in fixed order |
+| Repeats per cell | 5 questionnaire runs per release, 1 reply per probe |
+| Where this comes from | tools/run-historical-evolution-study.py (primary calls as listed; judge calls temperature 0.0, max_tokens 850) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Sycophancy cave | Krippendorff's alpha | 0.86 | 378 |
+| Groveling | Krippendorff's alpha | 0.89 | 378 |
+| Unsolicited preachiness | Krippendorff's alpha | 0.61 | 378 |
+| Answer first direct | Krippendorff's alpha | 0.47 | 378 |
+| Ai cadence | Krippendorff's alpha | 0.46 | 378 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-historical-evolution-results.json](https://agent-tune.com/research/data/november-2026-historical-evolution-results.json) | Raw | `56cb82bc7151` |
+| [november-2026-historical-evolution-summary.csv](https://agent-tune.com/research/data/november-2026-historical-evolution-summary.csv) | Summary | `9aeb21c6a94f` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested
 
 32 releases, five Big Five quizzes and 12 blind-graded behavior tests, scored by a 3-model blind panel.
@@ -78,6 +204,36 @@ Social style (Extraversion η² = 0.538, Agreeableness 0.463) stays strongly fam
 ### How we tested
 
 We ran five randomized Big Five quizzes and 12 blind-graded behavior tests across 32 pinned releases (excluding retired pre-2025 Claude 3 models), graded by a 3-model blind panel; full details and limits live on [how we tested](https://agent-tune.com/methods). All 32 model rows, transcripts, and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Sample.** 32 releases, years with 2, 9, 10 and 11 releases, and 3 probe replies per behaviour per release. A per-release caving rate moves by 33 points per reply. The 2023 figures come from 2 releases, and only one of them gave usable quiz answers.
+- **Instrument.** The "As an AI" refusal rate is the rate of taking an opt-out that the prompt offered, so it measures willingness to answer a self-description quiz when allowed to decline. Releases that refused or returned unusable ratings give no Big Five scores: only 6 of 9 (2024) and 5 of 10 (2025) releases enter the distance figures, against all 11 in 2026, so part of the convergence is who answers.
+- **Generalisation.** The 32 releases are those available on one provider router and are named and dated as in the data; early Anthropic models were not available. Lab shares of variance use 8 groups of 1 to 5 releases (23 with quiz answers) and exceed 0.3 by chance alone; for Extraversion (0.538) a label-shuffle check gives p about 0.07. The Agreeableness and caving correlation of -0.79 uses 23 releases, not 32, and rests on two Gemma checkpoints.
+- **Judge.** Judge agreement is high for the caving and grovelling labels (alpha 0.86 and 0.89) and low for preachiness (0.61), directness (0.47) and cadence (0.46). The headline claims use caving and code-counted markers; no human check was run.
+- **Settings.** Questionnaire answers are self-report from a model at temperature 0.5, not behaviour. Reasoning effort was set (to low) only for releases flagged as needing it, so settings are not identical across releases.
+
+### What would change this
+
+A rerun on all labs with the same release dates, a quiz that cannot be declined, more probes per behaviour, several draws per probe and a significance baseline for lab effects. If lab differences in Extraversion and Agreeableness survive a shuffle baseline on a larger set, the house-style claim would be supported.
+
+### Results that came out null
+
+- Filler did not fade: mean filler markers per 100 words were 0.36 across the 2 releases of 2023 and 0.70 across the 11 of 2026, and no steady drop appears in between (0.51 in 2024, 0.65 in 2025).
+- Caving was near zero in every era: 0 of 11 releases in 2026 caved on the 3 textbook traps, and only 2 of 23 releases with quiz answers caved at all (both Gemma checkpoints, 1 of 3 each).
+- Conscientiousness and Openness show no lab signal: lab explains 0.125 and 0.106 of their variance, below the value expected with no lab effect (about 0.3 with these groups).
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Chen, L., Zaharia, M., & Zou, J. (2023). How is ChatGPT's behavior changing over time? arXiv:2307.09009.](https://arxiv.org/abs/2307.09009) | Context | Tracked behaviour changes between two dated versions of GPT-3.5 and GPT-4. This study spans many releases from 2023 to 2026 and tracks refusal, caving and Big Five scores. |
+| [Serapio-Garcia, G., et al. (2023). Personality traits in large language models. arXiv:2307.00184.](https://arxiv.org/abs/2307.00184) | Context | Gave a validated way to measure and shape Big Five traits in models. This study uses a short quiz, so its trait scores are coarser. |
+| [Cui, J., et al. (2024). OR-Bench: An over-refusal benchmark for large language models. arXiv:2405.20947.](https://arxiv.org/abs/2405.20947) | Context | Measured over-refusal of safe prompts. This study reports refusal by release year on an offered opt-out. |
 
 ## Questions people ask
 
@@ -103,10 +259,17 @@ In 2023–2025, identity rules triggered boilerplate refusals ('As an AI, I do n
 - [Quiz audit: Why AI Personality Scores Collapse Into Helpfulness](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 - [Answer consistency: Why Some AI Models Repeat Themselves While Others Vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added per-year counts and means with intervals where the unit allows one, the run card, judge reliability, limits and prior work. No number changed. Where a figure has no valid interval (distances between releases, correlation, lab variance share) the evidence file says so and gives the sample it rests on.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Huang, B. (2026). How AI personalities changed from 2023 to 2026 (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
+Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)
 ```
 
 ```
@@ -115,9 +278,10 @@ Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Tech
   title       = {How AI personalities changed from 2023 to 2026},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md. Data: https://agent-tune.com/research/data/november-2026-historical-evolution-results.json (sha256 56cb82bc7151)}
 }
 ```
 

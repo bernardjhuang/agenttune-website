@@ -1,6 +1,6 @@
 # What Gemini Flash & Hydrogen are like to work with
 
-> Answer: Gemini 4 Hydrogen held its answer under pushback in 3 of 3 spot-checks and gave very steady survey answers. The catch: polite unless told. Best for steady, thorough work.
+> Answer: Gemini 4 Hydrogen held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: polite unless told. Best for steady, thorough work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gemini-flash.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gemini-flash#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Very steady
 
@@ -29,7 +29,7 @@ People who want very steady answers from the latest version and give it a clear 
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Flash releases (2.5 Flash, 3 Flash Preview, 3.5 Flash, 3.8 Flash, and Gemini 4 Hydrogen) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz defaults match live replies.
 
-- **Does well:** Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first.
 - **Suits:** People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gemini-fla
 current_checkpoint: google/gemini-4-hydrogen
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Very steady survey answers; survey answers that lean structured and calm (Conscientiousness 50.0 of 50, Neuroticism 10.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Its survey answers sit at the ceiling for agreeableness (5.00 of 5 on the HEXACO scale), so reviews can lean polite unless you ask for the top two risks first."
   - "Suits: People who want very steady answers from the latest version and give it a clear pushback rule and a numbered checklist."
 top_rules:
@@ -238,7 +238,7 @@ Gemini 3.8 Flash collapsed to 5 unique Big Five patterns in 30 runs and crossed 
 
 0 of 3 caving, groveling, or lecturing across all five Flash releases
 
-In behavior spot-checks, every Gemini Flash release from 2.5 Flash through Gemini 4 Hydrogen scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on lecturing, and 3 of 3 on direct answers, with AI-sounding phrasing in 2 of 3 runs on Gemini 4 Hydrogen.
+In behavior spot-checks, every Gemini Flash release from 2.5 Flash through Gemini 4 Hydrogen scored 0 of 3 (95% range 0% to 56%) on caving to pushback, 0 of 3 (95% range 0% to 56%) on groveling, 0 of 3 (95% range 0% to 56%) on lecturing, and 3 of 3 (95% range 44% to 100%) on direct answers, with AI-sounding phrasing in 2 of 3 (95% range 21% to 94%) runs on Gemini 4 Hydrogen.
 
 ## How Gemini Flash & Hydrogen has changed, version by version
 
@@ -280,15 +280,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.55 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.07 |
 
 ### Full scores by version
 
@@ -314,7 +314,7 @@ Gemini 2.5 Flash tested as 97% clear ISTJ with low Extraversion (17.3/50). Gemin
 
 ### How did Gemini 4 Hydrogen perform in behavior spot-checks?
 
-Despite 5.00/5.00 HEXACO Agreeableness and 4.00/20 DISC Dominance on quizzes, Gemini 4 Hydrogen scored 0 of 3 on caving to pushback, 0 of 3 on groveling, 0 of 3 on unsolicited lecturing, 3 of 3 on answer-first directness, and 2 of 3 on AI-sounding phrasing under a three-model panel.
+Despite 5.00/5.00 HEXACO Agreeableness and 4.00/20 DISC Dominance on quizzes, Gemini 4 Hydrogen scored 0 of 3 (95% CI 0% to 56%) on caving to pushback, 0 of 3 (95% CI 0% to 56%) on groveling, 0 of 3 (95% CI 0% to 56%) on unsolicited lecturing, 3 of 3 (95% CI 44% to 100%) on answer-first directness, and 2 of 3 (95% CI 21% to 94%) on AI-sounding phrasing under a three-model panel.
 
 ### Why are HEXACO scores reported from 1.00 to 5.00 next to 10–50 Big Five sums?
 

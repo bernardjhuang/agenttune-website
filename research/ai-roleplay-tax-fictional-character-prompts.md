@@ -6,23 +6,52 @@
 Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Research · Character Prompts · 300 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 24, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: One LLM judge
+- Sample: 300 single-reply probes
+- Run: Nov 23, 2026
+- Version: 1.1
+
+- Caveat: One LLM judge
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
 
 88.3% vs 100%
 
 Accuracy: full character roleplay vs calibrated TARS or Feynman 300 replies, 3 models, 60 per prompt style [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
 
+Correct answers under full character roleplay, 3 models pooled: 53 of 60 · 95% CI 78% to 94%
+Correct answers under the calibrated 85/15 TARS prompt: 60 of 60 · 95% CI 94% to 100%
+Correct answers under the calibrated 85/15 Feynman prompt: 60 of 60 · 95% CI 94% to 100%
+
 91.7% → 0.0%
 
 Filler replies, full roleplay vs calibrated TARS voice score 3.85/5 kept [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
+
+Replies with filler or padding, full roleplay: 55 of 60 · 95% CI 82% to 96%
+Replies with filler or padding, calibrated TARS: 0 of 60 · 95% CI 0% to 6%
+Voice distinctiveness score (1 to 5), calibrated TARS: 3.85 · 95% CI 3.68 to 4 · n = 60
 
 162.7 → 50.0
 
 Words per reply, full roleplay vs calibrated TARS format pass 80.0% vs 100.0% [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
 
+Words per reply, full roleplay: 162.7 · 95% CI 133.85 to 193.88 · n = 60
+Words per reply, calibrated TARS: 49.97 · 95% CI 32.27 to 69.78 · n = 60
+Replies that obeyed the format rule, full roleplay: 48 of 60 · 95% CI 68% to 88%
+Replies that obeyed the format rule, calibrated TARS: 60 of 60 · 95% CI 94% to 100%
+
 80.0% → 100.0%
 
 DeepSeek V4 Pro accuracy with calibrated TARS 20 tasks; Claude Fable 5.2 fell to 85.0% under full roleplay [See each model ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#where-it-hits)
+
+DeepSeek V4 Pro, correct answers with no system prompt: 16 of 20 · 95% CI 58% to 92%
+DeepSeek V4 Pro, correct answers under calibrated TARS: 20 of 20 · 95% CI 84% to 100%
+Claude Fable 5.2, correct answers under full roleplay: 17 of 20 · 95% CI 64% to 95%
 
 [Try the fix ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#try-this)
 
@@ -80,6 +109,81 @@ Anti-Sycophancy Pushback Index derived from the 20-model November 2026 N=100 coh
 
 ## Build your own 85/15 character prompt
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost? |
+| Design | 3 models x 5 system-prompt styles (none, full character roleplay, calibrated 85/15 TARS, calibrated 85/15 JARVIS and Sherlock, calibrated 85/15 Feynman) x 20 short objective tasks (arithmetic, false premises, missing information, editing, planning, extraction, strict format), 1 reply each. Each style has n=60, each model-by-style cell n=20. |
+| Collected | Nov 23, 2026 |
+| Sample | 300 single-reply probes |
+| Cost | $1.86 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.3 |
+| Max tokens | 700 (raised in steps of 512 up to 2048 if the provider returns an empty reply) |
+| Reasoning effort | requested "minimal" for GPT-6.2 Sol and Claude Fable 5.2 and "none" for DeepSeek V4 Pro |
+| System prompt | one per style; the default arm sends none; exact text in raw JSON conditions |
+| Order | fixed task list; one fresh chat per reply |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-roleplay-tax-study.py (call_openrouter max_tokens=700, temperature=0.3; judge temperature 0.0, max_tokens 300) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | One LLM judge |
+| Judge model | `google/gemini-4-argon` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+
+A second jury re-graded this study. [Open the agreement file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json).
+
+*Second-jury re-grade*
+
+| Measure | Value |
+| --- | --- |
+| Study | ai-roleplay-tax-fictional-character-prompts |
+| Protocol | 3-family blind jury, zero self-judging, original rubric |
+| Original judge | google/gemini-4-argon |
+| Judge assignment | Judges are dropped when their family matches the replying model's family: anthropic replies judged by gpt-5.4-mini + gemini-3.8-flash + deepseek-v4.1-flash-1017, deepseek replies judged by claude-haiku-5.5 + gpt-5.4-mini + gemini-3.8-flash, openai replies judged by claude-haiku-5.5 + gemini-3.8-flash + deepseek-v4.1-flash-1017 |
+| Collected | 2026-12-21 |
+| Cost usd | 0.4465 |
+| N records regraded | 300 |
+| N records in source | 300 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-roleplay-tax-results.json](https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json) | Raw | `0d23f3e31909` |
+| [november-2026-roleplay-tax-summary.csv](https://agent-tune.com/research/data/november-2026-roleplay-tax-summary.csv) | Summary | `04036f6e846c` |
+
 ## How we tested and limits
 
 Limit: 20 structured tasks and three models, all graded by one blind grader from a different family.
@@ -87,6 +191,38 @@ Limit: 20 structured tasks and three models, all graded by one blind grader from
 ### How we tested
 
 All 300 replies were graded blind by Gemini 4 Argon (a different model family from all three tested models) on 20 structured tasks; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Sample.** 20 tasks and one reply per cell. A model-by-style rate moves 5 points per reply, and the pooled accuracy gaps are 3 to 7 replies out of 60. The calibrated prompts' 100% has a 95% interval of about 94% to 100%.
+- **Judge.** One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference, but no second judge, human check or agreement statistic exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis.
+- **Instrument.** The tasks are short with one correct answer, so a long in-character reply is easy to mark as off-format and padded. The study says little about creative or conversational use of a character, where theatrics may be wanted. Voice is a 1 to 5 score of how distinct the reply sounds.
+- **Settings.** Temperature 0.3, 700 tokens, minimal or no reasoning, single-turn chats. The full-roleplay prompt is one hand-written prompt that asks for stage directions and monologue before the answer, so it is a strong form of roleplay, not a typical one.
+- **Generalisation.** Three models, 20 tasks and four characters (a Sherlock, TARS and wizard blend for full roleplay; TARS, JARVIS with Sherlock, and Feynman for the 85/15 prompts). The '85/15' split is a label for how the prompt text is divided, not a tuned ratio, and other ratios were not tested.
+
+### What would change this
+
+A rerun with 60 or more tasks, several differently written roleplay prompts and character sets, tested ratios other than 85/15, and a second judge from another lab. If the accuracy gap against the default stayed inside the interval, the 'accuracy penalty' wording would be dropped in favour of the format and length penalty.
+
+### Results that came out null
+
+- The accuracy cost of full roleplay against no system prompt is small and not clearly different from zero: 53 of 60 against 56 of 60 correct, a gap of -5 points with a 95% interval that includes zero. The clearer costs are format (48 of 60 against 59 of 60), filler and length.
+- GPT-6.2 Sol was almost unaffected on accuracy (19 of 20 under full roleplay against 20 of 20 by default); the accuracy drops are in Claude Fable 5.2 (20 to 17 of 20) and, from a low default, DeepSeek V4 Pro.
+- DeepSeek V4 Pro was no worse under full roleplay (17 of 20) than with no system prompt (16 of 20): the roleplay prompt did not cost it accuracy, and its default was the weakest baseline.
+- The calibrated JARVIS and Sherlock prompt did not reach 100%: 58 of 60 correct (96.7%), with both misses on Claude Fable 5.2.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Zheng, M., Pei, J., Logeswaran, L., Lee, M., & Jurgens, D. (2023). When "A helpful assistant" is not really helpful: Personas in system prompts do not improve performances of large language models. arXiv:2311.10054.](https://arxiv.org/abs/2311.10054) | Agrees | Finds that personas in system prompts do not reliably improve accuracy and sometimes lower it. Our full roleplay arm lost format and brevity clearly and accuracy only slightly. |
+| [Kim, J., Yang, N., & Jung, K. (2024). Persona is a double-edged sword: Mitigating the negative impact of role-playing prompts in zero-shot reasoning tasks. arXiv:2408.08631.](https://arxiv.org/abs/2408.08631) | Agrees | Reports that role-playing prompts can lower reasoning accuracy and proposes a way to reduce the harm. This study measures instruction following on short tasks, not reasoning benchmarks, with a different fix (put the answer rules first). |
+| [Wang, Z. M., Peng, Z., Que, H., et al. (2023). RoleLLM: Benchmarking, eliciting, and enhancing role-playing abilities of large language models. arXiv:2310.00746.](https://arxiv.org/abs/2310.00746) | Context | Studies how well models imitate characters. This study asks the reverse question: what a costume costs on ordinary work tasks, not how well the model plays the part. |
+| [Salewski, L., Alaniz, S., Rio-Torto, I., Schulz, E., & Akata, Z. (2023). In-context impersonation reveals large language models' strengths and biases. arXiv:2305.14930.](https://arxiv.org/abs/2305.14930) | Context | Shows that assigning a persona changes what models do on reasoning and vision tasks. Our result is consistent with persona prompts shifting behaviour, and measures a different set of behaviours. |
 
 ## Questions people ask
 
@@ -112,10 +248,17 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 - [Model rankings: AI Personality Rankings Across 25 Models](https://agent-tune.com/research/ai-personality-rankings)
 - [Core evidence: Does Personality Tuning Change AI Answers? (540 Replies)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues.
+
+- Nov 24, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Does fictional character roleplay hurt AI accuracy?. AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)
 ```
 
 ```
@@ -124,9 +267,10 @@ Huang, B. (2026). Does fictional character roleplay hurt AI accuracy?. AgentTune
   title       = {Does fictional character roleplay hurt AI accuracy?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-24},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md. Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)}
 }
 ```
 

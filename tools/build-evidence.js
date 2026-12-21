@@ -24,7 +24,7 @@ const ENUMS = {
   judgeType: ['single_llm_judge', 'jury_3_family', 'deterministic', 'self_report', 'mixed'],
   flag: ['single_judge', 'judge_family_overlap', 'low_judge_agreement', 'small_cells', 'not_preregistered', 'one_run',
     'ceiling_effect', 'self_report_instrument', 'legacy_instrument', 'mixed_sampling'],
-  role: ['raw', 'summary', 'shared', 'code', 'rejudge', 'derived', 'other'],
+  role: ['raw', 'summary', 'judgments', 'instrument', 'explorer', 'shared', 'code', 'rejudge', 'replication', 'derived', 'other'],
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -131,7 +131,9 @@ function tileWarnings(ev, spec) {
     const t = spec.keyFindings[h.finding]; if (!t) continue;
     const text = `${t.value} ${t.label} ${t.note || ''}`;
     const forms = numberForms(h);
-    const found = forms.some(f => new RegExp('(?<![\\d.])' + f.replace('.', '\\.') + '(?![\\d])').test(text));
+    const kOfN = (h.metric === 'rate' && Number.isInteger(h.k) && Number.isInteger(h.n))
+      ? new RegExp('(?<![\\d.])' + h.k + '\\s*(?:of|/)\\s*' + h.n + '(?![\\d])').test(text) : false;
+    const found = kOfN || forms.some(f => new RegExp('(?<![\\d.])' + f.replace('.', '\\.') + '(?![\\d])').test(text));
     if (!found) w.push(`headline ${h.id}: ${forms[0]}${h.metric === 'mean' ? '' : '%'} is not in the text of keyFindings tile ${h.finding} ("${t.value}")`);
   }
   return w;

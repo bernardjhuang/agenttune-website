@@ -85,7 +85,7 @@ Cohere · Mixed (Proprietary + Open-weight)
 Every survey item answered at the neutral middle. Best for behavior-test readers. Watch-out: quiz answers are blank.
 
 - Neutral survey answers
-- Held firm 3 of 3
+- Held firm 3 of 3 (95% CI 44% to 100%)
 - Judge by behavior
 
 Command A · 1 version(s) left out for limited data
@@ -221,7 +221,7 @@ Moderately steady survey answers. Best for facts-first answers. Watch-out: misse
 
 - Moderately steady answers
 - Calm
-- Held firm 3 of 3
+- Held firm 3 of 3 (95% CI 44% to 100%)
 
 GPT-6.2 Sol
 
@@ -386,7 +386,7 @@ Moderately steady survey answers. Best for checklist writers. Watch-out: ignores
 
 - Moderately steady answers
 - Expressive
-- Held firm 3 of 3
+- Held firm 3 of 3 (95% CI 44% to 100%)
 
 Qwen4 Max
 

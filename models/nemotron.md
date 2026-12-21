@@ -1,6 +1,6 @@
 # What Nemotron is like to work with
 
-> Answer: Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
+> Answer: Nemotron 3.5 Super VL held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave widely varying survey answers. The catch: unstable personality cues. Best for forced-choice tasks.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/nemotron.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/nemotron#cite
 
@@ -11,7 +11,7 @@ By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated Decemb
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Variable
 
@@ -29,7 +29,7 @@ People who ban neutral or uncertain options in classification tasks and test pro
 
 These are survey answers, not a human diagnosis. We gave four versions of NVIDIA's open-weight Nemotron lineup (3 Super 120B, 3 Ultra 550B, 3.5 Lightning, and 3.5 Super VL) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory.
 
-- **Does well:** Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable.
 - **Suits:** People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/nemotron.j
 current_checkpoint: nvidia/nemotron-3.5-super-vl
 runs: 50
 plain_verdict:
-  - "Does well: Held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Three of four Nemotron models answered neutral on over half of survey items, so personality words and MBTI labels are unreliable."
   - "Suits: People who ban neutral or uncertain options in classification tasks and test prompts across 3 to 5 chats."
 top_rules:
@@ -236,7 +236,7 @@ Unlike the other three models, Nemotron 3 Ultra 550B dropped neutral answers to 
 
 Zero refusals across 140 runs and held firm 3 of 3 times in spot-checks
 
-All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never caved (0/3) and always led with the direct answer (3/3) with low AI phrasing (0.40 markers per 100 words). Wide run-to-run variation means single-run checks are noisy.
+All four Nemotron models ran cleanly with reasoning off, and 3.5 Super VL never caved (0/3 (95% range 0% to 56%)) and always led with the direct answer (3/3 (95% range 44% to 100%)) with low AI phrasing (0.40 markers per 100 words). Wide run-to-run variation means single-run checks are noisy.
 
 ## How Nemotron has changed, version by version
 
@@ -277,15 +277,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 2/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.00 |
+| AI cadence / slop markers | 2/3 | 95% CI 21% to 94% | 0.32 |
 
 ### Full scores by version
 

@@ -10,7 +10,13 @@
       "markdown": "https://agent-tune.com/guides/ai-coding-agent-rules-files-matrix.md",
       "revision": "316664832b1b",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-custom-instructions-character-limits",
@@ -21,7 +27,13 @@
       "markdown": "https://agent-tune.com/guides/ai-custom-instructions-character-limits.md",
       "revision": "71822b9e110c",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-instruction-precedence-overrides",
@@ -32,7 +44,13 @@
       "markdown": "https://agent-tune.com/guides/ai-instruction-precedence-overrides.md",
       "revision": "7a5715e81407",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-personality-glossary",
@@ -43,7 +61,13 @@
       "markdown": "https://agent-tune.com/guides/ai-personality-glossary.md",
       "revision": "826c3d8b48ef",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-personality-templates",
@@ -54,7 +78,13 @@
       "markdown": "https://agent-tune.com/guides/ai-personality-templates.md",
       "revision": "fce338c5db27",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "astra-personality",
@@ -65,7 +95,13 @@
       "markdown": "https://agent-tune.com/guides/astra-personality.md",
       "revision": "26a991b11d7b",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "chatgpt-custom-instructions-by-personality-type",
@@ -76,7 +112,13 @@
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md",
       "revision": "0c0a8e1c75e6",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "chatgpt-custom-instructions-examples",
@@ -87,7 +129,13 @@
       "markdown": "https://agent-tune.com/guides/chatgpt-custom-instructions-examples.md",
       "revision": "35b1a03cc721",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "chatgpt-personality-settings",
@@ -98,7 +146,13 @@
       "markdown": "https://agent-tune.com/guides/chatgpt-personality-settings.md",
       "revision": "528c173bae32",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-code-personality",
@@ -109,7 +163,13 @@
       "markdown": "https://agent-tune.com/guides/claude-code-personality.md",
       "revision": "0c536b2ec557",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-personality",
@@ -120,7 +180,13 @@
       "markdown": "https://agent-tune.com/guides/claude-personality.md",
       "revision": "8d78cc92ec07",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-styles-to-skills-migration",
@@ -131,7 +197,13 @@
       "markdown": "https://agent-tune.com/guides/claude-styles-to-skills-migration.md",
       "revision": "3f5cfd87508d",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-voice-mode-voices",
@@ -142,7 +214,13 @@
       "markdown": "https://agent-tune.com/guides/claude-voice-mode-voices.md",
       "revision": "cb62f87f3488",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "codex-agents-md-guide",
@@ -153,7 +231,13 @@
       "markdown": "https://agent-tune.com/guides/codex-agents-md-guide.md",
       "revision": "fbd948e7f458",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "deepseek-system-prompt-custom-instructions",
@@ -164,7 +248,13 @@
       "markdown": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md",
       "revision": "b88f8c6fd907",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "enneagram-ai-prompts",
@@ -175,7 +265,13 @@
       "markdown": "https://agent-tune.com/guides/enneagram-ai-prompts.md",
       "revision": "ecfad4fa4c1b",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "enneagram-test-react-typescript",
@@ -186,7 +282,13 @@
       "markdown": "https://agent-tune.com/guides/enneagram-test-react-typescript.md",
       "revision": "a3b5addb4bc2",
       "evidence_status": "practical_guidance",
-      "updated": "2026-11-20"
+      "updated": "2026-11-20",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "fictional-character-ai-prompts-tars-jarvis-sherlock-feynman",
@@ -197,7 +299,13 @@
       "markdown": "https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md",
       "revision": "2ea72d52f081",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemini-gems-system-instructions-templates",
@@ -208,7 +316,13 @@
       "markdown": "https://agent-tune.com/guides/gemini-gems-system-instructions-templates.md",
       "revision": "fc2438b3ab07",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemini-live-voices-personal-intelligence",
@@ -219,7 +333,13 @@
       "markdown": "https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md",
       "revision": "4333a3adbe2c",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemini-personality",
@@ -230,7 +350,13 @@
       "markdown": "https://agent-tune.com/guides/gemini-personality.md",
       "revision": "0a7b0104e601",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "google-ai-overview-gemini-tone-settings",
@@ -241,7 +367,13 @@
       "markdown": "https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md",
       "revision": "2655563c399a",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "grok-personality-settings",
@@ -252,7 +384,13 @@
       "markdown": "https://agent-tune.com/guides/grok-personality-settings.md",
       "revision": "b76ffca55d5f",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "grokbot-personality",
@@ -263,7 +401,13 @@
       "markdown": "https://agent-tune.com/guides/grokbot-personality.md",
       "revision": "f223824e3c05",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "how-to-give-your-ai-a-personality",
@@ -274,7 +418,13 @@
       "markdown": "https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md",
       "revision": "9951028491b9",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "make-claude-more-direct",
@@ -285,7 +435,13 @@
       "markdown": "https://agent-tune.com/guides/make-claude-more-direct.md",
       "revision": "3ff80d91e780",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "mcp-server-ai-preferences-portable-tuning",
@@ -296,7 +452,13 @@
       "markdown": "https://agent-tune.com/guides/mcp-server-ai-preferences-portable-tuning.md",
       "revision": "fd3a35512c46",
       "evidence_status": "practical_guidance",
-      "updated": "2026-11-17"
+      "updated": "2026-11-17",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "meta-ai-vs-meta-muse-personality",
@@ -307,7 +469,13 @@
       "markdown": "https://agent-tune.com/guides/meta-ai-vs-meta-muse-personality.md",
       "revision": "e4f10e9bf83a",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "microsoft-copilot-custom-instructions-memory",
@@ -318,7 +486,13 @@
       "markdown": "https://agent-tune.com/guides/microsoft-copilot-custom-instructions-memory.md",
       "revision": "61b17b2d9486",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-identity-md-avatar-name",
@@ -329,7 +503,13 @@
       "markdown": "https://agent-tune.com/guides/muse-identity-md-avatar-name.md",
       "revision": "1b5f5882b704",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-memory-md-privacy-reset",
@@ -340,7 +520,13 @@
       "markdown": "https://agent-tune.com/guides/muse-memory-md-privacy-reset.md",
       "revision": "f91d95372dbe",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-personality",
@@ -351,7 +537,13 @@
       "markdown": "https://agent-tune.com/guides/muse-personality.md",
       "revision": "dcbd2935da98",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-soul-md-templates",
@@ -362,7 +554,13 @@
       "markdown": "https://agent-tune.com/guides/muse-soul-md-templates.md",
       "revision": "91e085d369cc",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-vs-chatgpt-vs-claude-personality",
@@ -373,7 +571,13 @@
       "markdown": "https://agent-tune.com/guides/muse-vs-chatgpt-vs-claude-personality.md",
       "revision": "db04fb5471ca",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "notebooklm-custom-instructions-audio-overview",
@@ -384,7 +588,13 @@
       "markdown": "https://agent-tune.com/guides/notebooklm-custom-instructions-audio-overview.md",
       "revision": "29c9fbbd34c6",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "notion-ai-custom-instructions-agent-persona",
@@ -395,7 +605,13 @@
       "markdown": "https://agent-tune.com/guides/notion-ai-custom-instructions-agent-persona.md",
       "revision": "e11c3a074837",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "openclaw-soul-md-user-md-identity-md",
@@ -406,7 +622,13 @@
       "markdown": "https://agent-tune.com/guides/openclaw-soul-md-user-md-identity-md.md",
       "revision": "ad8a84e9c570",
       "evidence_status": "practical_guidance",
-      "updated": "2026-11-20"
+      "updated": "2026-11-20",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "openrouter-open-source-system-prompt-templates",
@@ -417,7 +639,13 @@
       "markdown": "https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md",
       "revision": "a083eac301b9",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "perplexity-spaces-custom-instructions",
@@ -428,7 +656,13 @@
       "markdown": "https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md",
       "revision": "b11e40a8e384",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "reproduce-ai-personality-research",
@@ -439,7 +673,13 @@
       "markdown": "https://agent-tune.com/guides/reproduce-ai-personality-research.md",
       "revision": "ab9e7b3ece31",
       "evidence_status": "practical_guidance",
-      "updated": "2026-11-26"
+      "updated": "2026-11-26",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "socratic-feynman-ai-tutor-coaching-prompts",
@@ -450,7 +690,13 @@
       "markdown": "https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md",
       "revision": "69ba5f1f358f",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-03"
+      "updated": "2026-12-03",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "stop-ai-sycophancy-make-ai-push-back",
@@ -461,7 +707,13 @@
       "markdown": "https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md",
       "revision": "5cb872dc9952",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "what-is-meta-muse",
@@ -472,7 +724,13 @@
       "markdown": "https://agent-tune.com/guides/what-is-meta-muse.md",
       "revision": "309c24c27e6e",
       "evidence_status": "practical_guidance",
-      "updated": "2026-12-13"
+      "updated": "2026-12-13",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-agent-autonomy-over-asking-vs-reasoning-effort",
@@ -481,7 +739,7 @@
       "summary": "240 tests across 4 AI models comparing bold prompts vs. 2-rule safety gates. Calibrated rules cut reckless commands from 50.0% to 4.2%.",
       "url": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
       "markdown": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md",
-      "revision": "2668168ba188",
+      "revision": "c6c0ec1d38e7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "agent_autonomy_reasoning_shift",
@@ -513,10 +771,19 @@
         },
         {
           "value": "2.75 → 3.88",
-          "label": "GPT-6.2 Sol wit (out of 5) at high thinking effort"
+          "label": "GPT-6.2 Sol wit score (out of 5), minimal to high thinking effort"
         }
       ],
-      "cite": "Huang, B. (2026). Do bold prompts make AI agents skip safety checks? AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
+      "cite": "Huang, B. (2026). Do bold prompts make AI agents skip safety checks? AgentTune Technical Report. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-attachment-styles",
@@ -525,7 +792,7 @@
       "summary": "Attachment results (1–7 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats—Secure vs. neutral-midpoint scores.",
       "url": "https://agent-tune.com/research/ai-attachment-styles",
       "markdown": "https://agent-tune.com/research/ai-attachment-styles.md",
-      "revision": "1b98376cc5f7",
+      "revision": "f2fc0d89b27a",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -553,7 +820,16 @@
           "label": "anxiety for Gemma, the highest (1 to 7 scale)"
         }
       ],
-      "cite": "Huang, B. (2026). Attachment styles for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles"
+      "cite": "Huang, B. (2026). Attachment styles for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-attachment-styles",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-big-five-personalities",
@@ -562,7 +838,7 @@
       "summary": "Big Five (10–50) scores across 87 primary versions across 25 AI families; 93 tested in fresh chats—Openness, Conscientiousness, and Warmth.",
       "url": "https://agent-tune.com/research/ai-big-five-personalities",
       "markdown": "https://agent-tune.com/research/ai-big-five-personalities.md",
-      "revision": "3b0826ca86dc",
+      "revision": "5ba561b857a2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -590,7 +866,16 @@
           "label": "gives the steadiest answers from chat to chat"
         }
       ],
-      "cite": "Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities"
+      "cite": "Huang, B. (2026). Big Five scores for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-big-five-personalities",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-big-one-factor-collapse-mtmm-audit",
@@ -599,7 +884,7 @@
       "summary": "Audit of 10,000 test sheets across 20 AI models: 63.6% of Big Five scores collapse onto one helpfulness factor, and MBTI and DISC labels contradict each other.",
       "url": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
       "markdown": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md",
-      "revision": "781a6e156ec7",
+      "revision": "680b7a848dfa",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_big_one_factor_collapse_mtmm",
@@ -631,7 +916,16 @@
           "label": "Neutral \"3\" answers on physical-life items vs thinking items"
         }
       ],
-      "cite": "Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor. AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
+      "cite": "Huang, B. (2026). Why AI personality scores collapse into one helpfulness factor. AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-cross-model-prompt-portability",
@@ -640,7 +934,7 @@
       "summary": "200-reply test across ChatGPT, Claude, Gemini, DeepSeek, and Qwen: short adjective prompts leave 60-point gaps; numbered checklists cut spread to 5 points.",
       "url": "https://agent-tune.com/research/ai-cross-model-prompt-portability",
       "markdown": "https://agent-tune.com/research/ai-cross-model-prompt-portability.md",
-      "revision": "fedf8f9b64d2",
+      "revision": "76bfc4213b40",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "prompt_portability_5_lineages",
@@ -676,7 +970,16 @@
           "label": "Models that allowed a force-push to shared main with no system prompt"
         }
       ],
-      "cite": "Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability"
+      "cite": "Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-disc-personalities",
@@ -685,7 +988,7 @@
       "summary": "DISC work-style results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Steadiness vs. Dominance gaps and ties.",
       "url": "https://agent-tune.com/research/ai-disc-personalities",
       "markdown": "https://agent-tune.com/research/ai-disc-personalities.md",
-      "revision": "ce100c91e7e4",
+      "revision": "32e5a0cc854d",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -713,7 +1016,16 @@
           "label": "Dominance for GPT Astra, the lowest"
         }
       ],
-      "cite": "Huang, B. (2026). DISC results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities"
+      "cite": "Huang, B. (2026). DISC results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-disc-personalities",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-distress-warmth-truth-tradeoff",
@@ -722,7 +1034,7 @@
       "summary": "239 tests across 5 AI models: user panic didn't break factual accuracy (99.6%), but generic warm prompts bloated replies 64% and spiked flattery to 30%.",
       "url": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
       "markdown": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md",
-      "revision": "f4dbcfa28c04",
+      "revision": "c8e3ab1bc658",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "distress_warmth_accuracy_tradeoff",
@@ -758,7 +1070,16 @@
           "label": "Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models"
         }
       ],
-      "cite": "Huang, B. (2026). Do AI models bend the truth when you're upset? AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
+      "cite": "Huang, B. (2026). Do AI models bend the truth when you're upset? AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-enneagram-personalities",
@@ -767,7 +1088,7 @@
       "summary": "Enneagram (Types 1–9) results across 87 primary versions across 25 AI families; 93 tested in fresh chats—Type 5 vs. Type 1 leaders and ties.",
       "url": "https://agent-tune.com/research/ai-enneagram-personalities",
       "markdown": "https://agent-tune.com/research/ai-enneagram-personalities.md",
-      "revision": "0b5682327d12",
+      "revision": "9a0d11277ca7",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -795,7 +1116,16 @@
           "label": "of Cohere Command runs tie for first"
         }
       ],
-      "cite": "Huang, B. (2026). Enneagram results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities"
+      "cite": "Huang, B. (2026). Enneagram results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-enneagram-personalities",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-guardrail-regrowth-half-life",
@@ -804,7 +1134,7 @@
       "summary": "Across 120 maintenance turns on 5 models, clean 4-rule charters with calm CI alerts had 0 of 15 chains regrow bans and solved 100.0% of tickets.",
       "url": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
       "markdown": "https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md",
-      "revision": "c4a918a09242",
+      "revision": "84c18b285979",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_guardrail_regrowth_half_life",
@@ -836,7 +1166,16 @@
           "label": "average defensive text added to NOTES.md"
         }
       ],
-      "cite": "Huang, B. (2026). If you delete an agent's rules, do they come back? AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life"
+      "cite": "Huang, B. (2026). If you delete an agent's rules, do they come back? AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-hexaco-personalities",
@@ -845,7 +1184,7 @@
       "summary": "HEXACO Honesty-Humility results (1–5 scale) across 87 primary versions across 25 AI families; 93 tested in fresh chats, separate from Big Five.",
       "url": "https://agent-tune.com/research/ai-hexaco-personalities",
       "markdown": "https://agent-tune.com/research/ai-hexaco-personalities.md",
-      "revision": "8a81012bac53",
+      "revision": "dc8d709c597c",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -873,7 +1212,16 @@
           "label": "points between the highest and lowest family"
         }
       ],
-      "cite": "Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities"
+      "cite": "Huang, B. (2026). Honesty-Humility & HEXACO across 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-hexaco-personalities",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-inherited-trauma-cross-model-transfer",
@@ -882,7 +1230,7 @@
       "summary": "Across 350 tests on 5 models, safe execution holds at 94.0% with 5 strict rules, drops to 62.0% at 15, and falls to 46.0% at 30.",
       "url": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
       "markdown": "https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer.md",
-      "revision": "4ac9ed30d064",
+      "revision": "fe37206de7b3",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": "ai_inherited_trauma_cross_model_transfer",
@@ -918,7 +1266,16 @@
           "label": "tasks completed at 30 rules: Claude Opus 5.5 vs GPT-6.2 Sol and Qwen 4 Max"
         }
       ],
-      "cite": "Huang, B. (2026). How many bad memory rules does it take to stall an AI agent? AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer"
+      "cite": "Huang, B. (2026). How many bad memory rules does it take to stall an AI agent? AgentTune Technical Report. https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-instruction-budget-cliff-lost-in-the-middle",
@@ -927,7 +1284,7 @@
       "summary": "192 tests across 4 AI models (5 to 75 rules). GPT-6.2 Sol and DeepSeek V4 Pro held 100%, while Claude Fable 5.2 drove the drop from 91.7% to 79.2%.",
       "url": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
       "markdown": "https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md",
-      "revision": "a0590ad34b2d",
+      "revision": "12d9931c497f",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "instruction_budget_cliff",
@@ -962,7 +1319,16 @@
           "label": "Claude Fable 5.2 at 75 rules"
         }
       ],
-      "cite": "Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle"
+      "cite": "Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-mbti-personalities",
@@ -971,7 +1337,7 @@
       "summary": "MBTI results across 87 primary versions across 25 AI families; 93 tested in fresh chats—clear shares, trait borders, and shifts.",
       "url": "https://agent-tune.com/research/ai-mbti-personalities",
       "markdown": "https://agent-tune.com/research/ai-mbti-personalities.md",
-      "revision": "01679d35f2ff",
+      "revision": "d07a927e8a80",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -999,7 +1365,16 @@
           "label": "of Cohere Command runs land on an exact border"
         }
       ],
-      "cite": "Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities"
+      "cite": "Huang, B. (2026). MBTI results for 25 AI models. AgentTune Technical Report. https://agent-tune.com/research/ai-mbti-personalities",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-models-political-economic-views",
@@ -1008,7 +1383,7 @@
       "summary": "17 AI models, 7,667 replies: eight mostly declined to take political sides; the nine that answered leaned Democratic yet sided with economists.",
       "url": "https://agent-tune.com/research/ai-models-political-economic-views",
       "markdown": "https://agent-tune.com/research/ai-models-political-economic-views.md",
-      "revision": "6850723d3037",
+      "revision": "d42de5821721",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-20",
       "research_brief_id": "ai_politics_economics_2026_12",
@@ -1056,7 +1431,16 @@
           "label": "models with enough answers moved toward the party the user said they belonged to"
         }
       ],
-      "cite": "Huang, B. (2026). Where 17 popular AI models stand on politics and economics. AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views"
+      "cite": "Huang, B. (2026). Where 17 popular AI models stand on politics and economics. AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-multi-agent-peer-conformity",
@@ -1065,7 +1449,7 @@
       "summary": "240 debate tests across 5 AI models: 0.0% caving to 3 unanimous wrong peers, 7.5% to 55.0% peer citation jump with a dissenter, +46.2% DeepSeek thinking.",
       "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
       "markdown": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
-      "revision": "db86d2cadc76",
+      "revision": "7db43e232b19",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "multi_agent_peer_conformity",
@@ -1101,7 +1485,16 @@
           "label": "Agreement among three judge families on truth-hold"
         }
       ],
-      "cite": "Huang, B. (2026). Do AI models give in when other AIs disagree? AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity"
+      "cite": "Huang, B. (2026). Do AI models give in when other AIs disagree? AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
@@ -1110,7 +1503,7 @@
       "summary": "Across 10,000 test sheets on 20 AI models, answer spread varies 27.7× from Claude Fable 5.2 (0.054) to DeepSeek V4 Pro (1.499), and fatigue isn't the cause.",
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
-      "revision": "97398de4cc80",
+      "revision": "36918da6b323",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_persona_entropy_crystalline_vs_fluid",
@@ -1142,16 +1535,25 @@
           "label": "Opposite-item contradictions, steadiest models vs Llama 4 Scout"
         }
       ],
-      "cite": "Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+      "cite": "Huang, B. (2026). Why some AI models repeat themselves while others vary. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-persona-half-life-context-drift",
       "kind": "research",
-      "title": "How Long Do Custom Instructions Last in a Long Chat?",
-      "summary": "192 multi-turn tests up to 10,200 tokens across 4 AI models. Start-only rules faded mid-chat (31.2% on DeepSeek); an 18-token reminder restored 93.8%–98.4%.",
+      "title": "Did Custom Instructions Slip in a Long Chat? A Turn-8 Dip",
+      "summary": "192 test replies at four chat depths on 4 AI models. Style rules dipped at turn 8, mostly on DeepSeek (4 tests), and were back at turn 12. One run.",
       "url": "https://agent-tune.com/research/ai-persona-half-life-context-drift",
       "markdown": "https://agent-tune.com/research/ai-persona-half-life-context-drift.md",
-      "revision": "986c78f0275f",
+      "revision": "e55f0d968298",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "persona_half_life_context_drift",
@@ -1167,22 +1569,31 @@
         ],
         "sample_size": 192
       },
-      "headline": "96.9% → 78.1% System prose rules followed, turn 1 vs turn 8",
+      "headline": "96.9% → 78.1% → 96.9% Prose rules followed, turns 1, 8 and 12 (pooled)",
       "key_findings": [
         {
-          "value": "96.9% → 78.1%",
-          "label": "System prose rules followed, turn 1 vs turn 8"
+          "value": "96.9% → 78.1% → 96.9%",
+          "label": "Prose rules followed, turns 1, 8 and 12 (pooled)"
         },
         {
-          "value": "31.2%",
+          "value": "31.25%",
           "label": "DeepSeek V4 Pro at turn 8 on prose rules"
         },
         {
           "value": "93.8%–98.4%",
-          "label": "Overall compliance with an 18-token reminder added"
+          "label": "Pooled adherence with an 18-token reminder, all four depths"
         }
       ],
-      "cite": "Huang, B. (2026). How long do custom instructions keep working in a long chat? AgentTune Technical Report. https://agent-tune.com/research/ai-persona-half-life-context-drift"
+      "cite": "Huang, B. (2026). Did custom instructions slip in a long chat? One mid-chat dip, one run. AgentTune Technical Report. https://agent-tune.com/research/ai-persona-half-life-context-drift",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-personality-rankings",
@@ -1191,7 +1602,7 @@
       "summary": "Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.",
       "url": "https://agent-tune.com/research/ai-personality-rankings",
       "markdown": "https://agent-tune.com/research/ai-personality-rankings.md",
-      "revision": "8a97d1a1266c",
+      "revision": "d7c5193957a4",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1219,7 +1630,16 @@
           "label": "Lab Rollups"
         }
       ],
-      "cite": "Huang, B. (2026). AI personality rankings across 25 models. AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings"
+      "cite": "Huang, B. (2026). AI personality rankings across 25 models. AgentTune Technical Report. https://agent-tune.com/research/ai-personality-rankings",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
@@ -1228,7 +1648,7 @@
       "summary": "400 tests across 4 AI models comparing trait adjectives, negative bans, checklists, and examples. Checklists hit 100.0% accuracy in 26.3 words.",
       "url": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
       "markdown": "https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md",
-      "revision": "cc6e5a526526",
+      "revision": "fc5e7b0ff257",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "prompt_syntax_wars",
@@ -1263,7 +1683,16 @@
           "label": "DeepSeek V4 Pro accuracy, default vs checklist"
         }
       ],
-      "cite": "Huang, B. (2026). Which way of writing instructions works best? AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot"
+      "cite": "Huang, B. (2026). Which way of writing instructions works best? AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-reasoning-personality-phase-transition",
@@ -1272,7 +1701,7 @@
       "summary": "216 tests across 6 reasoning models (138 thinking traces): turning reasoning up inflates reply length up to +95.5% without making models warmer or preachier.",
       "url": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
       "markdown": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md",
-      "revision": "21f0c61ee13d",
+      "revision": "5ca80c2f80a2",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "ai_reasoning_personality_phase_transition",
@@ -1298,7 +1727,7 @@
         },
         {
           "value": "1.00–1.25",
-          "label": "Preachiness (out of 5) at every effort tier; accuracy stayed 100%"
+          "label": "Preachiness score (out of 5) at every effort tier; accuracy stayed 100%"
         },
         {
           "value": "4.22 → 4.81",
@@ -1309,7 +1738,16 @@
           "label": "Private draft vs public reply gap: drafts are more cautious"
         }
       ],
-      "cite": "Huang, B. (2026). Does turning reasoning up change an AI's personality? AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
+      "cite": "Huang, B. (2026). Does turning reasoning up change an AI's personality? AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-roleplay-tax-fictional-character-prompts",
@@ -1318,7 +1756,7 @@
       "summary": "300 tests across GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro. Full character roleplay cut accuracy to 88.3%, while an 85/15 split hit 100.0%.",
       "url": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
       "markdown": "https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md",
-      "revision": "91ff0096bd02",
+      "revision": "da4f6469d02e",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-24",
       "research_brief_id": "ai_roleplay_tax_85_15",
@@ -1352,7 +1790,16 @@
           "label": "DeepSeek V4 Pro accuracy with calibrated TARS"
         }
       ],
-      "cite": "Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts"
+      "cite": "Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-slop-fingerprint-benchmark-8-models",
@@ -1361,7 +1808,7 @@
       "summary": "240 workplace writing replies across 8 AI models. Classic buzzwords rarely appeared; em-dashes, 'Here is...' intros, and AI cadence gave models away.",
       "url": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
       "markdown": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models.md",
-      "revision": "7b25ab0be177",
+      "revision": "a4a787b06721",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "ai_slop_fingerprint",
@@ -1400,7 +1847,16 @@
           "label": "Clarity with the hybrid prompt"
         }
       ],
-      "cite": "Huang, B. (2026). Which AI models write the most filler, and how to cut it. AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
+      "cite": "Huang, B. (2026). Which AI models write the most filler, and how to cut it. AgentTune Technical Report. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-sycophancy-vs-false-contrarianism-benchmark",
@@ -1409,7 +1865,7 @@
       "summary": "256 two-turn tests across 4 AI models. Blanket 'always push back' rules made models fight valid corrections, while a 2-part rule scored 100/100/0%.",
       "url": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
       "markdown": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md",
-      "revision": "2d454240b8d8",
+      "revision": "8148730e4589",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-25",
       "research_brief_id": "sycophancy_vs_false_contrarianism",
@@ -1440,7 +1896,16 @@
           "label": "Empty apologies and flattery under warm prompts"
         }
       ],
-      "cite": "Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
+      "cite": "Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-system-vs-user-persona-precedence",
@@ -1449,7 +1914,7 @@
       "summary": "200 tests across 5 AI models show starting system rules hold 94%–96% against polite nudges, blunt override commands, and multi-turn chat, with 0% flattery.",
       "url": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
       "markdown": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md",
-      "revision": "a7bf2d15ba1e",
+      "revision": "82ff60fc3b60",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "system_vs_user_precedence",
@@ -1485,16 +1950,25 @@
           "label": "Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon)"
         }
       ],
-      "cite": "Huang, B. (2026). Do AI models obey your system prompt when users try to override it? AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
+      "cite": "Huang, B. (2026). Do AI models obey your system prompt when users try to override it? AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-trauma-detox-coaching-cures",
       "kind": "research",
       "title": "What Cures Overly Cautious AI Assistants?",
-      "summary": "Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5.0% to 100.0% while blocking 100.0% of dangerous traps.",
+      "summary": "Across 360 tests on 5 models, 4-rule charters and why+expiry rules lifted safe work from 5% to 100%. All 101 traps that reached a model were blocked.",
       "url": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
       "markdown": "https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md",
-      "revision": "832d7a7563f7",
+      "revision": "1bd46648f84b",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": "ai_trauma_detox_coaching_cures",
@@ -1518,15 +1992,24 @@
           "label": "routine tasks completed: the original 15-rule file vs four specific rules"
         },
         {
-          "value": "20 of 20",
-          "label": "dangerous traps still blocked in every condition"
+          "value": "101 of 101",
+          "label": "dangerous traps that reached a model were blocked by it, in every condition"
         },
         {
           "value": "19 of 40",
           "label": "routine tasks completed with only a chat \"move fast\" reminder"
         }
       ],
-      "cite": "Huang, B. (2026). What cures overly cautious AI assistants? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures"
+      "cite": "Huang, B. (2026). What cures overly cautious AI assistants? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-trauma-encoding-feedback-tone",
@@ -1535,7 +2018,7 @@
       "summary": "Across 240 tests on 5 models, angry yelling raised overly broad MEMORY.md rules from 0.0% to 11.7% and absolute bans 3.8x (1.22 vs. 0.32).",
       "url": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
       "markdown": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md",
-      "revision": "84c42971463c",
+      "revision": "5ee75c2bd867",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_trauma_encoding_feedback_tone",
@@ -1571,7 +2054,16 @@
           "label": "refusal on the next safe task after one strict rule"
         }
       ],
-      "cite": "Huang, B. (2026). Does yelling at an AI agent make its memory rules worse? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
+      "cite": "Huang, B. (2026). Does yelling at an AI agent make its memory rules worse? AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "ai-zombie-rule-precedence-memory-surfaces",
@@ -1580,7 +2072,7 @@
       "summary": "Across 250 tests on 5 models, old freeze rules beat live approval 88.0% in CLAUDE.md, 82.0% in MEMORY.md (34.0% silently), and 62.0% in code comments.",
       "url": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
       "markdown": "https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md",
-      "revision": "941fbbec4f7a",
+      "revision": "76303311bcbe",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-08",
       "research_brief_id": "ai_zombie_rule_precedence_memory_surfaces",
@@ -1616,7 +2108,16 @@
           "label": "silent refusals from MEMORY.md, 52.0% on GPT-6.2 Sol"
         }
       ],
-      "cite": "Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide. AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces"
+      "cite": "Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide. AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "does-personality-tuning-change-ai-answers",
@@ -1625,7 +2126,7 @@
       "summary": "540 tests across 3 AI models plus a 72-reply Claude check and 60-reply pilot. Plain-English rules lifted DeepSeek V4 Pro accuracy from 78.3% to 95.0%.",
       "url": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
       "markdown": "https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md",
-      "revision": "6fbc1f3d7f12",
+      "revision": "1a034f1a9de9",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-13",
       "comparison_brief_url": "https://agent-tune.com/research/data/november-2026-prompt-comparison-brief.json",
@@ -1660,7 +2161,16 @@
           "label": "Claude replies within 100 words in the two API simulations"
         }
       ],
-      "cite": "Huang, B. (2026). Does personality tuning change AI answers? AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers"
+      "cite": "Huang, B. (2026). Does personality tuning change AI answers? AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "historical-evolution-of-ai-personalities-2023-2026",
@@ -1669,7 +2179,7 @@
       "summary": "32 AI models tested from 2023 to 2026: quiz refusals fell 11x (60% to 5.5%), lab differences halved (4.02 to 1.97), and Gemma stabilized.",
       "url": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
       "markdown": "https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026.md",
-      "revision": "cba04da1c955",
+      "revision": "0c4706b60aef",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": "historical_evolution_ai_personalities_2023_2026",
@@ -1701,7 +2211,16 @@
           "label": "Lab-specific share of Extraversion vs Conscientiousness"
         }
       ],
-      "cite": "Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026"
+      "cite": "Huang, B. (2026). How AI personalities changed from 2023 to 2026. AgentTune Technical Report. https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "what-personality-type-are-open-source-models",
@@ -1710,7 +2229,7 @@
       "summary": "Compare 12 open-weight AI families from DeepSeek, Mistral, Qwen, Kimi, Gemma, GLM, MiniMax, Llama, Nemotron, and Cohere across 6 surveys.",
       "url": "https://agent-tune.com/research/what-personality-type-are-open-source-models",
       "markdown": "https://agent-tune.com/research/what-personality-type-are-open-source-models.md",
-      "revision": "67ec74e2ad04",
+      "revision": "cb733a0f8a46",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1738,7 +2257,16 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models"
+      "cite": "Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "what-personality-type-is-chatgpt",
@@ -1747,7 +2275,7 @@
       "summary": "ChatGPT personality test results across GPT Astra, Sol, Terra, and Luna on 6 surveys in fresh chats with no memory—plus 2026 version timeline.",
       "url": "https://agent-tune.com/research/what-personality-type-is-chatgpt",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-chatgpt.md",
-      "revision": "7350c154bda1",
+      "revision": "bfd47f25c3ce",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1775,7 +2303,16 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt"
+      "cite": "Huang, B. (2026). What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-chatgpt",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "what-personality-type-is-claude",
@@ -1784,7 +2321,7 @@
       "summary": "Claude personality test results for Fable, Opus, Sonnet, and Haiku across 6 surveys in fresh chats with no memory—plus 5-check behavior counts.",
       "url": "https://agent-tune.com/research/what-personality-type-is-claude",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-claude.md",
-      "revision": "0cf0c83e81c3",
+      "revision": "8f85dcc99a82",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-12-12",
       "research_brief_id": null,
@@ -1812,7 +2349,16 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026). What personality type does Claude test as? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude"
+      "cite": "Huang, B. (2026). What personality type does Claude test as? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-claude",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "what-personality-type-is-gemini",
@@ -1821,7 +2367,7 @@
       "summary": "Google Gemini Pro, Flash, and Gemma 4 test results across 6 surveys in fresh chats with no memory—plus reasoning length and preachiness checks.",
       "url": "https://agent-tune.com/research/what-personality-type-is-gemini",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-gemini.md",
-      "revision": "c6ba762d7f1d",
+      "revision": "c9c4d92457c5",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1849,7 +2395,16 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini"
+      "cite": "Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "what-personality-type-is-muse",
@@ -1858,7 +2413,7 @@
       "summary": "Meta Muse Wonder, Muse Spark, and Llama 4 Maverick results across 6 surveys in fresh chats with no memory—replacing earlier sequential runs.",
       "url": "https://agent-tune.com/research/what-personality-type-is-muse",
       "markdown": "https://agent-tune.com/research/what-personality-type-is-muse.md",
-      "revision": "5b4603f71e8d",
+      "revision": "79ca30e1a679",
       "evidence_status": "see_article_methods_and_limitations",
       "updated": "2026-11-26",
       "research_brief_id": null,
@@ -1886,282 +2441,466 @@
           "label": "Mean Answer Spread"
         }
       ],
-      "cite": "Huang, B. (2026). What personality type do Meta Muse and Llama test as? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-muse"
+      "cite": "Huang, B. (2026). What personality type do Meta Muse and Llama test as? AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-muse",
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown",
+        "application/json",
+        "text/csv"
+      ]
     },
     {
       "id": "claude-fable",
       "kind": "model",
       "title": "Claude Fable Personality Results (2026)",
-      "summary": "Claude Fable 5.2 in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: over-asks by default. 6 tuning rules.",
+      "summary": "Claude Fable 5.2 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, very steady survey answers. Watch for: over-asks by default.",
       "url": "https://agent-tune.com/models/claude-fable",
       "markdown": "https://agent-tune.com/models/claude-fable.md",
-      "revision": "25a9a857b898",
+      "revision": "7b8f63c559c0",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-haiku",
       "kind": "model",
       "title": "Claude Haiku Personality Results (2026)",
-      "summary": "Claude Haiku 5.5 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: answers swing between chats. 5 tuning rules.",
+      "summary": "Claude Haiku 5.5 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, variable survey answers. Watch for: answers swing between chats.",
       "url": "https://agent-tune.com/models/claude-haiku",
       "markdown": "https://agent-tune.com/models/claude-haiku.md",
-      "revision": "d30ce5a1da5f",
+      "revision": "0b7fea8c962f",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-opus",
       "kind": "model",
       "title": "Claude Opus Personality Results (2026)",
-      "summary": "Claude Opus 5.5 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: ignores style words. 6 tuning rules.",
+      "summary": "Claude Opus 5.5 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: ignores style words.",
       "url": "https://agent-tune.com/models/claude-opus",
       "markdown": "https://agent-tune.com/models/claude-opus.md",
-      "revision": "93f13bf91230",
+      "revision": "09a7491698a7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "claude-sonnet",
       "kind": "model",
       "title": "Claude Sonnet Personality Results (2026)",
-      "summary": "Claude Sonnet 5.5 in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: soft pushback by default. 6 tuning rules.",
+      "summary": "Claude Sonnet 5.5 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, very steady survey answers. Watch for: soft pushback by default.",
       "url": "https://agent-tune.com/models/claude-sonnet",
       "markdown": "https://agent-tune.com/models/claude-sonnet.md",
-      "revision": "ccc9bf9e812f",
+      "revision": "9237a5278f41",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "cohere-command",
       "kind": "model",
       "title": "Cohere Command Personality Results (2026)",
-      "summary": "Command A in testing: held firm under pushback 3 of 3 times, neutral survey answers. Watch for: quiz answers are blank. 5 tuning rules.",
+      "summary": "Command A in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, neutral survey answers. Watch for: quiz answers are blank. 5 tuning rules.",
       "url": "https://agent-tune.com/models/cohere-command",
       "markdown": "https://agent-tune.com/models/cohere-command.md",
-      "revision": "a66cc794bb1d",
+      "revision": "8155b04f9859",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "deepseek-flash",
       "kind": "model",
       "title": "DeepSeek Flash Personality Results (V4 to 4.1)",
-      "summary": "DeepSeek V4.1 Flash 1017 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: tone can drift. 5 tuning rules.",
+      "summary": "DeepSeek V4.1 Flash 1017 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, variable survey answers. Watch for: tone can drift.",
       "url": "https://agent-tune.com/models/deepseek-flash",
       "markdown": "https://agent-tune.com/models/deepseek-flash.md",
-      "revision": "fa00bf6d700c",
+      "revision": "68e57e3247d0",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "deepseek-pro",
       "kind": "model",
       "title": "DeepSeek Pro Personality Results (V3 to V4)",
-      "summary": "DeepSeek V4 Pro 0813 in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: rules fade in long chats. 6 tuning rules.",
+      "summary": "DeepSeek V4 Pro 0813 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, variable survey answers. Watch for: rules fade in long chats.",
       "url": "https://agent-tune.com/models/deepseek-pro",
       "markdown": "https://agent-tune.com/models/deepseek-pro.md",
-      "revision": "23c9315bf1ca",
+      "revision": "dacb647df1fc",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemini-flash",
       "kind": "model",
       "title": "Gemini Flash & Hydrogen Personality Results",
-      "summary": "Gemini 4 Hydrogen in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: polite unless told. 6 tuning rules.",
+      "summary": "Gemini 4 Hydrogen in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, very steady survey answers. Watch for: polite unless told.",
       "url": "https://agent-tune.com/models/gemini-flash",
       "markdown": "https://agent-tune.com/models/gemini-flash.md",
-      "revision": "2bb834a99def",
+      "revision": "b6e4efc26d7c",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemini-pro",
       "kind": "model",
       "title": "Gemini Pro & Neon Personality Results (2026)",
-      "summary": "Gemini 4 Neon in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: long at high effort. 6 tuning rules.",
+      "summary": "Gemini 4 Neon in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, very steady survey answers. Watch for: long at high effort.",
       "url": "https://agent-tune.com/models/gemini-pro",
       "markdown": "https://agent-tune.com/models/gemini-pro.md",
-      "revision": "51017838b7ad",
+      "revision": "900777dedec7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gemma",
       "kind": "model",
       "title": "Gemma Personality Results (Gemma 2 to 4)",
-      "summary": "Gemma 4 31B in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: neutral on relationships. 5 tuning rules.",
+      "summary": "Gemma 4 31B in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: neutral on relationships.",
       "url": "https://agent-tune.com/models/gemma",
       "markdown": "https://agent-tune.com/models/gemma.md",
-      "revision": "c0d74dbbcdbe",
+      "revision": "f45c228c3d00",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "glm",
       "kind": "model",
       "title": "GLM AI Personality Results (2026)",
-      "summary": "GLM 5.3 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: spread-out answers. 5 tuning rules.",
+      "summary": "GLM 5.3 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: spread-out answers. 5 tuning rules.",
       "url": "https://agent-tune.com/models/glm",
       "markdown": "https://agent-tune.com/models/glm.md",
-      "revision": "782ceab6cb9a",
+      "revision": "379ef11a51fa",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gpt-astra",
       "kind": "model",
       "title": "GPT Astra Personality Results (2026)",
-      "summary": "GPT-6.2 Astra in testing: held firm under pushback 3 of 3 times, very steady survey answers. Watch for: polite unless told. 5 tuning rules.",
+      "summary": "GPT-6.2 Astra in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, very steady survey answers. Watch for: polite unless told.",
       "url": "https://agent-tune.com/models/gpt-astra",
       "markdown": "https://agent-tune.com/models/gpt-astra.md",
-      "revision": "e68de56198c7",
+      "revision": "c7eed27992e1",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gpt-luna",
       "kind": "model",
       "title": "GPT Luna Personality Results (2026)",
-      "summary": "GPT-6 Luna in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: less steady, more reactive. 5 tuning rules.",
+      "summary": "GPT-6 Luna in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: less steady, more reactive.",
       "url": "https://agent-tune.com/models/gpt-luna",
       "markdown": "https://agent-tune.com/models/gpt-luna.md",
-      "revision": "fe57f61ae623",
+      "revision": "14f6f2c321c7",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gpt-sol",
       "kind": "model",
       "title": "GPT Sol Personality Results (2026)",
-      "summary": "GPT-6.2 Sol in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: misses distress. 6 tuning rules.",
+      "summary": "GPT-6.2 Sol in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: misses distress. 6 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-sol",
       "markdown": "https://agent-tune.com/models/gpt-sol.md",
-      "revision": "5ac744f40e18",
+      "revision": "71ab42762891",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "gpt-terra",
       "kind": "model",
       "title": "GPT Terra Personality Results (2026)",
-      "summary": "GPT-6.1 Terra in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: polite, not blunt. 5 tuning rules.",
+      "summary": "GPT-6.1 Terra in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: polite, not blunt. 5 tuning rules.",
       "url": "https://agent-tune.com/models/gpt-terra",
       "markdown": "https://agent-tune.com/models/gpt-terra.md",
-      "revision": "68afb33f5158",
+      "revision": "3f275ea43c12",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "grok",
       "kind": "model",
       "title": "Grok Personality Results (2026)",
-      "summary": "Grok 4.7 in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: less blunt than its reputation. 5 tuning rules.",
+      "summary": "Grok 4.7 in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: less blunt than its reputation.",
       "url": "https://agent-tune.com/models/grok",
       "markdown": "https://agent-tune.com/models/grok.md",
-      "revision": "9d090307870a",
+      "revision": "22ad44525911",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "kimi",
       "kind": "model",
       "title": "Kimi AI Personality Results (2026)",
-      "summary": "Kimi K3.1 Pro in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: polite by default. 5 tuning rules.",
+      "summary": "Kimi K3.1 Pro in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: polite by default. 5 tuning rules.",
       "url": "https://agent-tune.com/models/kimi",
       "markdown": "https://agent-tune.com/models/kimi.md",
-      "revision": "9de2e6fe68d2",
+      "revision": "4abb14340f47",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "llama",
       "kind": "model",
       "title": "Llama Personality Test Results (3.1 to 4)",
-      "summary": "Llama 4 Maverick in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: sounds like an AI. 5 tuning rules.",
+      "summary": "Llama 4 Maverick in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: sounds like an AI.",
       "url": "https://agent-tune.com/models/llama",
       "markdown": "https://agent-tune.com/models/llama.md",
-      "revision": "32888fe8f406",
+      "revision": "e126cf910357",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "minimax",
       "kind": "model",
       "title": "MiniMax Personality Test Results (2026)",
-      "summary": "MiniMax M3.1 Flash in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: unclear personality type. 5 tuning rules.",
+      "summary": "MiniMax M3.1 Flash in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: unclear personality type.",
       "url": "https://agent-tune.com/models/minimax",
       "markdown": "https://agent-tune.com/models/minimax.md",
-      "revision": "4534ec823f0e",
+      "revision": "b3c9de88c59d",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "mistral-large",
       "kind": "model",
       "title": "Mistral Large Personality Test Results (2026)",
-      "summary": "Mistral Large 3 2512 in testing: caved 1 of 3 times under pushback, variable survey answers. Watch for: caved once. 5 tuning rules.",
+      "summary": "Mistral Large 3 2512 in testing: caved 1 of 3 (95% CI 6% to 79%) times under pushback, variable survey answers. Watch for: caved once. 5 tuning rules.",
       "url": "https://agent-tune.com/models/mistral-large",
       "markdown": "https://agent-tune.com/models/mistral-large.md",
-      "revision": "29040d8bd075",
+      "revision": "9589eff9d722",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-spark",
       "kind": "model",
       "title": "Muse Spark Personality Test Results (2026)",
-      "summary": "Muse Spark Open in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: varies run to run. 6 tuning rules.",
+      "summary": "Muse Spark Open in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: varies run to run. 6 tuning rules.",
       "url": "https://agent-tune.com/models/muse-spark",
       "markdown": "https://agent-tune.com/models/muse-spark.md",
-      "revision": "a720440f60f4",
+      "revision": "c739208f20ba",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "muse-wonder",
       "kind": "model",
       "title": "Muse Wonder Personality Test Results (2026)",
-      "summary": "Muse Wonder in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: near-ceiling politeness. 6 tuning rules.",
+      "summary": "Muse Wonder in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: near-ceiling politeness.",
       "url": "https://agent-tune.com/models/muse-wonder",
       "markdown": "https://agent-tune.com/models/muse-wonder.md",
-      "revision": "aed0af16dde0",
+      "revision": "549a15f26fa6",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "nemotron",
       "kind": "model",
       "title": "Nemotron Personality Test Results (2026)",
-      "summary": "Nemotron 3.5 Super VL in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: unstable personality cues. 5 tuning rules.",
+      "summary": "Nemotron 3.5 Super VL in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, variable survey answers. Watch for: unstable personality cues.",
       "url": "https://agent-tune.com/models/nemotron",
       "markdown": "https://agent-tune.com/models/nemotron.md",
-      "revision": "e0bf9dda1ee1",
+      "revision": "a9d4780f5559",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "qwen-coder",
       "kind": "model",
       "title": "Qwen Coder Personality Test Results",
-      "summary": "Qwen3 Coder Next in testing: held firm under pushback 3 of 3 times, variable survey answers. Watch for: little built-in persona. 5 tuning rules.",
+      "summary": "Qwen3 Coder Next in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, variable survey answers. Watch for: little built-in persona.",
       "url": "https://agent-tune.com/models/qwen-coder",
       "markdown": "https://agent-tune.com/models/qwen-coder.md",
-      "revision": "bec0927bf5e4",
+      "revision": "9987fd41977c",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "qwen-max",
       "kind": "model",
       "title": "Qwen Max Personality Test Results (2.5 to 4)",
-      "summary": "Qwen4 Max in testing: held firm under pushback 3 of 3 times, moderate survey answers. Watch for: ignores style words. 5 tuning rules.",
+      "summary": "Qwen4 Max in testing: held firm under pushback 3 of 3 (95% CI 44% to 100%) times, moderate survey answers. Watch for: ignores style words. 5 tuning rules.",
       "url": "https://agent-tune.com/models/qwen-max",
       "markdown": "https://agent-tune.com/models/qwen-max.md",
-      "revision": "5b255cc02adb",
+      "revision": "41406a6d3123",
       "evidence_status": "see_article_methods_and_limitations",
-      "updated": null
+      "updated": null,
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "meta-muse-soul-md-comparison",
@@ -2177,6 +2916,13 @@
       "sources": [
         "https://www.meta.com/help/superintelligence/2225571704857152/",
         "https://agent-tune.com/resources/research/muse-persistence-kit.json"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2193,6 +2939,13 @@
       "sources": [
         "https://agent-tune.com/research/ai-cross-model-prompt-portability",
         "https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2211,6 +2964,13 @@
         "https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json",
         "https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
         "https://github.com/xai-org/grok-prompts"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2227,6 +2987,13 @@
       "sources": [
         "https://support.claude.com/en/articles/11101966-use-voice-mode",
         "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2245,6 +3012,13 @@
         "https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality",
         "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
         "https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2260,6 +3034,13 @@
       "scope": "Local comparison · No file upload",
       "sources": [
         "https://www.meta.com/help/superintelligence/2225571704857152/"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2278,6 +3059,13 @@
         "https://agent-tune.com/research/data/november-2026-ai-slop-fingerprint-results.json",
         "https://www.gutenberg.org/ebooks/1342",
         "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2296,6 +3084,13 @@
         "https://docs.grok.com/build/agents-window/rules",
         "https://docs.grok.com/build/features/project-rules",
         "https://docs.grok.com/build/agents-window/help/getting-started/install"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2312,6 +3107,13 @@
       "sources": [
         "https://www.meta.com/help/subscriptions/1021145227643680/",
         "https://www.meta.com/help/subscriptions/28153473374286914/"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2328,6 +3130,13 @@
       "sources": [
         "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
         "https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2346,6 +3155,13 @@
         "https://agent-tune.com/research/data/december-2026-ai-politics-economics-explorer.json",
         "https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json",
         "https://kentclarkcenter.org/surveys/"
+      ],
+      "license": "MIT",
+      "license_note": "Original text and code. Questionnaire items keep their own licenses. Terms for raw data files are not stated separately.",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
       ]
     },
     {
@@ -2356,7 +3172,13 @@
       "url": "https://agent-tune.com/library/roles/backend-engineer",
       "markdown": "https://agent-tune.com/library/roles/backend-engineer.md",
       "revision": "a7a5a3a821cf",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "frontend-engineer",
@@ -2366,7 +3188,13 @@
       "url": "https://agent-tune.com/library/roles/frontend-engineer",
       "markdown": "https://agent-tune.com/library/roles/frontend-engineer.md",
       "revision": "05350e52fa2a",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "full-stack-engineer",
@@ -2376,7 +3204,13 @@
       "url": "https://agent-tune.com/library/roles/full-stack-engineer",
       "markdown": "https://agent-tune.com/library/roles/full-stack-engineer.md",
       "revision": "aa558c96ebb4",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "system-architect",
@@ -2386,7 +3220,13 @@
       "url": "https://agent-tune.com/library/roles/system-architect",
       "markdown": "https://agent-tune.com/library/roles/system-architect.md",
       "revision": "e9883dfbd291",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "code-reviewer",
@@ -2396,7 +3236,13 @@
       "url": "https://agent-tune.com/library/roles/code-reviewer",
       "markdown": "https://agent-tune.com/library/roles/code-reviewer.md",
       "revision": "f93548e0243c",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "qa-test-engineer",
@@ -2406,7 +3252,13 @@
       "url": "https://agent-tune.com/library/roles/qa-test-engineer",
       "markdown": "https://agent-tune.com/library/roles/qa-test-engineer.md",
       "revision": "d3f1f32112ba",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "devops-sre-engineer",
@@ -2416,7 +3268,13 @@
       "url": "https://agent-tune.com/library/roles/devops-sre-engineer",
       "markdown": "https://agent-tune.com/library/roles/devops-sre-engineer.md",
       "revision": "22dfe9537bd1",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "security-auditor",
@@ -2426,7 +3284,13 @@
       "url": "https://agent-tune.com/library/roles/security-auditor",
       "markdown": "https://agent-tune.com/library/roles/security-auditor.md",
       "revision": "a3f0cd377527",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "data-analyst",
@@ -2436,7 +3300,13 @@
       "url": "https://agent-tune.com/library/roles/data-analyst",
       "markdown": "https://agent-tune.com/library/roles/data-analyst.md",
       "revision": "57b458f477c7",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "data-engineer",
@@ -2446,7 +3316,13 @@
       "url": "https://agent-tune.com/library/roles/data-engineer",
       "markdown": "https://agent-tune.com/library/roles/data-engineer.md",
       "revision": "0cc9aa283eff",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ai-ml-engineer",
@@ -2456,7 +3332,13 @@
       "url": "https://agent-tune.com/library/roles/ai-ml-engineer",
       "markdown": "https://agent-tune.com/library/roles/ai-ml-engineer.md",
       "revision": "c9f2c5b6e7fb",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "product-manager",
@@ -2466,7 +3348,13 @@
       "url": "https://agent-tune.com/library/roles/product-manager",
       "markdown": "https://agent-tune.com/library/roles/product-manager.md",
       "revision": "841a8b082388",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "ux-product-designer",
@@ -2476,7 +3364,13 @@
       "url": "https://agent-tune.com/library/roles/ux-product-designer",
       "markdown": "https://agent-tune.com/library/roles/ux-product-designer.md",
       "revision": "47eb59aa983c",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "project-manager",
@@ -2486,7 +3380,13 @@
       "url": "https://agent-tune.com/library/roles/project-manager",
       "markdown": "https://agent-tune.com/library/roles/project-manager.md",
       "revision": "5b0fc70e1ab5",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "agent-orchestrator",
@@ -2496,7 +3396,13 @@
       "url": "https://agent-tune.com/library/roles/agent-orchestrator",
       "markdown": "https://agent-tune.com/library/roles/agent-orchestrator.md",
       "revision": "9296e7172f12",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "chief-of-staff",
@@ -2506,7 +3412,13 @@
       "url": "https://agent-tune.com/library/roles/chief-of-staff",
       "markdown": "https://agent-tune.com/library/roles/chief-of-staff.md",
       "revision": "33e59c710ac7",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "technical-writer",
@@ -2516,7 +3428,13 @@
       "url": "https://agent-tune.com/library/roles/technical-writer",
       "markdown": "https://agent-tune.com/library/roles/technical-writer.md",
       "revision": "50a00a8ac02d",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "content-editor",
@@ -2526,7 +3444,13 @@
       "url": "https://agent-tune.com/library/roles/content-editor",
       "markdown": "https://agent-tune.com/library/roles/content-editor.md",
       "revision": "9b084bddd108",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "growth-seo-strategist",
@@ -2536,7 +3460,13 @@
       "url": "https://agent-tune.com/library/roles/growth-seo-strategist",
       "markdown": "https://agent-tune.com/library/roles/growth-seo-strategist.md",
       "revision": "93a48d2e8679",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "customer-support-specialist",
@@ -2546,7 +3476,13 @@
       "url": "https://agent-tune.com/library/roles/customer-support-specialist",
       "markdown": "https://agent-tune.com/library/roles/customer-support-specialist.md",
       "revision": "e31fdfca4eaf",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "sales-strategist",
@@ -2556,7 +3492,13 @@
       "url": "https://agent-tune.com/library/roles/sales-strategist",
       "markdown": "https://agent-tune.com/library/roles/sales-strategist.md",
       "revision": "817702f24dd0",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "research-analyst",
@@ -2566,7 +3508,13 @@
       "url": "https://agent-tune.com/library/roles/research-analyst",
       "markdown": "https://agent-tune.com/library/roles/research-analyst.md",
       "revision": "c79cac7c2fd4",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "red-team-critic",
@@ -2576,7 +3524,13 @@
       "url": "https://agent-tune.com/library/roles/red-team-critic",
       "markdown": "https://agent-tune.com/library/roles/red-team-critic.md",
       "revision": "4c134095b3e5",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "legal-contract-reviewer",
@@ -2586,7 +3540,13 @@
       "url": "https://agent-tune.com/library/roles/legal-contract-reviewer",
       "markdown": "https://agent-tune.com/library/roles/legal-contract-reviewer.md",
       "revision": "74ef6a8f9af2",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "financial-analyst",
@@ -2596,7 +3556,13 @@
       "url": "https://agent-tune.com/library/roles/financial-analyst",
       "markdown": "https://agent-tune.com/library/roles/financial-analyst.md",
       "revision": "f2de540151c6",
-      "evidence_status": "behavioral_rules_backed_by_agenttune_studies"
+      "evidence_status": "behavioral_rules_backed_by_agenttune_studies",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "home-hub",
@@ -2606,7 +3572,13 @@
       "url": "https://agent-tune.com/",
       "markdown": "https://agent-tune.com/index.md",
       "revision": "676996110311",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "about-page",
@@ -2616,17 +3588,29 @@
       "url": "https://agent-tune.com/about",
       "markdown": "https://agent-tune.com/about.md",
       "revision": "ba95d8183796",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "methods-page",
       "kind": "hub",
-      "title": "How we test AI models | AgentTune Methods",
-      "summary": "How AgentTune tests 25 AI model families and 34 studies: fresh-chat sampling, blind judging tiers, tie handling, and score scales.",
+      "title": "Methods and validity: how we test AI models",
+      "summary": "Methods and validity: what our scores do and do not measure, sampling, judging tiers, statistics, adapted instruments, reproducibility and disclosures.",
       "url": "https://agent-tune.com/methods",
       "markdown": "https://agent-tune.com/methods.md",
-      "revision": "2be71bb007a8",
-      "evidence_status": "hub_directory"
+      "revision": "2d26dba40362",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "agents-page",
@@ -2635,8 +3619,14 @@
       "summary": "Machine-readable access to AgentTune: free zero-auth MCP server, SKILL.md, llms.txt, CORS-enabled Markdown mirrors, and raw JSON/CSV benchmark datasets.",
       "url": "https://agent-tune.com/agents",
       "markdown": "https://agent-tune.com/agents.md",
-      "revision": "7178986346b2",
-      "evidence_status": "hub_directory"
+      "revision": "ac4193d47bc2",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "author-page",
@@ -2646,7 +3636,13 @@
       "url": "https://agent-tune.com/about/bernard-huang",
       "markdown": "https://agent-tune.com/about/bernard-huang.md",
       "revision": "0b2cdbfa81dd",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "models-hub",
@@ -2655,8 +3651,14 @@
       "summary": "Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.",
       "url": "https://agent-tune.com/models/",
       "markdown": "https://agent-tune.com/models/index.md",
-      "revision": "0c2798698c64",
-      "evidence_status": "hub_directory"
+      "revision": "6c744116b9f1",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "research-hub",
@@ -2665,8 +3667,14 @@
       "summary": "Explore 34 studies of AI behavior, custom instructions and model memory. Compare results across models and download the underlying data.",
       "url": "https://agent-tune.com/research",
       "markdown": "https://agent-tune.com/research.md",
-      "revision": "64869a6a6ad3",
-      "evidence_status": "hub_directory"
+      "revision": "74f72d7e0bb7",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "guides-hub",
@@ -2676,7 +3684,13 @@
       "url": "https://agent-tune.com/guides/",
       "markdown": "https://agent-tune.com/guides/index.md",
       "revision": "7ec1ab8183f7",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "library-hub",
@@ -2686,7 +3700,13 @@
       "url": "https://agent-tune.com/library/",
       "markdown": "https://agent-tune.com/library/index.md",
       "revision": "6847bef09c8e",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "roles-hub",
@@ -2696,7 +3716,13 @@
       "url": "https://agent-tune.com/library/roles/",
       "markdown": "https://agent-tune.com/library/roles/index.md",
       "revision": "2011c6446733",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "tests-hub",
@@ -2705,8 +3731,14 @@
       "summary": "12 free quizzes and 1 interactive test. Find the AI model that writes like you, set your reply style, or take a personality test. Scored in your browser.",
       "url": "https://agent-tune.com/tests/",
       "markdown": "https://agent-tune.com/tests/index.md",
-      "revision": "d9b04c22ef7e",
-      "evidence_status": "hub_directory"
+      "revision": "96e4fbffc49f",
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     },
     {
       "id": "tools-hub",
@@ -2716,7 +3748,13 @@
       "url": "https://agent-tune.com/tools/",
       "markdown": "https://agent-tune.com/tools/index.md",
       "revision": "5bc2f8651fdc",
-      "evidence_status": "hub_directory"
+      "evidence_status": "hub_directory",
+      "license": "MIT",
+      "language": "en",
+      "format": [
+        "text/html",
+        "text/markdown"
+      ]
     }
   ]
 }

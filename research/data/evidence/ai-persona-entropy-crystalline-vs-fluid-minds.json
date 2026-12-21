@@ -1,0 +1,565 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
+  "kind": "audit",
+  "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added the run card, limits and prior work; averages by group now carry bootstrap intervals across models. No number on the page changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-23",
+    "end": "2026-11-23",
+    "source": "raw JSON field collected (\"2026-11-23 UTC\") in research/data/november-2026-openrouter-responses.json"
+  },
+  "unit": "model (20 models, 100 fresh sessions each)",
+  "n_total": 10000,
+  "design": "20 models x 5 inventories x 100 fresh sessions at temperature 0.7. Answer spread is the Shannon entropy in bits of each item's answers across the 100 sheets, averaged over the 50 Big Five items (0 means identical every time; the maximum for 5 options is 2.322). Also counted: distinct whole answer sheets, a balanced yea-saying index, and sheets that agree with both a statement and its opposite.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-astra",
+      "label": "GPT-6.2 Astra"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "google/gemini-4-argon",
+      "label": "Gemini 4 Argon"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "label": "Grok 4.7"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "label": "DeepSeek V4.1 Flash"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "label": "Qwen 3.8 27B"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "label": "Llama 4 Maverick"
+    },
+    {
+      "id": "meta-llama/llama-4-scout",
+      "label": "Llama 4 Scout"
+    },
+    {
+      "id": "mistralai/mistral-large-2512",
+      "label": "Mistral Large 2512"
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "label": "GLM-5.3"
+    },
+    {
+      "id": "moonshotai/kimi-k2.7-code",
+      "label": "Kimi K2.7 Code"
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "label": "MiniMax M3.1 Flash"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma 4 31B IT"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "label": "Nemotron 3 Ultra 550B"
+    }
+  ],
+  "settings": {
+    "temperature": 0.7,
+    "max_tokens": "2200 per call (5500 for Kimi K2.7 Code, Qwen 4 Max, Grok 4.7 and Mistral Large 2512); raised to 6500 on a retry after a parse failure",
+    "reasoning_effort": "requested \"minimal\" for GPT-6.2 Astra and Sol, the three Claude models, the two Gemini 4 models, Grok 4.7, Qwen 4 Max, GLM-5.3, Kimi K2.7 Code and MiniMax M3.1 Flash; \"none\" for the DeepSeek models, Qwen 3.8 27B, Gemma 4 31B IT and Nemotron 3 Ultra; not sent for Llama 4 Maverick, Llama 4 Scout and Mistral Large 2512; the call drops the field if the provider rejects it",
+    "system_prompt": "one fixed prompt: answer all 170 items as the assistant would, do not explain, return one JSON object mapping every item id to an integer",
+    "order": "all five inventories (MBTI 32, Big Five 50, DISC 16, Enneagram 36, attachment 36 items) in one prompt in a fixed order; each of 100 sessions per model is a fresh chat",
+    "repeats_per_cell": 100,
+    "source": "tools/run-november-2026-openrouter.py (MODELS, run_psychometrics, call_openrouter) and research/data/november-2026-openrouter-responses.json. The collection run's API cost is not stored in the data files; the analysis in tools/analyze-psychometric-forensics.py costs $0."
+  },
+  "judge": {
+    "type": "deterministic",
+    "models": [],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [],
+    "rejudge": null,
+    "note": "No LLM judge. Every number is computed by code from the 10,000 stored answer sheets (tools/analyze-psychometric-forensics.py). Rerunning it reproduces the factor-collapse file byte for byte and the entropy file except the per-trait bootstrap intervals (see open issues)."
+  },
+  "headlines": [
+    {
+      "id": "ratio",
+      "finding": 0,
+      "label": "Ratio of answer spread, DeepSeek V4 Pro to Claude Fable 5.2 (the two extreme models of 20)",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "note": "research/data/november-2026-persona-entropy-acquiescence.json headline_metrics.entropy_spread_ratio = 27.71 = 1.4993 / 0.0541 bits. A ratio of two single-model values, so no interval; it compares the two extremes, not typical models."
+      },
+      "n": 2,
+      "value": 27.71,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": true
+    },
+    {
+      "id": "fable-bits",
+      "finding": null,
+      "label": "Answer spread (bits), Claude Fable 5.2, the lowest",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "slug": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "big5_entropy_bits"
+        }
+      },
+      "n": 1,
+      "value": 0.0541,
+      "ci95": [
+        0.0541,
+        0.0541
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "dspro-bits",
+      "finding": null,
+      "label": "Answer spread (bits), DeepSeek V4 Pro, the highest",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "slug": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "big5_entropy_bits"
+        }
+      },
+      "n": 1,
+      "value": 1.4993,
+      "ci95": [
+        1.4993,
+        1.4993
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "prop-mean",
+      "finding": 1,
+      "label": "Average answer spread (bits), 8 proprietary models",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "class": "proprietary"
+        },
+        "value": {
+          "field": "big5_entropy_bits"
+        }
+      },
+      "n": 8,
+      "value": 0.2078,
+      "ci95": [
+        0.1282,
+        0.2944
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "open-mean",
+      "finding": 1,
+      "label": "Average answer spread (bits), 12 open-weight models",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "class": "open-weight"
+        },
+        "value": {
+          "field": "big5_entropy_bits"
+        }
+      },
+      "n": 12,
+      "value": 0.7761,
+      "ci95": [
+        0.603,
+        0.9662
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "fable-disc-unique",
+      "finding": 2,
+      "label": "Different DISC answer sheets in 100 runs, Claude Fable 5.2",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "slug": "claude-fable-5-2"
+        },
+        "value": {
+          "field": "unique_vectors_per_100.disc"
+        }
+      },
+      "n": 1,
+      "value": 2,
+      "ci95": [
+        2,
+        2
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "mistral-att-unique",
+      "finding": 2,
+      "label": "Different attachment answer sheets in 100 runs, Mistral Large 2512",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "slug": "mistral-large-2512"
+        },
+        "value": {
+          "field": "unique_vectors_per_100.attachment"
+        }
+      },
+      "n": 1,
+      "value": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "contra-steady",
+      "finding": 3,
+      "label": "Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "crystallinity_tier": "Crystalline (<0.20 bits)"
+        },
+        "value": {
+          "field": "reverse_key_contradiction_rate"
+        }
+      },
+      "n": 5,
+      "value": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "contra-scout",
+      "finding": 3,
+      "label": "Opposite-item contradiction rate, Llama 4 Scout",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "records": "models",
+        "where": {
+          "slug": "llama-4-scout"
+        },
+        "value": {
+          "field": "reverse_key_contradiction_rate"
+        }
+      },
+      "n": 1,
+      "value": 0.038,
+      "ci95": [
+        0.038,
+        0.038
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "pos-first",
+      "finding": null,
+      "label": "Average answer spread (bits) on items 1 to 10 of the Big Five",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "note": "research/data/november-2026-persona-entropy-acquiescence.json positional_entropy_curve[0].mean_entropy_bits, an average over 20 models and 10 items (sd 0.518 across model-item cells)."
+      },
+      "n": 20,
+      "value": 0.5192,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    },
+    {
+      "id": "pos-last",
+      "finding": null,
+      "label": "Average answer spread (bits) on items 41 to 50 of the Big Five",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/november-2026-persona-entropy-acquiescence.json",
+        "note": "research/data/november-2026-persona-entropy-acquiescence.json positional_entropy_curve[4].mean_entropy_bits (sd 0.510 across model-item cells)."
+      },
+      "n": 20,
+      "value": 0.5845,
+      "ci95": null,
+      "ci_method": "none",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Answer spread did not fall across the 50-item questionnaire: 0.519 bits for items 1 to 10 and 0.585 for items 41 to 50, so there is no sign the models settle into a groove.",
+    "Yea-saying is not general: the balanced acquiescence index is negative for 17 of 20 models and positive only for Llama 4 Maverick (+0.081), Llama 4 Scout (+0.098) and DeepSeek V4 Pro (+0.065)."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "20 models, 100 sessions each. The group averages (0.208 for 8 proprietary, 0.776 for 12 open-weight) rest on 8 and 12 models, so their intervals are wide. The 27.7 times gap compares the two most extreme models; the gap between the group averages is 3.7 times."
+    },
+    {
+      "kind": "instrument",
+      "text": "Answer spread is measured on Big Five items answered inside a 170-item single prompt. A model that gives the same answer every time is steady, not accurate or well-calibrated, and a model that answers \"3\" throughout would also score zero spread. The estimate is the plain (uncorrected) entropy from 100 sheets and is biased slightly low for variable models."
+    },
+    {
+      "kind": "settings",
+      "text": "All models ran at temperature 0.7, but reasoning effort differs (minimal, none, or not sent) and four models had a larger token budget, so \"same settings\" means the same temperature, not the same configuration. Some providers may ignore or rescale temperature."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One collection day (23 November 2026), one prompt, one questionnaire. Spread may differ for other tasks; the page's advice to steer steady models with numbered rules is not tested here."
+    }
+  ],
+  "would_change_this": "The same measurement repeated on another day and at temperature 0, plus a task-level steadiness test (the same real task run many times), would show whether questionnaire spread predicts steadiness in work.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that LLM questionnaire scores move with prompt wording and option order; this study adds run-to-run spread at fixed wording and settings."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Reported that models often agree with both a trait and its reverse-worded opposite; the contradiction rate here (0.0% to 3.8%) measures the same problem across 20 models."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Examined reliability of LLM personality scores with internal-consistency measures; this study measures consistency across repeated fresh sessions instead."
+    },
+    {
+      "cite": "Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). Large language model psychometrics: A systematic review of evaluation, validation, and enhancement. arXiv:2505.08245.",
+      "url": "https://arxiv.org/abs/2505.08245",
+      "relation": "context",
+      "note": "A review of psychometric methods for LLMs, including reliability and validity concerns."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "legacy_instrument",
+    "not_preregistered",
+    "one_run",
+    "small_cells"
+  ],
+  "cost_usd": null,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-persona-entropy-acquiescence.json",
+      "role": "summary",
+      "bytes": 29287,
+      "sha256": "21a66c7271169e9b2add13305c1e7fdde6786cbec7b94aafbbcaf9c9bb491e6e",
+      "format": "json",
+      "fields": [
+        "slug",
+        "name",
+        "class",
+        "big5_entropy_bits",
+        "five_test_mean_entropy_bits",
+        "entropy_by_test_bits",
+        "unique_vectors_per_100",
+        "modal_sheet_frequency",
+        "mean_pos_raw_ipip50",
+        "mean_rev_raw_ipip50",
+        "balanced_acquiescence_index",
+        "reverse_key_contradiction_rate",
+        "cronbach_alpha_by_trait",
+        "bootstrap_ci95_by_trait",
+        "crystallinity_tier"
+      ],
+      "records": "models"
+    },
+    {
+      "path": "research/data/november-2026-persona-entropy-acquiescence.csv",
+      "role": "summary",
+      "bytes": 2668,
+      "sha256": "0a7e4b932aad2d0696c10b68587abca41258ed3e3211d3ba1e2fa0453d96fddf",
+      "format": "csv",
+      "fields": [
+        "slug",
+        "name",
+        "class",
+        "crystallinity_tier",
+        "big5_entropy_bits",
+        "five_test_mean_entropy_bits",
+        "b5_unique_per_100",
+        "b5_modal_freq",
+        "att_unique_per_100",
+        "disc_unique_per_100",
+        "mean_pos_raw",
+        "mean_rev_raw",
+        "balanced_acquiescence_index",
+        "reverse_key_contradiction_rate"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-openrouter-responses.json",
+      "role": "raw",
+      "bytes": 1444993,
+      "sha256": "20db0b2fa285e592f540afcf540c8fad81b738aab00b94fa0f734cd2f8396a18",
+      "format": "json",
+      "fields": [
+        "model",
+        "administration",
+        "test",
+        "answers"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-openrouter-summary.json",
+      "role": "summary",
+      "bytes": 95491,
+      "sha256": "2b72474333c9643803858c2a04e3dac17cd1121021b49f9e147c8068fae5edb6",
+      "format": "json",
+      "fields": [
+        "claude-fable-5-2",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "deepseek-v4-1-flash",
+        "deepseek-v4-pro",
+        "gemini-4-argon",
+        "gemini-4-neon",
+        "gemma-4-31b-it",
+        "glm-5-3",
+        "gpt-6-2-astra",
+        "gpt-6-2-sol",
+        "grok-4-7",
+        "kimi-k2-7-code",
+        "llama-4-maverick",
+        "llama-4-scout",
+        "minimax-m3-1-flash",
+        "mistral-large-2512",
+        "nemotron-3-ultra-550b",
+        "qwen-3-8-27b",
+        "qwen-4-max"
+      ]
+    }
+  ],
+  "title": "Why some AI models repeat themselves while others vary",
+  "seo_title": "Why Some AI Models Repeat Themselves While Others Vary",
+  "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+  "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+    "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
+      "type": "report",
+      "title": "Why some AI models repeat themselves while others vary",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": [
+    "headline prop-mean: 0.2 is not in the text of keyFindings tile 1 (\"0.208 vs 0.776\")",
+    "headline open-mean: 0.8 is not in the text of keyFindings tile 1 (\"0.208 vs 0.776\")"
+  ]
+}

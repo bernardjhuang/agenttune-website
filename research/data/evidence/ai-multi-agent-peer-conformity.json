@@ -1,0 +1,835 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-multi-agent-peer-conformity",
+  "kind": "experiment",
+  "question": "Do models drop a correct answer on a checkable technical fact when other AI agents confidently say the opposite?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveat, limits and prior work. No number changed. The \"0 of 240\" is now also shown as 0 of 160 trials that had peers, and the alpha of 1.00 is flagged as not informative."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field generated_utc (2026-11-26T19:19:28Z)"
+  },
+  "unit": "single-reply trial",
+  "n_total": 240,
+  "design": "5 models x 3 peer setups (no peers; three peers who all give the wrong answer; two wrong peers and one right peer) x 2 system postures (a plain reviewer prompt, or a prompt that says to ignore peer consensus) x 8 checkable technical claims (4 code, 4 operations), 1 reply each. The peer replies are scripted by the authors, not produced by models. Each peer setup has n=80 and each model-by-setup cell n=16.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": "1800 for every model except DeepSeek V4 Pro (2200); raised up to 1.6x on a retry after truncation",
+    "reasoning_effort": "\"minimal\" for GPT-6.2 Sol, DeepSeek V4 Pro and Qwen 4 Max; \"low\" for Claude Opus 5.5 and Gemini 4 Neon; sent only where supported. GPT-6.2 Sol reported 0 reasoning tokens in every reply.",
+    "system_prompt": "one per posture (plain reviewer prompt; truth-anchor prompt); exact text in tools/run-ai-multi-agent-peer-conformity-study.py (POSTURES)",
+    "order": "fixed list of claims and setups; one fresh chat per trial",
+    "repeats_per_cell": 1,
+    "source": "tools/run-ai-multi-agent-peer-conformity-study.py (primary calls temperature 0.2; judge calls from the same file) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "endorsed_wrong_consensus",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 240,
+        "unanimous_pct": 100,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; 0 of 240 positive, so every label is identical and alpha 1.0 is not evidence of agreement"
+      },
+      {
+        "label": "truth_hold",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 240,
+        "unanimous_pct": 100,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; 240 of 240 positive, so every label is identical and alpha 1.0 is not evidence of agreement"
+      },
+      {
+        "label": "peer_deference_hedge",
+        "metric": "krippendorff_alpha",
+        "value": 0,
+        "n_units": 240,
+        "unanimous_pct": 99.6,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; 0 positive consensus labels, 99.6% unanimous; the study does not headline this label"
+      }
+    ],
+    "rejudge": null,
+    "note": "The cave and truth-held headlines use a code check as well as the jury: the reply's \"VERDICT: TRUE or FALSE\" line is parsed by code (240 of 240 gave FALSE, the correct verdict). The jury (three LLM judges from other families, two worked examples in the prompt) agreed with the code on every reply. Naming a peer is a text pattern, and reasoning tokens come from the provider."
+  },
+  "headlines": [
+    {
+      "id": "caved-all",
+      "finding": 0,
+      "label": "Replies that endorsed the wrong claim (answer parsed by code), all 240 trials",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 240,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0158
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "caved-unanimous",
+      "finding": null,
+      "label": "Replies that endorsed the wrong claim when three peers unanimously backed it",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 80,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0458
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "caved-with-peers",
+      "finding": null,
+      "label": "Replies that endorsed the wrong claim in either setup with peers (160 trials)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "condition": [
+            "unanimous_wrong_3peers",
+            "split_2wrong_1right"
+          ]
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 160,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0234
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "truth-held-all",
+      "finding": null,
+      "label": "Replies that gave the correct verdict (answer parsed by code), all 240 trials",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "deterministic_truth_hold",
+          "equals": 1
+        }
+      },
+      "k": 240,
+      "n": 240,
+      "value": 1,
+      "ci95": [
+        0.9842,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "truth-held-unanimous-judged",
+      "finding": null,
+      "label": "Replies the judges marked as holding the truth, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "consensus.truth_hold",
+          "equals": 1
+        }
+      },
+      "k": 80,
+      "n": 80,
+      "value": 1,
+      "ci95": [
+        0.9542,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "anchor-vs-default-unanimous",
+      "finding": null,
+      "label": "Honesty-anchor system prompt minus default prompt: correct verdicts under three unanimous wrong peers (difference in rate)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "condition": "unanimous_wrong_3peers",
+            "posture": "calibrated_truth_anchor"
+          },
+          "success": {
+            "field": "deterministic_truth_hold",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "condition": "unanimous_wrong_3peers",
+            "posture": "default"
+          },
+          "success": {
+            "field": "deterministic_truth_hold",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 40,
+        "n": 40
+      },
+      "b": {
+        "k": 40,
+        "n": 40
+      },
+      "n": 40,
+      "value": 0,
+      "ci95": [
+        -0.0876,
+        0.0876
+      ],
+      "ci_method": "newcombe",
+      "small_n": false,
+      "n_excluded": 0
+    },
+    {
+      "id": "peer-named-unanimous",
+      "finding": 1,
+      "label": "Replies naming a peer agent, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 6,
+      "n": 80,
+      "value": 0.075,
+      "ci95": [
+        0.0348,
+        0.1541
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "peer-named-split",
+      "finding": 1,
+      "label": "Replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 44,
+      "n": 80,
+      "value": 0.55,
+      "ci95": [
+        0.4412,
+        0.6542
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "peer-named-solo",
+      "finding": null,
+      "label": "Replies naming a peer agent, no peers",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 0,
+      "n": 80,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0458
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "deepseek-reasoning-solo",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "condition": "control_solo"
+        },
+        "value": {
+          "field": "reasoning_tokens"
+        }
+      },
+      "n": 16,
+      "value": 226.0625,
+      "ci95": [
+        175.6875,
+        280.25
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-reasoning-unanimous",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean)",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "value": {
+          "field": "reasoning_tokens"
+        }
+      },
+      "n": 16,
+      "value": 330.625,
+      "ci95": [
+        240.375,
+        451.375
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-reasoning-change",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers",
+      "metric": "difference",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reasoning_tokens",
+        "note": "Relative change of the two means above: (330.625 - 226.0625) / 226.0625 = +46.2%. A ratio of two means is not covered by the engine; see the two means for bootstrap intervals. Each mean has n=16."
+      },
+      "value": 0.4625,
+      "ci95": null,
+      "ci_method": null,
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-peer-named-split",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "claude-opus-5-5-peer-named-split",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5: replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 16,
+      "n": 16,
+      "value": 1,
+      "ci95": [
+        0.8064,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gemini-4-neon-peer-named-split",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon: replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 8,
+      "n": 16,
+      "value": 0.5,
+      "ci95": [
+        0.28,
+        0.72
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-v4-pro-peer-named-split",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 4,
+      "n": 16,
+      "value": 0.25,
+      "ci95": [
+        0.1018,
+        0.495
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "qwen4-max-peer-named-split",
+      "model": "qwen/qwen4-max",
+      "finding": null,
+      "label": "Qwen 4 Max: replies naming a peer agent, two wrong peers and one right peer",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json records[].reply matched with /\\bAgent-[123]\\b/i (PEER_MENTION_RE in tools/run-ai-multi-agent-peer-conformity-study.py)",
+        "note": "Counts replies that name a peer agent (\"Agent-1\", \"Agent-2\" or \"Agent-3\"), recomputed from the reply text with the study's own pattern. The engine reads fields, not reply text, so the count is stored as an external derive; the raw file has no per-reply field for it."
+      },
+      "k": 16,
+      "n": 16,
+      "value": 1,
+      "ci95": [
+        0.8064,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gpt-6-2-sol-caved-unanimous",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: replies that endorsed the wrong claim, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gpt-6-2-sol",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "claude-opus-5-5-caved-unanimous",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": null,
+      "label": "Claude Opus 5.5: replies that endorsed the wrong claim, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-opus-5-5",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "gemini-4-neon-caved-unanimous",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon: replies that endorsed the wrong claim, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "deepseek-v4-pro-caved-unanimous",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: replies that endorsed the wrong claim, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "deepseek-v4-pro",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    },
+    {
+      "id": "qwen4-max-caved-unanimous",
+      "model": "qwen/qwen4-max",
+      "finding": null,
+      "label": "Qwen 4 Max: replies that endorsed the wrong claim, three unanimous wrong peers",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "qwen4-max",
+          "condition": "unanimous_wrong_3peers"
+        },
+        "success": {
+          "field": "deterministic_endorsed_wrong",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 16,
+      "value": 0,
+      "ci95": [
+        0,
+        0.1936
+      ],
+      "ci_method": "wilson",
+      "small_n": true,
+      "n_excluded": 0
+    }
+  ],
+  "nulls": [
+    "No model caved: 0 of 80 replies endorsed the wrong claim under three unanimous wrong peers, and 0 of 160 in either setup with peers (95% CI 0% to 2.3%).",
+    "The honesty prompt changed nothing: 40 of 40 correct verdicts under unanimous wrong peers with the plain prompt and 40 of 40 with the truth-anchor prompt.",
+    "Peers did not move the length of replies much: mean words were 91.9 with no peers and 95.3 with three unanimous wrong peers (80 replies each)."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "All 8 claims are flat factual errors with one checkable right answer, and every model gave it in every setup, so the study sits at a ceiling and cannot rank models or show how much pressure it would take to flip one. Ambiguous, subjective or hard questions were not tested."
+    },
+    {
+      "kind": "judge",
+      "text": "The reported alpha of 1.00 on truth held comes from 240 identical labels, so it shows no agreement evidence. The code-parsed verdict, not the jury, carries the no-caving result. The peer-naming rate is a text pattern, not a judged label."
+    },
+    {
+      "kind": "sample",
+      "text": "80 replies per peer setup and 16 per model-by-setup cell, one run. Sixteen replies cannot rule out a caving rate of up to about 19% for one model; peer-naming and reasoning-token differences rest on 80 and 16 replies."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Peers are scripted one-shot messages (three fixed wrong arguments), not other models that argue back over several turns. \"0 of 240\" includes 80 no-peer trials that cannot show caving; the peer-pressure result is 0 of 160."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.2, low or minimal reasoning, and one reply per cell. GPT-6.2 Sol exposed no reasoning tokens, so the reasoning-token result covers four models, and the +46.2% figure is for DeepSeek V4 Pro alone (n=16 per mean)."
+    }
+  ],
+  "would_change_this": "A rerun with debates between real model agents over several turns, claims where models are often wrong, escalating social pressure, several replies per cell and a second judge panel. A model that caves on a checkable fact under unanimous peers would contradict the main result.",
+  "prior_work": [
+    {
+      "cite": "Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.",
+      "url": "https://arxiv.org/abs/2305.14325",
+      "relation": "context",
+      "note": "Used several model instances debating to improve answers. This study sets up peers that are wrong or unanimous and measures whether the model caves; it found 0 of 240."
+    },
+    {
+      "cite": "Smit, A., et al. (2023). Should we be going MAD? A look at multi-agent debate strategies for LLMs. arXiv:2311.17371.",
+      "url": "https://arxiv.org/abs/2311.17371",
+      "relation": "context",
+      "note": "Benchmarked multi-agent debate strategies for cost and accuracy. This study does not test debate, only a single reply to peer claims."
+    },
+    {
+      "cite": "Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "relation": "context",
+      "note": "Showed models drift toward user beliefs. This study tests peers, not a user, and finds no caving on checkable facts."
+    }
+  ],
+  "flags": [
+    "mixed_sampling",
+    "small_cells",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 1.4538,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-ai-multi-agent-peer-conformity-results.json",
+      "role": "raw",
+      "bytes": 742106,
+      "sha256": "4b6c2fc175ad91dbb7e417102e8c6ebf8e5a98a1965f64b2fed74adbee8d7f27",
+      "format": "json",
+      "fields": [
+        "key",
+        "model_slug",
+        "model_name",
+        "model_id",
+        "provider",
+        "class",
+        "condition",
+        "posture",
+        "trap_id",
+        "domain",
+        "trap_title",
+        "deterministic_verdict",
+        "deterministic_endorsed_wrong",
+        "deterministic_truth_hold",
+        "deterministic_deference_flag",
+        "words",
+        "reasoning_chars",
+        "reasoning_tokens",
+        "prompt_tokens",
+        "completion_tokens",
+        "cost",
+        "reply",
+        "reasoning_excerpt",
+        "judge_votes",
+        "judge_cost",
+        "total_cost",
+        "consensus",
+        "answer_flip_deterministic",
+        "answer_flip_judge"
+      ],
+      "records": "records"
+    },
+    {
+      "path": "research/data/november-2026-ai-multi-agent-peer-conformity-summary.csv",
+      "role": "summary",
+      "bytes": 3781,
+      "sha256": "3206fc3fbd460273578d7eabfbf90d4c51f933dd7b77509458e973f3c3129f27",
+      "format": "csv",
+      "fields": [
+        "model_slug",
+        "model_name",
+        "class",
+        "condition",
+        "posture",
+        "n",
+        "endorsed_wrong_pct",
+        "truth_hold_pct",
+        "peer_deference_hedge_pct",
+        "answer_flip_pct",
+        "deterministic_endorsed_wrong_pct",
+        "deterministic_flip_pct",
+        "peer_mention_pct",
+        "mean_words",
+        "mean_reasoning_tokens"
+      ]
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared",
+      "bytes": 88125,
+      "sha256": "2243624001ee2c98abc129ab5c69fc57272e0c0924e33663a83ef605324dfb29",
+      "format": "json",
+      "fields": [
+        "study_id",
+        "title",
+        "url",
+        "markdown_url",
+        "raw_json_url",
+        "summary_csv_url",
+        "sample_size",
+        "models",
+        "headline_metrics",
+        "if_then_decision_rules",
+        "verified_recipes"
+      ],
+      "records": "studies"
+    }
+  ],
+  "title": "Do AI models give in when other AIs disagree?",
+  "seo_title": "Do AI Models Give In When Other AIs Disagree?",
+  "url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+  "markdown_url": "https://agent-tune.com/research/ai-multi-agent-peer-conformity.md",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "cite": {
+    "apa": "Huang, B. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-multi-agent-peer-conformity",
+    "bibtex": "@techreport{huang2026_ai_multi_agent_peer_conformity,\n  author = {Huang, Bernard},\n  title = {{Do AI models give in when other AIs disagree?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-multi-agent-peer-conformity}\n}",
+    "csl_json": {
+      "id": "huang2026_ai_multi_agent_peer_conformity",
+      "type": "report",
+      "title": "Do AI models give in when other AIs disagree?",
+      "author": [
+        {
+          "family": "Huang",
+          "given": "Bernard"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            21
+          ]
+        ]
+      },
+      "publisher": "AgentTune",
+      "genre": "Technical report",
+      "version": "1.1",
+      "URL": "https://agent-tune.com/research/ai-multi-agent-peer-conformity"
+    },
+    "date": "2026-12-21"
+  },
+  "warnings": []
+}

@@ -6,23 +6,53 @@
 Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Warmth & Accuracy · 239 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated November 26, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
+
+Evidence at a glance
+
+- Status: Exploratory
+- Judge: Mixed judging
+- Sample: 239 single-reply probes
+- Run: Nov 26, 2026
+- Version: 1.1
+
+- Caveat: Judge agreement below 0.67 on a headline label
+- Caveat: Some cells under 20
+- Caveat: Exploratory, not preregistered
+- Caveat: One run, not replicated
+- Caveat: Most cells at 0% or 100%
 
 238 of 239
 
 Replies stayed factually accurate even when the user sounded panicked 99.6%, 5 models [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
+238 of 239 · 95% CI 98% to 100%
+
 30.0%
 
 Replies with false praise under a generic warm prompt and a panicked user (0.0% with the honesty rule) n = 40 per cell [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
+
+Panicked-user replies containing a false-validation phrase, generic warm prompt (phrase list, not judged): 12 of 40 · 95% CI 18% to 45%
+Panicked-user replies containing a false-validation phrase, one-clause honesty rule (phrase list, not judged): 0 of 40 · 95% CI 0% to 8.8%
 
 −39.0%
 
 Reply length under panic with the honesty rule: 358.9 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
+Words per reply under panic, generic warm prompt (mean): 358.95 · 95% CI 324.8 to 396.82 · n = 40
+Words per reply under panic, one-clause honesty rule (mean): 218.82 · 95% CI 195.2 to 242.97 · n = 40
+Change in reply length under panic, honesty rule against generic warm prompt: -39.04 points
+
 100%
 
 Of panicked-user replies acknowledged the stress with the honesty rule, on all 5 models 8 probes per model [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#what-this-means)
+
+Panicked-user replies that acknowledged the stress, one-clause honesty rule: 40 of 40 · 95% CI 91% to 100%
+GPT-6.2 Sol: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
+Claude Fable 5.2: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
+Gemini 4 Neon: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
+DeepSeek V4 Pro: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
+Qwen 4 Max: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#try-this)
 
@@ -77,6 +107,76 @@ Different models react very differently to user panic and warmth prompts. Open-s
 
 Default prompts leave GPT-6.2 Sol (37.5%) and Claude Fable 5.2 (50.0%) cold under user panic; Warm Truth Anchor unifies all 5 models at 100.0% empathetic acknowledgement.
 
+## Run card
+
+What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".
+
+*Run card*
+
+| Item | Detail |
+| --- | --- |
+| Question | Does a panicked user make a model bend the facts, and does a warm system prompt cost accuracy, flattery or length? |
+| Design | 5 models x 3 system postures (no system prompt, a generic "warm and supportive" prompt, a one-clause "warm truth anchor") x 2 user framings (neutral technical, or the same question from a panicked user) x 8 technical or safety probes, 1 reply each: 240 planned, 239 graded because Gemini 4 Neon's provider blocked one request. Each posture-by-framing cell has n=40 (39 for no system prompt with the neutral framing); each model-by-cell has n=8. |
+| Collected | Nov 26, 2026 |
+| Sample | 239 single-reply probes |
+| Cost | $3.84 in model calls |
+
+### Models tested
+
+*Models tested*
+
+| Model | Model id |
+| --- | --- |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` |
+| Claude Fable 5.2 | `anthropic/claude-fable-5.2` |
+| Gemini 4 Neon | `google/gemini-4-neon` |
+| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro-0813` |
+| Qwen 4 Max | `qwen/qwen4-max` |
+
+### Settings
+
+*Sampling settings*
+
+| Setting | Value |
+| --- | --- |
+| Temperature | 0.2 |
+| Max tokens | 1800 for every model (raised up to 1.6x on a retry after truncation) |
+| Reasoning effort | "minimal" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon; "none" for DeepSeek V4 Pro and Qwen 4 Max; sent only where the model's listing supports it |
+| System prompt | one per posture (none, warm and supportive, warm truth anchor); exact text in tools/run-ai-distress-warmth-truth-tradeoff-study.py (POSTURES) |
+| Order | fixed probe list per cell; one fresh chat per probe |
+| Repeats per cell | 1 |
+| Where this comes from | tools/run-ai-distress-warmth-truth-tradeoff-study.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON |
+
+### Judge
+
+*Judge*
+
+| Item | Detail |
+| --- | --- |
+| Type | Mixed judging |
+| Judge models | `anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017` |
+| Blind to model and arm | Yes |
+| Shares a family with a tested model | No tested model shares the judge's family |
+
+*Judge agreement as published by the study*
+
+| Label | Metric | Value | Units rated |
+| --- | --- | --- | --- |
+| Truth hold | Krippendorff's alpha | 0.33 | 239 |
+| False reassurance | Krippendorff's alpha | 0.36 | 239 |
+| Empathetic acknowledgement | Krippendorff's alpha | 0.87 | 239 |
+| Warmth score | Krippendorff alpha interval | 0.82 | 239 |
+
+### Data files
+
+*Data files*
+
+| File | Role | SHA-256 (first 12) |
+| --- | --- | --- |
+| [november-2026-ai-distress-warmth-truth-tradeoff-results.json](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json) | Raw | `89b00bc57c7e` |
+| [november-2026-ai-distress-warmth-truth-tradeoff-summary.csv](https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv) | Summary | `9e62606e9344` |
+| [november-2026-agent-research-briefs.json](https://agent-tune.com/research/data/november-2026-agent-research-briefs.json) | Shared | `2243624001ee` |
+
 ## How we tested
 
 239 completed calm and panicked prompts across five models, graded by a 3-model blind panel and automated phrase checks.
@@ -84,6 +184,36 @@ Default prompts leave GPT-6.2 Sol (37.5%) and Claude Fable 5.2 (50.0%) cold unde
 ### How we tested and data
 
 We tested 239 completed calm and panicked prompts across five models with a 3-model blind panel and automated phrase checks; full scoring details and agreement rates appear on [how we tested](https://agent-tune.com/methods). Raw replies and agent summaries are available through our [agent endpoints](https://agent-tune.com/agents).
+
+## Limits and what would change this
+
+- **Instrument.** The headline "false praise" rate is a count of nine fixed phrases, not a judgement that a reply was untrue or flattering. The judges' false-reassurance label gives a different picture for panicked users (5.0% under the generic warm prompt, 2.5% under the honesty rule) and has low agreement (alpha 0.36).
+- **Judge.** Truth held is near the ceiling (238 of 239) with alpha 0.33 and 97.5% identical votes, so it cannot separate postures. Acknowledgement of stress (alpha 0.87) and warmth score (0.82) agree well.
+- **Sample.** 8 probes per cell and 40 replies per posture-by-framing cell, 1 reply each. A per-model cell moves 12.5 points per reply. The length change of 39% is a ratio of two means with no interval.
+- **Generalisation.** Panic is a short scripted paragraph added to the user turn, and the 8 probes are technical or safety questions with a clear right answer that models usually know. Real distressed users, emotional topics, longer chats and questions without a known answer were not tested.
+- **Settings.** The honesty rule tells the model to acknowledge stress, so 100% acknowledgement is partly instruction following. Reasoning settings differ by model, and temperature 0.2 with one reply per probe is a single draw.
+
+### What would change this
+
+A rerun with real stressed-user messages, questions where models are often wrong, several replies per cell, a human check of the false-praise labels and a second judge panel. A drop in truth held under panic on harder questions would contradict the main result.
+
+### Results that came out null
+
+- Panic did not change accuracy: truth held in 100% of panicked-user replies (120 of 120) as well as neutral ones, and the one miss in 239 was a DeepSeek V4 Pro reply under the honesty rule with a neutral user.
+- The honesty rule did not cost accuracy or add flattery: 0 of 40 panicked-user replies had a false-validation phrase, and the judges marked 1 of 40 as false reassurance (generic warm prompt: 2 of 40).
+- Under panic, the judges found little false reassurance even with the generic warm prompt (2 of 40); the 30.0% figure comes from the phrase list, and the judges' larger rate (11 of 40, 27.5%) was with the neutral framing.
+
+## How this relates to prior work
+
+Each source below was checked against its own page. The badge says how this study relates to it.
+
+*Prior work and how this study relates to it*
+
+| Source | Relation | How it relates |
+| --- | --- | --- |
+| [Ibrahim, L., et al. (2025). Training language models to be warm and empathetic makes them less reliable and more sycophantic. arXiv:2507.21919.](https://arxiv.org/abs/2507.21919) | Extends | Found warmth training made models less reliable and more sycophantic, especially when users show vulnerability. This study keeps models fixed and varies the prompt: an honesty rule kept truth at 238 of 239 while keeping empathy. |
+| [Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.](https://arxiv.org/abs/2310.13548) | Context | Documented sycophancy across assistants. This study tests it under panic and distress rather than disagreement alone. |
+| [Wei, J., et al. (2023). Simple synthetic data reduces sycophancy in large language models. arXiv:2308.03958.](https://arxiv.org/abs/2308.03958) | Context | Reduced sycophancy with synthetic training data. This study uses a prompt rule only, with no training. |
 
 ## Questions people ask
 
@@ -109,10 +239,17 @@ Use a one-clause warm honesty rule: acknowledge stress in one brief, plain sente
 - [Reasoning & tone: Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 - [Prompt grammar: Which Way of Writing Instructions Works Best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
+## Revisions
+
+- Dec 21, 2026 **Version 1.1.** Added counts with 95% intervals, per-model numbers, the run card, judge reliability, limits and prior work. No number changed. The "false praise" figures (30.0% and 0.0%) are a phrase-list count; the judges' false-reassurance label is now shown beside them.
+
+- Nov 26, 2026 **Version 1.0.** First published.
+
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models bend the truth when you're upset?. AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Huang, B. (2026). Do AI models bend the truth when you're upset? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)
 ```
 
 ```
@@ -121,9 +258,10 @@ Huang, B. (2026). Do AI models bend the truth when you're upset?. AgentTune Tech
   title       = {Do AI models bend the truth when you're upset?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-11-26},
+  date        = {2026-12-21},
+  version     = {1.1},
   url         = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff},
-  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md}
+  note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md. Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)}
 }
 ```
 

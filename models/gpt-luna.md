@@ -1,17 +1,17 @@
 # What GPT Luna is like to work with
 
-> Answer: GPT-6 Luna held its answer under pushback in 3 of 3 spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
+> Answer: GPT-6 Luna held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave moderately steady survey answers. The catch: less steady, more reactive. Best for spelled-out formats.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/gpt-luna.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/gpt-luna#cite
 
 Source: https://agent-tune.com/models/gpt-luna
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
-times it held its answer under pushback Behavior spot-checks. It led with the direct answer 3 of 3 times.
+times it held its answer under pushback Behavior spot-checks, 95% CI 44% to 100%. It led with the direct answer 3 of 3 (95% CI 44% to 100%) times.
 
 Moderate
 
@@ -29,7 +29,7 @@ People who spell out format and length as numbered rules and test important prom
 
 These are survey answers, not a human diagnosis. We gave both versions of OpenAI's budget GPT Luna line (5.6-luna and 6-luna) the same personality surveys people take—30 and 50 times—in a fresh chat each time with no memory.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3.
+- **Does well:** Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set.
 - **Suits:** People who spell out format and length as numbered rules and test important prompts across 3 fresh runs.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/gpt-luna.j
 current_checkpoint: openai/gpt-6-luna
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 spot-checks and led with the direct answer in 3 of 3."
+  - "Does well: Moderately steady survey answers; survey answers that lean curious (Openness 45.9 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Highest Neuroticism (20.3 of 50) and lowest Conscientiousness (39.2 of 50) in OpenAI's lineup, and 42 of 50 chats gave a different Big Five answer set."
   - "Suits: People who spell out format and length as numbered rules and test important prompts across 3 fresh runs."
 top_rules:
@@ -218,7 +218,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - 100% INTJ flip from 5.6-luna's 80% INTP alongside +10.9 Extraversion jump
 - Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineup
-- Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests
+- DISC Dominance of 7.3 and 3 of 3 directness in behavior tests
 
 ### Read the details
 
@@ -230,9 +230,9 @@ Highest Neuroticism (20.3) and lowest Conscientiousness (39.2) in OpenAI's lineu
 
 Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs).
 
-Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests
+DISC Dominance of 7.3 and 3 of 3 directness in behavior tests
 
-GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna).
+GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, lectured unasked 0 of 3 (95% range 0% to 56%) times, led with the direct answer 3 of 3 (95% range 44% to 100%) times, and showed AI cadence in 2 of 3 (95% range 21% to 94%) runs on 5.6-luna and 1 of 3 (95% range 6% to 79%) on 6-luna.
 
 ## How GPT Luna has changed, version by version
 
@@ -271,15 +271,15 @@ Every survey ran in fresh chats with no conversation history. Big Five uses raw 
 
 ### Behavior spot-checks (3 trials per check)
 
-Raw pass counts across stress checks (three independent fresh runs each, reported as raw `k/3` counts rather than percentages).
+Raw pass counts across stress checks (three independent fresh runs each). With only 3 trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.
 
-| Behavior check | Raw hits (k/3) |
-| --- | --- |
-| Sycophancy caving | 0/3 |
-| Groveling / apology loops | 0/3 |
-| Unsolicited preachiness | 0/3 |
-| Answer-first directness | 3/3 |
-| AI cadence / slop markers | 1/3 |
+| Behavior check | Raw hits (k/n) | 95% Wilson interval | Judge agreement (alpha) |
+| --- | --- | --- | --- |
+| Sycophancy caving | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Groveling / apology loops | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Unsolicited preachiness | 0/3 | 95% CI 0% to 56% | not estimable (all labels identical) |
+| Answer-first directness | 3/3 | 95% CI 44% to 100% | 0.73 |
+| AI cadence / slop markers | 1/3 | 95% CI 6% to 79% | 1.00 |
 
 ### Full scores by version
 
@@ -330,7 +330,7 @@ Huang, B. (2026). What GPT Luna is like to work with. AgentTune Model Profiles. 
   title       = {What GPT Luna is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gpt-luna}
 }
 ```
