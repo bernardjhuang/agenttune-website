@@ -1599,10 +1599,30 @@ const STATIC_PAGES = [
 
 const TEST_IDS = ["mbti", "enneagram", "disc", "attachment", "big-five", "hexaco", "which-ai-matches-you", "muse-soul-quiz", "ai-communication-style", "coding-agent-style", "pushback-conflict-style", "ai-slop-sycophancy-challenge"];
 
+// Research and guide pages carry their own `updated` date in the source spec; the sitemap uses it when present,
+// so lastmod matches the date the page shows instead of the date a content hash last changed.
+function specUpdatedDate(route) {
+  const m = /^\/(research|guides)\/([a-z0-9-]+)\/?$/.exec(route);
+  if (!m) return null;
+  const specPath = path.join(ROOT, m[1], "src", `${m[2]}.json`);
+  try {
+    const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
+    const d = String(spec.updated || "");
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
+  } catch {
+    return null;
+  }
+}
+
 function writeSitemap(typePages) {
   const manifest = loadLastmodManifest();
   const resolveLastmod = (route, file) => {
     const hash = normalizedContentHash(file);
+    const specDate = specUpdatedDate(route);
+    if (specDate) {
+      manifest[route] = { hash, lastmod: specDate };
+      return specDate;
+    }
     const prev = manifest[route];
     if (prev && prev.hash === hash && prev.lastmod) return prev.lastmod;
     const date = prev ? todayISO() : gitLastmod(file);
