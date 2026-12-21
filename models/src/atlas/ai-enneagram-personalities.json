@@ -85,5 +85,6 @@
       "label": "DeepSeek Pro test results & tuning tips",
       "href": "/models/deepseek-pro"
     }
-  ]
+  ],
+  "rights_note_html": "<p><strong>Substituted and legacy-labelled items.</strong> The Enneagram test is built from OEPS items. Items 15 and 32 substituted upstream items 22 and 35, and presentation order was changed. Original item wording is not published: public tables use stable legacy item labels, and some September 2026 prompts are withheld. Response vectors and numeric scoring keys are unchanged. Questionnaire wording, anchors, model prompts and historical tie-break labels limit comparisons across models. See the <a href=\"/research/data/rights-migration.json\">rights migration record</a> (dated 2026-09-26).</p>"
 }

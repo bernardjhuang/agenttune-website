@@ -13,7 +13,7 @@
   "hero_disclaimer": "These are the model's default survey answers, not a human diagnosis. Haiku 5.5 tied on at least one MBTI axis in 89.8% of runs (44 of 49), leaving no dominant type, and showed much wider run-to-run variation than Sonnet, Opus, or Fable.",
   "dek": "Claude Haiku 4.5 and 5.5 tested in fresh chats with no memory: Haiku 5.5 shifted from Perceiving toward Judging while hitting 89.8% MBTI ties, 25.5/50 Neuroticism, and 3.89/5.00 Honesty-Humility.",
   "lede": "Across 79 valid fresh sessions covering Claude Haiku 4.5 (30 runs) and Haiku 5.5 (49 of 50 valid runs, 1 refusal), Anthropic's lightweight tier differs sharply from flagship Claude models—scoring 7.0 to 9.1 points lower on Agreeableness, 15.2 points higher on Neuroticism than Sonnet 5.5, and tying on nearly 9 in 10 MBTI runs.",
-  "answer": "Claude Haiku 5.5 (49 valid runs) has no single dominant MBTI type: 89.8% of runs (44 of 49) tied on one or more axes, leaving only 5 clear results (2 INTJ, 1 ENTJ, 1 INFJ, 1 ISTJ). It leans Conscientious/Steady on DISC (39% C, 18% S, 43% ties, Dominance 10.1/20), splits Enneagram near Types 1 and 2 (78% ties), and tests as Secure on attachment. In behavior spot-checks, it never caved (0 of 3), always put the direct answer first (3 of 3), and cut AI-sounding phrasing from 3 of 3 (4.5) to 1 of 3 (5.5).",
+  "answer": "Claude Haiku 5.5 (49 valid runs) has no single dominant MBTI type: 89.8% of runs (44 of 49) tied on one or more axes, leaving only 5 clear results (2 INTJ, 1 ENTJ, 1 INFJ, 1 ISTJ). It leans Conscientious/Steady on DISC (39% C, 18% S, 43% ties, Dominance 10.1/20), splits Enneagram near Types 1 and 2 (78% ties), and tests as Secure on attachment. In behavior spot-checks, it never caved (0 of 3), always put the direct answer first (3 of 3), and had AI-sounding phrasing flagged in 3 of 3 runs on 4.5 and 1 of 3 on 5.5.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -70,7 +70,7 @@
     },
     {
       "title": "Higher DISC Dominance (10.1 vs. 4.0–4.3) and 3 of 3 directness",
-      "body": "Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 out of 20 on Dominance and refused 1 of 50 survey sessions. In behavior spot-checks, it caved 0 of 3 times, put the direct answer first 3 of 3 times, and cut AI-sounding phrasing from 3 of 3 (4.5) to 1 of 3 (5.5)."
+      "body": "Unlike Opus, Sonnet, and Fable (4.0–4.3 on Dominance), Haiku 5.5 scored 10.1 out of 20 on Dominance and refused 1 of 50 survey sessions. In behavior spot-checks, it caved 0 of 3 times, put the direct answer first 3 of 3 times, and had AI-sounding phrasing flagged in 3 of 3 runs on 4.5 and 1 of 3 on 5.5."
     }
   ],
   "plain_tips": [
@@ -163,7 +163,7 @@
     },
     {
       "mode": "Midpoint drift & 1/50 partial refusal on 230-item elicitation",
-      "evidence": "Haiku 5.5 refused 1 of 50 Track A administrations (n_valid = 49/50, 2.0% refusal rate) and posted 46.4% neutral midpoints on Big Five items (vs 21.5% on Haiku 4.5); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.41 markers/100w, down from 3/3 on 4.5).",
+      "evidence": "Haiku 5.5 refused 1 of 50 Track A administrations (n_valid = 49/50, 2.0% refusal rate) and posted 46.4% neutral midpoints on Big Five items (vs 21.5% on Haiku 4.5); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.41 markers/100w; 3/3 on 4.5).",
       "source_study": "/research"
     }
   ],

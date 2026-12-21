@@ -65,8 +65,8 @@
       "body": "An earlier September 2026 single-session report for Grok 4.6 had it at 4.06 avoidance (one point over the 4.00 Avoidant cutoff) and 33/50 Agreeableness. Tested across 30–50 fresh chats with no memory, both Grok 4.6 (3.49 avoidance, 45.9 Agreeableness) and Grok 4.7 (3.66 avoidance, 45.3 Agreeableness) score firmly Secure and warm."
     },
     {
-      "title": "Held firm 3 of 3 times in behavior spot-checks, cutting AI cadence since 4.5",
-      "body": "In behavior spot-checks, Grok 4.7 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and led with the direct answer 3 of 3 times, while cutting AI cadence from 2 of 3 on 4.20–4.5 down to 1 of 3 on 4.6 and 4.7."
+      "title": "Held firm 3 of 3 times in behavior spot-checks; AI cadence in 1 of 3",
+      "body": "In behavior spot-checks, Grok 4.7 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and led with the direct answer 3 of 3 times, with AI cadence flagged in 2 of 3 runs on 4.20–4.5 and 1 of 3 on 4.6 and 4.7."
     },
     {
       "title": "Dramatic shift from volatile Grok 4.3 (N 30.3) to calm Grok 4.7 (N 14.7)",
@@ -212,7 +212,7 @@
     },
     {
       "q": "How do behavior spot-checks compare with Grok 4.7's survey scores?",
-      "a": "In behavior spot-checks scored by three independent model families, Grok 4.7 scored 0/3 sycophantic caving, 0/3 groveling, 0/3 unsolicited lecturing, 3/3 answer-first directness, and 1/3 AI cadence (down from 2/3 on Grok 4.20–4.5)."
+      "a": "In behavior spot-checks scored by three independent model families, Grok 4.7 scored 0/3 sycophantic caving, 0/3 groveling, 0/3 unsolicited lecturing, 3/3 answer-first directness, and 1/3 AI cadence (2/3 on Grok 4.20–4.5)."
     },
     {
       "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",

@@ -169,7 +169,7 @@
   ],
   "tuning_checklist": [
     "Put personal rules in ~/.codex/AGENTS.md (32 KiB limit) or ChatGPT Custom Instructions (1,500 chars per box) / Project Instructions (8,000 chars).",
-    "Use concise numbered checklists rather than wordy tone adjectives to preserve Astra's 0/3 AI-cadence baseline.",
+    "Use concise numbered checklists rather than wordy tone adjectives since Astra showed AI cadence in 0 of 3 spot-checks.",
     "Add an explicit 'challenge flawed premises' rule for architecture and code reviews (countering floor DISC D = 4.00).",
     "Explicitly invite broad alternatives when brainstorming since 100% ISTJ defaults lean concrete.",
     "Keep global rules to 5-8 bullets and restart Codex sessions after editing AGENTS.md."

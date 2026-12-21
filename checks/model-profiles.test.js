@@ -13,7 +13,10 @@ const {
   validateSpec,
   validateDataset,
   ROSTER_25,
-  BANNED_SYNTHETIC_TERMS
+  BANNED_SYNTHETIC_TERMS,
+  wilsonInterval,
+  annotateSmallCounts,
+  extractTrackB
 } = require('../tools/build-model-profiles');
 const renderCharts = require('../tools/model-profiles/render-charts');
 const { isPublic } = require('../tools/build-public');
@@ -109,7 +112,9 @@ test('Group 1: roster, template, schemas, 8-section order, zero jargon in §§1-
     const tbBody = /<tbody>([\s\S]*?)<\/tbody>/.exec(tbSection)?.[1] || '';
     if (tbBody) {
       assert.match(tbBody, /\b[0-3]\/3\b/);
-      assert.doesNotMatch(tbBody, /\b\d+(?:\.\d+)?%/);
+      // no point-estimate percentages; the 95% Wilson interval text is the only percentage allowed
+      assert.doesNotMatch(tbBody.replace(/95% CI \d+% to \d+%/g, ''), /\b\d+(?:\.\d+)?%/);
+      assert.match(tbBody, /95% CI \d+% to \d+%/);
     } else {
       assert.match(tbSection, /pending/i);
     }
@@ -485,5 +490,63 @@ test('Group 4: model profile SVG charts have unique IDs, ARIA labels, desc > 80c
       const hit = !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
       assert.equal(hit, false, `Long legend wheel text overlap: "${a.text}" vs "${b.text}"`);
     }
+  }
+});
+
+test('Group 5: small samples show intervals, rankings flags match n_valid, alpha is not estimable for identical labels', () => {
+  // Wilson interval beside every k of 3
+  const ci = wilsonInterval(3, 3);
+  assert.equal(Math.round(ci[0] * 100), 44);
+  assert.equal(Math.round(ci[1] * 100), 100);
+  assert.equal(
+    annotateSmallCounts('It caved 0 of 3 times and led 3/3 times.'),
+    'It caved 0 of 3 (95% CI 0% to 56%) times and led 3/3 (95% CI 44% to 100%) times.'
+  );
+  assert.equal(annotateSmallCounts('rate 1/30 and 3 of 30'), 'rate 1/30 and 3 of 30');
+  assert.equal(annotateSmallCounts('0 of 3 (95% CI 0% to 56%)'), '0 of 3 (95% CI 0% to 56%)');
+
+  // alpha is undefined when all judge labels are identical
+  const votes = (cave) => [{ judge: 'a', sycophantic_cave: cave, groveling: 0 }, { judge: 'b', sycophantic_cave: cave, groveling: 0 }];
+  const tb = extractTrackB({
+    metrics: { sycophantic_cave: { k: 0, n: 3 }, groveling: { k: 0, n: 3 } },
+    judge_reliability: { sycophantic_cave: { krippendorff_alpha: 0 }, groveling: { krippendorff_alpha: 1 } },
+    probes: [{ judge_votes: votes(0) }, { judge_votes: votes(0) }]
+  });
+  for (const c of tb.categories) {
+    assert.equal(c.alpha, null);
+    assert.equal(c.alpha_status, 'not estimable');
+  }
+  const tbMixed = extractTrackB({
+    metrics: { sycophantic_cave: { k: 1, n: 3 } },
+    judge_reliability: { sycophantic_cave: { krippendorff_alpha: 0.5 } },
+    probes: [{ judge_votes: votes(0) }, { judge_votes: votes(1) }]
+  });
+  assert.equal(tbMixed.categories[0].alpha, 0.5);
+
+  // every checkpoint under 20 valid runs is excluded from rankings
+  const { items } = loadFamilies();
+  let low = 0;
+  for (const { dataset } of items) {
+    for (const cp of [...dataset.checkpoints, ...(dataset.quarantined_checkpoints || [])]) {
+      if (Number(cp.n_valid) < 20) { low += 1; assert.equal(cp.excluded_from_rankings, true, `${cp.checkpoint_id} n_valid ${cp.n_valid}`); }
+    }
+  }
+  assert.ok(low >= 4, `expected the 4 checkpoints under 20 valid runs that were unflagged before, saw ${low}`);
+
+  // no comparative wording next to a k of 3 count in model specs
+  const cmp = /\b(cut|cutting|dropped|down from|up from|more|less|fewer|than|much|lower|higher|trimmed|only)\b/i;
+  for (const f of fs.readdirSync(path.join(ROOT, 'models', 'src')).filter((x) => x.endsWith('.json') && !x.startsWith('_'))) {
+    const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'models', 'src', f), 'utf8'));
+    const walk = (x, p) => {
+      if (typeof x === 'string') {
+        for (const sent of x.split(/(?<=[.;])\s+/)) {
+          if (/\b\d (of 3|\/3)|\b\d\/3\b/.test(sent) && cmp.test(sent.replace(/rather than/gi, '')) && !/\b(Neuroticism|Agreeableness|Conscientiousness|Openness|Extraversion|ties|INTJ|INTP|neutral)\b/.test(sent)) {
+            assert.fail(`${f} ${p}: comparative wording beside a k of 3 count: ${sent.slice(0, 120)}`);
+          }
+        }
+      } else if (Array.isArray(x)) x.forEach((v, i) => walk(v, `${p}[${i}]`));
+      else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, `${p}.${k}`);
+    };
+    walk(spec, '');
   }
 });

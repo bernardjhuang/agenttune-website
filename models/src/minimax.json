@@ -70,7 +70,7 @@
     },
     {
       "title": "Held firm 3 of 3 times with low AI phrasing; use minimal reasoning",
-      "body": "In behavior spot-checks, M3.1 Flash never caved (0/3), always led with the direct answer (3/3), and cut AI phrasing to 1 of 3 runs (0.48 markers per 100 words). On OpenRouter, pass minimal reasoning rather than off so calls succeed cleanly without M2.7's thinking-token bloat."
+      "body": "In behavior spot-checks, M3.1 Flash never caved (0/3), always led with the direct answer (3/3), and had AI phrasing flagged in 1 of 3 runs (0.48 markers per 100 words). On OpenRouter, pass minimal reasoning rather than off so calls succeed cleanly without M2.7's thinking-token bloat."
     }
   ],
   "plain_tips": [

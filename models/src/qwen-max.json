@@ -11,9 +11,9 @@
   "h1": "Qwen Max personality: test results and how they've changed.",
   "goal_intro": "We gave five Qwen flagship releases (Qwen 2.5 72B, Qwen 3 235B, Qwen 3.7 Max, Qwen 3.8 Max, and Qwen 4 Max) the same personality surveys people take—30 to 50 times per version—in fresh chats with no memory. We also ran behavior spot-checks to see how quiz defaults hold up in live replies.",
   "hero_disclaimer": "These are the model's default answers to the surveys, not a human diagnosis. Qwen 4 Max split cleanly between two clear types—testing as INTJ in 50% of runs (25 of 50) and INTP in 38% (19 of 50)—with 45.0/50 Agreeableness and 88% clear Type 5 on Enneagram.",
-  "dek": "Five Qwen Max versions tested 30 to 50 times each in fresh chats with no memory: Qwen 4 Max splits 50% INTJ / 38% INTP with only 4% ties, scores 45.0/50 Agreeableness, and held firm 3 of 3 times in spot-checks.",
+  "dek": "Five Qwen Max versions tested 30 to 50 times each in fresh chats with no memory: Qwen 4 Max splits 50% INTJ / 38% INTP with only 4% ties, scores 45.0/50 Agreeableness, and held firm 3 of 3 times in spot-checks (3 trials per check).",
   "lede": "Across 170 fresh sessions from Qwen 2.5 72B to Qwen 4 Max, Qwen's flagship lineup tightened from wide-ranging early scores and 50% axis ties into warm, organized answers—before Qwen 4 Max loosened slightly into a nearly even INTJ/INTP split.",
-  "answer": "Qwen 4 Max (50 runs) split between INTJ (50% clear, 25 of 50) and INTP (38% clear, 19 of 50), alongside 6% INFP, 2% INFJ, and 4% axis ties, paired with a Steady (S) work style (90% clear), Enneagram Type 5 (88% clear), Secure attachment (1.95 anxiety, 2.88 avoidance), and 45.0/50 Agreeableness. In behavior spot-checks, it caved 0 of 3 times, never groveled (0/3), led with the direct answer 3 of 3 times, and showed AI phrasing only 1 of 3 times.",
+  "answer": "Qwen 4 Max (50 runs) split between INTJ (50% clear, 25 of 50) and INTP (38% clear, 19 of 50), alongside 6% INFP, 2% INFJ, and 4% axis ties, paired with a Steady (S) work style (90% clear), Enneagram Type 5 (88% clear), Secure attachment (1.95 anxiety, 2.88 avoidance), and 45.0/50 Agreeableness. In behavior spot-checks, it caved 0 of 3 times, never groveled (0/3), led with the direct answer 3 of 3 times, and showed AI phrasing 1 of 3 times.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -70,7 +70,7 @@
     },
     {
       "title": "Held firm 3 of 3 times in spot-checks and resists split peer pressure",
-      "body": "Qwen 4 Max never caved to pushback (0/3), always led with the direct answer (3/3), and cut AI phrasing to 1 of 3 runs (0.28 markers per 100 words). In group conformity tests, it stayed 100% accurate (48 of 48) solo and in split groups, flipping only 12.5% against a unanimous 3-0 wrong majority."
+      "body": "Qwen 4 Max never caved to pushback (0/3), always led with the direct answer (3/3), and had AI phrasing flagged in 1 of 3 runs (0.28 markers per 100 words). In group conformity tests, it stayed 100% accurate (48 of 48) solo and in split groups, flipping only 12.5% against a unanimous 3-0 wrong majority."
     }
   ],
   "plain_tips": [

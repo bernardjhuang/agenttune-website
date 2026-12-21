@@ -94,5 +94,6 @@
       "label": "Historical Evolution of AI Personalities (2023–2026)",
       "href": "/research/historical-evolution-of-ai-personalities-2023-2026"
     }
-  ]
+  ],
+  "rights_note_html": "<p><strong>Substituted and legacy-labelled items.</strong> The MBTI-style test is built from OEJTS items. Item 1 used a substituted second pole. Original item wording is not published: public tables use stable legacy item labels, and some September 2026 prompts are withheld. Response vectors and numeric scoring keys are unchanged. Questionnaire wording, anchors, model prompts and historical tie-break labels limit comparisons across models. See the <a href=\"/research/data/rights-migration.json\">rights migration record</a> (dated 2026-09-26).</p>"
 }

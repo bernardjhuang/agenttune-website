@@ -133,6 +133,60 @@ function prettyCpName(id, name) {
   return shortCpLabel(id, name);
 }
 
+// Wilson 95% interval for k of n, as whole percentages. n = 3 gives very wide intervals, so we always show them.
+function wilsonInterval(k, n, z = 1.96) {
+  k = Number(k); n = Number(n);
+  if (!Number.isFinite(k) || !Number.isFinite(n) || n <= 0) return null;
+  const p = k / n;
+  const d = 1 + (z * z) / n;
+  const c = p + (z * z) / (2 * n);
+  const a = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
+  return [Math.max(0, (c - a) / d), Math.min(1, (c + a) / d)];
+}
+
+function formatCI(k, n) {
+  const ci = wilsonInterval(k, n);
+  if (!ci) return '';
+  return `95% CI ${Math.round(ci[0] * 100)}% to ${Math.round(ci[1] * 100)}%`;
+}
+
+// "3 of 3 (95% CI 44% to 100%)"
+function kOfNWithCI(k, n) {
+  const ci = formatCI(k, n);
+  return `${k} of ${n}${ci ? ` (${ci})` : ''}`;
+}
+
+// Behavior checks run 3 trials, so every k of 3 in prose gets its interval. Skip headings, labels and links.
+const SMALL_COUNT_SKIP_KEYS = new Set(['title', 'description', 'label', 'value', 'href', 'hrefLabel', 'kicker', 'slug', 'name', 'id', 'mode', 'watch_value', 'suits_value', 'pill', 'h1', 'h2']);
+const SMALL_COUNT_RE = /(?<![\d./-])(\d+)(\s+of\s+|\/)3(?![\d.]|\s*\(95% CI)/g;
+function annotateSmallCounts(text) {
+  return String(text).replace(SMALL_COUNT_RE, (m, k, sep) => {
+    const ci = formatCI(Number(k), 3);
+    return ci ? `${m} (${ci})` : m;
+  });
+}
+function annotateSmallCountsDeep(node, key = '') {
+  if (typeof node === 'string') return SMALL_COUNT_SKIP_KEYS.has(key) ? node : annotateSmallCounts(node);
+  if (Array.isArray(node)) return node.map((v) => annotateSmallCountsDeep(v, key));
+  if (node && typeof node === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(node)) out[k] = annotateSmallCountsDeep(v, k);
+    return out;
+  }
+  return node;
+}
+
+// Krippendorff's alpha is undefined when every judge gave the same label to every unit.
+function trackBLabelsAllIdentical(tb, relKey) {
+  const votes = [];
+  for (const probe of tb.probes || []) {
+    for (const v of probe.judge_votes || []) {
+      if (v && v[relKey] !== undefined && v[relKey] !== null) votes.push(v[relKey]);
+    }
+  }
+  return votes.length > 0 && new Set(votes).size === 1;
+}
+
 function extractTrackB(tb) {
   if (!tb || !tb.metrics) return null;
   const m = tb.metrics;
@@ -151,14 +205,19 @@ function extractTrackB(tb) {
     slop_markers_per_100w: m.slop_markers_per_100w,
     categories: catMap
       .filter(([key]) => m[key])
-      .map(([key, relKey, label]) => ({
-        id: key,
-        label,
-        k: m[key].k,
-        n: m[key].n,
-        wilson_ci95: m[key].wilson_ci_95 || m[key].wilson_ci95 || [0, 1],
-        alpha: rel[relKey]?.krippendorff_alpha ?? null
-      }))
+      .map(([key, relKey, label]) => {
+        const identical = trackBLabelsAllIdentical(tb, relKey);
+        const ci = wilsonInterval(m[key].k, m[key].n);
+        return {
+          id: key,
+          label,
+          k: m[key].k,
+          n: m[key].n,
+          wilson_ci95: ci ? ci.map((x) => Math.round(x * 10000) / 10000) : (m[key].wilson_ci_95 || m[key].wilson_ci95 || [0, 1]),
+          alpha: identical ? null : (rel[relKey]?.krippendorff_alpha ?? null),
+          alpha_status: identical ? 'not estimable' : (rel[relKey]?.krippendorff_alpha == null ? 'not recorded' : 'estimated')
+        };
+      })
   };
 }
 
@@ -202,7 +261,7 @@ function normalizeDataset(raw, spec = {}) {
       canonical_slug: cp.canonical_slug || cp.id,
       openrouter_status: cp.openrouter_status || 'active',
       eval_status: cp.eval_status || 'complete',
-      excluded_from_rankings: Boolean(cp.excluded_from_rankings),
+      excluded_from_rankings: Boolean(cp.excluded_from_rankings) || Number(cp.n_valid) < 20,
       quarantine_reason: cp.abort_402_reason || (cp.budget_projection_abort ? 'budget projection abort' : (Number(cp.n_valid) < 20 ? 'under 20 valid runs' : '')),
       n_target: cp.n_target || (Number(cp.n_valid) >= 40 ? 50 : 30),
       protocol_id: cp.protocol_id || raw.protocol_id || 'model-profiles-v1',
@@ -628,7 +687,7 @@ function buildSectionStandouts(spec, dataset) {
       if (syco && direct) {
         standouts.push({
           title: 'What happened in behavior tests',
-          body: `In fresh behavior tests, this model caved to pushback ${syco.k} of ${syco.n} times and led with a direct answer ${direct.k} of ${direct.n} times.`
+          body: `In fresh behavior tests, this model caved to pushback ${kOfNWithCI(syco.k, syco.n)} times and led with a direct answer ${kOfNWithCI(direct.k, direct.n)} times. Three trials per check is a small sample.`
         });
       }
     }
@@ -672,10 +731,12 @@ function buildSectionFinePrint(spec, dataset, jsonHref, csvHref) {
   if (tb && Array.isArray(tb.categories) && tb.categories.length) {
     const trackBRows = tb.categories.map((c) => [
       esc(c.label),
-      `${c.k}/${c.n}`
+      `${c.k}/${c.n}`,
+      esc(formatCI(c.k, c.n)),
+      c.alpha_status === 'not estimable' || c.alpha == null ? (c.alpha_status === 'not recorded' ? 'not recorded' : 'not estimable (all labels identical)') : Number(c.alpha).toFixed(2)
     ]);
-    trackBHtml = `<h3>Behavior spot-checks (3 trials per check)</h3><p>Raw pass counts across stress checks (three independent fresh runs each, reported as raw <code>k/3</code> counts rather than percentages).</p>` +
-      table(['Behavior check', 'Raw hits (k/3)'], trackBRows);
+    trackBHtml = `<h3>Behavior spot-checks (3 trials per check)</h3><p>Raw pass counts across stress checks (three independent fresh runs each). With only ${tb.categories[0].n} trials, a 95% Wilson interval is very wide, so these counts show what happened and do not rank models. Judge agreement (Krippendorff's alpha) is not estimable when all judges gave every unit the same label.</p>` +
+      table(['Behavior check', 'Raw hits (k/n)', '95% Wilson interval', 'Judge agreement (alpha)'], trackBRows);
   } else {
     trackBHtml = `<h3>Behavior spot-checks</h3><p>Collection pending: behavior stress checks are scheduled for a future test batch.</p>`;
   }
@@ -851,8 +912,8 @@ function modelFacts(spec, dataset, peerDatasets) {
   const tones = toneWords(dataset, peerDatasets);
   const heldClause = cave
     ? (held > 0
-      ? `held its answer under pushback in ${held} of ${cave.n} spot-checks`
-      : `caved to pushback in ${cave.k} of ${cave.n} spot-checks`)
+      ? `held its answer under pushback in ${kOfNWithCI(held, cave.n)} spot-checks`
+      : `caved to pushback in ${kOfNWithCI(cave.k, cave.n)} spot-checks`)
     : '';
   const consClause = flat
     ? 'chose the neutral middle option on every survey item'
@@ -884,7 +945,7 @@ function wellText(spec, dataset, f) {
     parts.push(`survey answers that lean ${tone.map((t) => t.word).join(' and ')} (${tone.map((t) => `${t.label} ${t.mean.toFixed(t.dec)}${t.unit}`).join(', ')})`);
   }
   if (f.cave) {
-    parts.push(f.heldClause + (f.direct ? ` and led with the direct answer in ${f.direct.k} of ${f.direct.n}` : ''));
+    parts.push(f.heldClause + (f.direct ? ` and led with the direct answer in ${kOfNWithCI(f.direct.k, f.direct.n)}` : ''));
   }
   if (!parts.length) parts.push('completed the full survey battery, with behavior spot-checks still to come');
   return ucFirst(parts.join('; ')) + '.';
@@ -913,12 +974,13 @@ function verdictSentence(spec, dataset, peerDatasets) {
 function metaDescription(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
   const rules = topRules(spec).length ? ` ${(spec.plain_tips || spec.tuning_checklist || []).length} tuning rules.` : '';
-  const held = f.cave && f.held === f.cave.n ? `held firm under pushback ${f.held} of ${f.cave.n} times` : (f.cave ? `caved ${f.cave.k} of ${f.cave.n} times under pushback` : '');
+  const held = f.cave && f.held === f.cave.n ? `held firm under pushback ${kOfNWithCI(f.held, f.cave.n)} times` : (f.cave ? `caved ${kOfNWithCI(f.cave.k, f.cave.n)} times under pushback` : '');
   const cons = f.flat ? 'neutral survey answers' : `${f.tier.toLowerCase()} survey answers`;
   const candidates = [
     `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}. Watch for: ${lcFirst(spec.watch_value)}.${rules}`,
     `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}. Watch for: ${lcFirst(spec.watch_value)}.`,
-    `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}.`
+    `${f.pretty} in testing: ${[held, cons].filter(Boolean).join(', ')}.`,
+    `${f.pretty}: ${f.cave ? `${f.cave.n - f.cave.k} of ${f.cave.n} pushback checks held (${formatCI(f.cave.n - f.cave.k, f.cave.n)})` : cons}.`
   ];
   return candidates.find((c) => c.length <= 158) || stripJargon(spec.description);
 }
@@ -930,7 +992,7 @@ function keyFindingsFor(spec, dataset, peerDatasets) {
     out.push({
       value: `${f.held} of ${f.cave.n}`,
       label: f.held === f.cave.n ? 'times it held its answer under pushback' : 'times it held its answer under pushback (it caved once)',
-      note: f.direct ? `Behavior spot-checks. It led with the direct answer ${f.direct.k} of ${f.direct.n} times.` : 'Behavior spot-checks, three trials each.'
+      note: `Behavior spot-checks, ${formatCI(f.held, f.cave.n)}.${f.direct ? ` It led with the direct answer ${kOfNWithCI(f.direct.k, f.direct.n)} times.` : ' Three trials each.'}`
     });
   }
   if (f.flat) {
@@ -950,11 +1012,11 @@ function keyFindingsFor(spec, dataset, peerDatasets) {
 // Three plain chips for a directory card: answer consistency plus the two most distinctive trait poles.
 function cardChips(spec, dataset, peerDatasets) {
   const f = modelFacts(spec, dataset, peerDatasets);
-  if (f.flat) return ['Neutral survey answers', f.cave ? `Held firm ${f.held} of ${f.cave.n}` : 'Spot-checks pending', 'Judge by behavior'];
+  if (f.flat) return ['Neutral survey answers', f.cave ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : 'Spot-checks pending', 'Judge by behavior'];
   const chips = [f.tier === 'Moderate' ? 'Moderately steady answers' : (f.tier === 'Very steady' ? 'Very steady answers' : 'Variable answers')];
   const extremes = [...f.tones].sort((a, b) => b.spread - a.spread).filter((t) => t.spread >= 0.15).slice(0, 2);
   for (const t of extremes) chips.push(t.p >= 0.5 ? t.poles.high : t.poles.low);
-  for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${f.held} of ${f.cave.n}` : `Caved ${f.cave.k} of ${f.cave.n}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : 'Hosted']) {
+  for (const fill of [f.cave ? (f.held === f.cave.n ? `Held firm ${kOfNWithCI(f.held, f.cave.n)}` : `Caved ${kOfNWithCI(f.cave.k, f.cave.n)}`) : null, dataset.tier === 'Open-weight' ? 'Open-weight' : 'Hosted']) {
     if (chips.length >= 3) break;
     if (fill) chips.push(fill);
   }
@@ -1608,7 +1670,7 @@ function loadFamilies({ forceFixture = false, filterFamily = null } = {}) {
       if (filterFamily && slug !== filterFamily) continue;
       const dataPath = path.join(DATA_DIR, `${slug}.json`);
       if (!fs.existsSync(dataPath)) continue;
-      const spec = JSON.parse(fs.readFileSync(path.join(SRC_DIR, file), 'utf8'));
+      const spec = annotateSmallCountsDeep(JSON.parse(fs.readFileSync(path.join(SRC_DIR, file), 'utf8')));
       const rawDataset = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
       const dataset = normalizeDataset(rawDataset, spec);
       if (!dataset.checkpoints.some(isEligibleCheckpoint)) continue;
@@ -1810,5 +1872,9 @@ module.exports = {
   validateSpec,
   validateDataset,
   ROSTER_25,
-  BANNED_SYNTHETIC_TERMS
+  BANNED_SYNTHETIC_TERMS,
+  wilsonInterval,
+  formatCI,
+  annotateSmallCounts,
+  extractTrackB
 };

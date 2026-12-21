@@ -77,5 +77,6 @@
       "label": "What \"Neutral\" Means on AI Tests",
       "href": "/research"
     }
-  ]
+  ],
+  "rights_note_html": "<p><strong>Legacy-labelled items.</strong> The attachment test is an ECR-R adaptation. The migration record lists no item substitutions for it, but its items are legacy-labelled in public tables. Original item wording is not published: public tables use stable legacy item labels, and some September 2026 prompts are withheld. Response vectors and numeric scoring keys are unchanged. Questionnaire wording, anchors, model prompts and historical tie-break labels limit comparisons across models. See the <a href=\"/research/data/rights-migration.json\">rights migration record</a> (dated 2026-09-26).</p>"
 }
