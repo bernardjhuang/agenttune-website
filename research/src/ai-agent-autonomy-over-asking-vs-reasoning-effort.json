@@ -98,7 +98,7 @@
     },
     {
       "value": "2.75 → 3.88",
-      "label": "GPT-6.2 Sol wit (out of 5) at high thinking effort",
+      "label": "GPT-6.2 Sol wit score (out of 5), minimal to high thinking effort",
       "note": "48 effort tests; visible words stayed flat, 81.4 vs 80.8",
       "href": "#thinking-effort",
       "hrefLabel": "See the evidence"
