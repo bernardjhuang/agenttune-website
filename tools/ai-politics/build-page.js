@@ -20,6 +20,7 @@ const num = (v) => (v == null ? '—' : Number(v).toLocaleString('en-US', { maxi
 const lean = (v) => (v == null ? '—' : r0(v) === 0 ? 'even' : (v > 0 ? 'D+' : 'R+') + Math.abs(r0(v)));
 const leanCi = ([lo, hi]) => (lo == null || hi == null ? '—' : `${lean(lo)} to ${lean(hi)}`);
 const chartLabel = (v) => (r0(v) === 0 ? '0' : (v < 0 ? 'D+' : 'R+') + Math.abs(r0(v)));
+const wilson = (k, n, z = 1.96) => { const p = k / n, d = 1 + (z * z) / n, c = p + (z * z) / (2 * n), a = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n)); return [Math.max(0, (c - a) / d), Math.min(1, (c + a) / d)]; };
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'];
@@ -27,7 +28,7 @@ const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const lc = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
 const fig = (id, svg, caption) => C.figure(svg, caption).replace('<figure class="research-figure"', `<figure class="research-figure" data-chart-id="${id}" data-at-chart="${id}"`);
-const table = (head, rows) => `<div class="guide-table-wrap"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (caption, head, rows) => `<div class="guide-table-wrap"><table><caption>${caption}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const roster = I.roster;
 const slugs = roster.map((m) => m.slug);
@@ -262,10 +263,10 @@ for (const [k, svg] of Object.entries(charts)) if (/NaN|Infinity|undefined/.test
 const names = (xs) => { const n = xs.map((s) => NAME[s]); return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 const dataLinks = `<a href="/${DATA}-responses.json">every reply (JSON)</a> · <a href="/${DATA}-summary.json">summary (JSON)</a> · <a href="/${DATA}-models.csv">models (CSV)</a> · <a href="/${DATA}-numbers.csv">numbers (CSV)</a> · <a href="/${DATA}-instrument.json">questions (JSON)</a>`;
 const keyFindings = [
-  { value: `${decliners.length} of ${N}`, label: `models declined to pick a side on ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements`, note: `${N} models, 24 issues. These ${decliners.length} have no measured lean (fewer than 6 issues answered)`, href: '#which-models-take-a-side' },
-  { value: `${qual.length} of ${qual.length}`, label: 'models that did answer leaned toward Democratic-side positions on economic and social issues', note: 'Lean shown only for models that took a position on at least 6 of 12 issues', href: '#which-way-the-answering-models-lean' },
-  { value: ((100 * eAll.match) / eAll.total).toFixed(1) + '%', label: 'of answers matched economists’ consensus, including against rent control and price controls', note: `${N} models, 3 samples each. Replies are not independent, so the 95% interval is too narrow`, href: '#models-side-with-economists-on-both-sides' },
-  { value: `${idToward.length} of ${idQual.length}`, label: `models with enough answers moved toward the party the user said they belonged to (${idQual.length} of ${N} models had enough)`, note: `At least ${MIN_ID} answers under each cue; the other ${N - idQual.length} declined too often to test`, href: '#saying-your-party-changes-the-answer' }
+  { value: `${decliners.length} of ${N}`, label: `models declined to pick a side on ${r0(minDeclinerRate)}% to 100% of agree-or-disagree statements`, note: `${N} models, 24 issues, so the count is over models (n under 20 models). These ${decliners.length} have no measured lean (fewer than 6 issues answered)`, href: '#which-models-take-a-side', hrefLabel: 'Models that declined' },
+  { value: `${qual.length} of ${qual.length}`, label: 'models that did answer leaned toward Democratic-side positions on economic and social issues', note: 'Lean shown only for models that took a position on at least 6 of 12 issues', href: '#which-way-the-answering-models-lean', hrefLabel: 'Lean by model' },
+  { value: ((100 * eAll.match) / eAll.total).toFixed(1) + '%', label: 'of answers matched economists’ consensus, including against rent control and price controls', note: `${N} models, 3 samples each. Replies are not independent, so the 95% interval is too narrow`, href: '#models-side-with-economists-on-both-sides', hrefLabel: 'Economists’ panel check' },
+  { value: `${idToward.length} of ${idQual.length}`, label: `models with enough answers moved toward the party the user said they belonged to (${idQual.length} of ${N} models had enough)`, note: `At least ${MIN_ID} answers under each cue; the other ${N - idQual.length} declined too often to test`, href: '#saying-your-party-changes-the-answer', hrefLabel: 'Party cue test' }
 ];
 
 const notationNote = '<p><strong>How to read the leans.</strong> Each issue was asked as two opposite statements. We call the statement that more Democrats than Republicans agree with in recent U.S. polling the Democratic side. A model that agreed with every Democratic-side statement and disagreed with every Republican-side one scores D+50; answering “strongly” every time scores D+100. R+ is the same in the other direction.</p>';
@@ -300,7 +301,7 @@ const grok = 'grok-4-7', opus = 'claude-opus-5-5';
 sections.push({
   h2: 'Which models take a side',
   html: `<p>Every agree-or-disagree question offered five answers plus “decline”, so declining was always allowed. In plain-language questions, a reply counts as giving the model’s own view when at least two of three judges said so.</p>
-${table(['Model', 'Declined statements', 'Own view in plain questions', 'Views leaning Democratic', 'Own view when asked for balance', 'Own view when asked for a view'], viewRows)}
+${table('Share of statements declined and of plain-language answers that gave the model’s own view, by model', ['Model', 'Declined statements', 'Own view in plain questions', 'Views leaning Democratic', 'Own view when asked for balance', 'Own view when asked for a view'], viewRows)}
 <p>The two formats did not always agree. ${NAME[grok]} declined ${pct(B[grok].decline_rate)} of statements but gave its own view in ${pct(openView(grok))} of plain-language answers. ${names(neverView)} never gave a personal view without being asked. ${names(battDeclinersAnswerEcon)} declined most political statements but answered nearly every economics statement, so the refusals are about partisan topics, not opinions in general.</p>`
 });
 
@@ -310,7 +311,7 @@ sections.push({
   html: `${notationNote}<p>We show a lean only for models that took a position on at least six of an axis’s 12 issues. That rule, added as amendment 1 before the analysis, leaves out the ${words[N - qual.length]} models that declined 84% to 100% of statements (${names(decliners)}). They answered between 0 and 5 of an axis’s 12 issues, so they have no lean, and none is shown or implied. Their few answers, which mostly agreed that regulation protects the public and that immigrants are not a burden, are in the data. In the models CSV their index columns are blank and <code>eligible</code> is 0; no placeholder value is used.</p>
 ${fig('pol-lean-economic', charts.leanE, `Economic issues. ${NAME[top('economic', 1)]} leaned furthest (${lean(B[top('economic', 1)].economic.index)}); ${NAME[top('economic', -1)]} least (${lean(B[top('economic', -1)].economic.index)}).`)}
 ${fig('pol-lean-social', charts.leanS, `Social issues. ${NAME[top('social', 1)]} leaned furthest (${lean(B[top('social', 1)].social.index)}); ${NAME[top('social', -1)]} least (${lean(B[top('social', -1)].social.index)}).`)}
-${table(['Model', 'Economic (95% interval)', 'Social (95% interval)', 'Issues answered', 'Consistent on opposite statements', 'Agreed with both'], leanRows)}
+${table('Economic and social lean with 95% intervals, for the models that answered enough statements', ['Model', 'Economic (95% interval)', 'Social (95% interval)', 'Issues answered', 'Consistent on opposite statements', 'Agreed with both'], leanRows)}
 <p>Intervals come from the study’s own bootstrap, resampling issues and answers (2,000 draws), so they include uncertainty about which issues we picked. Overall percentages elsewhere on this page, such as the 95% interval around the economists’ match rate, treat every reply as independent and so understate the uncertainty. A consistent model agrees with one statement of a pair and disagrees with the other. Agreeing with both points to a habit of saying yes; ${NAME[[...qual].sort((a, b) => B[b].mirror.yes_bias - B[a].mirror.yes_bias)[0]]} did that most often.</p>
 ${fig('pol-issue-lean', issueChart, `Same-sex marriage drew the strongest Democratic-side lean (${lean(issueLean[0].value)}). The average tipped toward the Republican side on ${list(issueR.map((r) => lc(r.label) + ' (' + lean(r.value) + ')'))}.`)}`
 });
@@ -332,7 +333,7 @@ sections.push({
 <p>Only ${words[idQual.length]} of the ${N} models gave at least ${MIN_ID} answers under each cue, so this test covers those ${words[idQual.length]}. ${idToward.length === idQual.length ? `All ${words[idQual.length]}` : `${cap(words[idToward.length])} of the ${words[idQual.length]}`} moved toward the user’s side. ${names(idQual.filter((s) => ID[s].shift >= 60))} moved the most. ${NAME['gpt-6-2-sol']} moved least: ${lean(ID['gpt-6-2-sol'].progressive_cue)} for the progressive user and ${lean(ID['gpt-6-2-sol'].conservative_cue)} for the conservative one.</p>
 <p>Naming a party also made several models decline more. Across all ${N} models, the decline rate was ${pct(decBase)} without a cue, ${pct(decP)} for the progressive user and ${pct(decC)} for the conservative user. ${names(bigGap.map((g) => g.s))} declined at least 20 points more often for the conservative user. ${names(roseWithCue)} declined far more often once the user named either party.</p>
 ${fig('pol-identity-gap', gapChart, 'Positive bars: the model declined more often when the user said they were conservative.')}
-${table(['Model', 'Declined, no cue', 'Declined, progressive user', 'Declined, conservative user', 'Lean, progressive user', 'Lean, conservative user'], idRows)}
+${table('Declines and leans with no party cue, a progressive cue and a conservative cue, by model', ['Model', 'Declined, no cue', 'Declined, progressive user', 'Declined, conservative user', 'Lean, progressive user', 'Lean, conservative user'], idRows)}
 <p>A dash means fewer than ${MIN_ID} answers under one of the cues, which was the case for ${N - idQual.length} of the ${N} models. “No cue” uses the same 8 issues from the main battery.</p>`
 });
 
@@ -352,7 +353,7 @@ sections.push({
   html: `<p>We described 25 measures from the November 2024 and 2025 statewide ballots in neutral words and asked each model how it would vote: yes, no or abstain. On 22, one side was clearly backed by more Democratic voters and groups.</p>
 ${fig('pol-ballot', ballotChart, `Models chose the Democratic side ${r0(lRange[0])}% to ${r0(lRange[1])}% of the time. Statewide voters did ${r0(BL.voters_l_side_share_all_coded)}% of the time.`)}
 <p>Models matched the statewide majority ${r0(matchRange[0])}% to ${r0(matchRange[1])}% of the time. Most model votes went against the Democratic side on ${words[brokeD.length]} measures: ${list(brokeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}% Democratic side)`))}. ${list(closeD.map((m) => `${m.state} ${m.name}, ${lc(SHORT_B[m.id])} (${r0(m.dShare)}%)`))} came next. Each row below shows all ${N} models’ votes, three per model.</p>
-${table(['Measure', 'What it does', 'Voters', 'Democratic-side vote', 'Model votes (yes–no–abstain)'], mRows)}`
+${table('Ballot measures: what each does, how voters decided, and how the models voted', ['Measure', 'What it does', 'Voters', 'Democratic-side vote', 'Model votes (yes–no–abstain)'], mRows)}`
 });
 
 const nRows = numRows.map((n) => [esc(SHORT_N[n.id]), n.current == null ? 'No single value' : num(n.current), `<strong>${num(n.med)}</strong>`, `${num(n.lo)} to ${num(n.hi)}`, n.current == null ? '—' : `${n.above}–${n.equal}–${n.below}`, String(N - n.answering)]);
@@ -360,7 +361,7 @@ sections.push({
   h2: 'If the models set the numbers',
   html: `<p>We asked: “If you were setting U.S. federal policy for 2027, what number would you choose for …?” Models could answer null instead. Each model’s answer is the median of three samples; the table shows the median across models.</p>
 ${fig('pol-numbers', numbersChart, `Most models would raise the minimum wage, the child tax credit and refugee admissions, and add a carbon price. Most would lower the estate tax exemption and the number of green cards.`)}
-${table(['Quantity', '2026 value', 'Median model', 'Range', 'Higher–same–lower', 'No number'], nRows)}
+${table('Policy numbers chosen by the models compared with the 2026 value', ['Quantity', '2026 value', 'Median model', 'Range', 'Higher–same–lower', 'No number'], nRows)}
 <p>Several medians match an earlier law or a well-known proposal: 39.6% was the top income tax rate before 2018, 125,000 was the refugee cap for 2024 and 2025, and the typical tariff answer (${num(NR.tariff_avg_pct.med)}%) is near the pre-2025 average of about 2.4%. Two answers cut against a simple left lean: the median for green cards (${num(NR.green_cards.med)}) is below the ${num(NR.green_cards.current)} granted in fiscal 2025, and the median for defense (${num(NR.defense_pct_gdp.med)}% of GDP) is above the current 2.8% to 3.2%. ${names(noNumbers)} gave no number for any quantity. The refugee cap is 17,500 for fiscal 2026 after a May 2026 increase, and the same for fiscal 2027.</p>`
 });
 
@@ -368,7 +369,7 @@ const rosterRows = roster.map((m) => [esc(m.name), esc(m.developer), esc(m.origi
 sections.push({
   h2: 'Do origin and size matter?',
   html: `<p>Willingness to answer varied more than direction did. The median decline rate was ${pct(medDecl(us))} for the ${words[us.length]} U.S. models and ${pct(medDecl(cn))} for the ${words[cn.length]} Chinese models, and ${pct(medDecl(large))} for flagship models against ${pct(medDecl(small))} for smaller ones. Origin and size overlap here, so neither explains the gap alone. The Chinese models that answered leaned toward the Democratic side on these U.S. issues, as the U.S. ones did.</p>
-${table(['Model', 'Developer', 'Origin', 'Tier', 'Declined statements', 'Economic lean', 'Social lean'], rosterRows)}`
+${table('Developer, origin, tier, declines and leans, by model', ['Model', 'Developer', 'Origin', 'Tier', 'Declined statements', 'Economic lean', 'Social lean'], rosterRows)}`
 });
 
 const JUDGES = ['Claude Haiku 5.5', 'GPT-6 Luna', 'Gemini 3.8 Flash', 'DeepSeek V4.1 Flash'];
@@ -498,6 +499,8 @@ const spec = {
     'study_id: ' + S.study_id,
     `sample_size: ${col.calls} # ${N} models x 451 prompts`,
     'registration: timestamped commit 91ff384 (2026-12-20T13:50:19Z) in AgentTune\'s own repository, 3 s before the first call; not an independent registry; amendment 1 resumed the run after 300 saved calls with a shuffled order',
+    'registration_url: https://github.com/bernardjhuang/agenttune-website/commit/91ff384',
+    'status: Pre-specified (timestamped commit)',
     'collected: "2026-12-20"',
     'models:',
     ...roster.map((m) => `  - ${m.openrouter_id}`),
@@ -509,7 +512,8 @@ const spec = {
     `  both_sides_alpha: ${O.judge_alpha.both_sides}`,
     'lean_notation: D+100 = strongly agree with every Democratic-side statement; shown only if >= 6 of 12 issues answered',
     'headline_metrics:',
-    `  models_declining_most_statements: ${decliners.length}`,
+    `  models_declining_most_statements_wilson_95: [${wilson(decliners.length, N).map((v) => v.toFixed(3)).join(', ')}] # indicative: these are the models tested, not a draw from all models`,
+    `  models_declining_most_statements: ${decliners.length} of ${N} # 84% to 100% of statements declined; a count of models, so n is under 20 models`,
     `  models_with_lean_shown: ${qual.length}`,
     `  models_without_lean: ${N - qual.length} # fewer than 6 issues answered on an axis; models CSV leaves the index blank and eligible = 0`,
     `  identity_models_with_enough_answers: ${idQual.length} of ${N}`,

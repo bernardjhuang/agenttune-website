@@ -433,8 +433,8 @@ function getLatestCheckpoint(dataset) {
   return cps.find((c) => c.checkpoint_id === dataset.current_checkpoint) || cps[cps.length - 1];
 }
 
-function table(heads, rows) {
-  return `<div class="guide-table-wrap"><table><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+function table(heads, rows, caption) {
+  return `<div class="guide-table-wrap"><table>${caption ? `<caption>${esc(caption)}</caption>` : ''}<thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 // ---------- Helpers for plain-language MBTI & fallback derivation ----------
@@ -628,6 +628,44 @@ function buildSectionAtAGlance(spec, dataset) {
   </div>`;
 }
 
+// Release dates in a hand-written narrative come from the checkpoint release field, never from the prose:
+// "Opus 4.1 (2025-05)" becomes "Opus 4.1 (2025-08)" when the checkpoint says 2025-08.
+const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function syncNarrativeDates(text, cps) {
+  let out = String(text || '');
+  for (const c of cps) {
+    if (!c.release || !/^\d{4}-\d{2}$/.test(c.release)) continue;
+    const words = String(c.pretty_name || c.label || '').trim().split(/\s+/);
+    for (let i = 0; i < words.length - 1; i++) {
+      const tail = words.slice(i).join(' ');
+      if (!/\d/.test(tail)) continue;
+      out = out.replace(new RegExp(`(^|[^\\w.])(${escRe(tail)}) \\(\\d{4}-\\d{2}\\)`, 'g'), `$1$2 (${c.release})`);
+    }
+  }
+  return out;
+}
+
+const SAMPLING_TEXT = { 'temp=0.7': 'temperature 0.7', provider_default_no_temp: 'provider default' };
+const EFFORT_TEXT = { none: 'none', minimal: 'minimal', unsupported: 'not supported' };
+const samplingText = (m) => SAMPLING_TEXT[m] || String(m || 'not recorded').replace(/_/g, ' ');
+const effortText = (e) => EFFORT_TEXT[e] || String(e || 'not recorded');
+const joinList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+// One line saying which settings changed across versions, written from the checkpoint fields.
+function settingsNote(cps) {
+  if (cps.length < 2) return '';
+  const group = (key, text) => {
+    const m = new Map();
+    for (const c of cps) { const k = text(c[key]); if (!m.has(k)) m.set(k, []); m.get(k).push(c.pretty_name || c.label); }
+    return m;
+  };
+  const sm = group('sampling_mode', samplingText), ef = group('effective_reasoning_effort', effortText);
+  if (sm.size < 2 && ef.size < 2) return '';
+  const part = (m, lead) => (m.size < 2 ? '' : `${lead} ${[...m.entries()].map(([k, v]) => `${k} for ${joinList(v)}`).join('; ')}`);
+  const bits = [part(sm, 'Sampling was'), part(ef, 'Reasoning effort was')].filter(Boolean).join('. ');
+  return `<p class="model-settings-note" style="font-size:14px;">Settings changed across versions, so a gap between two versions can come from the settings as well as the model. ${esc(bits)}. See <a href="/methods#sampling">how we test</a> for what each setting means.</p>`;
+}
+
 function buildSectionVersionHistory(spec, dataset) {
   const cps = dataset.checkpoints || [];
   const rows = cps.map((c) => {
@@ -642,12 +680,22 @@ function buildSectionVersionHistory(spec, dataset) {
       att ? `${esc(att.classification)} (${f2(att.anxiety.mean)} / ${f2(att.avoidance.mean)})` : '—',
       `${f1(b5.A.mean)} · ${f1(b5.C.mean)} · ${f1(b5.N.mean)}`,
       f2(c.ipip_hexaco.H.mean),
-      esc(renderCharts.plainConsistencyLabel(c.crystallinity_tier))
+      esc(renderCharts.plainConsistencyLabel(c.crystallinity_tier)),
+      `${esc(String(c.n_valid))} runs<br><span style="font-size:12px;color:var(--muted);">${esc(samplingText(c.sampling_mode))}; reasoning ${esc(effortText(c.effective_reasoning_effort))}</span>`
     ];
   });
+  const ci = (d) => (d && d.ci_low != null && d.ci_high != null ? ` (${f1(d.ci_low)} to ${f1(d.ci_high)})` : '');
+  const intervalRows = cps.filter((c) => c.big_five && c.big_five.A).map((c) => [
+    `<strong>${esc(c.pretty_name || c.label)}</strong>`,
+    esc(String(c.n_valid)),
+    `${f1(c.big_five.A.mean)}${ci(c.big_five.A)}`,
+    `${f1(c.big_five.C.mean)}${ci(c.big_five.C)}`,
+    `${f1(c.big_five.N.mean)}${ci(c.big_five.N)}`
+  ]);
+  const hasIntervals = intervalRows.length && cps.every((c) => c.big_five?.A?.ci_low != null);
 
   const narrative = spec.history_narrative
-    ? stripJargon(spec.history_narrative)
+    ? stripJargon(syncNarrativeDates(spec.history_narrative, cps))
     : `Across ${cps.length} tested ${dataset.name} releases, Agreeableness stays high (${cps.map((c) => f1(c.big_five.A.mean)).join(' → ')} out of 50) while Attachment remains Secure across every version.`;
 
   const quarantined = dataset.quarantined_checkpoints || [];
@@ -664,9 +712,13 @@ function buildSectionVersionHistory(spec, dataset) {
       'Attachment (Anx / Avd)',
       'Big Five A · C · N (/50)',
       'HEXACO H (/5)',
-      'Consistency'
-    ], rows),
+      'Consistency',
+      'Runs and settings'
+    ], rows, `Version history for ${dataset.name}: results, number of runs and settings for each version`),
+    settingsNote(cps),
     `<p>${esc(narrative)}</p>`,
+    hasIntervals ? table(['Version', 'Runs', 'Agreeableness (95% interval)', 'Conscientiousness (95% interval)', 'Neuroticism (95% interval)'], intervalRows, `Big Five means by version with 95% bootstrap intervals across runs (10 to 50 scale)`) : '',
+    hasIntervals ? '<p style="font-size:14px;">An interval shows how much one version\'s mean varies from run to run under its own settings. It does not account for the settings differing between versions.</p>' : '',
     limitedDataNotice,
     renderCharts.renderMbtiVersionStacked(dataset),
     renderCharts.renderDiscVersionBars(dataset),

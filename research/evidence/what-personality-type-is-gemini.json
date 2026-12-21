@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (13 checkpoints, 450 runs)."
     }
   ],
   "collected": {
@@ -28,7 +28,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)",
   "n_total": 150,
   "design": "3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
   "models": [

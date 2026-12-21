@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Text and tiles now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie).",
+      "change": "Text and tiles now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).",
       "type": "correction",
       "title": "Enneagram: one definition of top type",
       "before": "Type 5 leads 16 families and Type 1 leads 8; tiles: 13 and 5; Types 5 and 1 win 24 of 25",
@@ -32,7 +32,7 @@
     "end": "2026-11-27",
     "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
   },
-  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)",
   "n_total": 1209,
   "design": "25 model families, latest checkpoint of each (87 primary checkpoints in the wider programme, 93 tested), 30 to 50 fresh chats per checkpoint, each answering six inventories (MBTI 32 items, Big Five IPIP-50, DISC 16, Enneagram 36, attachment ECR-R 36, IPIP-HEXACO 60) in one prompt, plus 12 hands-on behaviour probes per family.",
   "models": [

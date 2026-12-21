@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Between Haiku 4.5 (2025-10) and Haiku 5.5 (2026-10), Claude's fast tier became much more variable across runs: Haiku 4.5 leaned Perceiving (50% clear INTP/INFP/ISTP, 50% ties) with Agreeableness at 43.2/50 and Honesty-Humility at 4.40/5.00. Haiku 5.5 shifted toward Judging (84% J), picked neutral midpoints on 46.4% of Big Five items, dropped Conscientiousness (-3.8), Agreeableness (-5.2), and Openness (-4.4), and hit 89.8% multi-axis MBTI ties.",
+  "history_narrative": "Between Haiku 4.5 (2025-10) and Haiku 5.5 (2026-10), Claude's fast tier was much more variable across runs in the later release: Haiku 4.5 leaned Perceiving (50% clear INTP/INFP/ISTP, 50% ties) with Agreeableness at 43.2/50 and Honesty-Humility at 4.40/5.00. Haiku 5.5 leaned Judging (84% J), picked neutral midpoints on 46.4% of Big Five items, scored lower on Conscientiousness (-3.8), Agreeableness (-5.2) and Openness (-4.4), and had 89.8% multi-axis MBTI ties.",
   "standouts": [
     {
       "title": "89.8% MBTI ties and widest spread in the Claude lineup",

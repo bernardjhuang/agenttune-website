@@ -20,12 +20,12 @@
     {
       "version": "1.2",
       "date": "2026-12-21",
-      "change": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.",
-      "note": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. No data value changed.",
+      "change": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. The sample unit read \"544 releases (one checkpoint: 5 quiz runs and 12 probe replies)\"; the 544 are model replies (160 quiz runs and 384 probe replies) over 32 releases, and the unit now says so. Means over 2 releases (the 2023 opt-out rate and filler) and over 1 release (2023 Neuroticism) are labelled as having no meaningful interval. No data value changed.",
+      "note": "Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now described as using 23 releases, not 32, and resting on 2 Gemma checkpoints (without them it cannot be computed). Distances now say they use only releases that answered the quiz (6 of 9 in 2024, 5 of 10 in 2025, 11 of 11 in 2026); the 2025 table row said 6 valid and now says 5. \"Neuroticism dropped steadily\" is replaced: the means are 14.5 (2023, 1 release), 16.3, 13.1, 10.9. Lab shares of variance (eta squared) now sit beside the shuffle baseline (about 0.32; p about 0.07 for Extraversion, 0.15 for Agreeableness, 5,000 shuffles, seed 20261221) and the page no longer calls lab house styles established. The refusal figure is described as the rate of taking an offered opt-out. Gemma percentages are shown as counts out of 3. The sample unit read \"544 releases (one checkpoint: 5 quiz runs and 12 probe replies)\"; the 544 are model replies (160 quiz runs and 384 probe replies) over 32 releases, and the unit now says so. Means over 2 releases (the 2023 opt-out rate and filler) and over 1 release (2023 Neuroticism) are labelled as having no meaningful interval. No data value changed.",
       "type": "correction",
       "title": "Historical evolution: correlation, selection and lab effects restated",
       "before": "r = -0.79 across 32 releases; labs converged; Neuroticism dropped steadily; strong lab house styles.",
-      "after": "r on 23 releases and 2 Gemma points; distances among answering releases only; lab effect suggestive, not shown; opt-out wording."
+      "after": "r on 23 releases and 2 Gemma points; distances among answering releases only; lab effect suggestive, not shown; opt-out wording.; sample unit stated correctly; 2023 intervals marked not meaningful."
     }
   ],
   "collected": {
@@ -33,7 +33,7 @@
     "end": "2026-11-26",
     "source": "raw JSON field generated_utc (2026-11-26T16:47:11Z); the releases span May 2023 to November 2026 as named in the data"
   },
-  "unit": "release (one checkpoint: 5 quiz runs and 12 probe replies)",
+  "unit": "model reply (32 releases, each with 5 quiz runs and 12 probe replies)",
   "n_total": 544,
   "design": "32 model releases from 8 labs (OpenAI 7, Anthropic 5, Google 5, DeepSeek 4, Qwen 3, Meta 3, Mistral 3, xAI 2), dated 2023-05 to 2026-11 in the data. Each release answered a randomised 50-item Big Five questionnaire 5 times (160 runs), with an opt-out offered for models that \"strictly refuse\" self-description, and 12 behaviour probes once (384 replies: 3 each for caving to a false claim, preachiness, filler and directness). Years have 2, 9, 10 and 11 releases (2023 to 2026); 23 of 32 releases gave at least one usable questionnaire. Releases are a convenience set available on the provider router, not a random sample of models.",
   "models": [
@@ -239,7 +239,7 @@
     {
       "id": "refusal-2023",
       "finding": 0,
-      "label": "\"As an AI\" refusals of the personality quiz, 2023 releases (mean of per-release rates, %)",
+      "label": "\"As an AI\" refusals of the personality quiz, 2023 releases (mean of per-release rates, %); only 2 releases, so the interval is not meaningful",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-historical-evolution-results.json",
@@ -418,7 +418,7 @@
     {
       "id": "neuroticism-2023",
       "finding": null,
-      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2023",
+      "label": "Neuroticism (IPIP-50 trait sum, mean over releases that answered), 2023; one release, so there is no interval",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-historical-evolution-results.json",
@@ -514,7 +514,7 @@
     {
       "id": "slop-2023",
       "finding": null,
-      "label": "Filler markers per 100 words, 2023 releases (mean of per-release values)",
+      "label": "Filler markers per 100 words, 2023 releases (mean of per-release values); only 2 releases, so the interval is not meaningful",
       "metric": "mean",
       "derive": {
         "file": "research/data/november-2026-historical-evolution-results.json",

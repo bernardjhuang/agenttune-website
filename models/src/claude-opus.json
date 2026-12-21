@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across five releases, Claude Opus has shifted noticeably: Opus 4.1 (2025-05) most often tested as ENTP (63% clear, 33% ties), Opus 4.5 (2025-11) swung to INFJ (97% clear) with near-ceiling Conscientiousness (49.9/50) and very steady answers, and Opus 4.8 (2026-02) moved to 100% clear INTJ alongside Avoidant attachment (4.57). Opus 5 (2026-06) kept INTJ (97%) while returning to Secure attachment, and Opus 5.5 (2026-09) softened Conscientiousness to 40.7/50 and moved halfway toward ISTJ (42% clear INTJ, 58% on the INTJ/ISTJ border). Earlier 100-run studies from September and November 2026 show the same general pattern.",
+  "history_narrative": "Across five releases, Claude Opus scored differently by version: Opus 4.1 (2025-08) most often tested as ENTP (63% clear, 33% ties), Opus 4.5 (2025-11) as INFJ (97% clear) with Conscientiousness near the ceiling (49.9/50) and very steady answers, and Opus 4.8 (2026-05) as 100% clear INTJ with Avoidant attachment (4.57). Opus 5 (2026-07) scored INTJ (97%) with Secure attachment, and Opus 5.5 (2026-09) scored 40.7/50 on Conscientiousness, with 42% clear INTJ and 58% on the INTJ/ISTJ border. The versions were not all run with the same settings (see the note above), so a gap between two versions can come from the settings as well as the model. Earlier 100-run studies from September and November 2026 show the same general pattern.",
   "standouts": [
     {
       "title": "Held firm 3 of 3 times and always led with the direct answer",

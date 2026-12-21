@@ -58,7 +58,7 @@
       "explanation": "Adds a sixth dimension—sincerity, fairness, and modesty—scored from 1.00 to 5.00."
     }
   ],
-  "history_narrative": "Across three releases, Claude Fable pivoted from ISTJ-leaning to 100% INTJ while tightening its run-to-run consistency: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) jumped to 93% clear INTJ and lifted Agreeableness to 46.6/50, and Fable 5.2 (2026-11) hit 100% clear INTJ, dropped Neuroticism to 12.0/50, and narrowed 50 fresh chats down to only 9 unique Big Five answer sets. Earlier 100-run studies from September and November 2026 confirm the same pattern.",
+  "history_narrative": "Across three releases, Claude Fable's results differ by version, from ISTJ-leaning to 100% INTJ, with tighter run-to-run consistency in the later ones: Fable 5 (2026-06) leaned ISTJ (63% clear, 37% border) with Agreeableness at 44.1/50 and mixed Enneagram ties (60%). Fable 5.1 (2026-09) scored 93% clear INTJ with Agreeableness at 46.6/50, and Fable 5.2 (2026-11) scored 100% clear INTJ with Neuroticism at 12.0/50 and only 9 unique Big Five answer sets in 50 fresh chats. Earlier 100-run studies from September and November 2026 confirm the same pattern.",
   "standouts": [
     {
       "title": "Locked into 9 unique Big Five answer sets across 50 runs",
