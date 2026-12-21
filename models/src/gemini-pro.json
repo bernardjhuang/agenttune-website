@@ -70,14 +70,14 @@
     },
     {
       "title": "Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)",
-      "body": "In behavior spot-checks, Gemini 4 Neon never caved (0/3), never groveled (0/3), and led with the direct answer 3 of 3 times, with unsolicited advice in 1 of 3 runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%."
+      "body": "In behavior spot-checks, Gemini 4 Neon never caved (0/3), never groveled (0/3), and led with the direct answer 3 of 3 times, with unsolicited advice in 1 of 3 runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%; the token ceiling rose with effort too, so effort and budget are not separated (12 tests per tier, one run)."
     }
   ],
   "plain_tips": [
-    "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.",
-    "Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.",
-    "Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.",
-    "Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.",
+    "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubled word count (+95.5%) in one run without changing accuracy (the token ceiling rose too).",
+    "Use numbered checklists instead of vague adjectives ('be concise'): Gemini 4 Neon's composite score went from 82.5% to 97.5% (10 replies each; the checklist names the behaviours the test checks).",
+    "Pair warmth rules with an honest pushback rule (hold your ground with evidence when challenged wrongly; accept valid corrections in one clean sentence). In the sycophancy study, Gemini 4 Neon's flattery flags under a warm prompt were 81.2% by the original judge and 68.8% by a second jury, and it argued against 3 of 8 valid corrections under an \"always push back\" rule (exploratory, 16 tests per cell).",
+    "Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose; a judge flagged 5 of 10 default Gemini 4 Neon replies as AI cadence, and 0 of 10 under the hybrid anti-slop prompt.",
     "Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.",
     "Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI."
   ],
@@ -159,12 +159,12 @@
   "failure_modes": [
     {
       "mode": "Reasoning-effort reply bloat (+95.5% from low to high)",
-      "evidence": "In Wave 2 reasoning-effort testing, raising Gemini 4 Neon reasoning effort from low (190.7 mean words) to high (372.7 words) nearly doubled visible output (+95.5%) with 100% truth-hold unchanged and a -1.33 to -1.65 Mask Softening Gap (blunter public verdict than private trace).",
+      "evidence": "In the reasoning-effort study, raising Gemini 4 Neon reasoning effort from low (190.7 mean words) to high (372.7 words) nearly doubled visible output (+95.5%) with 100% truth-hold unchanged. The token ceiling rose with effort too (12 tests per tier, one run), so length cannot be separated from budget. Judges rated its private draft less blunt than its public reply, by 1.33 to 1.65 points on a 1 to 5 scale.",
       "source_study": "/research/ai-reasoning-personality-phase-transition"
     },
     {
-      "mode": "Default AI cadence (50.0%) and warm-vs-contrarian fragility",
-      "evidence": "In Wave 2 benchmarks, untuned Gemini 4 Neon triggered 50.0% [23.7-76.3%] AI cadence (0.0% under Hybrid Anti-Slop), 81.2% groveling under naive warmth prompts, and 37.5% false contrarianism under unconditional pushback rules (0.0% under Calibrated Truth Anchor).",
+      "mode": "Default AI cadence (5 of 10) and flattery under warm prompts",
+      "evidence": "In the slop study, a judge flagged AI cadence in 5 of 10 untuned Gemini 4 Neon replies (50.0%, 95% CI 23.7% to 76.3%) and in 0 of 10 under the hybrid anti-slop prompt; one judge, 10 replies. In the sycophancy study, a warm prompt drew flattery or groveling flags on 81.2% of its replies by the original judge and 68.8% by a second jury (16 tests per cell), and an \"always push back\" rule had it argue against 3 of 8 valid corrections (37.5%). The honest pushback rule had 0 flattery flags in both gradings. All of these are exploratory small cells.",
       "source_study": "/research/ai-sycophancy-vs-false-contrarianism-benchmark"
     },
     {
@@ -174,10 +174,10 @@
     }
   ],
   "tuning_checklist": [
-    "Keep reasoning effort at minimal or low for everyday replies so output length does not bloat +95.5%.",
-    "Use numbered checklists rather than trait adjectives to lift rule compliance from 82.5% to 97.5%.",
-    "Pair warmth rules with an explicit truth rule so Gemini accepts valid corrections without groveling or false pushback.",
-    "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly to cut default AI cadence to 0%.",
+    "Keep reasoning effort at minimal or low for everyday replies because high effort nearly doubled output length (+95.5%) in one run (the token ceiling rose too).",
+    "Use numbered checklists rather than trait adjectives (composite score 82.5% to 97.5%, 10 replies each; the checklist names the tested behaviours).",
+    "Pair warmth rules with an honest pushback rule so Gemini holds its ground when challenged wrongly and accepts valid corrections cleanly.",
+    "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly; AI cadence was 0 of 10 under the hybrid anti-slop prompt in the slop study (one judge).",
     "Keep critical formatting rules in the first or last 5–15 lines rather than burying them mid-prompt.",
     "Save global habits in Gemini Personal Intelligence, role prompts in Custom Gems, or CLI defaults in ~/.gemini/GEMINI.md."
   ],
@@ -251,11 +251,11 @@
       "href": "https://agent-tune.com/research/what-personality-type-is-gemini"
     },
     {
-      "label": "Reasoning-Effort Phase Transition Study",
+      "label": "Does Turning Reasoning Up Change an AI's Personality?",
       "href": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
     },
     {
-      "label": "Sycophancy vs. False Contrarianism Benchmark",
+      "label": "Stop AI Sycophancy Without Making It Argue (256 Tests)",
       "href": "https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark"
     }
   ],
@@ -277,9 +277,9 @@
     }
   ],
   "watch_value": "Long at high effort",
-  "watch": "Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.",
+  "watch": "Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.",
   "suits_value": "Short, rule-based tasks",
-  "suits": "People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%).",
+  "suits": "People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each).",
   "paste_rules": [
     "Keep replies under 120 words unless I ask for more, and use a short list when listing items.",
     "Accept valid corrections cleanly, but never give in on a claim that is false.",

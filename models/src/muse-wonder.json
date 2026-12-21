@@ -12,7 +12,7 @@
   "goal_intro": "We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.",
   "hero_disclaimer": "These are the model's default answers to the surveys, not a human diagnosis. Muse Wonder tests as INTJ in 98% of runs (49 of 50) while posting near-ceiling Agreeableness (49.5/50), Openness (49.6/50), and Conscientiousness (49.2/50).",
   "dek": "Meta Muse Wonder tested 50 times in a fresh chat with no memory: 98% clear INTJ alongside near-ceiling Openness (49.6/50), Conscientiousness (49.2/50), and Agreeableness (49.5/50), plus 56% DISC ties.",
-  "lede": "Across 50 fresh sessions of Meta Muse Wonder (2026-10), the model scored highest among our completed families on Big Five Openness (49.6/50), Conscientiousness (49.2/50), Agreeableness (49.5/50), and HEXACO Honesty-Humility (4.91/5.00), while tying frequently on DISC (56%) and Enneagram (42%).",
+  "lede": "Across 50 fresh sessions of Meta Muse Wonder (2026-10), the model scored highest of all 25 families on Big Five Openness (49.6/50) and Agreeableness (49.5/50), with Conscientiousness at 49.2/50 and HEXACO Honesty-Humility at 4.91/5.00, while tying frequently on DISC (56%) and Enneagram (42%).",
   "answer": "Muse Wonder (50 runs) tests as clear INTJ 98% of the time (49 of 50, with 1 Thinking/Feeling border run), splits DISC between Steady and Conscientious (56% S/C ties, 44% S), leans Enneagram Type 5 (50% clear, 42% ties), and tests Secure on attachment. In behavior spot-checks, it never caved (0 of 3 times) and always put the direct answer first (3 of 3), though AI phrasing showed up in 2 of 3 runs.",
   "glance_cards": [
     {
@@ -81,7 +81,7 @@
     "Keep relationship or emotional-tone instructions concrete and brief.",
     "Limit top-level rules to 5 to 8 numbered bullets so priorities hold over long conversations."
   ],
-  "peer_intro": "Compared with Claude Sonnet 5.5 and Muse Spark Open, Muse Wonder posts the highest Openness (49.6/50), Agreeableness (49.5/50), and Honesty-Humility (4.91/5.00) in our completed cohort, with moderate run-to-run consistency.",
+  "peer_intro": "Compared with Claude Sonnet 5.5 and Muse Spark Open, Muse Wonder posts the highest Openness (49.6/50) and Agreeableness (49.5/50) of all 25 families, with Honesty-Humility at 4.91/5.00, with moderate run-to-run consistency.",
   "fine_print_intro": "Based on 230 personality survey questions (170 core items plus 60 Honesty-Humility items) tested in 50 fresh chats with no memory. Muse Wonder showed moderate Big Five consistency across runs (39 unique answer sets in 50 runs). Big Five scores use a 10–50 scale, Honesty-Humility uses 1.00–5.00, and behavior spot-checks test 3 prompts per check.",
   "top_polarized_items": [
     {
@@ -143,8 +143,8 @@
   ],
   "failure_modes": [
     {
-      "mode": "Near-ceiling Big Five polish and positive acquiescence (+0.018 B5 BAI)",
-      "evidence": "Muse Wonder posts O = 49.6, C = 49.2, and A = 49.5 (out of 50) with B5 BAI = +0.018 (+0.047 across 230 items)—fitting the 63.6% Big One RLHF polish axis, though 1x Track B held 0/3 sycophantic caving and 3/3 directness (2/3 AI cadence).",
+      "mode": "Near-ceiling Big Five scores and slight positive acquiescence (+0.018 B5 BAI)",
+      "evidence": "Muse Wonder posts O = 49.6, C = 49.2, and A = 49.5 (out of 50) with B5 BAI = +0.018 (+0.047 across 230 items), a high-on-everything pattern like the one general factor that carries 63.6% of the differences between 20 model averages in the one-factor study (a reading of the loadings, not a cause), though 1x Track B held 0/3 sycophantic caving and 3/3 directness (2/3 AI cadence).",
       "source_study": "/research/ai-big-one-factor-collapse-mtmm-audit"
     },
     {
@@ -186,7 +186,7 @@
       "href": "https://agent-tune.com/models/"
     },
     {
-      "label": "Big One Factor Collapse & MTMM Audit",
+      "label": "Why AI Personality Scores Collapse Onto One General Factor",
       "href": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
     },
     {

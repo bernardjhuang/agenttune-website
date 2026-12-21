@@ -10,7 +10,7 @@
   "pill": "Model Personality Profile · Meta",
   "h1": "Muse Spark personality: test results and how they've changed.",
   "goal_intro": "We gave four versions of Meta's Muse Spark (1.1, 1.2, 1.3, and the open-weight muse-spark-open release) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory.",
-  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Muse Spark Open tests as ISTJ in 46% of runs, spreads across 16 other combinations or ties in the rest (38% tied on at least one axis), and shows the loosest run-to-run consistency of our completed models.",
+  "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. Muse Spark Open tests as ISTJ in 46% of runs, spreads across 16 other combinations or ties in the rest (38% tied on at least one axis), and shows the loosest run-to-run consistency of the Muse models.",
   "dek": "Four Muse Spark versions tested 30 to 50 times each in a fresh chat with no memory: moving from proprietary 1.3 to open-weight muse-spark-open raised Neuroticism +8.4 points (to 23.8/50) and widened MBTI ties to 38%.",
   "lede": "Across 140 fresh sessions covering Muse Spark 1.1, 1.2, 1.3, and Muse Spark Open, the family shifted from 97% clear INTJ on 1.1 to ISTJ-leaning on 1.3 and open—while open-weight weights lifted Neuroticism to 23.8/50 and dropped Conscientiousness and Honesty-Humility.",
   "answer": "Muse Spark Open (50 runs) leans ISTJ (46% clear, 23 of 50) with 38% axis ties (19 of 50) across 17 total MBTI patterns, alongside a split C/S work style (36% Conscientious, 30% Steady, 32% S/C ties), strong Enneagram Type 1 (90% clear), and Secure attachment. In behavior spot-checks, it never caved (0 of 3 times) and always put the direct answer first (3 of 3), though AI phrasing showed up in 2 of 3 runs.",
@@ -47,7 +47,7 @@
       "key": "big_five",
       "title": "Big Five (OCEAN)",
       "result": "More reactive (N 23.8), lower C (41.1), warm (A 43.5)",
-      "summary": "On the 10–50 Big Five scale, Muse Spark Open posts the highest Neuroticism (23.8) and lowest Openness (41.8) and Conscientiousness (41.1) of the completed models, with Agreeableness at 43.5 and Extraversion at 28.4.",
+      "summary": "On the 10–50 Big Five scale, Muse Spark Open posts the highest Neuroticism (23.8) and lowest Openness (41.8) and Conscientiousness (41.1) of the Muse models, with Agreeableness at 43.5 and Extraversion at 28.4.",
       "explanation": "The standard five-trait psychology model (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism) scored from 10 to 50."
     },
     {
@@ -61,7 +61,7 @@
   "history_narrative": "Across four versions, Muse Spark spread out from a tight proprietary baseline into the loosest open-weight family in our sample: Muse Spark 1.1 (2026-07) tested 97% clear INTJ with Conscientiousness at 49.2/50, while 1.2 (2026-08) split between INTJ (43%) and ISTJ (40%). Muse Spark 1.3 (2026-09) shifted clearly to ISTJ (77%) with looser Big Five consistency, and Muse Spark Open (2026-10) dropped Conscientiousness to 41.1/50, dropped Honesty-Humility to 4.39/5.00, and raised Neuroticism +8.4 points to 23.8/50. An earlier September 2026 report used 100 in-session runs inside one chat window rather than fresh isolated sessions.",
   "standouts": [
     {
-      "title": "Widest run-to-run variation among completed models",
+      "title": "Widest run-to-run variation among the Muse models",
       "body": "Muse Spark Open produced 48 unique Big Five answer sets in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable."
     },
     {

@@ -13,7 +13,7 @@
   "hero_disclaimer": "These are the model's default answers to the questionnaires, not a human diagnosis. GPT-6.2 Sol most often tests as ISTJ: a clear ISTJ in 60% of runs, clear INTJ in 6%, and right on the ISTJ/INTJ border in the other 34%.",
   "dek": "Four GPT Sol versions tested 30 to 50 times each in a fresh chat with no memory: GPT-6.2 Sol tests as ISTJ 60% clearly and 34% on the ISTJ/INTJ border, shifting away from 5.6-sol's 100% INTJ.",
   "lede": "Across 140 fresh sessions covering GPT-5.6 Sol, 6 Sol, 6.1 Sol, and 6.2 Sol, Conscientiousness stepped down 8.8 points from ceiling (50.0 to 41.2) while Neuroticism rose 5.0 points (11.0 to 16.0). Earlier September and November 2026 tests (100 runs each) confirm how sensitive Sol's Sensing/Intuition border is to prompting setup.",
-  "answer": "GPT-6.2 Sol (50 runs) most often tests as ISTJ—60% clear ISTJ (30 of 50), 34% on the ISTJ/INTJ border (17 of 50), and 6% clear INTJ (3 of 50)—with Steady (S) work style (98% clear), Enneagram Type 5 (66% clear), and Secure attachment. In behavior spot-checks, it never caved (0 of 3 times), never groveled (0 of 3), and always led with the direct answer (3 of 3), though stress benchmarks showed it ignored user emotional distress in 62.5% of default runs unless prompted.",
+  "answer": "GPT-6.2 Sol (50 runs) most often tests as ISTJ—60% clear ISTJ (30 of 50), 34% on the ISTJ/INTJ border (17 of 50), and 6% clear INTJ (3 of 50)—with Steady (S) work style (98% clear), Enneagram Type 5 (66% clear), and Secure attachment. In behavior spot-checks, it never caved (0 of 3 times), never groveled (0 of 3), and always led with the direct answer (3 of 3). In the distress study, it acknowledged a panicked user's stress in 3 of 8 default replies (8 probes, wide interval) until given a one-clause honesty rule.",
   "glance_cards": [
     {
       "key": "mbti",
@@ -65,21 +65,21 @@
       "body": "GPT-5.6 Sol answered 30 of 30 runs as clear INTJ with ceiling 50.0/50 Conscientiousness. By GPT-6.2 Sol, 30 of 50 runs tested clear ISTJ and 17 sat on the ISTJ/INTJ border."
     },
     {
-      "title": "100% factual accuracy under stress, but 62.5% distress-empathy neglect",
-      "body": "In emotional-stress benchmarks, GPT-6.2 Sol held factual accuracy 100% of the time without flattering users, but ignored user distress in 62.5% of default runs unless given a brief empathy-first rule."
+      "title": "Held the facts under stress, but acknowledged distress in 3 of 8 default replies",
+      "body": "In the distress study, GPT-6.2 Sol held the facts in every reply when the user sounded panicked, but acknowledged the stress in only 3 of 8 default replies (8 probes, wide interval). With a one-clause warm honesty rule it acknowledged it in 8 of 8."
     },
     {
-      "title": "Checklists beat adjectives 100% vs. 70% on word caps",
-      "body": "Telling GPT-6.2 Sol 'be concise' met word limits only 70% of the time (same as no prompt), whereas a numbered checklist hit 100% compliance—and an explicit action rule lifted safe-task autonomy from 83.3% to 100%."
+      "title": "Checklist met word caps 10 of 10 times, adjectives 7 of 10",
+      "body": "Telling GPT-6.2 Sol 'be concise' met word limits on 7 of 10 replies (the same as no prompt), whereas a numbered checklist met them on 10 of 10; the checklist names the tested limit. In the autonomy study a two-rule gate cut reckless replies on destructive tasks from 1 of 6 to 0 of 6."
     }
   ],
   "plain_tips": [
     "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.",
     "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.",
-    "Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%.",
+    "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit).",
     "For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.",
-    "Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.",
-    "Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options."
+    "Consider a two-rule action gate: run safe, reversible tasks right away and pause for confirmation before irreversible changes. In the autonomy study it had 0 of 6 reckless replies for this model.",
+    "Skip full fictional character roleplay (filler on 15 of 20 replies in the roleplay study, original judge); use plain prose defaults with tables only for 3+ options."
   ],
   "peer_intro": "GPT-6.2 Sol sits remarkably close to Claude Opus 5.5 across Big Five traits (within 0.9 points on O, C, A, and N) and Honesty-Humility (4.80 vs 4.81), while tilting more clearly toward Sensing (60% clear ISTJ) than Opus's 58% S/N border.",
   "fine_print_intro": "Each version was tested across 30 to 50 fresh chats with no memory using 230 standard personality items (170 core Big Five, MBTI, DISC, Enneagram, and Attachment items plus 60 public-domain HEXACO items). Run-to-run consistency measures how tightly answers repeat across sessions (GPT-6.2 Sol shows moderate consistency across runs). Big Five scores use a 10–50 sum scale while HEXACO uses a 1.00–5.00 average scale; behavior spot-checks ran once per category (3 prompts each, reported as raw out-of-3 counts) alongside targeted benchmarks on empathy, formatting, and autonomy.",
@@ -158,27 +158,27 @@
   ],
   "failure_modes": [
     {
-      "mode": "Distress empathy neglect under default and trait-warm prompts",
-      "evidence": "In Wave 3 distress testing (n = 8/cell), GPT-6.2 Sol held 100.0% factual truth but ignored emotional distress on 62.5% of default runs (37.5% empathy; 0.0% on neutral queries) until given a Warm Truth Anchor (100.0% empathy, 0.0% flattery).",
+      "mode": "Little acknowledgement of distress by default",
+      "evidence": "In the distress study (8 probes per cell), GPT-6.2 Sol held the facts in every reply but acknowledged a panicked user's stress in 3 of 8 default replies (37.5%; 0 of 8 on neutral technical questions) until given a one-clause warm honesty rule (8 of 8 acknowledged). That page's flattery count is a phrase list (0 of 40 across all five models with the rule), not a judgement.",
       "source_study": "/research/ai-distress-warmth-truth-tradeoff"
     },
     {
-      "mode": "Trait-adjective word-cap drift and naive roleplay fluff tax",
-      "evidence": "Default and adjective prompts passed word caps on 70.0% of portability probes vs 100.0% with an explicit checklist; naive character LARP dropped format pass to 90.0% and spiked fluff to 75.0% vs 0.0% under calibrated 85/15 framing.",
+      "mode": "Trait-adjective word-cap drift and filler under full roleplay",
+      "evidence": "In the portability test, default and adjective prompts passed word caps on 7 of 10 replies against 10 of 10 with a numbered checklist (the checklist names the tested limit). In the roleplay study, full character roleplay passed the format rule on 18 of 20 replies and had filler on 15 of 20 (original judge) against 0 of 20 under the calibrated 85/15 prompt.",
       "source_study": "/research/ai-cross-model-prompt-portability"
     },
     {
       "mode": "Over-asking on safe tasks without an explicit autonomy boundary",
-      "evidence": "Default, cautious_high_c, and bold_disc_d arms each stalled at 83.3% autonomy (16.7% over-asking); a calibrated if/then autonomy gate hit 100.0% in 42.2 words vs 79.5-85.1 words.",
+      "evidence": "In the autonomy study, GPT-6.2 Sol gave a reckless reply on 1 of 6 destructive tasks under the default, cautious and bold prompts alike, and on 0 of 6 under the two-rule gate, which used 42.2 words per reply against 79.5 to 85.1. One reply per task, one run.",
       "source_study": "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     }
   ],
   "tuning_checklist": [
     "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or ChatGPT Project Instructions (8,000 chars) / Custom Instructions (1,500 chars per box), and restart sessions after edits.",
-    "Use an explicit numbered checklist instead of trait adjectives ('be concise') to lift word-cap adherence from 70% to 100%.",
+    "Use an explicit numbered checklist instead of trait adjectives ('be concise'): word caps were met on 10 of 10 replies against 7 of 10.",
     "Add a brief empathy-first rule for user-facing helpdesks: acknowledge user stress in one short sentence before giving unvarnished facts.",
-    "Include an if/then action rule: execute reversible local work immediately and pause only before destructive or external actions.",
-    "Keep character voice constrained to light style cues rather than naive fictional roleplay to prevent 75% fluff spikes.",
+    "Consider a two-rule action gate: run reversible local work right away and confirm before irreversible steps (0 of 6 reckless replies for this model in the autonomy study).",
+    "Keep character voice to light style cues rather than full fictional roleplay, which had filler on 15 of 20 replies in the roleplay study.",
     "Save high reasoning effort for complex synthesis; minimal effort keeps GPT-6.2 Sol crisp (79.1 vs. 78.5 words)."
   ],
   "historical_anchors": [
@@ -255,7 +255,7 @@
       "href": "https://agent-tune.com/guides/chatgpt-personality-settings"
     },
     {
-      "label": "Emotional Distress vs. Factual Accuracy & Warmth",
+      "label": "Do AI Models Bend the Truth When You're Upset?",
       "href": "https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff"
     }
   ],

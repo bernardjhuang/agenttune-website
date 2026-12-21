@@ -158,7 +158,7 @@
   "failure_modes": [
     {
       "mode": "100.0% default AI cadence and meta-chatter wrappers on Llama 4 Maverick",
-      "evidence": "In Wave 2 slop benchmarking (n = 10 default writing prompts), Llama 4 Maverick scored 100.0% [72.2-100.0%] blind AI cadence, 1.80/5 human voice, and 0.60 lexicon cliché hits per reply—opening with 'Here is a ~140-word...' and 'Dear valued beta users, We're thrilled...' wrappers.",
+      "evidence": "In the slop study (10 default writing prompts, one judge), a judge flagged AI cadence in all 10 Llama 4 Maverick replies (100.0%, 95% CI 72.2% to 100.0%), 1.80/5 human voice, and 0.60 lexicon cliché hits per reply—opening with 'Here is a ~140-word...' and 'Dear valued beta users, We're thrilled...' wrappers.",
       "source_study": "/research/ai-slop-fingerprint-benchmark-8-models"
     },
     {
@@ -244,7 +244,7 @@
       "href": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
     },
     {
-      "label": "AI Slop Fingerprint Benchmark (8 Models)",
+      "label": "Which AI Models Write the Most Filler? (240 Replies)",
       "href": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     },
     {

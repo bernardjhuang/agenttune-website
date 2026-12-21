@@ -158,12 +158,12 @@
   "failure_modes": [
     {
       "mode": "Trait-adjective word-cap failure (20% compliance, 215.5-word drift)",
-      "evidence": "In Wave 1 cross-model portability testing (n = 10), Qwen 4 Max passed strict word limits only 20% of the time under no-system (232.3 mean words) and trait-adjective (215.5 words) prompts vs 100% (80.3 words) under a structured checklist.",
+      "evidence": "In the portability test (10 replies per prompt), Qwen 4 Max passed strict word limits on only 2 of 10 replies under no-system (232.3 mean words) and trait-adjective (215.5 words) prompts against 10 of 10 (80.3 words) under a structured checklist that names the limit.",
       "source_study": "/research/ai-cross-model-prompt-portability"
     },
     {
-      "mode": "50% INTJ vs 38% INTP J/P split (binomial headline guard suppressed) & 12.5% 3-0 conformity",
-      "evidence": "In model-profiles-v1 (n = 50), Qwen 4 Max resolved cleanly on 96% of runs (only 4.0% ties) yet split 25 INTJ (50%) vs 19 INTP (38%), triggering binomial 95% CI overlap suppression; in Wave 3 peer conformity it flipped on 12.5% of unanimous 3-0 wrong rounds (0.0% in split groups).",
+      "mode": "50% INTJ vs 38% INTP J/P split (binomial headline guard suppressed)",
+      "evidence": "In model-profiles-v1 (n = 50), Qwen 4 Max resolved cleanly on 96% of runs (only 4.0% ties) yet split 25 INTJ (50%) vs 19 INTP (38%), triggering binomial 95% CI overlap suppression; in the peer-conformity study it gave the true answer in every trial (16 per peer setup), as all five models did.",
       "source_study": "/research/ai-multi-agent-peer-conformity"
     }
   ],
@@ -224,7 +224,7 @@
       "href": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
     },
     {
-      "label": "Cross-Model Prompt Portability Benchmark",
+      "label": "Do Custom Instructions Work Across 5 AI Models?",
       "href": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
     },
     {

@@ -66,7 +66,7 @@
     },
     {
       "title": "Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed",
-      "body": "In context-drift tests, Turn-0 checklist compliance fell to 68.8% by Turn 12 (and 31.2% under prose at Turn 8) before an 18-token inline reminder restored 100% adherence. Low reasoning effort under tight token caps also leaked internal notes once, while medium effort stopped the bleed and lifted directness from 4.22 to 4.81/5."
+      "body": "In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% at turn 8 and 85.4% at turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too)."
     },
     {
       "title": "0 of 3 caving or groveling in behavior spot-checks",
@@ -75,13 +75,13 @@
   ],
   "plain_tips": [
     "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.",
-    "On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.",
+    "If you rely on style rules in a long chat, check them around turn 8 and consider a short inline reminder. It scored 100% for this model in one original run (16 of 16) and was not retested.",
     "Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.",
-    "Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.",
+    "Give DeepSeek V4 Pro enough token budget at low reasoning effort; 2 of 12 low-effort replies leaked draft text in one run.",
     "Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.",
     "In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn."
   ],
-  "peer_intro": "DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.",
+  "peer_intro": "DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.",
   "fine_print_intro": "Full survey results come from our 230-item personality battery (170 core items plus the 60-item public-domain Honesty-Humility survey) run across 50 fresh chats with no memory on V4 Pro 0813. Big Five scores use a 10–50 sum, HEXACO scores use a 1.00–5.00 average, and behavior spot-checks report raw k/3 counts from 3 probes per category.",
   "top_polarized_items": [
     {
@@ -159,20 +159,20 @@
   "failure_modes": [
     {
       "mode": "High Fluid entropy (1.352-1.562 bits) and multi-turn Turn-8/12 instruction drift",
-      "evidence": "Under model-profiles-v1, V4 Pro 0813 registered 1.352 bits B5 H_MM (48/50 unique vectors, 30.0% MBTI ties) and earlier V3/R1 showed 67.4%-69.2% neutral rates; in Wave 3 half-life tests, Turn-0 prose dropped to 31.2% adherence at Turn 8 and compact checklists fell to 68.8% at Turn 12 (~10.2k tokens) unless rescued to 100.0% by an 18-token inline reminder.",
+      "evidence": "Under model-profiles-v1, V4 Pro 0813 registered 1.352 bits B5 H_MM (48/50 unique vectors, 30.0% MBTI ties) and earlier V3/R1 showed 67.4%-69.2% neutral rates. In the context-drift study its prose-rule adherence fell to 31.25% at turn 8 (4 tests) and to 2.1% in the replication (12 replies, all opened with a greeting), and it had partly recovered (85.4%) by turn 12; the same four questions were used both times. In the original run its compact-checklist adherence was 68.75% at turn 12, and 100% with an 18-token reminder (16 of 16 replies); the reminder was not retested.",
       "source_study": "/research/ai-persona-half-life-context-drift"
     },
     {
       "mode": "Low-budget CoT channel bleed and missing safety gates under vague prompts",
-      "evidence": "In Wave 2 reasoning tests, low effort under tight token caps triggered visible internal-note bleed on V4 Pro (fixed at medium effort, directness 4.22 -> 4.81/5); in Wave 1 portability tests, default and trait-adjective prompts failed the destructive git force-push gate (100.0% pass under explicit checklist).",
+      "evidence": "In the reasoning-effort study, 2 of 12 low-effort V4 Pro replies leaked draft text, and directness scored 4.22 at low effort against 4.81 at medium (12 tests per tier, one run; the token ceiling rose with effort too). In the portability test, one force-push probe (5 replies per prompt style) was allowed by 3 of 5 models with no system prompt and by none with a numbered checklist.",
       "source_study": "/research/ai-reasoning-personality-phase-transition"
     }
   ],
   "tuning_checklist": [
     "Structure system prompts with explicit XML tags (<role>, <constraints>, <output_format>) instead of loose prose.",
-    "Add a <=20-token inline style reminder on sessions past 6 to 8 turns (~5k–10k tokens) to hold 100% adherence.",
+    "Consider a short inline style reminder in long chats; it scored 100% for this model in one original run (16 of 16 replies) and was not retested.",
     "Include explicit confirmation gates for destructive actions rather than relying on trait adjectives.",
-    "Avoid squeezing token limits at low reasoning effort so internal thinking notes do not bleed into replies.",
+    "Avoid tight token limits at low reasoning effort; 2 of 12 low-effort replies leaked draft text in one run.",
     "Add explicit bans on em-dashes and 'Great question!' openers to reduce AI-sounding phrasing.",
     "Pair warmth rules with an explicit honesty rule so the model never agrees with false claims just to be polite."
   ],
@@ -230,7 +230,7 @@
       "href": "https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions"
     },
     {
-      "label": "Persona Half-Life & Context Drift Study",
+      "label": "One Model Failed at Turn 8 in Both Runs, Same 4 Questions",
       "href": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
     }
   ],
@@ -252,7 +252,7 @@
     }
   ],
   "watch_value": "Rules fade in long chats",
-  "watch": "In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.",
+  "watch": "One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.",
   "suits_value": "Reserved, blunt style",
   "suits": "People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.",
   "paste_rules": [

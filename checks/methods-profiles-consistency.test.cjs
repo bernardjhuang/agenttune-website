@@ -76,7 +76,7 @@ test("Cohere Command A, which answered the midpoint on every item, is left out o
   assert.equal(ev.headlines.find((h) => h.id === "a-cohere").finding, null);
   const rank = json("research/src/ai-personality-rankings.json");
   assert.doesNotMatch(rank.answer, /Cohere Command[^.]*scores lowest/);
-  assert.match(rank.answer, /Cohere Command A \(which answered the midpoint on every item\)/);
+  assert.match(rank.answer, /Cohere Command A is left out of both ranges: it answered the midpoint on every item/);
   assert.match(text(rank.sections[0].html), /Cohere Command answered the midpoint on every item \(no usable answers\) and is left out of this range/);
 });
 

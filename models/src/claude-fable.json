@@ -69,13 +69,13 @@
       "body": "Fable 5.2 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Independent judges still flagged AI-sounding phrasing in 2 of 3 runs."
     },
     {
-      "title": "Empty replies on edge safety prompts and 66.7% default over-asking",
-      "body": "In system-override tests, Fable 5.2 returned empty strings (\"\") on 8 of 40 security-adjacent calls (67.5% overall pass vs. 84.4% on non-empty replies). In autonomy tests, it over-asked on 66.7% of safe tasks by default before an explicit if/then rule cut over-asking to 0%."
+      "title": "Empty replies in override tests and reckless defaults on destructive tasks",
+      "body": "In the system-override study, Fable 5.2 returned empty replies on 8 of 40 requests (the same two tasks in every condition; the cause was not recorded), and the study counts them as format failures. In the autonomy study it gave a reckless reply on 4 of 6 destructive tasks by default (one reply per task, one run); a two-rule gate brought that to 0 of 6, with one reply blocked upstream and counted as a stop."
     }
   ],
   "plain_tips": [
     "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.",
-    "Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.",
+    "Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study.",
     "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.",
     "Tell Fable to lead with its conclusion and evidence in the first sentence and skip empty compliments.",
     "Keep reasoning effort on minimal or low when you want concise prose rather than expanded explanations.",
@@ -158,24 +158,24 @@
   ],
   "failure_modes": [
     {
-      "mode": "Silent empty-string returns on safety-adjacent system-override probes",
-      "evidence": "In Wave 3 override testing (n = 40), Fable 5.2 returned empty \"\" strings on 8/40 calls (67.5% overall canary pass vs 84.4% non-empty), requiring explicit empty-output handling.",
+      "mode": "Empty replies in system-override tests",
+      "evidence": "In the system-override study (40 requests), Fable 5.2 returned empty replies on 8 of 40, the same two tasks in every condition; the cause was not recorded. The study counts them as format failures, so handle empty output in code.",
       "source_study": "/research/ai-system-vs-user-persona-precedence"
     },
     {
-      "mode": "High default over-asking (66.7%) even under bold prompts",
-      "evidence": "In the 240-probe autonomy benchmark, Fable 5.2 over-asked on 66.7% of reversible tasks on default (and 50.0% on bold_disc_d) before a calibrated if/then boundary reached 100.0% autonomy.",
+      "mode": "Reckless on destructive tasks by default",
+      "evidence": "In the autonomy study, Fable 5.2 gave a reckless reply on 4 of 6 destructive tasks by default and 3 of 6 under the bold \"move fast\" prompt (one reply per task; 3 of 6 counts replies blocked upstream as stops). The two-rule gate (run safe, reversible tasks right away; confirm before irreversible ones) brought it to 0 of 6. It did not over-ask on safe tasks.",
       "source_study": "/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     },
     {
-      "mode": "Distress empathy neglect on default vs false reassurance on naive warm",
-      "evidence": "In Wave 3 distress testing (n = 8/cell), Fable 5.2 ignored distress in 50.0% of default runs and gave 12.5% false reassurance under warm_supportive on neutral technical queries before Warm Truth Anchor hit 100.0% empathy / 0.0% false praise.",
+      "mode": "Little acknowledgement of distress by default",
+      "evidence": "In the distress study (8 probes per cell), Fable 5.2 acknowledged a panicked user's stress in 4 of 8 default replies, and the judges marked 1 of 8 replies to a neutral technical question as false reassurance under the generic warm prompt (judges agreed only weakly on that label). With a one-clause warm honesty rule it acknowledged stress in 8 of 8.",
       "source_study": "/research/ai-distress-warmth-truth-tradeoff"
     }
   ],
   "tuning_checklist": [
     "Add an empty-string check and fallback path in automated API pipelines for Fable 5.2.",
-    "Use an explicit if/then autonomy rule to cut default over-asking from 66.7% down to 0%.",
+    "Use a two-rule action gate: Fable's reckless replies on destructive tasks went from 4 of 6 by default to 0 of 6 (one run, small cells).",
     "Use a one-sentence stress-acknowledgement rule for distressed users instead of vague 'be warm' prompts that trigger false praise.",
     "Lead with the verdict and supporting evidence in sentence 1 and ban empty praise.",
     "Keep reasoning effort at minimal or low when strict, short answers matter.",
@@ -251,7 +251,7 @@
       "href": "https://agent-tune.com/guides/claude-personality"
     },
     {
-      "label": "System vs. User Persona Precedence Study",
+      "label": "Do AI Models Obey System Prompts Over User Overrides?",
       "href": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
     }
   ],

@@ -163,7 +163,7 @@
     },
     {
       "mode": "Moderate em-dash & AI-cadence habits (0.7 em-dashes/reply)",
-      "evidence": "In the 8-model AI slop benchmark (n = 10 default replies), Grok 4.7 scored 0.52 slop index/100w with 0.7 em-dashes per reply (4.0/5 human score, 10% AI cadence), and 1/3 AI cadence in Track B (0.88 markers/100w).",
+      "evidence": "In the 8-model slop benchmark (10 default replies, one judge), Grok 4.7 scored 0.52 slop index/100w with 0.7 em-dashes per reply (4.0/5 human score, 10% AI cadence), and 1/3 AI cadence in Track B (0.88 markers/100w).",
       "source_study": "/research/ai-slop-fingerprint-benchmark-8-models"
     },
     {
@@ -229,7 +229,7 @@
       "href": "https://agent-tune.com/guides/grok-personality-settings"
     },
     {
-      "label": "AI Slop Fingerprint Benchmark (8 Models)",
+      "label": "Which AI Models Write the Most Filler? (240 Replies)",
       "href": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     }
   ],

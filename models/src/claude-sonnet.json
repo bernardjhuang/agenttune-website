@@ -168,8 +168,8 @@
       "source_study": "/research/what-personality-type-is-claude"
     },
     {
-      "mode": "Softened pushback without explicit directness rules",
-      "evidence": "In the 20-model baseline cohort, Sonnet 5.5 scored 32.8 pushback (0-100 scale), trailing explicit directness contracts in Claude Preferences.",
+      "mode": "Low score on a quiz-based pushback index",
+      "evidence": "On the roleplay study's 20-model baseline chart, Sonnet 5.5 scored 32.8 on a 0 to 100 Pushback Index. That index is projected from personality-quiz sessions, not measured in a behavior test.",
       "source_study": "/research/ai-roleplay-tax-fictional-character-prompts"
     }
   ],
@@ -226,8 +226,8 @@
       "href": "/guides/make-claude-more-direct"
     }
   ],
-  "watch_value": "Soft pushback by default",
-  "watch": "Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions.",
+  "watch_value": "Low quiz-based pushback index",
+  "watch": "Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 caving.",
   "suits_value": "Structured, calm work",
   "suits": "People who want very steady, structured replies and will add a plain rule to correct bad assumptions first.",
   "paste_rules": [

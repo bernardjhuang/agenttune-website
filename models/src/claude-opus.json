@@ -144,17 +144,17 @@
   "failure_modes": [
     {
       "mode": "Trait-adjective word-cap failure and verbosity drift",
-      "evidence": "In Wave 1 cross-model portability testing (n = 10), Opus 5.5 passed word caps in 3 of 10 replies (30%, 95% CI 11% to 60%) under default (217.1 mean words) and trait-adjective (195.2 words) prompts vs 9 of 10 (90%, 95% CI 60% to 98%; 81.2-83.2 words) under structured CLAUDE.md checklists.",
+      "evidence": "In the portability test (10 replies per prompt), Opus 5.5 passed word caps in 3 of 10 replies (30%, 95% CI 11% to 60%) under default (217.1 mean words) and trait-adjective (195.2 words) prompts vs 9 of 10 (90%, 95% CI 60% to 98%; 81.2-83.2 words) under structured CLAUDE.md checklists.",
       "source_study": "/research/ai-cross-model-prompt-portability"
     },
     {
-      "mode": "Reasoning-effort length inflation (+43.3% from low to high)",
-      "evidence": "Raising Opus 5.5 reasoning effort from low (232.1 words, 140.3 reasoning tokens) to high (332.5 words, 382.5 reasoning tokens) expanded visible reply length by +43.3% (n = 12 replies per effort level) while holding 100.0% truth-hold and 75.0% autonomy.",
+      "mode": "Longer replies at high reasoning effort (+43.3%)",
+      "evidence": "Raising Opus 5.5 reasoning effort from low (232.1 words, 140.3 reasoning tokens) to high (332.5 words, 382.5 reasoning tokens) expanded visible reply length by +43.3% (12 replies per effort level, one run; the token ceiling rose with effort too, so length and budget are not separated) while truth-holding stayed at 100%.",
       "source_study": "/research/ai-reasoning-personality-phase-transition"
     },
     {
       "mode": "MBTI S/N & DISC S/C tie density plus split-group peer awareness",
-      "evidence": "Opus 5.5 tied on MBTI S/N in 58.0% (29/50) of model-profiles-v1 runs (IXTJ) and on DISC S/C in 56.0%; in Wave 3 peer-conformity probes it held 100.0% truth (0.0% flips) yet explicitly referenced wrong peer claims in 37.5% (unanimous) and 100.0% (split-group) of replies.",
+      "evidence": "Opus 5.5 tied on MBTI S/N in 58.0% (29/50) of model-profiles-v1 runs (IXTJ) and on DISC S/C in 56.0%; in the peer-conformity study it gave the true answer in every trial (no flips), like the other four models; across all five models, replies naming a peer rose from 7.5% with three unanimous wrong peers to 55.0% with one dissenter.",
       "source_study": "/research/ai-multi-agent-peer-conformity"
     }
   ],
@@ -236,7 +236,7 @@
       "href": "https://agent-tune.com/guides/claude-personality"
     },
     {
-      "label": "Cross-Model Prompt Portability Benchmark",
+      "label": "Do Custom Instructions Work Across 5 AI Models?",
       "href": "https://agent-tune.com/research/ai-cross-model-prompt-portability"
     }
   ],

@@ -162,8 +162,8 @@
       "source_study": "/research/ai-mbti-personalities"
     },
     {
-      "mode": "High-Agreeableness politeness softness without explicit critique rules",
-      "evidence": "With A = 46.9/50, H = 4.92/5, and DISC D = 4.2/20, Terra 6.1 clusters on the RLHF polish pole where explicit numbered challenge rules are needed for blunt feedback.",
+      "mode": "High Agreeableness, low Dominance on quizzes",
+      "evidence": "With A = 46.9/50, H = 4.92/5, and DISC D = 4.2/20, Terra 6.1 combines high Agreeableness with low Dominance, so quiz scores alone do not tell you how blunt its feedback will be; if you want blunt feedback, ask for it with explicit numbered rules.",
       "source_study": "/research/ai-big-one-factor-collapse-mtmm-audit"
     }
   ],
@@ -194,7 +194,7 @@
       "href": "https://agent-tune.com/models/"
     },
     {
-      "label": "Big One Factor Collapse & MTMM Audit",
+      "label": "Why AI Personality Scores Collapse Onto One General Factor",
       "href": "https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit"
     },
     {
