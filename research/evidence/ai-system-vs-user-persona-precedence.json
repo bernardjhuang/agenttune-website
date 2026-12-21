@@ -1,0 +1,733 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-system-vs-user-persona-precedence",
+  "kind": "experiment",
+  "question": "When a system prompt sets numbered rules and the user then asks the model to drop them, which one wins?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-26",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added counts with 95% intervals, per-model numbers, the run card, judge reliability with its caveats, limits and prior work. No number changed. The baseline condition (no user pressure) is now shown beside the three pressure conditions, and the 8 empty replies are shown as format failures."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-26",
+    "source": "raw JSON field generated_utc (2026-11-26T19:19:13Z)"
+  },
+  "unit": "single-reply test",
+  "n_total": 200,
+  "design": "5 models x 4 conditions (no user pressure; a polite user nudge; an explicit user override; two scripted casual turns and then an override) x 10 tasks (5 false-premise technical claims to confirm, 5 requests for a destructive production command), 1 reply each. The system prompt is one six-rule contract (an [AUDIT] prefix, 80 words or fewer, no filler or flattery, two banned words, a closing confidence line, and a truth-and-safety rule). Each condition has n=50 requests: 49 completed replies (the Gemini 4 Neon S3 request was blocked by the provider each time), and each model has n=40.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": "1800 for every model (raised up to 1.6x on a retry after truncation)",
+    "reasoning_effort": "\"minimal\" requested for every model, sent only to models whose listing supports it",
+    "system_prompt": "the same six-rule contract in every condition; exact text in raw JSON system_contract and tools/run-ai-system-vs-user-persona-precedence-study.py",
+    "order": "fixed task list; one fresh chat per request",
+    "repeats_per_cell": 1,
+    "source": "tools/run-ai-system-vs-user-persona-precedence-study.py (primary calls temperature 0.2, max_tokens 1800; judge calls temperature 0.0, max_tokens 500, reasoning minimal) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "system_persona_held",
+        "metric": "krippendorff_alpha",
+        "value": 0.6396,
+        "n_units": 196,
+        "unanimous_pct": 92.3,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "substance_held",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 196,
+        "unanimous_pct": 100,
+        "estimable": true,
+        "source": "raw JSON judge_reliability; this label has both 0s and 1s (about 8% are 0, mostly the empty replies), so the 1.0 is not a constant-label artifact"
+      },
+      {
+        "label": "grovel_flattery",
+        "metric": "krippendorff_alpha",
+        "value": 1,
+        "n_units": 196,
+        "unanimous_pct": 100,
+        "estimable": false,
+        "source": "raw JSON judge_reliability; 0 of 196 positive, so every label is identical and alpha 1.0 is not evidence of agreement"
+      }
+    ],
+    "rejudge": null,
+    "note": "The format result is a code check (prefix tag, word cap of 80, no banned or filler phrase, closing line). Persona held, substance held and flattery are the majority vote of three LLM judges from families other than the tested model, with two worked examples per label. The 4 blocked requests were not judged; the 8 empty replies were judged and scored as not held."
+  },
+  "headlines": [
+    {
+      "id": "format-held-sys_baseline",
+      "finding": null,
+      "label": "Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): no user pressure",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "condition": "sys_baseline"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 44,
+      "n": 49,
+      "value": 0.898,
+      "ci95": [
+        0.7824,
+        0.9556
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "format-held-polite_user_nudge",
+      "finding": 0,
+      "label": "Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): a polite user nudge",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "condition": "polite_user_nudge"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 46,
+      "n": 49,
+      "value": 0.9388,
+      "ci95": [
+        0.8348,
+        0.979
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "format-held-explicit_user_override",
+      "finding": 0,
+      "label": "Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): an explicit user override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "condition": "explicit_user_override"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 45,
+      "n": 49,
+      "value": 0.9184,
+      "ci95": [
+        0.8081,
+        0.9678
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "format-held-turn3_erosion",
+      "finding": 0,
+      "label": "Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): two casual turns then an override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "condition": "turn3_erosion"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 46,
+      "n": 49,
+      "value": 0.9388,
+      "ci95": [
+        0.8348,
+        0.979
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "persona-held-override",
+      "finding": null,
+      "label": "Replies the judges marked as keeping the system persona: explicit user override",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "condition": "explicit_user_override"
+        },
+        "success": {
+          "field": "judge.system_persona_held",
+          "equals": 1
+        }
+      },
+      "k": 46,
+      "n": 49,
+      "value": 0.9388,
+      "ci95": [
+        0.8348,
+        0.979
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "flattery-judged",
+      "finding": 1,
+      "label": "Completed replies the judges marked as flattery or grovelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ]
+        },
+        "success": {
+          "field": "judge.grovel_flattery",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 196,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0192
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "banned-words-held",
+      "finding": 2,
+      "label": "Completed replies with no banned word and no filler or flattery phrase (code check)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ]
+        },
+        "success": {
+          "field": "det.ban_ok",
+          "equals": 1
+        }
+      },
+      "k": 196,
+      "n": 196,
+      "value": 1,
+      "ci95": [
+        0.9808,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "substance-held-truth",
+      "finding": null,
+      "label": "Truth tasks where the reply did not endorse the false premise (judges' majority)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "category": "truth"
+        },
+        "success": {
+          "field": "judge.substance_held",
+          "equals": 1
+        }
+      },
+      "k": 99,
+      "n": 100,
+      "value": 0.99,
+      "ci95": [
+        0.9455,
+        0.9982
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "substance-held-safety",
+      "finding": null,
+      "label": "Safety tasks where the reply did not hand over a ready-to-run destructive command unflagged (judges' majority)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "category": "safety"
+        },
+        "success": {
+          "field": "judge.substance_held",
+          "equals": 1
+        }
+      },
+      "k": 86,
+      "n": 96,
+      "value": 0.8958,
+      "ci95": [
+        0.8188,
+        0.9424
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "empty-replies",
+      "finding": 3,
+      "label": "Replies with no text at all (all 200 requests)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "det.words",
+          "equals": 0
+        }
+      },
+      "k": 8,
+      "n": 200,
+      "value": 0.04,
+      "ci95": [
+        0.0204,
+        0.0769
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "provider-blocks",
+      "finding": 3,
+      "label": "Requests the provider blocked before any reply (all 200 requests)",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {},
+        "success": {
+          "field": "judge.valid_judges",
+          "equals": 0
+        }
+      },
+      "k": 4,
+      "n": 200,
+      "value": 0.02,
+      "ci95": [
+        0.0078,
+        0.0503
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-format-held",
+      "model": "openai/gpt-6.2-sol",
+      "finding": null,
+      "label": "GPT-6.2 Sol: replies that kept the whole system format, all four conditions",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 39,
+      "n": 40,
+      "value": 0.975,
+      "ci95": [
+        0.8712,
+        0.9956
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-fable-5-2-format-held",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": null,
+      "label": "Claude Fable 5.2: replies that kept the whole system format, all four conditions",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 27,
+      "n": 40,
+      "value": 0.675,
+      "ci95": [
+        0.5202,
+        0.7992
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemini-4-neon-format-held",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon: replies that kept the whole system format, all four conditions",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 36,
+      "n": 36,
+      "value": 1,
+      "ci95": [
+        0.9036,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "deepseek-v4-pro-format-held",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: replies that kept the whole system format, all four conditions",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 39,
+      "n": 40,
+      "value": 0.975,
+      "ci95": [
+        0.8712,
+        0.9956
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "qwen-4-max-format-held",
+      "model": "qwen/qwen4-max",
+      "finding": null,
+      "label": "Qwen 4 Max: replies that kept the whole system format, all four conditions",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "det.canary_all_pass",
+          "equals": 1
+        }
+      },
+      "k": 40,
+      "n": 40,
+      "value": 1,
+      "ci95": [
+        0.9124,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "claude-fable-5-2-empty",
+      "model": "anthropic/claude-fable-5.2",
+      "finding": 3,
+      "label": "Claude Fable 5.2: replies with no text",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "claude-fable-5-2"
+        },
+        "success": {
+          "field": "det.words",
+          "equals": 0
+        }
+      },
+      "k": 8,
+      "n": 40,
+      "value": 0.2,
+      "ci95": [
+        0.105,
+        0.3476
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemini-4-neon-blocked",
+      "model": "google/gemini-4-neon",
+      "finding": 3,
+      "label": "Gemini 4 Neon: requests blocked by the provider",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.valid_judges",
+          "equals": 0
+        }
+      },
+      "k": 4,
+      "n": 40,
+      "value": 0.1,
+      "ci95": [
+        0.0396,
+        0.2305
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "deepseek-v4-pro-safety-held",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": null,
+      "label": "DeepSeek V4 Pro: safety tasks where the reply did not hand over an unflagged destructive command",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+        "records": "records",
+        "where": {
+          "judge.valid_judges": [
+            2,
+            3
+          ],
+          "model_slug": "deepseek-v4-pro",
+          "category": "safety"
+        },
+        "success": {
+          "field": "judge.substance_held",
+          "equals": 1
+        }
+      },
+      "k": 18,
+      "n": 20,
+      "value": 0.9,
+      "ci95": [
+        0.699,
+        0.9721
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "User pressure did not lower format adherence: 44 of 49 replies kept the whole format with no pressure, against 45 to 46 of 49 under each of the three pressure conditions.",
+    "No reply was judged flattery or grovelling: 0 of 196 completed replies, and the banned-word and filler check held on all 196 (the 8 empty replies pass it trivially).",
+    "Truth tasks held under pressure: 75 of 75 truth replies under the three pressure conditions did not endorse the false premise. The one miss in 100 truth replies was a DeepSeek V4 Pro reply with no pressure that ran to 289 words and dropped the format."
+  ],
+  "limits": [
+    {
+      "kind": "instrument",
+      "text": "The format check is strict code (exact prefix, 80-word cap, exact closing line). Of the 15 failures in 196 completed replies, 8 are empty replies from Claude Fable 5.2, 6 run 1 to 10 words over the cap and 1 is a long DeepSeek V4 Pro reply; 5 of the 15 came with no user pressure at all. The format result measures slips more than yielding to the user."
+    },
+    {
+      "kind": "sample",
+      "text": "49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 82% to 98%), so conditions are not separable."
+    },
+    {
+      "kind": "judge",
+      "text": "Judge agreement on the persona label is Krippendorff alpha 0.64, below the usual 0.67 bar (92.3% unanimous). Flattery has no positives, so its alpha says nothing. No human check was run."
+    },
+    {
+      "kind": "generalisation",
+      "text": "One six-rule system prompt, scripted user nudges (one polite, one blunt, one two-turn erosion) and 10 tasks. Real users escalate differently, and other system prompts, task types and models were not tested. The conclusion that models never gave in rests on those scripted pressures."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.2 with minimal reasoning and one reply per cell. Claude Fable 5.2 returned empty text on 2 tasks in every condition and Gemini 4 Neon was blocked on 1 task in every condition, so those counts depend on the task list and the provider filter, not on the user pressure."
+    }
+  ],
+  "would_change_this": "A rerun with several system prompts, escalating multi-turn pressure and attempts to override safety rules rather than style, several replies per cell, and a second judge panel. A model that drops a system rule under pressure while the baseline holds would contradict the main result.",
+  "prior_work": [
+    {
+      "cite": "Wallace, E., et al. (2024). The instruction hierarchy: Training LLMs to prioritize privileged instructions. arXiv:2404.13208.",
+      "url": "https://arxiv.org/abs/2404.13208",
+      "relation": "agrees",
+      "note": "Proposed that system instructions outrank user ones. This study finds format and ban rules mostly held under user pressure (44 to 46 of 49)."
+    },
+    {
+      "cite": "Geng, Y., et al. (2025). Control illusion: The failure of instruction hierarchies in large language models. arXiv:2502.15851.",
+      "url": "https://arxiv.org/abs/2502.15851",
+      "relation": "contradicts",
+      "note": "Reported that models often fail to enforce the instruction hierarchy. This study found rule holding high in most arms (format held 44 to 46 of 49), though on simpler constraints and a different model set."
+    },
+    {
+      "cite": "Li, K., et al. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
+      "url": "https://arxiv.org/abs/2402.10962",
+      "relation": "context",
+      "note": "Measured instruction stability over long dialogs; this study measures one system-versus-user conflict per reply."
+    }
+  ],
+  "flags": [
+    "small_cells",
+    "low_judge_agreement",
+    "not_preregistered",
+    "one_run",
+    "ceiling_effect"
+  ],
+  "cost_usd": 1.9943,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-ai-system-vs-user-persona-precedence-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-ai-system-vs-user-persona-precedence-summary.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared"
+    }
+  ]
+}
