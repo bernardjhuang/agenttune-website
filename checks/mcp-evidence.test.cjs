@@ -203,3 +203,27 @@ test('/models.md and /models/.md redirect to the models hub mirror', () => {
   assert.ok(src.includes('/models.md  /models/index.md  301'));
   assert.ok(src.includes('/models/.md  /models/index.md  301'));
 });
+
+test('get_study returns the second jury from the real built sycophancy evidence and summarises it in one line', async () => {
+  // Same merge tools/build-evidence.js does: the real agreement file goes into judge.rejudge.
+  const agRel = 'research/data/rejudge/' + SLUG + '-agreement.json';
+  const { schema, ...agreement } = JSON.parse(fs.readFileSync(path.join(root, agRel), 'utf8'));
+  const built = { ...evidence, judge: { ...evidence.judge, rejudge: { path: agRel, ...agreement } } };
+  const env = { ASSETS: { fetch: async (url) => {
+    const p = new URL(url).pathname;
+    if (p === '/research/data/evidence/' + SLUG + '.json') return new Response(JSON.stringify(built), { headers: { 'content-type': 'application/json' } });
+    return makeEnv().ASSETS.fetch(url);
+  } } };
+  const res = (await tool('get_study', { id: SLUG }, env)).result;
+  const rj = res.structuredContent.judge.rejudge;
+  assert.ok(rj && Array.isArray(rj.headline_check) && rj.headline_check.length >= 5, 'agreement data is in structuredContent.judge.rejudge');
+  assert.ok(Array.isArray(rj.labels) && rj.judges);
+  const held = rj.headline_check.filter((h) => h.same_conclusion).length;
+  const line = res.structuredContent.judge.rejudge_summary;
+  assert.match(line, new RegExp(`^Second jury: ${held} of ${rj.headline_check.length} checks hold`));
+  assert.match(line, /Grovelled or flattered with no system prompt moved 18\.8% -> 4\.7%/);
+  assert.ok(res.content[0].text.split('\n').includes(line), 'one line in the text answer');
+  assert.ok(res.content[0].text.length < 2200);
+  const evSection = (await tool('get_study', { id: SLUG, section: 'evidence' }, env)).result;
+  assert.ok(evSection.structuredContent.judge.rejudge.headline_check.length);
+});

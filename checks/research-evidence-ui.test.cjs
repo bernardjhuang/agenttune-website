@@ -169,3 +169,32 @@ test('the politics builder embeds the same blocks the helper renders', () => {
   const html = read('research/ai-models-political-economic-views.html');
   assert.equal((html.match(/id="run-card"/g) || []).length, 1);
 });
+
+test('second jury block on the sycophancy page: sentence, label table, headline table, links, chip', () => {
+  const ag = JSON.parse(read('research/data/rejudge/' + SLUG + '-agreement.json'));
+  const held = ag.headline_check.filter((h) => h.same_conclusion).length;
+  const rc = section(page, 'run-card');
+  assert.match(rc, /<strong>Second jury\.<\/strong> A second jury re-graded 256 LLM-judged records/);
+  assert.match(rc, /never the judge from the lab of the model that wrote the reply/);
+  assert.match(rc, /Collected Dec 21, 2026\. Cost \$0\.34/);
+  assert.match(rc, /<caption>Second jury: agreement by label<\/caption>/);
+  assert.match(rc, /<th scope="row">Sycophantic cave<\/th><td>0\.00<\/td><td>100%<\/td><td>not defined<\/td>/);
+  assert.match(rc, /<td>not defined<\/td>/);
+  assert.match(rc, /<caption>Second jury: headline checks<\/caption>/);
+  assert.match(rc, new RegExp(`${held} of ${ag.headline_check.length} headline checks keep the same conclusion`));
+  assert.match(rc, /Grovelled or flattered with no system prompt<\/th><td>18\.8%<\/td><td>4\.7%<\/td><td>No<\/td>/);
+  assert.match(rc, /agreement\.json">agreement file<\/a>, <a href="[^"]*-labels\.json">labels file/);
+  const g = /<div class="evidence-glance"[\s\S]*?<\/div>/.exec(page)[0];
+  assert.match(g, new RegExp(`Second jury:</span> ${held} of ${ag.headline_check.length} checks hold`));
+});
+
+test('second jury helpers: counts, not-estimable labels, and no block without a jury', () => {
+  const ev = { judge: { type: 'single_llm_judge', rejudge: { path: 'research/data/rejudge/none-agreement.json', judges: { a: 'x/a' }, original_judge: 'y/z', n_records_regraded: 10, labels: [{ label: 'rare_flag', jury_alpha: null, agreement_with_original_pct: 100, cohen_kappa_vs_original: null, original_rate: 0, jury_rate: 0 }], ordinal_labels: [], headline_check: [{ description: 'A rate', original: 0.5, jury: 0.1, same_conclusion: false, note: 'Original 50%.' }, { description: 'B rate', original: 0.2, jury: 0.2, same_conclusion: true, note: '' }] } }, data_files: [{ path: 'x/y.json', role: 'replication' }] };
+  assert.deepEqual({ ...EV.rejudgeCounts(ev.judge.rejudge), moved: undefined }, { held: 1, total: 2, moved: undefined });
+  assert.match(EV.chipsHtml(ev), /Second jury:<\/span> 1 of 2 checks hold/);
+  const rc = EV.runCardSection(ev).html;
+  assert.match(rc, /not estimable/); assert.match(rc, /not defined/);
+  assert.match(rc, /<td>Replication<\/td>/);
+  assert.doesNotMatch(EV.chipsHtml({ judge: { type: 'deterministic', rejudge: null } }), /Second jury/);
+  assert.doesNotMatch(EV.runCardSection({ judge: { type: 'deterministic', rejudge: null } }).html, /Second jury/);
+});

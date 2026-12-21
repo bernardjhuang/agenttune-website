@@ -99,6 +99,7 @@ const METRIC_NAME = {
   percent_agreement: "Percent agreement",
   agreement: "Agreement"
 };
+const ROLE_TEXT = { replication: "Replication", rejudge: "Second jury" };
 const humanize = (s) => String(s || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 // ---------- version, dates ----------
@@ -148,7 +149,7 @@ function tileEvidenceHtml(ev, index) {
 }
 
 // ---------- evidence at a glance ----------
-function chipsHtml(ev) {
+function chipsHtml(ev, root = ROOT) {
   if (!ev) return "";
   const chips = [];
   if (STATUS[ev.status]) chips.push(`<li><span class="evidence-chip-key">Status:</span> ${STATUS[ev.status]}</li>`);
@@ -162,6 +163,8 @@ function chipsHtml(ev) {
     const s = ev.collected.start, e = ev.collected.end;
     chips.push(`<li><span class="evidence-chip-key">Run:</span> ${esc(e && e !== s ? `${shortDate(s)} to ${shortDate(e)}` : shortDate(s))}</li>`);
   }
+  const rjr = loadRejudge(ev, root);
+  if (rjr) { const c = rejudgeCounts(rjr.data); if (c.total) chips.push(`<li><span class="evidence-chip-key">Second jury:</span> ${c.held} of ${c.total} checks hold</li>`); }
   if (ev.version) chips.push(`<li><span class="evidence-chip-key">Version:</span> ${esc(ev.version)}</li>`);
   const flags = (ev.flags || []).filter((f) => FLAG_TEXT[f]);
   return `
@@ -182,27 +185,67 @@ const modelLabel = (ev, id) => {
 };
 const code = (s) => `<code>${esc(s)}</code>`;
 
-function rejudgeSummary(ev, root = ROOT) {
-  const rj = ev.judge && ev.judge.rejudge;
-  if (!rj) return "";
-  let data = null, link = "";
-  if (typeof rj === "string") {
-    link = ` <a href="${escAttr(fileUrl(rj))}">Open the agreement file</a>.`;
-    try { data = JSON.parse(fs.readFileSync(path.join(root, rj), "utf8")); } catch { data = null; }
-  } else if (typeof rj === "object") data = rj;
-  let facts = [];
-  if (data && typeof data === "object") {
-    const src = data.summary && typeof data.summary === "object" ? data.summary : data;
-    facts = Object.entries(src)
-      .filter(([, v]) => ["string", "number", "boolean"].includes(typeof v))
-      .slice(0, 8)
-      .map(([k, v]) => [humanize(k), String(v)]);
-    if (typeof data.summary === "string") facts.unshift(["Summary", data.summary]);
+// ---------- second jury ----------
+// Reads the agreement file named by judge.rejudge (a path), or an object already merged in by build-evidence.
+function loadRejudge(ev, root = ROOT) {
+  const rj = ev && ev.judge && ev.judge.rejudge;
+  if (!rj) return null;
+  if (typeof rj === "object") return { data: rj, rel: rj.path || null };
+  try { return { data: JSON.parse(fs.readFileSync(path.join(root, rj), "utf8")), rel: rj }; } catch { return null; }
+}
+// Text of one value in a headline check, read from the check's note and description.
+function checkValue(h, v) {
+  if (v == null || !Number.isFinite(Number(v))) return "not recorded";
+  const note = String(h.note || ""), desc = String(h.description || "");
+  const x = Number(v), sign = x > 0 ? "+" : "";
+  if (/^Difference/.test(note)) return /\(1 to 5\)/.test(desc) ? `${sign}${fmtNum(x)} points` : `${sign}${fmtNum(x * 100)} points`;
+  if (/^Original mean/.test(note) || /\(1 to 5\)/.test(desc)) return x.toFixed(2);
+  return x === 0 ? "0%" : `${Number((x * 100).toFixed(1))}%`;
+}
+const plainDesc = (d) => String(d || "").replace(/\s*\((?:page|original page)[^)]*\)\s*$/i, "");
+// "6 of 8 checks hold" counts, plus the checks that did not.
+function rejudgeCounts(data) {
+  const hc = Array.isArray(data && data.headline_check) ? data.headline_check : [];
+  const held = hc.filter((h) => h.same_conclusion === true).length;
+  return { held, total: hc.length, moved: hc.filter((h) => h.same_conclusion !== true) };
+}
+function rejudgeBlock(ev, root = ROOT) {
+  const r = loadRejudge(ev, root);
+  if (!r) return "";
+  const d = r.data, rel = r.rel;
+  const judges = Object.values(d.judges || {});
+  const bits = [`<p><strong>Second jury.</strong> A second jury re-graded ${d.n_records_regraded != null ? esc(Number(d.n_records_regraded).toLocaleString("en-US")) : "the"} LLM-judged records of this study${d.n_records_in_source != null && d.n_records_regraded !== d.n_records_in_source ? ` (of ${esc(Number(d.n_records_in_source).toLocaleString("en-US"))} in the data file)` : ""}. Protocol: ${esc(d.protocol || "3-family blind jury")}. Each reply was graded blind by three of ${judges.length === 4 ? "four" : judges.length || "the"} judges${judges.length ? ` (${judges.map(code).join(", ")})` : ""}, never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was ${d.original_judge ? code(d.original_judge) : "not recorded"}.${d.collected ? ` Collected ${esc(shortDate(d.collected))}.` : ""}${d.cost_usd != null && Number.isFinite(Number(d.cost_usd)) ? ` Cost $${Number(d.cost_usd).toFixed(2)} in model calls.` : ""}</p>`];
+  const labelRows = [];
+  for (const l of d.labels || []) {
+    labelRows.push([esc(humanize(l.label)),
+      l.jury_alpha == null ? "not estimable" : esc(Number(l.jury_alpha).toFixed(2)),
+      l.agreement_with_original_pct != null ? esc(`${fmtNum(l.agreement_with_original_pct)}%`) : "not recorded",
+      l.cohen_kappa_vs_original == null ? "not defined" : esc(Number(l.cohen_kappa_vs_original).toFixed(2)),
+      esc(pctText(l.original_rate)), esc(pctText(l.jury_rate))]);
   }
-  const body = facts.length
-    ? table("Second-jury re-grade", ["Measure", "Value"], facts.map(([k, v]) => [esc(k), esc(v)]))
-    : "";
-  return `<p>A second jury re-graded this study.${link}</p>${body}`;
+  for (const l of d.ordinal_labels || []) {
+    labelRows.push([esc(`${humanize(l.label)} (1 to 5 score)`),
+      l.jury_alpha_ordinal == null ? "not estimable" : esc(Number(l.jury_alpha_ordinal).toFixed(2)),
+      l.exact_agreement_with_original_pct != null ? esc(`${fmtNum(l.exact_agreement_with_original_pct)}% exact`) : "not recorded",
+      "not defined",
+      esc(`mean ${Number(l.original_mean).toFixed(2)}`), esc(`mean ${Number(l.jury_mean).toFixed(2)}`)]);
+  }
+  if (labelRows.length) {
+    bits.push(table("Second jury: agreement by label", ["Label", "Jury alpha", "Agreement with original judge", "Cohen's kappa", "Original rate", "Jury rate"], labelRows));
+    bits.push(`<p>Alpha says how far the three jurors agree with each other. Alpha and kappa are unstable for rare labels, so read them with the rates.</p>`);
+  }
+  const hc = Array.isArray(d.headline_check) ? d.headline_check : [];
+  if (hc.length) {
+    const c = rejudgeCounts(d);
+    bits.push(`<p>${c.held} of ${c.total} headline checks keep the same conclusion.${c.moved.length ? ` Changed: ${c.moved.map((h) => esc(plainDesc(h.description))).join("; ")}.` : ""}</p>`);
+    bits.push(table("Second jury: headline checks", ["Headline", "Original judge", "Second jury", "Same conclusion", "Note"], hc.map((h) => [
+      esc(plainDesc(h.description)), esc(checkValue(h, h.original)), esc(checkValue(h, h.jury)), h.same_conclusion ? "Yes" : "No", esc(h.note || "")])));
+  }
+  if (rel) {
+    const labels = rel.replace(/-agreement\.json$/, "-labels.json");
+    bits.push(`<p>Files: <a href="${escAttr(fileUrl(rel))}">agreement file</a>${labels !== rel && fileInfo(labels, root) ? `, <a href="${escAttr(fileUrl(labels))}">labels file</a> (every juror's verdict by record)` : ""}.</p>`);
+  }
+  return bits.join("\n        ");
 }
 
 // ---------- run card ----------
@@ -260,7 +303,7 @@ function runCardSection(ev, root = ROOT) {
     } else {
       parts.push(`<p>This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.</p>`);
     }
-    const rj = rejudgeSummary(ev, root);
+    const rj = rejudgeBlock(ev, root);
     if (rj) parts.push(rj);
   }
 
@@ -268,7 +311,7 @@ function runCardSection(ev, root = ROOT) {
     parts.push(`<h3>Data files</h3>`);
     parts.push(table("Data files", ["File", "Role", "SHA-256 (first 12)"], ev.data_files.map((f) => {
       const info = fileInfo(f.path, root);
-      return [`<a href="${escAttr(fileUrl(f.path))}">${esc(path.posix.basename(f.path))}</a>`, esc(humanize(f.role)), info ? code(info.sha256.slice(0, 12)) : "not recorded"];
+      return [`<a href="${escAttr(fileUrl(f.path))}">${esc(path.posix.basename(f.path))}</a>`, esc(ROLE_TEXT[f.role] || humanize(f.role)), info ? code(info.sha256.slice(0, 12)) : "not recorded"];
     })));
   }
   return { id: "run-card", h2: "Run card", html: parts.join("\n        ") };
@@ -312,7 +355,7 @@ function revisionsHtml(ev) {
       <section>
         <h2 id="revisions">Revisions</h2>
         <ul class="guide-changelog evidence-revisions">
-${revs.map((r) => `          <li><time datetime="${escAttr(r.date)}">${esc(shortDate(r.date))}</time> <strong>Version ${esc(r.version)}.</strong> ${esc(r.change)}</li>`).join("\n")}
+${revs.map((r) => `          <li><time datetime="${escAttr(r.date)}">${esc(shortDate(r.date))}</time> <strong>Version ${esc(r.version)}.</strong> ${esc(r.change || r.note || "")}</li>`).join("\n")}
         </ul>
       </section>`;
 }
@@ -352,5 +395,5 @@ function isBasedOn(ev, name, root = ROOT) {
 module.exports = {
   loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
   runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
-  dataCitation, isBasedOn, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT
+  dataCitation, isBasedOn, rejudgeCounts, loadRejudge, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT
 };

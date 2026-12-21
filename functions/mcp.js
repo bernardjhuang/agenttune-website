@@ -200,7 +200,7 @@ const TOOLS = [
   {
     name: "get_study",
     title: "Get a study: the answer, then n, 95% CI, models, settings, judge, limits, data and citation",
-    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words). structuredContent has question, kind, status, version, collected, unit, n_total, design, models (ids), settings, judge {type, models, family_overlap, reliability, rejudge}, headlines {label, k, n, value, ci95, small_n}, per_model, nulls, limits, would_change_this, prior_work, flags, cite {apa, bibtex} and data_files {url, role, bytes, sha256}; content[0].text is a short answer-first line. section: summary (default), evidence, data, cite or all (long text). Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
+    description: "One call for \"what did AgentTune find on X, and how sure is it\". Pass id (slug, brief id or a plain word such as \"sycophancy\") or query (words). structuredContent has question, kind, status, version, collected, unit, n_total, design, models (ids), settings, judge {type, models, family_overlap, reliability, rejudge (the second-jury agreement data when one exists), rejudge_summary}, headlines {label, k, n, value, ci95, small_n}, per_model, nulls, limits, would_change_this, prior_work, flags, cite {apa, bibtex} and data_files {url, role, bytes, sha256}; content[0].text is a short answer-first line. section: summary (default), evidence, data, cite or all (long text). Fields read \"not recorded\" or null when a study has no evidence file yet. All studies in one table: list_studies.",
     inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 200, description: "Study slug, brief id, URL or a plain word that names one study (sycophancy, instruction budget). Ambiguous words return ranked suggestions." }, query: { type: "string", maxLength: 200, description: "Words to match across study titles, ids, summaries and headlines." }, section: { type: "string", enum: STUDY_SECTIONS, default: "summary", description: "summary (default) keeps the text short; evidence, data or cite return only that part in structuredContent; all adds long text." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false }
   },
@@ -639,7 +639,22 @@ function headlineText(h) {
   return `${h.label ? h.label + ": " : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}`.trim();
 }
 const compactHeadline = (h) => ({ label: h.label || "", k: h.k ?? null, n: h.n ?? null, value: h.value ?? null, ci95: Array.isArray(h.ci95) ? h.ci95 : null, small_n: Boolean(h.small_n), ...(h.model ? { model: h.model } : {}), ...(h.id ? { id: h.id } : {}) });
-const judgeBrief = (j) => (j ? { type: j.type || "not recorded", models: j.models || [], family_overlap: j.family_overlap || [], reliability: j.reliability || [], rejudge: j.rejudge ?? null, ...(j.blind !== undefined ? { blind: j.blind } : {}) } : null);
+const judgeBrief = (j) => (j ? { type: j.type || "not recorded", models: j.models || [], family_overlap: j.family_overlap || [], reliability: j.reliability || [], rejudge: j.rejudge ?? null, ...(j.rejudge && typeof j.rejudge === "object" && Array.isArray(j.rejudge.headline_check) ? { rejudge_summary: rejudgeLine(j.rejudge) } : {}), ...(j.blind !== undefined ? { blind: j.blind } : {}) } : null);
+// Second jury: counts and the checks that moved, from judge.rejudge.headline_check ("Second jury: 8 of 9 checks hold; ...").
+function rejudgeLine(rj) {
+  const hc = rj && typeof rj === "object" && Array.isArray(rj.headline_check) ? rj.headline_check : null;
+  if (!hc || !hc.length) return "";
+  const held = hc.filter((h) => h.same_conclusion === true).length;
+  const val = (h, x) => {
+    if (!Number.isFinite(x)) return "n/a";
+    const note = String(h.note || ""), desc = String(h.description || "");
+    if (/^Difference/.test(note)) return /\(1 to 5\)/.test(desc) ? `${x > 0 ? "+" : ""}${Number(x.toFixed(2))}` : `${x > 0 ? "+" : ""}${Number((x * 100).toFixed(1))} pts`;
+    if (/^Original mean/.test(note) || /\(1 to 5\)/.test(desc)) return x.toFixed(2);
+    return `${Number((x * 100).toFixed(1))}%`;
+  };
+  const moved = hc.filter((h) => h.same_conclusion !== true).slice(0, 3).map((h) => `${String(h.description || h.headline_id).replace(/\s*\((?:page|original page)[^)]*\)\s*$/i, "")} moved ${val(h, h.original)} -> ${val(h, h.jury)}`);
+  return `Second jury: ${held} of ${hc.length} checks hold${moved.length ? `; ${moved.join("; ")}` : ""}`;
+}
 const collectedText = (c) => (!c ? "not recorded" : typeof c === "string" ? c : c.start && c.end && c.start !== c.end ? `${c.start} to ${c.end}` : c.start || c.end || "not recorded");
 
 async function loadStudiesTable(env, request) {
@@ -783,6 +798,7 @@ async function getStudy(env, request, args) {
     : `${nTotal ? `n = ${nTotal}; ` : ""}evidence file not published yet (see ${c.url})`;
   const lead = src && src.question ? `Question: ${src.question}` : `Headline: ${base.headline}`;
   const lines = [`${h1}${how !== "exact" && how !== "query" ? ` (matched "${clipText(args.id, 60)}")` : ""}`, lead, `Evidence: ${oneLine}.`];
+  if (j && j.rejudge_summary) lines.push(j.rejudge_summary);
   if (src && src.limits && src.limits.length) lines.push(`Limits: ${src.limits.map((l) => clipText(l.text || l, 160)).slice(0, section === "all" ? 8 : 1).join(" | ")}${section !== "all" && src.limits.length > 1 ? ` (+${src.limits.length - 1} in structuredContent.limits)` : ""}`);
   if (section === "all") {
     if (src && src.settings) lines.push(`Settings: ${Object.entries(src.settings).filter(([k]) => k !== "source").map(([k, v]) => `${k}=${v}`).join("; ")}`);

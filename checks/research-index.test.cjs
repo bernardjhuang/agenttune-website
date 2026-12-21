@@ -182,7 +182,7 @@ test('methods page keeps its anchors, adds the researcher sections and matches t
     const want = Object.entries(facts.study_methods).filter(([, v]) => v.judging_tier === tier).map(([k]) => k).sort();
     assert.deepEqual(got, want, label);
   }
-  assert.match(html, /second jury is re-grading these 8 studies/);
+  assert.match(html, /second jury has re-graded these 8 studies/);
   assert.match(html, /Wilson/);
   assert.match(html, /Newcombe/);
   assert.match(html, /No multiple-comparison correction/);

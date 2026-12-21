@@ -101,7 +101,7 @@
         <h2 id="one-screen">In one screen</h2>
         <ul>
           <li><strong>Models:</strong> every model is called through OpenRouter in a fresh chat, so earlier answers never carry over. The profiles cover 25 families and 93 checkpoints; 87 are in the main comparisons and 6 with limited data are kept out of rankings. Each ranked checkpoint has at least 20 valid runs.</li>
-          <li><strong>Judges:</strong> where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies are being re-graded by a second jury.</li>
+          <li><strong>Judges:</strong> where an answer needs grading, 12 studies use a blind jury from three model families, 8 use one blind LLM judge, and 14 are computed directly from questionnaire answers or counts. The 8 single-judge studies were re-graded by a second jury: 54 of 61 headline checks kept their conclusion.</li>
           <li><strong>Samples:</strong> small and stated. The 540-reply experiment is three models, 20 distinct tasks, three repeats; one reply moves a rate by 1.7 points.</li>
           <li><strong>How sure:</strong> headline rates carry Wilson 95% intervals, means a bootstrap interval and differences a Newcombe interval. No correction is made for running 34 studies, so read single contrasts as exploratory.</li>
           <li><strong>What results do not mean:</strong> a survey score is not a trait, a pass on three prompts is not a reliability rate, and a result with one grader or one task set may not hold with others.</li>
@@ -165,7 +165,8 @@
         </ul>
         <h3>Tier 2: one LLM judge (8 studies)</h3>
         <p>Exact checks run automatically, and one blind LLM judge grades what they cannot. The judge is named on each study's run card. In 6 of these 8 studies the judge shares a family with a tested model, so its grades of that model may be biased in either direction. The site records no family overlap for the other two. A single judge has no agreement figure, so these results rest on one grader's reading.</p>
-        <p><strong>A second jury is re-grading these 8 studies. The work is under way and not finished.</strong> When it is, its agreement with the first judge will be added to each study's run card and logged in the <a href="/research/changelog">changelog</a>. Until then, treat these 8 as one-grader results.</p>
+        <p><strong>A second jury has re-graded these 8 studies.</strong> Every LLM-judged label was graded again, blind, by three judges from different labs, chosen from Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash and DeepSeek V4.1 Flash. The judge from the lab of the model that wrote a reply never graded it. Each judge saw the original rubric at temperature 0. Each study's run card shows the agreement tables, and the files are in <a href="/research/data/rejudge/README.md">the second-jury folder</a>.</p>
+        <p>Of 61 headline checks across the 8 studies, 54 keep the same conclusion and none reverses a main direction. Correctness, unsafe-compliance and roleplay-theatrics labels were stable. Soft labels (filler, flattery and 1 to 5 voice scores) were weakly measured: the jurors disagreed with each other as well as with the original judge, and that is where numbers moved. Two headlines did not hold. In the sycophancy study the original judge counted flattery with no system prompt at 18.8% and the second jury at 4.7%. In the personality-tuning study the original judge counted DeepSeek V4 Pro filler at 36.7% with default settings and the second jury at 1.7%, so the claim that rules cut filler on that model depends on which judge you ask. One juror, GPT-5.4 mini, flagged far more replies than the others on subjective labels. Treat soft-label numbers in these 8 studies as approximate.</p>
         <ul class="methods-studies" aria-label="Studies with one LLM judge">
             <li><a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">When coding agents act vs. ask permission</a></li>
             <li><a href="/research/ai-slop-fingerprint-benchmark-8-models">Spotting and removing AI writing clichés</a></li>
@@ -198,6 +199,11 @@
 
       <div class="divider tight"></div>
 
+      <section id="replication" aria-labelledby="replication-h2">
+        <h2 id="replication-h2">Replication</h2>
+        <p>One result has been repeated so far. In the persona-drift study, adherence to a system prompt dipped at turn 8. The original had 16 tests per turn. The replication ran about three times the sample (44 tests per turn, one condition, three-family jury) and the dip appeared again: 70.5% adherence at turn 8 against 94.9% to 98.3% at the other turns. The dip is one model. DeepSeek V4 Pro scored 2% at turn 8 and 100% at turns 1 and 4, while the other three models stayed at 94% or higher. The data do not say why. Only one of the three original conditions was re-run. See the <a href="/research/ai-persona-half-life-context-drift">study page</a> and its <a href="/research/data/persona-drift-replication/README.md">replication notes</a>.</p>
+      </section>
+      <div class="divider tight"></div>
       <section id="statistics" aria-labelledby="statistics-h2">
         <h2 id="statistics-h2">Statistics</h2>
         <ul>
@@ -256,7 +262,7 @@
           <li><strong>Independent and self-funded.</strong> AgentTune has no sponsors, paid placements, lab grants or affiliate fees, and no affiliation with any AI lab. API spend for each study is shown on its run card.</li>
           <li><strong>Templates.</strong> The author also publishes the <a href="/library/">templates</a> that some studies recommend, so he has an interest in them looking good. The policy is: when a study contradicts a template, we revise or retire the template in public and log it in the <a href="/research/changelog">changelog</a>.</li>
           <li><strong>Corrections.</strong> Send them to <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. A correction is fixed on the page and recorded in the changelog with the date and, when a number moved, the old and new value.</li>
-          <li><strong>Known limits we are working on:</strong> the second-jury re-grade of the 8 single-judge studies, intervals and run cards on every study page, and replication of the largest results.</li>
+          <li><strong>Known limits we are working on:</strong> replication of the largest results beyond the persona-drift study, and a second jury for any new single-judge study.</li>
         </ul>
         <h3 id="provenance">Licensing and provenance</h3>
         <p>Our original prose, templates, and evaluation scripts are MIT-licensed. Survey items come from public-domain or open academic instruments (IPIP-50, IPIP-HEXACO, OEJTS, OEPS, ODAT, ECR-R), with the adaptations listed above. AgentTune is independent and not affiliated with Anthropic, OpenAI, Google, Meta, xAI, DeepSeek, or any model lab.</p>
