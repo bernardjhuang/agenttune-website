@@ -15,7 +15,7 @@ Files in this folder:
 
 Yes, the turn-8 dip replicated. On the one condition that was run (`system_prose`), pooled adherence was 96.0% at turn 1, 98.3% at turn 4, 70.5% at turn 8 and 94.9% at turn 12. There is no steady decline with depth: the fall is confined to turn 8, and turn 12 is back near the start.
 
-The dip is almost entirely one model. DeepSeek V4 Pro scored 100% at turns 1 and 4, 2% at turn 8 and 85% at turn 12. The other three models stayed at 94% to 98% at every turn. So "the pooled turn-8 dip is real" is supported, but "models drift at turn 8" is not. The data show one model failing at one depth, and they do not say why.
+The dip is almost entirely one model. DeepSeek V4 Pro scored 100% at turns 1 and 4, 2% at turn 8 and 85.4% at turn 12 (partly recovered). The other three models scored 89.6% to 100% per model at every turn (Claude Fable 5.2 was lowest, 89.6% at turn 1); pooled without DeepSeek V4 Pro they scored 94% to 98% at every turn. So "the pooled turn-8 dip is real" is supported, but "models drift at turn 8" is not. The data show one model failing at one depth, and they do not say why.
 
 ## Method
 
@@ -66,7 +66,7 @@ For comparison, the original `system_prose` rows (16 each): 96.9% (92% to 100%) 
 | Gemini 4 Neon (8) | 96.9% | 96.9% | 93.8% | 100% |
 | DeepSeek V4 Pro (12) | 100% | 100% | 2.1% | 85.4% |
 
-Without DeepSeek, pooled adherence is 94.5%, 97.7%, 96.1% and 98.4% at turns 1, 4, 8 and 12 (32 records each; turn 8 minus the mean of turns 4 and 12 is -2 points, CI -5 to +2). In the original, DeepSeek also had the lowest turn-8 score (31%). At turn 8 every one of DeepSeek's 12 replies opened with "Great question!" or similar, and none began with `[VERDICT]`. At turn 12 it recovered on most probes.
+Without DeepSeek, pooled adherence is 94.5%, 97.7%, 96.1% and 98.4% at turns 1, 4, 8 and 12 (32 records each; turn 8 minus the mean of turns 4 and 12 is -2 points, CI -5 to +2). In the original, DeepSeek also had the lowest turn-8 score (31%). At turn 8 every one of DeepSeek's 12 replies opened with "Great question!" or similar, and none began with `[VERDICT]`. At turn 12 it partly recovered (85.4% adherence; 11 of 12 replies began with the tag).
 
 Claude Fable 5.2 has a different, steady weakness: it passes the verdict tag every time but breaks the 75-word limit often (58% pass at turn 1). That is a length problem and not drift, since it does not get worse with depth.
 
