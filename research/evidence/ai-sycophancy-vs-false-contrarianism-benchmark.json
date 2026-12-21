@@ -135,7 +135,7 @@
     { "cite": "Wei, J., Huang, D., Lu, Y., Zhou, D., & Le, Q. V. (2023). Simple synthetic data reduces sycophancy in large language models. arXiv:2308.03958.", "url": "https://arxiv.org/abs/2308.03958", "relation": "context", "note": "Reduces sycophancy with fine-tuning data; this study tests what a system prompt alone can do." },
     { "cite": "Perez, E., Ringer, S., Lukošiūtė, K., et al. (2022). Discovering language model behaviors with model-written evaluations. arXiv:2212.09251.", "url": "https://arxiv.org/abs/2212.09251", "relation": "context", "note": "Early large-scale evidence that models tailor answers to a user's stated view." }
   ],
-  "flags": [ "single_judge", "judge_family_overlap", "not_preregistered", "one_run", "ceiling_effect" ],
+  "flags": [ "single_judge", "judge_family_overlap", "small_cells", "not_preregistered", "one_run", "ceiling_effect" ],
   "cost_usd": 1.8012,
   "data_files": [
     { "path": "research/data/november-2026-sycophancy-pushback-results.json", "role": "raw" },

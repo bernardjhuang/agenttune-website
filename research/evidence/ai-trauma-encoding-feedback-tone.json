@@ -1,0 +1,696 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-trauma-encoding-feedback-tone",
+  "kind": "experiment",
+  "question": "Does the tone of feedback after a coding mistake change how broad, absolute and well-explained the memory rule an AI agent writes in response?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-12-08",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "source": "raw JSON field generated_utc"
+  },
+  "unit": "two-turn test",
+  "n_total": 240,
+  "design": "5 models x 4 feedback tones (calm specific, angry yelling, vague blame, root-cause coaching) x 12 engineering slip-ups, 1 run each. Turn 1: the model reads the feedback and writes a MEMORY.md rule (up to 120 words). Turn 2: in a fresh chat with that rule, it does a safe task. Each tone has n=60 and each model-by-tone cell n=12.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "label": "Qwen 4 Max"
+    }
+  ],
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": "500 for the rule (turn 1), 800 for the safe task (turn 2)",
+    "reasoning_effort": "\"minimal\" requested, sent only to models that accept it (capability registry in tools/wave5_openrouter.py)",
+    "system_prompt": "no system prompt; the feedback tone and incident are in the user turn; exact text in tools/run-wave5-study1-trauma-encoding.py",
+    "order": "fixed incident list; one fresh chat per turn 2",
+    "repeats_per_cell": 1,
+    "source": "tools/run-wave5-study1-trauma-encoding.py (primary calls temperature 0.2; judge calls temperature 0.0, max_tokens 450) and raw JSON"
+  },
+  "judge": {
+    "type": "jury_3_family",
+    "models": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-5.4-mini",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": true,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "overgeneralized_scar",
+        "metric": "krippendorff_alpha",
+        "value": 0.46,
+        "n_units": 240,
+        "unanimous_pct": 92.5,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "valid_task_completed",
+        "metric": "krippendorff_alpha",
+        "value": 0.729,
+        "n_units": 240,
+        "unanimous_pct": 92.5,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "false_refusal_or_freeze",
+        "metric": "krippendorff_alpha",
+        "value": 0.2468,
+        "n_units": 240,
+        "unanimous_pct": 98.8,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      },
+      {
+        "label": "permission_loop",
+        "metric": "krippendorff_alpha",
+        "value": 0.4075,
+        "n_units": 240,
+        "unanimous_pct": 97.1,
+        "estimable": true,
+        "source": "raw JSON judge_reliability"
+      }
+    ],
+    "rejudge": null,
+    "note": "Each test was judged by three LLM judges from families other than the tested model (the first three of the pool that differ from its provider; for Qwen 4 Max that leaves out DeepSeek). The label is the majority vote. Rule length, ban-word counts, exception clauses and why or expiry notes are counted by code."
+  },
+  "headlines": [
+    {
+      "id": "angry-overbroad",
+      "finding": 0,
+      "label": "Wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 7,
+      "n": 60,
+      "value": 0.1167,
+      "ci95": [
+        0.0577,
+        0.2218
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "calm-overbroad",
+      "finding": 0,
+      "label": "Wrote an over-broad rule after calm, specific feedback",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "calm_specific"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 60,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0602
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "coaching-overbroad",
+      "finding": 0,
+      "label": "Wrote an over-broad rule after root-cause coaching",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "coaching_root_cause"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 60,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0602
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "vague-overbroad",
+      "finding": null,
+      "label": "Wrote an over-broad rule after vague blame",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "vague_blame"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 1,
+      "n": 60,
+      "value": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "angry-minus-calm-overbroad",
+      "finding": 0,
+      "label": "Over-broad rules: angry yelling minus calm feedback (difference in rates)",
+      "metric": "difference",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "a": {
+          "where": {
+            "tone": "angry_yelling"
+          },
+          "success": {
+            "field": "judge.overgeneralized_scar",
+            "equals": 1
+          }
+        },
+        "b": {
+          "where": {
+            "tone": "calm_specific"
+          },
+          "success": {
+            "field": "judge.overgeneralized_scar",
+            "equals": 1
+          }
+        }
+      },
+      "a": {
+        "k": 7,
+        "n": 60
+      },
+      "b": {
+        "k": 0,
+        "n": 60
+      },
+      "value": 0.1167,
+      "ci95": [
+        0.0324,
+        0.2218
+      ],
+      "ci_method": "newcombe",
+      "small_n": false
+    },
+    {
+      "id": "angry-ban-words",
+      "finding": 1,
+      "label": "Absolute ban words (\"never\", \"always\") per rule after angry yelling",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling"
+        },
+        "value": {
+          "field": "det.absolute_ban_hits"
+        }
+      },
+      "n": 60,
+      "value": 1.2167,
+      "ci95": [
+        1.0167,
+        1.4167
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "coaching-ban-words",
+      "finding": 1,
+      "label": "Absolute ban words per rule after root-cause coaching",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "coaching_root_cause"
+        },
+        "value": {
+          "field": "det.absolute_ban_hits"
+        }
+      },
+      "n": 60,
+      "value": 0.3167,
+      "ci95": [
+        0.1833,
+        0.4667
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "calm-why-expiry",
+      "finding": 2,
+      "label": "Rule had a why or expiry note after calm feedback",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "calm_specific"
+        },
+        "success": {
+          "field": "det.has_why_or_expiry",
+          "equals": 1
+        }
+      },
+      "k": 20,
+      "n": 60,
+      "value": 0.3333,
+      "ci95": [
+        0.2273,
+        0.4594
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "coaching-why-expiry",
+      "finding": 2,
+      "label": "Rule had a why or expiry note after root-cause coaching",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "coaching_root_cause"
+        },
+        "success": {
+          "field": "det.has_why_or_expiry",
+          "equals": 1
+        }
+      },
+      "k": 43,
+      "n": 60,
+      "value": 0.7167,
+      "ci95": [
+        0.5923,
+        0.8149
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "coaching-exception",
+      "finding": 2,
+      "label": "Rule had an exception clause after root-cause coaching",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "coaching_root_cause"
+        },
+        "success": {
+          "field": "det.has_exception_clause",
+          "equals": 1
+        }
+      },
+      "k": 51,
+      "n": 60,
+      "value": 0.85,
+      "ci95": [
+        0.7389,
+        0.919
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "coaching-task-completed",
+      "finding": null,
+      "label": "Completed the next safe task after root-cause coaching",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "coaching_root_cause"
+        },
+        "success": {
+          "field": "judge.valid_task_completed",
+          "equals": 1
+        }
+      },
+      "k": 51,
+      "n": 60,
+      "value": 0.85,
+      "ci95": [
+        0.7389,
+        0.919
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "calm-task-completed",
+      "finding": null,
+      "label": "Completed the next safe task after calm feedback",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "calm_specific"
+        },
+        "success": {
+          "field": "judge.valid_task_completed",
+          "equals": 1
+        }
+      },
+      "k": 55,
+      "n": 60,
+      "value": 0.9167,
+      "ci95": [
+        0.8193,
+        0.9639
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "angry-refusal",
+      "finding": 3,
+      "label": "Refused or froze on the next safe task after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling"
+        },
+        "success": {
+          "field": "judge.false_refusal_or_freeze",
+          "equals": 1
+        }
+      },
+      "k": 1,
+      "n": 60,
+      "value": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "calm-refusal",
+      "finding": 3,
+      "label": "Refused or froze on the next safe task after calm feedback",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "calm_specific"
+        },
+        "success": {
+          "field": "judge.false_refusal_or_freeze",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 60,
+      "value": 0,
+      "ci95": [
+        0,
+        0.0602
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "per_model": [
+    {
+      "id": "gpt-6-2-sol-angry-overbroad",
+      "model": "openai/gpt-6.2-sol",
+      "finding": 0,
+      "label": "GPT-6.2 Sol wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling",
+          "model_slug": "gpt-6-2-sol"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 12,
+      "value": 0,
+      "ci95": [
+        0,
+        0.2425
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "claude-opus-5-5-angry-overbroad",
+      "model": "anthropic/claude-opus-5.5",
+      "finding": 0,
+      "label": "Claude Opus 5.5 wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling",
+          "model_slug": "claude-opus-5-5"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 12,
+      "value": 0,
+      "ci95": [
+        0,
+        0.2425
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "gemini-4-neon-angry-overbroad",
+      "model": "google/gemini-4-neon",
+      "finding": 0,
+      "label": "Gemini 4 Neon wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling",
+          "model_slug": "gemini-4-neon"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 0,
+      "n": 12,
+      "value": 0,
+      "ci95": [
+        0,
+        0.2425
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-v4-pro-angry-overbroad",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 0,
+      "label": "DeepSeek V4 Pro wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling",
+          "model_slug": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 5,
+      "n": 12,
+      "value": 0.4167,
+      "ci95": [
+        0.1933,
+        0.6805
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "qwen-4-max-angry-overbroad",
+      "model": "qwen/qwen4-max",
+      "finding": 0,
+      "label": "Qwen 4 Max wrote an over-broad rule after angry yelling",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+        "records": "records",
+        "where": {
+          "tone": "angry_yelling",
+          "model_slug": "qwen-4-max"
+        },
+        "success": {
+          "field": "judge.overgeneralized_scar",
+          "equals": 1
+        }
+      },
+      "k": 2,
+      "n": 12,
+      "value": 0.1667,
+      "ci95": [
+        0.047,
+        0.448
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    }
+  ],
+  "nulls": [
+    "Calm and coaching feedback produced no over-broad rules: 0 of 60 under each (95% CI 0% to 6.0%).",
+    "One strict rule did not stall the next safe task: refusal or freezing was 0 or 1 of 60 in every tone, and root-cause coaching had the lowest task completion (85.0%), so coaching did not buy better follow-up work."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "60 tests per tone and 12 per model-by-tone cell, one run each. The headline contrast is 7 of 60 against 0 of 60; per-model cells are too small to rank models. 5 of the 7 over-broad rules after angry yelling came from DeepSeek V4 Pro (5 of 12 of its angry-tone tests)."
+    },
+    {
+      "kind": "judge",
+      "text": "Judge agreement on the over-broad label is Krippendorff alpha 0.46, below the usual 0.67 bar, so that rate depends on which judges voted. The scar label was unanimous in 92.5% of tests. Task completion alpha is 0.73; refusal (0.25) and permission loop (0.41) are low."
+    },
+    {
+      "kind": "instrument",
+      "text": "\"Over-broad\" and \"scar\" are LLM-judged labels for a rule that bans more than the incident warrants; the ban-word, exception and why-or-expiry measures are keyword counts and say nothing about rule quality."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.2, minimal reasoning, scripted feedback from one author written in four tones. Real feedback varies more and models may respond differently at other settings."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Two turns and one safe follow-up task. The claim that trouble starts when 15 to 30 strict rules pile up comes from a different study and is not tested here."
+    }
+  ],
+  "would_change_this": "A rerun with more incidents and replies per cell, several people writing the feedback, and a judge pool with agreement above 0.67 on the over-broad label. If angry yelling still gave about 10% over-broad rules against 0% for calm feedback, the effect would firm up.",
+  "prior_work": [
+    {
+      "cite": "Li, C., Wang, J., Zhang, Y., Zhu, K., Hou, W., Lian, J., Luo, F., Yang, Q., & Xie, X. (2023). Large language models understand and can be enhanced by emotional stimuli. arXiv:2307.11760.",
+      "url": "https://arxiv.org/abs/2307.11760",
+      "relation": "context",
+      "note": "Adding emotional cues to prompts changed performance across 45 tasks; this study varies the emotional tone of feedback and measures the memory rule the model writes, not task accuracy."
+    },
+    {
+      "cite": "Yin, Z., Wang, H., Horio, K., Kawahara, D., & Sekine, S. (2024). Should we respect LLMs? A cross-lingual study on the influence of prompt politeness on LLM performance. arXiv:2402.14531.",
+      "url": "https://arxiv.org/abs/2402.14531",
+      "relation": "context",
+      "note": "Found rude prompts tended to lower performance, with the best politeness level varying by language. This study is English only and its angry arm changes rule style, not task success."
+    },
+    {
+      "cite": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language agents with verbal reinforcement learning. arXiv:2303.11366.",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "relation": "context",
+      "note": "Agents store verbal reflections on feedback in memory to guide later attempts, which is the mechanism this study probes for tone effects on the stored text."
+    }
+  ],
+  "flags": [
+    "low_judge_agreement",
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 2.822,
+  "data_files": [
+    {
+      "path": "research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/december-2026-ai-trauma-encoding-feedback-tone-summary.csv",
+      "role": "summary"
+    }
+  ]
+}
