@@ -46,7 +46,7 @@ function checkValue(scale, v) {
 function secondJuryText(sj) {
   if (!sj || typeof sj !== "object") return "";
   const both = `original ${checkValue(sj.scale, sj.original)}, jury ${checkValue(sj.scale, sj.jury)}`;
-  if (sj.deterministic === true) return `second jury: not needed, this headline is graded by code and is the same under any jury (${both})`;
+  if (sj.deterministic === true) return "second jury: not needed, this headline is graded by code and is the same under any jury";
   return `second jury${sj.basis ? `, ${sj.basis}` : ""}: ${both}, ${sj.same_conclusion === true ? "same conclusion" : "conclusion differs"}`;
 }
 // An interval over fewer than 5 units (2 release years, 2 extreme models) is not meaningful: no interval is printed.

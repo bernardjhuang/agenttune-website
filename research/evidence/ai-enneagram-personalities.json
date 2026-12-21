@@ -15,15 +15,15 @@
     {
       "date": "2026-12-21",
       "version": "1.1",
-      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of \"top\"; both are recorded as separate headlines."
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The key finding counts (13 and 5) and the answer text (16 and 8) use two different definitions of \"top\"; both are recorded as separate headlines."
     },
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Text and tiles now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).",
+      "change": "Text and key findings now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first key finding, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).",
       "type": "correction",
       "title": "Enneagram: one definition of top type",
-      "before": "Type 5 leads 16 families and Type 1 leads 8; tiles: 13 and 5; Types 5 and 1 win 24 of 25",
+      "before": "Type 5 leads 16 families and Type 1 leads 8; key findings: 13 and 5; Types 5 and 1 win 24 of 25",
       "after": "Highest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1"
     }
   ],

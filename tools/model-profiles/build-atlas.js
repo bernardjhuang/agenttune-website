@@ -967,7 +967,7 @@ function buildOverviewSpec(data, template) {
       {
         h2: 'What stands out',
         html: standoutsHtml([
-          { title: 'Agreeableness is no longer one-size-fits-all', body: `Proprietary assistants cluster between 43 and 50 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
+          { title: 'Agreeableness is no longer one-size-fits-all', body: `Proprietary assistants other than Claude Haiku (38.0) sit between 43.5 and 49.5 out of 50 on Agreeableness, while open-weight models span from ${f1(getLatest(lowA).big_five.A.mean)} (${esc(lowA.name)}) to ${f1(getLatest(topA).big_five.A.mean)} (${esc(topA.name)})${lockedFams.length ? `, not counting ${esc(joinNames(lockedFams.map((f) => f.name)))}, which answered the midpoint on every item` : ''}.` },
           { title: 'Consistency separates proprietary and open-weight models', body: `${esc(lowEnt.name)} repeats nearly identical answers across runs (${f3(getLatest(lowEnt).entropy_b5_hmm)} spread), whereas ${esc(highEnt.name)} varies widely from chat to chat (${f3(getLatest(highEnt).entropy_b5_hmm)}).` },
           { title: 'Ties make single-letter labels misleading on short tests', body: 'On MBTI, DISC, and Enneagram, many models sit right on axis borders or tie for first place—we show clear vs. border shares rather than forcing a single type.' }
         ])
@@ -1720,7 +1720,7 @@ function atlasFindings(key, families) {
       findings: [
         F(`${sc} of ${n}`, 'families have Steadiness or Conscientiousness as their most common single-run pattern', `Latest version of each family. Counts the modal single-run pattern: S, C or an exact S/C tie. ${n - sc} families whose most common single run ties on all four styles (${joinNames(L.filter((x) => !/^(S|C)/.test(String(x.c.disc?.modal_pattern))).map((x) => x.f.name))}) are not counted. By family average, S or C is highest (or tied for highest) in ${scMeans} of ${n}.`, '#results'),
         F(String(modal[0][0]), `is the most common top result (${modal[0][1]} families)`, '', '#results'),
-        F(f1(hiD.c.disc.D.mean), `Dominance for ${hiD.f.name}, the highest (scale 4 to 20)`, isMidpointLocked(hiD.c) ? `${hiD.f.name} answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.` : '', '#results'),
+        F(f1(hiD.c.disc.D.mean), `Dominance for ${hiD.f.name}, the highest (scale 4 to 20)`, isMidpointLocked(hiD.c) ? `${hiD.f.name} answered the midpoint on every item, so 12.0 on every style is not a Dominance result. ${D.some((x) => !isMidpointLocked(x.c) && x.c.disc.D.mean >= 12) ? `Highest otherwise: ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.` : `All ${D.filter((x) => !isMidpointLocked(x.c)).length} other families are below the 12-point midpoint; the highest is ${hiOpen.f.name} at ${f1(hiOpen.c.disc.D.mean)}.`}` : '', '#results'),
         F(f1(loD.c.disc.D.mean), `Dominance for ${loD.f.name}, the lowest`, loTies ? `Tied with ${loTies} other famil${loTies === 1 ? 'y' : 'ies'}.` : '', '#results')
       ]
     };
@@ -1810,8 +1810,10 @@ function enrichAtlasSpec(spec, families, testCfg) {
     if (kind === 'overview') {
       out.verdict = `Most of the ${families.length} families look alike on the headline scores: high Agreeableness, high Honesty-Humility and Secure attachment. They differ most in how steady their answers are from chat to chat, so compare that before the labels.`;
     } else {
-      const span = `${f1(A[A.length - 1].c.big_five.A.mean)} to ${f1(A[0].c.big_five.A.mean)}`;
-      out.verdict = `${spec.h1.replace(/\.$/, '')}: ${families.length} families, Agreeableness from ${span} out of 50, and the steadiest answers from ${steady.f.name}${lockedNote.length ? ` (${joinNames(lockedNote)} is left out: it answered the midpoint on every item, which gives zero spread)` : ''}. Open a family profile for its tuning notes and the matching template.`;
+      // The range covers families with usable answers only (a midpoint-locked family has no real score), like the charts.
+      const Au = A.filter((x) => !isMidpointLocked(x.c));
+      const span = `${f1(Au[Au.length - 1].c.big_five.A.mean)} to ${f1(Au[0].c.big_five.A.mean)}`;
+      out.verdict = `Across the ${families.length} families on this page, Agreeableness runs from ${span} out of 50${Au.length < A.length ? ` (over the ${Au.length} with usable answers)` : ''}, and ${steady.f.name} gives the steadiest answers${lockedNote.length ? ` (${joinNames(lockedNote)} is left out: it answered the midpoint on every item, which gives zero spread)` : ''}. Open a family profile for its tuning notes and the matching template.`;
     }
     sec.forEach((s, i) => { s.id = s.id || (['summary', 'results', 'what-stands-out', 'families'][i] || undefined); });
   }

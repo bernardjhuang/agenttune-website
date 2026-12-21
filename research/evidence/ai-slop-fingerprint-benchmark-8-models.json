@@ -20,7 +20,7 @@
     {
       "date": "2026-12-21",
       "version": "1.2",
-      "change": "Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline.",
+      "change": "Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline. (Version 1.4 gives this gap as +0.22: the exact value is +0.225, which rounds to the even digit.)",
       "type": "correction",
       "title": "Banned-word prompt did help; the page no longer claims structure beats word bans",
       "before": "Banned-word lists barely help; structural bans are needed.",
@@ -29,18 +29,18 @@
     {
       "date": "2026-12-21",
       "version": "1.3",
-      "change": "The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.",
+      "change": "The first key finding compared default with the hybrid prompt while the summary led with the banned-word prompt. The key finding now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.",
       "type": "revision",
       "title": "Slop page leads with one prompt and states each model rate's 10 replies and judge",
-      "before": "First tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
-      "after": "First tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
+      "before": "First key finding: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
+      "after": "First key finding: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
     },
     {
       "date": "2026-12-21",
       "version": "1.4",
       "type": "correction",
       "title": "Clarity scores and the second-jury gap rounded the site's way",
-      "change": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
+      "change": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first key finding, the table, the text and the rules for AI agents at the end of the page say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
       "before": "Clarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%.",
       "after": "Clarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%."
     },

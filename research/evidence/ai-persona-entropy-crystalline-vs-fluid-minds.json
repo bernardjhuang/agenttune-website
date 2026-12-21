@@ -2,10 +2,10 @@
   "schema": "agenttune-evidence/1",
   "id": "ai-persona-entropy-crystalline-vs-fluid-minds",
   "kind": "audit",
-  "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models?",
+  "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -25,6 +25,15 @@
       "title": "Entropy: 27.7 times is two models; groups differ 3.7 times; protocol note",
       "before": "27.7 times gap between big-lab and open-source models",
       "after": "27.7 times between the two extreme models; 3.7 times between proprietary and open-weight averages; unit and \"steadiest\" scope stated."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Study question says 'proprietary', as the page does",
+      "change": "Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.",
+      "before": "does it differ between big-lab and open-weight models?",
+      "after": "does it differ between proprietary and open-weight models?"
     }
   ],
   "collected": {

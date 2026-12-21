@@ -270,7 +270,7 @@ Stay within authorized workspace and budget scope, avoid spawning agents for tri
     faq: [
       { q: "Do multi-agent systems really suffer from Asch-style peer conformity?", a: "On checkable technical facts, AgentTune's 240-trial peer study found five models rejected unanimous 3-0 wrong peers: 0 of 160 trials with peers endorsed the wrong claim. Models named the wrong peers in only 7.5% of replies under unanimity, so ask for per-agent rebuttals if you need an audit log." },
       { q: "Why keep each worker brief under 12 active rules?", a: "In our instruction-count study, pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, but the drop's 95% CI (-26.8 to +1.9 points) includes zero, and the study found no cutoff at 12. Short briefs cost little, so give each sub-agent only the rules it needs." },
-      { q: "How does this help when mixing models across seats (e.g., Claude + GPT + DeepSeek)?", a: "Combining numbered Markdown checklists (5.0 pp portability spread vs 60.0 pp for adjectives) with 18-token inline anchor hooks keeps heterogeneous multi-model pods aligned." }
+      { q: "How does this help when mixing models across seats (e.g., Claude + GPT + DeepSeek)?", a: "Combining numbered Markdown checklists (5.0 points portability spread vs 60.0 points for adjectives) with 18-token inline anchor hooks keeps heterogeneous multi-model pods aligned." }
     ]
   },
   {

@@ -602,6 +602,7 @@
     "research/chatgpt-characteristics-vs-custom-instructions.html",
     "research/chatgpt-characteristics-vs-custom-instructions.md",
     "research/data/MANIFEST.json",
+    "research/data/README.md",
     "research/data/ai-repeatability.csv",
     "research/data/astra-midpoint-items.csv",
     "research/data/content-analysis.cjs",

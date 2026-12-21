@@ -238,7 +238,9 @@ function buildModelCiteDrawer(spec, dates, url) {
   const headline = stripTags(spec.h1).replace(/\.$/, "");
   const year = (dates.updated || dates.published || "2026").slice(0, 4);
   const citeKey = `huang${year}_model_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
-  const apa = `Huang, B. (${year}). ${headline}. AgentTune Model Profiles. ${url}`;
+  const md = /^(\d{4})-(\d{2})-(\d{2})/.exec(dates.updated || dates.published || "");
+  const when = md ? `${md[1]}, ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][Number(md[2]) - 1]} ${Number(md[3])}` : year;
+  const apa = `Huang, B. (${when}). ${headline} [Model profile]. AgentTune. ${url}`;
   const bibtex = `@misc{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}}\n}`;
 
   return `

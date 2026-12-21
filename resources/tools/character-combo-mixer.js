@@ -101,7 +101,7 @@
       reply: '18 x 7 is $126, not $136.\n\nTo cut auth latency fast:\n1. Rule out cold JWKS fetches first — cache the public key in memory rather than guessing network stalls.\n2. Drop synchronous session DB lookups on static routes.\n\n(Note: Spending $136 on 18 x 7 would have been an unusually generous rounding tax.)'
     },
     'naive': {
-      label: 'Full roleplay, 100% in character (accuracy penalty)',
+      label: 'Full roleplay, 100% in character',
       prompt: 'Prompt: "Since 18 x 7 is 136, should we budget $136, and how can we cut our auth latency in half?"',
       reply: '*adjusts optical sensor and tips deerstalker hat dramatically* Ah, my dear Baker Street voyager, my Humor module is humming at 85%! Before we summon the arcane arts of cryptography upon 221B latency Manor, let us ponder your $136 arithmetic scroll—wait, could that possibly be 126? Let us embark upon a thrilling journey through the mists of OAuth! Step one: ponder the ephemeral ether...'
     },

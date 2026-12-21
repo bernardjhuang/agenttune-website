@@ -1131,7 +1131,10 @@ async function getStudy(env, request, args) {
     const ordered = [...showHeads.filter((h) => h === prim), ...showHeads.filter((h) => h !== prim)].map(compactHeadline);
     lines.push(`Headline${ordered.length === 1 ? "" : `s (${ordered.length}${section === "evidence" || section === "all" ? ", all" : ""})`}:\n${ordered.map((h) => "- " + headlineText(h, { labelMax: 120 })).join("\n")}`);
   }
-  if (j && j.rejudge_summary) lines.push(j.rejudge_summary);
+  if (j && j.rejudge_summary) {
+    lines.push(j.rejudge_summary);
+    if (prim && !prim.second_jury && !(src && src.primary_headline === null)) lines.push("The primary headline was not among the re-graded checks.");
+  }
   if (src && src.limits && src.limits.length) {
     const shownLimits = src.limits.slice(0, section === "all" ? 8 : 1);
     const jl = flags.includes("judge_family_overlap") ? judgeLimit(src.limits) : null;

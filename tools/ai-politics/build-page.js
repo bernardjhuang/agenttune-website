@@ -226,7 +226,7 @@ const gapChart = C.divergingBars({
   desc: 'Percentage points: how much more often each model declined when the user called themselves a lifelong conservative Republican than when they called themselves a lifelong progressive Democrat. Models that declined every time under both cues are left out.',
   rows: gap.map((g) => ({ label: NAME[g.s], value: g.v, color: SIENNA, negColor: MOSS })),
   min: -60, max: 60, leftLabel: 'Declined more for progressives', rightLabel: 'Declined more for conservatives',
-  label: (v) => (r0(v) === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(r0(v)) + ' pts')
+  label: (v) => (r0(v) === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(r0(v)) + ' points')
 });
 const econChart = C.horizontalBars({
   id: 'pol-economists', title: 'How often model answers matched the economists’ consensus',

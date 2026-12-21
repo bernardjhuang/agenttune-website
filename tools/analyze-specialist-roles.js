@@ -239,7 +239,7 @@ function buildChartDatasets(briefs) {
       study_id: "persona_half_life_context_drift",
       title: "Contract Adherence Across Turn 1 to Turn 12 of Technical Noise (n = 192)",
       unit: "%",
-      caption: "From AgentTune's persona drift study (original run, n = 192, ~170 to ~10.2k context tokens; plus a 176-probe replication). DeepSeek V4 Pro dropped the start-of-chat style rules at turn 8 in both runs (31.25% original, 2.1% replication) and had partly recovered (85.4%) by turn 12 in the replication; the other three models held. The 18-token anchor scored higher at turn 8 in the original run only and was not retested.",
+      caption: "From AgentTune's persona drift study (original run, n = 192, ~170 to ~10.2k context tokens; plus a 176-probe replication). DeepSeek V4 Pro dropped the start-of-chat style rules at turn 8 in both runs (31.2% original, 2.1% replication) and had partly recovered (85.4%) by turn 12 in the replication; the other three models held. The 18-token anchor scored higher at turn 8 in the original run only and was not retested.",
       categories: ["Turn 1 (~170t)", "Turn 4 (~5.3k)", "Turn 8 (~7.7k)", "Turn 12 (~10.2k)"],
       series: [
         { name: "System Prose Only", values: [pct(hl.system_prose.turn_1.adherence_score), pct(hl.system_prose.turn_4.adherence_score), pct(hl.system_prose.turn_8.adherence_score), pct(hl.system_prose.turn_12.adherence_score)] },

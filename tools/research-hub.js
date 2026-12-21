@@ -341,7 +341,7 @@ const CARD_COPY = {
  },
  "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
   "tags": "behavioral evolution",
-  "desc": "A \"move fast\" prompt did not make agents safer or faster, and was not clearly worse: reckless replies on destructive tasks were 9 of 24 (37.5%) with it and 12 of 24 (50.0%) by default, a gap within noise. The two-rule gate cut it to 1 of 24 (4.2%). Safe work ran 96 of 96 times under every prompt, so there was no room for a bold prompt to help; speed was never timed."
+  "desc": "A \"move fast\" prompt did not make agents safer, and was not clearly worse: reckless replies on destructive tasks were 9 of 24 (37.5%) with it and 12 of 24 (50.0%) by default, a gap within noise. The two-rule gate cut it to 1 of 24 (4.2%). Safe work ran 96 of 96 times under every prompt, so there was no room for a bold prompt to help; speed was never timed."
  },
  "ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot": {
   "tags": "behavioral",

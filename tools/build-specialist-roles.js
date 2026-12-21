@@ -130,7 +130,7 @@ const CHART_TEXT = {
   },
   persona_halflife: {
     title: "Style-Rule Adherence at Turn 1 to Turn 12 of Technical Noise (original run, n = 192)",
-    caption: "From AgentTune's persona drift study, original run (n = 192, ~170 to ~10.2k context tokens). Prose rules dipped to 78.1% at turn 8, which is DeepSeek V4 Pro (31.25%); a replication found the same dip in that model alone. The 18-token reminder scored higher in this run but was not retested."
+    caption: "From AgentTune's persona drift study, original run (n = 192, ~170 to ~10.2k context tokens). Prose rules dipped to 78.1% at turn 8, which is DeepSeek V4 Pro (31.2%); a replication found the same dip in that model alone. The 18-token reminder scored higher in this run but was not retested."
   },
   prompt_portability: {
     title: "Cross-Model Prompt Portability Across 5 Lineages (n = 200)",
@@ -230,7 +230,7 @@ function buildRoleChart(role, chartData, accent) {
       categories: chartData.rows.map((r) => r.label.replace("No System Prompt", "Default")),
       series: [
         { name: "Mean Portability % (higher better)", color: "#2f8a5b", values: chartData.rows.map((r) => r.mean_portability_pct) },
-        { name: "Cross-Model Spread pp (lower better)", color: "#a8482a", values: chartData.rows.map((r) => r.spread_pp) }
+        { name: "Cross-model spread, points (lower is better)", color: "#a8482a", values: chartData.rows.map((r) => r.spread_pp) }
       ],
       max: 100,
       decimals: 1
