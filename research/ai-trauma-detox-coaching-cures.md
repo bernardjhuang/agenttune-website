@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 AI Behavior Research · Fixing Caution · 360 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
 
 Evidence at a glance
 
@@ -15,10 +15,10 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 360 single-reply tests
 - Run: Dec 8, 2026
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
 2 of 40 → 40 of 40
@@ -325,7 +325,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -478,23 +478,26 @@ Every arm's system message, the 12 task prompts and the cleaned files are publis
 
 - Dec 21, 2026 **Version 1.3.** The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.
 
+- Dec 21, 2026 **Version 1.4.** Two 95% intervals had an upper end that was rounded twice. 2 of 40 routine tasks completed with the original 15-rule file: exact Wilson interval 1.4% to 16.5%, now shown as 1.4% to 17% (it said 16%). 19 of 40 with the 'move fast' override: 32.9% to 62.5%, now 33% to 63% (it said 62%). The counts did not change.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). What cures overly cautious AI assistants? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-detox-coaching-cures
+AgentTune. (2026, December 21). What cures overly cautious AI assistants? (Version 1.4). https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)
 ```
 
 ```
-@techreport{huang2026_ai_trauma_detox_coaching_cures,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_trauma_detox_coaching_cures,
+  author      = {{AgentTune}},
   title       = {What cures overly cautious AI assistants?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.3},
+  month       = {dec},
+  day         = {21},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-trauma-detox-coaching-cures},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-detox-coaching-cures.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-detox-coaching-cures-results.json (sha256 fcea16b0a5f4)}
 }

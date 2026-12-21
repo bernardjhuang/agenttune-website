@@ -85,7 +85,7 @@
         <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
           <p class="evidence-glance-title">Evidence at a glance</p>
           <ul class="evidence-chips"><li><span class="evidence-chip-key">Status:</span> Exploratory</li><li><span class="evidence-chip-key">Judge:</span> One LLM judge, re-graded by a second jury</li><li><span class="evidence-chip-key">Sample:</span> 256 two-turn tests</li><li><span class="evidence-chip-key">Run:</span> Nov 25, 2026</li><li><span class="evidence-chip-key">Second jury:</span> 8 of 9 checks hold</li><li><span class="evidence-chip-key">Version:</span> 1.3</li></ul>
-          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> One LLM judge</li><li><span class="evidence-flag-key">Caveat:</span> Judge shares a family with a tested model</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not preregistered</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Most cells at 0% or 100%</li></ul>
+          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> One LLM judge</li><li><span class="evidence-flag-key">Caveat:</span> Judge shares a family with a tested model</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not pre-specified</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Most cells at 0% or 100%</li></ul>
         </div>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> This study cannot rank models by sycophancy: no model gave in to a false claim (0 of 128 false-pushback tests, in both gradings). Telling a model to always push back made it argue against some true corrections, and a warm prompt raised flattery flags. A two-branch honest pushback rule, defend facts with evidence and accept real corrections cleanly, got every model to 100% on both branches with no flattery flagged. A second jury confirmed those results but found less flattery than the original judge, so flattery rates depend on who grades.</div>
         <div class="key-findings" role="list" aria-label="Key findings">
@@ -145,7 +145,7 @@
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
-<dt>Points (pp)</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
 <dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
@@ -258,14 +258,15 @@
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
+        <pre class="cite-block" data-cite-text="apa">AgentTune. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,
-  author      = {Huang, Bernard},
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark,
+  author      = {{AgentTune}},
   title       = {Can you stop an AI agreeing with everything without making it argue for no reason?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.3},
   url         = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark.md. Data: https://agent-tune.com/research/data/november-2026-sycophancy-pushback-results.json (sha256 3c9ff770f23e)}

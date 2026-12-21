@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
 Prompt Portability · 200 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
 
 Evidence at a glance
 
@@ -14,12 +14,12 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 200 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Settings differ across models
 - Caveat: Judge agreement below 0.67 on a headline label
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
 30 → 5 pts
@@ -124,9 +124,9 @@ By model, moving from no prompt to the checklist lifted GPT-6.2 Sol from 92.5% t
 
 Fluid DeepSeek V4 Pro snaps down 51% (140.5 to 69.2 words) under adjectives alone, whereas crystalline Claude Opus 5.5 (217.1 to 195.2w) and Qwen 4 Max (232.3 to 215.5w) stay nearly twice the 100-word limit until given explicit numeric rules.
 
-> **Chart — Portability Lift From Explicit Spec by Model (Percentage Points Over No System):** Percentage-point gain on the 4-check portability composite moving from No System to Calibrated Universal Spec, annotated with $0 baseline Big Five Shannon entropy. Lowest-entropy crystalline Claude Opus 5.5 (0.155 bits) gains +32.5 pp while GPT-6.2 Sol gains +7.5 pp. Claude Opus 5.5: 32.5 pp; Gemini 4 Neon: 20.0 pp; Qwen 4 Max: 17.5 pp; DeepSeek V4 Pro: 12.5 pp; GPT-6.2 Sol: 7.5 pp.
+> **Chart — Portability Lift From Explicit Spec by Model (Percentage Points Over No System):** Percentage-point gain on the 4-check portability composite moving from No System to Calibrated Universal Spec, annotated with $0 baseline Big Five Shannon entropy. Lowest-entropy crystalline Claude Opus 5.5 (0.155 bits) gains +32.5 points while GPT-6.2 Sol gains +7.5 points. Claude Opus 5.5: 32.5 points; Gemini 4 Neon: 20.0 points; Qwen 4 Max: 17.5 points; DeepSeek V4 Pro: 12.5 points; GPT-6.2 Sol: 7.5 points.
 
-Cross-referenced at $0 against November 2026 Big Five Shannon entropy: across only 5 models, lower baseline entropy went with lower unprompted portability (Spearman ρ = +0.872) and a larger lift from the calibrated checklist (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 pp. Treat both as hints.
+Cross-referenced at $0 against November 2026 Big Five Shannon entropy: across only 5 models, lower baseline entropy went with lower unprompted portability (Spearman ρ = +0.872) and a larger lift from the calibrated checklist (ρ = -0.900), with crystalline Claude Opus 5.5 gaining +32.5 points. Treat both as hints.
 
 ## Run card
 
@@ -141,7 +141,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -297,23 +297,26 @@ Both cut the cross-model gap from 30.0 points to 5.0 points and scored 100% on t
 
 - Dec 21, 2026 **Version 1.2.** The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.
 
+- Dec 21, 2026 **Version 1.3.** The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-cross-model-prompt-portability
+AgentTune. (2026, December 21). Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen? (Version 1.3). https://agent-tune.com/research/ai-cross-model-prompt-portability
 Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)
 ```
 
 ```
-@techreport{huang2026_ai_cross_model_prompt_portability,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_cross_model_prompt_portability,
+  author      = {{AgentTune}},
   title       = {Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-cross-model-prompt-portability},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-cross-model-prompt-portability.md. Data: https://agent-tune.com/research/data/november-2026-ai-cross-model-prompt-portability-results.json (sha256 9eb7a2845a9d)}
 }

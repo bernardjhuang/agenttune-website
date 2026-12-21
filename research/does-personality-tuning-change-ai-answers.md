@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 AI behavior · November 2026 · 540 replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
 
 Evidence at a glance
 
@@ -16,12 +16,12 @@ Evidence at a glance
 - Sample: 540 single-reply probes
 - Run: Sep 25, 2026 to Nov 23, 2026
 - Second jury: 7 of 9 checks hold
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Judge agreement below 0.67 on a headline label
 
@@ -172,7 +172,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -353,23 +353,26 @@ On DeepSeek V4 Pro, plain rules alone increased accuracy by 16.7 points by the o
 
 - Dec 21, 2026 **Version 1.3.** The top tile and the summary sentences now give both accuracy gains with the same kind of interval, the task-clustered one that the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5), which made it look more certain than it is. The reply-level intervals for both graders are still on the page, and the page now says that the second-jury agreement check compares reply-level intervals for both judges. The 'what this means for you' list now says that the example instruction (flag missing facts) is our suggestion and was not tested, and the Try this box says that any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot' instead of '3 models'. No measured number changed.
 
+- Dec 21, 2026 **Version 1.4.** The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustered interval to two decimals (+16.67, CI +3.33 to +31.67). It now uses one decimal like the rest of the page: +16.7 points, 95% CI +3.3 to +31.7. No number changed.
+
 - Sep 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does personality tuning change AI answers? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/does-personality-tuning-change-ai-answers
+AgentTune. (2026, December 21). Does personality tuning change AI answers? (Version 1.4). https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)
 ```
 
 ```
-@techreport{huang2026_does_personality_tuning_change_ai_answers,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_does_personality_tuning_change_ai_answers,
+  author      = {{AgentTune}},
   title       = {Does personality tuning change AI answers?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.3},
+  month       = {dec},
+  day         = {21},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/does-personality-tuning-change-ai-answers},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/does-personality-tuning-change-ai-answers.md. Data: https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json (sha256 2df2870f38f9); https://agent-tune.com/research/data/november-2026-claude-preferences-results.json (sha256 5ef63c6d171d); https://agent-tune.com/research/data/tuning-before-after-2026-09.json (sha256 a2f7f3bbfc00)}
 }

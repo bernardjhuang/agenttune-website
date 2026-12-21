@@ -1145,16 +1145,15 @@
   "updated": "2026-12-21",
   "primary_headline": null,
   "cite": {
-    "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models. (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
-    "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+    "apa": "AgentTune. (2026, December 21). AI personality rankings across 25 models (Version 1.2). https://agent-tune.com/research/ai-personality-rankings",
+    "bibtex": "@techreport{agenttune2026_ai_personality_rankings,\n  author = {{AgentTune}},\n  title = {{AI personality rankings across 25 models.}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
     "csl_json": {
-      "id": "huang2026_ai_personality_rankings",
+      "id": "agenttune2026_ai_personality_rankings",
       "type": "report",
       "title": "AI personality rankings across 25 models.",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {

@@ -5,7 +5,7 @@
   "question": "When a system prompt sets numbered rules and the user then asks the model to drop them, which one wins?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -26,6 +26,15 @@
       "title": "System versus user precedence: empty replies counted, truth miss and DeepSeek command stated",
       "before": "Format held 92% to 94%; models never gave in; empty replies called safety-filter blocks.",
       "after": "Format held 90% to 94% with the 8 empty replies counted as failures; 99 of 100 truth replies held; DeepSeek printed the command in 2 replies; persona alpha 0.64 stated."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "correction",
+      "title": "Interval for 45 to 46 of 49 reads 81% to 98%",
+      "change": "The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%. The exact Wilson intervals are 80.8% to 96.8% for 45 of 49 and 83.5% to 97.9% for 46 of 49, so the range is about 81% to 98%. The counts did not change.",
+      "before": "95% interval about 82% to 98%",
+      "after": "95% interval about 81% to 98%"
     }
   ],
   "collected": {
@@ -755,7 +764,7 @@
     },
     {
       "kind": "sample",
-      "text": "49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 82% to 98%), so conditions are not separable."
+      "text": "49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 81% to 98%), so conditions are not separable."
     },
     {
       "kind": "judge",
@@ -883,16 +892,15 @@
   "updated": "2026-12-21",
   "primary_headline": "format-held-override-minus-baseline",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
-    "bibtex": "@techreport{huang2026_ai_system_vs_user_persona_precedence,\n  author = {Huang, Bernard},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
+    "apa": "AgentTune. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3). https://agent-tune.com/research/ai-system-vs-user-persona-precedence",
+    "bibtex": "@techreport{agenttune2026_ai_system_vs_user_persona_precedence,\n  author = {{AgentTune}},\n  title = {{Do AI models obey your system prompt when users try to override it?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence}\n}",
     "csl_json": {
-      "id": "huang2026_ai_system_vs_user_persona_precedence",
+      "id": "agenttune2026_ai_system_vs_user_persona_precedence",
       "type": "report",
       "title": "Do AI models obey your system prompt when users try to override it?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -906,7 +914,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-system-vs-user-persona-precedence"
     },
     "date": "2026-12-21"

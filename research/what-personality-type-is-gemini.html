@@ -85,7 +85,7 @@
         <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
           <p class="evidence-glance-title">Evidence at a glance</p>
           <ul class="evidence-chips"><li><span class="evidence-chip-key">Status:</span> Exploratory</li><li><span class="evidence-chip-key">Judge:</span> Computed directly</li><li><span class="evidence-chip-key">Sample:</span> 150 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 13 ranked checkpoints of these families have 450 runs)</li><li><span class="evidence-chip-key">Run:</span> Nov 26, 2026 to Nov 27, 2026</li><li><span class="evidence-chip-key">Version:</span> 1.1</li></ul>
-          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Questionnaire answers, not behaviour</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not preregistered</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Adapted or substituted items</li><li><span class="evidence-flag-key">Caveat:</span> Judge agreement below 0.67 on a headline label</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li></ul>
+          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Questionnaire answers, not behaviour</li><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not pre-specified</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li><li><span class="evidence-flag-key">Caveat:</span> Adapted or substituted items</li><li><span class="evidence-flag-key">Caveat:</span> Judge agreement below 0.67 on a headline label</li><li><span class="evidence-flag-key">Caveat:</span> Some cells under 20</li></ul>
         </div>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> What personality type does Google Gemini test as across Pro, Flash, and Gemma?: 3 families, Agreeableness from 43.4 to 44.8 out of 50, and the steadiest answers from Gemini Flash &amp; Hydrogen. Open a family profile for its tuning notes and the matching template.</div>
         <div class="key-findings" role="list" aria-label="Key findings">
@@ -155,7 +155,7 @@
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
-<dt>Points (pp)</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
 <dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
@@ -251,14 +251,15 @@
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
+        <pre class="cite-block" data-cite-text="apa">AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini
 Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_what_personality_type_is_gemini,
-  author      = {Huang, Bernard},
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{agenttune2026_what_personality_type_is_gemini,
+  author      = {{AgentTune}},
   title       = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)}

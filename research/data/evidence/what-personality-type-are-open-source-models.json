@@ -729,16 +729,15 @@
   "updated": "2026-12-21",
   "primary_headline": "clear-type",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
-    "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+    "apa": "AgentTune. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2). https://agent-tune.com/research/what-personality-type-are-open-source-models",
+    "bibtex": "@techreport{agenttune2026_what_personality_type_are_open_source_models,\n  author = {{AgentTune}},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
     "csl_json": {
-      "id": "huang2026_what_personality_type_are_open_source_models",
+      "id": "agenttune2026_what_personality_type_are_open_source_models",
       "type": "report",
       "title": "What personality types do open-weight AI models test as across 12 families?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {

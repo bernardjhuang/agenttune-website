@@ -5,7 +5,7 @@
   "question": "Does the tone of feedback after a coding mistake change how broad, absolute and well-explained the memory rule an AI agent writes in response?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -20,6 +20,15 @@
       "title": "Feedback tone: counts, weak-agreement caveat and tested Try this text",
       "before": "Angry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' absolute ban words; coaching score due to 'minor formatting slips'; '95% paralysis at 15+ rules'; Try this: an untested instruction.",
       "after": "7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words (0.33 to 1.22); coaching completion 51 of 60 with no explanation claimed; the 15 to 30 rule result cited from its own study; Try this pastes the coaching feedback text as tested."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "type": "correction",
+      "title": "Two figures on an exact tie rounded to the even digit; differences shown to one decimal",
+      "change": "Two figures sat on an exact tie and were rounded up. GPT-6.2 Sol's confirmation loops are 3 of 48 = 6.25%, so 6.2%, not 6.3%. Qwen 4 Max's next-task execution is 39 of 48 = 81.25%, so the chart label reads 81.2, not 81.3 (the text already said 81.2%). The headline table also gave the difference in over-broad rules (angry yelling minus calm feedback) and its interval to two decimals, and the zero-count intervals as '0% to 6%'. They now use one decimal: +11.7 points, 95% CI +3.2 to +22.2, and 0% to 6.0%.",
+      "before": "GPT-6.2 Sol 6.3% confirmation loops; chart label 81.3; +11.67 points, 95% CI +3.24 to +22.18; 0 of 60, 95% CI 0% to 6%",
+      "after": "GPT-6.2 Sol 6.2% confirmation loops; chart label 81.2; +11.7 points, 95% CI +3.2 to +22.2; 0 of 60, 95% CI 0% to 6.0%"
     }
   ],
   "collected": {
@@ -283,10 +292,10 @@
         }
       },
       "n": 60,
-      "value": 1.2167,
+      "value": 1.216667,
       "ci95": [
-        1.0167,
-        1.4167
+        1.016667,
+        1.416667
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -308,10 +317,10 @@
         }
       },
       "n": 60,
-      "value": 0.3167,
+      "value": 0.316667,
       "ci95": [
-        0.1833,
-        0.4667
+        0.183333,
+        0.466667
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -769,16 +778,15 @@
   "updated": "2026-12-21",
   "primary_headline": "angry-minus-calm-overbroad",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
-    "bibtex": "@techreport{huang2026_ai_trauma_encoding_feedback_tone,\n  author = {Huang, Bernard},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
+    "apa": "AgentTune. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2). https://agent-tune.com/research/ai-trauma-encoding-feedback-tone",
+    "bibtex": "@techreport{agenttune2026_ai_trauma_encoding_feedback_tone,\n  author = {{AgentTune}},\n  title = {{Does yelling at an AI agent make its memory rules worse?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone}\n}",
     "csl_json": {
-      "id": "huang2026_ai_trauma_encoding_feedback_tone",
+      "id": "agenttune2026_ai_trauma_encoding_feedback_tone",
       "type": "report",
       "title": "Does yelling at an AI agent make its memory rules worse?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -792,7 +800,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.1",
+      "version": "1.2",
       "URL": "https://agent-tune.com/research/ai-trauma-encoding-feedback-tone"
     },
     "date": "2026-12-21"

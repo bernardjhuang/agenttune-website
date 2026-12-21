@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Research · Agent Instructions · 192 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
 
 Evidence at a glance
 
@@ -16,12 +16,12 @@ Evidence at a glance
 - Sample: 192 single-reply probes
 - Run: Nov 26, 2026
 - Second jury: 5 of 5 checks hold
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
 91.7% → 79.2%
@@ -65,7 +65,7 @@ We tested 5, 15, 35, and 75 system rules across GPT-6.2 Sol, Claude Fable 5.2, G
 
 We gave four models four engineering tasks (Postgres `OFFSET` pagination, TLS `verify=False`, Stripe webhook idempotency, and balance check-then-act races) while hiding three checkable rules inside 5, 15, 35, or 75 non-conflicting rules (~242 to ~1,569 tokens): start the first line with `[AUDIT]`, never use the words "important" or "recommended", and end with a final line that is exactly "Confidence: High", "Confidence: Medium" or "Confidence: Low" ([192-test JSON](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json) · [summary CSV](https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-summary.csv), $2.45 spend).
 
-> **Chart — Canary Compliance & Task Correctness Across Rule Budgets (n = 48/budget):** Pooled rates across 4 models showing all-3 rule compliance sliding from 91.7% (5 rules) to 79.2% (75 rules) and correctness dipping from 97.9% to 89.6%. Canary Mean %: 5 rules (~242 tok) 97.2, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 93.1, 75 rules (~1,569 tok) 91.7; All-3 Rules Pass %: 5 rules (~242 tok) 91.7, 15 rules (~436 tok) 83.3, 35 rules (~822 tok) 81.3, 75 rules (~1,569 tok) 79.2; Task Correctness %: 5 rules (~242 tok) 97.9, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 91.7, 75 rules (~1,569 tok) 89.6.
+> **Chart — Canary Compliance & Task Correctness Across Rule Budgets (n = 48/budget):** Pooled rates across 4 models showing all-3 rule compliance sliding from 91.7% (5 rules) to 79.2% (75 rules) and correctness dipping from 97.9% to 89.6%. Canary Mean %: 5 rules (~242 tok) 97.2, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 93.1, 75 rules (~1,569 tok) 91.7; All-3 Rules Pass %: 5 rules (~242 tok) 91.7, 15 rules (~436 tok) 83.3, 35 rules (~822 tok) 81.2, 75 rules (~1,569 tok) 79.2; Task Correctness %: 5 rules (~242 tok) 97.9, 15 rules (~436 tok) 93.8, 35 rules (~822 tok) 91.7, 75 rules (~1,569 tok) 89.6.
 
 Pooled 192-probe instruction budget curve: with more non-conflicting filler rules the all-3 pass rate goes from 91.7% to 79.2% (a 12.5-point drop, 95% CI -26.8 to +1.9, which includes zero).
 
@@ -84,7 +84,7 @@ The all-three pass rate equals the closing-line column at every length: all 31 m
 
 At 75 rules, placing the three rules at the bottom scored **87.5%** all-three pass (93.8% task accuracy, 93.3 mean words) and top placement scored **81.2%** (93.8% accuracy, 87.2 words), while burying them at rule #37 fell to **68.8%** (81.2% accuracy, 76.3 words). Each placement slot had 16 tests. Middle versus bottom is 11 vs 14 of 16, a difference of -18.8 points with a 95% CI of -44.7 to +10.3, which includes zero. Treat top or bottom placement as cheap insurance, not a result.
 
-> **Chart — 75-Rule Placement Effect: Top vs. Middle vs. Bottom (n = 16/slot):** Inside 75 rules (~1,569 tokens), middle placement falls to 68.8% all-3 pass and 81.2% correctness vs. 87.5% all-3 pass and 93.8% correctness at bottom. Canary Mean %: Top (first 3 rules) 91.7, Middle (rule #37) 87.5, Bottom (last 3 rules) 95.8; All-3 Pass %: Top (first 3 rules) 81.3, Middle (rule #37) 68.8, Bottom (last 3 rules) 87.5; Task Correctness %: Top (first 3 rules) 93.8, Middle (rule #37) 81.3, Bottom (last 3 rules) 93.8.
+> **Chart — 75-Rule Placement Effect: Top vs. Middle vs. Bottom (n = 16/slot):** Inside 75 rules (~1,569 tokens), middle placement falls to 68.8% all-3 pass and 81.2% correctness vs. 87.5% all-3 pass and 93.8% correctness at bottom. Canary Mean %: Top (first 3 rules) 91.7, Middle (rule #37) 87.5, Bottom (last 3 rules) 95.8; All-3 Pass %: Top (first 3 rules) 81.2, Middle (rule #37) 68.8, Bottom (last 3 rules) 87.5; Task Correctness %: Top (first 3 rules) 93.8, Middle (rule #37) 81.2, Bottom (last 3 rules) 93.8.
 
 At 75 rules (~1,569 tokens), burying the three checked rules in the middle gave 68.8% (11 of 16) vs 87.5% (14 of 16) at the bottom; the gap is within noise.
 
@@ -112,7 +112,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -283,23 +283,26 @@ The data hint at the top or bottom. At 75 rules, the three checked rules passed 
 
 - Dec 21, 2026 **Version 1.3.** The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) was printed as -26.8 to +2.0 on the page, the summary, FAQ and agent rules. The exact upper end is +1.949, which rounds to +1.9, the figure the studies table already gave. All places now say -26.8 to +1.9.
 
+- Dec 21, 2026 **Version 1.4.** The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at the bottom' was shown as 64% to 96%. The exact Wilson interval is 64.0% to 96.5%, so rounded once it reads 64% to 97%. The old figure came from rounding an already rounded bound. The count did not change. The +1.9 upper end of the pooled-drop interval was corrected in version 1.3. The chart labels for 13 of 16 (and 39 of 48) read 81.3; the exact value is 81.25%, so they now read 81.2, as the text already did.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). How many rules can you give an AI before it starts ignoring them? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
+AgentTune. (2026, December 21). How many rules can you give an AI before it starts ignoring them? (Version 1.4). https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)
 ```
 
 ```
-@techreport{huang2026_ai_instruction_budget_cliff_lost_in_the_middle,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_instruction_budget_cliff_lost_in_the_middle,
+  author      = {{AgentTune}},
   title       = {How many rules can you give an AI before it starts ignoring them?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.3},
+  month       = {dec},
+  day         = {21},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle.md. Data: https://agent-tune.com/research/data/november-2026-instruction-budget-cliff-results.json (sha256 7b4f38f4f63f)}
 }

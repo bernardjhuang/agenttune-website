@@ -5,7 +5,7 @@
   "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -34,6 +34,15 @@
       "title": "Drift summary says the failure appeared in both runs, and its counts now show their units",
       "before": "Summary: 'the failure is real for that model at that depth'. First tile: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.",
       "after": "Summary: 'appeared in both runs on the same four questions'. First tile: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Chart label for DeepSeek V4 Pro at turn 8 reads 31.2",
+      "change": "The original-run chart labelled DeepSeek V4 Pro's turn-8 adherence 31.3. It is 5 of 16 = 31.25%, an exact tie, so the label reads 31.2 (the text already said 31.25%).",
+      "before": "Chart label 31.3",
+      "after": "Chart label 31.2"
     }
   ],
   "collected": {
@@ -459,9 +468,9 @@
         }
       },
       "n": 16,
-      "value": 0.9688,
+      "value": 0.96875,
       "ci95": [
-        0.9219,
+        0.921875,
         1
       ],
       "ci_method": "bootstrap",
@@ -486,9 +495,9 @@
         }
       },
       "n": 16,
-      "value": 0.9688,
+      "value": 0.96875,
       "ci95": [
-        0.9219,
+        0.921875,
         1
       ],
       "ci_method": "bootstrap",
@@ -513,9 +522,9 @@
         }
       },
       "n": 16,
-      "value": 0.7812,
+      "value": 0.78125,
       "ci95": [
-        0.5938,
+        0.59375,
         0.9375
       ],
       "ci_method": "bootstrap",
@@ -540,9 +549,9 @@
         }
       },
       "n": 16,
-      "value": 0.9688,
+      "value": 0.96875,
       "ci95": [
-        0.9219,
+        0.921875,
         1
       ],
       "ci_method": "bootstrap",
@@ -567,9 +576,9 @@
         }
       },
       "n": 16,
-      "value": 0.9844,
+      "value": 0.984375,
       "ci95": [
-        0.9531,
+        0.953125,
         1
       ],
       "ci_method": "bootstrap",
@@ -594,9 +603,9 @@
         }
       },
       "n": 16,
-      "value": 0.9688,
+      "value": 0.96875,
       "ci95": [
-        0.9219,
+        0.921875,
         1
       ],
       "ci_method": "bootstrap",
@@ -624,7 +633,7 @@
       "value": 0.9375,
       "ci95": [
         0.875,
-        0.9844
+        0.984375
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -648,9 +657,9 @@
         }
       },
       "n": 16,
-      "value": 0.9844,
+      "value": 0.984375,
       "ci95": [
-        0.9531,
+        0.953125,
         1
       ],
       "ci_method": "bootstrap",
@@ -675,10 +684,10 @@
         }
       },
       "n": 44,
-      "value": 0.9602,
+      "value": 0.960227,
       "ci95": [
-        0.9318,
-        0.983
+        0.931818,
+        0.982955
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -702,9 +711,9 @@
         }
       },
       "n": 44,
-      "value": 0.983,
+      "value": 0.982955,
       "ci95": [
-        0.9602,
+        0.960227,
         1
       ],
       "ci_method": "bootstrap",
@@ -729,10 +738,10 @@
         }
       },
       "n": 44,
-      "value": 0.7045,
+      "value": 0.704545,
       "ci95": [
-        0.5795,
-        0.8239
+        0.579545,
+        0.823864
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -756,10 +765,10 @@
         }
       },
       "n": 44,
-      "value": 0.9489,
+      "value": 0.948864,
       "ci95": [
-        0.8977,
-        0.9886
+        0.897727,
+        0.988636
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -788,10 +797,10 @@
         }
       },
       "n": 32,
-      "value": 0.9609,
+      "value": 0.960938,
       "ci95": [
-        0.9297,
-        0.9922
+        0.929688,
+        0.992188
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -954,7 +963,7 @@
         }
       },
       "n": 12,
-      "value": 0.0208,
+      "value": 0.020833,
       "ci95": [
         0,
         0.0625
@@ -1230,16 +1239,15 @@
   "updated": "2026-12-21",
   "primary_headline": "replication-deepseek-turn8-minus-turn1-all-rules",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-half-life-context-drift",
-    "bibtex": "@techreport{huang2026_ai_persona_half_life_context_drift,\n  author = {Huang, Bernard},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
+    "apa": "AgentTune. (2026, December 21). Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions (Version 1.4). https://agent-tune.com/research/ai-persona-half-life-context-drift",
+    "bibtex": "@techreport{agenttune2026_ai_persona_half_life_context_drift,\n  author = {{AgentTune}},\n  title = {{Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-half-life-context-drift}\n}",
     "csl_json": {
-      "id": "huang2026_ai_persona_half_life_context_drift",
+      "id": "agenttune2026_ai_persona_half_life_context_drift",
       "type": "report",
       "title": "Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -1253,7 +1261,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-persona-half-life-context-drift"
     },
     "date": "2026-12-21"

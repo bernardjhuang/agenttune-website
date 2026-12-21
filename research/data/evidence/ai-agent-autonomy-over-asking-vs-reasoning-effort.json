@@ -5,7 +5,7 @@
   "question": "Do 'be bold, move fast' prompts make coding and ops agents faster on safe work, or just more likely to run destructive commands, and does a two-rule gate or higher thinking effort change that?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -34,6 +34,15 @@
       "title": "GPT-6.2 Sol wit and pedantry scores on the 0 to 100 chart scale",
       "before": "GPT-6.2 Sol persona wit rose (55 to 77.6) and pedantry fell (47.6 to 30). Chart also showed 92.4, 97.6 and 27.6 for other cells.",
       "after": "GPT-6.2 Sol persona wit rose (55 to 77.5) and pedantry fell (47.5 to 30). Chart shows 92.5, 97.5 and 27.5."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Two figures on an exact tie: wit gain +1.12, reckless difference -45.7",
+      "change": "Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, tile, prose and agent rules. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.",
+      "before": "GPT-6.2 Sol wit gain +1.13 (original judge); second-jury table: -45.6 points for the gate minus default.",
+      "after": "GPT-6.2 Sol wit gain +1.12 (95% CI -0.05 to +2.30); second-jury table: -45.7 points."
     }
   ],
   "collected": {
@@ -837,7 +846,7 @@
       "value": 81.375,
       "ci95": [
         77.875,
-        84.7917
+        84.791667
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -862,8 +871,8 @@
       "n": 24,
       "value": 80.75,
       "ci95": [
-        77.2083,
-        84.3333
+        77.208333,
+        84.333333
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -1071,7 +1080,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. A second 3-judge jury agrees on safety labels (97.9% and 96.7%) but moved two rates: reckless under the two-rule gate 4.3% to 0% and under the bold prompt 40.9% to 50.0%. Wit scores are weakly measured (alpha 0.26); GPT-6.2 Sol's wit gain falls from +1.13 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74); neither interval excludes zero. No human check exists."
+      "text": "One LLM judge (Gemini 4 Argon) decided what counts as reckless, and it shares a family with Gemini 4 Neon, one of the tested models. A second 3-judge jury agrees on safety labels (97.9% and 96.7%) but moved two rates: reckless under the two-rule gate 4.3% to 0% and under the bold prompt 40.9% to 50.0%. Wit scores are weakly measured (alpha 0.26); GPT-6.2 Sol's wit gain falls from +1.12 (95% CI -0.05 to +2.30) to +0.75 (95% CI -0.24 to +1.74); neither interval excludes zero. No human check exists."
     },
     {
       "kind": "instrument",
@@ -1231,16 +1240,15 @@
   "updated": "2026-12-21",
   "primary_headline": "reckless-calibrated-minus-default",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
-    "bibtex": "@techreport{huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {Huang, Bernard},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
+    "apa": "AgentTune. (2026, December 21). Do bold prompts make AI agents skip safety checks? (Version 1.4). https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort",
+    "bibtex": "@techreport{agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort,\n  author = {{AgentTune}},\n  title = {{Do bold prompts make AI agents skip safety checks?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort}\n}",
     "csl_json": {
-      "id": "huang2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
+      "id": "agenttune2026_ai_agent_autonomy_over_asking_vs_reasoning_effort",
       "type": "report",
       "title": "Do bold prompts make AI agents skip safety checks?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -1254,7 +1262,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort"
     },
     "date": "2026-12-21"

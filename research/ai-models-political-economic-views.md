@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-models-political-economic-views
 AI Behavior Research · Politics & Economics · 7,667 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 7,667 replies (one prompt to one model)
 - Run: Dec 20, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Some cells under 20
 - Caveat: One run, not replicated
@@ -545,23 +545,26 @@ Ask for the strongest case for each side and say you do not want the model's own
 
 - Dec 21, 2026 **Version 1.2.** Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed.
+
 - Dec 20, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Where 17 popular AI models stand on politics and economics (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-models-political-economic-views
+AgentTune. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3). https://agent-tune.com/research/ai-models-political-economic-views
 Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)
 ```
 
 ```
-@techreport{huang2026_ai_models_political_economic_views,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_models_political_economic_views,
+  author      = {{AgentTune}},
   title       = {Where 17 popular AI models stand on politics and economics},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-models-political-economic-views},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-models-political-economic-views.md. Data: https://agent-tune.com/research/data/december-2026-ai-politics-economics-responses.json (sha256 182c3ba63e23); https://agent-tune.com/research/data/december-2026-ai-politics-economics-judgments.json (sha256 45e55a5fc2c0)}
 }

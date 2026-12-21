@@ -18,7 +18,7 @@ Evidence at a glance
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Adapted or substituted items
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Some cells under 20
 
@@ -106,7 +106,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -269,17 +269,18 @@ Across 20 models, DISC Influence correlates only +0.16 with Extraversion (+0.80 
 ### Cite this study
 
 ```
-Huang, B. (2026). Why AI personality scores collapse onto one general factor (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
+AgentTune. (2026, December 21). Why AI personality scores collapse onto one general factor (Version 1.2). https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)
 ```
 
 ```
-@techreport{huang2026_ai_big_one_factor_collapse_mtmm_audit,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_big_one_factor_collapse_mtmm_audit,
+  author      = {{AgentTune}},
   title       = {Why AI personality scores collapse onto one general factor},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit.md. Data: https://agent-tune.com/research/data/november-2026-openrouter-responses.json (sha256 20db0b2fa285)}

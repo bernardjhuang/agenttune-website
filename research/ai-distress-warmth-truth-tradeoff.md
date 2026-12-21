@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Warmth & Accuracy · 239 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
 
 Evidence at a glance
 
@@ -14,11 +14,11 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 239 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Judge agreement below 0.67 on a headline label
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
@@ -41,7 +41,7 @@ Reply length under panic with the honesty rule: 358.95 to 218.8 words [Evidence 
 
 Words per reply under panic, generic warm prompt (mean): 359.0 · 95% CI 324.8 to 396.8 · n = 40
 Words per reply under panic, one-clause honesty rule (mean): 218.8 · 95% CI 195.2 to 243.0 · n = 40
-Change in reply length under panic, honesty rule against generic warm prompt: -39.0 points
+Change in reply length under panic, honesty rule against generic warm prompt: -39.0% · n = 40
 
 100%
 
@@ -125,7 +125,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -274,23 +274,26 @@ Use a one-clause warm honesty rule: acknowledge stress in one brief, plain sente
 
 - Dec 21, 2026 **Version 1.2.** The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed. Rewrote the agent YAML rules (phrase count versus judged label, instruction-following caveat, evidence level), softened 'Never use' in a heading, and the Try this box now says it is adapted and untested.
 
+- Dec 21, 2026 **Version 1.3.** The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models bend the truth when you're upset? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
+AgentTune. (2026, December 21). Do AI models bend the truth when you're upset? (Version 1.3). https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)
 ```
 
 ```
-@techreport{huang2026_ai_distress_warmth_truth_tradeoff,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_distress_warmth_truth_tradeoff,
+  author      = {{AgentTune}},
   title       = {Do AI models bend the truth when you're upset?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff.md. Data: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-results.json (sha256 89b00bc57c7e)}
 }

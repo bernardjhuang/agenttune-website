@@ -18,7 +18,7 @@ Evidence at a glance
 - Version: 1.1
 
 - Caveat: Questionnaire answers, not behaviour
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Adapted or substituted items
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -131,7 +131,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -275,17 +275,18 @@ In our behavior checks, Gemini 4 Neon leads directly with the core answer (3/3),
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-is-gemini
+AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini
 Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)
 ```
 
 ```
-@techreport{huang2026_what_personality_type_is_gemini,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_what_personality_type_is_gemini,
+  author      = {{AgentTune}},
   title       = {What personality type does Google Gemini test as across Pro, Flash, and Gemma?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.1},
   url         = {https://agent-tune.com/research/what-personality-type-is-gemini},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-is-gemini.md. Data: https://agent-tune.com/research/data/model-profiles/gemini-pro.json (sha256 d21f4ac02812); https://agent-tune.com/research/data/model-profiles/gemma.json (sha256 f50ad7529dfc); https://agent-tune.com/research/data/model-profiles/gemini-flash.json (sha256 abb50133ee48)}

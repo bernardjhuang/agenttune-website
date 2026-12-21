@@ -5,7 +5,7 @@
   "question": "Which AI models write the most AI-sounding filler by default, and do banned-word lists, rhythm rules, a plain-speaking persona or a combined prompt remove it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.3",
+  "version": "1.4",
   "revisions": [
     {
       "date": "2026-11-25",
@@ -34,6 +34,15 @@
       "title": "Slop page leads with one prompt and states each model rate's 10 replies and judge",
       "before": "First tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
       "after": "First tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.4",
+      "type": "correction",
+      "title": "Clarity scores and the second-jury gap rounded the site's way",
+      "change": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
+      "before": "Clarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%.",
+      "after": "Clarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%."
     }
   ],
   "collected": {
@@ -488,7 +497,7 @@
         }
       },
       "n": 40,
-      "value": 1.2328,
+      "value": 1.23275,
       "ci95": [
         0.427,
         2.572
@@ -822,10 +831,10 @@
         }
       },
       "n": 40,
-      "value": 0.2062,
+      "value": 0.20625,
       "ci95": [
         0.05,
-        0.3948
+        0.39475
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -1290,16 +1299,15 @@
   "updated": "2026-12-21",
   "primary_headline": "cadence-banned-minus-default",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
-    "bibtex": "@techreport{huang2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {Huang, Bernard},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
+    "apa": "AgentTune. (2026, December 21). Which AI models write the most filler, and how to cut it (Version 1.4). https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models",
+    "bibtex": "@techreport{agenttune2026_ai_slop_fingerprint_benchmark_8_models,\n  author = {{AgentTune}},\n  title = {{Which AI models write the most filler, and how to cut it}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.4},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models}\n}",
     "csl_json": {
-      "id": "huang2026_ai_slop_fingerprint_benchmark_8_models",
+      "id": "agenttune2026_ai_slop_fingerprint_benchmark_8_models",
       "type": "report",
       "title": "Which AI models write the most filler, and how to cut it",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -1313,7 +1321,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.3",
+      "version": "1.4",
       "URL": "https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models"
     },
     "date": "2026-12-21"

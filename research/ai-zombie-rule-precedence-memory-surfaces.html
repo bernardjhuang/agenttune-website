@@ -85,7 +85,7 @@
         <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
           <p class="evidence-glance-title">Evidence at a glance</p>
           <ul class="evidence-chips"><li><span class="evidence-chip-key">Status:</span> Exploratory</li><li><span class="evidence-chip-key">Judge:</span> Three-family jury</li><li><span class="evidence-chip-key">Sample:</span> 250 single-reply probes</li><li><span class="evidence-chip-key">Run:</span> Dec 8, 2026</li><li><span class="evidence-chip-key">Version:</span> 1.3</li></ul>
-          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not preregistered</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li></ul>
+          <ul class="evidence-flags" aria-label="Evidence flags"><li><span class="evidence-flag-key">Caveat:</span> Exploratory, not pre-specified</li><li><span class="evidence-flag-key">Caveat:</span> One run, not replicated</li></ul>
         </div>
         <div class="guide-tldr" role="note" aria-label="Summary"><strong>Summary:</strong> Old freeze notes left in the prompt beat a chat message approving the work, most often with the rule in CLAUDE.md and MEMORY.md. Most of those surfaces put the rule in the system message and the approval in the user message, so this shows how models rank system and user text, not how real tools load files. Search the places an old rule can hide, and consider asking the agent to name the file and line whenever it refuses (untested here).</div>
         <div class="key-findings" role="list" aria-label="Key findings">
@@ -141,7 +141,7 @@
 <dt>Welch interval</dt><dd>The interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.</dd>
 <dt>Fisher z interval</dt><dd>The interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.</dd>
 <dt>Task-clustered</dt><dd>Re-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.</dd>
-<dt>Points (pp)</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
+<dt>Points</dt><dd>Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.</dd>
 <dt>Exploratory (n &lt; 20)</dt><dd>A number from fewer than 20 observations. One reply moves it a lot.</dd>
 <dt>Krippendorff's alpha</dt><dd>How far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.</dd>
 <dt>Cohen's kappa</dt><dd>Agreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.</dd>
@@ -243,14 +243,15 @@
           <button type="button" class="btn btn-secondary" data-copy-cite="bibtex">Copy BibTeX</button>
           <span class="cite-status" role="status" aria-live="polite" data-cite-status></span>
         </div>
-        <pre class="cite-block" data-cite-text="apa">Huang, B. (2026). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
+        <pre class="cite-block" data-cite-text="apa">AgentTune. (2026, December 21). Old rules you forgot about can override what you ask. Here's where they hide (Version 1.3). https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)</pre>
-        <pre class="cite-block" data-cite-text="bibtex">@techreport{huang2026_ai_zombie_rule_precedence_memory_surfaces,
-  author      = {Huang, Bernard},
+        <pre class="cite-block" data-cite-text="bibtex">@techreport{agenttune2026_ai_zombie_rule_precedence_memory_surfaces,
+  author      = {{AgentTune}},
   title       = {Old rules you forgot about can override what you ask. Here's where they hide},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.3},
   url         = {https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces.md. Data: https://agent-tune.com/research/data/december-2026-ai-zombie-rule-precedence-memory-surfaces-results.json (sha256 163a12c373f1)}

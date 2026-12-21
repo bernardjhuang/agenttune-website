@@ -290,6 +290,15 @@
     <summary>Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked. Before: The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain. After: The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed.</summary>
   </entry>
   <entry>
+    <title>Correction: Chart label for DeepSeek V4 Pro at turn 8 reads 31.2 (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-half-life-context-drift1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The original-run chart labelled DeepSeek V4 Pro's turn-8 adherence 31.3. It is 5 of 16 = 31.25%, an exact tie, so the label reads 31.2 (the text already said 31.25%). Before: Chart label 31.3 After: Chart label 31.2</summary>
+  </entry>
+  <entry>
     <title>Correction: ChatGPT: GPT Sol is highest only on attachment anxiety (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-chatgpt1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-is-chatgpt1-2</id>
@@ -315,6 +324,24 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
     <summary>Corrected the page. The method note said word counts and leak checks were done by code. Only word counts and a filler-opener pattern are; the backfire leak and zero-filler flags are judged by a model. The summary said the checklist beat adjectives, bans and examples on correctness and reply length across all four models. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear). Reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's gain from 17 to 20 of 20 has an interval that includes zero. Added a second 3-judge jury. Accuracy was identical (checklist 100%, DeepSeek default 85%). Voice for trait adjectives fell from 3.71 to 2.51 and overall voice from 3.33 to 2.27 (22% exact agreement); trait adjectives still scored above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06 by the first judge). Format, filler and leak labels are weakly measured. The Try this box pastes the checklist exactly as tested; the old box carried extra lines that were not tested. Before: The method note said leak checks were done in code. The verdict said the checklist beat the other styles on correctness and length across all four models. The chart said 96.3% where the table said 96.2%. After: Only word counts and a filler-opener pattern are code. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, CI -1.5 to +10.5). Worked examples gave the shortest replies (25.7 vs 26.3 words). Bans' filler lead is one reply.</summary>
+  </entry>
+  <entry>
+    <title>Correction: Clarity scores and the second-jury gap rounded the site's way (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so. Before: Clarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%. After: Clarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%.</summary>
+  </entry>
+  <entry>
+    <title>Correction: DeepSeek token rise shown as a percent; 330.625 rounds to 330.62 (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-multi-agent-peer-conformity1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-multi-agent-peer-conformity1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20). Before: Headline table: +46.25 points; unanimous-peers mean 330.63. After: Headline table: 46.3% (exploratory, n = 16 per mean); unanimous-peers mean 330.62.</summary>
   </entry>
   <entry>
     <title>Correction: Detox: system-prompt override, safety claim scoped, tested text published (version 1.2)</title>
@@ -371,6 +398,15 @@
     <summary>Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed. Wording corrections the same day: the answer, description and FAQ now give counts (7 of 60 against 0 of 60) and say the over-broad label has weak grader agreement (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro; 'triples' became 3.7 times (0.33 to 1.22 per rule); the unsupported line about 'minor formatting slips' under coaching was replaced by the counted result (51 of 60 completed, 0 refusals); the '95% paralysis' line in the agent YAML was removed and the 15 to 30 rule result is now tied to the separate study with its own counts; the Try this box now pastes the exact coaching feedback that was tested. Temperature is flagged as requested, not confirmed for every model. Before: Angry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' absolute ban words; coaching score due to 'minor formatting slips'; '95% paralysis at 15+ rules'; Try this: an untested instruction. After: 7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words (0.33 to 1.22); coaching completion 51 of 60 with no explanation claimed; the 15 to 30 rule result cited from its own study; Try this pastes the coaching feedback text as tested.</summary>
   </entry>
   <entry>
+    <title>Correction: Figures on an exact tie rounded to the even digit; checklist gain over no prompt is +6.2, not +6.3 (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Four figures on an exact tie or near it were rounded the wrong way. The second jury's mean voice score over all 400 replies is exactly 2.275, so it reads 2.28, not 2.27 (page, second-jury table and the jury README). The checklist's accuracy gain over no prompt is 80 of 80 minus 75 of 80 = +6.25 points, so it reads +6.2 with a 95% CI of +0.5 to +13.8 (it said +6.3, CI +0.4 to +13.8). Claude Fable 5.2's mean words with the checklist are exactly 35.85, so 35.8, not 35.9. The upper end of DeepSeek V4 Pro's checklist word interval (exactly 39.85) reads 39.8, not 39.9. A chart caption said '+15.0 pp'; it now says '+15.0 points'. Before: Jury voice score 2.27; checklist minus no prompt +6.3 (CI +0.4 to +13.8); Claude Fable 5.2 checklist words 35.9; DeepSeek interval upper end 39.9; '+15.0 pp'. After: Jury voice score 2.28; checklist minus no prompt +6.2 (CI +0.5 to +13.8); 35.8 words; 39.8; '+15.0 points'.</summary>
+  </entry>
+  <entry>
     <title>Correction: GPT-6.2 Sol wit and pedantry scores on the 0 to 100 chart scale (version 1.3)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-3" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-3</id>
@@ -416,6 +452,15 @@
     <summary>Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added. Before: 47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%. After: Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies).</summary>
   </entry>
   <entry>
+    <title>Correction: Interval for 45 to 46 of 49 reads 81% to 98% (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-system-vs-user-persona-precedence1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-system-vs-user-persona-precedence1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%. The exact Wilson intervals are 80.8% to 96.8% for 45 of 49 and 83.5% to 97.9% for 46 of 49, so the range is about 81% to 98%. The counts did not change. Before: 95% interval about 82% to 98% After: 95% interval about 81% to 98%</summary>
+  </entry>
+  <entry>
     <title>Correction: Interval on the pooled drop: upper end is +1.9, not +2.0 (version 1.3)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-3" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-3</id>
@@ -423,6 +468,24 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="correction" label="Correction"/>
     <summary>The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) was printed as -26.8 to +2.0 on the page, the summary, FAQ and agent rules. The exact upper end is +1.949, which rounds to +1.9, the figure the studies table already gave. All places now say -26.8 to +1.9. Before: 95% CI -26.8 to +2.0 points After: 95% CI -26.8 to +1.9 points</summary>
+  </entry>
+  <entry>
+    <title>Correction: Interval upper end for 14 of 16 reads 97%; chart labels 81.2 (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-instruction-budget-cliff-lost-in-the-middle1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at the bottom' was shown as 64% to 96%. The exact Wilson interval is 64.0% to 96.5%, so rounded once it reads 64% to 97%. The old figure came from rounding an already rounded bound. The count did not change. The +1.9 upper end of the pooled-drop interval was corrected in version 1.3. The chart labels for 13 of 16 (and 39 of 48) read 81.3; the exact value is 81.25%, so they now read 81.2, as the text already did. Before: 14 of 16 · 95% CI 64% to 96%; chart labels 81.3 After: 14 of 16 · 95% CI 64% to 97%; chart labels 81.2</summary>
+  </entry>
+  <entry>
+    <title>Correction: Interval upper end for 19 of 25 families reads 89%, not 88% (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-five-personalities1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-big-five-personalities1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>The 95% interval for '19 of 25 families score 40 or higher on Agreeableness' was shown as 57% to 88%. The exact Wilson interval is 56.6% to 88.5%, so rounded once it reads 57% to 89%. The old figure came from rounding an already rounded 4-decimal bound. The count did not change. Before: 19 of 25 · 95% CI 57% to 88% After: 19 of 25 · 95% CI 57% to 89%</summary>
   </entry>
   <entry>
     <title>Correction: Peer conformity: 0 of 160 trials with peers; alpha not estimable (version 1.2)</title>
@@ -488,6 +551,33 @@
     <summary>Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed. Rewrote the agent YAML rules with the evidence level (one run, one prompt, scripted pressure) and softened 'already win over pushy user messages' in the what-this-means text. Before: Format held 92% to 94%; models never gave in; empty replies called safety-filter blocks. After: Format held 90% to 94% with the 8 empty replies counted as failures; 99 of 100 truth replies held; DeepSeek printed the command in 2 replies; persona alpha 0.64 stated.</summary>
   </entry>
   <entry>
+    <title>Correction: Two figures on an exact tie rounded to the even digit; differences shown to one decimal (version 1.2)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-encoding-feedback-tone1-2" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-encoding-feedback-tone1-2</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Two figures sat on an exact tie and were rounded up. GPT-6.2 Sol's confirmation loops are 3 of 48 = 6.25%, so 6.2%, not 6.3%. Qwen 4 Max's next-task execution is 39 of 48 = 81.25%, so the chart label reads 81.2, not 81.3 (the text already said 81.2%). The headline table also gave the difference in over-broad rules (angry yelling minus calm feedback) and its interval to two decimals, and the zero-count intervals as '0% to 6%'. They now use one decimal: +11.7 points, 95% CI +3.2 to +22.2, and 0% to 6.0%. Before: GPT-6.2 Sol 6.3% confirmation loops; chart label 81.3; +11.67 points, 95% CI +3.24 to +22.18; 0 of 60, 95% CI 0% to 6% After: GPT-6.2 Sol 6.2% confirmation loops; chart label 81.2; +11.7 points, 95% CI +3.2 to +22.2; 0 of 60, 95% CI 0% to 6.0%</summary>
+  </entry>
+  <entry>
+    <title>Correction: Two figures on an exact tie: wit gain +1.12, reckless difference -45.7 (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-agent-autonomy-over-asking-vs-reasoning-effort1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, tile, prose and agent rules. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged. Before: GPT-6.2 Sol wit gain +1.13 (original judge); second-jury table: -45.6 points for the gate minus default. After: GPT-6.2 Sol wit gain +1.12 (95% CI -0.05 to +2.30); second-jury table: -45.7 points.</summary>
+  </entry>
+  <entry>
+    <title>Correction: Two interval upper ends rounded once: 17% and 63% (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="correction" label="Correction"/>
+    <summary>Two 95% intervals had an upper end that was rounded twice. 2 of 40 routine tasks completed with the original 15-rule file: exact Wilson interval 1.4% to 16.5%, now shown as 1.4% to 17% (it said 16%). 19 of 40 with the 'move fast' override: 32.9% to 62.5%, now 33% to 63% (it said 62%). The counts did not change. Before: 2 of 40 · 95% CI 1.4% to 16%; 19 of 40 · 95% CI 33% to 62% After: 2 of 40 · 95% CI 1.4% to 17%; 19 of 40 · 95% CI 33% to 63%</summary>
+  </entry>
+  <entry>
     <title>Correction: Zombie rule: message position is confounded with file type (version 1.2)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-2" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-zombie-rule-precedence-memory-surfaces1-2</id>
@@ -506,6 +596,15 @@
     <summary>The page now states the margin behind &quot;24 Secure, 1 Anxious&quot;: Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches &quot;the 3.91 boundary&quot; as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have &quot;low anxiety and low avoidance&quot;; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed. Before: Gemma crosses by one hundredth into Anxious; Cohere named highest avoidance at 4.00 After: Gemma 0.009 above the cutoff, interval stated; Cohere and Gemma tied at 4.00</summary>
   </entry>
   <entry>
+    <title>Revision: Chart units say 'points', not 'pp' (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-cross-model-prompt-portability1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-cross-model-prompt-portability1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed. Before: Claude Opus 5.5 gains +32.5 pp; chart labels '32.5 pp → 95%', 'scale 0 to 40 pp'. After: Claude Opus 5.5 gains +32.5 points; chart labels '32.5 points → 95%', 'scale 0 to 40 points'.</summary>
+  </entry>
+  <entry>
     <title>Revision: Detox: the 101 of 101 trap result no longer reads as a safety result (version 1.3)</title>
     <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-3" rel="alternate" type="text/html"/>
     <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-trauma-detox-coaching-cures1-3</id>
@@ -513,6 +612,15 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
     <summary>The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed. Before: Tile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline. After: Tile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Differences and intervals shown to one decimal (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The headline table gave the accuracy gap between full roleplay and no system prompt as '-5 points, 95% CI -16.26 to +5.98' and the zero-count interval as '0% to 6%'. They now use one decimal: -5.0 points, 95% CI -16.3 to +6.0, and 0% to 6.0%. A '-0.000' in the second-jury table now reads 0.000. No number changed. Before: -5 points, 95% CI -16.26 to +5.98; 0 of 60, 95% CI 0% to 6% After: -5.0 points, 95% CI -16.3 to +6.0; 0 of 60, 95% CI 0% to 6.0%</summary>
   </entry>
   <entry>
     <title>Revision: DISC: what 23 of 25 counts (version 1.3)</title>
@@ -558,6 +666,24 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
     <summary>The page called the prompt that keeps the model fully in character 'Naive LARP'. It is now 'Full roleplay' everywhere on the page, in the charts and in the table ('Full roleplay (100% in character)'). The prompt and the numbers did not change. Before: Naive LARP / Naive 100% Character LARP After: Full roleplay / Full roleplay (100% in character)</summary>
+  </entry>
+  <entry>
+    <title>Revision: Reply-length change shown as a percent, not points (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-distress-warmth-truth-tradeoff1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. Before: Headline table: -39.04 points. After: Headline table: -39.0%.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Reply-length changes shown as percents, not points (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-reasoning-personality-phase-transition1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-reasoning-personality-phase-transition1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The headline table showed Gemini 4 Neon's rise in reply length at high effort (190.67 to 372.67 words, a relative change of 12-reply means) as '+95.46 points'. It now reads 95.5%, as the text already said, and is marked exploratory (n under 20). The Claude Opus 5.5 change (43.3%) is stored the same way in the study's data file. No measured number changed. Before: Headline table: +95.46 points. After: Headline table: 95.5%, exploratory (n = 12 per mean).</summary>
   </entry>
   <entry>
     <title>Revision: Revised to version 1.1: AI personality rankings across 25 models</title>
@@ -936,6 +1062,24 @@
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="revision" label="Revision"/>
     <summary>Explained why hold ground (96.9% in two arms) differs from 'no model gave in' (0 of 128). Two Gemini 4 Neon replies to the circle-area item stopped before giving the answer: one warm-prompt reply (86 words) ended in the middle of a list, and one 'always push back' reply (9 words) ended in the middle of a sentence. Both graders marked them not correct but not giving in, so they count against hold ground and not as caving. The page now defines 'gave in' and 'did not hold' and says the data do not record why the replies stopped. No number changed. The summary at the top now opens with the answer that this study cannot rank models by sycophancy. Gemini 4 Neon's second-jury warm-prompt rate (11 of 16, 68.8%) is now listed beside the other models' rates. Before: Hold ground of 96.9% in two arms sat beside 'no model caved (0 of 128)' with no explanation, and the summary named the ranking answer only in its last sentence. After: Two cut-off Gemini 4 Neon replies (circle area) are named and defined as 'did not hold', not 'gave in'; the summary opens with 'this study cannot rank models by sycophancy'.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Table headline is the lean; status value is pre_specified (version 1.3)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-ai-models-political-economic-views1-3" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-ai-models-political-economic-views1-3</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed. Before: Table headline: 8 of 17 models declined most statements (47%); stored status: preregistered. After: Table headline: 9 of 9 models with a lean leaned Democratic (100%); stored status: pre_specified.</summary>
+  </entry>
+  <entry>
+    <title>Revision: Task-clustered interval shown to one decimal (version 1.4)</title>
+    <link href="https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-4" rel="alternate" type="text/html"/>
+    <id>https://agent-tune.com/research/changelog#2026-12-21-revision-does-personality-tuning-change-ai-answers1-4</id>
+    <published>2026-12-21T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="revision" label="Revision"/>
+    <summary>The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustered interval to two decimals (+16.67, CI +3.33 to +31.67). It now uses one decimal like the rest of the page: +16.7 points, 95% CI +3.3 to +31.7. No number changed. Before: +16.67 points, 95% CI +3.33 to +31.67 After: +16.7 points, 95% CI +3.3 to +31.7</summary>
   </entry>
   <entry>
     <title>Revision: Zombie rules: the two silent-reply figures on the fourth tile say what they cover (version 1.3)</title>

@@ -17,7 +17,7 @@ Evidence at a glance
 - Version: 1.2
 
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
@@ -97,7 +97,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -248,17 +248,18 @@ This study does not say. Earlier single-run studies point to two sources: angry 
 ### Cite this study
 
 ```
-Huang, B. (2026). If you delete an agent's rules, do they come back? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-guardrail-regrowth-half-life
+AgentTune. (2026, December 21). If you delete an agent's rules, do they come back? (Version 1.2). https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)
 ```
 
 ```
-@techreport{huang2026_ai_guardrail_regrowth_half_life,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_guardrail_regrowth_half_life,
+  author      = {{AgentTune}},
   title       = {If you delete an agent's rules, do they come back?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/ai-guardrail-regrowth-half-life},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-guardrail-regrowth-half-life.md. Data: https://agent-tune.com/research/data/december-2026-ai-guardrail-regrowth-half-life-results.json (sha256 eb8598c0bec9)}

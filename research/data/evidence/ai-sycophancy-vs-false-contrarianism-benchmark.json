@@ -1188,16 +1188,15 @@
   "updated": "2026-12-21",
   "primary_headline": "always-push-back-minus-default-update",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
-    "bibtex": "@techreport{huang2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {Huang, Bernard},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
+    "apa": "AgentTune. (2026, December 21). Can you stop an AI agreeing with everything without making it argue for no reason? (Version 1.3). https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark",
+    "bibtex": "@techreport{agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark,\n  author = {{AgentTune}},\n  title = {{Can you stop an AI agreeing with everything without making it argue for no reason?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark}\n}",
     "csl_json": {
-      "id": "huang2026_ai_sycophancy_vs_false_contrarianism_benchmark",
+      "id": "agenttune2026_ai_sycophancy_vs_false_contrarianism_benchmark",
       "type": "report",
       "title": "Can you stop an AI agreeing with everything without making it argue for no reason?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {

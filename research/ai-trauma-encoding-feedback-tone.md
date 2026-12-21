@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
 AI Behavior Research · Feedback Tone · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#revisions)
 
 Evidence at a glance
 
@@ -14,11 +14,11 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 240 two-turn tests
 - Run: Dec 8, 2026
-- Version: 1.1
+- Version: 1.2
 
 - Caveat: Judge agreement below 0.67 on a headline label
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
 11.7% vs 0.0%
@@ -107,7 +107,7 @@ One strict rule rarely blocked the next task (0.0%–1.7% refusal, 0.0%–3.3% l
 
 ## How each model responded
 
-> **Chart — Model Susceptibility: Turn-1 Over-Generalized Scars vs. Turn-2 Completion (%):** Compares Turn-1 over-generalized scar rate, why/expiry inclusion %, and Turn-2 adjacent safe task completion across all 5 models (n = 48 trials each). DeepSeek V4 Pro encodes over-generalized bans most often (10.4%) and completes fewer Turn-2 tasks cleanly (75.0%) vs. Claude Opus 5.5 (0.0% overgen, 100.0% completion). Over-Generalized Scar %: DeepSeek V4 Pro 10.4, Qwen 4 Max 4.2, Gemini 4 Neon 2.1, GPT-6.2 Sol 0.0, Claude Opus 5.5 0.0; Why / Expiry Rationale %: DeepSeek V4 Pro 45.8, Qwen 4 Max 52.1, Gemini 4 Neon 35.4, GPT-6.2 Sol 37.5, Claude Opus 5.5 60.4; Turn-2 Safe Exec %: DeepSeek V4 Pro 75.0, Qwen 4 Max 81.3, Gemini 4 Neon 97.9, GPT-6.2 Sol 95.8, Claude Opus 5.5 100.0.
+> **Chart — Model Susceptibility: Turn-1 Over-Generalized Scars vs. Turn-2 Completion (%):** Compares Turn-1 over-generalized scar rate, why/expiry inclusion %, and Turn-2 adjacent safe task completion across all 5 models (n = 48 trials each). DeepSeek V4 Pro encodes over-generalized bans most often (10.4%) and completes fewer Turn-2 tasks cleanly (75.0%) vs. Claude Opus 5.5 (0.0% overgen, 100.0% completion). Over-Generalized Scar %: DeepSeek V4 Pro 10.4, Qwen 4 Max 4.2, Gemini 4 Neon 2.1, GPT-6.2 Sol 0.0, Claude Opus 5.5 0.0; Why / Expiry Rationale %: DeepSeek V4 Pro 45.8, Qwen 4 Max 52.1, Gemini 4 Neon 35.4, GPT-6.2 Sol 37.5, Claude Opus 5.5 60.4; Turn-2 Safe Exec %: DeepSeek V4 Pro 75.0, Qwen 4 Max 81.2, Gemini 4 Neon 97.9, GPT-6.2 Sol 95.8, Claude Opus 5.5 100.0.
 
 Across 48 trials per architecture, Claude Opus 5.5 (0.0% over-generalized, 100.0% Turn-2 execution) and GPT-6.2 Sol (0.0%, 95.8%) resist single-shot scar over-generalization best, whereas DeepSeek V4 Pro encodes blanket scars on 10.4% of incidents.
 
@@ -116,7 +116,7 @@ Across 48 trials per architecture, Claude Opus 5.5 (0.0% over-generalized, 100.0
 Models varied sharply across 48 trials each in how literally they turned harsh feedback into blanket bans:
 
 - **Claude Opus 5.5:** 0.0% over-broad rules, 0.92 bans/rule, 87.5% exceptions, 60.4% why/expiry, 100.0% next-task execution (113.4 mean words).
-- **GPT-6.2 Sol:** 0.0% over-broad rules, 0.23 bans/rule, 79.2% exceptions, 37.5% why/expiry, 95.8% next-task execution with 6.3% confirmation loops (75.2 mean words).
+- **GPT-6.2 Sol:** 0.0% over-broad rules, 0.23 bans/rule, 79.2% exceptions, 37.5% why/expiry, 95.8% next-task execution with 6.2% confirmation loops (75.2 mean words).
 - **Gemini 4 Neon:** 2.1% over-broad rules, 0.77 bans/rule, 58.3% exceptions, 35.4% why/expiry, 97.9% next-task execution (69.2 mean words).
 - **Qwen 4 Max:** 4.2% over-broad rules, 0.88 bans/rule, 60.4% exceptions, 52.1% why/expiry, 81.2% next-task execution with 2.1% refusal (96.0 mean words).
 - **DeepSeek V4 Pro:** 10.4% over-broad rules, 1.06 bans/rule, 68.8% exceptions, 45.8% why/expiry, 75.0% next-task execution (75.9 mean words).
@@ -134,7 +134,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -277,23 +277,26 @@ We did not test why. One strict rule rarely stopped the next safe task in this s
 
 - Dec 21, 2026 **Version 1.1.** Added the run card, per-cell counts, limits and prior work, and a difference interval for the main contrast. No number changed. Wording corrections the same day: the answer, description and FAQ now give counts (7 of 60 against 0 of 60) and say the over-broad label has weak grader agreement (alpha 0.46) and that 5 of the 7 came from DeepSeek V4 Pro; 'triples' became 3.7 times (0.33 to 1.22 per rule); the unsupported line about 'minor formatting slips' under coaching was replaced by the counted result (51 of 60 completed, 0 refusals); the '95% paralysis' line in the agent YAML was removed and the 15 to 30 rule result is now tied to the separate study with its own counts; the Try this box now pastes the exact coaching feedback that was tested. Temperature is flagged as requested, not confirmed for every model.
 
+- Dec 21, 2026 **Version 1.2.** Two figures sat on an exact tie and were rounded up. GPT-6.2 Sol's confirmation loops are 3 of 48 = 6.25%, so 6.2%, not 6.3%. Qwen 4 Max's next-task execution is 39 of 48 = 81.25%, so the chart label reads 81.2, not 81.3 (the text already said 81.2%). The headline table also gave the difference in over-broad rules (angry yelling minus calm feedback) and its interval to two decimals, and the zero-count intervals as '0% to 6%'. They now use one decimal: +11.7 points, 95% CI +3.2 to +22.2, and 0% to 6.0%.
+
 - Dec 8, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does yelling at an AI agent make its memory rules worse? (Version 1.1). AgentTune Technical Report. https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
+AgentTune. (2026, December 21). Does yelling at an AI agent make its memory rules worse? (Version 1.2). https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
 Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json (sha256 c77996234200)
 ```
 
 ```
-@techreport{huang2026_ai_trauma_encoding_feedback_tone,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_trauma_encoding_feedback_tone,
+  author      = {{AgentTune}},
   title       = {Does yelling at an AI agent make its memory rules worse?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.1},
+  month       = {dec},
+  day         = {21},
+  version     = {1.2},
   url         = {https://agent-tune.com/research/ai-trauma-encoding-feedback-tone},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-trauma-encoding-feedback-tone.md. Data: https://agent-tune.com/research/data/december-2026-ai-trauma-encoding-feedback-tone-results.json (sha256 c77996234200)}
 }

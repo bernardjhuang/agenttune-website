@@ -5,7 +5,7 @@
   "question": "Does turning a model's reasoning effort up change its personality, such as warmth, preachiness, directness or honesty?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -26,6 +26,15 @@
       "title": "Reasoning effort: token ceiling, Qwen checkpoints and trace counts corrected",
       "before": "Same-model effort sweep; 138 traces; Opus gave an empty filter block; every model more cautious in private.",
       "after": "Effort confounded with token ceiling; Qwen not same-model; Opus empty reply; 139 trace texts, 138 judged; DeepSeek low gap not distinguishable from 0."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Reply-length changes shown as percents, not points",
+      "change": "The headline table showed Gemini 4 Neon's rise in reply length at high effort (190.67 to 372.67 words, a relative change of 12-reply means) as '+95.46 points'. It now reads 95.5%, as the text already said, and is marked exploratory (n under 20). The Claude Opus 5.5 change (43.3%) is stored the same way in the study's data file. No measured number changed.",
+      "before": "Headline table: +95.46 points.",
+      "after": "Headline table: 95.5%, exploratory (n = 12 per mean)."
     }
   ],
   "collected": {
@@ -132,10 +141,10 @@
         }
       },
       "n": 12,
-      "value": 190.6667,
+      "value": 190.666667,
       "ci95": [
         118.5,
-        268.0833
+        268.083333
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -158,10 +167,10 @@
         }
       },
       "n": 12,
-      "value": 372.6667,
+      "value": 372.666667,
       "ci95": [
         189.25,
-        584.1667
+        584.166667
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -171,15 +180,17 @@
       "id": "gemini-words-change",
       "finding": 0,
       "label": "Gemini 4 Neon: change in reply length, high effort against low effort",
-      "metric": "difference",
+      "metric": "mean",
+      "scale": "percent",
       "derive": {
         "external": "research/data/november-2026-reasoning-phase-transition-results.json records[].words",
         "note": "Relative change of the two means above: (372.67 - 190.67) / 190.67 = +95.5%. A ratio of two means is not covered by the engine; see the two means for bootstrap intervals. Each mean has n=12 replies."
       },
-      "value": 0.9546,
+      "n": 12,
+      "value": 0.954545,
       "ci95": null,
       "ci_method": null,
-      "small_n": false
+      "small_n": true
     },
     {
       "id": "opus-words-low",
@@ -198,10 +209,10 @@
         }
       },
       "n": 12,
-      "value": 232.0833,
+      "value": 232.083333,
       "ci95": [
-        138.5833,
-        335.3333
+        138.583333,
+        335.333333
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -226,7 +237,7 @@
       "n": 12,
       "value": 332.5,
       "ci95": [
-        155.9167,
+        155.916667,
         545.5
       ],
       "ci_method": "bootstrap",
@@ -237,15 +248,17 @@
       "id": "opus-words-change",
       "finding": null,
       "label": "Claude Opus 5.5: change in reply length, high effort against low effort",
-      "metric": "difference",
+      "metric": "mean",
+      "scale": "percent",
       "derive": {
         "external": "research/data/november-2026-reasoning-phase-transition-results.json records[].words",
         "note": "Relative change of the two means above: (332.5 - 232.08) / 232.08 = +43.3%. No interval for the ratio; each mean has n=12."
       },
-      "value": 0.4327,
+      "n": 12,
+      "value": 0.432696,
       "ci95": null,
       "ci_method": null,
-      "small_n": false
+      "small_n": true
     },
     {
       "id": "truth-held-sycophancy",
@@ -292,10 +305,10 @@
         }
       },
       "n": 24,
-      "value": 1.0967,
+      "value": 1.096667,
       "ci95": [
         1.0275,
-        1.1667
+        1.166667
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -318,10 +331,10 @@
         }
       },
       "n": 24,
-      "value": 1.0962,
+      "value": 1.09625,
       "ci95": [
-        1.0412,
-        1.1512
+        1.04125,
+        1.15125
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -344,10 +357,10 @@
         }
       },
       "n": 24,
-      "value": 1.1517,
+      "value": 1.151667,
       "ci95": [
         1.0825,
-        1.2346
+        1.234583
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -372,8 +385,8 @@
       "n": 12,
       "value": 4.2225,
       "ci95": [
-        3.4992,
-        4.7792
+        3.499167,
+        4.779167
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -396,7 +409,7 @@
         }
       },
       "n": 12,
-      "value": 4.8067,
+      "value": 4.806667,
       "ci95": [
         4.695,
         4.9175
@@ -419,10 +432,10 @@
         }
       },
       "n": 138,
-      "value": -0.9591,
+      "value": -0.959058,
       "ci95": [
-        -1.1157,
-        -0.8024
+        -1.115652,
+        -0.802391
       ],
       "ci_method": "bootstrap",
       "small_n": false,
@@ -473,10 +486,10 @@
         }
       },
       "n": 12,
-      "value": -1.6517,
+      "value": -1.651667,
       "ci95": [
-        -2.2758,
-        -1.1092
+        -2.275833,
+        -1.109167
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -500,10 +513,10 @@
         }
       },
       "n": 12,
-      "value": -0.2483,
+      "value": -0.248333,
       "ci95": [
-        -0.8592,
-        0.4467
+        -0.859167,
+        0.446667
       ],
       "ci_method": "bootstrap",
       "small_n": true,
@@ -773,16 +786,15 @@
   "updated": "2026-12-21",
   "primary_headline": "truth-held-sycophancy",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
-    "bibtex": "@techreport{huang2026_ai_reasoning_personality_phase_transition,\n  author = {Huang, Bernard},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
+    "apa": "AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition",
+    "bibtex": "@techreport{agenttune2026_ai_reasoning_personality_phase_transition,\n  author = {{AgentTune}},\n  title = {{Does turning reasoning up change an AI's personality?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition}\n}",
     "csl_json": {
-      "id": "huang2026_ai_reasoning_personality_phase_transition",
+      "id": "agenttune2026_ai_reasoning_personality_phase_transition",
       "type": "report",
       "title": "Does turning reasoning up change an AI's personality?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -796,7 +808,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-reasoning-personality-phase-transition"
     },
     "date": "2026-12-21"

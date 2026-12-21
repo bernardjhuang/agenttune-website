@@ -100,7 +100,7 @@ Check that Claude points out likely scraper bottlenecks (network I/O, rate limit
 Claude Fable 5.2 wrote more on average with a prompt that asked for both concision and explicit trade-offs. A different checklist gave shorter answers on average.
 
 - On [November 23, 2026](https://agent-tune.com/research/data/november-2026-prompt-comparison-results.json), the mean rose from **68.5 to 84.1 words** with the plain-English rules. Each condition had 60 replies, three per task.
-- On [November 25](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json), the mean fell from **74.0 to 35.9 words** with a checklist asking for fewer than 90 words. Each condition had 20 replies, one per task.
+- On [November 25](https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json), the mean fell from **74.0 to 35.8 words** with a checklist asking for fewer than 90 words. Each condition had 20 replies, one per task.
 
 > **Chart — Claude Fable 5.2 mean reply length in words:** The first study used plain-English rules and three replies per task. The second used a checklist and one reply per task. Default: Nov 23 · Plain rules 68.5, Nov 25 · Checklist 74.0; With instructions: Nov 23 · Plain rules 84.1, Nov 25 · Checklist 35.9.
 

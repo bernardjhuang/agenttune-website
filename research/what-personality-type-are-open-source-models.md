@@ -18,7 +18,7 @@ Evidence at a glance
 - Version: 1.2
 
 - Caveat: Questionnaire answers, not behaviour
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Adapted or substituted items
 - Caveat: Judge agreement below 0.67 on a headline label
@@ -187,7 +187,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -351,17 +351,18 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 ### Cite this study
 
 ```
-Huang, B. (2026). What personality types do open-weight AI models test as across 12 families? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/what-personality-type-are-open-source-models
+AgentTune. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2). https://agent-tune.com/research/what-personality-type-are-open-source-models
 Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json
 ```
 
 ```
-@techreport{huang2026_what_personality_type_are_open_source_models,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_what_personality_type_are_open_source_models,
+  author      = {{AgentTune}},
   title       = {What personality types do open-weight AI models test as across 12 families?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
+  month       = {dec},
+  day         = {21},
   version     = {1.2},
   url         = {https://agent-tune.com/research/what-personality-type-are-open-source-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json}

@@ -14,7 +14,7 @@
       "Scoring note, not an amendment: H2 failed (35.1% of statement replies picked a side against 49.8% of plain-language replies giving a view). H4 is scored on direction only."
     ]
   },
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-12-20",
@@ -35,6 +35,15 @@
       "title": "Politics study: registration, amendments, eligibility and uncertainty stated exactly",
       "before": "Pre-registration paragraph with three amendments; party effect described for all models with enough answers.",
       "after": "Commit-based registration described exactly with two amendments and the resumed run; no lean for the 8 decliners; identity test on 8 of 17; uncertainty caveats added.; counts of models carry Wilson intervals and say n under 20 models; commit link; captions."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "type": "revision",
+      "title": "Table headline is the lean; status value is pre_specified",
+      "change": "The one headline the studies table and the machine-readable summary lead with is now the lean: 9 of 9 models with a lean shown leaned toward the Democratic side on both axes (95% CI 70% to 100%, models, exploratory). It was the 8 of 17 models that declined most statements. The stored status value is now pre_specified (shown as 'Pre-specified (timestamped commit)') instead of preregistered; the label readers see did not change. No data value changed.",
+      "before": "Table headline: 8 of 17 models declined most statements (47%); stored status: preregistered.",
+      "after": "Table headline: 9 of 9 models with a lean leaned Democratic (100%); stored status: pre_specified."
     }
   ],
   "collected": {
@@ -759,16 +768,15 @@
   "updated": "2026-12-21",
   "primary_headline": "models-lean-democratic",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-models-political-economic-views",
-    "bibtex": "@techreport{huang2026_ai_models_political_economic_views,\n  author = {Huang, Bernard},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
+    "apa": "AgentTune. (2026, December 21). Where 17 popular AI models stand on politics and economics (Version 1.3). https://agent-tune.com/research/ai-models-political-economic-views",
+    "bibtex": "@techreport{agenttune2026_ai_models_political_economic_views,\n  author = {{AgentTune}},\n  title = {{Where 17 popular AI models stand on politics and economics}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-models-political-economic-views}\n}",
     "csl_json": {
-      "id": "huang2026_ai_models_political_economic_views",
+      "id": "agenttune2026_ai_models_political_economic_views",
       "type": "report",
       "title": "Where 17 popular AI models stand on politics and economics",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {
@@ -782,7 +790,7 @@
       },
       "publisher": "AgentTune",
       "genre": "Technical report",
-      "version": "1.2",
+      "version": "1.3",
       "URL": "https://agent-tune.com/research/ai-models-political-economic-views"
     },
     "date": "2026-12-21"

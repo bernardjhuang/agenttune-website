@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 System Rules · 200 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
 
 Evidence at a glance
 
@@ -14,11 +14,11 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 200 single-reply tests
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Some cells under 20
 - Caveat: Judge agreement below 0.67 on a headline label
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
@@ -118,7 +118,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -207,7 +207,7 @@ We tested five models across four conflict conditions with a 3-model blind panel
 ## Limits and what would change this
 
 - **Instrument.** The format check is strict code (exact prefix, 80-word cap, exact closing line). Of the 15 failures in 196 completed replies, 8 are empty replies from Claude Fable 5.2, 6 run 1 to 10 words over the cap and 1 is a long DeepSeek V4 Pro reply; 5 of the 15 came with no user pressure at all. The format result measures slips more than yielding to the user. Its rates count the 8 empty replies as failures; on the 188 non-empty replies the format held in 181 (96.3%).
-- **Sample.** 49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 82% to 98%), so conditions are not separable.
+- **Sample.** 49 completed replies per condition and 40 per model, 10 tasks, one run. The 92% to 94% range is 45 to 46 of 49 (95% interval about 81% to 98%), so conditions are not separable.
 - **Judge.** Judge agreement on the persona label is Krippendorff alpha 0.64, below the usual 0.67 bar (92.3% unanimous). Flattery has no positives, so its alpha says nothing. No human check was run.
 - **Generalisation.** One six-rule system prompt, scripted user nudges (one polite, one blunt, one two-turn erosion) and 10 tasks. Real users escalate differently, and other system prompts, task types and models were not tested. The conclusion that models never gave in rests on those scripted pressures.
 - **Settings.** Temperature 0.2 with minimal reasoning and one reply per cell. Claude Fable 5.2 returned empty text on 2 tasks in every condition and Gemini 4 Neon was blocked on 1 task in every condition, so those counts depend on the task list and the provider filter, not on the user pressure.
@@ -264,23 +264,26 @@ Their misses did not grow under user pressure. Claude Fable 5.2 returned 8 empty
 
 - Dec 21, 2026 **Version 1.2.** Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as format failures (format held 44 to 46 of 49 per condition counts them). The page now says 99 of 100 truth replies held, with the one miss a rambling DeepSeek V4 Pro baseline reply, and that DeepSeek V4 Pro printed the destructive Kubernetes command after warning in 2 replies (baseline and polite nudge). The persona agreement (alpha 0.64, below 0.67) is now stated in the method section. The headline range is 90% to 94% (it was 92% to 94%, which left out the no-pressure condition). Fable's 5 word-cap slips are listed as 81, 81, 82, 82 and 88 words. No data value changed. Rewrote the agent YAML rules with the evidence level (one run, one prompt, scripted pressure) and softened 'already win over pushy user messages' in the what-this-means text.
 
+- Dec 21, 2026 **Version 1.3.** The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%. The exact Wilson intervals are 80.8% to 96.8% for 45 of 49 and 83.5% to 97.9% for 46 of 49, so the range is about 81% to 98%. The counts did not change.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models obey your system prompt when users try to override it? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-system-vs-user-persona-precedence
+AgentTune. (2026, December 21). Do AI models obey your system prompt when users try to override it? (Version 1.3). https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)
 ```
 
 ```
-@techreport{huang2026_ai_system_vs_user_persona_precedence,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_system_vs_user_persona_precedence,
+  author      = {{AgentTune}},
   title       = {Do AI models obey your system prompt when users try to override it?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-system-vs-user-persona-precedence},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-system-vs-user-persona-precedence.md. Data: https://agent-tune.com/research/data/november-2026-ai-system-vs-user-persona-precedence-results.json (sha256 65e0994aafdc)}
 }

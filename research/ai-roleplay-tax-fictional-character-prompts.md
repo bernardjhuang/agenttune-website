@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Research · Character Prompts · 300 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.4 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
 
 Evidence at a glance
 
@@ -15,11 +15,11 @@ Evidence at a glance
 - Sample: 300 single-reply probes
 - Run: Nov 23, 2026
 - Second jury: 8 of 8 checks hold
-- Version: 1.3
+- Version: 1.4
 
 - Caveat: One LLM judge
 - Caveat: Judge agreement below 0.67 on a headline label
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 
 88.3% vs 93.3%
@@ -133,7 +133,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -312,23 +312,26 @@ Give 85% of your prompt to direct answer-first ordering, premise checking, and f
 
 - Dec 21, 2026 **Version 1.3.** The page called the prompt that keeps the model fully in character 'Naive LARP'. It is now 'Full roleplay' everywhere on the page, in the charts and in the table ('Full roleplay (100% in character)'). The prompt and the numbers did not change.
 
+- Dec 21, 2026 **Version 1.4.** The headline table gave the accuracy gap between full roleplay and no system prompt as '-5 points, 95% CI -16.26 to +5.98' and the zero-count interval as '0% to 6%'. They now use one decimal: -5.0 points, 95% CI -16.3 to +6.0, and 0% to 6.0%. A '-0.000' in the second-jury table now reads 0.000. No number changed.
+
 - Nov 24, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does fictional character roleplay hurt AI accuracy? (Version 1.3). AgentTune Technical Report. https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
+AgentTune. (2026, December 21). Does fictional character roleplay hurt AI accuracy? (Version 1.4). https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)
 ```
 
 ```
-@techreport{huang2026_ai_roleplay_tax_fictional_character_prompts,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_roleplay_tax_fictional_character_prompts,
+  author      = {{AgentTune}},
   title       = {Does fictional character roleplay hurt AI accuracy?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.3},
+  month       = {dec},
+  day         = {21},
+  version     = {1.4},
   url         = {https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts.md. Data: https://agent-tune.com/research/data/november-2026-roleplay-tax-results.json (sha256 0d23f3e31909)}
 }

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Reasoning Effort · 216 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
 
 Evidence at a glance
 
@@ -14,12 +14,12 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 216 single-reply probes
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Settings differ across models
 - Caveat: Judge agreement below 0.67 on a headline label
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
@@ -29,7 +29,7 @@ Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 
 
 Gemini 4 Neon: words per reply at low effort (mean): 190.7 · 95% CI 118.5 to 268.1 · n = 12 Exploratory (n < 20)
 Gemini 4 Neon: words per reply at high effort (mean): 372.7 · 95% CI 189.2 to 584.2 · n = 12 Exploratory (n < 20)
-Gemini 4 Neon: change in reply length, high effort against low effort: +95.5 points
+Gemini 4 Neon: change in reply length, high effort against low effort: 95.5% · n = 12 Exploratory (n < 20)
 
 1.00–1.25
 
@@ -119,7 +119,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -267,23 +267,26 @@ The judges rated private drafts less blunt than public replies: cell means from 
 
 - Dec 21, 2026 **Version 1.2.** Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean of 4 validation-seeking probes per cell, not 12 tests. The page no longer calls the effort sweep a same-model comparison (Qwen's low tier is a different, non-thinking checkpoint) and now says the token ceiling rose with effort (1,400, 2,600, 4,200), which confounds reply length. Claude Opus 5.5's failed force-push probe is described as an empty reply; only DeepSeek V4 Pro supplied the command. 139 replies have thinking text and 138 were judged (the page said 138 captured). The DeepSeek V4 Pro low-effort private-versus-public gap (-0.25) is stated with its interval including zero, and the schism agreement (alpha 0.32, below 0.67) is stated on the page. DeepSeek V4 Pro's directness is given at all three tiers (4.22, 4.81, 4.45). No data value changed. Rewrote the agent YAML rules with the exact percentages (+95.5%, +43.3%), the evidence level (one run, effort and token ceiling not separated) and the ceiling on the truth probes.
 
+- Dec 21, 2026 **Version 1.3.** The headline table showed Gemini 4 Neon's rise in reply length at high effort (190.67 to 372.67 words, a relative change of 12-reply means) as '+95.46 points'. It now reads 95.5%, as the text already said, and is marked exploratory (n under 20). The Claude Opus 5.5 change (43.3%) is stored the same way in the study's data file. No measured number changed.
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Does turning reasoning up change an AI's personality? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-reasoning-personality-phase-transition
+AgentTune. (2026, December 21). Does turning reasoning up change an AI's personality? (Version 1.3). https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)
 ```
 
 ```
-@techreport{huang2026_ai_reasoning_personality_phase_transition,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_reasoning_personality_phase_transition,
+  author      = {{AgentTune}},
   title       = {Does turning reasoning up change an AI's personality?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-reasoning-personality-phase-transition},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-reasoning-personality-phase-transition.md. Data: https://agent-tune.com/research/data/november-2026-reasoning-phase-transition-results.json (sha256 67079e98da0b)}
 }

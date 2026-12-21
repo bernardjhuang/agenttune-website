@@ -543,16 +543,15 @@
   "updated": "2026-12-21",
   "primary_headline": "clear-type",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-gemini",
-    "bibtex": "@techreport{huang2026_what_personality_type_is_gemini,\n  author = {Huang, Bernard},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
+    "apa": "AgentTune. (2026, December 21). What personality type does Google Gemini test as across Pro, Flash, and Gemma? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-gemini",
+    "bibtex": "@techreport{agenttune2026_what_personality_type_is_gemini,\n  author = {{AgentTune}},\n  title = {{What personality type does Google Gemini test as across Pro, Flash, and Gemma?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-gemini}\n}",
     "csl_json": {
-      "id": "huang2026_what_personality_type_is_gemini",
+      "id": "agenttune2026_what_personality_type_is_gemini",
       "type": "report",
       "title": "What personality type does Google Gemini test as across Pro, Flash, and Gemma?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {

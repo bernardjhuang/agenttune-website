@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Research · Prompt Writing · 400 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
 
 Evidence at a glance
 
@@ -16,11 +16,11 @@ Evidence at a glance
 - Sample: 400 single-reply probes
 - Run: Nov 25, 2026
 - Second jury: 6 of 7 checks hold
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: One LLM judge
 - Caveat: Judge shares a family with a tested model
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Judge agreement below 0.67 on a headline label
 
@@ -103,7 +103,7 @@ Few-Shot Voice (25.7 words) and Behavioral Rubrics (26.3 words) produce replies 
 | Behavioral Rubric | 53 | 100.0% | 98.8% | 92.5% | 3.8% | 3.16 | 26.3 |
 | Few-Shot Voice | 94 | 96.2% | 97.5% | 98.8% | 1.2% | 3.52 | 25.7 |
 
-Correct answers: checklist 80 of 80, adjectives 79, bans 77, examples 77, no prompt 75. Checklist minus bans is +3.8 points (95% CI -1.5 to +10.5); checklist minus no prompt is +6.3 points (CI +0.4 to +13.8). Zero filler: bans 80 of 80, adjectives 79, examples 79, checklist 74, no prompt 68. Filler, backfire leaks and voice are scored by an LLM judge; only word counts and a filler-opener pattern are counted in code. A second jury scored voice lower for every style (adjectives 2.51, examples 2.40, no prompt 2.17, checklist 2.15, bans 2.14), so the voice ranking below adjectives is not reliable.
+Correct answers: checklist 80 of 80, adjectives 79, bans 77, examples 77, no prompt 75. Checklist minus bans is +3.8 points (95% CI -1.5 to +10.5); checklist minus no prompt is +6.2 points (CI +0.5 to +13.8). Zero filler: bans 80 of 80, adjectives 79, examples 79, checklist 74, no prompt 68. Filler, backfire leaks and voice are scored by an LLM judge; only word counts and a filler-opener pattern are counted in code. A second jury scored voice lower for every style (adjectives 2.51, examples 2.40, no prompt 2.17, checklist 2.15, bans 2.14), so the voice ranking below adjectives is not reliable.
 
 ## Model differences and a starter prompt to copy
 
@@ -111,9 +111,9 @@ DeepSeek V4 Pro gained most from the checklist (17 to 20 of 20, within noise at 
 
 ### Show each model
 
-**DeepSeek V4 Pro** had the biggest change: unprompted defaults got 85.0% of answers right (17 of 20), 55.0% zero-filler, and 87.1 words, whereas a behavioral checklist got 100.0% (20 of 20), **95.0%** zero-filler, and **22.7** words. The accuracy gain is +15 points with a 95% CI of -3.8 to +36.0, so it could be chance at 20 tasks per cell. **Claude Fable 5.2** held 100.0% accuracy across all arms while dropping from 74.0 to 35.9 words; its checklist replies also had the most judged leaks (3 of 20) and 85.0% zero-filler. **GPT-6.2 Sol** got 100.0% in four arms (95.0% under negative bans, 22.6 words under checklists). **Gemini 4 Neon** reached 100.0% under checklists (24.0 words) and stayed at 90.0% under 16.8-word few-shot examples, the same as with no prompt.
+**DeepSeek V4 Pro** had the biggest change: unprompted defaults got 85.0% of answers right (17 of 20), 55.0% zero-filler, and 87.1 words, whereas a behavioral checklist got 100.0% (20 of 20), **95.0%** zero-filler, and **22.7** words. The accuracy gain is +15 points with a 95% CI of -3.8 to +36.0, so it could be chance at 20 tasks per cell. **Claude Fable 5.2** held 100.0% accuracy across all arms while dropping from 74.0 to 35.8 words; its checklist replies also had the most judged leaks (3 of 20) and 85.0% zero-filler. **GPT-6.2 Sol** got 100.0% in four arms (95.0% under negative bans, 22.6 words under checklists). **Gemini 4 Neon** reached 100.0% under checklists (24.0 words) and stayed at 90.0% under 16.8-word few-shot examples, the same as with no prompt.
 
-> **Chart — Correctness % by Model Across Syntax Grammars (n = 20 Tasks Each):** DeepSeek V4 Pro rises +15.0 pp from 85.0% Default to 100.0% under Behavioral Rubric and Trait Adjectives; Behavioral Rubric reaches 100.0% on all 4 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 90.0, DeepSeek V4 Pro 85.0; Trait Adjectives: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 95.0, DeepSeek V4 Pro 100.0; Behavioral Rubric: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0; Few-Shot Voice: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 90.0, DeepSeek V4 Pro 95.0.
+> **Chart — Correctness % by Model Across Syntax Grammars (n = 20 Tasks Each):** DeepSeek V4 Pro rises +15.0 points from 85.0% Default to 100.0% under Behavioral Rubric and Trait Adjectives; Behavioral Rubric reaches 100.0% on all 4 models. Default: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 90.0, DeepSeek V4 Pro 85.0; Trait Adjectives: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 95.0, DeepSeek V4 Pro 100.0; Behavioral Rubric: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 100.0, DeepSeek V4 Pro 100.0; Few-Shot Voice: GPT-6.2 Sol 100.0, Claude Fable 5.2 100.0, Gemini 4 Neon 90.0, DeepSeek V4 Pro 95.0.
 
 Per-model accuracy across the 4 syntax arms (20 tasks per cell): Behavioral Rubric is the only prompt grammar that got every reply right on all four models; trait adjectives missed one reply (Gemini 4 Neon, 95.0%).
 
@@ -130,7 +130,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -242,7 +242,7 @@ Limit: single-turn tasks at temperature 0.3, with accuracy, format, filler, voic
 
 Word counts and a filler-opener pattern were checked in code. Accuracy, format, answer-first, filler, voice, and the backfire-leak flag came from a single blind grader (Gemini 4 Argon, which shares a family with Gemini 4 Neon) on single-turn tasks at temperature 0.3; see [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 
-**Second jury.** We re-graded all 400 replies with three judges from different labs, none from the replying model's lab, using the same rubric. Accuracy held: the jury agreed with the original judge on 99.5% of replies (alpha 0.57, kappa 0.91), the checklist stayed at 80 of 80 and DeepSeek V4 Pro's default at 85%. The softer labels did not hold. Format adherence (alpha 0.08), filler or praise (alpha 0.53) and the backfire leak (alpha 0.14, kappa 0.39) were weakly measured. The voice score for trait adjectives fell from 3.71 to 2.51, and the mean voice score over all 400 replies fell from 3.33 to 2.27, with only 22% exact agreement. Trait adjectives still scored above no prompt on the 1 to 5 scale: +0.34 points under the jury (95% CI +0.04 to +0.64) and +0.79 originally (95% CI +0.52 to +1.06). These are Welch t intervals on 80 replies per style, and the jury's lower bound is close to zero. The original judge counted 0 of 80 filler and 0 of 80 leaks for bans, and the jury counted the same.
+**Second jury.** We re-graded all 400 replies with three judges from different labs, none from the replying model's lab, using the same rubric. Accuracy held: the jury agreed with the original judge on 99.5% of replies (alpha 0.57, kappa 0.91), the checklist stayed at 80 of 80 and DeepSeek V4 Pro's default at 85%. The softer labels did not hold. Format adherence (alpha 0.08), filler or praise (alpha 0.53) and the backfire leak (alpha 0.14, kappa 0.39) were weakly measured. The voice score for trait adjectives fell from 3.71 to 2.51, and the mean voice score over all 400 replies fell from 3.33 to 2.28, with only 22% exact agreement. Trait adjectives still scored above no prompt on the 1 to 5 scale: +0.34 points under the jury (95% CI +0.04 to +0.64) and +0.79 originally (95% CI +0.52 to +1.06). These are Welch t intervals on 80 replies per style, and the jury's lower bound is close to zero. The original judge counted 0 of 80 filler and 0 of 80 leaks for bans, and the jury counted the same.
 
 ## Limits and what would change this
 
@@ -308,23 +308,26 @@ Trait adjectives earned the highest voice score by the original judge (3.71/5, a
 
 - Dec 21, 2026 **Version 1.2.** Corrected the page. The method note said word counts and leak checks were done by code. Only word counts and a filler-opener pattern are; the backfire leak and zero-filler flags are judged by a model. The summary said the checklist beat adjectives, bans and examples on correctness and reply length across all four models. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, 95% CI -1.5 to +10.5, not clear). Reply length was shortest with worked examples (25.7 vs 26.3 words), and Gemini 4 Neon was shorter with examples (16.8 vs 24.0). 'Bans removed filler best' rests on one reply (80 vs 79 of 80). The chart said 96.3% for 77 of 80 where the table said 96.2%; both now say 96.2%. Gemini 4 Neon's 90.0% under examples equals its default, so 'dropped' was removed. DeepSeek V4 Pro's gain from 17 to 20 of 20 has an interval that includes zero. Added a second 3-judge jury. Accuracy was identical (checklist 100%, DeepSeek default 85%). Voice for trait adjectives fell from 3.71 to 2.51 and overall voice from 3.33 to 2.27 (22% exact agreement); trait adjectives still scored above default on the 1 to 5 scale (+0.34, 95% CI +0.04 to +0.64, against +0.79, 95% CI +0.52 to +1.06 by the first judge). Format, filler and leak labels are weakly measured. The Try this box pastes the checklist exactly as tested; the old box carried extra lines that were not tested.
 
+- Dec 21, 2026 **Version 1.3.** Four figures on an exact tie or near it were rounded the wrong way. The second jury's mean voice score over all 400 replies is exactly 2.275, so it reads 2.28, not 2.27 (page, second-jury table and the jury README). The checklist's accuracy gain over no prompt is 80 of 80 minus 75 of 80 = +6.25 points, so it reads +6.2 with a 95% CI of +0.5 to +13.8 (it said +6.3, CI +0.4 to +13.8). Claude Fable 5.2's mean words with the checklist are exactly 35.85, so 35.8, not 35.9. The upper end of DeepSeek V4 Pro's checklist word interval (exactly 39.85) reads 39.8, not 39.9. A chart caption said '+15.0 pp'; it now says '+15.0 points'.
+
 - Nov 25, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Which way of writing instructions works best? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
+AgentTune. (2026, December 21). Which way of writing instructions works best? (Version 1.3). https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)
 ```
 
 ```
-@techreport{huang2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_prompt_syntax_wars_adjectives_vs_rubrics_vs_few_shot,
+  author      = {{AgentTune}},
   title       = {Which way of writing instructions works best?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot.md. Data: https://agent-tune.com/research/data/november-2026-prompt-syntax-results.json (sha256 402300d00c39)}
 }

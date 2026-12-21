@@ -497,16 +497,15 @@
   "updated": "2026-12-21",
   "primary_headline": "wonder-intj",
   "cite": {
-    "apa": "Huang, B. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-is-muse",
-    "bibtex": "@techreport{huang2026_what_personality_type_is_muse,\n  author = {Huang, Bernard},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
+    "apa": "AgentTune. (2026, December 21). What personality type do Meta Muse and Llama test as? (Version 1.1). https://agent-tune.com/research/what-personality-type-is-muse",
+    "bibtex": "@techreport{agenttune2026_what_personality_type_is_muse,\n  author = {{AgentTune}},\n  title = {{What personality type do Meta Muse and Llama test as?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.1},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-is-muse}\n}",
     "csl_json": {
-      "id": "huang2026_what_personality_type_is_muse",
+      "id": "agenttune2026_what_personality_type_is_muse",
       "type": "report",
       "title": "What personality type do Meta Muse and Llama test as?",
       "author": [
         {
-          "family": "Huang",
-          "given": "Bernard"
+          "literal": "AgentTune"
         }
       ],
       "issued": {

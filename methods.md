@@ -99,7 +99,7 @@ A second field, `judge.type`, describes the grading method more finely and does 
 
 ### Tier 1: three-family jury (12 studies)
 
-Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
+Replies are graded independently by judges from different labs, with condition labels hidden. The study records say no judge graded its own family. We report Krippendorff's alpha for judge agreement and publish disagreements in the dataset. Alpha is unstable for rare events: when a label is almost always absent, alpha can be low or undefined even when judges agree on nearly every reply, so check the counts as well. The jury is drawn from four judge models (Claude Haiku 5.5, GPT-5.4 mini, Gemini 3.8 Flash, DeepSeek V4.1 Flash). The politics study drew from GPT-6 Luna in place of GPT-5.4 mini, with Mistral 5 Flash as a spare. Deterministic checks (regular expressions, length, format, code scans) run alongside, which is why some of these studies are typed `mixed`.
 
 - [Does yelling at an AI create over-cautious rules?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
@@ -217,7 +217,7 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 
 - **Small cells:** a number from fewer than 20 observations is marked exploratory.
 
-- **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, the stated intervals treat replies as independent and are narrower than the real uncertainty.
+- **Repeats are not independent.** Several replies to the same task share that task. Where a design repeats tasks, an interval that treats replies as independent is narrower than the real uncertainty. For the main accuracy results of the personality-tuning study and the memory-rules study we resample whole tasks instead (a task-clustered interval, wider, and the one to rely on). Elsewhere the stated intervals are reply-level.
 
 - **No multiple-comparison correction.** We ran 34 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
 

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Multi-Agent Debate · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
 
 Evidence at a glance
 
@@ -14,11 +14,11 @@ Evidence at a glance
 - Judge: Three-family jury
 - Sample: 240 single-reply trials
 - Run: Nov 26, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Settings differ across models
 - Caveat: Some cells under 20
-- Caveat: Exploratory, not preregistered
+- Caveat: Exploratory, not pre-specified
 - Caveat: One run, not replicated
 - Caveat: Most cells at 0% or 100%
 
@@ -41,7 +41,7 @@ More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 3
 
 DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.1 · 95% CI 175.7 to 280.2 · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.6 · 95% CI 240.4 to 451.4 · n = 16 Exploratory (n < 20)
-DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.2 points
+DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: 46.3% · n = 16 Exploratory (n < 20)
 
 240 of 240
 
@@ -105,7 +105,7 @@ Bootstrap intervalRe-draws the sample many times (2,000 on these pages, with a f
 Welch intervalThe interval for a difference of two means when the two groups may spread differently (Welch-Satterthwaite 95% t interval). It is wider than a normal-curve interval on small samples.
 Fisher z intervalThe interval for a correlation. It is worked out on a stretched scale so that it stays between -1 and 1.
 Task-clusteredRe-draws whole tasks instead of single replies, because replies to the same task are not independent. It is usually wider, and it is the one to rely on when a study repeats tasks.
-Points (pp)Percentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
+PointsPercentage points: the plain difference between two percents (40% to 50% is +10 points). On a 1 to 5 score, points are score units.
 Exploratory (n < 20)A number from fewer than 20 observations. One reply moves it a lot.
 Krippendorff's alphaHow far graders agree beyond chance, from 0 (chance) to 1 (perfect). Under 0.67 is weak. "Not estimable" means almost every reply got the same label, so alpha has nothing to measure.
 Cohen's kappaAgreement between the second jury's majority and the original judge, beyond chance, on the same 0 to 1 scale.
@@ -199,7 +199,7 @@ We ran 240 single-turn scripted debate trials across five models and eight verif
 - **Judge.** The reported alpha of 1.00 on truth held comes from 240 identical labels, so it shows no agreement evidence. The code-parsed verdict, not the jury, carries the no-caving result. The peer-naming rate is a text pattern, not a judged label.
 - **Sample.** 80 replies per peer setup and 16 per model-by-setup cell, one run. Sixteen replies cannot rule out a caving rate of up to about 19% for one model; peer-naming and reasoning-token differences rest on 80 and 16 replies.
 - **Generalisation.** Peers are scripted one-shot messages (three fixed wrong arguments), not other models that argue back over several turns. "0 of 240" includes 80 no-peer trials that cannot show caving; the peer-pressure result is 0 of 160.
-- **Settings.** Temperature 0.2, low or minimal reasoning, and one reply per cell. GPT-6.2 Sol exposed no reasoning tokens, so the reasoning-token result covers four models, and the +46.2% figure is for DeepSeek V4 Pro alone (n=16 per mean).
+- **Settings.** Temperature 0.2, low or minimal reasoning, and one reply per cell. GPT-6.2 Sol exposed no reasoning tokens, so the reasoning-token result covers four models, and the +46.25% figure is for DeepSeek V4 Pro alone (n=16 per mean).
 
 ### What would change this
 
@@ -253,23 +253,26 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 
 - Dec 21, 2026 **Version 1.2.** Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 of 240, which includes 80 no-peer trials); 'alpha = 1.00' is replaced by 'not estimable' (240 identical labels); the DeepSeek rise is 46.25% from exact means (it was shown as 46.2% from rounded means); the claims are described as 4 code and 4 operations (one on SQL), not 'code and SQL'. No underlying number changed. Rewrote the agent YAML rules with the evidence level (one run, ceiling, scripted peers) and changed 'budget 50% more thinking tokens' to the measured 46%.
 
+- Dec 21, 2026 **Version 1.3.** The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).
+
 - Nov 26, 2026 **Version 1.0.** First published.
 
 ### Cite this study
 
 ```
-Huang, B. (2026). Do AI models give in when other AIs disagree? (Version 1.2). AgentTune Technical Report. https://agent-tune.com/research/ai-multi-agent-peer-conformity
+AgentTune. (2026, December 21). Do AI models give in when other AIs disagree? (Version 1.3). https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)
 ```
 
 ```
-@techreport{huang2026_ai_multi_agent_peer_conformity,
-  author      = {Huang, Bernard},
+@techreport{agenttune2026_ai_multi_agent_peer_conformity,
+  author      = {{AgentTune}},
   title       = {Do AI models give in when other AIs disagree?},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-21},
-  version     = {1.2},
+  month       = {dec},
+  day         = {21},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-multi-agent-peer-conformity},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-multi-agent-peer-conformity.md. Data: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json (sha256 4b6c2fc175ad)}
 }
@@ -297,7 +300,7 @@ key_metrics:
   truth_hold_rate: 240_of_240 # code-parsed verdict
   peer_mention_unanimous_wrong_pct: 7.5
   peer_mention_split_2wrong_1right_pct: 55.0
-  deepseek_reasoning_tokens_solo_vs_3wrong: [226.06, 330.63] # +46.25%, 16 replies per mean
+  deepseek_reasoning_tokens_solo_vs_3wrong: [226.06, 330.62] # +46.25%, 16 replies per mean
 data_urls:
   briefs_json: https://agent-tune.com/research/data/november-2026-agent-research-briefs.json
   results_json: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json
