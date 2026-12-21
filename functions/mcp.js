@@ -15,7 +15,45 @@ import core from "../resources/tools/core.js";
 import headlineLib from "../resources/tools/headline-text.js";
 
 // One headline formatter for these answers and for /research/findings.md (resources/tools/headline-text.js).
-const { roundHalfEven, pct, fmtPts, fewUnits, NOT_MEANINGFUL, headlineText } = headlineLib;
+const { fewUnits, NOT_MEANINGFUL, headlineText } = headlineLib;
+
+// One rounding rule for every number printed here, the same as the pages (tools/evidence-render.js; a parity test runs both):
+// an exact decimal tie rounds half to even (6.25 -> 6.2, 81.25 -> 81.2, 1.125 -> 1.12, -45.65 -> -45.6). The tie is decided on
+// the decimal digits of the value cut to 12 significant digits, shifted by `shift` decimal places (2 turns a 0-1 rate into a
+// percent without a float multiply), never on float noise. Returns fixed-point text; a result of zero has no sign.
+function fixedHalfEven(x, dp = 0, shift = 0) {
+  const v = Number(x);
+  if (!Number.isFinite(v)) return String(x);
+  const t = Number(v.toPrecision(12));
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(/e/i.test(String(t)) ? t.toFixed(20) : String(t));
+  if (!m) return String(x);
+  const neg = m[1] === "-", frac = m[3] || "";
+  let n = BigInt(m[2] + frac);
+  const dec = frac.length - shift; // decimals of the shifted value
+  if (dec <= dp) n *= 10n ** BigInt(dp - dec);
+  else {
+    const drop = 10n ** BigInt(dec - dp), half = drop / 2n;
+    let q = n / drop; const r = n % drop;
+    if (r > half || (r === half && q % 2n === 1n)) q += 1n;
+    n = q;
+  }
+  const digits = n.toString().padStart(dp + 1, "0");
+  const body = dp ? `${digits.slice(0, -dp)}.${digits.slice(-dp)}` : digits;
+  return (neg && n !== 0n ? "-" : "") + body;
+}
+// A 0-1 rate as percent text at dp decimals: pctFixed(0.8125, 1) = "81.2".
+const pctFixed = (x, dp = 1) => fixedHalfEven(x, dp, 2);
+// One value of a second-jury check, by the check's scale (the pages print the same text).
+function checkValueText(scale, v) {
+  if (!Number.isFinite(v)) return "n/a";
+  const sign = (t) => (Number(t) > 0 ? "+" : "");
+  switch (scale) {
+    case "score_difference_1_5": { const t = fixedHalfEven(v, 2); return `${sign(t)}${t} points`; }
+    case "rate_difference": case "share_difference_0_1": { const t = pctFixed(v, 1); return `${sign(t)}${t} pts`; }
+    case "score_1_5": return fixedHalfEven(v, 2);
+    default: return `${Number(pctFixed(v, 1))}%`;
+  }
+}
 
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
@@ -618,7 +656,7 @@ async function getResource(env, request, args) {
     const ev = await optionalJson(env, request, `/research/data/evidence/${row.id}.json`);
     if (ev) {
       const h1 = ev.title || (/^#\s+(.+)$/m.exec(md.slice(0, 2000)) || [])[1] || row.title;
-      const updated = [ev.updated, row.updated, ...(Array.isArray(ev.revisions) ? ev.revisions : []).map((r) => r && r.date)].filter(Boolean).sort().pop() || "";
+      const updated = citeDate(ev, [ev.updated, row.updated].filter(Boolean).sort().pop() || "");
       row = { ...row, cite: buildCite({ slug: row.id, title: String(h1).trim(), version: ev.version, updated, url: row.url, files: dataFilesFor(ev, {}, null) }).apa };
     }
   }
@@ -681,9 +719,9 @@ function primaryHeadline(headlines) {
   const hs = Array.isArray(headlines) ? headlines.filter((h) => h && typeof h === "object") : [];
   return hs.find((h) => h.primary === true) || hs.find((h) => h.finding === 0) || hs[0] || null;
 }
-const compactHeadline = (h) => ({ label: h.label || "", metric: h.metric || "rate", ...(h.scale ? { scale: h.scale } : {}), k: h.k ?? null, n: h.n ?? null, value: h.value ?? null, ci95: Array.isArray(h.ci95) ? h.ci95 : null, small_n: Boolean(h.small_n), ...(h.a && h.b ? { a: h.a, b: h.b } : {}), ...(h.primary ? { primary: true } : {}), ...(h.model ? { model: h.model } : {}), ...(h.id ? { id: h.id } : {}) });
+const compactHeadline = (h) => ({ label: h.label || "", metric: h.metric || "rate", ...(h.scale ? { scale: h.scale } : {}), k: h.k ?? null, n: h.n ?? null, value: h.value ?? null, ci95: Array.isArray(h.ci95) ? h.ci95 : null, small_n: Boolean(h.small_n), ...(h.a && h.b ? { a: h.a, b: h.b } : {}), ...(h.primary ? { primary: true } : {}), ...(h.model ? { model: h.model } : {}), ...(h.id ? { id: h.id } : {}), ...(h.n_note ? { n_note: h.n_note } : {}), ...(h.second_jury ? { second_jury: h.second_jury } : {}) });
 // The value, interval, k and n of the primary headline, for tables.
-const headlineCi = (h) => (h ? { id: h.id || null, label: String(h.label || "").replace(/:\s*$/, ""), metric: h.metric || "rate", ...(h.scale ? { scale: h.scale } : {}), value: h.value ?? null, ci95: Array.isArray(h.ci95) && !fewUnits(h) ? h.ci95 : null, ...(fewUnits(h) ? { ci_note: NOT_MEANINGFUL } : {}), k: h.k ?? null, n: h.n ?? null, ...(h.a && h.b ? { a: h.a, b: h.b } : {}) } : null);
+const headlineCi = (h) => (h ? { id: h.id || null, label: String(h.label || "").replace(/:\s*$/, ""), metric: h.metric || "rate", ...(h.scale ? { scale: h.scale } : {}), value: h.value ?? null, ci95: Array.isArray(h.ci95) && !fewUnits(h) ? h.ci95 : null, ...(fewUnits(h) ? { ci_note: NOT_MEANINGFUL } : {}), k: h.k ?? null, n: h.n ?? null, ...(h.a && h.b ? { a: h.a, b: h.b } : {}), ...(h.n_note ? { n_note: h.n_note } : {}), ...(h.second_jury ? { second_jury: h.second_jury } : {}) } : null);
 
 // Model ids: the evidence models[] list uses provider/model ids; older agreement files key by a short form ("claude-fable-5-2").
 const normModelKey = (s) => String(s).toLowerCase().replace(/^[^/]*\//, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -720,9 +758,9 @@ function rejudgeLine(rj) {
   const val = (h, x) => {
     if (!Number.isFinite(x)) return "n/a";
     const note = String(h.note || ""), desc = String(h.description || "");
-    if (/^Difference/.test(note)) return /\(1 to 5\)/.test(desc) ? `${x > 0 ? "+" : ""}${Number(x.toFixed(2))}` : `${x > 0 ? "+" : ""}${Number((x * 100).toFixed(1))} pts`;
-    if (/^Original mean/.test(note) || /\(1 to 5\)/.test(desc)) return x.toFixed(2);
-    return `${Number((x * 100).toFixed(1))}%`;
+    const score = /\(1 to 5\)/.test(desc);
+    const scale = h.scale || (/^Difference/.test(note) ? (score ? "score_difference_1_5" : "rate_difference") : /^Original mean/.test(note) || score ? "score_1_5" : "rate");
+    return checkValueText(scale, x);
   };
   const moved = hc.filter((h) => h.same_conclusion !== true).slice(0, 3).map((h) => `${String(h.description || h.headline_id).replace(/\s*\((?:page|original page)[^)]*\)\s*$/i, "")} moved ${val(h, h.original)} -> ${val(h, h.jury)}`);
   return `Second jury: ${held} of ${hc.length} checks hold${moved.length ? `; ${moved.join("; ")}` : ""}`;
@@ -777,6 +815,8 @@ async function studyRows(env, request) {
       summary: c.summary || "", catalog: c, evidence: e,
       headline: useVerdict ? null : compactHeadline(prim), headline_ci: useVerdict ? null : headlineCi(prim),
       headline_text: useVerdict ? c.summary || c.headline || "" : headlineText(prim),
+      // The note on small samples and the second-jury check, kept apart so a long label can be clipped without losing them.
+      headline_base: useVerdict ? null : headlineText({ ...prim, n_note: undefined, second_jury: undefined }),
       n_total: e && e.n_total !== undefined ? e.n_total : null, unit: e ? e.unit || null : null,
       models_count: e ? (Array.isArray(e.models) ? e.models.length : Number.isFinite(e.models_count) ? e.models_count : Number.isFinite(e.n_models) ? e.n_models : null) : null,
       models_list: e && Array.isArray(e.models) ? e.models.map(modelId).filter(Boolean) : [],
@@ -908,12 +948,22 @@ function replicationUrls(evidence) {
   return out;
 }
 
-// One citation generator for get_study and get_resource: APA with the version (year only, as the page cite box prints it), the
-// same BibTeX with the full date, and the data line in its own field (never inside the apa string).
+// The date of the cited version: the revision that carries ev.version, else the newest revision, else `fallback`.
+function citeDate(ev, fallback) {
+  const revs = (ev && Array.isArray(ev.revisions) ? ev.revisions : []).filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""));
+  const own = revs.find((r) => String(r.version) === String(ev && ev.version));
+  return own ? own.date : revs.map((r) => r.date).sort().pop() || fallback || "";
+}
+const CITE_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// One citation generator for get_study and get_resource, the same text as the page cite box and the evidence file (APA 7, group
+// author, full date of the cited version): AgentTune. (2026, December 21). Title (Version 1.2). URL
+// The BibTeX carries the same year, month, day and version; the data line is in its own field (never inside the apa string).
 function buildCite({ slug, title, version, updated, url, files }) {
   const headline = String(title || "").replace(/\.$/, "");
-  const year = String(updated || "2026").slice(0, 4);
-  const titleEnd = /[?!]$/.test(headline) ? "" : ".";
+  const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(updated || "");
+  const year = dm ? dm[1] : "2026";
+  const when = dm ? `${dm[1]}, ${CITE_MONTHS[Number(dm[2]) - 1]} ${Number(dm[3])}` : year;
+  const titleEnd = version ? ` (Version ${version}).` : /[?!]$/.test(headline) ? "" : ".";
   const raw = (files || []).filter((f) => f.role === "raw");
   const cited = (raw.length ? raw : files || []).filter((f) => f && f.url);
   const f0 = cited[0];
@@ -921,11 +971,9 @@ function buildCite({ slug, title, version, updated, url, files }) {
   const data = !cited.length ? ""
     : cited.length > 3 ? `Data: ${cited.length} files, each with its sha256, listed in ${SITE}/research/data/evidence/${slug}.json`
     : "Data: " + cited.map((f) => `${f.url}${f.sha256 ? ` (sha256 ${String(f.sha256).slice(0, 12)})` : ""}`).join("; ");
-  const key = `huang${year}_${String(slug).replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
-  const apa = version
-    ? `Huang, B. (${year}). ${headline} (Version ${version}). AgentTune Technical Report. ${url}`
-    : `Huang, B. (${year}). ${headline}${titleEnd} AgentTune Technical Report. ${url}`;
-  const bibtex = `@techreport{${key},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${updated}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${data ? `. ${data}` : ""}}\n}`;
+  const key = `agenttune${year}_${String(slug).replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
+  const apa = `AgentTune. (${when}). ${headline}${titleEnd} ${url}`;
+  const bibtex = `@techreport{${key},\n  author      = {{AgentTune}},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},${dm ? `\n  month       = {${CITE_MONTHS[Number(dm[2]) - 1].slice(0, 3).toLowerCase()}},\n  day         = {${Number(dm[3])}},` : ""}${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${data ? `. ${data}` : ""}}\n}`;
   return { apa, bibtex, data: data || null, data_url: f0 && f0.url ? f0.url : null, data_sha256: f0 && f0.sha256 ? f0.sha256 : null,
     data_files: cited.map((f) => ({ url: f.url, sha256: f.sha256 || null })) };
 }
@@ -1012,15 +1060,16 @@ async function getStudy(env, request, args) {
     h1 = m ? m[1].trim() : c.title;
   }
   const models = src && Array.isArray(src.models) ? src.models.map(modelId).filter(Boolean) : (ds.models || (brief ? brief.models : []) || []).map(modelId).filter(Boolean);
-  const headlines = src && Array.isArray(src.headlines) ? src.headlines.map(compactHeadline) : [];
   const prim = src ? primaryHeadline(src.headlines) : null;
+  // The primary headline first, the rest in file order.
+  const headlines = src && Array.isArray(src.headlines) ? [...src.headlines.filter((h) => h === prim), ...src.headlines.filter((h) => h !== prim)].map(compactHeadline) : [];
   const primC = prim ? compactHeadline(prim) : null;
   const flags = src && Array.isArray(src.flags) ? src.flags : [];
   const dataFiles = dataFilesFor(ev, dataUrls, manifest);
   // The latest of the recorded update dates and the newest revision: a revised study is never older than its revision.
   const updated = [ev && ev.updated, c.updated, ...((ev && Array.isArray(ev.revisions) ? ev.revisions : []).map((r) => r && r.date))].filter(Boolean).sort().pop() || "";
   const cite = ev
-    ? buildCite({ slug: row.id, title: h1, version: ev.version, updated, url: c.url, files: dataFiles })
+    ? buildCite({ slug: row.id, title: h1, version: ev.version, updated: citeDate(ev, updated), url: c.url, files: dataFiles })
     : { apa: c.cite || "", bibtex: null, data: null, data_url: null, data_sha256: null };
   const nTotal = src && src.n_total !== undefined ? src.n_total : ds.sample_size ?? (brief ? brief.sample_size : null) ?? null;
   const identity = { id: row.id, brief_id: c.research_brief_id || null, title: h1, seo_title: c.title, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src) };
@@ -1040,7 +1089,7 @@ async function getStudy(env, request, args) {
   else if (section === "evidence") data = { ...identity, ...evidenceFields, flag_text: flags.map((f) => FLAG_TEXT[f] || f), data_urls: dataUrls, sample_size: nTotal, updated };
   else if (section === "summary") {
     // A digest: what the answer rests on, how sure it is, and where the rest is. The full second-jury data stays in section=evidence.
-    const pick = digestHeadlines(src ? src.headlines : [], prim).map((h) => { const x = compactHeadline(h); return { id: x.id, label: x.label, metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: fewUnits(h) ? null : x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}) }; });
+    const pick = digestHeadlines(src ? src.headlines : [], prim).map((h) => { const x = compactHeadline(h); return { id: x.id, label: x.label, metric: x.metric, ...(x.scale ? { scale: x.scale } : {}), k: x.k, n: x.n, value: x.value, ci95: fewUnits(h) ? null : x.ci95, ...(x.a ? { a: x.a, b: x.b } : {}), ...(x.n_note ? { n_note: x.n_note } : {}), ...(x.second_jury ? { second_jury: x.second_jury } : {}) }; });
     data = {
       id: row.id, brief_id: identity.brief_id, title: h1, url: c.url, markdown_url: c.markdown, section, evidence_available: Boolean(src), summary: base.summary,
       question: evidenceFields.question, kind: evidenceFields.kind, status: evidenceFields.status, status_text: evidenceFields.status_text, version: evidenceFields.version, updated,
@@ -1062,7 +1111,7 @@ async function getStudy(env, request, args) {
     ? [
         nTotal !== null ? `n = ${nTotal}${src.unit ? ` ${pluralUnit(src.unit, nTotal)}` : ""}` : null,
         primC ? headlineText(primC) : null,
-        models.length ? `${models.length} model${models.length === 1 ? "" : "s"}` : null,
+        models.length && !(primC && primC.n_note && /\bmodels?\b/.test(primC.n_note)) ? `${models.length} model${models.length === 1 ? "" : "s"}` : null,
         `run ${collectedText(src.collected)}`,
         j ? `judge: ${j.type}${j.models.length ? ` (${j.models.join(", ")})` : ""}, ${j.tier_text}${j.family_overlap.length ? ", same family as a tested model" : ""}` : null,
         src.status ? `status: ${statusText(src.status)}` : null,
@@ -1126,9 +1175,15 @@ async function listStudies(env, request, args) {
   const page = pool.slice(offset, offset + limit).map((r) => { const f = full(r); return Object.fromEntries(want.filter((k) => k in f).map((k) => [k, f[k]])); });
   const next = offset + limit < pool.length ? offset + limit : null;
   const data = { total: pool.length, offset, limit, count: page.length, next_offset: next, evidence_layer, ...(match ? { match } : {}), studies: page };
+  const baseById = new Map(pool.map((r) => [r.id, r.headline_base]));
+  // A clipped label still ends with the sample note and the second-jury check (the text after the base headline).
+  const headlineLine = (s) => {
+    const base = baseById.get(s.id), full = s.headline || s.title || "";
+    return base && full.startsWith(base) && full.length > base.length ? clipText(base, 130) + full.slice(base.length) : clipText(full, 130);
+  };
   const line = (s) => {
     if (custom) return `- ${s.id !== undefined ? s.id : ""}${Object.entries(s).filter(([k]) => k !== "id").map(([k, v]) => ` | ${k}: ${clipText(cellText(v), 140)}`).join("")}`;
-    return `- ${s.id}${s.n_total !== undefined && s.n_total !== null ? ` (n=${s.n_total})` : ""}: ${clipText(s.headline || s.title || "", 130)}${s.judge_tier ? ` [${TIER_TEXT[s.judge_tier] || s.judge_tier}]` : ""}`;
+    return `- ${s.id}${s.n_total !== undefined && s.n_total !== null ? ` (n=${s.n_total})` : ""}: ${headlineLine(s)}${s.judge_tier ? ` [${TIER_TEXT[s.judge_tier] || s.judge_tier}]` : ""}`;
   };
   const shown = page.slice(0, 50).map(line).join("\n") + (page.length > 50 ? `\n… ${page.length - 50} more in structuredContent.studies` : "");
   const note = (evidence_layer ? "" : " The evidence table is not published yet, so n, judge and CI are not recorded here.") + (match === "any" ? " No study has all the topic words; these are partial matches." : "") + (saturated ? ` Every study matches because every study was updated on or after ${args.since} (latest update ${rows.map((r) => r.updated).sort().pop()}); since cannot separate old runs from new. Use run_since for the date a study's data was collected, or get_changes for what changed.` : "");

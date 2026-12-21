@@ -2,14 +2,45 @@
  * headline reads the same on both. Percentages to one decimal, scores to two, exact ties to the even digit. Pure functions. */
 (function (root, factory) { if (typeof module === "object" && module.exports) module.exports = factory(); else root.AgentTuneHeadline = factory(); })(typeof globalThis !== "undefined" ? globalThis : this, function () {
 "use strict";
-// Round half to even, as the Python that wrote the data files does (0.0625 -> 6.2%), so answers match the files.
-const roundHalfEven = (x, dp = 0) => {
-  const frac = (Math.abs(x).toFixed(Math.min(100, dp + 40)).split(".")[1] || "").slice(dp);
-  if (/^50*$/.test(frac)) { const f = 10 ** dp, lo = Math.floor(Math.abs(x) * f); return Math.sign(x) * ((lo % 2 === 0 ? lo : lo + 1) / f); }
-  return Number(x.toFixed(dp));
-};
-const pct = (x) => (typeof x === "number" && Number.isFinite(x) ? `${roundHalfEven(x * 100, 1)}%` : null);
-const fmtPts = (x) => `${x > 0 ? "+" : ""}${roundHalfEven(x * 100, 1)}`;
+// One rounding rule, the same as tools/evidence-render.js: an exact decimal tie rounds half to even (6.25 -> 6.2, 81.25 -> 81.2,
+// 1.125 -> 1.12), decided on the decimal digits of the stored value (cut to 12 significant digits), never on float noise.
+function fixedHalfEven(x, dp = 0, shift = 0) {
+  const v = Number(x);
+  if (!Number.isFinite(v)) return String(x);
+  const t = Number(v.toPrecision(12));
+  const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(/e/i.test(String(t)) ? t.toFixed(20) : String(t));
+  if (!m) return String(x);
+  const neg = m[1] === "-", frac = m[3] || "";
+  let n = BigInt(m[2] + frac);
+  const dec = frac.length - shift;
+  if (dec <= dp) n *= 10n ** BigInt(dp - dec);
+  else {
+    const drop = 10n ** BigInt(dec - dp), half = drop / 2n;
+    let q = n / drop; const r = n % drop;
+    if (r > half || (r === half && q % 2n === 1n)) q += 1n;
+    n = q;
+  }
+  const digits = n.toString().padStart(dp + 1, "0");
+  const body = dp ? `${digits.slice(0, -dp)}.${digits.slice(-dp)}` : digits;
+  return (neg && n !== 0n ? "-" : "") + body;
+}
+const pctFixed = (x, dp = 1) => fixedHalfEven(x, dp, 2);
+const roundHalfEven = (x, dp = 0) => { const v = Number(x); return Number.isFinite(v) ? Number(fixedHalfEven(v, dp)) : NaN; };
+// A 0-1 rate as percent text, trailing zeros dropped ("30%", "6.2%"); a 0-1 difference as signed points.
+const pct = (x) => (typeof x === "number" && Number.isFinite(x) ? `${Number(pctFixed(x, 1))}%` : null);
+const fmtPts = (x) => { const t = Number(pctFixed(x, 1)); return `${t > 0 ? "+" : ""}${t}`; };
+// One value of a second-jury check, by the check's scale.
+function checkValue(scale, v) {
+  if (!Number.isFinite(v)) return "n/a";
+  const sign = (t) => (Number(t) > 0 ? "+" : "");
+  switch (scale) {
+    case "score_difference_1_5": { const t = fixedHalfEven(v, 2); return `${sign(t)}${t} points`; }
+    case "rate_difference": case "share_difference_0_1": { const t = pctFixed(v, 1); return `${sign(t)}${t} points`; }
+    case "score_1_5": return fixedHalfEven(v, 2);
+    default: return `${Number(pctFixed(v, 1))}%`;
+  }
+}
+const secondJuryText = (sj) => (sj && typeof sj === "object" ? `second jury: original ${checkValue(sj.scale, sj.original)}, jury ${checkValue(sj.scale, sj.jury)}, ${sj.same_conclusion === true ? "same conclusion" : "conclusion differs"}` : "");
 // An interval over fewer than 5 units (2 release years, 2 extreme models) is not meaningful: no interval is printed.
 function fewUnits(h) {
   if (!h) return false;
@@ -40,8 +71,9 @@ function headlineText(h) {
   const inner = [v, ci].filter(Boolean).join(", ");
   const head = bits ? bits + (inner ? ` (${inner})` : "") : inner;
   const label = String(h.label || "").replace(/:\s*$/, "");
-  return `${label ? label + (head ? ": " : "") : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}`.trim();
+  const extra = [h.n_note ? String(h.n_note) : "", secondJuryText(h.second_jury)].filter(Boolean).join("; ");
+  return `${label ? label + (head ? ": " : "") : ""}${head}${h.small_n ? " [small n, exploratory]" : ""}${extra ? `; ${extra}` : ""}`.trim();
 }
 
-return Object.freeze({ roundHalfEven, pct, fmtPts, fewUnits, NOT_MEANINGFUL, headlineText });
+return Object.freeze({ fixedHalfEven, pctFixed, checkValue, secondJuryText, roundHalfEven, pct, fmtPts, fewUnits, NOT_MEANINGFUL, headlineText });
 });

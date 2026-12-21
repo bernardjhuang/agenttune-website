@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const engine = require('./evidence/engine.cjs');
-const { exactHeadline, withAgreementFlag } = require('./evidence-render.js');
+const { exactHeadline, withAgreementFlag, citeApa, citeDate } = require('./evidence-render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
@@ -165,24 +165,24 @@ function flagWarnings(ev) {
 function parseDate(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; }
 const bibEsc = s => String(s).replace(/([&%$#_{}])/g, '\\$1');
 function buildCite(ev, spec, url) {
-  const rev = (ev.revisions || []).find(r => r.version === ev.version);
-  const date = parseDate(rev && rev.date) || parseDate(spec.updated) || parseDate(spec.published);
+  const date = parseDate(citeDate(ev)) || parseDate(spec.updated) || parseDate(spec.published);
   const title = spec.h1;
-  const apa = `Huang, B. (${date.y}, ${MONTHS[date.m - 1]} ${date.d}). ${title} (Version ${ev.version}) [Technical report]. AgentTune. ${url}`;
-  const key = `huang${date.y}_${ev.id.replace(/-/g, '_')}`;
+  const apa = citeApa({ title, version: ev.version, date: `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`, url });
+  const key = `agenttune${date.y}_${ev.id.replace(/-/g, '_')}`;
   const pad = n => String(n).padStart(2, '0');
   const bibtex = [`@techreport{${key},`,
-    `  author = {Huang, Bernard},`,
+    `  author = {{AgentTune}},`,
     `  title = {{${bibEsc(title)}}},`,
     `  institution = {AgentTune},`,
     `  type = {Technical report},`,
     `  version = {${ev.version}},`,
     `  year = {${date.y}},`,
     `  month = {${MONTHS[date.m - 1].slice(0, 3).toLowerCase()}},`,
+    `  day = {${date.d}},`,
     `  url = {${url}}`,
     `}`].join('\n');
   const csl = {
-    id: key, type: 'report', title, author: [{ family: 'Huang', given: 'Bernard' }],
+    id: key, type: 'report', title, author: [{ literal: 'AgentTune' }],
     issued: { 'date-parts': [[date.y, date.m, date.d]] }, publisher: 'AgentTune', genre: 'Technical report', version: ev.version, URL: url,
   };
   return { apa, bibtex, csl_json: csl, date: `${date.y}-${pad(date.m)}-${pad(date.d)}` };

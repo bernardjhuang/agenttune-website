@@ -268,10 +268,10 @@ test('MCP get_study returns headline numbers, rules, data URLs and a citation fr
   const byQuery=(await tool('get_study',{query:'instruction budget'})).result;
   const d=byQuery.structuredContent;
   assert.equal(d.id,'ai-instruction-budget-cliff-lost-in-the-middle');assert.equal(d.brief_id,'instruction_budget_cliff');
-  assert.ok(JSON.stringify(d).length<3300,'the default summary is a digest');assert.ok(d.if_then_rules_total>=1);assert.match(d.data_urls.raw_json,/results\.json$/);assert.match(d.cite.apa,/^Huang, B\. \(2026\)\./);assert.equal(d.n_total,192);
+  assert.ok(JSON.stringify(d).length<3300,'the default summary is a digest');assert.ok(d.if_then_rules_total>=1);assert.match(d.data_urls.raw_json,/results\.json$/);assert.match(d.cite.apa,/^AgentTune\. \(2026, [A-Z][a-z]+ \d+\)\. /);assert.equal(d.n_total,192);
   const full=(await tool('get_study',{query:'instruction budget',section:'all'})).result.structuredContent;
   assert.ok(full.if_then_rules.length>=1);assert.equal(full.citation,full.cite.apa);assert.equal(full.sample_size,192);
-  assert.match(byQuery.content[0].text,/Cite: Huang/);assert.ok(byQuery.content[0].text.length<2500);
+  assert.match(byQuery.content[0].text,/Cite: AgentTune\. \(/);assert.ok(byQuery.content[0].text.length<2500);
   conformsTool('get_study',d);
   const byId=(await tool('get_study',{id:'instruction_budget_cliff'})).result.structuredContent;assert.equal(byId.id,d.id);
   const noBrief=(await tool('get_study',{id:'ai-mbti-personalities'})).result.structuredContent;assert.equal(noBrief.if_then_rules_total,0);assert.ok(noBrief.data_urls.summary_csv);
