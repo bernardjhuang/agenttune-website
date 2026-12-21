@@ -600,7 +600,9 @@ ${rows.map(studiesRow).join('\n')}
         <p>Cite the study page and its version, and name the model versions and the number of replies behind the number you quote.</p>
         <pre>Huang, B. (YYYY, Month D). [Study title] (Version [n]) [Technical report]. AgentTune. https://agent-tune.com/research/[study-slug]</pre>
         <p>Each study page's cite box gives the exact date and version.</p>
-        <p>To cite this table: Huang, B. (${newest ? `${newest.slice(0, 4)}, ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(newest.slice(5, 7)) - 1]} ${Number(newest.slice(8, 10))}` : '2026'}). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies The same rows are in <a href="/research/data/studies.json">studies.json</a>. Each data file's size and sha256 are in the <a href="/research/data/MANIFEST.json">manifest</a>. More on reuse and licenses: <a href="/about#cite-h2">how to cite and what you can reuse</a>.</p>
+        <p>To cite this table (dated by its newest study update):</p>
+        <pre>Huang, B. (${newest ? `${newest.slice(0, 4)}, ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(newest.slice(5, 7)) - 1]} ${Number(newest.slice(8, 10))}` : '2026'}). All studies at a glance [Technical report]. AgentTune. https://agent-tune.com/research/studies</pre>
+        <p>The same rows are in <a href="/research/data/studies.json">studies.json</a>. Each data file's size and sha256 are in the <a href="/research/data/MANIFEST.json">manifest</a>. More on reuse and licenses: <a href="/about#cite-h2">how to cite and what you can reuse</a>.</p>
         <p>Corrections: <!--email_off--><a href="mailto:hello@agent-tune.com">hello@agent-tune.com</a><!--/email_off-->. Each one is logged in the <a href="/research/changelog">changelog</a>.</p>
       </section>
       <script>${TABLE_SCRIPT}
