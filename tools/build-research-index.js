@@ -338,6 +338,9 @@ const CSS = `
     .rx-table { min-width: 560px; }
     .rx-table .rx-lo { display: none; }
     .rx-table tbody th { min-width: 9rem; max-width: 11rem; }
+    /* Wide enough that the question and headline wrap in a few lines; the table scrolls sideways instead. */
+    .rx-table td:nth-child(3), .rx-table th:nth-child(3), .rx-table td:nth-child(4), .rx-table th:nth-child(4) { min-width: 15rem; }
+    .rx-table td:nth-child(7), .rx-table th:nth-child(7) { min-width: 6rem; }
   }`;
 
 function shell({ route, title, description, eyebrow, h1, dateline, tldr, ogAlt, body, headExtra = '', ld = [], crumb }) {
@@ -441,7 +444,13 @@ function studiesRow(r) {
   const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
   const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
   const data = r.dataFiles.length
-    ? r.dataFiles.slice(0, 3).map((d) => `<a href="/${escAttr(d.path)}">${esc(d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'rejudge_labels' ? 'Second jury labels' : d.role === 'replication' ? 'Replication' : 'Data')}</a>`).join('<br>')
+    ? (() => {
+      // Two files with the same role get numbered labels, so every link on a row reads differently.
+      const roleLabel = (d) => (d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'rejudge_labels' ? 'Second jury labels' : d.role === 'replication' ? 'Replication' : 'Data');
+      const shown = r.dataFiles.slice(0, 3), seen = {};
+      const total = shown.reduce((m, d) => { const l = roleLabel(d); m[l] = (m[l] || 0) + 1; return m; }, {});
+      return shown.map((d) => { const l = roleLabel(d); seen[l] = (seen[l] || 0) + 1; return `<a href="/${escAttr(d.path)}">${esc(total[l] > 1 ? `${l} ${seen[l]}` : l)}</a>`; }).join('<br>');
+    })()
       + (r.dataFiles.length > 3 ? `<br><a href="/research/${escAttr(r.slug)}#run-card">${r.dataFiles.length - 3} more files</a>` : '')
     : missing();
   const questionnaire = kind === 'survey' || kind === 'profile_overview';

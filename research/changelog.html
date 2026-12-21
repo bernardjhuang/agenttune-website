@@ -89,6 +89,9 @@
     .rx-table { min-width: 560px; }
     .rx-table .rx-lo { display: none; }
     .rx-table tbody th { min-width: 9rem; max-width: 11rem; }
+    /* Wide enough that the question and headline wrap in a few lines; the table scrolls sideways instead. */
+    .rx-table td:nth-child(3), .rx-table th:nth-child(3), .rx-table td:nth-child(4), .rx-table th:nth-child(4) { min-width: 15rem; }
+    .rx-table td:nth-child(7), .rx-table th:nth-child(7) { min-width: 6rem; }
   }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -188,7 +191,7 @@
 <li class="cl-item" id="2026-12-21-correction-personality-tuning-the-gain-shown-with-the-second-jury-and-w" data-type="correction">
 <div class="cl-meta"><span class="cl-type">Correction</span><time datetime="2026-12-21">Dec 21, 2026</time></div>
 <h3><a href="#2026-12-21-correction-personality-tuning-the-gain-shown-with-the-second-jury-and-w">Personality tuning: the gain shown with the second jury, and what was not tested</a></h3>
-<p>The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured.</p><dl class="cl-ba"><dt>Before</dt><dd>With plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct (one grader).</dd><dt>After</dt><dd>+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.</dd></dl>
+<p>The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured.</p><dl class="cl-ba"><dt>Before</dt><dd>The accuracy gain was given by one grader only, with no note that a label alone was untested.</dd><dt>After</dt><dd>+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.</dd></dl>
 <p class="cl-studies">Study: <a href="/research/does-personality-tuning-change-ai-answers">Does personality tuning change AI answers?</a></p>
 </li>
 <li class="cl-item" id="2026-12-21-correction-research-hub-cards-now-match-the-corrected-study-pages" data-type="correction">

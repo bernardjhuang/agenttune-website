@@ -116,7 +116,7 @@ CorrectionDec 21, 2026
 
 The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by the original grader and +11.7 points by a second jury (95% CI +0.3 to +23.5), on the page and the home page. The interval that treats each task as one unit (+3.3 to +31.7) is the one to rely on, and the page says why it is wider than the reply-level one. The page now says the study did not test a personality label on its own, so it cannot rule out a benefit, and describes the September pilot by what it measured.
 
-BeforeWith plain rules, DeepSeek V4 Pro went from 78.3% to 95.0% correct (one grader).After+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.
+BeforeThe accuracy gain was given by one grader only, with no note that a label alone was untested.After+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
 10.

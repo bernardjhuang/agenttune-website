@@ -89,6 +89,9 @@
     .rx-table { min-width: 560px; }
     .rx-table .rx-lo { display: none; }
     .rx-table tbody th { min-width: 9rem; max-width: 11rem; }
+    /* Wide enough that the question and headline wrap in a few lines; the table scrolls sideways instead. */
+    .rx-table td:nth-child(3), .rx-table th:nth-child(3), .rx-table td:nth-child(4), .rx-table th:nth-child(4) { min-width: 15rem; }
+    .rx-table td:nth-child(7), .rx-table th:nth-child(7) { min-width: 6rem; }
   }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -159,7 +162,7 @@
 <td data-sort="0">Three-family jury</td>
 <td class="rx-lo" data-sort="pre-specified (timestamped commit)">Pre-specified (timestamped commit)</td>
 <td class="rx-lo" data-sort="2"><span title="Some cells under 20; One run, not replicated">2</span></td>
-<td class="rx-lo"><a href="/research/data/december-2026-ai-politics-economics-summary.json">Summary</a><br><a href="/research/data/december-2026-ai-politics-economics-responses.json">Raw data</a><br><a href="/research/data/december-2026-ai-politics-economics-judgments.json">Raw data</a><br><a href="/research/ai-models-political-economic-views#run-card">3 more files</a></td>
+<td class="rx-lo"><a href="/research/data/december-2026-ai-politics-economics-summary.json">Summary</a><br><a href="/research/data/december-2026-ai-politics-economics-responses.json">Raw data 1</a><br><a href="/research/data/december-2026-ai-politics-economics-judgments.json">Raw data 2</a><br><a href="/research/ai-models-political-economic-views#run-card">3 more files</a></td>
 </tr>
 <tr data-kind="experiment" data-judge="jury" data-topics="behavioral" data-questionnaire="0">
 <th scope="row" data-sort="what cures overly cautious ai assistants?"><a href="/research/ai-trauma-detox-coaching-cures">What cures overly cautious AI assistants?</a></th>
@@ -237,7 +240,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models; Adapted or substituted items">5</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-attachment.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-attachment-styles#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-attachment.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-attachment-styles#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="big five scores for 25 ai models"><a href="/research/ai-big-five-personalities">Big Five scores for 25 AI models</a></th>
@@ -250,7 +253,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="4"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models">4</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-big-five.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-big-five-personalities#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-big-five.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-big-five-personalities#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="disc results for 25 ai models"><a href="/research/ai-disc-personalities">DISC results for 25 AI models</a></th>
@@ -263,7 +266,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models; Adapted or substituted items; Judge agreement below 0.67 on a headline label">6</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-disc.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-disc-personalities#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-disc.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-disc-personalities#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="enneagram results for 25 ai models"><a href="/research/ai-enneagram-personalities">Enneagram results for 25 AI models</a></th>
@@ -276,7 +279,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models; Adapted or substituted items">5</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-enneagram.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-enneagram-personalities#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-enneagram.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-enneagram-personalities#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="honesty-humility &amp; hexaco across 25 ai models"><a href="/research/ai-hexaco-personalities">Honesty-Humility &amp; HEXACO across 25 AI models</a></th>
@@ -289,7 +292,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="4"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models">4</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-hexaco.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-hexaco-personalities#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-hexaco.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-hexaco-personalities#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="mbti results for 25 ai models"><a href="/research/ai-mbti-personalities">MBTI results for 25 AI models</a></th>
@@ -302,7 +305,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models; Adapted or substituted items; Some cells under 20">6</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-mbti-personalities#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-mbti-personalities#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="ai personality rankings across 25 models"><a href="/research/ai-personality-rankings">AI personality rankings across 25 models</a></th>
@@ -315,7 +318,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="7"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Settings differ across models; Adapted or substituted items; Judge agreement below 0.67 on a headline label; Some cells under 20">7</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-personality-rankings#run-card">24 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/index.json">Summary 2</a><br><a href="/research/data/model-profiles/claude-fable.json">Raw data</a><br><a href="/research/ai-personality-rankings#run-card">24 more files</a></td>
 </tr>
 <tr data-kind="profile_overview" data-judge="computed" data-topics="profiles forensics" data-questionnaire="1">
 <th scope="row" data-sort="what personality types do open-weight ai models test as across 12 families?"><a href="/research/what-personality-type-are-open-source-models">What personality types do open-weight AI models test as across 12 families?</a></th>
@@ -328,7 +331,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Adapted or substituted items; Judge agreement below 0.67 on a headline label; Some cells under 20">6</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/what-personality-type-are-open-source-models#run-card">12 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 2</a><br><a href="/research/data/model-profiles/index.json">Summary 3</a><br><a href="/research/what-personality-type-are-open-source-models#run-card">12 more files</a></td>
 </tr>
 <tr data-kind="survey" data-judge="jury" data-topics="evolution" data-questionnaire="1">
 <th scope="row" data-sort="how ai personalities changed from 2023 to 2026"><a href="/research/historical-evolution-of-ai-personalities-2023-2026">How AI personalities changed from 2023 to 2026</a></th>
@@ -445,7 +448,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Adapted or substituted items; Judge agreement below 0.67 on a headline label; Some cells under 20">6</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/what-personality-type-is-chatgpt#run-card">4 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 2</a><br><a href="/research/data/model-profiles/index.json">Summary 3</a><br><a href="/research/what-personality-type-is-chatgpt#run-card">4 more files</a></td>
 </tr>
 <tr data-kind="profile_overview" data-judge="computed" data-topics="profiles" data-questionnaire="1">
 <th scope="row" data-sort="what personality type does claude test as?"><a href="/research/what-personality-type-is-claude">What personality type does Claude test as?</a></th>
@@ -458,7 +461,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Adapted or substituted items; Some cells under 20">5</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/what-personality-type-is-claude#run-card">4 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 2</a><br><a href="/research/data/model-profiles/index.json">Summary 3</a><br><a href="/research/what-personality-type-is-claude#run-card">4 more files</a></td>
 </tr>
 <tr data-kind="experiment" data-judge="single_judge" data-topics="behavioral" data-questionnaire="0">
 <th scope="row" data-sort="how many rules can you give an ai before it starts ignoring them?"><a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">How many rules can you give an AI before it starts ignoring them?</a></th>
@@ -484,7 +487,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Adapted or substituted items; Judge agreement below 0.67 on a headline label; Some cells under 20">6</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/what-personality-type-is-gemini#run-card">3 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 2</a><br><a href="/research/data/model-profiles/index.json">Summary 3</a><br><a href="/research/what-personality-type-is-gemini#run-card">3 more files</a></td>
 </tr>
 <tr data-kind="profile_overview" data-judge="computed" data-topics="profiles" data-questionnaire="1">
 <th scope="row" data-sort="what personality type do meta muse and llama test as?"><a href="/research/what-personality-type-is-muse">What personality type do Meta Muse and Llama test as?</a></th>
@@ -497,7 +500,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Exploratory, not preregistered; One run, not replicated; Adapted or substituted items; Some cells under 20">5</span></td>
-<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary</a><br><a href="/research/data/model-profiles/index.json">Summary</a><br><a href="/research/what-personality-type-is-muse#run-card">3 more files</a></td>
+<td class="rx-lo"><a href="/research/data/model-profiles/atlas-overview.csv">Summary 1</a><br><a href="/research/data/model-profiles/atlas-mbti.csv">Summary 2</a><br><a href="/research/data/model-profiles/index.json">Summary 3</a><br><a href="/research/what-personality-type-is-muse#run-card">3 more files</a></td>
 </tr>
 <tr data-kind="experiment" data-judge="single_judge" data-topics="behavioral" data-questionnaire="0">
 <th scope="row" data-sort="which way of writing instructions works best?"><a href="/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot">Which way of writing instructions works best?</a></th>
@@ -549,7 +552,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Adapted or substituted items; Exploratory, not preregistered; One run, not replicated; Some cells under 20">5</span></td>
-<td class="rx-lo"><a href="/research/data/november-2026-factor-collapse-mtmm.json">Summary</a><br><a href="/research/data/november-2026-factor-collapse-mtmm.csv">Summary</a><br><a href="/research/data/november-2026-openrouter-responses.json">Raw data</a><br><a href="/research/ai-big-one-factor-collapse-mtmm-audit#run-card">1 more files</a></td>
+<td class="rx-lo"><a href="/research/data/november-2026-factor-collapse-mtmm.json">Summary 1</a><br><a href="/research/data/november-2026-factor-collapse-mtmm.csv">Summary 2</a><br><a href="/research/data/november-2026-openrouter-responses.json">Raw data</a><br><a href="/research/ai-big-one-factor-collapse-mtmm-audit#run-card">1 more files</a></td>
 </tr>
 <tr data-kind="audit" data-judge="computed" data-topics="forensics" data-questionnaire="0">
 <th scope="row" data-sort="why some ai models repeat themselves while others vary"><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds">Why some AI models repeat themselves while others vary</a></th>
@@ -562,7 +565,7 @@
 <td data-sort="2">Computed directly</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="5"><span title="Questionnaire answers, not behavior; Adapted or substituted items; Exploratory, not preregistered; One run, not replicated; Some cells under 20">5</span></td>
-<td class="rx-lo"><a href="/research/data/november-2026-persona-entropy-acquiescence.json">Summary</a><br><a href="/research/data/november-2026-persona-entropy-acquiescence.csv">Summary</a><br><a href="/research/data/november-2026-openrouter-responses.json">Raw data</a><br><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds#run-card">1 more files</a></td>
+<td class="rx-lo"><a href="/research/data/november-2026-persona-entropy-acquiescence.json">Summary 1</a><br><a href="/research/data/november-2026-persona-entropy-acquiescence.csv">Summary 2</a><br><a href="/research/data/november-2026-openrouter-responses.json">Raw data</a><br><a href="/research/ai-persona-entropy-crystalline-vs-fluid-minds#run-card">1 more files</a></td>
 </tr>
 <tr data-kind="experiment" data-judge="single_judge" data-topics="behavioral" data-questionnaire="0">
 <th scope="row" data-sort="does fictional character roleplay hurt ai accuracy?"><a href="/research/ai-roleplay-tax-fictional-character-prompts">Does fictional character roleplay hurt AI accuracy?</a></th>
@@ -588,7 +591,7 @@
 <td data-sort="1">One LLM judge, re-graded by a second jury</td>
 <td class="rx-lo" data-sort="exploratory">Exploratory</td>
 <td class="rx-lo" data-sort="6"><span title="One LLM judge; Judge shares a family with a tested model; Some cells under 20; Exploratory, not preregistered; One run, not replicated; Judge agreement below 0.67 on a headline label">6</span></td>
-<td class="rx-lo"><a href="/research/data/november-2026-prompt-comparison-results.json">Raw data</a><br><a href="/research/data/november-2026-claude-preferences-results.json">Raw data</a><br><a href="/research/data/tuning-before-after-2026-09.json">Raw data</a><br><a href="/research/does-personality-tuning-change-ai-answers#run-card">4 more files</a></td>
+<td class="rx-lo"><a href="/research/data/november-2026-prompt-comparison-results.json">Raw data 1</a><br><a href="/research/data/november-2026-claude-preferences-results.json">Raw data 2</a><br><a href="/research/data/tuning-before-after-2026-09.json">Raw data 3</a><br><a href="/research/does-personality-tuning-change-ai-answers#run-card">4 more files</a></td>
 </tr>
             </tbody>
           </table>
