@@ -58,7 +58,7 @@ test('get_study resolves plain words and aliases, ranks suggestions for ambiguou
 
 test('get_study returns the evidence fields in structuredContent and keeps the text short', async () => {
   const res = (await tool('get_study', { id: SLUG })).result;
-  const d = res.structuredContent;
+  const d = (await tool('get_study', { id: SLUG, section: 'all' })).result.structuredContent;
   assert.equal(d.title, 'Sycophancy vs. false contrarianism');
   assert.ok(d.seo_title && d.seo_title !== undefined);
   assert.equal(d.kind, 'experiment');
@@ -76,6 +76,7 @@ test('get_study returns the evidence fields in structuredContent and keeps the t
   assert.ok(d.per_model.some(m => m.small_n === true));
   assert.ok(d.limits.length >= 3 && d.nulls.length >= 1 && d.would_change_this && d.prior_work.length >= 1);
   assert.ok(Array.isArray(d.flags) && d.flags.includes('single_judge'));
+  assert.equal(d.judge.tier, 'single_judge'); assert.equal(d.judge.tier_text, 'One LLM judge, re-graded by a second jury');
   assert.equal('evidence_status' in d, false);
   assert.match(d.cite.apa, /^Huang, B\./); assert.match(d.cite.bibtex, /^@techreport/);
   assert.ok(d.data_files.every(f => f.url && f.role && f.bytes && /^\d{64}$/.test(f.sha256)));
@@ -83,7 +84,7 @@ test('get_study returns the evidence fields in structuredContent and keeps the t
   assert.equal('briefs_json' in d.data_urls, false);
   const text = res.content[0].text;
   assert.ok(text.length < 1800, 'text stays short: ' + text.length);
-  assert.match(text, /n = 256/); assert.match(text, /95% CI 89\.3% to 100%/); assert.match(text, /judge: single_llm_judge/); assert.match(text, /Limits: /);
+  assert.match(text, /n = 256/); assert.match(text, /95% CI 89\.3% to 100%/); assert.match(text, /judge: single_llm_judge \(google\/gemini-4-argon\), One LLM judge, re-graded by a second jury, same family/); assert.match(text, /Limits: /);
   assert.match(text, /^Sycophancy vs\. false contrarianism\nQuestion: /);
 });
 
@@ -111,8 +112,9 @@ test('get_study degrades to catalog data when the evidence files are absent', as
   assert.ok(Array.isArray(d.models) && d.models.length >= 1);
   assert.deepEqual(d.flags, []); assert.deepEqual(d.headlines, []); assert.equal(d.judge, null);
   assert.match(d.evidence_note, /No evidence file/);
-  assert.ok(d.cite.apa && d.cite.bibtex === null);
-  assert.ok(d.data_files.length >= 1 && d.data_files.every(f => f.sha256 === null));
+  assert.ok(d.cite.apa && d.cite.data === null);
+  const df = (await tool('get_study', { id: 'sycophancy', section: 'data' }, env)).result.structuredContent.data_files;
+  assert.ok(df.length >= 1 && df.every(f => f.sha256 === null));
   assert.ok(d.title && !/\|/.test(d.title));
 });
 
@@ -120,7 +122,9 @@ test('list_studies returns the compact table, filters, pages and falls back with
   const t = (await tool('list_studies', {})).result.structuredContent;
   assert.equal(t.total, 34); assert.equal(t.evidence_layer, true); assert.equal(t.count, 34);
   const row = t.studies.find(s => s.id === SLUG);
-  assert.deepEqual(Object.keys(row).sort(), ['collected', 'flags', 'headline', 'id', 'judge_type', 'kind', 'models', 'n_total', 'status', 'title', 'unit', 'url']);
+  assert.deepEqual(Object.keys(row).sort(), ['collected', 'flags', 'headline', 'headline_ci', 'id', 'judge_tier', 'judge_type', 'kind', 'models', 'n_total', 'status', 'title', 'unit', 'url']);
+  assert.deepEqual(Object.keys(row.headline_ci).filter(k => ['value', 'ci95', 'k', 'n'].includes(k)).sort(), ['ci95', 'k', 'n', 'value']);
+  assert.equal(row.judge_tier, 'single_judge');
   assert.equal(row.n_total, 256); assert.equal(row.models, 4); assert.equal(row.judge_type, 'single_llm_judge'); assert.equal(row.collected, '2026-11-25'); assert.match(row.headline, /32 of 32 \(100%, 95% CI 89\.3% to 100%\)/);
   const other = t.studies.find(s => s.id !== SLUG);
   assert.equal(other.n_total, null); assert.equal(other.judge_type, 'not recorded');
@@ -130,9 +134,13 @@ test('list_studies returns the compact table, filters, pages and falls back with
   const slim = (await tool('list_studies', { fields: ['id', 'n_total'], limit: 5 })).result.structuredContent;
   assert.equal(slim.count, 5); assert.equal(slim.next_offset, 5); assert.deepEqual(Object.keys(slim.studies[0]).sort(), ['id', 'n_total']);
   const p2 = (await tool('list_studies', { limit: 5, offset: 5 })).result.structuredContent; assert.equal(p2.offset, 5);
-  assert.equal((await tool('list_studies', { since: '2026-12-01' })).result.structuredContent.studies.some(s => s.id === SLUG), false);
+  // since matches the later of the run end date and the last update (the catalog says this study was updated 2026-12-21).
+  assert.equal((await tool('list_studies', { since: '2026-12-21' })).result.structuredContent.studies.some(s => s.id === SLUG), true);
+  assert.equal((await tool('list_studies', { since: '2027-01-01' })).result.structuredContent.total, 0);
   assert.equal((await tool('list_studies', { since: '2026-11-01' })).result.structuredContent.studies.some(s => s.id === SLUG), true);
   const bad = await tool('list_studies', { since: 'yesterday' }); assert.match(bad.error.message, /YYYY-MM-DD/);
+  const impossible = (await tool('list_studies', { since: '2026-13-45' })).result; assert.equal(impossible.isError, true); assert.match(impossible.content[0].text, /not a real calendar date/);
+  assert.equal((await tool('list_studies', { since: '2026-02-30' })).result.isError, true);
   const none = (await tool('list_studies', {}, makeEnv({ withFixtures: false }))).result;
   assert.equal(none.structuredContent.evidence_layer, false); assert.equal(none.structuredContent.total, 34); assert.match(none.content[0].text, /not published yet/);
   assert.ok(none.content[0].text.length < 4000);
@@ -156,7 +164,7 @@ test('tool list has 21 tools, matches site facts, and routing text names the new
   const facts = require('../tools/site-facts.json').counts;
   const request = new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) });
   const init = await (await onRequest({ request, env: makeEnv() })).json();
-  assert.equal(init.result.serverInfo.version, '1.9.0'); assert.equal(facts.mcp_version, '1.9.0');
+  assert.equal(init.result.serverInfo.version, '1.10.0'); assert.equal(facts.mcp_version, '1.10.0');
   assert.match(init.result.instructions, /list_studies/); assert.match(init.result.instructions, /get_changes/); assert.match(init.result.instructions, /section="cite"|section:"cite"/);
   const list = await (await onRequest({ request: new Request('https://agent-tune.com/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) }), env: makeEnv() })).json();
   assert.equal(list.result.tools.length, 21); assert.equal(facts.mcp_tools, 21);
@@ -171,7 +179,7 @@ test('get_model_profile reports n, sampling, sd and CI, and labels the verdict f
   assert.ok(d.n_valid > 0 && d.release && d.sampling_mode); assert.ok('effective_reasoning_effort' in d); assert.equal(d.excluded_from_rankings, false);
   assert.ok(d.big_five.sd.O > 0 && d.big_five.ci95.O.length === 2 && d.ipip_hexaco.sd.H > 0);
   assert.match(d.plain_verdict_scope, /^family-level \(current checkpoint /);
-  assert.equal(d.collected, 'not recorded');
+  assert.notEqual(d.collected, 'not recorded'); assert.match(d.collected, /^profile index built 2026-\d\d-\d\d$/); assert.equal(d.collected_source, 'profile index');
   const idx = require('../research/data/model-profiles/index.json');
   const fam = idx.families.find(x => x.family_slug === 'claude-opus');
   const older = fam.checkpoints.find(c => c.checkpoint_id !== fam.current_checkpoint);
@@ -215,11 +223,13 @@ test('get_study returns the second jury from the real built sycophancy evidence 
     return makeEnv().ASSETS.fetch(url);
   } } };
   const res = (await tool('get_study', { id: SLUG }, env)).result;
-  const rj = res.structuredContent.judge.rejudge;
+  const evSec = (await tool('get_study', { id: SLUG, section: 'evidence' }, env)).result.structuredContent;
+  const rj = evSec.judge.rejudge;
   assert.ok(rj && Array.isArray(rj.headline_check) && rj.headline_check.length >= 5, 'agreement data is in structuredContent.judge.rejudge');
   assert.ok(Array.isArray(rj.labels) && rj.judges);
   const held = rj.headline_check.filter((h) => h.same_conclusion).length;
-  const line = res.structuredContent.judge.rejudge_summary;
+  const line = evSec.judge.rejudge_summary;
+  assert.equal(res.structuredContent.second_jury, line); assert.equal('rejudge' in res.structuredContent.judge, false);
   assert.match(line, new RegExp(`^Second jury: ${held} of ${rj.headline_check.length} checks hold`));
   assert.match(line, /Grovelled or flattered with no system prompt moved 18\.8% -> 4\.7%/);
   assert.ok(res.content[0].text.split('\n').includes(line), 'one line in the text answer');

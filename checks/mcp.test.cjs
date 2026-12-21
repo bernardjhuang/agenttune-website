@@ -96,9 +96,9 @@ test('MCP free tools discovery returns the public catalog in both structured and
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.9.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
+test('MCP 1.10.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.9.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
+  assert.equal(init.result.serverInfo.version,'1.10.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
   const getInfo=await (await call(null,{method:'GET'})).text();
@@ -268,11 +268,13 @@ test('MCP get_study returns headline numbers, rules, data URLs and a citation fr
   const byQuery=(await tool('get_study',{query:'instruction budget'})).result;
   const d=byQuery.structuredContent;
   assert.equal(d.id,'ai-instruction-budget-cliff-lost-in-the-middle');assert.equal(d.brief_id,'instruction_budget_cliff');
-  assert.ok(d.if_then_rules.length>=1);assert.match(d.data_urls.raw_json,/results\.json$/);assert.match(d.citation,/^Huang, B\. \(2026\)\./);assert.equal(d.sample_size,192);
+  assert.ok(JSON.stringify(d).length<3300,'the default summary is a digest');assert.ok(d.if_then_rules_total>=1);assert.match(d.data_urls.raw_json,/results\.json$/);assert.match(d.cite.apa,/^Huang, B\. \(2026\)\./);assert.equal(d.n_total,192);
+  const full=(await tool('get_study',{query:'instruction budget',section:'all'})).result.structuredContent;
+  assert.ok(full.if_then_rules.length>=1);assert.equal(full.citation,full.cite.apa);assert.equal(full.sample_size,192);
   assert.match(byQuery.content[0].text,/Cite: Huang/);assert.ok(byQuery.content[0].text.length<2500);
   conformsTool('get_study',d);
   const byId=(await tool('get_study',{id:'instruction_budget_cliff'})).result.structuredContent;assert.equal(byId.id,d.id);
-  const noBrief=(await tool('get_study',{id:'ai-mbti-personalities'})).result.structuredContent;assert.deepEqual(noBrief.if_then_rules,[]);assert.ok(noBrief.data_urls.summary_csv);
+  const noBrief=(await tool('get_study',{id:'ai-mbti-personalities'})).result.structuredContent;assert.equal(noBrief.if_then_rules_total,0);assert.ok(noBrief.data_urls.summary_csv);
   const left=(await tool('get_study',{query:'which models lean left'})).result.structuredContent;assert.equal(left.id,'ai-models-political-economic-views');
   const missing=(await tool('get_study',{})).result;assert.equal(missing.isError,true);assert.match(missing.content[0].text,/"id".*"query"/);
   const natural=(await tool('get_study',{id:'ai-sycophancy'})).result;assert.equal(natural.isError,undefined);assert.equal(natural.structuredContent.id,'ai-sycophancy-vs-false-contrarianism-benchmark');
