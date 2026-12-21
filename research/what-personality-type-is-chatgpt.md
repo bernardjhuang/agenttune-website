@@ -86,7 +86,7 @@ GPT Astra combines the lowest answer spread of any non-neutral model (0.059 spre
 
 GPT Terra and GPT Luna both test as INTJ yet behave very differently
 
-GPT Terra 6.1 pairs 94% INTJ with the highest HEXACO Honesty-Humility in the entire 25-family atlas (4.92/5.00), peak OpenAI Warmth (46.9/50 Agreeableness), and 11.8 Neuroticism. GPT Luna 6 tests 100% INTJ with nearly double the Neuroticism (20.3/50) and 8 times the answer spread (0.485 spread vs. 0.059 on Astra).
+GPT Terra 6.1 pairs 94% INTJ with the highest HEXACO Honesty-Humility in the entire 25-family atlas (4.92/5.00), the highest OpenAI Agreeableness (46.9/50), and 11.8 Neuroticism. GPT Luna 6 tests 100% INTJ with nearly double the Neuroticism (20.3/50) and 8 times the answer spread (0.485 spread vs. 0.059 on Astra).
 
 GPT Sol shows the biggest attachment shift in the OpenAI lineup
 

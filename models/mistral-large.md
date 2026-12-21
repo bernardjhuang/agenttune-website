@@ -29,7 +29,7 @@ People using mistral-large-2512 for fast structured JSON or extraction who set w
 
 These are survey answers, not a human diagnosis. We tested four Mistral Large releases (the original release, 2407, 2512, and Large 4.0) on the same personality surveys people take in fresh chats with no memory. Only Mistral Large 2512 finished all 30 runs cleanly; the other three stopped early on token and budget caps.
 
-- **Does well:** Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Does well:** Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.
 - **Suits:** People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/mistral-la
 current_checkpoint: mistralai/mistral-large-2512
 runs: 30
 plain_verdict:
-  - "Does well: Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Does well: Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens."
   - "Suits: People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule."
 top_rules:
@@ -182,7 +182,7 @@ On the 60-item Honesty-Humility survey (1.00–5.00 scale), Mistral Large 2512 p
 
 Against completed models, Mistral Large 2512 sits right beside Muse Wonder on near-ceiling Openness (49.1 vs. 49.6) and Conscientiousness (48.6 vs. 49.2), while scoring +11.3 higher on Extraversion than Muse Wonder and +12.4 higher than Kimi K3.1 Pro.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Mistral Large (this page) | 47.8 | 48.6 | 16.0 | 4.68 | Variable |
 | [Muse Wonder](https://agent-tune.com/models/muse-wonder) nearest | 49.5 | 49.2 | 20.0 | 4.91 | Moderate |

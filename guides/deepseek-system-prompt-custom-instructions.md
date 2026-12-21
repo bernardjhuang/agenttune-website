@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions
 Guide · DeepSeek
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 13, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Why structured XML blocks work best for DeepSeek.
 
@@ -98,11 +98,11 @@ We ran our five personality surveys 100 times each in fresh chats on DeepSeek V4
 | Big Five: Neuroticism /50 | 23.65 | 24.74 |
 | DISC & Attachment | 60 SC · 30 DI (88 Secure / 12 Avoidant) | 60 SC · 37 CS (88 Secure / 9 Avoidant / 3 Anxious) |
 
-**What this means for your prompts:** DeepSeek V4 Pro is naturally more direct and less eager to flatter than Claude or ChatGPT. However, in our [consistency study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), it also varied the most from run to run (1.499 spread score vs. 0.054 on Claude Fable 5.2)—so clear XML tags and [mid-chat reminders](https://agent-tune.com/research/ai-persona-half-life-context-drift) really help. Also, our [reasoning effort test](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) found that `low` effort under tight token limits let raw thinking leak into replies; using `medium` effort fixed it. [See all OpenRouter templates →](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
+**What this means for your prompts:** DeepSeek V4 Pro scores lower on Agreeableness than Claude or ChatGPT (a questionnaire score; our pushback study cannot rank models by sycophancy). In our [consistency study](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), it also varied the most from run to run on the questionnaire (1.499 spread score vs. 0.054 on Claude Fable 5.2). In our [long-chat test](https://agent-tune.com/research/ai-persona-half-life-context-drift), it ignored start-of-chat style rules at turn 8 in two runs and had partly recovered by turn 12; a reminder line scored higher in one run but was not retested, so check your rules in long chats. Also, our [reasoning effort test](https://agent-tune.com/research/ai-reasoning-personality-phase-transition) found that at `low` effort with a tight token limit, 2 of 12 DeepSeek V4 Pro replies began with draft notes; at `medium` effort none did (one run, and the token limit also rose with effort). [See all OpenRouter templates →](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
 > **Chart — DeepSeek V4 Pro & Flash vs. Proprietary Median Personality DNA (Nov 2026):** Shows DeepSeek V4 Pro dropping to 32.4 Agreeableness (vs 44.8 proprietary median) and scoring higher Neuroticism (23.7 vs 12.1), with low Extraversion (23.7). DeepSeek V4 Pro (MIT): Openness 39.8, Conscientious 40.3, Extraversion 23.7, Agreeable 32.4, Neuroticism 23.7; DeepSeek V4.1 Flash (MIT): Openness 40.2, Conscientious 38.5, Extraversion 25.6, Agreeable 40.8, Neuroticism 24.7; Proprietary Median (8 models): Openness 43.8, Conscientious 44.8, Extraversion 30.3, Agreeable 44.7, Neuroticism 11.6.
 
-DeepSeek V4 Pro stands out clearly: lowest Agreeableness (32.4 vs 44.8 median) and lowest Extraversion (23.7), making it naturally more direct.
+DeepSeek V4 Pro stands out clearly: lowest Agreeableness (32.4 vs 44.8 median) and lowest Extraversion (23.7) on the questionnaires.
 
 ## Test your DeepSeek prompt before deploying.
 
@@ -127,6 +127,8 @@ No. Reasoning models already think step by step on their own, so adding that lin
 Yes. Open any profile in our library or generator and copy the API / Markdown export into your DeepSeek system message.
 
 ## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 - November 20, 2026 First published with XML-tagged DeepSeek system prompt templates for API, reasoning modes, and web threads.
 

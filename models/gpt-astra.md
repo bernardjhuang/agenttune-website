@@ -181,7 +181,7 @@ GPT-6.2 Astra scores 4.80 out of 5.00 on Honesty-Humility and 4.90 on Agreeablen
 
 GPT-6.2 Astra matches Claude Fable 5.2 in ultra-tight run-to-run consistency while leaning 100% clear ISTJ (versus Fable 5.2's 100% clear INTJ) and posting -5.0 lower Neuroticism than sibling GPT-6.2 Sol.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | GPT Astra (this page) | 45.0 | 43.3 | 11.0 | 4.80 | Very steady |
 | [Claude Fable](https://agent-tune.com/models/claude-fable) nearest | 47.1 | 45.0 | 12.0 | 4.84 | Very steady |
@@ -321,7 +321,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [GPT-6 Astra vs Sol & GPT-6.2 100-Run Study](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-- [AI Slop Fingerprint Benchmark (8 Models)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+- [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 ## Keep going
 

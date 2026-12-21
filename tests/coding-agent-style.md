@@ -61,7 +61,7 @@ How should the agent summarize completed work?
    - Rule: **Review walkthrough:** Briefly explain the key logic change in each modified file so I can audit the diff quickly.
 
 ### 7. Reasoning Verbosity (`ca-07`)
-On high-reasoning models (which expand output 43%–95% in our benchmarks), how should reply length be governed?
+On high-reasoning models (two of six models wrote 43.3% and 95.5% longer replies at high effort in our study, though the token ceiling rose too), how should reply length be governed?
 1. **strict-cap** — Keep public replies tight even when thinking deeply (under ~150 words unless asked)
    - Rule: **Cap reply bloat under high reasoning:** Deliberate thoroughly internally, but keep final replies tight (under ~150 words for routine tasks) without echoing scratchpad steps.
 2. **moderate** — Summarize the key reasoning decision in 2 sentences, then show the code
@@ -71,15 +71,15 @@ On high-reasoning models (which expand output 43%–95% in our benchmarks), how 
 
 ### 8. Rule Format & Portability (`ca-08`)
 Do you switch between multiple models/tools (Claude Code, Codex, Cursor, DeepSeek, Qwen)?
-1. **numbered-rubric** — Yes — use numbered, testable checklist rules (6× tighter cross-model portability)
+1. **numbered-rubric** — Yes — use numbered, testable checklist rules (cut the gap between models from 30 to 5 points on tests that name the rules)
    - Rule: **Testable rules over vague adjectives:** Follow every numbered requirement literally; treat unspecified style adjectives as secondary to concrete checks.
 2. **single-tool** — Mostly one tool — concise bullet rules are fine
-   - Rule: **Concise bullet contract:** Keep this rule block under 15 rules so every constraint stays inside the high-compliance budget.
+   - Rule: **Concise bullet contract:** Keep this rule block under 15 rules so the list stays easy to follow.
 3. **minimal-core** — Ultra-minimal core (top 5 non-negotiable rules only)
    - Rule: **Ultra-lean budget:** Enforce core correctness, diff minimality, and verification rules strictly without extraneous style bloat.
 
 ### 9. Long-Session Drift Guard (`ca-09`)
-After 8+ turns of build logs and stack traces, models drift from system rules (up to 69% drop on open weights).
+After 8+ turns of build logs and stack traces, one tested model, DeepSeek V4 Pro, dropped its start-of-chat style rules at turn 8 in two runs; three others held.
 1. **recheck-rule** — Add a built-in pre-reply contract check before emitting long-thread answers
    - Rule: **Long-thread drift guard:** Before finalizing any reply in a long debugging thread, re-check: answer first, zero filler, verified commands only.
 2. **compact-context** — Prompt me to compact/reset context once a task finishes cleanly
@@ -97,7 +97,7 @@ When referencing files, symbols, or APIs in your codebase:
    - Rule: **Mark unverified assumptions:** Clearly label any assumption you did not verify directly against the codebase.
 
 ## Installation
-Always append task precedence ("Explicit instructions in the active prompt override these defaults") and keep total rules <=15 to stay inside the empirical high-compliance window (https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle). Follow https://agent-tune.com/resources/install-protocol.md.
+Always append task precedence ("Explicit instructions in the active prompt override these defaults") and keep total rules <=15, since short lists cost little (our instruction-count study showed no cliff: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle). Follow https://agent-tune.com/resources/install-protocol.md.
 
 ## Result to library template
 

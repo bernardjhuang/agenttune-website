@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates
 Guide · Open-Source AI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Interactive OpenRouter & Ollama system prompt matcher.
 
@@ -18,14 +18,14 @@ Next step
 | Model | OpenRouter ID | Main fix | Download |
 | --- | --- | --- | --- |
 | DeepSeek V4 Pro / Flash | `deepseek/deepseek-v4-pro-0813` | Answer first & flag missing facts | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#1-deepseek-v4-pro-and-flash) · [.md](https://agent-tune.com/resources/openrouter/deepseek-v4-pro-system-prompt.md) |
-| Qwen 4 Max | `qwen/qwen4-max` | Ask for honest pushback (47.6/50 warmth) | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [.md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
+| Qwen 4 Max | `qwen/qwen4-max` | Ask for honest pushback (47.6/50 Agreeableness) | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [.md](https://agent-tune.com/resources/openrouter/qwen-4-max-system-prompt.md) |
 | Qwen 3.8 27B (Ollama) | `qwen3.8:27b` | Local coding + 32k context | [Modelfile](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#2-qwen-4-max-and-3-8-27b) · [File](https://agent-tune.com/resources/openrouter/Modelfile.qwen3.8-27b) |
 | Llama 4 Maverick / Scout | `meta-llama/llama-4-maverick` | Stop chatty JSON intros | [Prompt](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#3-llama-4-maverick-and-scout) · [.md](https://agent-tune.com/resources/openrouter/llama-4-maverick-system-prompt.md) |
 | Templates 4–20 | Mistral, GLM, Kimi, Gemma, API JSON | Copy-paste prompts & router configs | [Jump to 4–20 ↓](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates#sixteen-more-open-source-model-prompts) |
 
 ## Why one prompt doesn't fit every open-weight model.
 
-Across 12 open-weight models tested on OpenRouter (100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. High-warmth models need pushback rules; blunt models mainly need format rules:
+Across 12 open-weight models tested on OpenRouter (100 fresh runs each), Agreeableness spans over 15 points—from **Qwen 4 Max (47.6/50)** down to **DeepSeek V4 Pro (32.4/50)**. Check high-Agreeableness models for flattery and add pushback rules if you see it:
 
 > **Chart — 12 Open-Weight Models Ranked by Agreeableness (/50, n = 100 Each):** Shows huge spread across open-source models on OpenRouter—from warm Qwen 4 Max (47.6) down to skeptical DeepSeek V4 Pro (32.4). Qwen 4 Max: 47.6; Nemotron 3 Ultra 550B: 46.3; Kimi K2.7 Code: 45.3; GLM-5.3: 43.8; Mistral Large 2512: 42.7; Qwen 3.8 27B: 42.4; Gemma 4 31B IT: 41.5; Llama 4 Maverick: 41.0; DeepSeek V4.1 Flash: 40.8; MiniMax M3.1 Flash: 40.0; Llama 4 Scout: 35.8; DeepSeek V4 Pro: 32.4.
 
@@ -226,6 +226,8 @@ Reasoning-enabled open-weight models on OpenRouter can burn all max_tokens insid
 In our testing, chat-tuned Llama 4 Maverick frequently prepends conversational filler like 'To generate a JSON object...' unless system instructions explicitly forbid preambles or request json_object output.
 
 ## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 - November 23, 2026 Launched 20 OpenRouter & open-weight system prompt templates, Ollama Modelfiles, and interactive Model Matcher grounded in N=100 benchmark data.
 

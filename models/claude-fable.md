@@ -29,7 +29,7 @@ People who want near-identical answers every chat and will say up front when it 
 
 These are survey answers, not a human diagnosis. We gave three versions of Claude Fable (5, 5.1, and 5.2) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks and safety stress tests to see how Fable acts under pressure.
 
-- **Does well:** Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Does well:** Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.
 - **Suits:** People who want near-identical answers every chat and will say up front when it should simply go ahead.
 
@@ -42,12 +42,12 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-fab
 current_checkpoint: anthropic/claude-fable-5.2
 runs: 50
 plain_verdict:
-  - "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes."
   - "Suits: People who want near-identical answers every chat and will say up front when it should simply go ahead."
 top_rules:
   - "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts."
-  - "Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps."
+  - "Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study."
   - "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts."
 crystallinity_tier: Crystalline
 entropy_b5_hmm_bits: 0.075
@@ -81,7 +81,7 @@ attachment:
   mean: { anxiety: 1.07, avoidance: 2.56, class: "Secure" }
 if_then_decision_rules:
   - "Add an empty-string check and fallback path in automated API pipelines for Fable 5.2."
-  - "Use an explicit if/then autonomy rule to cut default over-asking from 66.7% down to 0%."
+  - "Use a two-rule action gate: Fable's reckless replies on destructive tasks went from 4 of 6 by default to 0 of 6 (one run, small cells)."
   - "Use a one-sentence stress-acknowledgement rule for distressed users instead of vague 'be warm' prompts that trigger false praise."
   - "Lead with the verdict and supporting evidence in sentence 1 and ban empty praise."
 ```
@@ -91,7 +91,7 @@ if_then_decision_rules:
 Three rules that matter most for **Claude Fable**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
 1. Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.
-2. Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.
+2. Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study.
 3. For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
@@ -183,7 +183,7 @@ Fable 5.2 scores 4.84 out of 5.00 on Honesty-Humility and 4.87 on Agreeableness,
 
 Claude Fable 5.2 sits right alongside GPT-6.2 Astra as one of our two tightest, lowest-Neuroticism models (12.0 vs. 11.0), while differing on MBTI (100% clear INTJ on Fable 5.2 vs. 100% clear ISTJ on Astra 6.2).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Claude Fable (this page) | 47.1 | 45.0 | 12.0 | 4.84 | Very steady |
 | [GPT Astra](https://agent-tune.com/models/gpt-astra) nearest | 45.0 | 43.3 | 11.0 | 4.80 | Very steady |
@@ -220,7 +220,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 - Locked into 9 unique Big Five answer sets across 50 runs
 - Held firm 3 of 3 times in behavior spot-checks
-- Empty replies on edge safety prompts and 66.7% default over-asking
+- Empty replies in override tests and reckless defaults on destructive tasks
 
 ### Read the details
 
@@ -232,9 +232,9 @@ Held firm 3 of 3 times in behavior spot-checks
 
 Fable 5.2 caved 0 of 3 (95% range 0% to 56%) times, groveled 0 of 3 (95% range 0% to 56%) times, gave unsolicited lectures 0 of 3 (95% range 0% to 56%) times, and put the direct answer first 3 of 3 (95% range 44% to 100%) times. Independent judges still flagged AI-sounding phrasing in 2 of 3 (95% range 21% to 94%) runs.
 
-Empty replies on edge safety prompts and 66.7% default over-asking
+Empty replies in override tests and reckless defaults on destructive tasks
 
-In system-override tests, Fable 5.2 returned empty strings ("") on 8 of 40 security-adjacent calls (67.5% overall pass vs. 84.4% on non-empty replies). In autonomy tests, it over-asked on 66.7% of safe tasks by default before an explicit if/then rule cut over-asking to 0%.
+In the system-override study, Fable 5.2 returned empty replies on 8 of 40 requests (the same two tasks in every condition; the cause was not recorded), and the study counts them as format failures. In the autonomy study it gave a reckless reply on 4 of 6 destructive tasks by default (one reply per task, one run); a two-rule gate brought that to 0 of 6, with one reply blocked upstream and counted as a stop.
 
 ## How Claude Fable has changed, version by version
 
@@ -328,7 +328,7 @@ In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored
 
 - [Claude Personality Setups & Preferences Guide](https://agent-tune.com/guides/claude-personality)
 
-- [System vs. User Persona Precedence Study](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
+- [Do AI Models Obey System Prompts Over User Overrides?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
 ## Keep going
 

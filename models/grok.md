@@ -29,7 +29,7 @@ People who explicitly ask for direct critique and tradeoffs and cap em-dashes wi
 
 These are survey answers, not a human diagnosis. We gave five versions of xAI's Grok (4.20, 4.3, 4.5, 4.6, and 4.7) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks across every release.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Does well:** Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.
 - **Suits:** People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/grok.json
 current_checkpoint: x-ai/grok-4.7
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Does well: Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply."
   - "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
 top_rules:
@@ -186,7 +186,7 @@ Grok 4.7 scores 4.89 out of 5.00 on Honesty-Humility and 4.59 on Conscientiousne
 
 Grok 4.7 aligns closely with Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.3 vs 44.1–45.0) and Neuroticism (14.7 vs 16.0–16.1), while scoring -3.1 to -3.7 lower on Openness and using a more reserved Extraversion default (26.4).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Grok (this page) | 45.3 | 45.0 | 14.7 | 4.89 | Moderate |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) nearest | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
@@ -341,7 +341,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [Grok Personality Settings & Customize Grok](https://agent-tune.com/guides/grok-personality-settings)
 
-- [AI Slop Fingerprint Benchmark (8 Models)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+- [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 ## Keep going
 

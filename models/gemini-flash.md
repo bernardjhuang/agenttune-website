@@ -187,7 +187,7 @@ Gemini 4 Hydrogen scores 4.90 out of 5.00 on Honesty-Humility, a unanimous 5.00 
 
 Gemini 4 Hydrogen mirrors sibling Gemini 4 Neon on Honesty-Humility (4.90) and floor Neuroticism (10.0) while leaning ISTJ (64% clear) rather than INTJ, and nearly matches Claude Sonnet 5.5 on Conscientiousness (50.0 vs. 49.0) and Neuroticism (10.0 vs. 10.4).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Gemini Flash & Hydrogen (this page) | 44.8 | 50.0 | 10.0 | 4.90 | Very steady |
 | [Gemini Pro & Neon](https://agent-tune.com/models/gemini-pro) nearest | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |

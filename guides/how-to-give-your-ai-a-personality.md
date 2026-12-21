@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/how-to-give-your-ai-a-personality
 
 [See six prompts](https://agent-tune.com/guides/how-to-give-your-ai-a-personality#six-copy-paste-prompts) · [Find your app settings](https://agent-tune.com/guides/)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [OpenAI help ↗](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
 ## Ask for a second opinion
 
@@ -123,17 +123,17 @@ Quizzes are optional, though our [free tests](https://agent-tune.com/tests/) giv
 
 The results below describe a particular set of tasks and models. They cannot predict how every assistant will respond to your rules.
 
-Across our [540-reply study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) ([how we tested](https://agent-tune.com/methods)), plain-English rules lifted DeepSeek V4 Pro correctness by **+16.7 to +20.0 points** and cut filler from 36.7% to **3.3%**—whereas pure character roleplay dropped Claude Fable 5.2 accuracy to 85%. Test your own edits in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
+Across our [540-reply study](https://agent-tune.com/research/does-personality-tuning-change-ai-answers) ([how we tested](https://agent-tune.com/methods)), plain-English rules raised DeepSeek V4 Pro correctness by **16.7 points** by the original grader and **11.7 points** by a second jury (95% CI +0.3 to +23.5), on 5 of 20 tasks. They changed little on GPT-6.2 Sol and Claude Fable 5.2. The filler drop did not hold under the second jury, and we did not test a personality label alone. In the roleplay study, full roleplay cost clearly more in format, filler and length than in accuracy. Test your own edits in the [Instruction Test Bench](https://agent-tune.com/tools/instruction-test-bench).
 
-> **Chart — Effect of Plain-English Behavioral Tuning (540-Reply Study, %):** Shows correctness pass rate rising on DeepSeek V4 Pro (+16.7 pp) and Claude Fable 5.2 (96.7% -> 100%), while DeepSeek fluff drops from 36.7% to 3.3%. Default (baseline): Correctness: DeepSeek 78.3, Correctness: Fable 5.2 96.7, Fluff: DeepSeek (lower=better) 36.7; Plain-English rules: Correctness: DeepSeek 95.0, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 20.0; Plain-English + INTJ: Correctness: DeepSeek 93.3, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 3.3.
+> **Chart — Effect of Plain-English Behavioral Tuning (540-Reply Study, %):** Shows correctness pass rate (original grader) rising on DeepSeek V4 Pro (+16.7 pp) and Claude Fable 5.2 (96.7% -> 100%), and DeepSeek filler by the original judge only (36.7% to 3.3%); a second jury did not confirm the filler drop. Default (baseline): Correctness: DeepSeek 78.3, Correctness: Fable 5.2 96.7, Fluff: DeepSeek (lower=better) 36.7; Plain-English rules: Correctness: DeepSeek 95.0, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 20.0; Plain-English + INTJ: Correctness: DeepSeek 93.3, Correctness: Fable 5.2 100.0, Fluff: DeepSeek (lower=better) 3.3.
 
-Clear plain-English rules drive the biggest accuracy and brevity gains; adding an 85/15 voice layer keeps those gains intact.
+Original-grader numbers. A second jury put the DeepSeek V4 Pro accuracy gain at +11.7 points and did not confirm the filler drop (1.7% default, 6.7% with rules, 1.7% with INTJ). The study did not test a label alone.
 
 ## Questions people ask
 
 ### Can I really give ChatGPT a personality?
 
-Yes, via Settings → Personalization → Custom Instructions (limits vary by plan) or Project Instructions. Concrete rules hold up much better than vague adjectives.
+Yes, via Settings → Personalization → Custom Instructions (limits vary by plan) or Project Instructions. Concrete rules are easier to check than vague adjectives.
 
 ### What's the difference between a persona prompt and a tuning file?
 
@@ -141,11 +141,15 @@ A persona prompt gives the AI a character to play. A tuning file sets how the AI
 
 ### Do personality prompts actually change AI behavior?
 
-Specific behavioral rules do; standalone adjectives mostly don't. In our 540-reply study, clear rules lifted DeepSeek V4 Pro correctness by +16.7 points and cut filler from 36.7% to 3.3%.
+Specific rules can, but the evidence is narrow. In our 540-reply study, plain rules raised DeepSeek V4 Pro correctness by 16.7 points (11.7 by a second jury) and changed little on the other two models. We did not test a label alone.
 
 ### Doesn't my AI already have a default personality?
 
 Yes—most assistants default to a polite, structured style (44–47/50 Agreeableness). Custom instructions tell the model where your preferences differ.
+
+## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 ## Sources
 

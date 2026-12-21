@@ -29,7 +29,7 @@ People who want the main answer in sentence one and are happy to write their rul
 
 These are survey answers, not a human diagnosis. We gave five versions of Claude Opus (4.1 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether the model's quiz answers match how it actually acts.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Does well:** Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).
 - **Suits:** People who want the main answer in sentence one and are happy to write their rules as a short numbered list.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/claude-opu
 current_checkpoint: anthropic/claude-opus-5.5
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Does well: Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples)."
   - "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
 top_rules:
@@ -187,7 +187,7 @@ Opus 5.5 consistently picks sincere, rule-following, and modest answers (4.81 ou
 
 Compared with the other completed models, Opus 5.5 sits right next to GPT-6.2 Sol on Agreeableness and Honesty-Humility, while Claude Sonnet 5.5 scores higher on Conscientiousness (+8.3), calmer on Neuroticism (-5.7), and shows tighter run-to-run consistency.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Claude Opus (this page) | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
@@ -338,7 +338,7 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 
 - [Claude Personality Setups & Preferences Guide](https://agent-tune.com/guides/claude-personality)
 
-- [Cross-Model Prompt Portability Benchmark](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+- [Do Custom Instructions Work Across 5 AI Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 ## Keep going
 

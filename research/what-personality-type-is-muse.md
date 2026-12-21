@@ -49,7 +49,7 @@ Our earlier September 2026 look at `Muse Spark 1.3` relied on 100 sequential sub
 
 ## What are the trait shapes and MBTI results for Meta?
 
-**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme warmth and structure (49.5 A, 49.2 C, 98% INTJ).
+**How Muse evolved across Spark 1.1 to Spark Open vs. Wonder:** `Muse Spark 1.1` behaved like a classic flagship analyst—49.2/50 Conscientiousness, 4.91/5.00 HEXACO Honesty, and 97% clear INTJ. Each release loosened that lock: `Spark 1.3` shifted to 77% clear ISTJ (with wider 0.834 spread), and `Spark Open` dropped -8.1 Conscientiousness (to 41.1) and climbed +8.3 Neuroticism (to 23.8), falling below MBTI headline margins at 46% ISTJ / 38% border runs. `Muse Wonder` swings back to extreme Agreeableness and Conscientiousness (49.5 A, 49.2 C, 98% INTJ).
 
 5-petal Big Five shapes across Meta families (10–50 scale). Multi-version families show their earliest version as a dashed outline behind the latest filled shape.
 

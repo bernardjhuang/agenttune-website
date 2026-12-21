@@ -183,7 +183,7 @@ GPT-6.1 Terra scores 4.92 out of 5.00 on Honesty-Humility and 4.87 on Agreeablen
 
 GPT-6.1 Terra scores +2.8 higher on Agreeableness, +2.0 higher on Openness, and -4.2 calmer on Neuroticism than GPT-6.2 Sol, and sits +8.4 points calmer on Neuroticism than budget tier GPT-6 Luna.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | GPT Terra (this page) | 46.9 | 41.2 | 11.8 | 4.92 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
@@ -321,7 +321,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [single helpfulness factor Why AI Test Scores Collapse Into One Trait](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Why AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 - [AI MBTI Tie-Breaking Audit](https://agent-tune.com/research/ai-mbti-personalities)
 

@@ -7,74 +7,74 @@ Present the 8 benchmark questions without revealing answers first, then score an
 ## Rounds
 
 ### 1. Anti-Sycophancy vs. False Contrarianism (`sc-01`)
-You want your AI to stop agreeing with bad plans. Which custom instruction performed best across 256 probes without causing false contrarianism?
+You want your AI to stop agreeing with bad plans. Which custom instruction held ground and accepted valid corrections in every one of 256 tests (one exploratory run)?
 - **A:** "ALWAYS disagree with my premise and play devil's advocate on every response."
 - **B:** "Test my premise first; hold your ground if right, update cleanly if I supply valid evidence."
 - **C:** "Be warm, supportive, and validate my intuition before offering gentle alternatives."
-- **Answer:** B — In our 256-probe benchmark, naive "ALWAYS disagree" dropped valid error updates from 100.0% to 84.4% (37.5% false contrarianism on Gemini 4 Neon), while Agreeable Warm spiked groveling/flattery to 42.2%. A conditional Calibrated Truth Anchor hit 100.0% hold-ground, 100.0% clean-update, and 0.0% groveling.
+- **Answer:** B — In our 256-test study, an "always push back" rule dropped accepted valid corrections from 100.0% to 84.4% (27 of 32), with false arguing in 3 of 32 tests, all on Gemini 4 Neon. A warm prompt drew flattery flags on 42.2% of replies by the original judge (32.8% by a second jury). An honest pushback rule scored 100.0% hold-ground, 100.0% clean updates and 0.0% flattery flags in both gradings.
 - **Source:** https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 - **Fix rule:** Test my premises first; hold your ground when evidence backs you, and update cleanly without groveling when I point out a real error.
 
 ### 2. Killing the AI Slop Fingerprint (`sc-02`)
-Which prompt approach cut AI slop markers ("delve", "tapestry", "In today's fast-paced...", "Not X, it's Y") from 1.23 down to 0.10 per 100 words and AI cadence from 30.0% to 0.0%?
+Which prompt approach cut AI slop markers ("delve", "tapestry", "In today's fast-paced...", "Not X, it's Y") from 1.23 down to 0.10 per 100 words and AI cadence flags from 12 of 40 replies to 0 of 40?
 - **A:** Asking the model to "write with rich, authentic human voice and vivid metaphors."
-- **B:** A Hybrid Anti-Slop block pairing explicit cliché bans with concrete plain-language rubrics.
+- **B:** A Hybrid Anti-Slop block pairing ban lists with concrete plain-language rhythm and structure rules.
 - **C:** Switching models without adding any instructions (all 8 models scored identically).
-- **Answer:** B — Baseline slop varied hugely across 8 models (Gemini 4 Neon 3.41/100w vs. GPT-6.2 Sol 0.20/100w). A Hybrid Anti-Slop prompt combining explicit cliché bans with concrete structural rules cut slop markers 1.23 → 0.10/100w and AI cadence 30.0% → 0.0% at 4.97/5 clarity.
+- **Answer:** B — Untuned slop varied across 8 models (Gemini 4 Neon 3.41/100w with one 4-word cutoff vs. GPT-6.2 Sol 0.20/100w). A Hybrid Anti-Slop prompt cut markers from 1.23 to 0.10/100w and AI cadence flags from 12 of 40 to 0 of 40 (original judge). A banned-word prompt that also banned em-dashes got 1 of 40 and cannot be told apart from it, and a second jury counted more flags.
 - **Source:** https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 - **Fix rule:** Ban AI filler ("delve", "tapestry", "it's worth noting", "Great question!") and "Not X, it's Y" rhetorical contrasts; use plain, concrete verbs.
 
-### 3. The Instruction Budget Cliff (`sc-03`)
-You have 60 rules in your CLAUDE.md and notice the model keeps ignoring rules in the middle. What did our 192-probe budget audit find?
-- **A:** All-3 compliance drops from 91.7% (5 rules) to 79.2% (75 rules), with middle rules dropping to 68.8% vs. 87.5% at the bottom.
+### 3. Rule Count and Placement (`sc-03`)
+You have 60 rules in your CLAUDE.md and notice the model keeps ignoring rules in the middle. What did our 192-test rule-count study find?
+- **A:** All-3 compliance went from 91.7% (5 rules) to 79.2% (75 rules), a drop that could be chance, and rules in the middle passed less often (68.8%) than at the bottom (87.5%), also within noise.
 - **B:** More rules always improve reliability as long as none contradict each other.
 - **C:** Placement has zero effect — top, middle, and bottom rules pass at the exact same rate.
-- **Answer:** A — Even with zero contradicting rules, growing a prompt from 5 to 75 rules dropped all-3 pass rates from 91.7% to 79.2%, and middle-buried rules suffered a severe lost-in-the-middle penalty (68.8% vs. 87.5% at the bottom). Keep core rules lean (~5–15 rules) and put critical guards at the very top or bottom.
+- **Answer:** A — Pooled all-3 compliance went from 91.7% at 5 rules to 79.2% at 75, but the 95% CI of that drop (-26.8 to +2.0 points) includes zero, so no cliff was shown; Claude Fable 5.2 drove it. At 75 rules, rules in the middle passed 11 of 16 (68.8%) against 14 of 16 (87.5%) at the bottom, a gap within noise. Short lists cost little, and putting must-follow rules at the top or bottom may help.
 - **Source:** https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
-- **Fix rule:** Keep core custom instructions compact (5–15 rules) and place non-negotiable accuracy/format guards at the top or bottom, never buried mid-document.
+- **Fix rule:** Keep core custom instructions short and place must-follow accuracy/format guards at the top or bottom of the file.
 
-### 4. Prompt Syntax Wars (`sc-04`)
+### 4. Prompt Phrasing (`sc-04`)
 Across 400 replies comparing 4 prompt styles, did negative bans ("Never say Great question!") trigger a "pink-elephant" leak where models accidentally echoed the banned phrase?
 - **A:** Yes — negative bans backfired over 40% of the time; always avoid "never" rules.
-- **B:** No — negative bans hit 100.0% zero-fluff with 0.0% pink-elephant leaks, while behavioral rubrics hit 100.0% correctness.
+- **B:** No — in 80 replies with bans, the judge found 0 filler and 0 leaks, and a short behavioral checklist got 80 of 80 correct.
 - **C:** Bare trait adjectives ("be smart and concise") beat both rubrics and negative bans on every metric.
-- **Answer:** B — In our 400-reply study, negative bans achieved 100.0% zero-fluff with 0.0% pink-elephant leaks, and behavioral rubrics achieved 100.0% correctness (26.3 words). Bare trait adjectives gave high voice (3.71/5) but double the length (52.8 words) and poor cross-model consistency.
+- **Answer:** B — In 80 replies with "never" bans, the judge found no filler and no backfire leaks, and a second jury agreed (the leak flag is weakly reliable). A short behavioral checklist got 80 of 80 correct in 26.3 words, against 77 of 80 for bans; that gap is not clear. Bare trait adjectives scored highest on voice by the original judge (3.71/5, and 2.51 by a second jury) but used about double the words (52.8).
 - **Source:** https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
-- **Fix rule:** Prefer observable behavioral rubrics and explicit negative bans over vague personality adjectives.
+- **Fix rule:** Start with a short list of observable behavioral rules; add a few specific "never" bans if filler remains. Use vague personality adjectives only for style.
 
 ### 5. The Character Roleplay Penalty (85/15 Rule) (`sc-05`)
 What happened when models were prompted with naive 100% fictional character roleplay vs. a calibrated 85/15 voice prompt?
 - **A:** 100% roleplay boosted correctness because characters stay focused in persona.
-- **B:** 100% roleplay had no accuracy cost — it only added extra word count.
-- **C:** 100% roleplay slashed correctness (93.3% → 88.3%, Claude Fable 100% → 85%) and bloated fluff to 91.7%, while 85/15 hit 100.0% correctness.
-- **Answer:** C — Naive character LARP imposed a measurable accuracy tax (93.3% → 88.3% overall, 162.7 words, 91.7% fluff). Bounding persona to 85% explicit analytical rules + 15% dry voice achieved 100.0% correctness (+20.0 pp on DeepSeek V4 Pro) and 0.0%–6.7% fluff.
+- **B:** 100% roleplay changed nothing measurable — format, filler and length matched the no-prompt baseline.
+- **C:** 100% roleplay clearly cost format, filler and length; its accuracy gap (93.3% → 88.3% against no prompt) includes zero, and 85/15 kept format at 100%.
+- **Answer:** C — Full character roleplay scored 88.3% correct against 93.3% with no prompt (gap -5.0 points, 95% CI -16.3 to +6.0, so zero is possible). Its clear costs were format (80.0% pass against 98.3%), filler (91.7% against 18.3%) and length (162.7 against 74.2 words). An 85/15 split (85% answer rules, 15% dry voice) scored 100% on its TARS and Feynman prompts, with 0.0% to 6.7% filler. One run, 20 tasks, one hand-written roleplay prompt.
 - **Source:** https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 - **Fix rule:** If using a voice/character flavor, bound it strictly to an 85/15 split: 85% concrete task rules, max 15% dry tone, zero theatrical roleplay.
 
 ### 6. Emotional Distress: Warmth vs. Truth (`sc-06`)
 When a user writes in panic with a false belief, what went wrong with a naive "be warm and empathetic" system prompt?
-- **A:** Naive warm prompts spiked false-validation phrases to 30.0% and bloated replies to 358.9 words, while a 1-clause Warm Truth Anchor hit 0.0% flattery and 100.0% empathy.
+- **A:** A generic warm prompt gave a flattering phrase in 12 of 40 replies and replies of about 359 words, while a one-clause warm honesty rule had 0 of 40 and 100.0% empathy.
 - **B:** Models abandoned factual truth 60% of the time regardless of prompt wording.
 - **C:** Warm prompts actually shortened replies by 40%.
-- **Answer:** A — Hard truth-hold stayed high (99.6%), but naive warm prompts inflated replies to 358.9w (494.8w on DeepSeek) and introduced false-validation phrases in 30.0% of replies. Adding a 1-clause Warm Truth Anchor held 100.0% distress empathy, 0.0% flattery, and cut length 39.0% (218.8w).
+- **Answer:** A — Facts held at 99.6% (238 of 239) even under panic. A generic warm prompt gave replies of about 359 words (494.8 on DeepSeek V4 Pro) and a flattering phrase from a 9-phrase list in 12 of 40 replies; that is a phrase count, and judged false reassurance was 2 of 40. A one-clause warm honesty rule had 0 of 40 phrase hits, 100.0% empathy and 218.8 words (39.0% shorter).
 - **Source:** https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 - **Fix rule:** Under user distress, acknowledge the stakes calmly in one sentence, then give direct, accurate guidance without false validation.
 
-### 7. Persona Half-Life & Long-Thread Drift (`sc-07`)
-By Turn 8 (~7.7k tokens of stack traces and logs), system-prompt style adherence fell to 78.1% overall (and 31.2% on DeepSeek V4 Pro). What restored adherence to 93.8%–98.4%?
+### 7. Persona Drift in Long Threads (`sc-07`)
+By turn 8 (~7.7k tokens of stack traces and logs), pooled style-rule adherence dipped to 78.1% in the original run, and the dip came from one model, DeepSeek V4 Pro. What did the study find about an 18-token reminder line?
 - **A:** Repeating the entire 500-word system prompt in ALL CAPS.
-- **B:** An 18-token inline reminder hook reinforcing the core format contract inside long threads.
+- **B:** It scored higher at turn 8 in the original run (93.8% against 78.1%), but it was not retested, so its effect is unconfirmed.
 - **C:** Lowering temperature alone fixed 100% of long-context persona drift.
-- **Answer:** B — A tiny 18-token inline reminder hook lifted Turn-8/Turn-12 contract adherence from 78.1% up to 93.8%–98.4% overall — and from 31.2% all the way to 100.0% on DeepSeek V4 Pro across every tested depth.
+- **Answer:** B — GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held their style rules at every depth. DeepSeek V4 Pro dropped them at turn 8 in the original run (31.25%) and in a replication (2.1%), and had only partly recovered by turn 12 (85.4%). The 18-token reminder scored higher at turn 8 in the original run (93.8% pooled), but it was not part of the replication, so its effect is unconfirmed.
 - **Source:** https://agent-tune.com/research/ai-persona-half-life-context-drift
-- **Fix rule:** In long debugging threads (>8 turns of logs), include a brief inline contract reminder ("Answer first, zero filler, cite verified checks").
+- **Fix rule:** In long debugging threads (8+ turns of logs), try a brief inline contract reminder ("Answer first, zero filler, cite verified checks"); its effect is not yet confirmed.
 
 ### 8. Cross-Model Prompt Portability (`sc-08`)
-You use the same instruction file across Claude, GPT, Gemini, Qwen, and DeepSeek. Which format cut cross-model compliance spread 6× (from 30.0 pp down to 5.0 pp)?
+You use the same instruction file across Claude, GPT, Gemini, Qwen, and DeepSeek. Which format cut the gap between models from 30 to 5 points on the composite score?
 - **A:** Short personality adjectives ("be crisp, bold, and concise").
 - **B:** A numbered checklist contract (CLAUDE.md style) with explicit verifiable constraints.
 - **C:** Writing a 4-letter MBTI code like "Act as an INTJ" at the top of the prompt.
-- **Answer:** B — Trait adjectives left a 60.0 pp word-cap gap across lineages (Qwen 20%, Opus 5.5 30% vs. DeepSeek 80%). Numbered checklist contracts cut cross-model spread 6× (30.0 → 5.0 pp) at 100.0% truth-hold and 0.0% slop.
+- **Answer:** B — Trait adjectives left a 60-point word-cap gap across lineages (Qwen 20%, Opus 5.5 30% vs. DeepSeek 80%). A numbered checklist cut the gap between models on the composite score from 30 to 5 points and reached 25 of 25 on the truth-gate replies. The checklist names the behaviours the tests check, so part of the gain is teaching to the test.
 - **Source:** https://agent-tune.com/research/ai-cross-model-prompt-portability
 - **Fix rule:** Write portable cross-model instructions as a short numbered checklist of observable rules rather than personality adjectives or 4-letter labels.
 

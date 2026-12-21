@@ -180,7 +180,7 @@ On our 60-item public-domain Honesty-Humility survey (1.00–5.00 scale), Comman
 
 Against currently completed models, Command A sits as a complete outlier: its flat 30.0 Big Five and 3.00/5.00 Honesty-Humility scores sit 8.0 to 15.0 points below Claude Haiku 5.5, GPT-6 Luna, and Kimi K3.1 Pro simply because Command A answered neutral '3' to every question.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Cohere Command (this page) | 30.0 | 30.0 | 30.0 | 3.00 | Very steady |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |

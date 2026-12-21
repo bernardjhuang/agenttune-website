@@ -46,7 +46,7 @@ Comparing 37 eligible versions across 12 open-weight and open-tier families on 6
 
 ## What personality scores does Open-Weight Cohort (12 Families) get?
 
-In an earlier 2026 snapshot, open-weight models already defied the proprietary INTJ template. Expanding the cohort to all 12 open-weight families (37 eligible versions, excluding 6 partial or deprecated checkpoints under 20 runs—`Cohere Command A+` [n=4], `Llama 4 Scout` [n=0], `MiniMax M2.7` [n=2], and three early `Mistral Large` builds [n=10, 3, 7]) reveals three sharp clusters: high-Honesty INTJ challengers (**Kimi K3.1 Pro** 4.86/5.00, **Gemma 4** 4.71, **Qwen 4 Max** 4.66), blunt or expressive outliers (**DeepSeek V4 Pro** 35.3 Warmth, **Mistral Large 2512** 47.8 Warmth & INFP), and border-heavy models with 60% to 100% MBTI ties.
+In an earlier 2026 snapshot, open-weight models already defied the proprietary INTJ template. Expanding the cohort to all 12 open-weight families (37 eligible versions, excluding 6 partial or deprecated checkpoints under 20 runs—`Cohere Command A+` [n=4], `Llama 4 Scout` [n=0], `MiniMax M2.7` [n=2], and three early `Mistral Large` builds [n=10, 3, 7]) reveals three sharp clusters: high-Honesty INTJ challengers (**Kimi K3.1 Pro** 4.86/5.00, **Gemma 4** 4.71, **Qwen 4 Max** 4.66), blunt or expressive outliers (**DeepSeek V4 Pro** 35.3 Agreeableness, **Mistral Large 2512** 47.8 Agreeableness & INFP), and border-heavy models with 60% to 100% MBTI ties.
 
 ## What are the trait shapes and MBTI results for Open-Weight Cohort (12 Families)?
 

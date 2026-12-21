@@ -186,7 +186,7 @@ Qwen 4 Max averages 4.66 out of 5.00 on Honesty-Humility alongside 4.50 Conscien
 
 Qwen 4 Max scores almost identically to Claude Opus 5.5 and GPT-6.2 Sol on Agreeableness (45.0 vs 45.0 and 44.1) and Neuroticism (16.4 vs 16.1 and 16.0), and sits right beside Kimi K3.1 Pro on Openness and Agreeableness while scoring +5.2 higher on Openness and +6.9 higher on Conscientiousness than sibling Qwen 3 Coder Next.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Qwen Max (this page) | 45.0 | 44.9 | 16.4 | 4.66 | Moderate |
 | [Kimi](https://agent-tune.com/models/kimi) nearest | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
@@ -341,7 +341,7 @@ Despite its 45.0/50 Agreeableness and low 5.9/20 Dominance on surveys, Qwen 4 Ma
 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-- [Cross-Model Prompt Portability Benchmark](https://agent-tune.com/research/ai-cross-model-prompt-portability)
+- [Do Custom Instructions Work Across 5 AI Models?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
 - [OpenRouter Open-Source System Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 

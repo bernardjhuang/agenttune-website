@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/muse-wonder
 Model profile · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -29,7 +29,7 @@ People who require a one-sentence pass or fail verdict first and ban flattery op
 
 These are survey answers, not a human diagnosis. We gave Meta's Muse Wonder (2026-10) the same personality surveys people take—50 times across every inventory—in a fresh chat each time with no memory. Because Muse Wonder is a single release with no older versions, we benchmark its baseline shape against our other completed models.
 
-- **Does well:** Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
+- **Does well:** Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
 - **Falls short:** Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.
 - **Suits:** People who require a one-sentence pass or fail verdict first and ban flattery openers.
 
@@ -42,7 +42,7 @@ dataset_json_url: https://agent-tune.com/research/data/model-profiles/muse-wonde
 current_checkpoint: meta/muse-wonder
 runs: 50
 plain_verdict:
-  - "Does well: Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
+  - "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
   - "Falls short: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs."
   - "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
 top_rules:
@@ -181,9 +181,9 @@ Muse Wonder posts 4.91 out of 5.00 on Honesty-Humility and 4.90 on Conscientious
 
 ## How Muse Wonder compares
 
-Compared with Claude Sonnet 5.5 and Muse Spark Open, Muse Wonder posts the highest Openness (49.6/50), Agreeableness (49.5/50), and Honesty-Humility (4.91/5.00) in our completed cohort, with moderate run-to-run consistency.
+Compared with Claude Sonnet 5.5 and Muse Spark Open, Muse Wonder posts the highest Openness (49.6/50) and Agreeableness (49.5/50) of all 25 families, with Honesty-Humility at 4.91/5.00, with moderate run-to-run consistency.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Muse Wonder (this page) | 49.5 | 49.2 | 20.0 | 4.91 | Moderate |
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
@@ -316,7 +316,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 - [AgentTune Model Profiles Hub](https://agent-tune.com/models/)
 
-- [single helpfulness factor Why AI Test Scores Collapse Into One Trait](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
+- [Why AI Personality Scores Collapse Onto One General Factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
 - [Steady vs. Variable AI Answers](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
@@ -338,7 +338,7 @@ Huang, B. (2026). What Muse Wonder is like to work with. AgentTune Model Profile
   title       = {What Muse Wonder is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/muse-wonder}
 }
 ```

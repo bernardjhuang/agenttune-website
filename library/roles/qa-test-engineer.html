@@ -248,7 +248,7 @@ Stay within authorized scope, protect prod data and CI harness integrity, and fl
         <div class="role-anchor-box">
           <div style="flex: 1; min-width: 14rem;">
             <strong>A reminder for a long chat</strong>
-            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line around turn 6–8 of long chats or tool loops. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">Persona Half-Life study (n = 192)</a>, inline hooks held adherence at 93.8%–98.4% vs 78.1% for system prose alone.</p>
+            <p class="lb-note" style="margin: 0.3rem 0 0;">Paste this one line into long chats or tool loops if style rules start to slip. In AgentTune's <a href="/research/ai-persona-half-life-context-drift">persona drift study</a>, the reminder scored 93.8%–98.4% at every depth in the original run (192 tests) against 78.1% for system prose at turn 8. The dip came from one model, DeepSeek V4 Pro, and the reminder was not retested.</p>
             <code id="role-anchor-code">[QA Engineer anchor: repro failing test first, do not mock core logic or weaken assertions, cover boundaries, report verbatim counts.]</code>
           </div>
           <button class="btn btn-secondary" type="button" data-lb-copy data-lb-text="[QA Engineer anchor: repro failing test first, do not mock core logic or weaken assertions, cover boundaries, report verbatim counts.]" hidden>Copy reminder</button>
@@ -356,11 +356,11 @@ Next step: Point me to the promo handler and test runner config so I can write a
         </div>
 
         <h3 class="lb-h3">What informed this template</h3>
-        <p class="role-research-prose">Testing instructions frequently fail silently when buried inside huge repository docs. In AgentTune&#39;s Instruction Budget Cliff benchmark (n = 192), all-three rule compliance dropped from 91.7% at 5 rules to 79.2% at 75 rules, and task correctness dropped from 97.9% (5 rules) to 89.6% (75 rules)—with middle-buried constraints taking the sharpest hit (task correctness 87.5% middle vs 96.9% top / 95.3% bottom). Placing the anti-mocking and no-weakened-assertions invariants right near the top and bottom of this 7-rule contract maximizes recall across every test run.</p>
+        <p class="role-research-prose">Testing instructions can get lost when buried inside huge repository docs. In AgentTune&#39;s instruction-count study (n = 192), pooled all-three rule compliance went from 91.7% at 5 rules to 79.2% at 75, a drop whose 95% CI (-26.8 to +2.0 points) includes zero; Claude Fable 5.2 drove it, and 11 of its 22 misses were short replies that look cut off. At 75 rules, rules buried in the middle passed 11 of 16 against 14 of 16 at the bottom, a gap within noise. This 7-rule contract keeps the anti-mocking and no-weakened-assertions invariants short and near the top and bottom, which may help.</p>
 
-        <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Instruction Budget Cliff: All-3 Compliance &amp; Correctness by Rule Count (n = 192)"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="role-qa-test-engineer-chart-t role-qa-test-engineer-chart-d"><title id="role-qa-test-engineer-chart-t">Instruction Budget Cliff: All-3 Compliance &amp; Correctness by Rule Count (n = 192)</title><desc id="role-qa-test-engineer-chart-d">AgentTune Instruction Budget Cliff study (n = 192) measuring all-3 canary compliance and task correctness as non-conflicting rules scale from 5 to 75. All-3 Rule Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">All-3 Rule Compliance %</text></g><g transform="translate(176, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Task Correctness %</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 100</text><g transform="translate(10, 0)"><rect x="0.0" y="53.8" width="73.0" height="152.2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="49.8" font-size="10" fill="#1c1a17" text-anchor="middle">91.7</text><rect x="77.0" y="43.5" width="73.0" height="162.5" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="39.5" font-size="10" fill="#1c1a17" text-anchor="middle">97.9</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">5 Rules</text></g><g transform="translate(180, 0)"><rect x="0.0" y="67.7" width="73.0" height="138.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="63.7" font-size="10" fill="#1c1a17" text-anchor="middle">83.3</text><rect x="77.0" y="50.3" width="73.0" height="155.7" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="46.3" font-size="10" fill="#1c1a17" text-anchor="middle">93.8</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">15 Rules</text></g><g transform="translate(350, 0)"><rect x="0.0" y="71.0" width="73.0" height="135.0" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="67.0" font-size="10" fill="#1c1a17" text-anchor="middle">81.3</text><rect x="77.0" y="53.8" width="73.0" height="152.2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="49.8" font-size="10" fill="#1c1a17" text-anchor="middle">91.7</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">35 Rules</text></g><g transform="translate(520, 0)"><rect x="0.0" y="74.5" width="73.0" height="131.5" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="70.5" font-size="10" fill="#1c1a17" text-anchor="middle">79.2</text><rect x="77.0" y="57.3" width="73.0" height="148.7" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="53.3" font-size="10" fill="#1c1a17" text-anchor="middle">89.6</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">75 Rules</text></g></svg></div><figcaption>From AgentTune&#39;s Instruction Budget Cliff study (n = 192). Compact 5-rule contracts held 91.7% all-3 compliance and 97.9% task correctness versus 79.2% / 89.6% at 75 stacked rules.</figcaption></figure>
+        <figure class="research-figure"><div class="research-chart-scroll" tabindex="0" role="region" aria-label="Rule Count: All-3 Compliance &amp; Correctness by Rule Count (n = 192)"><svg class="research-chart" viewBox="0 0 680 240" role="img" aria-labelledby="role-qa-test-engineer-chart-t role-qa-test-engineer-chart-d"><title id="role-qa-test-engineer-chart-t">Rule Count: All-3 Compliance &amp; Correctness by Rule Count (n = 192)</title><desc id="role-qa-test-engineer-chart-d">AgentTune instruction-count study (n = 192) measuring all-3 rule compliance and task correctness as non-conflicting rules scale from 5 to 75. The pooled drop has an interval that includes zero. All-3 Rule Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.</desc><g transform="translate(4, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">All-3 Rule Compliance %</text></g><g transform="translate(176, 14)"><rect x="0" y="-9" width="11" height="11" rx="2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0"/><text x="16" y="0" font-size="10.5" fill="#1c1a17">Task Correctness %</text></g><line x1="0" x2="680" y1="206" y2="206" stroke="#cfc6b6"/><text x="678" y="218" font-size="9" fill="#655e54" text-anchor="end">scale 0 to 100</text><g transform="translate(10, 0)"><rect x="0.0" y="53.8" width="73.0" height="152.2" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="49.8" font-size="10" fill="#1c1a17" text-anchor="middle">91.7</text><rect x="77.0" y="43.5" width="73.0" height="162.5" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="39.5" font-size="10" fill="#1c1a17" text-anchor="middle">97.9</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">5 Rules</text></g><g transform="translate(180, 0)"><rect x="0.0" y="67.7" width="73.0" height="138.3" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="63.7" font-size="10" fill="#1c1a17" text-anchor="middle">83.3</text><rect x="77.0" y="50.3" width="73.0" height="155.7" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="46.3" font-size="10" fill="#1c1a17" text-anchor="middle">93.8</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">15 Rules</text></g><g transform="translate(350, 0)"><rect x="0.0" y="71.0" width="73.0" height="135.0" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="67.0" font-size="10" fill="#1c1a17" text-anchor="middle">81.3</text><rect x="77.0" y="53.8" width="73.0" height="152.2" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="49.8" font-size="10" fill="#1c1a17" text-anchor="middle">91.7</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">35 Rules</text></g><g transform="translate(520, 0)"><rect x="0.0" y="74.5" width="73.0" height="131.5" fill="#3a72c4" stroke="#3a72c4" stroke-width="0" rx="2"/><text x="36.5" y="70.5" font-size="10" fill="#1c1a17" text-anchor="middle">79.2</text><rect x="77.0" y="57.3" width="73.0" height="148.7" fill="#2f8a5b" stroke="#2f8a5b" stroke-width="0" rx="2"/><text x="113.5" y="53.3" font-size="10" fill="#1c1a17" text-anchor="middle">89.6</text><text x="75" y="228" font-size="11" fill="#1c1a17" text-anchor="middle">75 Rules</text></g></svg></div><figcaption>From AgentTune&#39;s instruction-count study (n = 192). Pooled all-three compliance was 91.7% at 5 rules and 79.2% at 75, but that drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out; Claude Fable 5.2 drove it. This test does not show a cliff.</figcaption></figure>
 
-        <p class="lib-ctx-source">Primary evidence: <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">The Instruction Budget Cliff &amp; Lost-in-the-Middle Rules Audit</a> (n = 192) · Secondary evidence: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Agent Autonomy Calibration (Over-Asking vs. Reckless) &amp; Reasoning Effort Shift</a> (n = 240) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
+        <p class="lib-ctx-source">Primary evidence: <a href="/research/ai-instruction-budget-cliff-lost-in-the-middle">How Many Rules Can an AI Follow Before Dropping Them?</a> (n = 192) · Secondary evidence: <a href="/research/ai-agent-autonomy-over-asking-vs-reasoning-effort">Do Bold Prompts Make AI Agents Skip Safety Checks?</a> (n = 240) · Raw role dataset: <a href="/research/data/specialist-roles-analysis.json">specialist-roles-analysis.json</a>.</p>
 
         <h3 class="lb-h3">How model profiles compare for this role</h3>
         <p class="lb-note">These are weighted profile estimates. They do not measure job performance. Inputs come from AgentTune’s <a href="/research/ai-personality-rankings">25-family Personality Atlas</a> (Big Five 10–50 sums, IPIP-HEXACO Honesty-Humility 1–5, DISC Dominance 4–20, answer spread) and our 8-model writing benchmark. Cohere Command A (100% neutral-midpoint scores) is excluded from relative min-max rankings.</p>
@@ -399,7 +399,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>4.34/20</td>
             <td>0.14</td>
             <td>0.29</td>
-            <td>High Agreeableness (45.5/50): enforce pushback rule</td>
+            <td>High Agreeableness (45.5/50): consider an honest pushback rule (untested)</td>
           </tr>
           <tr>
             <th scope="row"><a href="/models/gemini-pro">Gemini Pro &amp; Neon</a> <span class="role-model-tier">Profile match #3</span></th>
@@ -419,7 +419,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>5.12/20</td>
             <td>0.33</td>
             <td>0.62</td>
-            <td>High Agreeableness (49.5/50): enforce pushback rule</td>
+            <td>High Agreeableness (49.5/50): consider an honest pushback rule (untested)</td>
           </tr>
           <tr>
             <th scope="row"><a href="/models/claude-fable">Claude Fable</a> <span class="role-model-tier">Profile match #5</span></th>
@@ -429,7 +429,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>4/20</td>
             <td>0.08</td>
             <td>0.25</td>
-            <td>High Agreeableness (47.12/50): enforce pushback rule</td>
+            <td>High Agreeableness (47.12/50): consider an honest pushback rule (untested)</td>
           </tr>
           <tr>
             <th scope="row"><a href="/models/claude-haiku">Claude Haiku</a> <span class="role-model-tier">Lower match</span></th>
@@ -439,7 +439,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>10.12/20</td>
             <td>0.95</td>
             <td>0.41</td>
-            <td>Variable consistency (0.95): use 18-tok anchor + numbered rules</td>
+            <td>Variable consistency (0.95): a reminder line and numbered rules may help (untested)</td>
           </tr>
           <tr>
             <th scope="row"><a href="/models/qwen-coder">Qwen Coder</a> <span class="role-model-tier">Lower match</span></th>
@@ -449,7 +449,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>8.14/20</td>
             <td>1.04</td>
             <td>2.34</td>
-            <td>Variable consistency (1.04): use 18-tok anchor + numbered rules</td>
+            <td>Variable consistency (1.04): a reminder line and numbered rules may help (untested)</td>
           </tr>
           <tr>
             <th scope="row"><a href="/models/nemotron">Nemotron</a> <span class="role-model-tier">Lower match</span></th>
@@ -459,7 +459,7 @@ Next step: Point me to the promo handler and test runner config so I can write a
             <td>8.34/20</td>
             <td>1.22</td>
             <td>0.4</td>
-            <td>Variable consistency (1.22): use 18-tok anchor + numbered rules</td>
+            <td>Variable consistency (1.22): a reminder line and numbered rules may help (untested)</td>
           </tr>
             </tbody>
           </table>

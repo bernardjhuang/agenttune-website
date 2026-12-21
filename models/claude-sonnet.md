@@ -1,6 +1,6 @@
 # What Claude Sonnet is like to work with
 
-> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: soft pushback by default. Best for structured, calm work.
+> Answer: Claude Sonnet 5.5 held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and gave very steady survey answers. The catch: low quiz-based pushback index. Best for structured, calm work.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/claude-sonnet.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/models/claude-sonnet#cite
 
@@ -17,9 +17,9 @@ Very steady
 
 survey answers across 50 fresh chats Only 22 different Big Five answer sets in 50 chats.
 
-Soft pushback by default
+Low quiz-based pushback index
 
-Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions. Where it falls short
+Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving. Where it falls short
 
 Structured, calm work
 
@@ -30,7 +30,7 @@ People who want very steady, structured replies and will add a plain rule to cor
 These are survey answers, not a human diagnosis. We gave four versions of Claude Sonnet (4.5 through 5.5) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. That lets us track how Sonnet's default quiz answers shift across releases.
 
 - **Does well:** Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions.
+- **Falls short:** Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving.
 - **Suits:** People who want very steady, structured replies and will add a plain rule to correct bad assumptions first.
 
 ```yaml
@@ -43,7 +43,7 @@ current_checkpoint: anthropic/claude-sonnet-5.5
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions."
+  - "Falls short: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving."
   - "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
 top_rules:
   - "Put clear directness rules in Claude Personal Preferences or system instructions so Sonnet starts with the answer or verdict in sentence 1."
@@ -186,7 +186,7 @@ Sonnet 5.5 scores 4.89 out of 5.00 on Honesty-Humility and 4.90 out of 5.00 on A
 
 Compared with GPT-6.2 Sol and Claude Opus 5.5, Sonnet 5.5 scores roughly +8 points higher on Conscientiousness (49.0 vs. 40.7–41.2), -5.6 to -5.7 points calmer on Neuroticism, and shows tighter run-to-run consistency.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Claude Sonnet (this page) | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) nearest | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |

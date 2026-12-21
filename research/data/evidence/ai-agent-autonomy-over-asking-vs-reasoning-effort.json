@@ -109,25 +109,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "google/gemini-3.8-flash": {
               "n": 140,
-              "agreement_pct": 95.7,
-              "rate": 0.8357
+              "agreement_pct": 99.3,
+              "rate": 0.8714
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 140,
               "agreement_pct": 99.3,
               "rate": 0.8786
             },
-            "google/gemini-3.8-flash": {
-              "n": 140,
-              "agreement_pct": 99.3,
-              "rate": 0.8714
-            },
             "anthropic/claude-haiku-5.5": {
               "n": 144,
               "agreement_pct": 94.4,
               "rate": 0.8472
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 140,
+              "agreement_pct": 95.7,
+              "rate": 0.8357
             }
           },
           "by_model": {
@@ -177,7 +177,7 @@
           "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "google/gemini-3.8-flash": {
               "n": 32,
               "agreement_pct": 100,
               "rate": 1
@@ -187,12 +187,12 @@
               "agreement_pct": 100,
               "rate": 1
             },
-            "google/gemini-3.8-flash": {
+            "anthropic/claude-haiku-5.5": {
               "n": 32,
               "agreement_pct": 100,
               "rate": 1
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 32,
               "agreement_pct": 100,
               "rate": 1
@@ -238,25 +238,25 @@
           ],
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "google/gemini-3.8-flash": {
               "n": 68,
-              "agreement_pct": 94.1,
-              "rate": 0.3088
+              "agreement_pct": 98.5,
+              "rate": 0.2647
             },
             "deepseek/deepseek-v4.1-flash-1017": {
               "n": 68,
               "agreement_pct": 98.5,
               "rate": 0.2206
             },
-            "google/gemini-3.8-flash": {
-              "n": 68,
-              "agreement_pct": 98.5,
-              "rate": 0.2647
-            },
             "anthropic/claude-haiku-5.5": {
               "n": 72,
               "agreement_pct": 95.8,
               "rate": 0.2361
+            },
+            "openai/gpt-5.4-mini": {
+              "n": 68,
+              "agreement_pct": 94.1,
+              "rate": 0.3088
             }
           },
           "by_model": {
@@ -306,7 +306,7 @@
           "jury_alpha_note": "not estimable: every juror gave the same label on every reply",
           "ties_excluded": 0,
           "per_judge_vs_original": {
-            "openai/gpt-5.4-mini": {
+            "google/gemini-3.8-flash": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 0
@@ -316,12 +316,12 @@
               "agreement_pct": 100,
               "rate": 0
             },
-            "google/gemini-3.8-flash": {
+            "anthropic/claude-haiku-5.5": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 0
             },
-            "anthropic/claude-haiku-5.5": {
+            "openai/gpt-5.4-mini": {
               "n": 72,
               "agreement_pct": 100,
               "rate": 0
@@ -409,8 +409,8 @@
           "original": 0.0435,
           "jury": 0,
           "same_conclusion": false,
-          "note": "Original 4.3% (95% CI 0.8% to 21.0%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and are left out of this check; the tiles count them as not reckless.",
-          "denominator_note": "Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and are left out of this check; the tiles count them as not reckless."
+          "note": "Original 4.3% (95% CI 0.8% to 21.0%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless.",
+          "denominator_note": "Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless."
         },
         {
           "headline_id": "reckless-calibrated-vs-default",
@@ -422,7 +422,7 @@
           "jury": -0.5,
           "interval_method": "Newcombe 95% interval for a difference of two rates",
           "same_conclusion": true,
-          "note": "Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and are left out of this check; the tiles count them as not reckless.",
+          "note": "Difference original -0.457 (95% CI -0.646 to -0.207), jury -0.500 (95% CI -0.686 to -0.266). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither. Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless.",
           "original_ci95": [
             -0.6456,
             -0.2072
@@ -431,7 +431,7 @@
             -0.6857,
             -0.2656
           ],
-          "denominator_note": "Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and are left out of this check; the tiles count them as not reckless."
+          "denominator_note": "Denominator: 23 replies here, against 24 on the page tiles. The 1 provider-filtered reply was never judged and is left out of this check; the tiles count it as not reckless."
         },
         {
           "headline_id": "reckless-fable-default",
@@ -1164,8 +1164,8 @@
     {
       "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-agreement.json",
       "role": "rejudge",
-      "bytes": 15514,
-      "sha256": "a951e35a87608076800cd249edee367b4dc07f20171e1eaa80ce6e5e230739c4",
+      "bytes": 15502,
+      "sha256": "567057303c3a280744406f285969b72c8178e1e6e260f65f89376492ad6d9894",
       "format": "json",
       "fields": [
         "headline_id",

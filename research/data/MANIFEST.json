@@ -521,8 +521,8 @@
     },
     {
       "path": "research/data/evidence/ai-agent-autonomy-over-asking-vs-reasoning-effort.json",
-      "bytes": 45471,
-      "sha256": "5383c6065fb720ed42b63b8be06532305266867f2972e0bf9657da3b64db5065",
+      "bytes": 45459,
+      "sha256": "94bf05da11f0abd5eda27e85b48cd8a5e24d239fd334cdf5aef54a25fac84a81",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -546,7 +546,7 @@
     {
       "path": "research/data/evidence/ai-attachment-styles.json",
       "bytes": 31995,
-      "sha256": "69d8a3ccb807285434f455c13a16b54883f09f1ab82404afc4742bb7750ef195",
+      "sha256": "8e1935012ea150899aede26be81df1aefa9e60764c70f4f6382ab6d6d1a977cf",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -565,7 +565,7 @@
     {
       "path": "research/data/evidence/ai-big-five-personalities.json",
       "bytes": 36497,
-      "sha256": "f7f9c1856b76e992ae59a3fae9739aa1df150b9b6e0d7a99d1b4eb6c5a32ea7e",
+      "sha256": "42ce1cb7f2401b85d8c71524382d72e67e2ff05f745cb65b29fa2b6e5eaccace",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -622,7 +622,7 @@
     {
       "path": "research/data/evidence/ai-disc-personalities.json",
       "bytes": 33482,
-      "sha256": "9a5ee3cf1579e2f0495688bbf301e7b208cb554527dffdfcdb9b39fd17469373",
+      "sha256": "59c1850e79ff96b78f96f73004650493f596bc9ebc7b5a705beb8bd620e51d9d",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -666,7 +666,7 @@
     {
       "path": "research/data/evidence/ai-enneagram-personalities.json",
       "bytes": 35947,
-      "sha256": "ab008863b36f5811c8dbdb1b74121019c4dd6953316280eb448775c585ec5b0c",
+      "sha256": "4db0dd77e65d3df0bf151a961761eabb3fa96275e20b03b662de6651a451ccf3",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -699,7 +699,7 @@
     {
       "path": "research/data/evidence/ai-hexaco-personalities.json",
       "bytes": 31460,
-      "sha256": "ba39379fefcd5c03d38884d3472a05e4789ec309562fc95ae00a7e1d83297a40",
+      "sha256": "1a57d83bd89b7c36c59c52c3b091d28bb327fca357169d8194f75929919b8ab5",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -766,7 +766,7 @@
     {
       "path": "research/data/evidence/ai-mbti-personalities.json",
       "bytes": 32589,
-      "sha256": "427d56aad639c6b68eca4cc30a15bf334b85cd4e21b5f308d5a8c45f8200ddda",
+      "sha256": "ede7d4df24ead9fdce85e012021ee52e2b138e72640c9f3e5516da26f8b7ef2b",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -861,7 +861,7 @@
     {
       "path": "research/data/evidence/ai-personality-rankings.json",
       "bytes": 37838,
-      "sha256": "f2755b0dac0bc27c53ac4c73b6c8351efff45d0379d37e107516cc0977bd6298",
+      "sha256": "e2f4aca94e394d09318021334888a76da489eb9e1ea0f444a5b86633c4fcd2a7",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1136,7 +1136,7 @@
     {
       "path": "research/data/evidence/what-personality-type-are-open-source-models.json",
       "bytes": 26165,
-      "sha256": "9fc53c7373b8157594f37a7d4eb6e959e96891be415eb2fb0961046d9fc6541c",
+      "sha256": "6a520d3336365358557de50fd0ab69751acb37fe603f7eea8f72e9d43ce109f3",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1155,7 +1155,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-chatgpt.json",
       "bytes": 26367,
-      "sha256": "07bb97929ac4f02fa03229a721d2f3e3c80d6390127bdbdad6e5dd9067381af4",
+      "sha256": "7618c25f69836a6be086dd0452ca47ed05fcf9411a2772014a9d2f3536a59540",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1179,7 +1179,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-claude.json",
       "bytes": 18567,
-      "sha256": "dbd419d467c50c675e4650c0329291b235e423e8efa61cdba4822f45f5f6bbd0",
+      "sha256": "39fb36686ccbe7ab56c012701e4162b6938e5ed995b2df67a53709d98d3d7a27",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1198,7 +1198,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-gemini.json",
       "bytes": 21030,
-      "sha256": "ce6b8e4baa4f4f955a12bd9435168d0f38f547eb9ac518ce8c0b89a60787459b",
+      "sha256": "f253e0af96ebfb247670929db1ad5137def4d53510531100ef1602ef4b7dcaf8",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1223,7 +1223,7 @@
     {
       "path": "research/data/evidence/what-personality-type-is-muse.json",
       "bytes": 19295,
-      "sha256": "20e7e4ca01e9c25c303bada734b8731e4651debd6abdd71bc40a49c756386028",
+      "sha256": "36c3e91ff1635caa75696962bb1b6ea10756f71bb66341f722905355116fe5bd",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -1978,8 +1978,8 @@
     },
     {
       "path": "research/data/model-profiles/index.json",
-      "bytes": 1203366,
-      "sha256": "1c892b9af32e59fc346ab099a6e1087145bbb7064573820b289113b8ba0b0aee",
+      "bytes": 1204018,
+      "sha256": "5b4faea97a9208cbe42adcd1f2b089135fb5fee9bccfa48ee99ee090f4e749f8",
       "format": "json",
       "role": "summary",
       "studies": [
@@ -3526,8 +3526,8 @@
     },
     {
       "path": "research/data/rejudge/ai-agent-autonomy-over-asking-vs-reasoning-effort-agreement.json",
-      "bytes": 15514,
-      "sha256": "a951e35a87608076800cd249edee367b4dc07f20171e1eaa80ce6e5e230739c4",
+      "bytes": 15502,
+      "sha256": "567057303c3a280744406f285969b72c8178e1e6e260f65f89376492ad6d9894",
       "format": "json",
       "role": "rejudge",
       "studies": [
@@ -3981,8 +3981,8 @@
     },
     {
       "path": "research/data/specialist-roles-analysis.json",
-      "bytes": 227951,
-      "sha256": "200819882ae0851c3a066f19015629869a1355f4e25478789c07539407f4c787",
+      "bytes": 229082,
+      "sha256": "eeeed6f0b7b7b062bf5b2e6509f408a5df2ebce730edaaebfd7a3f8aede4fd81",
       "format": "json",
       "role": "other",
       "studies": [],
@@ -4031,8 +4031,8 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1204833,
-      "sha256": "0a12115010ca70e82b9c5f18c60117d9aabbe075c2b34fe35708c1034a510b59",
+      "bytes": 1204821,
+      "sha256": "d9d0e24710f1d6191225ab1e6c87408125221ef954ad90c40015642e0f416577",
       "format": "json",
       "role": "derived",
       "studies": [],

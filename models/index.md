@@ -25,7 +25,7 @@ Anthropic · Proprietary
 Very steady survey answers. Best for predictable work. Watch-out: over-asks by default.
 
 - Very steady answers
-- Warm
+- Agreeable
 - Calm
 
 Claude Fable 5.2
@@ -55,7 +55,7 @@ Anthropic · Proprietary
 Moderately steady survey answers. Best for answer-first readers. Watch-out: ignores style words.
 
 - Moderately steady answers
-- Warm
+- Agreeable
 - Flexible
 
 Claude Opus 5.5
@@ -67,7 +67,7 @@ Anthropic · Proprietary
 
 ### Claude Sonnet
 
-Very steady survey answers. Best for structured, calm work. Watch-out: soft pushback by default.
+Very steady survey answers. Best for structured, calm work. Watch-out: low quiz-based pushback index.
 
 - Very steady answers
 - Calm
@@ -250,7 +250,7 @@ xAI · Proprietary
 Moderately steady survey answers. Best for critique on request. Watch-out: less blunt than its reputation.
 
 - Moderately steady answers
-- Warm
+- Agreeable
 - Sincere
 
 Grok 4.7
@@ -341,7 +341,7 @@ Moderately steady survey answers. Best for verdict-first reviews. Watch-out: nea
 
 - Moderately steady answers
 - Curious
-- Warm
+- Agreeable
 
 Muse Wonder
 

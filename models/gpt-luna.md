@@ -181,7 +181,7 @@ GPT-6 Luna scores 4.59 out of 5.00 on Honesty-Humility (down -0.35 from 5.6-luna
 
 Budget GPT-6 Luna scores +8.4 higher on Neuroticism (20.3 vs 11.8), -0.33 lower on Honesty-Humility, and shows looser run-to-run consistency than mid-tier GPT-6.1 Terra—mirroring how Anthropic's fast Haiku tier diverges from Sonnet and Opus.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | GPT Luna (this page) | 45.0 | 39.2 | 20.3 | 4.59 | Moderate |
 | [GPT Terra](https://agent-tune.com/models/gpt-terra) nearest | 46.9 | 41.2 | 11.8 | 4.92 | Moderate |

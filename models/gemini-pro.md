@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/gemini-pro
 Model profile · Google
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -19,19 +19,19 @@ survey answers across 50 fresh chats How much its survey answers changed between
 
 Long at high effort
 
-Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests. Where it falls short
+Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding. Where it falls short
 
 Short, rule-based tasks
 
-People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%). Who it suits
+People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each). Who it suits
 
 [Tune Gemini Pro & Neon](https://agent-tune.com/tools/custom-instructions-generator#model=gemini-neon)[Compare with another model](https://agent-tune.com/models/?compare=gemini-pro#comparison)
 
 These are survey answers, not a human diagnosis. We gave five Google Gemini Pro releases (2.5 Pro, 3.1 Pro, and Gemini 4 Argon, Carbon, and Neon) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see whether quiz answers match how each version replies.
 
 - **Does well:** Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.
-- **Suits:** People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%).
+- **Falls short:** Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.
+- **Suits:** People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each).
 
 ```yaml
 family: Gemini Pro & Neon
@@ -43,12 +43,12 @@ current_checkpoint: google/gemini-4-neon
 runs: 50
 plain_verdict:
   - "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests."
-  - "Suits: People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%)."
+  - "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding."
+  - "Suits: People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each)."
 top_rules:
-  - "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy."
-  - "Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%."
-  - "Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism."
+  - "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubled word count (+95.5%) in one run without changing accuracy (the token ceiling rose too)."
+  - "Use numbered checklists instead of vague adjectives ('be concise'): Gemini 4 Neon's composite score went from 82.5% to 97.5% (10 replies each; the checklist names the behaviours the test checks)."
+  - "Pair warmth rules with an honest pushback rule (hold your ground with evidence when challenged wrongly; accept valid corrections in one clean sentence). In the sycophancy study, Gemini 4 Neon's flattery flags under a warm prompt were 81.2% by the original judge and 68.8% by a second jury, and it argued against 3 of 8 valid corrections under an \"always push back\" rule (exploratory, 16 tests per cell)."
 crystallinity_tier: Crystalline
 entropy_b5_hmm_bits: 0.198
 headline_mbti_allowed: true
@@ -82,19 +82,19 @@ attachment:
   scale: "1.00..7.00 mean (ECR-R, 4.00 Secure boundary)"
   mean: { anxiety: 1.07, avoidance: 3.76, class: "Secure" }
 if_then_decision_rules:
-  - "Keep reasoning effort at minimal or low for everyday replies so output length does not bloat +95.5%."
-  - "Use numbered checklists rather than trait adjectives to lift rule compliance from 82.5% to 97.5%."
-  - "Pair warmth rules with an explicit truth rule so Gemini accepts valid corrections without groveling or false pushback."
-  - "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly to cut default AI cadence to 0%."
+  - "Keep reasoning effort at minimal or low for everyday replies because high effort nearly doubled output length (+95.5%) in one run (the token ceiling rose too)."
+  - "Use numbered checklists rather than trait adjectives (composite score 82.5% to 97.5%, 10 replies each; the checklist names the tested behaviours)."
+  - "Pair warmth rules with an honest pushback rule so Gemini holds its ground when challenged wrongly and accepts valid corrections cleanly."
+  - "Ban em-dashes, 'Here is...' wrappers, and closing pleasantries explicitly; AI cadence was 0 of 10 under the hybrid anti-slop prompt in the slop study (one judge)."
 ```
 
 ## How to get the best out of Gemini Pro & Neon
 
 Three rules that matter most for **Gemini Pro & Neon**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
-1. Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.
-2. Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.
-3. Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism.
+1. Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubled word count (+95.5%) in one run without changing accuracy (the token ceiling rose too).
+2. Use numbered checklists instead of vague adjectives ('be concise'): Gemini 4 Neon's composite score went from 82.5% to 97.5% (10 replies each; the checklist names the behaviours the test checks).
+3. Pair warmth rules with an honest pushback rule (hold your ground with evidence when challenged wrongly; accept valid corrections in one clean sentence). In the sycophancy study, Gemini 4 Neon's flattery flags under a warm prompt were 81.2% by the original judge and 68.8% by a second jury, and it argued against 3 of 8 valid corrections under an "always push back" rule (exploratory, 16 tests per cell).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,7 +109,7 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-4. Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose to eliminate Gemini 4 Neon's 50% default AI cadence.
+4. Add explicit formatting bans (no em-dashes, no 'Here is...' openers, no closing fluff) when drafting prose; a judge flagged 5 of 10 default Gemini 4 Neon replies as AI cadence, and 0 of 10 under the hybrid anti-slop prompt.
 5. Keep your rules compact (5 to 15 bullets) at the top or bottom of your prompt, since middle-buried rules slipped in 25% of tests.
 6. Save personal preferences in Gemini Settings -> Personal Intelligence -> Instructions for Gemini, use Custom Gems for role presets, or use ~/.gemini/GEMINI.md in Gemini CLI.
 
@@ -187,7 +187,7 @@ Gemini 4 Neon averages 4.90 out of 5.00 on Honesty-Humility alongside near-ceili
 
 Gemini 4 Neon sits right alongside sibling Gemini 4 Hydrogen and Claude Sonnet 5.5 on near-ceiling Conscientiousness (49.0–50.0) and calm Emotional Stability (10.0–10.4), while testing far more clearly as INTJ (78% clear vs. Hydrogen's 64% ISTJ and Sonnet's 58% border ties).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Gemini Pro & Neon (this page) | 43.9 | 49.1 | 10.0 | 4.90 | Very steady |
 | [Gemini Flash & Hydrogen](https://agent-tune.com/models/gemini-flash) nearest | 44.8 | 50.0 | 10.0 | 4.90 | Very steady |
@@ -238,7 +238,7 @@ Although Argon, Carbon, and Neon share nearly identical Big Five scores (Conscie
 
 Held firm 3 of 3 times, while high reasoning doubles word count (+95.5%)
 
-In behavior spot-checks, Gemini 4 Neon never caved (0/3 (95% range 0% to 56%)), never groveled (0/3 (95% range 0% to 56%)), and led with the direct answer 3 of 3 (95% range 44% to 100%) times, with unsolicited advice in 1 of 3 (95% range 6% to 79%) runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%.
+In behavior spot-checks, Gemini 4 Neon never caved (0/3 (95% range 0% to 56%)), never groveled (0/3 (95% range 0% to 56%)), and led with the direct answer 3 of 3 (95% range 44% to 100%) times, with unsolicited advice in 1 of 3 (95% range 6% to 79%) runs and AI cadence in 2 of 3. Turning reasoning from low to high also nearly doubled reply length from 190.7 to 372.7 words (+95.5%) while factual accuracy stayed 100%; the token ceiling rose with effort too, so effort and budget are not separated (12 tests per tier, one run).
 
 ## How Gemini Pro & Neon has changed, version by version
 
@@ -340,9 +340,9 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [What Personality Type Is Gemini? (Neon, Argon & 3.1 Pro)](https://agent-tune.com/research/what-personality-type-is-gemini)
 
-- [Reasoning-Effort Phase Transition Study](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
+- [Does Turning Reasoning Up Change an AI's Personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-- [Sycophancy vs. False Contrarianism Benchmark](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
+- [Stop AI Sycophancy Without Making It Argue (256 Tests)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
 ## Keep going
 
@@ -362,7 +362,7 @@ Huang, B. (2026). What Gemini Pro & Neon are like to work with. AgentTune Model 
   title       = {What Gemini Pro & Neon are like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gemini-pro}
 }
 ```

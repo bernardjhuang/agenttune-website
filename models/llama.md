@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/llama
 Model profile · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -184,7 +184,7 @@ Llama 4 Maverick averages 4.07 out of 5.00 on Honesty-Humility (up from 3.16 on 
 
 Llama 4 Maverick scores higher on Neuroticism (+3.8 to +9.4) and Extraversion (+3.7 to +15.8) than Muse Spark Open, Qwen3 Coder Next, Claude Haiku 5.5, and DeepSeek V4 Pro 0813, while matching Qwen3 Coder Next closely on Honesty-Humility (4.07 vs 4.07).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Llama (this page) | 40.9 | 38.4 | 29.4 | 4.07 | Moderate |
 | [Qwen Coder](https://agent-tune.com/models/qwen-coder) nearest | 39.9 | 38.0 | 23.8 | 4.07 | Variable |
@@ -334,7 +334,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 
 - [What Personality Type Are Open-Source AI Models?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-- [AI Slop Fingerprint Benchmark (8 Models)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
+- [Which AI Models Write the Most Filler? (240 Replies)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
 - [OpenRouter Open-Source System Prompt Templates](https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates)
 
@@ -356,7 +356,7 @@ Huang, B. (2026). What Llama is like to work with. AgentTune Model Profiles. htt
   title       = {What Llama is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/llama}
 }
 ```

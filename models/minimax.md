@@ -184,7 +184,7 @@ On the 60-item Honesty-Humility survey (1.00–5.00 scale), M3.1 Flash lifted Ho
 
 Against completed open-weight peers, MiniMax M3.1 Flash sits right beside DeepSeek V4.1 Flash and Qwen 3 Coder Next—matching DeepSeek V4.1 Flash within 0.1 points on Openness (39.9 vs. 40.0) and 1.2 points on Agreeableness (39.3 vs. 40.5), while running much steadier across fresh chats.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | MiniMax (this page) | 39.3 | 39.5 | 21.7 | 4.36 | Moderate |
 | [DeepSeek Flash](https://agent-tune.com/models/deepseek-flash) nearest | 40.5 | 38.4 | 24.9 | 4.07 | Variable |

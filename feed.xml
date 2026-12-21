@@ -11,6 +11,86 @@
     <uri>https://agent-tune.com/about</uri>
   </author>
   <entry>
+    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
+    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/ai-personality-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
+  </entry>
+  <entry>
+    <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions</id>
+    <published>2026-11-20T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.</summary>
+  </entry>
+  <entry>
+    <title>Enneagram AI Prompts for All 9 Types, Wings &amp; Ties</title>
+    <link href="https://agent-tune.com/guides/enneagram-ai-prompts" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/enneagram-ai-prompts.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/enneagram-ai-prompts</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Copy-paste AI custom instructions for all 9 Enneagram types (300–500 chars each)—plus how wings and ties work in our free Enneagram test.</summary>
+  </entry>
+  <entry>
+    <title>TARS, JARVIS, Sherlock &amp; Feynman AI Prompts</title>
+    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>16 copy-paste character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our 85/15 rule-plus-voice recipe (one test run).</summary>
+  </entry>
+  <entry>
+    <title>How to Give Your AI a Personality: 6 Copy-Paste Prompts</title>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</id>
+    <published>2026-07-23T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.</summary>
+  </entry>
+  <entry>
+    <title>20 OpenRouter &amp; Open-Weight Prompt Templates</title>
+    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates</id>
+    <published>2026-11-23T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.</summary>
+  </entry>
+  <entry>
+    <title>Socratic &amp; Feynman AI Tutor Prompts: 14 Coaching Templates</title>
+    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts</id>
+    <published>2026-11-24T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.</summary>
+  </entry>
+  <entry>
+    <title>How to Stop AI Sycophancy &amp; Make AI Push Back (2026 Prompts)</title>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" rel="alternate" type="text/html"/>
+    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" rel="alternate" type="text/markdown"/>
+    <id>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</id>
+    <published>2026-11-05T12:00:00Z</published>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <category term="guide"/>
+    <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
+  </entry>
+  <entry>
     <title>Do Bold Prompts Make AI Agents Skip Safety Checks?</title>
     <link href="https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort.md" rel="alternate" type="text/markdown"/>
@@ -188,7 +268,7 @@
     <published>2026-09-25T12:00:00Z</published>
     <updated>2026-12-21T12:00:00Z</updated>
     <category term="research"/>
-    <summary>Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, warmth spread, and ties.</summary>
+    <summary>Compare 87 primary versions across 25 AI families; 93 tested across 6 surveys in fresh chats—plus behavior checks, Agreeableness spread, and ties.</summary>
   </entry>
   <entry>
     <title>Which Way of Writing AI Instructions Works Best?</title>
@@ -471,16 +551,6 @@
     <summary>Count characters for ChatGPT Free, Go and paid plans or measure UTF-8 bytes for Codex AGENTS.md. Check your draft locally and try a shorter template.</summary>
   </entry>
   <entry>
-    <title>AI Personality &amp; System Prompt Templates (All Major Apps)</title>
-    <link href="https://agent-tune.com/guides/ai-personality-templates" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/ai-personality-templates.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/ai-personality-templates</id>
-    <published>2026-11-23T12:00:00Z</published>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Browse copy-paste AI personality and system prompt templates with .md downloads for Meta Muse Soul.md, Claude, ChatGPT, Grok, Gemini, Codex, and OpenRouter.</summary>
-  </entry>
-  <entry>
     <title>ChatGPT Custom Instructions: All 16 MBTI Types (Copy-Paste)</title>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/chatgpt-custom-instructions-by-personality-type.md" rel="alternate" type="text/markdown"/>
@@ -531,16 +601,6 @@
     <summary>How OpenAI Codex merges ~/.codex/AGENTS.md, repo AGENTS.md, and AGENTS.override.md under the 32 KiB cap—plus 6 copy-paste templates by stack.</summary>
   </entry>
   <entry>
-    <title>DeepSeek System Prompts &amp; Custom Instructions (XML Guide)</title>
-    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions</id>
-    <published>2026-11-20T12:00:00Z</published>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Write reliable DeepSeek V3/V4 and R1 system prompts using XML tags—with 4 copy-paste templates and DeepSeek V4 Pro test results.</summary>
-  </entry>
-  <entry>
     <title>How to Change Gemini Live Voices on Android and iPhone</title>
     <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/gemini-live-voices-personal-intelligence.md" rel="alternate" type="text/markdown"/>
@@ -569,16 +629,6 @@
     <updated>2026-12-13T12:00:00Z</updated>
     <category term="guide"/>
     <summary>16 copy-paste Grok Bot character templates (JOB / BOUNDARIES / HOW TO TALK TO ME), Edit Profile → Description path, .md downloads &amp; Grok 4.7 data.</summary>
-  </entry>
-  <entry>
-    <title>How to Give Your AI a Personality: 6 Copy-Paste Prompts</title>
-    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/how-to-give-your-ai-a-personality.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/how-to-give-your-ai-a-personality</id>
-    <published>2026-07-23T12:00:00Z</published>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Give ChatGPT, Claude, Meta Muse, Gemini, Perplexity, or Grok a custom personality in 5 minutes: 6 copy-paste prompt blocks + exact settings paths.</summary>
   </entry>
   <entry>
     <title>How to Make Claude More Direct: 3 Editable Prompts</title>
@@ -641,16 +691,6 @@
     <summary>Compare Muse Soul.md, ChatGPT Custom Instructions and Claude Personal preferences. Try the same planning task in each app and check which rules carry over.</summary>
   </entry>
   <entry>
-    <title>How to Stop AI Sycophancy &amp; Make AI Push Back (2026 Prompts)</title>
-    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back</id>
-    <published>2026-11-05T12:00:00Z</published>
-    <updated>2026-12-13T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Stop ChatGPT, Claude, Gemini &amp; Meta Muse from agreeing with flawed ideas: copy-paste anti-sycophancy prompts, 3 bias-free patterns, and benchmark data.</summary>
-  </entry>
-  <entry>
     <title>What Is Meta Muse? First Steps, Pricing and the Three Files</title>
     <link href="https://agent-tune.com/guides/what-is-meta-muse" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/what-is-meta-muse.md" rel="alternate" type="text/markdown"/>
@@ -689,16 +729,6 @@
     <updated>2026-12-12T12:00:00Z</updated>
     <category term="guide"/>
     <summary>Change Claude’s voice on iPhone, Android, web or desktop. Find the voice selector, adjust mobile speaking speed and fix long spoken replies.</summary>
-  </entry>
-  <entry>
-    <title>Enneagram AI Prompts for All 9 Types, Wings &amp; Ties</title>
-    <link href="https://agent-tune.com/guides/enneagram-ai-prompts" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/enneagram-ai-prompts.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/enneagram-ai-prompts</id>
-    <published>2026-07-23T12:00:00Z</published>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>Copy-paste AI custom instructions for all 9 Enneagram types (300–500 chars each)—plus how wings and ties work in our free Enneagram test.</summary>
   </entry>
   <entry>
     <title>20 Gemini Gems, Saved Info &amp; GEMINI.md Prompt Templates</title>
@@ -761,16 +791,6 @@
     <summary>Anthropic retired Claude&apos;s per-chat Styles dropdown in favor of Personal Preferences, Skills, and Claude Code output styles. Copy-paste migration steps.</summary>
   </entry>
   <entry>
-    <title>TARS, JARVIS, Sherlock &amp; Feynman AI Prompts</title>
-    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman</id>
-    <published>2026-11-24T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>16 copy-paste character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our 85/15 rule-plus-voice recipe with zero accuracy loss.</summary>
-  </entry>
-  <entry>
     <title>How to Change Google AI Overview Personality (3 Workarounds)</title>
     <link href="https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/google-ai-overview-gemini-tone-settings.md" rel="alternate" type="text/markdown"/>
@@ -811,16 +831,6 @@
     <summary>Set up Notion AI custom instructions, Meeting Notes rules &amp; workspace personas. Copy our 4-part setup template and 5 role prompts.</summary>
   </entry>
   <entry>
-    <title>20 OpenRouter &amp; Open-Weight Prompt Templates</title>
-    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/openrouter-open-source-system-prompt-templates</id>
-    <published>2026-11-23T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>20 OpenRouter and Ollama system prompt templates tuned from 100-run tests across DeepSeek V4, Qwen 4, Llama 4, Mistral Large, and Gemma 4.</summary>
-  </entry>
-  <entry>
     <title>Perplexity Spaces Custom Instructions: 5 Templates &amp; Setup</title>
     <link href="https://agent-tune.com/guides/perplexity-spaces-custom-instructions" rel="alternate" type="text/html"/>
     <link href="https://agent-tune.com/guides/perplexity-spaces-custom-instructions.md" rel="alternate" type="text/markdown"/>
@@ -829,16 +839,6 @@
     <updated>2026-12-03T12:00:00Z</updated>
     <category term="guide"/>
     <summary>How to set up Perplexity AI Profile vs. Space Custom Instructions (4,000-char limit)—plus 5 copy-paste templates for primary sources, docs, and citations.</summary>
-  </entry>
-  <entry>
-    <title>Socratic &amp; Feynman AI Tutor Prompts: 14 Coaching Templates</title>
-    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts" rel="alternate" type="text/html"/>
-    <link href="https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts.md" rel="alternate" type="text/markdown"/>
-    <id>https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts</id>
-    <published>2026-11-24T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
-    <category term="guide"/>
-    <summary>14 copy-paste Socratic, Feynman, differential-diagnosis, and rubber-duck AI tutor prompts for ChatGPT, Claude Projects, Gemini Gems, and Meta Muse.</summary>
   </entry>
   <entry>
     <title>OpenClaw SOUL.md, IDENTITY.md &amp; USER.md Templates + Builder</title>

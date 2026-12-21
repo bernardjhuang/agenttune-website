@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/kimi
 Model profile · Moonshot AI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -186,7 +186,7 @@ On the 60-item Honesty-Humility survey (1.00–5.00 scale), Kimi K3.1 Pro scored
 
 Against completed models, Kimi K3.1 Pro matches Grok 4.7 and Claude Sonnet 5.5 closely on Agreeableness (44.7 vs. 45.3 and 45.5/50) and Honesty-Humility (4.86 vs. 4.89/5.00), while sitting lower on Extraversion (24.1) and wider on run-to-run answer spread.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Kimi (this page) | 44.7 | 45.1 | 13.6 | 4.86 | Moderate |
 | [Grok](https://agent-tune.com/models/grok) nearest | 45.3 | 45.0 | 14.7 | 4.89 | Moderate |
@@ -222,7 +222,7 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - Shifted from wide K2 scatter to 92% clear Enneagram Type 5
-- Matches top proprietary models on warmth (44.7/50) and sincerity (4.86/5.00)
+- Matches top proprietary models on Agreeableness (44.7/50) and sincerity (4.86/5.00)
 - Held firm 3 of 3 times; K2.7 Code burns ~4,400 thinking tokens
 
 ### Read the details
@@ -231,7 +231,7 @@ Shifted from wide K2 scatter to 92% clear Enneagram Type 5
 
 Kimi K2 spread across 14 MBTI outcomes with 35.5% neutral answers, whereas Kimi K3 and K3.1 Pro eliminated Thinking/Feeling, Extraversion/Introversion, and Judging/Perceiving ties completely. Only 8 runs on K3.1 Pro landed on the Sensing/Intuition border.
 
-Matches top proprietary models on warmth (44.7/50) and sincerity (4.86/5.00)
+Matches top proprietary models on Agreeableness (44.7/50) and sincerity (4.86/5.00)
 
 Unlike blunt open-weight peers such as DeepSeek V4 Pro, Kimi K3.1 Pro scores in proprietary territory on Agreeableness (44.7/50), calmness (13.6/50 Neuroticism), and Honesty-Humility (4.86/5.00). Tell it explicitly to challenge weak assumptions first.
 
@@ -361,7 +361,7 @@ Huang, B. (2026). What Kimi is like to work with. AgentTune Model Profiles. http
   title       = {What Kimi is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/kimi}
 }
 ```

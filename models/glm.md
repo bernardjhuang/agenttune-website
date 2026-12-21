@@ -186,7 +186,7 @@ On our public-domain 60-item proxy (1.00–5.00 scale), GLM-5.3 scored 4.45 out 
 
 Against completed peers, GLM-5.3 tracks Qwen 4 Max and Kimi K3.1 Pro closely on Agreeableness (44.2 vs. 45.0 and 44.7 out of 50), while scoring 3.3 to 5.7 points higher on Neuroticism and lower on Honesty-Humility (4.45 vs. 4.66 and 4.86 out of 5.00).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | GLM (this page) | 44.2 | 43.0 | 19.3 | 4.45 | Moderate |
 | [Qwen Max](https://agent-tune.com/models/qwen-max) nearest | 45.0 | 44.9 | 16.4 | 4.66 | Moderate |

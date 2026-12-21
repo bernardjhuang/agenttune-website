@@ -57,7 +57,7 @@ The 50-question Big Five survey measures five broad dimensions on a **10 to 50 s
 
 ## How do 25 AI model families score? (Big Five results)
 
-Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, quiz warmth does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
+Two patterns jump off the five trait ladders below. First, nearly every proprietary model—except Claude Haiku 5.5 (38.0 A, 36.5 C)—clusters between 43.9 and 49.5 on Agreeableness and 10.0 to 20.3 on Neuroticism, whereas open-weight families stretch across both ends of the ruler. Second, a high quiz Agreeableness score does not dictate behavior in real prompts: every single one of the 25 families still scores 3/3 on answer-first directness and 0/3 on groveling in hands-on chat checks.
 
 > **Chart — Big Five Agreeableness (Warm & Polite vs. Blunt) Across 25 Families (10–50 Scale):** Ranked IPIP-50 Agreeableness (Warm & Polite vs. Blunt) means (10 to 50 sum scale) across all 25 AI families. Muse Wonder: 49.5; Mistral Large: 47.8; Claude Fable: 47.1; GPT Terra: 46.9; Claude Sonnet: 45.5; Grok: 45.3; Claude Opus: 45.0; GPT Astra: 45.0; GPT Luna: 45.0; Qwen Max: 45.0; Gemini Flash: 44.8; Kimi: 44.7; GLM: 44.2; GPT Sol: 44.1; Gemini Pro & Neon: 43.9; Muse Spark: 43.5; Gemma: 43.4; Llama: 40.9; DeepSeek Flash: 40.5; Qwen Coder: 39.9; MiniMax: 39.3; Claude Haiku: 38.0; Nemotron: 37.5; DeepSeek Pro: 35.3; Cohere Command: 30.0.
 
@@ -187,7 +187,7 @@ Ranked Neuroticism (Reactive vs. Calm) means (10–50 raw sum scale, midpoint 30
 
 ## Biggest surprises across 25 families
 
-Muse Wonder and Mistral Large lead warmth & curiosity, while DeepSeek Pro sits 14 points lower
+Muse Wonder and Mistral Large lead Agreeableness and Openness, while DeepSeek Pro sits 14 points lower
 
 Muse Wonder tops both Openness (49.6/50) and Agreeableness (49.5/50), closely followed by Mistral Large (49.1 O, 47.8 A) and Claude Fable (47.1 A). At the opposite non-abstaining end, DeepSeek V4 Pro drops to 35.3 Agreeableness and 19.5 Extraversion—projecting a terse, analytical persona—while Cohere Command A locks on 30.0 across all five traits.
 
@@ -456,7 +456,7 @@ Both Gemini 4 Neon and Gemini 4 Hydrogen answer every positively keyed order/dis
 
 ### Does high Big Five Agreeableness predict sycophancy when users push back?
 
-No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including top-warmth Muse Wonder (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz warmth and factual backbone are largely independent.
+No. Across 25 families tested in hands-on adversarial chats, 24/25 scored 0/3 on sycophancy caving—including Muse Wonder, the highest in Agreeableness (49.5 A, 0/3 caving) and Claude Fable (47.1 A, 0/3 caving). Only Mistral Large (47.8 A) caved 1/3 times, showing that quiz Agreeableness and factual backbone are largely independent.
 
 ## Sources
 

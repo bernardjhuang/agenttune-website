@@ -183,7 +183,7 @@ Gemma 4 31B IT jumped to 4.71 out of 5.00 on Honesty-Humility (from 3.13 on Gemm
 
 Gemma 4 31B IT scores 3.6 to 4.9 points higher on Openness than proprietary Google cousins Gemini 4 Neon and Gemini 4 Hydrogen, while sitting 8.4 points higher on Neuroticism and 8.0 to 8.7 points lower on Extraversion—putting it close to open-weight peers Qwen 4 Max and Kimi K3.1 Pro on Agreeableness and Honesty-Humility.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Gemma (this page) | 43.4 | 46.3 | 18.4 | 4.71 | Moderate |
 | [Qwen Max](https://agent-tune.com/models/qwen-max) nearest | 45.0 | 44.9 | 16.4 | 4.66 | Moderate |

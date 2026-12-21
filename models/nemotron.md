@@ -185,7 +185,7 @@ On the 60-item Honesty-Humility survey (1.00–5.00 scale), Nemotron 3.5 Super V
 
 Against completed peers, Nemotron 3.5 Super VL sits right next to Claude Haiku 5.5 and Qwen 3 Coder Next—matching Haiku 5.5 within 0.1 points on Openness (37.1 vs. 37.2), 0.5 points on Agreeableness (37.5 vs. 38.0), and 0.08 points on Honesty-Humility (3.97 vs. 3.89).
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Nemotron (this page) | 37.5 | 39.3 | 19.2 | 3.97 | Variable |
 | [Claude Haiku](https://agent-tune.com/models/claude-haiku) nearest | 38.0 | 36.5 | 25.5 | 3.89 | Variable |

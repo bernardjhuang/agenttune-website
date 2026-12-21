@@ -19,7 +19,7 @@ survey answers across 50 fresh chats How much its survey answers changed between
 
 Rules fade in long chats
 
-In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%. Where it falls short
+One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested. Where it falls short
 
 Reserved, blunt style
 
@@ -30,7 +30,7 @@ People who want a more reserved, less flattering style, wrap rules in XML tags a
 These are survey answers, not a human diagnosis. We gave five DeepSeek Pro and R1 releases (V3 0324, R1 0528, V3.2, V4 Pro, and V4 Pro 0813) the same personality surveys people take—30 to 50 times per version—in a fresh chat each time with no memory. We also ran hands-on behavior spot-checks to see how quiz answers match live replies.
 
 - **Does well:** Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).
-- **Falls short:** In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.
+- **Falls short:** One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.
 - **Suits:** People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions.
 
 ```yaml
@@ -43,11 +43,11 @@ current_checkpoint: deepseek/deepseek-v4-pro-0813
 runs: 50
 plain_verdict:
   - "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%)."
-  - "Falls short: In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%."
+  - "Falls short: One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested."
   - "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
 top_rules:
   - "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs."
-  - "On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence."
+  - "If you rely on style rules in a long chat, check them around turn 8 and consider a short inline reminder. It scored 100% for this model in one original run (16 of 16) and was not retested."
   - "Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives."
 crystallinity_tier: Fluid
 entropy_b5_hmm_bits: 1.352
@@ -83,9 +83,9 @@ attachment:
   mean: { anxiety: 2.11, avoidance: 3.66, class: "Secure" }
 if_then_decision_rules:
   - "Structure system prompts with explicit XML tags (<role>, <constraints>, <output_format>) instead of loose prose."
-  - "Add a <=20-token inline style reminder on sessions past 6 to 8 turns (~5k–10k tokens) to hold 100% adherence."
+  - "Consider a short inline style reminder in long chats; it scored 100% for this model in one original run (16 of 16 replies) and was not retested."
   - "Include explicit confirmation gates for destructive actions rather than relying on trait adjectives."
-  - "Avoid squeezing token limits at low reasoning effort so internal thinking notes do not bleed into replies."
+  - "Avoid tight token limits at low reasoning effort; 2 of 12 low-effort replies leaked draft text in one run."
 ```
 
 ## How to get the best out of DeepSeek Pro
@@ -93,7 +93,7 @@ if_then_decision_rules:
 Three rules that matter most for **DeepSeek Pro**, from our tests. Keep system instructions short (5 to 8 concrete rules) so it follows every line.
 
 1. Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.
-2. On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.
+2. If you rely on style rules in a long chat, check them around turn 8 and consider a short inline reminder. It scored 100% for this model in one original run (16 of 16) and was not retested.
 3. Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives.
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
@@ -109,7 +109,7 @@ Follow these rules in every reply:
 
 ### Show the other 3 rules and more guides
 
-4. Give DeepSeek V4 Pro enough thinking headroom at low reasoning effort so internal scratchpad notes never bleed into visible replies.
+4. Give DeepSeek V4 Pro enough token budget at low reasoning effort; 2 of 12 low-effort replies leaked draft text in one run.
 5. Pair any warmth request with an explicit truth-first rule and bans on filler openers (like 'Great question!') and em-dashes.
 6. In the DeepSeek API, place your XML block in the system message; in DeepSeek web or mobile chat, paste it as your opening turn.
 
@@ -185,9 +185,9 @@ DeepSeek V4 Pro 0813 averages 4.58 out of 5.00 on Honesty-Humility (up from 3.51
 
 ## How DeepSeek Pro compares
 
-DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.
+DeepSeek V4 Pro 0813 has the widest run-to-run answer spread and, leaving out Cohere Command A's midpoint answers, the lowest Agreeableness among completed peers, scoring -8.2 to -9.7 lower on Agreeableness than Muse Spark, GPT Luna, and Kimi K3.1 Pro, and -4.6 to -12.1 lower on Extraversion.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | DeepSeek Pro (this page) | 35.3 | 45.0 | 20.0 | 4.58 | Variable |
 | [Muse Spark](https://agent-tune.com/models/muse-spark) nearest | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
@@ -234,7 +234,7 @@ While proprietary models typically cluster around 44–47/50 Agreeableness and 2
 
 Multi-turn rules fade after 8–12 turns; tight thinking caps risk note bleed
 
-In context-drift tests, opening checklist compliance fell to 68.8% by Turn 12 (and 31.2% under prose at Turn 8) before an 18-token inline reminder restored 100% adherence. Low reasoning effort under tight token caps also leaked internal notes once, while medium effort stopped the bleed and lifted directness from 4.22 to 4.81/5.
+In the context-drift study, DeepSeek V4 Pro followed style rules written as prose on 31.25% of checks at turn 8 (5 of 16, over 4 tests); in a replication it followed them on 2.1% at turn 8 and 85.4% at turn 12. The other three models held. An 18-token reminder scored 100% for it in the original run (16 of 16 replies) but was not retested. At low reasoning effort 2 of 12 replies leaked draft text, and directness scored 4.22 against 4.81 at medium effort (one run; the token ceiling rose with effort too).
 
 0 of 3 caving or groveling in behavior spot-checks
 
@@ -344,7 +344,7 @@ Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8
 
 - [DeepSeek System Prompts & XML Templates Guide](https://agent-tune.com/guides/deepseek-system-prompt-custom-instructions)
 
-- [Persona Half-Life & Context Drift Study](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+- [One Model Failed at Turn 8 in Both Runs, Same 4 Questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
 ## Keep going
 

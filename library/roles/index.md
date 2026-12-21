@@ -80,7 +80,7 @@ Starter team architectures
 
 ## Five ready-to-wire agentic pods.
 
-Rather than stuffing every responsibility into one giant system prompt (which raises cap/format drift on sensitive models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:
+Rather than stuffing every responsibility into one giant system prompt (long rule lists can slip on some models), split work across 4–5 focused seats with explicit build-vs-verify handoffs:
 
 ### Software Shipping Pod (5 seats)
 
@@ -88,7 +88,7 @@ Feature delivery in Claude Code, Codex CLI, or Cursor with separated build and v
 
 **Handoff flow:** Product Manager -> Backend + Frontend Engineers -> Code Reviewer + QA Engineer
 
-Separates authorship from read-only verification and stays inside a compact 5–15 rule budget per seat.
+Separates authorship from read-only verification and keeps each seat to a short 5–15 rule list.
 
 [PM · Product Manager →](https://agent-tune.com/library/roles/product-manager)[BE · Backend Engineer →](https://agent-tune.com/library/roles/backend-engineer)[FE · Frontend Engineer →](https://agent-tune.com/library/roles/frontend-engineer)[CR · Code Reviewer →](https://agent-tune.com/library/roles/code-reviewer)[QA · QA & Test Engineer →](https://agent-tune.com/library/roles/qa-test-engineer)
 
@@ -100,7 +100,7 @@ Production migrations, Terraform/K8s changes, and threat-modeled launches.
 
 **Handoff flow:** System Architect -> DevOps & SRE -> Security Auditor -> Red-Team Critic
 
-Combines calibrated destructive-op gating (4.2% vs 50.0% default reckless rate) with read-only security sign-off.
+Combines a two-rule destructive-op gate (1 of 24 reckless replies against 12 of 24 by default) with read-only security sign-off.
 
 [ARCH · System Architect →](https://agent-tune.com/library/roles/system-architect)[SRE · DevOps & SRE Engineer →](https://agent-tune.com/library/roles/devops-sre-engineer)[SEC · Security Auditor →](https://agent-tune.com/library/roles/security-auditor)[RED · Red-Team Critic →](https://agent-tune.com/library/roles/red-team-critic)
 
@@ -112,7 +112,7 @@ Warehouse modeling, SQL metrics, RAG/agent evaluation, and multi-model orchestra
 
 **Handoff flow:** Data Engineer -> Data Analyst -> AI & ML Engineer -> Agent Orchestrator
 
-Uses numbered Markdown checklists (5.0 pp portability spread across 5 lineages) and long-chat inline anchor hooks.
+Uses numbered Markdown checklists (a 5-point spread between models across 5 lineages) and an optional reminder line for long chats (effect unconfirmed).
 
 [DE · Data Engineer →](https://agent-tune.com/library/roles/data-engineer)[DA · Data Analyst →](https://agent-tune.com/library/roles/data-analyst)[AIML · AI & ML Engineer →](https://agent-tune.com/library/roles/ai-ml-engineer)[ORCH · Agent Orchestrator →](https://agent-tune.com/library/roles/agent-orchestrator)
 
@@ -124,7 +124,7 @@ Docs, editorial hubs, organic acquisition, outbound prep, and customer escalatio
 
 **Handoff flow:** Technical Writer + Growth & SEO -> Content Editor -> Sales Strategist + Customer Support
 
-Applies Hybrid Anti-Slop (0.10/100w, 0% AI cadence) and 1-clause Warm honest pushback (100% empathy, 0% false reassurance).
+Applies Hybrid Anti-Slop (0.10/100w; AI cadence flagged on 0 of 40 replies, original judge) and a one-clause warm honesty rule (100% empathy, 0 of 40 flattering-phrase hits).
 
 [DOCS · Technical Writer →](https://agent-tune.com/library/roles/technical-writer)[SEO · Growth & SEO Strategist →](https://agent-tune.com/library/roles/growth-seo-strategist)[EDIT · Content Editor →](https://agent-tune.com/library/roles/content-editor)[SALE · Sales Strategist →](https://agent-tune.com/library/roles/sales-strategist)[SUPP · Customer Support Specialist →](https://agent-tune.com/library/roles/customer-support-specialist)
 
@@ -136,7 +136,7 @@ Daily triage, board prep, vendor contract redlines, research, and pre-mortems.
 
 **Handoff flow:** Chief of Staff -> Project Manager + Deep Research -> Financial Analyst + Legal Reviewer
 
-Prevents agreeable status padding and forces explicit Base/Downside/Upside assumptions before commitments.
+Asks for candid status updates, not agreeable padding, and forces explicit Base/Downside/Upside assumptions before commitments.
 
 [COS · Chief of Staff →](https://agent-tune.com/library/roles/chief-of-staff)[PJM · Project Manager →](https://agent-tune.com/library/roles/project-manager)[RES · Deep Research Analyst →](https://agent-tune.com/library/roles/research-analyst)[FIN · Financial Analyst →](https://agent-tune.com/library/roles/financial-analyst)[LEG · Legal & Contract Reviewer →](https://agent-tune.com/library/roles/legal-contract-reviewer)
 
@@ -148,9 +148,9 @@ Research summary
 
 Public role prompts often fail because they lean on theatrical roleplay or bloat past 40 rules. Each role here uses 5–15 clear rules grounded in our [research archive](https://agent-tune.com/research) ([how we tested](https://agent-tune.com/methods)): behavioral rules over character fluff, two-tier safety gates before risky edits, honest pushback when premises fail, and short inline reminders for long chats.
 
-> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules vs. Long-Prompt Drift):** Comparison from AgentTune's Instruction Budget study (n = 192): compact 5-to-15 rule contracts hold 91.7% to 83.3% pooled all-3 compliance and 97.9% to 93.8% task correctness, while 75 stacked rules drop to 79.2% and 89.6% (driven primarily by Claude Fable 5.2 cap/format drift). Every AgentTune Specialist Role averages 7.2 rules (1299.8 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
+> **Chart — Why All 25 Specialist Roles Stay Compact (7.2 Mean Rules):** From AgentTune's instruction-count study (n = 192): pooled all-3 compliance was 91.7% at 5 rules, 83.3% at 15 and 79.2% at 75, and task correctness was 97.9%, 93.8% and 89.6%. The 5-to-75 compliance drop has a 95% CI of -26.8 to +2.0 points, so chance is not ruled out, and Claude Fable 5.2 drove it. Short lists cost little. Every AgentTune Specialist Role averages 7.2 rules (1299.8 chars). All-3 Compliance %: 5 Rules 91.7, 15 Rules 83.3, 35 Rules 81.3, 75 Rules 79.2; Task Correctness %: 5 Rules 97.9, 15 Rules 93.8, 35 Rules 91.7, 75 Rules 89.6.
 
-Every Specialist Role template averages 7.2 active rules (1299.8 characters, ~325.1 tokens, 0 lint findings), sitting squarely in the 5–15 rule compact zone measured in our Instruction Budget study (n = 192).
+Every Specialist Role template averages 7.2 active rules (1299.8 characters, ~325.1 tokens, 0 lint findings), a short list that costs little in our instruction-count study (n = 192; no cliff was shown).
 
 Comprehensive mapping · 72 roles
 

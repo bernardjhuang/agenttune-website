@@ -183,7 +183,7 @@ Haiku 5.5 dropped from 4.40 (Haiku 4.5) to 3.89 out of 5.00 on Honesty-Humility�
 
 Claude Haiku 5.5 sits far apart from sibling Claude Sonnet 5.5 and Claude Opus 5.5—scoring -7.0 to -7.5 lower on Agreeableness, -0.92 to -1.00 lower on Honesty-Humility, +9.5 to +15.2 higher on Neuroticism, and showing much wider run-to-run variation.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Claude Haiku (this page) | 38.0 | 36.5 | 25.5 | 3.89 | Variable |
 | [Claude Sonnet](https://agent-tune.com/models/claude-sonnet) nearest | 45.5 | 49.0 | 10.4 | 4.89 | Very steady |

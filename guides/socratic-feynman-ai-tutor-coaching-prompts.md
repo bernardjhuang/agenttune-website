@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/socratic-feynman-ai-tutor-coaching-prompts
 Templates · Coaching & Learning Modes
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Fourteen copy-paste Socratic & Feynman tutoring prompts.
 
@@ -27,7 +27,7 @@ Paste any block below into a dedicated Study Project, Gem, or Meta Muse workspac
 - Ask me to explain the core idea back in 2 sentences to test understanding.
 ```
 
-### 3. Calibrated 85/15 Feynman Whimsy Tutor (Tested 100% Accuracy)
+### 3. Calibrated 85/15 Feynman Whimsy Tutor (adapted from a prompt that scored 100% in one test; this text is untested)
 
 ```markdown
 Core (85%): Deliver accurate facts, keep requested lengths, and fix wrong mathematical/logical assumptions explicitly.
@@ -116,10 +116,10 @@ Next step
 
 ## How to set up a dedicated Coaching Room (without slowing down normal chats).
 
-Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead ([see how we tested the Feynman prompt](https://agent-tune.com/methods)):
+Keep Socratic rules out of global settings so quick lookups stay fast—put them in a dedicated Study room instead ([how we test](https://agent-tune.com/methods); the tested Feynman prompt is on the [roleplay study page](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)):
 
 1. **Claude / ChatGPT Projects:** Make a Project called "Study Room" and paste Template #1, #2, or #10.
-2. **Gemini Gems:** Save Template #3 (100% accuracy Feynman 85/15) or #6 as a pinned Gem.
+2. **Gemini Gems:** Save Template #3 (Feynman 85/15, adapted from the tested prompt) or #6 as a pinned Gem.
 3. **Meta Muse or Ollama:** Use [feynman-whimsical-tutor.md](https://agent-tune.com/resources/characters/feynman-whimsical-tutor.md) in a dedicated workspace.
 
 ## Calibrate your pushback & coaching style interactively.
@@ -133,6 +133,10 @@ No—add an escape hatch ('If I start with BLUF or URGENT, skip questions and gi
 ### Where do these tutoring prompts work best?
 
 Claude Projects, ChatGPT Projects, and Gemini Gems let you keep Socratic coaching in a dedicated study room without slowing down normal chats.
+
+## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 ## Sources
 

@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/fictional-character-ai-prompts-tars-jarvis-sherlock-feynman
 Templates · Character Voices (85/15)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 3, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Interactive 85/15 Character Voice Mixer & downloads.
 
@@ -138,7 +138,7 @@ Constraint: Voice applies only to diction and dry wit (max 15%). Never use *aste
 
 ## Why plain roleplay prompts fail (the 85/15 fix).
 
-Prompts like "Be J.A.R.V.I.S., speak like a British butler" force acting to compete with your task. Split any character into **85% thinking & work rules** (how they solve problems) plus **15% voice + an escape hatch** (one dry aside max; drop voice on JSON or diffs).
+Prompts like "Be J.A.R.V.I.S., speak like a British butler" force acting to compete with your task. The tested TARS prompt is on the [study page](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts); the prompts here are adapted from it and not tested one by one. Split any character into **85% thinking & work rules** (how they solve problems) plus **15% voice + an escape hatch** (one dry aside max; drop voice on JSON or diffs).
 
 ## Where to install character voices.
 
@@ -162,7 +162,11 @@ Yes. Put character voice plus rules in Meta Muse Soul.md for conversational chat
 
 ### Which model handled 85/15 character prompts best in testing?
 
-In our 300-reply character accuracy test, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all scored 100% correctness and 100% format compliance on the 85/15 TARS and Feynman prompts.
+In our 300-reply character accuracy test, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all scored 100% correctness and 100% format compliance on the 85/15 TARS and Feynman prompts (one run, 20 tasks per model). The study cannot rank the models.
+
+## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 ## Sources
 

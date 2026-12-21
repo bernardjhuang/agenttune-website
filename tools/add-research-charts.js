@@ -721,7 +721,7 @@ updateSpec('research/src/ai-roleplay-tax-fictional-character-prompts.json', (spe
 
   const corrFig = wrapFigure('roleplay-tax-correctness-grouped', charts.figure(charts.groupedBars({
     id: 'roleplay-tax-correctness-grouped',
-    title: 'The Roleplay Tax: Correctness Rate (%) Across 5 Prompt Styles × 3 Models',
+    title: 'Correctness rate (%) by prompt style and model',
     desc: 'Blind-graded correctness % (n=20 tasks per bar). Naive LARP drops Claude Fable 5.2 to 85% and GPT-6.2 Sol to 95%, whereas Calibrated TARS 85/15 & Feynman hit 100% on all 3 models.',
     categories: ['GPT-6.2 Sol', 'Claude Fable 5.2', 'DeepSeek V4 Pro'],
     series: [

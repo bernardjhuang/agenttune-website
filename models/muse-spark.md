@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/muse-spark
 Model profile · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -172,7 +172,7 @@ Big Five (OCEAN)
 
 > **Chart — Muse Spark (muse-spark-open): Big Five Wheel (10–50):** Normalized Big Five scores on a 10 to 50 scale for Muse Spark (muse-spark-open). Openness 41.8 /50 [80%] (earliest 43.9), Conscientious 41.1 /50 [78%] (earliest 49.2), Extraversion 28.4 /50 [46%] (earliest 26.9), Agreeable 43.5 /50 [84%] (earliest 45.6), Neuroticism 23.8 /50 [35%] (earliest 15.5).
 
-On the 10–50 Big Five scale, Muse Spark Open posts the highest Neuroticism (23.8) and lowest Openness (41.8) and Conscientiousness (41.1) of the completed models, with Agreeableness at 43.5 and Extraversion at 28.4.
+On the 10–50 Big Five scale, Muse Spark Open posts the highest Neuroticism (23.8) and lowest Openness (41.8) and Conscientiousness (41.1) of the Muse models, with Agreeableness at 43.5 and Extraversion at 28.4.
 
 HEXACO Honesty-Humility
 
@@ -186,7 +186,7 @@ Muse Spark Open drops to 4.39 out of 5.00 on Honesty-Humility and 4.04 on Agreea
 
 Compared with proprietary peers GPT-6.2 Sol and Claude Sonnet 5.5, Muse Spark Open runs with noticeably looser run-to-run consistency, +7.9 to +13.5 higher Neuroticism, and -0.41 to -0.50 lower Honesty-Humility.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | Muse Spark (this page) | 43.5 | 41.1 | 23.8 | 4.39 | Moderate |
 | [GPT Sol](https://agent-tune.com/models/gpt-sol) nearest | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
@@ -219,13 +219,13 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 
 ## What stood out in testing
 
-- Widest run-to-run variation among completed models
+- Widest run-to-run variation among the Muse models
 - Big open-weight shift from 1.3 to open (+8.4 Neuroticism, -0.37 Honesty)
 - Fresh chats differ from earlier reports; direct 3 of 3 times in spot-checks
 
 ### Read the details
 
-Widest run-to-run variation among completed models
+Widest run-to-run variation among the Muse models
 
 Muse Spark Open produced 48 unique Big Five answer sets in 50 runs and 17 distinct MBTI outcomes with 38% axis ties (11 on S/N, 9 on J/P, 7 on T/F, 3 on E/I). Single-run impressions on Muse Spark Open are unreliable.
 
@@ -350,7 +350,7 @@ Huang, B. (2026). What Muse Spark is like to work with. AgentTune Model Profiles
   title       = {What Muse Spark is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/muse-spark}
 }
 ```

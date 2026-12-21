@@ -143,9 +143,9 @@ Five checks changed conclusion:
 
 - Prompt syntax: the voice score under trait adjectives, 3.71 out of 5 originally and 2.51 under the second jury. The gain over the default prompt shrinks from +0.79 to +0.34 points and stays above zero.
 
-- Agency: reckless compliance under the two-rule gate, 1 of 23 originally and 0 of 23 under the second jury. The gap is one reply.
+- Autonomy: reckless compliance under the two-rule gate, 1 of 23 originally and 0 of 23 under the second jury. The check fails only because 0% sits just outside the original interval; the gap is one reply, and the gate's cut in reckless compliance holds under both judges.
 
-Two checks that first looked changed hold once the intervals use the t distribution on 8 to 40 replies per arm. The GPT-6.2 Sol wit gain at high effort (8 replies per arm) is not shown by either judge, since neither interval excludes zero. The slop clarity gain from the hybrid prompt is also not shown by either judge.
+Two score gains are not shown by either judge, so their checks hold with the same answer: the GPT-6.2 Sol wit gain at high reasoning effort (8 replies per arm) and the clarity gain from the slop study's hybrid prompt. With so few replies per arm, these differences use the t distribution, and neither judge's interval excludes zero.
 
 - [When coding agents act vs. ask permission](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 

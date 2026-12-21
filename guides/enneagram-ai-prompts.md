@@ -5,7 +5,7 @@
 Source: https://agent-tune.com/guides/enneagram-ai-prompts
 Guide · Enneagram
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 12, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 ## Jump to your type (all 9 types, wings & ties).
 
@@ -99,7 +99,7 @@ Mixing Enneagram with MBTI? Remove duplicate rules and test in the [Instruction 
 
 ### Which Enneagram types do AI models test as by default?
 
-Across our 25-model atlas, default AI assistants cluster around Type 1 (Reformer), Type 2 (Helper), and Type 5 (Investigator). See our AI Enneagram study for full scores.
+Across 25 AI families, Type 5 (Investigator) has the highest average in 16 and Type 1 (Reformer) in 7, but ties between types are common, so treat a single type as a rough summary. See our AI Enneagram study for full scores.
 
 ### Will these prompts fit in the Free and Go limit of 1,500 characters?
 
@@ -112,6 +112,10 @@ Yes. MBTI sets answer structure, while Enneagram sets tone and how critique land
 ### What if I scored a tie between two Enneagram types?
 
 Read both blocks and keep the lines you actually want enforced—or mix your favorites from each.
+
+## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 ## Sources
 

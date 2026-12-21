@@ -7,7 +7,7 @@ Source: https://agent-tune.com/guides/ai-personality-templates
 
 [Find my app ↓](https://agent-tune.com/guides/ai-personality-templates#platform-directory) · [Browse specialist roles](https://agent-tune.com/library/roles/)
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 13, 2026 · [Research ↗](https://agent-tune.com/research)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · December 21, 2026 · [Research ↗](https://agent-tune.com/research)
 
 ## What would help today?
 
@@ -85,6 +85,8 @@ No. Back up your file first and append your communication rules in a labeled sec
 Yes. Open the OpenRouter & Open-Source guide to pick your model (DeepSeek, Qwen, Llama, Mistral, GLM, Gemma) and export a Markdown prompt, API payload, or Ollama Modelfile.
 
 ## What changed
+
+- December 21, 2026 Matched wording and numbers to the corrected study pages.
 
 - December 3, 2026 Put the platform template directory and universal starter prompt first and deduplicated tool links.
 

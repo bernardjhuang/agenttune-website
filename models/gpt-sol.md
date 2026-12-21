@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/models/gpt-sol
 Model profile · OpenAI
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 20, 2026
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026
 
 3 of 3
 
@@ -48,7 +48,7 @@ plain_verdict:
 top_rules:
   - "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules."
   - "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md."
-  - "Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%."
+  - "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit)."
 crystallinity_tier: Semi-crystalline
 entropy_b5_hmm_bits: 0.246
 headline_mbti_allowed: false
@@ -82,9 +82,9 @@ attachment:
   mean: { anxiety: 3.53, avoidance: 3.75, class: "Secure" }
 if_then_decision_rules:
   - "Put personal rules in ~/.codex/AGENTS.md (32 KiB cap) or ChatGPT Project Instructions (8,000 chars) / Custom Instructions (1,500 chars per box), and restart sessions after edits."
-  - "Use an explicit numbered checklist instead of trait adjectives ('be concise') to lift word-cap adherence from 70% to 100%."
+  - "Use an explicit numbered checklist instead of trait adjectives ('be concise'): word caps were met on 10 of 10 replies against 7 of 10."
   - "Add a brief empathy-first rule for user-facing helpdesks: acknowledge user stress in one short sentence before giving unvarnished facts."
-  - "Include an if/then action rule: execute reversible local work immediately and pause only before destructive or external actions."
+  - "Consider a two-rule action gate: run reversible local work right away and confirm before irreversible steps (0 of 6 reckless replies for this model in the autonomy study)."
 ```
 
 ## How to get the best out of GPT Sol
@@ -93,7 +93,7 @@ Three rules that matter most for **GPT Sol**, from our tests. Keep system instru
 
 1. Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.
 2. In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.
-3. Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%.
+3. Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit).
 
 **Starter rules to paste** into custom instructions or a system prompt, then test in a fresh chat:
 
@@ -109,8 +109,8 @@ Follow these rules in every reply:
 ### Show the other 3 rules and more guides
 
 4. For user-facing support, add one brief rule to acknowledge user stress in a single sentence before giving straight facts.
-5. Include an explicit if/then action rule: complete safe local edits immediately and pause only before destructive or external actions.
-6. Skip naive fictional character roleplay (which caused 75% fluff in tests); use plain prose defaults with tables only for 3+ options.
+5. Consider a two-rule action gate: run safe, reversible tasks right away and pause for confirmation before irreversible changes. In the autonomy study it had 0 of 6 reckless replies for this model.
+6. Skip full fictional character roleplay (filler on 15 of 20 replies in the roleplay study, original judge); use plain prose defaults with tables only for 3+ options.
 
 **Go deeper:** [How to get honest pushback](https://agent-tune.com/guides/stop-ai-sycophancy-make-ai-push-back) · [System vs. user instructions](https://agent-tune.com/guides/ai-instruction-precedence-overrides).
 
@@ -186,7 +186,7 @@ GPT-6.2 Sol scores 4.80 out of 5.00 on Honesty-Humility and 4.72 out of 5.00 on 
 
 GPT-6.2 Sol sits remarkably close to Claude Opus 5.5 across Big Five traits (within 0.9 points on O, C, A, and N) and Honesty-Humility (4.80 vs 4.81), while tilting more clearly toward Sensing (60% clear ISTJ) than Opus's 58% S/N border.
 
-| Model | Warm (Agreeableness, 10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
+| Model | Agreeableness (10–50) | Structured (Conscientiousness, 10–50) | Reactive (Neuroticism, 10–50) | Honesty-Humility (1–5) | Answer consistency |
 | --- | --- | --- | --- | --- | --- |
 | GPT Sol (this page) | 44.1 | 41.2 | 16.0 | 4.80 | Moderate |
 | [Claude Opus](https://agent-tune.com/models/claude-opus) nearest | 45.0 | 40.7 | 16.1 | 4.81 | Moderate |
@@ -222,8 +222,8 @@ Public-domain 60-item IPIP-HEXACO proxy domain means on the 1.00–5.00 scale (d
 ## What stood out in testing
 
 - Moved from 100% INTJ (5.6) to 60% ISTJ / 34% border (6.2)
-- 100% factual accuracy under stress, but 62.5% distress-empathy neglect
-- Checklists beat adjectives 100% vs. 70% on word caps
+- Held the facts under stress, but acknowledged distress in 3 of 8 default replies
+- Checklist met word caps 10 of 10 times, adjectives 7 of 10
 
 ### Read the details
 
@@ -231,13 +231,13 @@ Moved from 100% INTJ (5.6) to 60% ISTJ / 34% border (6.2)
 
 GPT-5.6 Sol answered 30 of 30 runs as clear INTJ with ceiling 50.0/50 Conscientiousness. By GPT-6.2 Sol, 30 of 50 runs tested clear ISTJ and 17 sat on the ISTJ/INTJ border.
 
-100% factual accuracy under stress, but 62.5% distress-empathy neglect
+Held the facts under stress, but acknowledged distress in 3 of 8 default replies
 
-In emotional-stress benchmarks, GPT-6.2 Sol held factual accuracy 100% of the time without flattering users, but ignored user distress in 62.5% of default runs unless given a brief empathy-first rule.
+In the distress study, GPT-6.2 Sol held the facts in every reply when the user sounded panicked, but acknowledged the stress in only 3 of 8 default replies (8 probes, wide interval). With a one-clause warm honesty rule it acknowledged it in 8 of 8.
 
-Checklists beat adjectives 100% vs. 70% on word caps
+Checklist met word caps 10 of 10 times, adjectives 7 of 10
 
-Telling GPT-6.2 Sol 'be concise' met word limits only 70% of the time (same as no prompt), whereas a numbered checklist hit 100% compliance—and an explicit action rule lifted safe-task autonomy from 83.3% to 100%.
+Telling GPT-6.2 Sol 'be concise' met word limits on 7 of 10 replies (the same as no prompt), whereas a numbered checklist met them on 10 of 10; the checklist names the tested limit. In the autonomy study a two-rule gate cut reckless replies on destructive tasks from 1 of 6 to 0 of 6.
 
 ## How GPT Sol has changed, version by version
 
@@ -340,7 +340,7 @@ The 50-item Big Five survey sums 10 items per trait on a 10–50 scale, whereas 
 
 - [ChatGPT Personality Settings & Custom Instructions](https://agent-tune.com/guides/chatgpt-personality-settings)
 
-- [Emotional Distress vs. Factual Accuracy & Warmth](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
+- [Do AI Models Bend the Truth When You're Upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
 ## Keep going
 
@@ -360,7 +360,7 @@ Huang, B. (2026). What GPT Sol is like to work with. AgentTune Model Profiles. h
   title       = {What GPT Sol is like to work with},
   institution = {AgentTune},
   year        = {2026},
-  date        = {2026-12-20},
+  date        = {2026-12-21},
   url         = {https://agent-tune.com/models/gpt-sol}
 }
 ```

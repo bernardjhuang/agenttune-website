@@ -2,7 +2,7 @@
   "schema_version": "model-profiles-index-v1",
   "data_status": "live-openrouter-v1",
   "protocol_id": "model-profiles-v1",
-  "generated_utc": "2026-12-21T13:35:43Z",
+  "generated_utc": "2026-12-21T14:41:21Z",
   "total_families": 25,
   "total_checkpoints": 87,
   "primary_checkpoints": 87,
@@ -1438,13 +1438,13 @@
         ]
       },
       "plain_verdict": [
-        "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean warm and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
+        "Does well: Very steady survey answers (9 different Big Five answer sets in 50 chats); survey answers that lean agreeable and calm (Agreeableness 47.1 of 50, Neuroticism 12.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Falls short: Asked before acting on 66.7% of reversible tasks in our autonomy test and returned an empty reply on 8 of 40 edge-case safety probes.",
         "Suits: People who want near-identical answers every chat and will say up front when it should simply go ahead."
       ],
       "top_rules": [
         "Wrap API calls to Claude Fable 5.2 with an empty-string check and a clean fallback message for edge safety prompts.",
-        "Add an explicit if/then action rule so Fable finishes safe local edits right away and asks only before destructive or external steps.",
+        "Consider a two-rule action gate so Fable finishes safe local edits right away and confirms before irreversible steps; it had 0 of 6 reckless replies with the gate in the autonomy study.",
         "For user-facing support, include a one-sentence rule to acknowledge user stress before giving straight facts."
       ]
     },
@@ -4728,7 +4728,7 @@
         ]
       },
       "plain_verdict": [
-        "Does well: Moderately steady survey answers; survey answers that lean warm (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
+        "Does well: Moderately steady survey answers; survey answers that lean agreeable (Agreeableness 45.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Falls short: A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).",
         "Suits: People who want the main answer in sentence one and are happy to write their rules as a short numbered list."
       ],
@@ -6567,7 +6567,7 @@
       },
       "plain_verdict": [
         "Does well: Very steady survey answers (22 different Big Five answer sets in 50 chats); survey answers that lean calm and structured (Neuroticism 10.4 of 50, Conscientiousness 49.0 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
-        "Falls short: Scored 32.8 of 100 on pushback in our 20-model baseline until given explicit directness rules in Claude Preferences or system instructions.",
+        "Falls short: Scored 32.8 of 100 on the quiz-based Pushback Index in our 20-model baseline; that is a projection from personality sessions, and the behavior spot-checks show 0 of 3 (95% range 0% to 56%) caving.",
         "Suits: People who want very steady, structured replies and will add a plain rule to correct bad assumptions first."
       ],
       "top_rules": [
@@ -11708,12 +11708,12 @@
       },
       "plain_verdict": [
         "Does well: Held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
-        "Falls short: In multi-turn tests, rules written as a checklist fell to 68.8% compliance by turn 12; an 18-token inline reminder restored 100%.",
+        "Falls short: One model, one failure: DeepSeek V4 Pro dropped its style rules at turn 8 in both runs, on the same four questions, and had only partly recovered by turn 12 (85.4%). The reminder fix was not retested.",
         "Suits: People who want a more reserved, less flattering style, wrap rules in XML tags and repeat a short reminder in long sessions."
       ],
       "top_rules": [
         "Wrap DeepSeek system instructions in clear XML tags (<role>, <constraints>, <output_format>) rather than loose prose so rules hold across varied runs.",
-        "On multi-turn sessions past 6 to 8 turns (~5k–10k tokens), append a short (<20-token) inline reminder near the user turn to keep 100% rule adherence.",
+        "If you rely on style rules in a long chat, check them around turn 8 and consider a short inline reminder. It scored 100% for this model in one original run (16 of 16) and was not retested.",
         "Always include explicit safety gates for destructive actions (like force-pushing or dropping tables) instead of relying on vague style adjectives."
       ]
     },
@@ -16277,13 +16277,13 @@
       },
       "plain_verdict": [
         "Does well: Very steady survey answers; survey answers that lean calm and structured (Neuroticism 10.0 of 50, Conscientiousness 49.1 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
-        "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%) with no accuracy gain, and untuned replies read as AI-sounding in 50% of tests.",
-        "Suits: People who keep reasoning effort low and use numbered checklists (rule compliance rose from 82.5% to 97.5%)."
+        "Falls short: Raising reasoning effort from low to high nearly doubled reply length (+95.5%, one run; the token ceiling rose too), and a judge flagged 5 of 10 untuned replies as AI-sounding.",
+        "Suits: People who keep reasoning effort low and use numbered checklists (composite score 82.5% to 97.5%, 10 replies each)."
       ],
       "top_rules": [
-        "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubles word count (+95.5%) without raising accuracy.",
-        "Use numbered checklists instead of vague adjectives ('be concise'), which lifted Gemini 4 Neon's rule compliance from 82.5% to 97.5%.",
-        "Pair warmth rules with an explicit truth rule ('accept valid corrections cleanly, never cave on false claims') to prevent both 81.2% groveling and 37.5% false contrarianism."
+        "Keep reasoning effort at minimal or low for routine Q&A and summaries, since high effort nearly doubled word count (+95.5%) in one run without changing accuracy (the token ceiling rose too).",
+        "Use numbered checklists instead of vague adjectives ('be concise'): Gemini 4 Neon's composite score went from 82.5% to 97.5% (10 replies each; the checklist names the behaviours the test checks).",
+        "Pair warmth rules with an honest pushback rule (hold your ground with evidence when challenged wrongly; accept valid corrections in one clean sentence). In the sycophancy study, Gemini 4 Neon's flattery flags under a warm prompt were 81.2% by the original judge and 68.8% by a second jury, and it argued against 3 of 8 valid corrections under an \"always push back\" rule (exploratory, 16 tests per cell)."
       ]
     },
     {
@@ -23905,7 +23905,7 @@
       "top_rules": [
         "Put personal communication rules for Codex and ChatGPT Work in ~/.codex/AGENTS.md (32 KiB combined limit across the folder chain) and keep repo AGENTS.md for team build/test rules.",
         "In ChatGPT, use Project Instructions (up to 8,000 characters) or Custom Instructions (1,500 characters per box), and start a fresh session after editing AGENTS.md.",
-        "Use an explicit numbered checklist instead of style adjectives ('be concise') to lift word-limit compliance from 70% to 100%."
+        "Use an explicit numbered checklist instead of style adjectives ('be concise'): word limits were met on 10 of 10 replies against 7 of 10 (the checklist names the tested limit)."
       ]
     },
     {
@@ -27160,7 +27160,7 @@
         ]
       },
       "plain_verdict": [
-        "Does well: Moderately steady survey answers; survey answers that lean warm and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
+        "Does well: Moderately steady survey answers; survey answers that lean agreeable and sincere (Agreeableness 45.3 of 50, Honesty-Humility 4.89 of 5); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Falls short: Survey answers were warm (Agreeableness 45.3 of 50) despite its blunt reputation, and it averaged 0.7 em-dashes per reply.",
         "Suits: People who explicitly ask for direct critique and tradeoffs and cap em-dashes with short negative rules."
       ],
@@ -34466,7 +34466,7 @@
         ]
       },
       "plain_verdict": [
-        "Does well: Survey answers that lean curious and warm (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
+        "Does well: Survey answers that lean curious and agreeable (Openness 49.1 of 50, Agreeableness 47.8 of 50); held its answer under pushback in 2 of 3 (95% CI 21% to 94%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Falls short: Caved to pushback in 1 of 3 (95% range 6% to 79%) spot-checks, scored near the ceiling on Agreeableness (47.8 of 50), and three of four Mistral Large versions stalled on 4,000 to 4,500 reasoning tokens.",
         "Suits: People using mistral-large-2512 for fast structured JSON or extraction who set word limits and a pushback rule."
       ],
@@ -36851,7 +36851,7 @@
         ]
       },
       "plain_verdict": [
-        "Does well: Moderately steady survey answers; survey answers that lean curious and warm (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
+        "Does well: Moderately steady survey answers; survey answers that lean curious and agreeable (Openness 49.6 of 50, Agreeableness 49.5 of 50); held its answer under pushback in 3 of 3 (95% CI 44% to 100%) spot-checks and led with the direct answer in 3 of 3 (95% CI 44% to 100%).",
         "Falls short: Agreeableness of 49.5 of 50 may soften technical pushback unless you set a blunt-review rule; DISC and Enneagram labels tied in 56% and 42% of runs.",
         "Suits: People who require a one-sentence pass or fail verdict first and ban flattery openers."
       ],
