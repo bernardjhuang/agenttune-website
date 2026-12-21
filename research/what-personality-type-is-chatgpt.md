@@ -1,6 +1,6 @@
 # What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
 
-> Answer: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?: 4 families, Agreeableness from 44.1 to 46.9 out of 50, and the steadiest answers from GPT Astra. Open a family profile for its tuning notes and the matching template.
+> Answer: Across the 4 families on this page, Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-chatgpt#cite
 

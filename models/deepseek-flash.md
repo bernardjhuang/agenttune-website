@@ -342,7 +342,7 @@ The Big Five survey sums 10 items per trait on a 10–50 scale, whereas our 60-i
 ### Cite this page
 
 ```
-Huang, B. (2026). What DeepSeek Flash is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/deepseek-flash
+Huang, B. (2026, December 21). What DeepSeek Flash is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-flash
 ```
 
 ```

@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-personality-rankings
 Research · Personality Atlas
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-personality-rankings#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/ai-personality-rankings#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 1,209 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 87 ranked checkpoints have 3,060 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -403,7 +403,9 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed.
 
-- Dec 21, 2026 **Version 1.2.** The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now "Midpoint answers on every item" instead of "Very steady". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the hero tile now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A "spread of spread" typo is fixed. No data value changed.
+- Dec 21, 2026 **Version 1.2.** The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now "Midpoint answers on every item" instead of "Very steady". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the first key finding now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A "spread of spread" typo is fixed. No data value changed.
+
+- Dec 21, 2026 **Version 1.3.** The count of families with Big Five Agreeableness of 40 or more now leaves out Cohere Command A, which answered the midpoint on every item: 19 of 24 (79.2%, 95% CI 59.5% to 90.8%), not 19 of 25 (76%), as in the Big Five study.
 
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
@@ -412,7 +414,7 @@ Cohere Command A refuses to pick sides on abstract self-rating Likert statements
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings
+Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings
 Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-personality-rankings.json
 ```
 
@@ -424,7 +426,7 @@ Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/ai-personality-rankings},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/ai-personality-rankings.md. Data: 25 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/ai-personality-rankings.json}
 }

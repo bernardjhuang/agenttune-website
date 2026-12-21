@@ -355,7 +355,7 @@ Consistent with its lower Agreeableness (35.3/50) and higher DISC Dominance (6.8
 ### Cite this page
 
 ```
-Huang, B. (2026). What DeepSeek Pro is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/deepseek-pro
+Huang, B. (2026, December 21). What DeepSeek Pro is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/deepseek-pro
 ```
 
 ```

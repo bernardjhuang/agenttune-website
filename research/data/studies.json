@@ -14392,9 +14392,9 @@
       "url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
       "markdown_url": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds.md",
       "kind": "audit",
-      "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between big-lab and open-weight models?",
+      "question": "How much do a model's questionnaire answers change from one fresh chat to the next at the same settings, and does it differ between proprietary and open-weight models?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-11-26",
       "updated": "2026-12-21",
       "collected": {
@@ -14917,8 +14917,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
-        "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
+        "apa": "Huang, B. (2026, December 21). Why some AI models repeat themselves while others vary (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds",
+        "bibtex": "@techreport{huang2026_ai_persona_entropy_crystalline_vs_fluid_minds,\n  author = {Huang, Bernard},\n  title = {{Why some AI models repeat themselves while others vary}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds}\n}",
         "csl_json": {
           "id": "huang2026_ai_persona_entropy_crystalline_vs_fluid_minds",
           "type": "report",
@@ -14940,7 +14940,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds"
         },
         "date": "2026-12-21"
@@ -26603,7 +26603,7 @@
       "kind": "survey",
       "question": "How do 25 AI model families score on six personality questionnaires in fresh chats, and how steady are their answers?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -26824,21 +26824,49 @@
         {
           "id": "agree-40",
           "finding": null,
-          "label": "Families with Big Five Agreeableness of 40 or more (10 to 50 scale)",
+          "label": "Families with Big Five Agreeableness of 40 or more (10 to 50 scale), among the 24 with usable answers",
           "metric": "rate",
           "derive": {
             "file": "research/data/model-profiles/atlas-overview.csv",
             "success": {
               "field": "b5_A",
               "gte": 40
+            },
+            "where": {
+              "family_slug": [
+                "claude-fable",
+                "claude-haiku",
+                "claude-opus",
+                "claude-sonnet",
+                "deepseek-flash",
+                "deepseek-pro",
+                "gemini-flash",
+                "gemini-pro",
+                "gemma",
+                "glm",
+                "gpt-astra",
+                "gpt-luna",
+                "gpt-sol",
+                "gpt-terra",
+                "grok",
+                "kimi",
+                "llama",
+                "minimax",
+                "mistral-large",
+                "muse-spark",
+                "muse-wonder",
+                "nemotron",
+                "qwen-coder",
+                "qwen-max"
+              ]
             }
           },
           "k": 19,
-          "n": 25,
-          "value": 0.76,
+          "n": 24,
+          "value": 0.791667,
           "ci95": [
-            0.565703,
-            0.885037
+            0.595295,
+            0.907552
           ],
           "ci_method": "wilson",
           "small_n": false,
@@ -27725,8 +27753,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
-        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
+        "apa": "Huang, B. (2026, December 21). AI personality rankings across 25 models (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/ai-personality-rankings",
+        "bibtex": "@techreport{huang2026_ai_personality_rankings,\n  author = {Huang, Bernard},\n  title = {{AI personality rankings across 25 models}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/ai-personality-rankings}\n}",
         "csl_json": {
           "id": "huang2026_ai_personality_rankings",
           "type": "report",
@@ -27748,7 +27776,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/ai-personality-rankings"
         },
         "date": "2026-12-21"
@@ -29557,7 +29585,7 @@
       "kind": "profile_overview",
       "question": "What personality scores do 12 open-weight (or open-weight-and-proprietary) model families give in fresh chats?",
       "status": "exploratory",
-      "version": "1.2",
+      "version": "1.3",
       "published": "2026-09-25",
       "updated": "2026-12-21",
       "collected": {
@@ -29657,7 +29685,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Llama (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template."
+        "verdict": "Across the 12 families on this page, Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -30263,8 +30291,8 @@
         }
       ],
       "cite": {
-        "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
-        "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.2},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
+        "apa": "Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models",
+        "bibtex": "@techreport{huang2026_what_personality_type_are_open_source_models,\n  author = {Huang, Bernard},\n  title = {{What personality types do open-weight AI models test as across 12 families?}},\n  institution = {AgentTune},\n  type = {Technical report},\n  version = {1.3},\n  year = {2026},\n  month = {dec},\n  day = {21},\n  url = {https://agent-tune.com/research/what-personality-type-are-open-source-models}\n}",
         "csl_json": {
           "id": "huang2026_what_personality_type_are_open_source_models",
           "type": "report",
@@ -30286,7 +30314,7 @@
           },
           "publisher": "AgentTune",
           "genre": "Technical report",
-          "version": "1.2",
+          "version": "1.3",
           "URL": "https://agent-tune.com/research/what-personality-type-are-open-source-models"
         },
         "date": "2026-12-21"
@@ -30370,7 +30398,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?: 4 families, Agreeableness from 44.1 to 46.9 out of 50, and the steadiest answers from GPT Astra. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Across the 4 families on this page, Agreeableness runs from 44.1 to 46.9 out of 50, and GPT Astra gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -31057,7 +31085,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Across the 4 families on this page, Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
       },
       "primary_headline": "fable-intj",
       "headlines": [
@@ -31544,7 +31572,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "What personality type does Google Gemini test as across Pro, Flash, and Gemma?: 3 families, Agreeableness from 43.4 to 44.8 out of 50, and the steadiest answers from Gemini Flash & Hydrogen. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Across the 3 families on this page, Agreeableness runs from 43.4 to 44.8 out of 50, and Gemini Flash & Hydrogen gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
       },
       "primary_headline": "clear-type",
       "headlines": [
@@ -32094,7 +32122,7 @@
         "value": null,
         "label": null,
         "note": null,
-        "verdict": "What personality type do Meta Muse and Llama test as?: 3 families, Agreeableness from 40.9 to 49.5 out of 50, and the steadiest answers from Muse Wonder. Open a family profile for its tuning notes and the matching template."
+        "verdict": "Across the 3 families on this page, Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers. Open a family profile for its tuning notes and the matching template."
       },
       "primary_headline": "wonder-intj",
       "headlines": [

@@ -154,7 +154,7 @@
       }
     ]
   },
-  "verdict": "What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template.",
+  "verdict": "Across the 4 families on this page, Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers. Open a family profile for its tuning notes and the matching template.",
   "actions": [
     {
       "label": "Browse model profiles",

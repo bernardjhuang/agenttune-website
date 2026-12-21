@@ -31,7 +31,7 @@
       "version": "1.3",
       "type": "correction",
       "title": "DeepSeek token rise shown as a percent; 330.625 rounds to 330.62",
-      "change": "The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).",
+      "change": "The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the rules for AI agents. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20). The text and the first key finding now give the rise as +46.3% too (+46.25% from the exact means, kept in the note and the limits).",
       "before": "Headline table: +46.25 points; unanimous-peers mean 330.63.",
       "after": "Headline table: 46.3% (exploratory, n = 16 per mean); unanimous-peers mean 330.62."
     }

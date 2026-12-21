@@ -1,6 +1,6 @@
 # What personality type does Claude test as?
 
-> Answer: What personality type does Claude test as?: 4 families, Agreeableness from 38.0 to 47.1 out of 50, and the steadiest answers from Claude Fable. Open a family profile for its tuning notes and the matching template.
+> Answer: Across the 4 families on this page, Agreeableness runs from 38.0 to 47.1 out of 50, and Claude Fable gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-claude#cite
 
@@ -278,7 +278,7 @@ Our sample is too small for that conclusion. Each current version rejected all t
 
 ## Revisions
 
-- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The hero tile "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
+- Dec 21, 2026 **Version 1.1.** Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The first key finding "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
 
 - Dec 12, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 

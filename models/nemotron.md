@@ -342,7 +342,7 @@ The Big Five survey sums 10 questions per trait on a 10–50 scale, while the 60
 ### Cite this page
 
 ```
-Huang, B. (2026). What Nemotron is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/nemotron
+Huang, B. (2026, December 20). What Nemotron is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/nemotron
 ```
 
 ```

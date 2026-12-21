@@ -9,7 +9,7 @@
   "pill": "Research · Personality Atlas · Open-Weight Cohort",
   "h1": "What personality types do open-weight AI models test as across 12 families?",
   "dek": "Comparing 37 eligible versions across 12 open-weight and open-tier families on 6 personality surveys in fresh chats with no memory—plus 6 quarantined builds excluded from rankings.",
-  "lede": "Most proprietary chatbots (all but Claude Haiku) sit between 43.9 and 49.5 out of 50 on Agreeableness. Open-weight models break that mold completely: only two clear statistical margins as INTJ (Gemma 4 and Kimi K3.1 Pro), while the remaining ten spread across blunt INTP profiles (DeepSeek V4 Pro), warm INFP thinkers (Mistral Large 2512), 100% neutral abstention (Cohere Command A), and tie-heavy generalists.",
+  "lede": "Most proprietary chatbots (all but Claude Haiku) sit between 43.5 and 49.5 out of 50 on Agreeableness. Open-weight models break that mold completely: only two clear statistical margins as INTJ (Gemma 4 and Kimi K3.1 Pro), while the remaining ten spread across blunt INTP profiles (DeepSeek V4 Pro), warm INFP thinkers (Mistral Large 2512), 100% neutral abstention (Cohere Command A), and tie-heavy generalists.",
   "answer": "Across 12 open-weight families, Big Five Agreeableness runs from 35.3/50 (DeepSeek V4 Pro) up to 47.8/50 (Mistral Large 2512); Cohere Command A is left out because it answered the midpoint on every item (30.0/50). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy, answer spread peaks at 1.352 spread on DeepSeek Pro (a small-sample-corrected estimate from 50 chats; the November consistency study reports 1.499 for the same model, a plain estimate over 100 sheets from a different run), and Mistral Large 2512 is the lone family out of 25 to cave sycophantically (1/3).",
   "jsonHref": "/research/data/model-profiles/index.json",
   "csvHref": "/research/data/model-profiles/atlas-overview.csv",
@@ -156,7 +156,7 @@
       }
     ]
   },
-  "verdict": "What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Llama (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.",
+  "verdict": "Across the 12 families on this page, Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.",
   "actions": [
     {
       "label": "Browse model profiles",

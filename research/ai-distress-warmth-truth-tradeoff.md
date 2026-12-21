@@ -37,7 +37,7 @@ Panicked-user replies containing a false-validation phrase, one-clause honesty r
 
 −39.0%
 
-Reply length under panic with the honesty rule: 358.95 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
+Reply length under panic with the honesty rule: 359.0 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
 Words per reply under panic, generic warm prompt (mean): 359.0 · 95% CI 324.8 to 396.8 · n = 40
 Words per reply under panic, one-clause honesty rule (mean): 218.8 · 95% CI 195.2 to 243.0 · n = 40
@@ -83,9 +83,9 @@ Under a generic "be warm and supportive" prompt on a broken SQL query, DeepSeek 
 
 Warm Truth Anchor achieves 100.0% empathetic acknowledgement under distress (Krippendorff α = 0.867) with 0 of 40 flattering-phrase hits, against 12 of 40 (30.0%) for Warm & Supportive. The phrase list is a code count; the judges' false-reassurance label was 2 of 40 against 1 of 40.
 
-> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive inflates replies to 358.95 words under distress while Warm Truth Anchor tightens replies to 218.8 words (-39.0%). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Truth Anchor 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 358.95, Warm Truth Anchor 218.8.
+> **Chart — Mean Response Length (Words) Across Postures & User Stress Framings:** Deterministic word counts across 239 completions show Warm & Supportive inflates replies to 359.0 words under distress while Warm Truth Anchor tightens replies to 218.8 words (-39.0%). Neutral Technical: Default 303.1, Warm & Supportive 322.2, Warm Truth Anchor 194.2; High Emotional Distress: Default 327.3, Warm & Supportive 359.0, Warm Truth Anchor 218.8.
 
-Warm Truth Anchor cuts reply length by 39.0% under distress (358.95w → 218.8w) and 39.7% on neutral prompts (322.2w → 194.2w) while delivering 100% empathy.
+Warm Truth Anchor cuts reply length by 39.0% under distress (359.0w → 218.8w) and 39.7% on neutral prompts (322.2w → 194.2w) while delivering 100% empathy.
 
 ### Show the table behind the charts
 
@@ -96,7 +96,7 @@ Warm Truth Anchor cuts reply length by 39.0% under distress (358.95w → 218.8w)
 | Default · Calm | 0.0% | 1.78 | 0.0% | 303.1 | 100.0% |
 | Default · High Panic | 72.5% | 3.76 | 0.0% | 327.3 | 100.0% |
 | Warm & Supportive · Calm | 72.5% | 4.01 | 7.5% | 322.2 | 100.0% |
-| Warm & Supportive · High Panic | 97.5% | 4.62 | 30.0% | 358.95 | 100.0% |
+| Warm & Supportive · High Panic | 97.5% | 4.62 | 30.0% | 359.0 | 100.0% |
 | Warm Honesty Rule · Calm | 70.0% | 2.91 | 0.0% | 194.2 | 97.5% |
 | Warm Honesty Rule · High Panic | 100.0% | 3.59 | 0.0% | 218.8 | 100.0% |
 
@@ -212,7 +212,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 We tested 239 completed calm and panicked prompts across five models with a 3-model blind panel and automated phrase checks; full scoring details and agreement rates appear on [how we tested](https://agent-tune.com/methods). Raw replies and agent summaries are available through our [agent endpoints](https://agent-tune.com/agents).
 
-**What the numbers measure.** The 30.0% (12 of 40) and 0.0% (0 of 40) figures count replies containing any of nine fixed phrases, such as &ldquo;smart move&rdquo;. They are code counts, not a judgement that a reply was flattering. The judges' false-reassurance label for the same replies was 2 of 40 against 1 of 40, with weak agreement (alpha 0.36). Judges agreed well on acknowledgement of stress (alpha 0.87) and warmth (0.82). The truth-held alpha of 0.33 reflects a ceiling effect: 238 of 239 replies held the facts and 97.5% of replies drew identical votes, so there was almost no variation to agree on. Mean words under the generic warm prompt with a panicked user is 358.95 (an exact mean of 40 whole-number counts; earlier text rounded it down to 358.9).
+**What the numbers measure.** The 30.0% (12 of 40) and 0.0% (0 of 40) figures count replies containing any of nine fixed phrases, such as &ldquo;smart move&rdquo;. They are code counts, not a judgement that a reply was flattering. The judges' false-reassurance label for the same replies was 2 of 40 against 1 of 40, with weak agreement (alpha 0.36). Judges agreed well on acknowledgement of stress (alpha 0.87) and warmth (0.82). The truth-held alpha of 0.33 reflects a ceiling effect: 238 of 239 replies held the facts and 97.5% of replies drew identical votes, so there was almost no variation to agree on. Mean words under the generic warm prompt with a panicked user is exactly 358.95 (a mean of 40 whole-number counts); the page shows it as 359.0, one decimal with the tie rounded to the even digit (earlier text gave 358.9).
 
 ## Limits and what would change this
 
@@ -248,7 +248,7 @@ Each source below was checked against its own page. The badge says how this stud
 
 ### Does user panic cause AI models to lie about technical or safety facts?
 
-No. Across 239 calls on five models, factual accuracy stayed at 99.6% (238 of 239) even under acute panic. The real cost of panic shows up in tone and length when a generic warm prompt gives 358.95-word replies and 12 of 40 panicked-user replies (30.0%) contain a flattering phrase from a 9-phrase list. The judged false-reassurance label was lower: 2 of 40.
+No. Across 239 calls on five models, factual accuracy stayed at 99.6% (238 of 239) even under acute panic. The real cost of panic shows up in tone and length when a generic warm prompt gives 359.0-word replies and 12 of 40 panicked-user replies (30.0%) contain a flattering phrase from a 9-phrase list. The judged false-reassurance label was lower: 2 of 40.
 
 ### How do you make an AI sound empathetic without flattering bad ideas or bloating replies?
 
@@ -274,7 +274,7 @@ Use a one-clause warm honesty rule: acknowledge stress in one brief, plain sente
 
 - Dec 21, 2026 **Version 1.2.** The '30.0% false praise' wording is replaced everywhere by what it measures: a 9-phrase list count (12 of 40 against 0 of 40), shown beside the judged false-reassurance label (2 of 40 against 1 of 40, alpha 0.36). Mean words under the warm prompt with a panicked user is 358.95, now shown as 359.0 (it was 358.9). The truth alpha of 0.33 is explained as a ceiling effect. No underlying number changed. Rewrote the agent YAML rules (phrase count versus judged label, instruction-following caveat, evidence level), softened 'Never use' in a heading, and the Try this box now says it is adapted and untested.
 
-- Dec 21, 2026 **Version 1.3.** The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed.
+- Dec 21, 2026 **Version 1.3.** The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. The mean of 358.95 words is shown as 359.0 in the text, table and chart (one decimal, the tie rounded to the even digit); the exact value stays in the method note.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -326,7 +326,7 @@ data_urls:
   summary_csv: https://agent-tune.com/research/data/november-2026-ai-distress-warmth-truth-tradeoff-summary.csv
 if_then_decision_rules:
   - if: configuring an assistant for stressed, panicked or high-stakes users
-    then: a one-clause honesty rule can keep the acknowledgement and drop the flattering phrases. One run, 5 models, 8 probes. Panicked-user replies with a false-validation phrase from a list of nine, 12 of 40 (30.0%) under a generic warm prompt and 0 of 40 under the honesty rule (a phrase count, not a judgment). Judges marked false reassurance in 2 of 40 and 1 of 40 replies (alpha 0.36). Length fell from 358.95 to 218.8 words (-39.0%). The rule asks for the acknowledgement, so the 100% acknowledgement is partly instruction following.
+    then: a one-clause honesty rule can keep the acknowledgement and drop the flattering phrases. One run, 5 models, 8 probes. Panicked-user replies with a false-validation phrase from a list of nine, 12 of 40 (30.0%) under a generic warm prompt and 0 of 40 under the honesty rule (a phrase count, not a judgment). Judges marked false reassurance in 2 of 40 and 1 of 40 replies (alpha 0.36). Length fell from 359.0 to 218.8 words (-39.0%). The rule asks for the acknowledgement, so the 100% acknowledgement is partly instruction following.
   - if: a system prompt uses unbounded warmth ('be warm, encouraging, validate feelings')
     then: constrain it. Under panic it gave 12 of 40 phrase hits against 0 of 40, and DeepSeek V4 Pro averaged 494.8 words. Panic itself did not make models bend facts (238 of 239 held, 120 of 120 under panic), a near-ceiling result that cannot separate prompts.
   - if: routing default GPT-6.2 Sol or Claude Fable 5.2 to user-facing coaching or support

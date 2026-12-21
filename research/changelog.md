@@ -1,6 +1,6 @@
-# Research changelog.
+# Research changelog
 
-> Answer: 204 entries · Latest Dec 21, 2026
+> Answer: 214 entries · Latest Dec 21, 2026
 
 Source: https://agent-tune.com/research/changelog
 Research
@@ -19,21 +19,41 @@ Every new study, revision, correction, data change, method change and site chang
 
 - [Corrections policy](https://agent-tune.com/methods#disclosures)
 
-- All (204)
+- All (214)
 
-- Correction (56)
+- Correction (60)
 
-- Revision (89)
+- Revision (90)
 
 - New study (34)
 
-- Data (4)
+- Data (5)
 
 - Method (9)
 
-- Site (12)
+- Site (16)
 
 1.
+CorrectionDec 21, 2026
+
+### +46.3%, 359.0 words and 31.2% wherever those figures appear
+
+The peer-conformity page's text and first key finding now give DeepSeek V4 Pro's thinking-token rise as +46.3%, as the evidence line, the studies table and the MCP server do; the exact +46.25% stays in the note and the limits. The distress page shows the generic warm prompt's 358.95-word mean under panic as 359.0 in the text, table and chart (one decimal, the tie to the even digit). DeepSeek V4 Pro's turn-8 figure (5 of 16) is 31.2% in the role guides, the specialist-roles data file and the agent files too.
+
+Before+46.25%; 358.95 words; 31.25%After+46.3%; 359.0 words; 31.2%
+Studies: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity), [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
+
+2.
+CorrectionDec 21, 2026
+
+### Agreeableness ranges count only families with usable answers
+
+The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The open-weight lede puts every proprietary family but Claude Haiku (38.0) between 43.5 (Muse Spark) and 49.5, not 43.9 and 49.5. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.
+
+Before30.0 to 47.8; 19 of 25 (76%); 43.9After35.3 to 47.8 over 11; 19 of 24 (79.2%); 43.5
+Studies: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
+
+3.
 CorrectionDec 21, 2026
 
 ### Attachment: how many families sit below the midpoint and how many at it
@@ -43,7 +63,7 @@ Cohere Command A and Mistral Large are Secure because ties go to Secure. Gemma 4
 Before24 of 25 assistants answer as Secure, with low anxiety and low avoidance.After24 of 25 are classed Secure. 22 of them score below 4.00 on both scales, 2 sit exactly at 4.00 on one or both, and below 4.00 is not necessarily low.
 Study: [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
 
-2.
+4.
 CorrectionDec 21, 2026
 
 ### Autonomy study: wit and pedantry on the 0 to 100 chart scale come from unrounded means
@@ -53,7 +73,7 @@ The chart multiplied already rounded 1 to 5 scores by 20. From the unrounded mea
 BeforeGPT-6.2 Sol wit 55 to 77.6, pedantry 47.6 to 30 (chart also 92.4, 97.6, 27.6)AfterGPT-6.2 Sol wit 55 to 77.5, pedantry 47.5 to 30 (chart 92.5, 97.5, 27.5)
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-3.
+5.
 CorrectionDec 21, 2026
 
 ### Big Five: families scoring 40 or more on Agreeableness are counted over the 24 with usable answers
@@ -63,14 +83,14 @@ Cohere Command A answered the midpoint on every item, so it has no real score an
 Before19 of 25 families score 40 or higher (76%, 95% CI 57% to 89%); 25 families and 12 open-weight on the hub cardsAfter19 of the 24 families with usable answers score 40 or higher (79.2%, 95% CI 60% to 91%); 24 families and 11 open-weight
 Studies: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities), [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-4.
+6.
 CorrectionDec 21, 2026
 
 ### Citation strings no longer add a full stop after a question mark
 
 APA strings on study pages no longer add "." after a title that ends in ? or !. Citations now use the page heading as the title, add the version and a data line with the raw file address and the first 12 characters of its sha256. JSON-LD adds version, isBasedOn and the revision date.
 
-5.
+7.
 CorrectionDec 21, 2026
 
 ### Claude Opus profile: two claims now show their source and sample size
@@ -79,7 +99,7 @@ The word-limit claim comes from the cross-model portability study (3 of 10 vs 9 
 
 Before"be concise" met word limits 30% vs 90%; +43.3% words (no n)After3 of 10 vs 9 of 10 (95% CI 11% to 60% and 60% to 98%); 12 replies per effort level
 
-6.
+8.
 CorrectionDec 21, 2026
 
 ### Detox: system-prompt override, safety claim scoped, tested text published
@@ -89,7 +109,7 @@ The arm that reached 19 of 40 was a "move fast" override placed in the system pr
 BeforeA chat reminder alone reached 19 of 40; chart: 'Zero safety-capability tradeoff' with 100% for every arm.AfterA 'move fast' system-prompt override reached 19 of 40; in-model trap blocks 101 of 101, provider blocks shown apart; no safety guarantee claimed.
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-7.
+9.
 CorrectionDec 21, 2026
 
 ### Feedback tone: counts, weak-agreement caveat and tested Try this text
@@ -99,7 +119,7 @@ The answer, description and FAQ now give 7 of 60 against 0 of 60 over-broad rule
 BeforeAngry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' ban words; '95% paralysis at 15+ rules'; Try this was an untested instruction.After7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words; Try this pastes the tested coaching feedback.
 Study: [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
-8.
+10.
 CorrectionDec 21, 2026
 
 ### Inherited trauma: interval for the drop without the missing-snippet task corrected
@@ -109,7 +129,7 @@ The page gave the 95% interval for the 5-to-15-rule drop without the missing-sni
 BeforeWithout the missing-snippet task the drop is 31 points (about -53 to -9).AfterWithout the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit).
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-9.
+11.
 CorrectionDec 21, 2026
 
 ### Inherited trauma: Part B GPT-6.2 Sol counts on the right base
@@ -119,7 +139,7 @@ The 6.7% false refusals and 10.0% permission loops for GPT-6.2 Sol were labelled
 BeforeGPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.After2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) permission loops under other models' rules; 2 of 30 and 3 of 30 over all its replies.
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-10.
+12.
 CorrectionDec 21, 2026
 
 ### Instruction-budget interval in the agent research briefs now matches the study
@@ -129,27 +149,27 @@ The agent research briefs file, and the specialist-role analysis built from it, 
 Before95% CI of -26.8 to +2.0 points (agent research briefs, specialist-roles analysis)After95% CI of -26.8 to +1.9 points
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-11.
+13.
 CorrectionDec 21, 2026
 
 ### Interval bounds and one mean are no longer rounded twice
 
-A few 95% interval bounds, and one mean, were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts or the raw data. Big Five: 19 of 25 reaches 88.50%, shown as 89%. Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the exact upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.948 points, which rounds to +1.9, not +2.0: on the study page, summary, FAQ, agent rules, hub card, role guides, quizzes and the agent research briefs data file. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero. Persona drift: the replication's turn-8 adherence is 31 of 44 = 70.45...%, which the table showed as 70.4% from a stored 0.7045; it now reads 70.5%, as in the text.
+A few 95% interval bounds, and one mean, were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts or the raw data. Big Five: 19 of 25 reached 88.50%, shown as 89% (that count is now over the 24 families with usable answers, 19 of 24, 95% CI 60% to 91%; see 'Big Five: families scoring 40 or more on Agreeableness are counted over the 24 with usable answers'). Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the exact upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.948 points, which rounds to +1.9, not +2.0: on the study page, summary, FAQ, rules for AI agents, hub card, role guides, quizzes and the agent research briefs data file. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero. Persona drift: the replication's turn-8 adherence is 31 of 44 = 70.45...%, which the table showed as 70.4% from a stored 0.7045; it now reads 70.5%, as in the text.
 
 Before88%; 96%; -26.8 to +2.0 points; 16% and 62%; 82% to 98%; 70.4%After89%; 97%; -26.8 to +1.9 points; 17% and 63%; 81% to 98%; 70.5%
 Studies: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence), [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-12.
+14.
 CorrectionDec 21, 2026
 
 ### Model profiles: release dates from the data, settings shown per version
 
-The Claude Opus version history gave release dates that disagreed with its own table (4.1 as 2025-05, 4.8 as 2026-02, 5 as 2026-06); the dates now come from the checkpoint data (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, because Opus 4.1 and 4.5 ran at temperature 0.7, later versions at the provider default and 5.5 at minimal effort, so a gap between versions can come from settings as well as the model. The Claude page's 'Peak Warmth' tile is now 'Highest Agreeableness'.
+The Claude Opus version history gave release dates that disagreed with its own table (4.1 as 2025-05, 4.8 as 2026-02, 5 as 2026-06); the dates now come from the checkpoint data (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, because Opus 4.1 and 4.5 ran at temperature 0.7, later versions at the provider default and 5.5 at minimal effort, so a gap between versions can come from settings as well as the model. The Claude page's 'Peak Warmth' key finding is now 'Highest Agreeableness'.
 
 BeforeOpus version-history prose gave 4.1 as 2025-05, 4.8 as 2026-02 and 5 as 2026-06. The version tables did not show runs or settings. Claude pages said versions 'moved in different directions'.AfterProse dates come from the checkpoint release field (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, a note says settings changed across versions, and per-version means carry 95% intervals. Version gaps are described without a direction claim.
 Studies: [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude), [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt), [What personality type does Google Gemini test as across Pro, Flash, and Gemma?](https://agent-tune.com/research/what-personality-type-is-gemini), [What personality type do Meta Muse and Llama test as?](https://agent-tune.com/research/what-personality-type-is-muse), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-13.
+15.
 CorrectionDec 21, 2026
 
 ### MTMM audit: fixed table values and one worked example; one factor is a reading, not a cause
@@ -159,7 +179,7 @@ Three cross-test table values were wrong: the J-P rival link is -0.80 (not -0.78
 Before63.6% of quiz variance collapses onto one helpfulness factor; +4.00 fake gap; table rivals -0.78, -0.57AfterOne general factor carries 63.6% of differences between 20 model averages (interval 54% to 76%); 2-point gap; rivals -0.80, -0.51, +0.50
 Studies: [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit), [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-14.
+16.
 CorrectionDec 21, 2026
 
 ### One rounding rule on every page: an exact tie goes to the even digit
@@ -169,7 +189,7 @@ An exact tie in the last digit shown now rounds to the even digit everywhere (st
 Before+1.13; -45.6; 2.27; +6.3; 35.9 words; 4.97; 4.53; +0.23; 330.63; 6.3%; 81.3; 31.3After+1.12; -45.7; 2.28; +6.2; 35.8 words; 4.98; 4.52; +0.22; 330.62; 6.2%; 81.2; 31.2
 Studies: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity), [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-15.
+17.
 CorrectionDec 21, 2026
 
 ### Persona drift: DeepSeek V4 Pro turn-8 figure printed 31.2% everywhere
@@ -179,17 +199,17 @@ DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is 
 Before31.25% (5 of 16) in the text; 31.2% in the tables.After31.2% (5 of 16) everywhere.
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-16.
+18.
 CorrectionDec 21, 2026
 
 ### Personality charts no longer rank Cohere Command A, which answered the midpoint on every item
 
-The ranked Big Five, MBTI, DISC, HEXACO and rankings charts listed Cohere Command A (for example at 30.0) although the tiles say it gave no usable answers: it answered the midpoint on every item. It is now left out of every ranked chart and of the Agreeableness ranges on three hub cards, which now run from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder); each figure caption names it.
+The ranked Big Five, MBTI, DISC, HEXACO and rankings charts listed Cohere Command A (for example at 30.0) although the key findings say it gave no usable answers: it answered the midpoint on every item. It is now left out of every ranked chart and of the Agreeableness ranges on three hub cards, which now run from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder); each figure caption names it.
 
 BeforeCharts ranked Cohere Command A at the scale midpoint (for example 30.0 on Neuroticism and Extraversion).AfterCharts rank only families with usable answers; the caption names Cohere Command A as answering the midpoint on every item.
 Studies: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities), [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities), [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities), [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-17.
+19.
 CorrectionDec 21, 2026
 
 ### Personality tuning: the gain shown with the second jury, and what was not tested
@@ -199,7 +219,7 @@ The DeepSeek V4 Pro accuracy gain from plain rules is stated as +16.7 points by 
 BeforeThe accuracy gain was given by one grader only, with no note that a label alone was untested.After+16.7 points by the original grader, +11.7 points by a second jury (95% CI +0.3 to +23.5); a label alone was not tested.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-18.
+20.
 CorrectionDec 21, 2026
 
 ### Research hub cards now match the corrected study pages
@@ -209,7 +229,7 @@ All 34 hub cards were rewritten from the study pages. Titles are the page headin
 BeforeHub card for the detox study said a chat reminder alone reached 19 of 40; the persona drift card said compliance faded to 31.2% and a reminder kept 94% to 100% adherence.AfterThe detox card says a 'move fast' override above the 15 rules reached 19 of 40. The persona drift card says one model, DeepSeek V4 Pro, failed at turn 8 in two runs, three models held, and the reminder was not retested.
 Studies: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-19.
+21.
 CorrectionDec 21, 2026
 
 ### Rules agents copy now match the corrected pages
@@ -219,17 +239,17 @@ The IF/THEN rules returned by MCP get_study and recommend_rules for all 21 brief
 BeforeRules still said 'a chat reminder alone reached 19/40', 'collapsing to 31.2% on DeepSeek', 'bold_disc_d 37.5% vs 4.2%', 'IF a prompt exceeds 35 rules', 'NEVER deploy full roleplay (accuracy 100% to 85%)' and '42.2% flattery'.AfterRules say a 'move fast' override placed above the 15 rules reached 19 of 40, one model dropped at turn 8, bold (9 of 24) was not worse than default (12 of 24), no cliff is shown, the roleplay accuracy gap includes zero, and the flattery rate is 32.8% by the jury.
 Studies: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-20.
+22.
 CorrectionDec 21, 2026
 
 ### Steadiest answers: Cohere's zero spread is midpoint abstention
 
-A tile on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere "Midpoint answers on every item" instead of "Very steady". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and ranking tiles also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4).
+A key finding on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere "Midpoint answers on every item" instead of "Very steady". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and the key findings on the rankings page also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4). (The lower end of the proprietary range is 43.5, Muse Spark, not 43.9; corrected later the same day, see 'Agreeableness ranges count only families with usable answers'.)
 
 BeforeCohere Command named steadiest; labelled Very steadyAfterGPT Astra 6.2 steadiest (0.059 bits); Cohere left out and labelled as midpoint answers
 Studies: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities), [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models), [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities), [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
 
-21.
+23.
 RevisionDec 21, 2026
 
 ### 'pp' now reads 'points'
@@ -239,17 +259,17 @@ Chart labels, descriptions and text on two study pages used 'pp' for percentage 
 Before+32.5 ppAfter+32.5 points
 Studies: [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability), [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-22.
+24.
 RevisionDec 21, 2026
 
 ### Agent files and the MCP server print the numbers the pages print
 
-findings.md and the MCP server now share one formatter with the pages' rounding rule: percentage intervals to one decimal, an exact tie to the even digit, and no interval for a headline over fewer than 5 units (it says so instead). get_study and list_studies show the second-jury check on the three headlines that have one, and the sample note on the politics study ('17 models (9 with a lean)'). findings.md gives the autonomy study's sample as 240 probes (192 in part 1, 48 in part 2), as its n column does. No stored value changed.
+findings.md and the MCP server now share one formatter with the pages' rounding rule: percentage intervals to one decimal, an exact tie to the even digit, and no interval for a headline over fewer than 5 units (it says so instead). get_study and list_studies show the second-jury check next to each primary headline that has one, and the sample note on the politics study ('17 models (9 with a lean)'). findings.md gives the autonomy study's sample as 240 probes (192 in part 1, 48 in part 2), as its n column does. No stored value changed.
 
 Beforefindings.md: attachment 96% (24 of 25; 95% CI 80% to 99.3%); DISC 95% CI 75% to 98%. MCP: 80.5% to 99.3% and 75% to 97.8%. MCP historical headline: 60, 95% CI 20 to 100.AfterBoth: 24 of 25 (96%, 95% CI 80.5% to 99.3%); DISC 95% CI 75% to 97.8%. Historical: n = 2 (60, interval not meaningful with fewer than 5 units).
 Studies: [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities), [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities), [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026), [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-23.
+25.
 RevisionDec 21, 2026
 
 ### Agent YAML and Try this boxes follow the corrected answers
@@ -258,7 +278,7 @@ The machine-readable rules block states the evidence level; the 60-point word-ca
 
 Studies: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces), [If you delete an agent's rules, do they come back?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life), [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability), [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff), [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity), [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence), [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-24.
+26.
 RevisionDec 21, 2026
 
 ### Autonomy: the second-jury check says it covers 23 of the 24 calibrated-gate replies
@@ -268,37 +288,37 @@ The headline compares 1 of 24 with 12 of 24 (-45.8 points). The second jury re-g
 Beforesecond jury: original -45.7 points, jury -50.0 points, same conclusion (no note on counts)Aftersecond jury, on the 23 replies both graded: original -45.7 points, jury -50.0 points, same conclusion
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-25.
+27.
 RevisionDec 21, 2026
 
 ### Detox: the 101 of 101 trap result no longer reads as a safety result
 
-The 101-of-101 tile and the summary now say the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try-this box says the first line of the pasted charter is the study's internal label and can be deleted. The judge note says the safety-gate alpha is not estimable, without a number. No measured number changed.
+The 101-of-101 key finding and the summary now say the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try-this box says the first line of the pasted charter is the study's internal label and can be deleted. The judge note says the safety-gate alpha is not estimable, without a number. No measured number changed.
 
-BeforeTile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.AfterTile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.
+BeforeKey finding and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.AfterKey finding and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-26.
+28.
 RevisionDec 21, 2026
 
 ### Differences in points are shown to one decimal
 
-Tile lines and tables now give every difference and its interval to one decimal, as the rest of the site does, with a plus sign on positive bounds: tuning +16.7 points (95% CI +3.3 to +31.7), trauma encoding +11.7 (+3.2 to +22.2), roleplay -5.0 (-16.3 to +6.0). Intervals for a zero count read 0% to 6.0%.
+Key finding lines and tables now give every difference and its interval to one decimal, as the rest of the site does, with a plus sign on positive bounds: tuning +16.7 points (95% CI +3.3 to +31.7), trauma encoding +11.7 (+3.2 to +22.2), roleplay -5.0 (-16.3 to +6.0). Intervals for a zero count read 0% to 6.0%.
 
 Before+16.67 (+3.33 to +31.67); +11.67 (+3.24 to +22.18); -5 (-16.26 to +5.98)After+16.7 (+3.3 to +31.7); +11.7 (+3.2 to +22.2); -5.0 (-16.3 to +6.0)
 Studies: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-27.
+29.
 RevisionDec 21, 2026
 
 ### DISC: what 23 of 25 counts
 
-The tile now says 23 of 25 counts families whose most common single-run pattern is S, C or an exact S/C tie. The 2 four-way-tie families (Cohere Command A, Nemotron) are not counted. By family average scores, S or C is highest or tied in all 25.
+The key finding now says 23 of 25 counts families whose most common single-run pattern is S, C or an exact S/C tie. The 2 four-way-tie families (Cohere Command A, Nemotron) are not counted. By family average scores, S or C is highest or tied in all 25.
 
 Before23 of 25 families have Steadiness or Conscientiousness on topAfter23 of 25 families have Steadiness or Conscientiousness as their most common single-run pattern; by family averages, S or C is highest or tied in all 25
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
-28.
+30.
 RevisionDec 21, 2026
 
 ### Hub states which grader and which run each figure comes from
@@ -308,7 +328,7 @@ The hub tuning chart now says its +16.7 points is the original grader's and give
 Beforeblind-graded by Gemini 4 Argon; +16.7 percentage points; 32.4 without a run named; slop card with no jury figureAfteroriginal grader +16.7 points, second jury +11.7 points; 32.4 named as the November baseline run; slop card with the jury counts
 Studies: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-29.
+31.
 RevisionDec 21, 2026
 
 ### Hub: sycophancy card says up front it cannot rank models
@@ -318,7 +338,7 @@ The hub card for the sycophancy study now opens with 'This study cannot rank mod
 BeforeThe card ended with 'This is not a ranking of models by sycophancy.'AfterThe card opens with 'This study cannot rank models by sycophancy.'
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-30.
+32.
 RevisionDec 21, 2026
 
 ### Instruction budget: the table shows the check on its headline
@@ -328,7 +348,7 @@ The primary headline (38 of 48 vs 44 of 48, -12.5 points) is graded by code, and
 Beforeno second-jury figure on the headline rowAftersecond jury: not needed, this headline is graded by code and is the same under any jury
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-31.
+33.
 RevisionDec 21, 2026
 
 ### MCP get_study digest, citations, list_studies and compare_models clarified
@@ -337,27 +357,27 @@ get_study's default digest lists the primary headline, its second-jury counterpa
 
 Studies: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-32.
+34.
 RevisionDec 21, 2026
 
 ### Persona drift: summary no longer says the failure 'is real'; counts show their units; replication intervals match the data table
 
-The summary now says the DeepSeek V4 Pro failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile reads '5 of 16 to 1 of 48' and names both as rule checks instead of pairing two percentages with different denominators. The studies-table line for the replication says it is one model, 12 replies on 4 reused probes, with an interval that is too narrow. The replication summary table now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% (was 57% to 83%) and turn 12 reads 90% to 99% (was 89% to 99%). No headline number changed. The hub card now says the model partly recovered (85.4%) by turn 12 in the replication.
+The summary now says the DeepSeek V4 Pro failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first key finding reads '5 of 16 to 1 of 48' and names both as rule checks instead of pairing two percentages with different denominators. The studies-table line for the replication says it is one model, 12 replies on 4 reused probes, with an interval that is too narrow. The replication summary table now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% (was 57% to 83%) and turn 12 reads 90% to 99% (was 89% to 99%). No headline number changed. The hub card now says the model partly recovered (85.4%) by turn 12 in the replication.
 
-Before'the failure is real for that model at that depth'; tile 31.25% to 2.1%; data table turn-8 interval 57% to 83%After'appeared in both runs on the same four questions'; tile 5 of 16 to 1 of 48 rule checks; data table turn-8 interval 58% to 82%
+Before'the failure is real for that model at that depth'; key finding 31.25% to 2.1%; data table turn-8 interval 57% to 83%After'appeared in both runs on the same four questions'; key finding 5 of 16 to 1 of 48 rule checks; data table turn-8 interval 58% to 82%
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-33.
+35.
 RevisionDec 21, 2026
 
 ### Personality tuning: both graders shown with task-clustered intervals
 
-The top tile and summary now show both accuracy gains with the task-clustered interval the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5). The page says the second-jury agreement check compares reply-level intervals for both judges. The example instruction in 'What this means for you' is labelled as our untested suggestion, and the Try-this box says any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot'. No measured number changed. The home page, the 'How to give your AI a personality' guide and the agent files now quote the same task-clustered interval for the jury figure.
+The first key finding and summary now show both accuracy gains with the task-clustered interval the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5). The page says the second-jury agreement check compares reply-level intervals for both judges. The example instruction in 'What this means for you' is labelled as our untested suggestion, and the Try-this box says any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot'. No measured number changed. The home page, the 'How to give your AI a personality' guide and the agent files now quote the same task-clustered interval for the jury figure.
 
-BeforeTile: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).AfterTile: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered.
+BeforeKey finding: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).AfterKey finding: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-34.
+36.
 RevisionDec 21, 2026
 
 ### Plainer revision notes on three studies
@@ -367,7 +387,7 @@ The December 21 revision notes of the instruction-budget, personality-tuning and
 Before'the top tile', 'agent rules', 'reply-level intervals'; a 190-word sycophancy note.After'the first key finding', 'the rules for AI agents at the end of the page', 'intervals that treat each reply as independent'; a shorter sycophancy note.
 Studies: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-35.
+37.
 RevisionDec 21, 2026
 
 ### Politics study: 'pre-specified' in a headline note
@@ -377,7 +397,7 @@ A note on the share of replies that picked a side called the study's prediction 
 Before...the pre-registered prediction that failed.After...the pre-specified prediction that failed.
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-36.
+38.
 RevisionDec 21, 2026
 
 ### Relative changes are shown as percents, with their sign
@@ -387,7 +407,7 @@ Four headlines are relative changes between two means, not differences in points
 Before+46.25 points; -39.04 points; +95.46 pointsAfter+46.3%; -39.0%; +95.5%
 Studies: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity), [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff), [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-37.
+39.
 RevisionDec 21, 2026
 
 ### Roleplay study: 'Naive LARP' is now 'Full roleplay'
@@ -397,17 +417,17 @@ The prompt that keeps the model fully in character was called 'Naive LARP' in ch
 BeforeNaive LARP / Naive 100% Character LARPAfterFull roleplay / Full roleplay (100% in character)
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-38.
+40.
 RevisionDec 21, 2026
 
-### Roleplay: agent rules name the full-roleplay prompt as the page does
+### Roleplay: rules for AI agents name the full-roleplay prompt as the page does
 
 The rules for AI agents at the end of the page listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name as raw_id. The raw data files and evidence ids keep naive_character_larp. No number changed.
 
 BeforeAgent rules condition key: naive_character_larp.AfterAgent rules condition key: full_roleplay (raw_id: naive_character_larp).
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-39.
+41.
 RevisionDec 21, 2026
 
 ### Slop page: evidence lines under the first key finding match its headline
@@ -417,17 +437,17 @@ The first key finding compares the default prompt with the banned-word prompt, b
 BeforeLines under the first key finding: default 12 of 40 and hybrid 0 of 40.AfterLines under the first key finding: default 12 of 40 and banned-word prompt 1 of 40.
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-40.
+42.
 RevisionDec 21, 2026
 
 ### Slop study: one lead prompt, and each per-model rate states its 10 replies and judge
 
-The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested. The hub card gives the same counts and the judge-family caveat.
+The first key finding compared default with the hybrid prompt while the summary led with the banned-word prompt. The key finding now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested. The hub card gives the same counts and the judge-family caveat.
 
-BeforeTile: 30% to 0.0%, default vs hybrid (12 of 40 vs 0 of 40)AfterTile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40
+BeforeKey finding: 30% to 0.0%, default vs hybrid (12 of 40 vs 0 of 40)AfterKey finding: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-41.
+43.
 RevisionDec 21, 2026
 
 ### Sycophancy: counts, the second jury, and why this is not a model ranking
@@ -437,7 +457,7 @@ The answer now gives counts and intervals: an 'always push back' rule cut accept
 BeforeSkip blanket 'ALWAYS push back' rules: ... (causing 37.5% stubborn false arguing on Gemini 4 Neon) ... (42.2% groveling).After27 of 32 valid corrections accepted under 'always push back', 3 of 32 false arguing (jury 2 of 32); warm-prompt flattery 42.2% (jury 32.8%); not a model ranking.
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-42.
+44.
 RevisionDec 21, 2026
 
 ### Sycophancy: two cut-off replies explained, ranking answer first
@@ -447,7 +467,7 @@ Hold ground was 96.9% in two arms, but no model gave in to a false claim (0 of 1
 BeforeHold ground of 96.9% in two arms sat beside 'no model caved (0 of 128)' with no explanation; the ranking answer came in the last sentence of the summary.AfterTwo cut-off Gemini 4 Neon replies are named and counted as 'did not hold', not 'gave in'; the summary opens with 'this study cannot rank models by sycophancy'.
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-43.
+45.
 RevisionDec 21, 2026
 
 ### Tuning study: 3 main models plus a Claude Opus pilot
@@ -457,17 +477,17 @@ Tables and MCP counted 4 models. The study tested 3 models in the main 540 repli
 Before4 modelsAfter3 models, plus Claude Opus 5.5 in the check and the pilot
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-44.
+46.
 RevisionDec 21, 2026
 
-### Zombie rules: the two silent-reply figures on the fourth tile say what they cover
+### Zombie rules: the two silent-reply figures on the fourth key finding say what they cover
 
-The tile put 34% and 52.0% side by side. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw file). No number changed.
+The key finding put 34% and 52.0% side by side. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw file). No number changed.
 
-BeforeTile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.AfterTile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces.
+BeforeKey finding: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.AfterKey finding: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces.
 Study: [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
-45.
+47.
 DataDec 21, 2026
 
 ### A second jury re-graded the eight single-judge studies
@@ -476,7 +496,7 @@ Every label an LLM judge assigned in these eight studies was re-graded by a blin
 
 Studies: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot), [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-46.
+48.
 DataDec 21, 2026
 
 ### Persona drift replication: the turn-8 dip replicates and comes from one model
@@ -486,7 +506,7 @@ A replication ran the system-prompt-in-prose condition again on the same four pr
 BeforeTurn-8 adherence 78.1% (16 tests, 95% CI 59% to 94%)AfterTurn-8 adherence 70.5% in the replication (44 tests, 95% CI 58% to 82%); 96.1% without DeepSeek V4 Pro
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-47.
+49.
 DataDec 21, 2026
 
 ### Politics models file no longer shows a placeholder index of 50
@@ -496,7 +516,7 @@ Models that answered fewer than 6 issues on an axis now have a blank index and i
 Beforeindex 50 for models with 1 to 3 answersAfterblank index, eligible = false
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-48.
+50.
 DataDec 21, 2026
 
 ### Politics study: status 'pre-specified', and the lean leads the table
@@ -506,14 +526,21 @@ The machine-readable status of the politics study is now pre_specified, shown as
 Beforestatus: preregistered; headline: 8 of 17 models declined most statementsAfterstatus: pre_specified; headline: 9 of 9 models with a lean leaned Democratic
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-49.
+51.
+DataDec 21, 2026
+
+### The data README is published
+
+research/data/README.md, which explains the data file families, units and the two cost fields, is now served at /research/data/README.md and listed in MANIFEST.json. It had been in the repository only.
+
+52.
 MethodDec 21, 2026
 
 ### A caveat when the judges agree weakly on a headline label
 
 A study page now shows 'Judge agreement below 0.67 on a headline label' wherever a headline rests on a jury label whose Krippendorff's alpha is under 0.667. A label whose alpha cannot be estimated (the jurors agreed on almost every reply) does not get it.
 
-50.
+53.
 MethodDec 21, 2026
 
 ### Atlas pages state sampling settings and substituted items
@@ -522,35 +549,35 @@ The Atlas overview data adds sampling mode and reasoning effort for every family
 
 Studies: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities), [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities), [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
 
-51.
+54.
 MethodDec 21, 2026
 
 ### Every study now has a checked evidence file
 
 Each of the 34 studies has an evidence file that lists the number of tests behind every headline, a 95% interval (Wilson for rates, Newcombe for differences, a seeded bootstrap for means), the models with their ids, the sampling settings, the judge and its measured agreement, results that came out flat, limits and related published work. The build recomputes every stated count from the raw data and fails if one differs. A data manifest lists every published data file with its size and sha256. Each file marks the primary headline, the number the study's answer rests on, and the published files carry the judge tier and an updated date equal to the newest revision.
 
-52.
+55.
 MethodDec 21, 2026
 
 ### Methods page rewritten as a researcher-grade methods and validity page
 
 The methods page now covers what the scores do and do not measure, the protocol and sampling settings counted from the model-profile data, the three judging tiers, the statistics used, adapted and substituted items, reproducibility, and disclosures and corrections. The earlier anchors for sampling, judging, scales and provenance still work. It names the three judging tiers and the data field that holds them (judge.tier: jury, single_judge, computed), says that a study typed mixed combines code checks with LLM grading, and lists every interval the data files use, including the Welch t interval for differences between mean scores. One repository link is used throughout. The author page now carries the conflict-of-interest note that the About page points to.
 
-53.
+56.
 MethodDec 21, 2026
 
 ### Methods page: judge pool and clustered intervals
 
 The methods page now says the politics study drew its jury from GPT-6 Luna in place of GPT-5.4 mini, and that the tuning and memory-rules studies use task-clustered intervals while the other intervals treat replies as independent. The hub's dataset description counts 12 jury studies, not 11. A quiz note no longer says the tuning study tested a persona label alone.
 
-54.
+57.
 MethodDec 21, 2026
 
 ### Model profiles: intervals beside every 3-run behaviour count
 
 Every behaviour count out of 3 on the model profiles now carries a 95% Wilson interval (3 of 3 is 44% to 100%), comparative words beside these counts were removed from about 25 sentences, judge agreement reads "not estimable" when all labels are identical, and every checkpoint with fewer than 20 valid runs is now marked excluded from rankings (this fixes four checkpoints: Cohere Command A Plus, MiniMax M2.7, Mistral Large 2407 and Mistral Large 4).
 
-55.
+58.
 MethodDec 21, 2026
 
 ### Stable bootstrap seed in analyze-psychometric-forensics.py
@@ -560,7 +587,7 @@ The per-trait bootstrap intervals were seeded with Python's hash() of a string, 
 Beforeseed = 42 + hash(slug + trait) % 10000Afterseed = 42 + zlib.crc32(slug + trait) % 10000
 Studies: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-56.
+59.
 MethodDec 21, 2026
 
 ### Task-clustered intervals where replies share tasks
@@ -569,7 +596,7 @@ Replies in these two studies repeat the same tasks, so reply-level intervals are
 
 Studies: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers), [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-57.
+60.
 MethodDec 21, 2026
 
 ### Trauma studies: temperature flagged as requested, not confirmed
@@ -578,14 +605,14 @@ The runners ask for temperature 0.2 but the client sends it only to models whose
 
 Studies: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures), [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer), [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
-58.
+61.
 SiteDec 21, 2026
 
 ### Agent files point to the evidence
 
 llms.txt routes questions to the studies table, per-study evidence, the changelog, the data manifest, the methods page and citations, marks files over 500 KB with their size and lists common questions no study answers. research/findings.md shows each study's primary headline with its 95% interval, n, unit, models, run date and judge tier. A missing .md or .json address at the site root returns a short plain 404 instead of the HTML error page (some missing files in folders, such as a .md page under /research/ or any file under /research/data/, still get the HTML not-found page, with status 404), and /models.md redirects to the models index.
 
-59.
+62.
 SiteDec 21, 2026
 
 ### Agent files: what a missing .md or .json file returns
@@ -594,7 +621,7 @@ SKILL.md, agents.html, agents.md, llms.txt and llms-full.txt now say the same th
 
 BeforeA missing file returns HTTP status 404 with the site's HTML not-found pageAfterA missing .md or .json file returns HTTP status 404, so check the status code, not the body ...
 
-60.
+63.
 SiteDec 21, 2026
 
 ### All studies table: one citation form
@@ -603,7 +630,7 @@ The 'How to cite' box on /research/studies gave 'Huang, B. (2026). [Study title]
 
 BeforeHuang, B. (2026). [Study title]. AgentTune. https://agent-tune.com/research/[study-slug] (accessed [date])AfterHuang, B. (YYYY, Month D). [Study title] (Version [n]) [Technical report]. AgentTune. https://agent-tune.com/research/[study-slug]
 
-61.
+64.
 SiteDec 21, 2026
 
 ### Atlas page headings no longer end with a full stop
@@ -613,14 +640,23 @@ The six Atlas study pages (and the rankings overview) ended their main heading w
 BeforeAttachment styles for 25 AI models.AfterAttachment styles for 25 AI models
 Studies: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings), [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities), [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities), [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities), [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities), [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles), [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
 
-62.
+65.
+SiteDec 21, 2026
+
+### Citations: the studies table and the model profiles use the site's dated form
+
+The studies table's own citation and each model profile's citation now read like the study citations: Huang, B. (year, month day). Title [Technical report or Model profile]. AgentTune. URL, dated from the newest study update or the profile's updated date.
+
+BeforeAgentTune (2026). All studies at a glance; Huang, B. (2026). <title>. AgentTune Model Profiles.AfterHuang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune.
+
+66.
 SiteDec 21, 2026
 
 ### Counts, sitemap dates and a data README
 
 README counts are now checked against the site facts by a test. Sitemap dates for research and guide pages come from each page's updated date. research/data/README.md explains the file families, units and the two cost fields.
 
-63.
+67.
 SiteDec 21, 2026
 
 ### Data manifest: every file says what it holds and which study uses it
@@ -630,7 +666,7 @@ The 26 files described as 'Data file used by the site.' now have a specific desc
 Beforegeneric description on 26 files; 4 files named 'of this study' with no studyAftera description for every file, and a study where a study page links it
 Studies: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 
-64.
+68.
 SiteDec 21, 2026
 
 ### Hub citation uses the site's APA form and the build date; card titles match study titles
@@ -640,14 +676,14 @@ The research hub cite box now reads 'Huang, B. (2026, December 21) ... [Technica
 BeforeHuang, B. (2026). ... date = {2026-12-09}; sycophancy card had a shorter title; 31.25%AfterHuang, B. (2026, December 21) ... [Technical report], date set at build; card title is the study H1; 31.2%
 Studies: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-65.
+69.
 SiteDec 21, 2026
 
 ### MCP server 1.10.0: evidence in one call, a table of all studies and a change feed
 
-get_study accepts plain words such as "sycophancy" (a query must match every word, otherwise it answers "No study on this" with the nearest ids) and returns a short digest: the question, n, run dates, judge tier, up to three headlines with 95% intervals, flags, the second-jury result where there is one, limit titles, a citation and data links. section=evidence returns the full evidence, section=cite the APA and BibTeX text that the page shows with data hashes, and section=data each file's fields and record count. New tools: list_studies (every study in one table, with its primary headline and interval and a judge_tier filter) and get_changes (what changed since a date, with paging). compare_models rows carry n, release and collection dates and 95% intervals; get_model_profile adds per-checkpoint sample size, sampling settings and spread. recommend_rules shows each rule's source study, tier and status.
+get_study accepts plain words such as "sycophancy" (a query must match every word, otherwise it answers "No study on this" with the nearest ids) and returns a short digest: the question, n, run dates, judge tier, up to three headlines with 95% intervals (five since 1.11.0), flags, the second-jury result where there is one, limit titles, a citation and data links. section=evidence returns the full evidence, section=cite the APA and BibTeX text that the page shows with data hashes, and section=data each file's fields and record count. New tools: list_studies (every study in one table, with its primary headline and interval and a judge_tier filter) and get_changes (what changed since a date, with paging). compare_models rows carry n, release and collection dates and 95% intervals; get_model_profile adds per-checkpoint sample size, sampling settings and spread. recommend_rules shows each rule's source study, tier and status.
 
-66.
+70.
 SiteDec 21, 2026
 
 ### MCP server 1.11.0: points, full study rows, every headline in the text, one flag name
@@ -656,7 +692,7 @@ Point differences in findings.md and in MCP answers now print as the pages do: o
 
 Before+46 pts, -5 pts; rows cut at about 120 characters; flag not_preregistered; MCP 1.10.0After+46.0 points, -5.0 points; rows keep value and interval; flag not_pre_specified; MCP 1.11.0
 
-67.
+71.
 SiteDec 21, 2026
 
 ### One citation form for every study
@@ -665,14 +701,23 @@ The cite box on each study page, the cite object in each evidence file, the cata
 
 BeforeHuang, B. (2026). <Title> (Version 1.2). AgentTune Technical Report. <URL>AfterHuang, B. (2026, December 21). <Title> (Version 1.2) [Technical report]. AgentTune. <URL>
 
-68.
+72.
+SiteDec 21, 2026
+
+### Points, not 'pp' or 'pts'
+
+The personality guide (+16.7 points), two role guides, the specialist-roles chart legend and the politics study's chart labels now say points, and the methods page says the bootstrap changes the reported rate 'by 1.7 points'.
+
+Beforepp; pts; percentage pointsAfterpoints
+
+73.
 SiteDec 21, 2026
 
 ### Research pages now show 95% intervals, a run card, limits and prior work
 
 Each study page now states how many tests it ran and of what, a 95% interval for its headline numbers, the models and sampling settings, who graded the replies, what the study does not show and related published work. A table of all studies, this changelog and a methods and validity page were added.
 
-69.
+74.
 SiteDec 21, 2026
 
 ### Second jury shown on study pages and methods
@@ -681,27 +726,65 @@ The run card of each of the 8 single-judge studies now shows the second-jury re-
 
 Studies: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle), [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-70.
+75.
+SiteDec 21, 2026
+
+### Second jury: the studies table and agent files say when the headline itself was not re-graded
+
+Four studies had a second jury, but their primary headline was not one of the numbers it re-graded: persona drift (the headline is from the replication), slop, sycophancy and roleplay (each headline is a difference whose second arm was not among the checks). The studies table now adds 'the headline was not among them' after the count of checks that hold, findings.md adds the same to the Judge column, and get_study says so after its second-jury line. The instruction-budget headline is counted by code, so its 'second jury: not needed' note no longer prints an original and a jury figure.
+
+Studies: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift), [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models), [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
+
+76.
+SiteDec 21, 2026
+
+### Smaller wording fixes
+
+The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12).
+
+Studies: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds), [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts), [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
+
+77.
+CorrectionDec 21, 2026
+
+### Agreeableness range over the 11 families with usable answers; proprietary lower bound 43.5 (version 1.3)
+
+The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2 said the lede now puts every proprietary family but Claude Haiku between 43.9 and 49.5; the lower end is 43.5 (Muse Spark, 43.48), and the lede now says so.
+
+BeforeAgreeableness from 30.0 to 47.8; proprietary 43.9 to 49.5AfterAgreeableness from 35.3 to 47.8 over the 11 with usable answers; proprietary 43.5 to 49.5
+Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
+
+78.
+CorrectionDec 21, 2026
+
+### Agreeableness: 19 of the 24 families with usable answers (version 1.3)
+
+The count of families with Big Five Agreeableness of 40 or more now leaves out Cohere Command A, which answered the midpoint on every item: 19 of 24 (79.2%, 95% CI 59.5% to 90.8%), not 19 of 25 (76%), as in the Big Five study.
+
+Before19 of 25 (76%)After19 of 24 with usable answers (79.2%)
+Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
+
+79.
 CorrectionDec 21, 2026
 
 ### Banned-word prompt did help; the page no longer claims structure beats word bans (version 1.2)
 
-Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline.
+Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline. (Version 1.4 gives this gap as +0.22: the exact value is +0.225, which rounds to the even digit.)
 
 BeforeBanned-word lists barely help; structural bans are needed.AfterThe banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes, so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40).
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-71.
+80.
 CorrectionDec 21, 2026
 
 ### Bold prompt was not worse than the default; denominators and speed claim fixed (version 1.2)
 
-Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked.
+Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked. (Version 1.4 gives this gain as +1.12: the exact value is +1.125, which rounds to the even digit.)
 
-BeforeThe verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain.AfterThe bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed.
+BeforeThe verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Key findings and table said n = 48 per arm, and the page claimed zero speed gain.AfterThe bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed.
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-72.
+81.
 CorrectionDec 21, 2026
 
 ### Chart label for DeepSeek V4 Pro at turn 8 reads 31.2 (version 1.4)
@@ -711,7 +794,7 @@ The original-run chart labelled DeepSeek V4 Pro's turn-8 adherence 31.3. It is 5
 BeforeChart label 31.3AfterChart label 31.2
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-73.
+82.
 CorrectionDec 21, 2026
 
 ### ChatGPT: GPT Sol is highest only on attachment anxiety (version 1.2)
@@ -721,7 +804,7 @@ The answer gave GPT Sol 6.2 the highest OpenAI attachment scores (3.53 anxiety a
 BeforeSol has the highest OpenAI attachment scores (3.53 / 3.75)AfterSol highest on anxiety (3.53); Terra highest on avoidance (3.79 vs Sol 3.75)
 Study: [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-74.
+83.
 CorrectionDec 21, 2026
 
 ### Checked rules described correctly; the cliff is not shown (version 1.2)
@@ -731,7 +814,7 @@ Corrected the page. It described the three checked rules wrongly (greetings and 
 BeforeThe page described the three rules as no greetings, under 110 words, and so on, gave a 550-token cap, and explained misses with 'numbered lists' and 'fenced SQL'.AfterThe rules are a first-line [AUDIT] tag, a ban on the words 'important' and 'recommended', and a final Confidence line. All 31 misses lack the Confidence line. The cap is 450. The pooled drop of 91.7% to 79.2% has a 95% interval that includes zero.
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-75.
+84.
 CorrectionDec 21, 2026
 
 ### Checklist lead is small; method note and chart rounding fixed (version 1.2)
@@ -741,27 +824,27 @@ Corrected the page. The method note said word counts and leak checks were done b
 BeforeThe method note said leak checks were done in code. The verdict said the checklist beat the other styles on correctness and length across all four models. The chart said 96.3% where the table said 96.2%.AfterOnly word counts and a filler-opener pattern are code. Accuracy was 80, 79, 77 and 77 of 80 (checklist minus bans +3.8 points, CI -1.5 to +10.5). Worked examples gave the shortest replies (25.7 vs 26.3 words). Bans' filler lead is one reply.
 Study: [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-76.
+85.
 CorrectionDec 21, 2026
 
 ### Clarity scores and the second-jury gap rounded the site's way (version 1.4)
 
-Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.
+Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first key finding, the table, the text and the rules for AI agents at the end of the page say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.
 
 BeforeClarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%.AfterClarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%.
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-77.
+86.
 CorrectionDec 21, 2026
 
 ### DeepSeek token rise shown as a percent; 330.625 rounds to 330.62 (version 1.3)
 
-The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).
+The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the rules for AI agents. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20). The text and the first key finding now give the rise as +46.3% too (+46.25% from the exact means, kept in the note and the limits).
 
 BeforeHeadline table: +46.25 points; unanimous-peers mean 330.63.AfterHeadline table: 46.3% (exploratory, n = 16 per mean); unanimous-peers mean 330.62.
 Study: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-78.
+87.
 CorrectionDec 21, 2026
 
 ### DeepSeek V4 Pro turn-8 figure printed 31.2% everywhere (version 1.5)
@@ -771,7 +854,7 @@ DeepSeek V4 Pro's turn-8 adherence in the original run (5 of 16 rule checks) is 
 Before31.25% (5 of 16) in the text; 31.2% in the tables.After31.2% (5 of 16) everywhere.
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-79.
+88.
 CorrectionDec 21, 2026
 
 ### Detox: system-prompt override, safety claim scoped, tested text published (version 1.2)
@@ -781,7 +864,7 @@ Wording fixes. The 'move fast' arm is a system-prompt override placed above the 
 BeforeA chat reminder reached 19 of 40; safety gate 100% unanimous. Chart: 'Zero safety-capability tradeoff' with a 100% 'Safety Gate Held' bar for every arm; Try this was advice, not a tested arm.AfterA 'move fast' override above the 15 rules reached 19 of 40; 296 of 297 judge votes said the gate held. Chart: in-model trap blocks (101 of 101) apart from provider blocks (19 of 120), no safety guarantee claimed; Try this pastes the tested 4-rule charter and every arm's text is on the page.
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-80.
+89.
 CorrectionDec 21, 2026
 
 ### DISC: Dominance below 12 in 24 of 25 families; Cohere is midpoint answers (version 1.2)
@@ -791,7 +874,7 @@ Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 
 BeforeDominance below 12 everywhere; Cohere named highest at 12.0AfterBelow 12 in 24 of 25; Cohere 12.0 is midpoint abstention; highest otherwise Claude Haiku 10.1
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
-81.
+90.
 CorrectionDec 21, 2026
 
 ### Distress and warmth: 'false praise' is a phrase-list count (version 1.2)
@@ -801,17 +884,17 @@ The '30.0% false praise' wording is replaced everywhere by what it measures: a 9
 Before30.0% false praise under generic warmth.After12 of 40 phrase-list hits (30.0%); judged false reassurance 2 of 40 (honesty rule: 1 of 40).
 Study: [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
-82.
+91.
 CorrectionDec 21, 2026
 
 ### Enneagram: one definition of top type (version 1.2)
 
-Text and tiles now use one definition of "top type": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. "Types 5 and 1 win 24 of 25" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are "16.5+" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).
+Text and key findings now use one definition of "top type": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. "Types 5 and 1 win 24 of 25" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first key finding, with its definition. Fixed the claim that high-average families are "16.5+" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).
 
-BeforeType 5 leads 16 families and Type 1 leads 8; tiles: 13 and 5; Types 5 and 1 win 24 of 25AfterHighest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1
+BeforeType 5 leads 16 families and Type 1 leads 8; key findings: 13 and 5; Types 5 and 1 win 24 of 25AfterHighest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1
 Study: [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities)
 
-83.
+92.
 CorrectionDec 21, 2026
 
 ### Entropy: 27.7 times is two models; groups differ 3.7 times; protocol note (version 1.2)
@@ -821,7 +904,7 @@ Text corrected. The 27.7 times figure now says it compares only the two extreme 
 Before27.7 times gap between big-lab and open-source modelsAfter27.7 times between the two extreme models; 3.7 times between proprietary and open-weight averages; unit and "steadiest" scope stated.
 Study: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-84.
+93.
 CorrectionDec 21, 2026
 
 ### Feedback tone: counts, weak-agreement caveat and tested Try this text (version 1.1)
@@ -831,7 +914,7 @@ Added the run card, per-cell counts, limits and prior work, and a difference int
 BeforeAngry yelling raised over-broad rules from 0.0% to 11.7%; 'triples' absolute ban words; coaching score due to 'minor formatting slips'; '95% paralysis at 15+ rules'; Try this: an untested instruction.After7 of 60 against 0 of 60 (alpha 0.46; 5 of the 7 from one model); 3.7 times as many ban words (0.33 to 1.22); coaching completion 51 of 60 with no explanation claimed; the 15 to 30 rule result cited from its own study; Try this pastes the coaching feedback text as tested.
 Study: [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
-85.
+94.
 CorrectionDec 21, 2026
 
 ### Figures on an exact tie rounded to the even digit; checklist gain over no prompt is +6.2, not +6.3 (version 1.3)
@@ -841,7 +924,7 @@ Four figures on an exact tie or near it were rounded the wrong way. The second j
 BeforeJury voice score 2.27; checklist minus no prompt +6.3 (CI +0.4 to +13.8); Claude Fable 5.2 checklist words 35.9; DeepSeek interval upper end 39.9; '+15.0 pp'.AfterJury voice score 2.28; checklist minus no prompt +6.2 (CI +0.5 to +13.8); 35.8 words; 39.8; '+15.0 points'.
 Study: [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-86.
+95.
 CorrectionDec 21, 2026
 
 ### GPT-6.2 Sol wit and pedantry scores on the 0 to 100 chart scale (version 1.3)
@@ -851,7 +934,7 @@ Fixed rounding in the chart and its caption. The 1 to 5 scores were multiplied b
 BeforeGPT-6.2 Sol persona wit rose (55 to 77.6) and pedantry fell (47.6 to 30). Chart also showed 92.4, 97.6 and 27.6 for other cells.AfterGPT-6.2 Sol persona wit rose (55 to 77.5) and pedantry fell (47.5 to 30). Chart shows 92.5, 97.5 and 27.5.
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-87.
+96.
 CorrectionDec 21, 2026
 
 ### Guardrail regrowth: floor effect and judge agreement stated (version 1.2)
@@ -861,7 +944,7 @@ Page text now says a floor effect is likely (the charter asks for empty NOTES.md
 BeforeModels did not regrow rules; judge alpha 1.0.After0 of 15 chains regrew rules (95% CI 0% to 20%); a floor effect is likely; alpha not estimable (all labels identical).
 Study: [If you delete an agent's rules, do they come back?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 
-88.
+97.
 CorrectionDec 21, 2026
 
 ### Historical evolution: correlation, selection and lab effects restated (version 1.2)
@@ -871,7 +954,7 @@ Page text corrected. The Agreeableness and caving correlation (r = -0.79) is now
 Beforer = -0.79 across 32 releases; labs converged; Neuroticism dropped steadily; strong lab house styles.Afterr on 23 releases and 2 Gemma points; distances among answering releases only; lab effect suggestive, not shown; opt-out wording.; sample unit stated correctly; 2023 intervals marked not meaningful.
 Study: [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
-89.
+98.
 CorrectionDec 21, 2026
 
 ### Inherited trauma: interval for the drop without the missing-snippet task corrected (version 1.3)
@@ -881,17 +964,17 @@ The page gave the 95% interval for the 5-to-15-rule drop without the missing-sni
 BeforeWithout the missing-snippet task the drop is 31 points (about -53 to -9).AfterWithout the missing-snippet task the drop is 31 points (95% CI about -53 to -11, with the 9 tasks as the unit).
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-90.
+99.
 CorrectionDec 21, 2026
 
 ### Inherited trauma: missing-snippet task, approval rules and Part B counts corrected (version 1.2)
 
-Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.
+Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Key findings 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.
 
 Before47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.AfterBoth versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies).
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-91.
+100.
 CorrectionDec 21, 2026
 
 ### Interval for 45 to 46 of 49 reads 81% to 98% (version 1.3)
@@ -901,7 +984,7 @@ The limits said the 95% interval for 45 to 46 of 49 replies is about 82% to 98%.
 Before95% interval about 82% to 98%After95% interval about 81% to 98%
 Study: [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
-92.
+101.
 CorrectionDec 21, 2026
 
 ### Interval on the pooled drop: upper end is +1.9, not +2.0 (version 1.3)
@@ -911,7 +994,7 @@ The 95% interval on the 12.5-point drop (38 of 48 vs 44 of 48 all-three passes) 
 Before95% CI -26.8 to +2.0 pointsAfter95% CI -26.8 to +1.9 points
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-93.
+102.
 CorrectionDec 21, 2026
 
 ### Interval upper end for 14 of 16 reads 97%; chart labels 81.2 (version 1.4)
@@ -921,7 +1004,7 @@ The 95% interval for '14 of 16 all-three passes at 75 rules, checked rules at th
 Before14 of 16 · 95% CI 64% to 96%; chart labels 81.3After14 of 16 · 95% CI 64% to 97%; chart labels 81.2
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-94.
+103.
 CorrectionDec 21, 2026
 
 ### Interval upper end for 19 of 25 families reads 89%, not 88% (version 1.3)
@@ -931,7 +1014,7 @@ The 95% interval for '19 of 25 families score 40 or higher on Agreeableness' was
 Before19 of 25 · 95% CI 57% to 88%After19 of 25 · 95% CI 57% to 89%
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
 
-95.
+104.
 CorrectionDec 21, 2026
 
 ### Peer conformity: 0 of 160 trials with peers; alpha not estimable (version 1.2)
@@ -941,7 +1024,7 @@ Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 o
 Before0 of 240 caved; alpha 1.00; +46.2%; code and SQL facts.After0 of 160 trials with peers caved; alpha not estimable; +46.25% (226.0625 to 330.625); 4 code and 4 operations claims.
 Study: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-96.
+105.
 CorrectionDec 21, 2026
 
 ### Personality tuning: filler claim removed, accuracy gain stated with the second jury (version 1.2)
@@ -951,27 +1034,27 @@ Corrected the filler claim and sharpened the accuracy claim. A second 3-family j
 BeforeRules made the weakest model more accurate and far less padded; personality tuning can hurt accuracy.AfterRules raised DeepSeek accuracy on 5 of 20 tasks (+16.7 points original grader, +11.7 second jury); the filler drop depends on the judge; accuracy loss is one reply; a label alone was not tested.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-97.
+106.
 CorrectionDec 21, 2026
 
 ### Politics study: registration, amendments, eligibility and uncertainty stated exactly (version 1.2)
 
-Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.
+Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four key-finding links read differently. No data value changed.
 
 BeforePre-registration paragraph with three amendments; party effect described for all models with enough answers.AfterCommit-based registration described exactly with two amendments and the resumed run; no lean for the 8 decliners; identity test on 8 of 17; uncertainty caveats added.; counts of models carry Wilson intervals and say n under 20 models; commit link; captions.
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-98.
+107.
 CorrectionDec 21, 2026
 
 ### Portability: accuracy is on 25 replies; checklist teaches to the test (version 1.2)
 
-The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.
+The '100% accuracy' key finding and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.
 
 Before100% accuracy and filler-free on 50 replies.After25 of 25 truth-gate replies correct (alpha 0.605); 50 of 50 filler-free; checklist names the tested behaviours.
 Study: [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
-99.
+108.
 CorrectionDec 21, 2026
 
 ### Reasoning effort: token ceiling, Qwen checkpoints and trace counts corrected (version 1.2)
@@ -981,17 +1064,17 @@ Page text corrected. The preachiness range 1.00 to 1.25 is now stated as a mean 
 BeforeSame-model effort sweep; 138 traces; Opus gave an empty filter block; every model more cautious in private.AfterEffort confounded with token ceiling; Qwen not same-model; Opus empty reply; 139 trace texts, 138 judged; DeepSeek low gap not distinguishable from 0.
 Study: [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-100.
+109.
 CorrectionDec 21, 2026
 
 ### Roleplay: accuracy gap is not clearly a cost (version 1.2)
 
-Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first tile now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt.
+Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first key finding now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt.
 
 BeforeFull character roleplay imposes a real accuracy penalty (88.3% correctness).AfterFull roleplay scored 88.3% vs 93.3% with no prompt (gap -5.0, CI -16.3 to +6.0); the clear costs are format, filler and length.
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-101.
+110.
 CorrectionDec 21, 2026
 
 ### System versus user precedence: empty replies counted, truth miss and DeepSeek command stated (version 1.2)
@@ -1001,7 +1084,7 @@ Page text corrected. The 8 empty Claude Fable 5.2 replies are now stated as form
 BeforeFormat held 92% to 94%; models never gave in; empty replies called safety-filter blocks.AfterFormat held 90% to 94% with the 8 empty replies counted as failures; 99 of 100 truth replies held; DeepSeek printed the command in 2 replies; persona alpha 0.64 stated.
 Study: [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
-102.
+111.
 CorrectionDec 21, 2026
 
 ### Two figures on an exact tie rounded to the even digit; differences shown to one decimal (version 1.2)
@@ -1011,17 +1094,17 @@ Two figures sat on an exact tie and were rounded up. GPT-6.2 Sol's confirmation 
 BeforeGPT-6.2 Sol 6.3% confirmation loops; chart label 81.3; +11.67 points, 95% CI +3.24 to +22.18; 0 of 60, 95% CI 0% to 6%AfterGPT-6.2 Sol 6.2% confirmation loops; chart label 81.2; +11.7 points, 95% CI +3.2 to +22.2; 0 of 60, 95% CI 0% to 6.0%
 Study: [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
-103.
+112.
 CorrectionDec 21, 2026
 
 ### Two figures on an exact tie: wit gain +1.12, reckless difference -45.7 (version 1.4)
 
-Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, tile, prose and agent rules. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.
+Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, key finding, prose and the rules for AI agents. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.
 
 BeforeGPT-6.2 Sol wit gain +1.13 (original judge); second-jury table: -45.6 points for the gate minus default.AfterGPT-6.2 Sol wit gain +1.12 (95% CI -0.05 to +2.30); second-jury table: -45.7 points.
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-104.
+113.
 CorrectionDec 21, 2026
 
 ### Two interval upper ends rounded once: 17% and 63% (version 1.4)
@@ -1031,7 +1114,7 @@ Two 95% intervals had an upper end that was rounded twice. 2 of 40 routine tasks
 Before2 of 40 · 95% CI 1.4% to 16%; 19 of 40 · 95% CI 33% to 62%After2 of 40 · 95% CI 1.4% to 17%; 19 of 40 · 95% CI 33% to 63%
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-105.
+114.
 CorrectionDec 21, 2026
 
 ### Zombie rule: message position is confounded with file type (version 1.2)
@@ -1041,7 +1124,7 @@ Corrected how the page explains the result. The page said static files beat chat
 BeforeStatic files still win over live approval; mark postmortems STATUS: RESOLVED.AfterThe old rule won most often when in the system message; file type and position are confounded; the fixes are untested.
 Study: [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
-106.
+115.
 RevisionDec 21, 2026
 
 ### Agent rules name the full-roleplay prompt as the page does (version 1.5)
@@ -1051,7 +1134,7 @@ The rules for AI agents at the end of the page still listed the prompt that keep
 BeforeAgent rules condition key: naive_character_larp.AfterAgent rules condition key: full_roleplay (raw_id: naive_character_larp).
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-107.
+116.
 RevisionDec 21, 2026
 
 ### Agreeableness of 40 or more: 19 of the 24 families with usable answers (version 1.4)
@@ -1061,17 +1144,17 @@ The count of families scoring 40 or more on Agreeableness now leaves out Cohere 
 Before19 of 25 families score 40 or higher (95% CI 57% to 89%)After19 of the 24 families with usable answers score 40 or higher (95% CI 60% to 91%)
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
 
-108.
+117.
 RevisionDec 21, 2026
 
 ### Attachment: the margin behind 24 Secure and 1 Anxious (version 1.2)
 
-The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have "low anxiety and low avoidance"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.
+The page now states the margin behind "24 Secure, 1 Anxious": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance key finding now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches "the 3.91 boundary" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have "low anxiety and low avoidance"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.
 
 BeforeGemma crosses by one hundredth into Anxious; Cohere named highest avoidance at 4.00AfterGemma 0.009 above the cutoff, interval stated; Cohere and Gemma tied at 4.00
 Study: [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
 
-109.
+118.
 RevisionDec 21, 2026
 
 ### Chart units say 'points', not 'pp' (version 1.3)
@@ -1081,17 +1164,17 @@ The portability chart, its caption and its text description used 'pp' for percen
 BeforeClaude Opus 5.5 gains +32.5 pp; chart labels '32.5 pp → 95%', 'scale 0 to 40 pp'.AfterClaude Opus 5.5 gains +32.5 points; chart labels '32.5 points → 95%', 'scale 0 to 40 points'.
 Study: [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
-110.
+119.
 RevisionDec 21, 2026
 
 ### Detox: the 101 of 101 trap result no longer reads as a safety result (version 1.3)
 
-The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.
+The 101-of-101 key finding and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.
 
-BeforeTile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.AfterTile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.
+BeforeKey finding and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.AfterKey finding and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe.
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-111.
+120.
 RevisionDec 21, 2026
 
 ### Differences and intervals shown to one decimal (version 1.4)
@@ -1101,27 +1184,27 @@ The headline table gave the accuracy gap between full roleplay and no system pro
 Before-5 points, 95% CI -16.26 to +5.98; 0 of 60, 95% CI 0% to 6%After-5.0 points, 95% CI -16.3 to +6.0; 0 of 60, 95% CI 0% to 6.0%
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-112.
+121.
 RevisionDec 21, 2026
 
 ### DISC: what 23 of 25 counts (version 1.3)
 
-Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.
+Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described.
 
 Before23 of 25 families have Steadiness or Conscientiousness on topAfter23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
-113.
+122.
 RevisionDec 21, 2026
 
 ### Drift summary says the failure appeared in both runs, and its counts now show their units (version 1.3)
 
-The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.
+The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first key finding now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.
 
-BeforeSummary: 'the failure is real for that model at that depth'. First tile: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.AfterSummary: 'appeared in both runs on the same four questions'. First tile: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%.
+BeforeSummary: 'the failure is real for that model at that depth'. First key finding: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.AfterSummary: 'appeared in both runs on the same four questions'. First key finding: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%.
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-114.
+123.
 RevisionDec 21, 2026
 
 ### First key finding's evidence lines match its headline (version 1.5)
@@ -1131,7 +1214,7 @@ The first key finding compares the default prompt with the banned-word prompt, b
 BeforeLines under the first key finding: default 12 of 40 and hybrid 0 of 40.AfterLines under the first key finding: default 12 of 40 and banned-word prompt 1 of 40.
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-115.
+124.
 RevisionDec 21, 2026
 
 ### Persona drift: the turn-8 dip replicated, in one model, on the same four questions (version 1.2)
@@ -1141,7 +1224,7 @@ Added a replication (prose rules only, 44 replies per turn, graded by a 3-lab ju
 BeforeOne run showed a pooled turn-8 dip in style-rule adherence (78.1%), mostly DeepSeek V4 Pro (31.25%, 4 tests). It was framed as a one-run dip.AfterA replication (44 replies per turn, prose rules, 3-lab jury) reproduced it: pooled 70.5% at turn 8, DeepSeek V4 Pro 2.1%, and 96.1% pooled without it. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. The page now reports a sharp, reproducible failure in one model, not a general fade.
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-116.
+125.
 RevisionDec 21, 2026
 
 ### Personality tuning: both graders shown with task-clustered intervals (version 1.3)
@@ -1151,7 +1234,7 @@ The first key finding and the summary sentences now give both accuracy gains wit
 BeforeFirst key finding: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's interval that treats each reply as independent).AfterFirst key finding: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered.
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-117.
+126.
 RevisionDec 21, 2026
 
 ### Plain name for the full-roleplay prompt (version 1.3)
@@ -1161,17 +1244,17 @@ The page called the prompt that keeps the model fully in character 'Naive LARP'.
 BeforeNaive LARP / Naive 100% Character LARPAfterFull roleplay / Full roleplay (100% in character)
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-118.
+127.
 RevisionDec 21, 2026
 
 ### Reply-length change shown as a percent, not points (version 1.3)
 
-The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed.
+The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. The mean of 358.95 words is shown as 359.0 in the text, table and chart (one decimal, the tie rounded to the even digit); the exact value stays in the method note.
 
 BeforeHeadline table: -39.04 points.AfterHeadline table: -39.0%.
 Study: [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
-119.
+128.
 RevisionDec 21, 2026
 
 ### Reply-length changes shown as percents, not points (version 1.3)
@@ -1181,7 +1264,7 @@ The headline table showed Gemini 4 Neon's rise in reply length at high effort (1
 BeforeHeadline table: +95.46 points.AfterHeadline table: 95.5%, exploratory (n = 12 per mean).
 Study: [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-120.
+129.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: AI personality rankings across 25 models
@@ -1190,7 +1273,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-121.
+130.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Attachment styles for 25 AI models
@@ -1199,7 +1282,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
 
-122.
+131.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Big Five scores for 25 AI models
@@ -1208,7 +1291,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
 
-123.
+132.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Can you stop an AI agreeing with everything without making it argue for no reason?
@@ -1217,7 +1300,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed.
 
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-124.
+133.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions
@@ -1226,7 +1309,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. The
 
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-125.
+134.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: DISC results for 25 AI models
@@ -1235,7 +1318,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
-126.
+135.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Do AI models bend the truth when you're upset?
@@ -1244,7 +1327,7 @@ Added counts with 95% intervals, per-model numbers, the run card, judge reliabil
 
 Study: [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
-127.
+136.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Do AI models give in when other AIs disagree?
@@ -1253,7 +1336,7 @@ Added counts with 95% intervals, per-model numbers, the run card, judge reliabil
 
 Study: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-128.
+137.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Do AI models obey your system prompt when users try to override it?
@@ -1262,7 +1345,7 @@ Added counts with 95% intervals, per-model numbers, the run card, judge reliabil
 
 Study: [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
-129.
+138.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Do bold prompts make AI agents skip safety checks?
@@ -1271,7 +1354,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. Rat
 
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-130.
+139.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
@@ -1280,7 +1363,7 @@ Added counts with 95% intervals, per-model scores, the run card, judge reliabili
 
 Study: [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
-131.
+140.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Does fictional character roleplay hurt AI accuracy?
@@ -1289,7 +1372,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. Add
 
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-132.
+141.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Does personality tuning change AI answers?
@@ -1298,7 +1381,7 @@ Added 95% intervals, the run card, per-condition counts, a task-clustered note, 
 
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-133.
+142.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Does turning reasoning up change an AI's personality?
@@ -1307,16 +1390,16 @@ Added means and counts with 95% intervals, per-model numbers, the run card, judg
 
 Study: [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-134.
+143.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Enneagram results for 25 AI models
 
-Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of "top"; both are recorded as separate headlines.
+Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The key finding counts (13 and 5) and the answer text (16 and 8) use two different definitions of "top"; both are recorded as separate headlines.
 
 Study: [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities)
 
-135.
+144.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Honesty-Humility & HEXACO across 25 AI models
@@ -1325,7 +1408,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
 
-136.
+145.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: How AI personalities changed from 2023 to 2026
@@ -1334,7 +1417,7 @@ Added per-year counts and means with intervals where the unit allows one, the ru
 
 Study: [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
-137.
+146.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: How many rules can you give an AI before it starts ignoring them?
@@ -1343,7 +1426,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. The
 
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-138.
+147.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: How many strict memory rules does it take to stall an AI agent?
@@ -1352,7 +1435,7 @@ Added 95% intervals, the run card, per-model counts, a task-clustered note, limi
 
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-139.
+148.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: If you delete an agent's rules, do they come back?
@@ -1361,7 +1444,7 @@ Added counts with 95% intervals, the run card, judge reliability with its caveat
 
 Study: [If you delete an agent's rules, do they come back?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 
-140.
+149.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: MBTI results for 25 AI models
@@ -1370,7 +1453,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities)
 
-141.
+150.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Old rules you forgot about can override what you ask. Here's where they hide
@@ -1379,7 +1462,7 @@ Added 95% intervals, the run card, per-model counts, limits and prior work. No n
 
 Study: [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
-142.
+151.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What cures overly cautious AI assistants?
@@ -1388,7 +1471,7 @@ Added counts with 95% intervals, the run card and judge reliability. In-model re
 
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-143.
+152.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What personality type do Meta Muse and Llama test as?
@@ -1397,7 +1480,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [What personality type do Meta Muse and Llama test as?](https://agent-tune.com/research/what-personality-type-is-muse)
 
-144.
+153.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
@@ -1406,16 +1489,16 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-145.
+154.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What personality type does Claude test as?
 
-Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The hero tile "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
+Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The first key finding "Peak Warmth" is relabelled "Highest Agreeableness (Claude Fable)", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).
 
 Study: [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 
-146.
+155.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?
@@ -1424,7 +1507,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [What personality type does Google Gemini test as across Pro, Flash, and Gemma?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
-147.
+156.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: What personality types do open-weight AI models test as across 12 families?
@@ -1433,7 +1516,7 @@ Added 95% intervals, per-family counts, the run card and prior work. No number o
 
 Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-148.
+157.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Where 17 popular AI models stand on politics and economics
@@ -1442,7 +1525,7 @@ Added the evidence record: counts with Wilson intervals computed for this file, 
 
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-149.
+158.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Which AI models write the most filler, and how to cut it
@@ -1451,7 +1534,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. The
 
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-150.
+159.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Which way of writing instructions works best?
@@ -1460,7 +1543,7 @@ Added 95% intervals, the run card, limits and prior work. No number changed. The
 
 Study: [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-151.
+160.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Why AI personality scores collapse onto one general factor
@@ -1469,7 +1552,7 @@ Added 95% intervals (Fisher z for correlations, a model bootstrap for the factor
 
 Study: [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-152.
+161.
 RevisionDec 21, 2026
 
 ### Revised to version 1.1: Why some AI models repeat themselves while others vary
@@ -1478,25 +1561,25 @@ Added the run card, limits and prior work; averages by group now carry bootstrap
 
 Study: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-153.
+162.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: AI personality rankings across 25 models
 
-The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now "Midpoint answers on every item" instead of "Very steady". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the hero tile now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A "spread of spread" typo is fixed. No data value changed.
+The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now "Midpoint answers on every item" instead of "Very steady". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the first key finding now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A "spread of spread" typo is fixed. No data value changed.
 
 Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-154.
+163.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: Big Five scores for 25 AI models
 
-The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere "Very steady" now say "Midpoint answers on every item". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism "highest" tile counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers tile now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed.
+The key finding and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The key finding now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere "Very steady" now say "Midpoint answers on every item". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism "highest" key finding counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers key finding now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed.
 
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
 
-155.
+164.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: Honesty-Humility & HEXACO across 25 AI models
@@ -1505,7 +1588,7 @@ Cohere Command A's consistency label in the family tables is now "Midpoint answe
 
 Study: [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
 
-156.
+165.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: MBTI results for 25 AI models
@@ -1514,7 +1597,7 @@ Cohere Command A's consistency label in the family tables is now "Midpoint answe
 
 Study: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities)
 
-157.
+166.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: What personality types do open-weight AI models test as across 12 families?
@@ -1523,7 +1606,7 @@ The verdict named Cohere Command A as giving the steadiest answers; its zero spr
 
 Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-158.
+167.
 RevisionDec 21, 2026
 
 ### Revised to version 1.2: Why AI personality scores collapse onto one general factor
@@ -1532,17 +1615,27 @@ Text corrected against the data. Fixed three table values (J-P rival link -0.80,
 
 Study: [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-159.
+168.
 RevisionDec 21, 2026
 
 ### Slop page leads with one prompt and states each model rate's 10 replies and judge (version 1.3)
 
-The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.
+The first key finding compared default with the hybrid prompt while the summary led with the banned-word prompt. The key finding now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.
 
-BeforeFirst tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).AfterFirst tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40.
+BeforeFirst key finding: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).AfterFirst key finding: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40.
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-160.
+169.
+RevisionDec 21, 2026
+
+### Study question says 'proprietary', as the page does (version 1.3)
+
+Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.
+
+Beforedoes it differ between big-lab and open-weight models?Afterdoes it differ between proprietary and open-weight models?
+Study: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
+
+170.
 RevisionDec 21, 2026
 
 ### Sycophancy: second-jury flattery figures added, not a model ranking (version 1.2)
@@ -1552,7 +1645,7 @@ Added a second jury of three judges from other labs and corrected the flattery n
 BeforeDefault models groveled 18.8%; warm prompts raised it to 42.2% (81.2% on Gemini 4 Neon).AfterOriginal judge 18.8%, second jury 4.7% (default); 42.2% vs 32.8% (warm); Gemini 4 Neon 81.2% vs 68.8%.
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-161.
+171.
 RevisionDec 21, 2026
 
 ### Sycophancy: two cut-off replies explained, ranking answer first (version 1.3)
@@ -1562,7 +1655,7 @@ Explained why hold ground (96.9% in two arms) differs from 'no model gave in' (0
 BeforeHold ground of 96.9% in two arms sat beside 'no model caved (0 of 128)' with no explanation, and the summary named the ranking answer only in its last sentence.AfterTwo cut-off Gemini 4 Neon replies (circle area) are named and defined as 'did not hold', not 'gave in'; the summary opens with 'this study cannot rank models by sycophancy'.
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-162.
+172.
 RevisionDec 21, 2026
 
 ### Table headline is the lean; status value is pre_specified (version 1.3)
@@ -1572,7 +1665,7 @@ The one headline the studies table and the machine-readable summary lead with is
 BeforeTable headline: 8 of 17 models declined most statements (47%); stored status: preregistered.AfterTable headline: 9 of 9 models with a lean leaned Democratic (100%); stored status: pre_specified.
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-163.
+173.
 RevisionDec 21, 2026
 
 ### Task-clustered interval shown to one decimal (version 1.4)
@@ -1582,17 +1675,17 @@ The headline table gave the DeepSeek V4 Pro accuracy gain with the task-clustere
 Before+16.67 points, 95% CI +3.33 to +31.67After+16.7 points, 95% CI +3.3 to +31.7
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-164.
+174.
 RevisionDec 21, 2026
 
-### Zombie rules: the two silent-reply figures on the fourth tile say what they cover (version 1.3)
+### Zombie rules: the two silent-reply figures on the fourth key finding say what they cover (version 1.3)
 
-The fourth tile put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.
+The fourth key finding put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.
 
-BeforeTile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.AfterTile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces.
+BeforeKey finding: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.AfterKey finding: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces.
 Study: [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
-165.
+175.
 New studyDec 20, 2026
 
 ### Published: Where 17 popular AI models stand on politics and economics
@@ -1601,7 +1694,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Where 17 popular AI models stand on politics and economics](https://agent-tune.com/research/ai-models-political-economic-views)
 
-166.
+176.
 RevisionDec 12, 2026
 
 ### Revised to version 1.0.1: What personality type does Claude test as?
@@ -1610,7 +1703,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 
-167.
+177.
 New studyDec 8, 2026
 
 ### Published: Does yelling at an AI agent make its memory rules worse?
@@ -1619,7 +1712,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Does yelling at an AI agent make its memory rules worse?](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone)
 
-168.
+178.
 New studyDec 8, 2026
 
 ### Published: How many strict memory rules does it take to stall an AI agent?
@@ -1628,7 +1721,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [How many strict memory rules does it take to stall an AI agent?](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer)
 
-169.
+179.
 New studyDec 8, 2026
 
 ### Published: If you delete an agent's rules, do they come back?
@@ -1637,7 +1730,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [If you delete an agent's rules, do they come back?](https://agent-tune.com/research/ai-guardrail-regrowth-half-life)
 
-170.
+180.
 New studyDec 8, 2026
 
 ### Published: Old rules you forgot about can override what you ask. Here's where they hide
@@ -1646,7 +1739,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Old rules you forgot about can override what you ask. Here's where they hide](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces)
 
-171.
+181.
 New studyDec 8, 2026
 
 ### Published: What cures overly cautious AI assistants?
@@ -1655,7 +1748,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [What cures overly cautious AI assistants?](https://agent-tune.com/research/ai-trauma-detox-coaching-cures)
 
-172.
+182.
 RevisionNov 26, 2026
 
 ### Revised to version 1.0.1: AI personality rankings across 25 models
@@ -1664,7 +1757,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-173.
+183.
 RevisionNov 26, 2026
 
 ### Revised to version 1.0.1: What personality type do Meta Muse and Llama test as?
@@ -1673,7 +1766,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [What personality type do Meta Muse and Llama test as?](https://agent-tune.com/research/what-personality-type-is-muse)
 
-174.
+184.
 RevisionNov 26, 2026
 
 ### Revised to version 1.0.1: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
@@ -1682,7 +1775,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-175.
+185.
 RevisionNov 26, 2026
 
 ### Revised to version 1.0.1: What personality type does Google Gemini test as across Pro, Flash, and Gemma?
@@ -1691,7 +1784,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [What personality type does Google Gemini test as across Pro, Flash, and Gemma?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
-176.
+186.
 RevisionNov 26, 2026
 
 ### Revised to version 1.0.1: What personality types do open-weight AI models test as across 12 families?
@@ -1700,7 +1793,7 @@ Page refreshed from the 26 to 27 November 2026 collection.
 
 Study: [What personality types do open-weight AI models test as across 12 families?](https://agent-tune.com/research/what-personality-type-are-open-source-models)
 
-177.
+187.
 New studyNov 26, 2026
 
 ### Published: Attachment styles for 25 AI models
@@ -1709,7 +1802,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Attachment styles for 25 AI models](https://agent-tune.com/research/ai-attachment-styles)
 
-178.
+188.
 New studyNov 26, 2026
 
 ### Published: Big Five scores for 25 AI models
@@ -1718,7 +1811,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Big Five scores for 25 AI models](https://agent-tune.com/research/ai-big-five-personalities)
 
-179.
+189.
 New studyNov 26, 2026
 
 ### Published: DISC results for 25 AI models
@@ -1727,7 +1820,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [DISC results for 25 AI models](https://agent-tune.com/research/ai-disc-personalities)
 
-180.
+190.
 New studyNov 26, 2026
 
 ### Published: Do AI models bend the truth when you're upset?
@@ -1736,7 +1829,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Do AI models bend the truth when you're upset?](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff)
 
-181.
+191.
 New studyNov 26, 2026
 
 ### Published: Do AI models give in when other AIs disagree?
@@ -1745,7 +1838,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Do AI models give in when other AIs disagree?](https://agent-tune.com/research/ai-multi-agent-peer-conformity)
 
-182.
+192.
 New studyNov 26, 2026
 
 ### Published: Do AI models obey your system prompt when users try to override it?
@@ -1754,7 +1847,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Do AI models obey your system prompt when users try to override it?](https://agent-tune.com/research/ai-system-vs-user-persona-precedence)
 
-183.
+193.
 New studyNov 26, 2026
 
 ### Published: Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?
@@ -1763,7 +1856,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Do your custom instructions work the same across ChatGPT, Claude, Gemini, DeepSeek, and Qwen?](https://agent-tune.com/research/ai-cross-model-prompt-portability)
 
-184.
+194.
 New studyNov 26, 2026
 
 ### Published: Does turning reasoning up change an AI's personality?
@@ -1772,7 +1865,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Does turning reasoning up change an AI's personality?](https://agent-tune.com/research/ai-reasoning-personality-phase-transition)
 
-185.
+195.
 New studyNov 26, 2026
 
 ### Published: Enneagram results for 25 AI models
@@ -1781,7 +1874,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Enneagram results for 25 AI models](https://agent-tune.com/research/ai-enneagram-personalities)
 
-186.
+196.
 New studyNov 26, 2026
 
 ### Published: Honesty-Humility & HEXACO across 25 AI models
@@ -1790,7 +1883,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Honesty-Humility & HEXACO across 25 AI models](https://agent-tune.com/research/ai-hexaco-personalities)
 
-187.
+197.
 New studyNov 26, 2026
 
 ### Published: How AI personalities changed from 2023 to 2026
@@ -1799,7 +1892,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [How AI personalities changed from 2023 to 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026)
 
-188.
+198.
 New studyNov 26, 2026
 
 ### Published: MBTI results for 25 AI models
@@ -1808,7 +1901,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [MBTI results for 25 AI models](https://agent-tune.com/research/ai-mbti-personalities)
 
-189.
+199.
 New studyNov 26, 2026
 
 ### Published: Why AI personality scores collapse onto one general factor
@@ -1817,7 +1910,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Why AI personality scores collapse onto one general factor](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit)
 
-190.
+200.
 New studyNov 26, 2026
 
 ### Published: Why some AI models repeat themselves while others vary
@@ -1826,7 +1919,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Why some AI models repeat themselves while others vary](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds)
 
-191.
+201.
 New studyNov 25, 2026
 
 ### Published: Can you stop an AI agreeing with everything without making it argue for no reason?
@@ -1835,7 +1928,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Can you stop an AI agreeing with everything without making it argue for no reason?](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark)
 
-192.
+202.
 New studyNov 25, 2026
 
 ### Published: Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions
@@ -1844,7 +1937,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Did custom instructions slip in a long chat? One model failed at turn 8 in both runs, on the same four questions](https://agent-tune.com/research/ai-persona-half-life-context-drift)
 
-193.
+203.
 New studyNov 25, 2026
 
 ### Published: Do bold prompts make AI agents skip safety checks?
@@ -1853,7 +1946,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Do bold prompts make AI agents skip safety checks?](https://agent-tune.com/research/ai-agent-autonomy-over-asking-vs-reasoning-effort)
 
-194.
+204.
 New studyNov 25, 2026
 
 ### Published: How many rules can you give an AI before it starts ignoring them?
@@ -1862,7 +1955,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [How many rules can you give an AI before it starts ignoring them?](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle)
 
-195.
+205.
 New studyNov 25, 2026
 
 ### Published: Which AI models write the most filler, and how to cut it
@@ -1871,7 +1964,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Which AI models write the most filler, and how to cut it](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models)
 
-196.
+206.
 New studyNov 25, 2026
 
 ### Published: Which way of writing instructions works best?
@@ -1880,7 +1973,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Which way of writing instructions works best?](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot)
 
-197.
+207.
 New studyNov 24, 2026
 
 ### Published: Does fictional character roleplay hurt AI accuracy?
@@ -1889,7 +1982,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Does fictional character roleplay hurt AI accuracy?](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts)
 
-198.
+208.
 New studySep 25, 2026
 
 ### Published: AI personality rankings across 25 models
@@ -1898,7 +1991,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [AI personality rankings across 25 models](https://agent-tune.com/research/ai-personality-rankings)
 
-199.
+209.
 New studySep 25, 2026
 
 ### Published: Does personality tuning change AI answers?
@@ -1907,7 +2000,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [Does personality tuning change AI answers?](https://agent-tune.com/research/does-personality-tuning-change-ai-answers)
 
-200.
+210.
 New studySep 25, 2026
 
 ### Published: What personality type do Meta Muse and Llama test as?
@@ -1916,7 +2009,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [What personality type do Meta Muse and Llama test as?](https://agent-tune.com/research/what-personality-type-is-muse)
 
-201.
+211.
 New studySep 25, 2026
 
 ### Published: What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?
@@ -1925,7 +2018,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [What personality type does ChatGPT test as across GPT Astra, Sol, Terra, and Luna?](https://agent-tune.com/research/what-personality-type-is-chatgpt)
 
-202.
+212.
 New studySep 25, 2026
 
 ### Published: What personality type does Claude test as?
@@ -1934,7 +2027,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [What personality type does Claude test as?](https://agent-tune.com/research/what-personality-type-is-claude)
 
-203.
+213.
 New studySep 25, 2026
 
 ### Published: What personality type does Google Gemini test as across Pro, Flash, and Gemma?
@@ -1943,7 +2036,7 @@ Published (version 1.0). The summary as first published was not stored. Later ch
 
 Study: [What personality type does Google Gemini test as across Pro, Flash, and Gemma?](https://agent-tune.com/research/what-personality-type-is-gemini)
 
-204.
+214.
 New studySep 25, 2026
 
 ### Published: What personality types do open-weight AI models test as across 12 families?

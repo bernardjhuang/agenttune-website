@@ -1,13 +1,13 @@
 # What personality types do open-weight AI models test as across 12 families?
 
-> Answer: What personality types do open-weight AI models test as across 12 families?: 12 families, Agreeableness from 30.0 to 47.8 out of 50, and the steadiest answers from Llama (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.
+> Answer: Across the 12 families on this page, Agreeableness runs from 35.3 to 47.8 out of 50 (over the 11 with usable answers), and Llama gives the steadiest answers (Cohere Command is left out: it answered the midpoint on every item, which gives zero spread). Open a family profile for its tuning notes and the matching template.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-are-open-source-models#cite
 
 Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
 Research · Personality Atlas · Open-Weight Cohort
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.3 (revised)](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
 
 Evidence at a glance
 
@@ -15,7 +15,7 @@ Evidence at a glance
 - Judge: Computed directly
 - Sample: 560 fresh-chat questionnaire batteries (one model, one chat, 230 items; latest version of each family; the 43 ranked checkpoints of these families have 1,481 runs)
 - Run: Nov 26, 2026 to Nov 27, 2026
-- Version: 1.2
+- Version: 1.3
 
 - Caveat: Questionnaire answers, not behaviour
 - Caveat: Exploratory, not pre-specified
@@ -344,6 +344,8 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 
 - Dec 21, 2026 **Version 1.2.** The verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention. It now leaves Cohere out. The lede said proprietary chatbots cluster between 43 and 50 out of 50 on Agreeableness, but Claude Haiku 5.5 is 38.0; it now says all but Claude Haiku, between 43.9 and 49.5. Where DeepSeek V4 Pro is given at 1.352 bits, the page now says the November consistency study reports 1.499 for the same model from a different run, with plain entropy on 100 sheets instead of the Miller-Madow estimate on 50 chats. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (43 checkpoints, 1,481 runs). The lowest-Agreeableness claims now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. No data value changed.
 
+- Dec 21, 2026 **Version 1.3.** The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2 said the lede now puts every proprietary family but Claude Haiku between 43.9 and 49.5; the lower end is 43.5 (Muse Spark, 43.48), and the lede now says so.
+
 - Nov 26, 2026 **Version 1.0.1.** Page refreshed from the 26 to 27 November 2026 collection.
 
 - Sep 25, 2026 **Version 1.0.** First published.
@@ -351,7 +353,7 @@ Cohere Command A consistently chooses the exact neutral midpoint on self-rating 
 ### Cite this study
 
 ```
-Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.2) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models
+Huang, B. (2026, December 21). What personality types do open-weight AI models test as across 12 families? (Version 1.3) [Technical report]. AgentTune. https://agent-tune.com/research/what-personality-type-are-open-source-models
 Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json
 ```
 
@@ -363,7 +365,7 @@ Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/
   year        = {2026},
   month       = {dec},
   day         = {21},
-  version     = {1.2},
+  version     = {1.3},
   url         = {https://agent-tune.com/research/what-personality-type-are-open-source-models},
   note        = {Open dataset and Markdown mirror at https://agent-tune.com/research/what-personality-type-are-open-source-models.md. Data: 12 files, each with its sha256, listed in https://agent-tune.com/research/data/evidence/what-personality-type-are-open-source-models.json}
 }

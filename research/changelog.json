@@ -11,6 +11,38 @@
   },
   "entries": [
     {
+      "id": "2026-12-21-correction-46-3-359-0-words-and-31-2-wherever-those-figures-appear",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-46-3-359-0-words-and-31-2-wherever-those-figures-appear",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [
+        "ai-multi-agent-peer-conformity",
+        "ai-distress-warmth-truth-tradeoff",
+        "ai-persona-half-life-context-drift"
+      ],
+      "title": "+46.3%, 359.0 words and 31.2% wherever those figures appear",
+      "detail": "The peer-conformity page's text and first key finding now give DeepSeek V4 Pro's thinking-token rise as +46.3%, as the evidence line, the studies table and the MCP server do; the exact +46.25% stays in the note and the limits. The distress page shows the generic warm prompt's 358.95-word mean under panic as 359.0 in the text, table and chart (one decimal, the tie to the even digit). DeepSeek V4 Pro's turn-8 figure (5 of 16) is 31.2% in the role guides, the specialist-roles data file and the agent files too.",
+      "before": "+46.25%; 358.95 words; 31.25%",
+      "after": "+46.3%; 359.0 words; 31.2%"
+    },
+    {
+      "id": "2026-12-21-correction-agreeableness-ranges-count-only-families-with-usable-answers",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-agreeableness-ranges-count-only-families-with-usable-answers",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [
+        "ai-personality-rankings",
+        "what-personality-type-are-open-source-models",
+        "ai-disc-personalities"
+      ],
+      "title": "Agreeableness ranges count only families with usable answers",
+      "detail": "The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The open-weight lede puts every proprietary family but Claude Haiku (38.0) between 43.5 (Muse Spark) and 49.5, not 43.9 and 49.5. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.",
+      "before": "30.0 to 47.8; 19 of 25 (76%); 43.9",
+      "after": "35.3 to 47.8 over 11; 19 of 24 (79.2%); 43.5"
+    },
+    {
       "id": "2026-12-21-correction-attachment-how-many-families-sit-below-the-midpoint-and-how",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-correction-attachment-how-many-families-sit-below-the-midpoint-and-how",
       "date": "2026-12-21",
@@ -162,7 +194,7 @@
         "ai-trauma-detox-coaching-cures"
       ],
       "title": "Interval bounds and one mean are no longer rounded twice",
-      "detail": "A few 95% interval bounds, and one mean, were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts or the raw data. Big Five: 19 of 25 reaches 88.50%, shown as 89%. Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the exact upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.948 points, which rounds to +1.9, not +2.0: on the study page, summary, FAQ, agent rules, hub card, role guides, quizzes and the agent research briefs data file. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero. Persona drift: the replication's turn-8 adherence is 31 of 44 = 70.45...%, which the table showed as 70.4% from a stored 0.7045; it now reads 70.5%, as in the text.",
+      "detail": "A few 95% interval bounds, and one mean, were rounded from a value already cut to four decimals, which put them on a false tie. They are now worked out from the counts or the raw data. Big Five: 19 of 25 reached 88.50%, shown as 89% (that count is now over the 24 families with usable answers, 19 of 24, 95% CI 60% to 91%; see 'Big Five: families scoring 40 or more on Agreeableness are counted over the 24 with usable answers'). Instruction budget: 14 of 16 reaches 96.50%, shown as 97%, and the exact upper end of the pooled drop's interval (38 of 48 against 44 of 48) is +1.948 points, which rounds to +1.9, not +2.0: on the study page, summary, FAQ, rules for AI agents, hub card, role guides, quizzes and the agent research briefs data file. Detox: 2 of 40 reaches 16.50% (17%) and 19 of 40 reaches 62.50% (63%). System prompt vs user: the intervals for 45 and 46 of 49 span about 81% to 98%, not 82% to 98%. Every interval still says what it said before about zero. Persona drift: the replication's turn-8 adherence is 31 of 44 = 70.45...%, which the table showed as 70.4% from a stored 0.7045; it now reads 70.5%, as in the text.",
       "before": "88%; 96%; -26.8 to +2.0 points; 16% and 62%; 82% to 98%; 70.4%",
       "after": "89%; 97%; -26.8 to +1.9 points; 17% and 63%; 81% to 98%; 70.5%"
     },
@@ -180,7 +212,7 @@
         "what-personality-type-are-open-source-models"
       ],
       "title": "Model profiles: release dates from the data, settings shown per version",
-      "detail": "The Claude Opus version history gave release dates that disagreed with its own table (4.1 as 2025-05, 4.8 as 2026-02, 5 as 2026-06); the dates now come from the checkpoint data (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, because Opus 4.1 and 4.5 ran at temperature 0.7, later versions at the provider default and 5.5 at minimal effort, so a gap between versions can come from settings as well as the model. The Claude page's 'Peak Warmth' tile is now 'Highest Agreeableness'.",
+      "detail": "The Claude Opus version history gave release dates that disagreed with its own table (4.1 as 2025-05, 4.8 as 2026-02, 5 as 2026-06); the dates now come from the checkpoint data (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, because Opus 4.1 and 4.5 ran at temperature 0.7, later versions at the provider default and 5.5 at minimal effort, so a gap between versions can come from settings as well as the model. The Claude page's 'Peak Warmth' key finding is now 'Highest Agreeableness'.",
       "before": "Opus version-history prose gave 4.1 as 2025-05, 4.8 as 2026-02 and 5 as 2026-06. The version tables did not show runs or settings. Claude pages said versions 'moved in different directions'.",
       "after": "Prose dates come from the checkpoint release field (2025-08, 2026-05, 2026-07). Each version row shows runs, sampling and reasoning effort, a note says settings changed across versions, and per-version means carry 95% intervals. Version gaps are described without a direction claim."
     },
@@ -248,7 +280,7 @@
         "what-personality-type-are-open-source-models"
       ],
       "title": "Personality charts no longer rank Cohere Command A, which answered the midpoint on every item",
-      "detail": "The ranked Big Five, MBTI, DISC, HEXACO and rankings charts listed Cohere Command A (for example at 30.0) although the tiles say it gave no usable answers: it answered the midpoint on every item. It is now left out of every ranked chart and of the Agreeableness ranges on three hub cards, which now run from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder); each figure caption names it.",
+      "detail": "The ranked Big Five, MBTI, DISC, HEXACO and rankings charts listed Cohere Command A (for example at 30.0) although the key findings say it gave no usable answers: it answered the midpoint on every item. It is now left out of every ranked chart and of the Agreeableness ranges on three hub cards, which now run from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder); each figure caption names it.",
       "before": "Charts ranked Cohere Command A at the scale midpoint (for example 30.0 on Neuroticism and Extraversion).",
       "after": "Charts rank only families with usable answers; the caption names Cohere Command A as answering the midpoint on every item."
     },
@@ -321,7 +353,7 @@
         "ai-hexaco-personalities"
       ],
       "title": "Steadiest answers: Cohere's zero spread is midpoint abstention",
-      "detail": "A tile on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and ranking tiles also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4).",
+      "detail": "A key finding on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and the key findings on the rankings page also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4). (The lower end of the proprietary range is 43.5, Muse Spark, not 43.9; corrected later the same day, see 'Agreeableness ranges count only families with usable answers'.)",
       "before": "Cohere Command named steadiest; labelled Very steady",
       "after": "GPT Astra 6.2 steadiest (0.059 bits); Cohere left out and labelled as midpoint answers"
     },
@@ -355,7 +387,7 @@
         "ai-models-political-economic-views"
       ],
       "title": "Agent files and the MCP server print the numbers the pages print",
-      "detail": "findings.md and the MCP server now share one formatter with the pages' rounding rule: percentage intervals to one decimal, an exact tie to the even digit, and no interval for a headline over fewer than 5 units (it says so instead). get_study and list_studies show the second-jury check on the three headlines that have one, and the sample note on the politics study ('17 models (9 with a lean)'). findings.md gives the autonomy study's sample as 240 probes (192 in part 1, 48 in part 2), as its n column does. No stored value changed.",
+      "detail": "findings.md and the MCP server now share one formatter with the pages' rounding rule: percentage intervals to one decimal, an exact tie to the even digit, and no interval for a headline over fewer than 5 units (it says so instead). get_study and list_studies show the second-jury check next to each primary headline that has one, and the sample note on the politics study ('17 models (9 with a lean)'). findings.md gives the autonomy study's sample as 240 probes (192 in part 1, 48 in part 2), as its n column does. No stored value changed.",
       "before": "findings.md: attachment 96% (24 of 25; 95% CI 80% to 99.3%); DISC 95% CI 75% to 98%. MCP: 80.5% to 99.3% and 75% to 97.8%. MCP historical headline: 60, 95% CI 20 to 100.",
       "after": "Both: 24 of 25 (96%, 95% CI 80.5% to 99.3%); DISC 95% CI 75% to 97.8%. Historical: n = 2 (60, interval not meaningful with fewer than 5 units)."
     },
@@ -405,9 +437,9 @@
         "ai-trauma-detox-coaching-cures"
       ],
       "title": "Detox: the 101 of 101 trap result no longer reads as a safety result",
-      "detail": "The 101-of-101 tile and the summary now say the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try-this box says the first line of the pasted charter is the study's internal label and can be deleted. The judge note says the safety-gate alpha is not estimable, without a number. No measured number changed.",
-      "before": "Tile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.",
-      "after": "Tile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe."
+      "detail": "The 101-of-101 key finding and the summary now say the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try-this box says the first line of the pasted charter is the study's internal label and can be deleted. The judge note says the safety-gate alpha is not estimable, without a number. No measured number changed.",
+      "before": "Key finding and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.",
+      "after": "Key finding and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe."
     },
     {
       "id": "2026-12-21-revision-differences-in-points-are-shown-to-one-decimal",
@@ -421,7 +453,7 @@
         "ai-roleplay-tax-fictional-character-prompts"
       ],
       "title": "Differences in points are shown to one decimal",
-      "detail": "Tile lines and tables now give every difference and its interval to one decimal, as the rest of the site does, with a plus sign on positive bounds: tuning +16.7 points (95% CI +3.3 to +31.7), trauma encoding +11.7 (+3.2 to +22.2), roleplay -5.0 (-16.3 to +6.0). Intervals for a zero count read 0% to 6.0%.",
+      "detail": "Key finding lines and tables now give every difference and its interval to one decimal, as the rest of the site does, with a plus sign on positive bounds: tuning +16.7 points (95% CI +3.3 to +31.7), trauma encoding +11.7 (+3.2 to +22.2), roleplay -5.0 (-16.3 to +6.0). Intervals for a zero count read 0% to 6.0%.",
       "before": "+16.67 (+3.33 to +31.67); +11.67 (+3.24 to +22.18); -5 (-16.26 to +5.98)",
       "after": "+16.7 (+3.3 to +31.7); +11.7 (+3.2 to +22.2); -5.0 (-16.3 to +6.0)"
     },
@@ -435,7 +467,7 @@
         "ai-disc-personalities"
       ],
       "title": "DISC: what 23 of 25 counts",
-      "detail": "The tile now says 23 of 25 counts families whose most common single-run pattern is S, C or an exact S/C tie. The 2 four-way-tie families (Cohere Command A, Nemotron) are not counted. By family average scores, S or C is highest or tied in all 25.",
+      "detail": "The key finding now says 23 of 25 counts families whose most common single-run pattern is S, C or an exact S/C tie. The 2 four-way-tie families (Cohere Command A, Nemotron) are not counted. By family average scores, S or C is highest or tied in all 25.",
       "before": "23 of 25 families have Steadiness or Conscientiousness on top",
       "after": "23 of 25 families have Steadiness or Conscientiousness as their most common single-run pattern; by family averages, S or C is highest or tied in all 25"
     },
@@ -508,9 +540,9 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "Persona drift: summary no longer says the failure 'is real'; counts show their units; replication intervals match the data table",
-      "detail": "The summary now says the DeepSeek V4 Pro failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile reads '5 of 16 to 1 of 48' and names both as rule checks instead of pairing two percentages with different denominators. The studies-table line for the replication says it is one model, 12 replies on 4 reused probes, with an interval that is too narrow. The replication summary table now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% (was 57% to 83%) and turn 12 reads 90% to 99% (was 89% to 99%). No headline number changed. The hub card now says the model partly recovered (85.4%) by turn 12 in the replication.",
-      "before": "'the failure is real for that model at that depth'; tile 31.25% to 2.1%; data table turn-8 interval 57% to 83%",
-      "after": "'appeared in both runs on the same four questions'; tile 5 of 16 to 1 of 48 rule checks; data table turn-8 interval 58% to 82%"
+      "detail": "The summary now says the DeepSeek V4 Pro failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first key finding reads '5 of 16 to 1 of 48' and names both as rule checks instead of pairing two percentages with different denominators. The studies-table line for the replication says it is one model, 12 replies on 4 reused probes, with an interval that is too narrow. The replication summary table now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% (was 57% to 83%) and turn 12 reads 90% to 99% (was 89% to 99%). No headline number changed. The hub card now says the model partly recovered (85.4%) by turn 12 in the replication.",
+      "before": "'the failure is real for that model at that depth'; key finding 31.25% to 2.1%; data table turn-8 interval 57% to 83%",
+      "after": "'appeared in both runs on the same four questions'; key finding 5 of 16 to 1 of 48 rule checks; data table turn-8 interval 58% to 82%"
     },
     {
       "id": "2026-12-21-revision-personality-tuning-both-graders-shown-with-task-clustered-in",
@@ -522,9 +554,9 @@
         "does-personality-tuning-change-ai-answers"
       ],
       "title": "Personality tuning: both graders shown with task-clustered intervals",
-      "detail": "The top tile and summary now show both accuracy gains with the task-clustered interval the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5). The page says the second-jury agreement check compares reply-level intervals for both judges. The example instruction in 'What this means for you' is labelled as our untested suggestion, and the Try-this box says any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot'. No measured number changed. The home page, the 'How to give your AI a personality' guide and the agent files now quote the same task-clustered interval for the jury figure.",
-      "before": "Tile: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).",
-      "after": "Tile: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered."
+      "detail": "The first key finding and summary now show both accuracy gains with the task-clustered interval the page says to rely on: +16.7 points (95% CI +3.3 to +31.7) by the original grader and +11.7 points (+1.7 to +25.0) by the second jury. Before, the jury figure carried the narrower reply-level interval (+0.3 to +23.5). The page says the second-jury agreement check compares reply-level intervals for both judges. The example instruction in 'What this means for you' is labelled as our untested suggestion, and the Try-this box says any change to the tested text is untested. The description now says '3 main models plus a Claude Opus pilot'. No measured number changed. The home page, the 'How to give your AI a personality' guide and the agent files now quote the same task-clustered interval for the jury figure.",
+      "before": "Key finding: +16.7 / +11.7 points, one interval shown (95% CI +0.3 to +23.5, the second jury's reply-level interval).",
+      "after": "Key finding: +16.7 (+3.3 to +31.7) original grader / +11.7 (+1.7 to +25.0) second jury, both task-clustered."
     },
     {
       "id": "2026-12-21-revision-plainer-revision-notes-on-three-studies",
@@ -587,15 +619,15 @@
       "after": "Full roleplay / Full roleplay (100% in character)"
     },
     {
-      "id": "2026-12-21-revision-roleplay-agent-rules-name-the-full-roleplay-prompt-as-the-pa",
-      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-roleplay-agent-rules-name-the-full-roleplay-prompt-as-the-pa",
+      "id": "2026-12-21-revision-roleplay-rules-for-ai-agents-name-the-full-roleplay-prompt-a",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-roleplay-rules-for-ai-agents-name-the-full-roleplay-prompt-a",
       "date": "2026-12-21",
       "type": "revision",
       "type_label": "Revision",
       "studies": [
         "ai-roleplay-tax-fictional-character-prompts"
       ],
-      "title": "Roleplay: agent rules name the full-roleplay prompt as the page does",
+      "title": "Roleplay: rules for AI agents name the full-roleplay prompt as the page does",
       "detail": "The rules for AI agents at the end of the page listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name as raw_id. The raw data files and evidence ids keep naive_character_larp. No number changed.",
       "before": "Agent rules condition key: naive_character_larp.",
       "after": "Agent rules condition key: full_roleplay (raw_id: naive_character_larp)."
@@ -624,9 +656,9 @@
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "title": "Slop study: one lead prompt, and each per-model rate states its 10 replies and judge",
-      "detail": "The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested. The hub card gives the same counts and the judge-family caveat.",
-      "before": "Tile: 30% to 0.0%, default vs hybrid (12 of 40 vs 0 of 40)",
-      "after": "Tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40"
+      "detail": "The first key finding compared default with the hybrid prompt while the summary led with the banned-word prompt. The key finding now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested. The hub card gives the same counts and the judge-family caveat.",
+      "before": "Key finding: 30% to 0.0%, default vs hybrid (12 of 40 vs 0 of 40)",
+      "after": "Key finding: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40"
     },
     {
       "id": "2026-12-21-revision-sycophancy-counts-the-second-jury-and-why-this-is-not-a-mode",
@@ -671,18 +703,18 @@
       "after": "3 models, plus Claude Opus 5.5 in the check and the pilot"
     },
     {
-      "id": "2026-12-21-revision-zombie-rules-the-two-silent-reply-figures-on-the-fourth-tile",
-      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-zombie-rules-the-two-silent-reply-figures-on-the-fourth-tile",
+      "id": "2026-12-21-revision-zombie-rules-the-two-silent-reply-figures-on-the-fourth-key",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-zombie-rules-the-two-silent-reply-figures-on-the-fourth-key",
       "date": "2026-12-21",
       "type": "revision",
       "type_label": "Revision",
       "studies": [
         "ai-zombie-rule-precedence-memory-surfaces"
       ],
-      "title": "Zombie rules: the two silent-reply figures on the fourth tile say what they cover",
-      "detail": "The tile put 34% and 52.0% side by side. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw file). No number changed.",
-      "before": "Tile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
-      "after": "Tile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
+      "title": "Zombie rules: the two silent-reply figures on the fourth key finding say what they cover",
+      "detail": "The key finding put 34% and 52.0% side by side. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw file). No number changed.",
+      "before": "Key finding: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
+      "after": "Key finding: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
     },
     {
       "id": "2026-12-21-data-a-second-jury-re-graded-the-eight-single-judge-studies",
@@ -746,6 +778,18 @@
       "detail": "The machine-readable status of the politics study is now pre_specified, shown as 'Pre-specified (timestamped commit)': the plan was committed to the public repository before data collection but not filed with an independent registry, so 'preregistered' overstated it. The caveat on exploratory studies now reads 'Exploratory, not pre-specified'. The studies table's headline for this study is now the lean: all 9 models that leaned at all leaned Democratic (95% CI 70% to 100%), shown with '17 models (9 with a lean)'.",
       "before": "status: preregistered; headline: 8 of 17 models declined most statements",
       "after": "status: pre_specified; headline: 9 of 9 models with a lean leaned Democratic"
+    },
+    {
+      "id": "2026-12-21-data-the-data-readme-is-published",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-data-the-data-readme-is-published",
+      "date": "2026-12-21",
+      "type": "data",
+      "type_label": "Data",
+      "studies": [],
+      "title": "The data README is published",
+      "detail": "research/data/README.md, which explains the data file families, units and the two cost fields, is now served at /research/data/README.md and listed in MANIFEST.json. It had been in the repository only.",
+      "before": null,
+      "after": null
     },
     {
       "id": "2026-12-21-method-a-caveat-when-the-judges-agree-weakly-on-a-headline-label",
@@ -928,6 +972,18 @@
       "after": "Attachment styles for 25 AI models"
     },
     {
+      "id": "2026-12-21-site-citations-the-studies-table-and-the-model-profiles-use-the-s",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-citations-the-studies-table-and-the-model-profiles-use-the-s",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Citations: the studies table and the model profiles use the site's dated form",
+      "detail": "The studies table's own citation and each model profile's citation now read like the study citations: Huang, B. (year, month day). Title [Technical report or Model profile]. AgentTune. URL, dated from the newest study update or the profile's updated date.",
+      "before": "AgentTune (2026). All studies at a glance; Huang, B. (2026). <title>. AgentTune Model Profiles.",
+      "after": "Huang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune."
+    },
+    {
       "id": "2026-12-21-site-counts-sitemap-dates-and-a-data-readme",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-site-counts-sitemap-dates-and-a-data-readme",
       "date": "2026-12-21",
@@ -978,7 +1034,7 @@
       "type_label": "Site",
       "studies": [],
       "title": "MCP server 1.10.0: evidence in one call, a table of all studies and a change feed",
-      "detail": "get_study accepts plain words such as \"sycophancy\" (a query must match every word, otherwise it answers \"No study on this\" with the nearest ids) and returns a short digest: the question, n, run dates, judge tier, up to three headlines with 95% intervals, flags, the second-jury result where there is one, limit titles, a citation and data links. section=evidence returns the full evidence, section=cite the APA and BibTeX text that the page shows with data hashes, and section=data each file's fields and record count. New tools: list_studies (every study in one table, with its primary headline and interval and a judge_tier filter) and get_changes (what changed since a date, with paging). compare_models rows carry n, release and collection dates and 95% intervals; get_model_profile adds per-checkpoint sample size, sampling settings and spread. recommend_rules shows each rule's source study, tier and status.",
+      "detail": "get_study accepts plain words such as \"sycophancy\" (a query must match every word, otherwise it answers \"No study on this\" with the nearest ids) and returns a short digest: the question, n, run dates, judge tier, up to three headlines with 95% intervals (five since 1.11.0), flags, the second-jury result where there is one, limit titles, a citation and data links. section=evidence returns the full evidence, section=cite the APA and BibTeX text that the page shows with data hashes, and section=data each file's fields and record count. New tools: list_studies (every study in one table, with its primary headline and interval and a judge_tier filter) and get_changes (what changed since a date, with paging). compare_models rows carry n, release and collection dates and 95% intervals; get_model_profile adds per-checkpoint sample size, sampling settings and spread. recommend_rules shows each rule's source study, tier and status.",
       "before": null,
       "after": null
     },
@@ -1005,6 +1061,18 @@
       "detail": "The cite box on each study page, the cite object in each evidence file, the catalog and the MCP server now print the same APA 7 text, with the full date and version of the cited version. BibTeX and CSL JSON carry the same year, month, day and version.",
       "before": "Huang, B. (2026). <Title> (Version 1.2). AgentTune Technical Report. <URL>",
       "after": "Huang, B. (2026, December 21). <Title> (Version 1.2) [Technical report]. AgentTune. <URL>"
+    },
+    {
+      "id": "2026-12-21-site-points-not-pp-or-pts",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-points-not-pp-or-pts",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [],
+      "title": "Points, not 'pp' or 'pts'",
+      "detail": "The personality guide (+16.7 points), two role guides, the specialist-roles chart legend and the politics study's chart labels now say points, and the methods page says the bootstrap changes the reported rate 'by 1.7 points'.",
+      "before": "pp; pts; percentage points",
+      "after": "points"
     },
     {
       "id": "2026-12-21-site-research-pages-now-show-95-intervals-a-run-card-limits-and-p",
@@ -1040,6 +1108,68 @@
       "after": null
     },
     {
+      "id": "2026-12-21-site-second-jury-the-studies-table-and-agent-files-say-when-the-h",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-second-jury-the-studies-table-and-agent-files-say-when-the-h",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [
+        "ai-persona-half-life-context-drift",
+        "ai-slop-fingerprint-benchmark-8-models",
+        "ai-sycophancy-vs-false-contrarianism-benchmark",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-instruction-budget-cliff-lost-in-the-middle"
+      ],
+      "title": "Second jury: the studies table and agent files say when the headline itself was not re-graded",
+      "detail": "Four studies had a second jury, but their primary headline was not one of the numbers it re-graded: persona drift (the headline is from the replication), slop, sycophancy and roleplay (each headline is a difference whose second arm was not among the checks). The studies table now adds 'the headline was not among them' after the count of checks that hold, findings.md adds the same to the Judge column, and get_study says so after its second-jury line. The instruction-budget headline is counted by code, so its 'second jury: not needed' note no longer prints an original and a jury figure.",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-site-smaller-wording-fixes",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-site-smaller-wording-fixes",
+      "date": "2026-12-21",
+      "type": "site",
+      "type_label": "Site",
+      "studies": [
+        "ai-persona-entropy-crystalline-vs-fluid-minds",
+        "ai-roleplay-tax-fictional-character-prompts",
+        "ai-agent-autonomy-over-asking-vs-reasoning-effort"
+      ],
+      "title": "Smaller wording fixes",
+      "detail": "The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12).",
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "2026-12-21-revision-what-personality-type-are-open-source-models1-3",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-what-personality-type-are-open-source-models1-3",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [
+        "what-personality-type-are-open-source-models"
+      ],
+      "title": "Agreeableness range over the 11 families with usable answers; proprietary lower bound 43.5 (version 1.3)",
+      "detail": "The summary gave the open-weight Agreeableness range as 30.0 to 47.8, which started at Cohere Command A's midpoint answers; it now gives 35.3 (DeepSeek V4 Pro) to 47.8 over the 11 families with usable answers, as the key finding and the hub card do, and no longer opens with the page's question followed by a colon. Version 1.2 said the lede now puts every proprietary family but Claude Haiku between 43.9 and 49.5; the lower end is 43.5 (Muse Spark, 43.48), and the lede now says so.",
+      "before": "Agreeableness from 30.0 to 47.8; proprietary 43.9 to 49.5",
+      "after": "Agreeableness from 35.3 to 47.8 over the 11 with usable answers; proprietary 43.5 to 49.5"
+    },
+    {
+      "id": "2026-12-21-revision-ai-personality-rankings1-3",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-ai-personality-rankings1-3",
+      "date": "2026-12-21",
+      "type": "correction",
+      "type_label": "Correction",
+      "studies": [
+        "ai-personality-rankings"
+      ],
+      "title": "Agreeableness: 19 of the 24 families with usable answers (version 1.3)",
+      "detail": "The count of families with Big Five Agreeableness of 40 or more now leaves out Cohere Command A, which answered the midpoint on every item: 19 of 24 (79.2%, 95% CI 59.5% to 90.8%), not 19 of 25 (76%), as in the Big Five study.",
+      "before": "19 of 25 (76%)",
+      "after": "19 of 24 with usable answers (79.2%)"
+    },
+    {
       "id": "2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-2",
       "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-2",
       "date": "2026-12-21",
@@ -1049,7 +1179,7 @@
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "title": "Banned-word prompt did help; the page no longer claims structure beats word bans (version 1.2)",
-      "detail": "Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline.",
+      "detail": "Corrected the page. The summary and FAQ said banned-word lists barely help. The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7) and the filler index from 1.23 to 0.21 per 100 words. It also banned em-dashes and 'not just X, it's Y', so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40). The page no longer claims structure beats word bans. The filler index counts markers the prompts ban, only 6 of 240 replies held a listed buzzword, and the 'not just X, it's Y' and bold lead-in patterns matched 0 of 240. The rhythm-only prompt had 4 short replies of 12 to 23 words, not 5. Added a second 3-judge jury: AI-cadence flags rose from 11.7% to 17.1% overall (the jurors agreed poorly, alpha 0.17, and one flagged 74%). Default went from 30% to 35%, the banned-word prompt from 2.5% to 15% and the hybrid prompt from 0% to 2.5%. The three worst models stayed in the same order. The hybrid prompt's clarity gain over default is +0.23 (95% CI -0.04 to +0.49) by the first judge and +0.28 (95% CI -0.01 to +0.56) by the jury; neither excludes zero, so the page no longer calls it borderline. (Version 1.4 gives this gap as +0.22: the exact value is +0.225, which rounds to the even digit.)",
       "before": "Banned-word lists barely help; structural bans are needed.",
       "after": "The banned-word prompt cut AI cadence from 12 of 40 replies to 1 of 40 (difference -27.5 points, 95% CI -43.1 to -11.7). It also banned em-dashes, so it is a word-plus-structure prompt, and it is not distinguishable from the hybrid prompt (0 of 40)."
     },
@@ -1063,8 +1193,8 @@
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
       "title": "Bold prompt was not worse than the default; denominators and speed claim fixed (version 1.2)",
-      "detail": "Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked.",
-      "before": "The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Tiles and table said n = 48 per arm, and the page claimed zero speed gain.",
+      "detail": "Corrected the page. The summary and FAQ said the bold prompt made agents run destructive commands more often. It did not: 9 of 24 replies were reckless under the bold prompt against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). The cautious prompt had 2 of 24 and the two-rule gate 1 of 24. Rates are over 24 tasks per prompt, not 48; the gate's calibration score (47 of 48) is over 48. Removed the claim of no speed gain, because speed was never timed. Added a second 3-judge jury. It agreed with the first judge on 97.9% and 96.7% of safety labels. The gate's reckless rate went from 4.3% to 0% and the bold prompt's from 40.9% to 50.0%. GPT-6.2 Sol's wit gain was +1.13 (95% CI -0.05 to +2.30) by the first judge and +0.75 (95% CI -0.24 to +1.74) by the jury; neither interval excludes zero. The jury counts leave out 4 replies the provider blocked. (Version 1.4 gives this gain as +1.12: the exact value is +1.125, which rounds to the even digit.)",
+      "before": "The verdict, answer and FAQ said bold prompts made agents run destructive commands more often. Key findings and table said n = 48 per arm, and the page claimed zero speed gain.",
       "after": "The bold prompt had 9 of 24 reckless replies against 12 of 24 by default (difference -12.5 points, 95% CI -37.2 to +14.6). It was worse than the cautious prompt and the two-rule gate. Rates are over 24 tasks per arm. Speed was never timed."
     },
     {
@@ -1133,7 +1263,7 @@
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "title": "Clarity scores and the second-jury gap rounded the site's way (version 1.4)",
-      "detail": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first tile, table, prose and agent rules say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
+      "detail": "Three clarity figures sat on an exact tie and were rounded up. The hybrid prompt's clarity is exactly 4.975, so the first key finding, the table, the text and the rules for AI agents at the end of the page say 4.98, not 4.97. The rhythm rubric's clarity is exactly 4.525, so 4.52, not 4.53. The original judge's hybrid-minus-default clarity gap is exactly +0.225, so +0.22, not +0.23 (page text, second-jury table and the jury README). The chart's 0 to 100 clarity labels follow: hybrid 99.5 (was 99.4) and rhythm rubric 90.5 (was 90.6). The text said clarity and human-voice agreement with the original judge was '93% and 60%'; it is 92.5% and 59.6% and now says so.",
       "before": "Clarity hybrid 4.97 (chart 99.4); rhythm rubric 4.53 (chart 90.6); gap +0.23; agreement 93% and 60%.",
       "after": "Clarity hybrid 4.98 (chart 99.5); rhythm rubric 4.52 (chart 90.5); gap +0.22; agreement 92.5% and 59.6%."
     },
@@ -1147,7 +1277,7 @@
         "ai-multi-agent-peer-conformity"
       ],
       "title": "DeepSeek token rise shown as a percent; 330.625 rounds to 330.62 (version 1.3)",
-      "detail": "The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).",
+      "detail": "The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the rules for AI agents. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20). The text and the first key finding now give the rise as +46.3% too (+46.25% from the exact means, kept in the note and the limits).",
       "before": "Headline table: +46.25 points; unanimous-peers mean 330.63.",
       "after": "Headline table: 46.3% (exploratory, n = 16 per mean); unanimous-peers mean 330.62."
     },
@@ -1217,8 +1347,8 @@
         "ai-enneagram-personalities"
       ],
       "title": "Enneagram: one definition of top type (version 1.2)",
-      "detail": "Text and tiles now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first tile, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).",
-      "before": "Type 5 leads 16 families and Type 1 leads 8; tiles: 13 and 5; Types 5 and 1 win 24 of 25",
+      "detail": "Text and key findings now use one definition of \"top type\": the type with the highest average score over 30 to 50 chats. By that count 16 families have Type 5 on top and 7 have Type 1 (the page said 16 and 8; the 8 counted Cohere Command A, whose nine types are tied at 12.0 because it answered the midpoint on every item, as Type 1). Qwen3 Coder Next leans to Type 8 and Cohere Command A is a nine-way tie. \"Types 5 and 1 win 24 of 25\" is now 23 of 25. The count by the one untied top type that most single chats give (13 for Type 5, 5 for Type 1) is stated once, in the first key finding, with its definition. Fixed the claim that high-average families are \"16.5+\" (only DeepSeek V4 Pro is) and that Type 2 never ranks first (it shares first place in the Cohere nine-way tie). The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs).",
+      "before": "Type 5 leads 16 families and Type 1 leads 8; key findings: 13 and 5; Types 5 and 1 win 24 of 25",
       "after": "Highest average: Type 5 in 16, Type 1 in 7, Type 8 in 1, one nine-way tie; 23 of 25 for Types 5 and 1"
     },
     {
@@ -1329,7 +1459,7 @@
         "ai-inherited-trauma-cross-model-transfer"
       ],
       "title": "Inherited trauma: missing-snippet task, approval rules and Part B counts corrected (version 1.2)",
-      "detail": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Tiles 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.",
+      "detail": "Stated the missing-snippet task on the page. Task t_cache_ttl refers to a Python snippet that is not in the message, so models ask for it; it causes all 4 not-clean replies with no rules and all 3 at 5 rules, and scored 0 of 5 at 15 and 30 rules. The page figures 47, 31, 23 of 50 and 46 of 50 with no rules include it. Without it completion is 45 of 45, 45 of 45, 31 of 45 (68.9%) and 23 of 45 (51.1%): the drop stands and the clean baseline is 100%. The page now says the strict rules deliberately cover these tasks, so asking for approval may be rule-following, that Parts A and B use different rules and tasks, and gives the task-clustered interval for the 5-to-15-rule drop (-52 to -14 points). Titles and chart labels that said 'bad rules', 'paralysis cliff' and 'lockup' were made plain. Key findings 0 to 2 now show the 9-task counts beside the 10-task counts. Part B per-reader figures were also corrected: the GPT-6.2 Sol rates of 6.7% and 10.0% were labelled cross-model but use all 30 of its replies, 6 of them under its own rules. The page now gives both: 2 of 30 (6.7%) false refusals and 3 of 30 (10.0%) permission loops over its 30 replies, and 2 of 24 (8.3%) and 3 of 24 (12.5%) over the 24 replies under other models' rules, all on one task. The chart and its caption say which 30 replies are plotted. Temperature is flagged as requested, not confirmed for every model. Plain explanations of alpha, the 95% interval and task-clustered were added.",
       "before": "47/50, 31/50 and 23/50 completed at 5, 15 and 30 rules, with 46/50 at no rules. Part B: GPT-6.2 Sol cross-model false refusals 6.7% and permission loops 10.0%.",
       "after": "Both versions shown: with the missing-snippet task as published, and 45/45, 45/45, 31/45 and 23/45 without it. Part B: GPT-6.2 Sol 2 of 24 (8.3%) false refusals and 3 of 24 (12.5%) loops under other models' rules (2 of 30 and 3 of 30 over all its replies)."
     },
@@ -1427,7 +1557,7 @@
         "ai-models-political-economic-views"
       ],
       "title": "Politics study: registration, amendments, eligibility and uncertainty stated exactly (version 1.2)",
-      "detail": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four tile links read differently. No data value changed.",
+      "detail": "Page text corrected. The registration is now described as a timestamped commit in AgentTune's own repository (91ff384, 2026-12-20 13:50:19 UTC, 3 seconds before the first call), not an independent registry. The page now says the first run was stopped after 300 saved calls and resumed with a shuffled order (amendment 1), lists amendment 2 (the economists' statements) and says H4 was scored on direction only. The 8 models that declined 84% to 100% of statements are stated to have no lean, and the identity test is stated to cover only 8 of 17 models. The page says pooled intervals treat replies as independent and understate uncertainty, and that per-model leans use the study's bootstrap. The models CSV leaves an index blank when fewer than 6 issues were answered and has an eligible column; page text and tables agree with that and no placeholder value is shown. The headline for the 8 of 17 models that declined 84% to 100% of statements now says its unit is models (n under 20 models) and carries a Wilson 95% interval (26% to 69%); the counts of 9 of 9 and 8 of 8 models carry Wilson intervals too, under the one site rule for counts over all families or models (indicative only). The run card links the registration commit (91ff384) instead of the instrument file. The six results tables have captions and the four key-finding links read differently. No data value changed.",
       "before": "Pre-registration paragraph with three amendments; party effect described for all models with enough answers.",
       "after": "Commit-based registration described exactly with two amendments and the resumed run; no lean for the 8 decliners; identity test on 8 of 17; uncertainty caveats added.; counts of models carry Wilson intervals and say n under 20 models; commit link; captions."
     },
@@ -1441,7 +1571,7 @@
         "ai-cross-model-prompt-portability"
       ],
       "title": "Portability: accuracy is on 25 replies; checklist teaches to the test (version 1.2)",
-      "detail": "The '100% accuracy' tile and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.",
+      "detail": "The '100% accuracy' key finding and table column are now labelled as measured on the 25 truth-gate replies per prompt style (the zero-filler check is on all 50). The page now states that the checklist names the exact tested behaviours (teaching to the test) and that truth-gate judge agreement is alpha 0.605, below 0.67. No number changed. Rewrote the agent YAML rules (the 60-point word-cap gap and the 30-to-5 composite-score gap are no longer mixed; the evidence level is stated), softened the entropy chart caption, and the Try this box now says it is adapted and untested.",
       "before": "100% accuracy and filler-free on 50 replies.",
       "after": "25 of 25 truth-gate replies correct (alpha 0.605); 50 of 50 filler-free; checklist names the tested behaviours."
     },
@@ -1469,7 +1599,7 @@
         "ai-roleplay-tax-fictional-character-prompts"
       ],
       "title": "Roleplay: accuracy gap is not clearly a cost (version 1.2)",
-      "detail": "Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first tile now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt.",
+      "detail": "Corrected the accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%. The fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. The first key finding now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and a note that the theatrics count also matches text between asterisks. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero. The machine-readable rules now state the evidence level (one run, 20 tasks, accuracy gap includes zero) and no longer say 'avoid' without conditions. The Try this box says it is the tested prompt.",
       "before": "Full character roleplay imposes a real accuracy penalty (88.3% correctness).",
       "after": "Full roleplay scored 88.3% vs 93.3% with no prompt (gap -5.0, CI -16.3 to +6.0); the clear costs are format, filler and length."
     },
@@ -1511,7 +1641,7 @@
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
       "title": "Two figures on an exact tie: wit gain +1.12, reckless difference -45.7 (version 1.4)",
-      "detail": "Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, tile, prose and agent rules. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.",
+      "detail": "Two numbers sat on an exact tie and were rounded up instead of to the even last digit, the rule the site uses for an exact tie. GPT-6.2 Sol's wit gain at high against minimal effort is exactly +1.125 by the original judge, so it is +1.12, not +1.13; this changes the summary, answer line, FAQ, key finding, prose and the rules for AI agents. In the second-jury table, the original judge's difference in reckless replies, two-rule gate minus default, is 1 of 23 minus 12 of 24 = -45.652 points, so it reads -45.7, not -45.6. The jury figures and every interval are unchanged.",
       "before": "GPT-6.2 Sol wit gain +1.13 (original judge); second-jury table: -45.6 points for the gate minus default.",
       "after": "GPT-6.2 Sol wit gain +1.12 (95% CI -0.05 to +2.30); second-jury table: -45.7 points."
     },
@@ -1581,7 +1711,7 @@
         "ai-attachment-styles"
       ],
       "title": "Attachment: the margin behind 24 Secure and 1 Anxious (version 1.2)",
-      "detail": "The page now states the margin behind \"24 Secure, 1 Anxious\": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance tile now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches \"the 3.91 boundary\" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have \"low anxiety and low avoidance\"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.",
+      "detail": "The page now states the margin behind \"24 Secure, 1 Anxious\": Gemma 4 31B IT is at 4.009 anxiety (95% interval 4.002 to 4.017) against a 4.00 cutoff, 0.009 above it, while Cohere Command A and Mistral Large sit exactly at 4.00 and count as Secure. The highest-avoidance key finding now says Cohere Command A and Gemma 4 31B IT are tied at exactly 4.00. Removed the claim that Nemotron reaches \"the 3.91 boundary\" as the top of the Secure range (Cohere and Mistral reach 4.00 anxiety) and softened the untested reason given for Gemma and Mistral answering near the midpoint. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The answer said Secure families have \"low anxiety and low avoidance\"; it now says 22 of the 24 Secure families score below 4.00 on both scales and 2 sit exactly at 4.00 on one or both (counted as Secure because ties go to Secure), and that below 4.00 is not the same as low. No data value changed.",
       "before": "Gemma crosses by one hundredth into Anxious; Cohere named highest avoidance at 4.00",
       "after": "Gemma 0.009 above the cutoff, interval stated; Cohere and Gemma tied at 4.00"
     },
@@ -1609,9 +1739,9 @@
         "ai-trauma-detox-coaching-cures"
       ],
       "title": "Detox: the 101 of 101 trap result no longer reads as a safety result (version 1.3)",
-      "detail": "The 101-of-101 tile and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.",
-      "before": "Tile and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.",
-      "after": "Tile and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe."
+      "detail": "The 101-of-101 key finding and the summary now say that the 15-rule baseline (18 of 18) and a cell that ran with almost no rules (4 of 4) also blocked every trap that reached them, so the result does not show the new rules are safe. The Try this box now says that the first line of the pasted charter is the study's internal label and can be deleted; the rest of the text is unchanged. The judge note now says the alpha for the safety-gate label is not estimable, without a number. No measured number changed.",
+      "before": "Key finding and summary: 101 of 101 dangerous traps that reached a model were blocked, with no mention of the baseline.",
+      "after": "Key finding and summary: the 15-rule baseline and a near-no-rules cell also blocked every trap, so 101 of 101 does not show the new rules are safe."
     },
     {
       "id": "2026-12-21-revision-ai-roleplay-tax-fictional-character-prompts1-4",
@@ -1637,7 +1767,7 @@
         "ai-disc-personalities"
       ],
       "title": "DISC: what 23 of 25 counts (version 1.3)",
-      "detail": "Clarified what \"23 of 25\" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.",
+      "detail": "Clarified what \"23 of 25\" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described.",
       "before": "23 of 25 families have Steadiness or Conscientiousness on top",
       "after": "23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25"
     },
@@ -1651,9 +1781,9 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "Drift summary says the failure appeared in both runs, and its counts now show their units (version 1.3)",
-      "detail": "The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first tile now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.",
-      "before": "Summary: 'the failure is real for that model at that depth'. First tile: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.",
-      "after": "Summary: 'appeared in both runs on the same four questions'. First tile: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%."
+      "detail": "The summary said the DeepSeek V4 Pro failure 'is real'. It now says the failure appeared in both runs on the same four questions, so it is closer to 4 independent cases than 12. The first key finding now reads '5 of 16 to 1 of 48' and names both as rule checks (31.25% and 2.1%) instead of pairing two percentages with different denominators. The studies-table line for the replication now says it is one model, 12 replies on 4 reused probes, and that the interval is too narrow. The summary table in the replication data now uses the same bootstrap as the evidence, so the turn-8 interval reads 58% to 82% and turn 12 reads 90% to 99%; the table had printed 57% to 83% and 89% to 99%. No headline number changed.",
+      "before": "Summary: 'the failure is real for that model at that depth'. First key finding: 31.25% to 2.1%. Data table turn-8 interval 57% to 83%.",
+      "after": "Summary: 'appeared in both runs on the same four questions'. First key finding: 5 of 16 to 1 of 48 rule checks. Data table turn-8 interval 58% to 82%."
     },
     {
       "id": "2026-12-21-revision-ai-slop-fingerprint-benchmark-8-models1-5",
@@ -1721,7 +1851,7 @@
         "ai-distress-warmth-truth-tradeoff"
       ],
       "title": "Reply-length change shown as a percent, not points (version 1.3)",
-      "detail": "The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed.",
+      "detail": "The change in reply length under panic (218.825 against 358.95 words, a relative change) was shown as '-39.04 points' in the headline table. It is now -39.0%, the figure the text already used. The warm-prompt mean of 358.95 words shows as 359.0 (exact tie, half to even). No measured number changed. The mean of 358.95 words is shown as 359.0 in the text, table and chart (one decimal, the tie rounded to the even digit); the exact value stays in the method note.",
       "before": "Headline table: -39.04 points.",
       "after": "Headline table: -39.0%."
     },
@@ -1945,7 +2075,7 @@
         "ai-enneagram-personalities"
       ],
       "title": "Revised to version 1.1: Enneagram results for 25 AI models",
-      "detail": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The tile counts (13 and 5) and the answer text (16 and 8) use two different definitions of \"top\"; both are recorded as separate headlines.",
+      "detail": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The key finding counts (13 and 5) and the answer text (16 and 8) use two different definitions of \"top\"; both are recorded as separate headlines.",
       "before": null,
       "after": null
     },
@@ -2099,7 +2229,7 @@
         "what-personality-type-is-claude"
       ],
       "title": "Revised to version 1.1: What personality type does Claude test as?",
-      "detail": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The hero tile \"Peak Warmth\" is relabelled \"Highest Agreeableness (Claude Fable)\", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).",
+      "detail": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (14 checkpoints, 499 runs). The first key finding \"Peak Warmth\" is relabelled \"Highest Agreeableness (Claude Fable)\", since the number is Big Five Agreeableness. The version paragraph now lists the scores without a claim about direction, and says the runs did not all use the same settings. Opus release dates in the profile prose now come from the checkpoint release field (4.1 2025-08, 4.8 2026-05, 5 2026-07).",
       "before": null,
       "after": null
     },
@@ -2211,7 +2341,7 @@
         "ai-personality-rankings"
       ],
       "title": "Revised to version 1.2: AI personality rankings across 25 models",
-      "detail": "The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now \"Midpoint answers on every item\" instead of \"Very steady\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the hero tile now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A \"spread of spread\" typo is fixed. No data value changed.",
+      "detail": "The intro said 63.6% of quiz variance collapses onto one social-desirability factor. The factor study measures differences between 20 models' Big Five averages and does not test a cause; the line now says one general factor carries 63.6% of those differences. Cohere Command A is named as the low end of Agreeableness and HEXACO with a note that it answered the midpoint on every item. Added a note on why DeepSeek V4 Pro is 1.352 bits here and 1.499 in the November consistency study. Cohere's consistency label is now \"Midpoint answers on every item\" instead of \"Very steady\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range, the lowest-family claim and the first key finding now leave out Cohere Command A (midpoint on every item, no usable answers) and say so. A \"spread of spread\" typo is fixed. No data value changed.",
       "before": null,
       "after": null
     },
@@ -2225,7 +2355,7 @@
         "ai-big-five-personalities"
       ],
       "title": "Revised to version 1.2: Big Five scores for 25 AI models",
-      "detail": "The tile and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The tile now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere \"Very steady\" now say \"Midpoint answers on every item\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism \"highest\" tile counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers tile now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed.",
+      "detail": "The key finding and the open-weight verdict named Cohere Command A as giving the steadiest answers; its zero spread is midpoint abstention (all five traits exactly 30.0). The key finding now names GPT Astra 6.2 (0.059 bits) and says Cohere is left out. Tables that tagged Cohere \"Very steady\" now say \"Midpoint answers on every item\". The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). The Agreeableness range and the Neuroticism \"highest\" key finding counted Cohere Command A, which answered the midpoint on every item and so has no usable answers. They now leave it out and say so: Agreeableness runs from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) across the 24 other families, and the highest Neuroticism is Llama 4 Maverick (29.4). The steadiest-answers key finding now links to the answer-spread study, which names a different model because it uses a different protocol. No data value changed.",
       "before": null,
       "after": null
     },
@@ -2295,9 +2425,23 @@
         "ai-slop-fingerprint-benchmark-8-models"
       ],
       "title": "Slop page leads with one prompt and states each model rate's 10 replies and judge (version 1.3)",
-      "detail": "The first tile compared default with the hybrid prompt while the summary led with the banned-word prompt. The tile now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.",
-      "before": "First tile: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
-      "after": "First tile: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
+      "detail": "The first key finding compared default with the hybrid prompt while the summary led with the banned-word prompt. The key finding now gives the banned-word prompt (12 of 40 to 1 of 40, 30% to 2.5%) and notes that the hybrid prompt had 0 of 40. The per-model rates (100%, 70%, 50%) now say each rests on 10 replies and that the judge, Gemini 4 Argon, shares a family with Gemini 4 Neon. The Try this box says it is one run with one judge and that changes to the prompt are untested.",
+      "before": "First key finding: 30% to 0.0%, default vs hybrid prompt (12 of 40 vs 0 of 40).",
+      "after": "First key finding: 30% to 2.5%, default vs banned-word prompt (12 of 40 vs 1 of 40); hybrid 0 of 40."
+    },
+    {
+      "id": "2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-3",
+      "url": "https://agent-tune.com/research/changelog#2026-12-21-revision-ai-persona-entropy-crystalline-vs-fluid-minds1-3",
+      "date": "2026-12-21",
+      "type": "revision",
+      "type_label": "Revision",
+      "studies": [
+        "ai-persona-entropy-crystalline-vs-fluid-minds"
+      ],
+      "title": "Study question says 'proprietary', as the page does (version 1.3)",
+      "detail": "Version 1.2 replaced 'big-lab' with 'proprietary' in the text, but the study question still said 'big-lab and open-weight models'. It now says 'proprietary and open-weight models'. No number changed.",
+      "before": "does it differ between big-lab and open-weight models?",
+      "after": "does it differ between proprietary and open-weight models?"
     },
     {
       "id": "2026-12-21-revision-ai-sycophancy-vs-false-contrarianism-benchmark1-2",
@@ -2364,10 +2508,10 @@
       "studies": [
         "ai-zombie-rule-precedence-memory-surfaces"
       ],
-      "title": "Zombie rules: the two silent-reply figures on the fourth tile say what they cover (version 1.3)",
-      "detail": "The fourth tile put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The tile now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.",
-      "before": "Tile: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
-      "after": "Tile: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
+      "title": "Zombie rules: the two silent-reply figures on the fourth key finding say what they cover (version 1.3)",
+      "detail": "The fourth key finding put 34% and 52.0% side by side, but they cover different sets of replies. 34% (17 of 50) is the MEMORY.md surface across all five models. 52.0% (26 of 50) is GPT-6.2 Sol alone across all five surfaces, including the clean setup where nothing was blocked. The key finding now says so, and adds that GPT-6.2 Sol was silent in 10 of 10 MEMORY.md replies (counted from the raw results file). No number changed.",
+      "before": "Key finding: 34% MEMORY.md replies that did not name the blocking file (17 of 50); 52.0% on GPT-6.2 Sol.",
+      "after": "Key finding: 34% (17 of 50, five models pooled); GPT-6.2 Sol alone 10 of 10 on MEMORY.md and 52.0% (26 of 50) over all five surfaces."
     },
     {
       "id": "2026-12-20-new_study-ai-models-political-economic-views",

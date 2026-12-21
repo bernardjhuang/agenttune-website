@@ -38,7 +38,7 @@ is the most common top result (10 families) [Evidence ↓](https://agent-tune.co
 
 12.0
 
-Dominance for Cohere Command, the highest (scale 4 to 20) Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: Claude Haiku at 10.1. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
+Dominance for Cohere Command, the highest (scale 4 to 20) Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. All 24 other families are below the 12-point midpoint; the highest is Claude Haiku at 10.1. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
 12.0 · 95% CI 12.0 to 12.0 · n = 30
 
@@ -507,7 +507,7 @@ No. DISC results capture stable default answer patterns under fixed fresh-chat q
 
 - Dec 21, 2026 **Version 1.2.** Corrected "Dominance stays below the 12-point midpoint everywhere": it is below 12 in 24 of 25 families, and Cohere Command A is exactly 12.0 on every style because it answered the midpoint on every item. Wherever Cohere is named as highest, the page now says so and gives the highest otherwise (Claude Haiku, 10.1). The Dominance floor of 4.0 is shared by 4 families. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (87 checkpoints, 3,060 runs). No data value changed.
 
-- Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.
+- Dec 21, 2026 **Version 1.3.** Clarified what "23 of 25" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed. The Dominance finding now also says that the 24 other families are all below the 12-point midpoint, as version 1.2 described.
 
 - Nov 26, 2026 **Version 1.0.** First published.
 

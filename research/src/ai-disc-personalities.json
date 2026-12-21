@@ -179,7 +179,7 @@
     {
       "value": "12.0",
       "label": "Dominance for Cohere Command, the highest (scale 4 to 20)",
-      "note": "Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: Claude Haiku at 10.1.",
+      "note": "Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. All 24 other families are below the 12-point midpoint; the highest is Claude Haiku at 10.1.",
       "href": "#results"
     },
     {

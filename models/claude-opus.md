@@ -349,7 +349,7 @@ Despite high Agreeableness (45.0/50) and low DISC Dominance (4.0/20) on quizzes,
 ### Cite this page
 
 ```
-Huang, B. (2026). What Claude Opus is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/claude-opus
+Huang, B. (2026, December 21). What Claude Opus is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-opus
 ```
 
 ```

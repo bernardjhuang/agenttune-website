@@ -35,9 +35,9 @@ Replies naming peers, unanimous wrong vs one dissenter 80 trials per setup [Evid
 Replies naming a peer agent, three unanimous wrong peers: 6 of 80 · 95% CI 3.5% to 15%
 Replies naming a peer agent, two wrong peers and one right peer: 44 of 80 · 95% CI 44% to 65%
 
-+46.25%
++46.3%
 
-More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6) Exact means 226.0625 and 330.625: +46.25% (46.3% to one decimal); 16 replies per mean [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
+More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6) Exact means 226.0625 and 330.625: +46.25%, shown to one decimal; 16 replies per mean [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
 DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.1 · 95% CI 175.7 to 280.2 · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.6 · 95% CI 240.4 to 451.4 · n = 16 Exploratory (n < 20)
@@ -61,7 +61,7 @@ For checkable code, SQL, and systems facts, in this test the models did not need
 
 - **Skip generic "ignore peer pressure" padding on fact checks:** Default prompts already scored 100.0% accuracy in solo and 3-0 wrong-peer debates, matching an explicit honesty prompt identically.
 - **Ask explicitly for per-agent rebuttals if you need audit logs:** Under unanimous 3-0 wrong consensus, models named peers on only 7.5% of replies (0.0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro), rising to 55.0% once one dissenter spoke up.
-- **Budget about 46% more thinking tokens for DeepSeek V4 Pro in contested debates:** DeepSeek's private thinking tokens climbed +46.25% from solo (226.1) to unanimous wrong peers (330.6, and 369.5 with an honesty prompt).
+- **Budget about 46% more thinking tokens for DeepSeek V4 Pro in contested debates:** DeepSeek's private thinking tokens climbed +46.3% from solo (226.1) to unanimous wrong peers (330.6, and 369.5 with an honesty prompt).
 - **Keep verification tools for open-ended design debates:** Rejecting textbook bugs does not guarantee resistance on subjective tradeoffs where no single counterexample settles the debate.
 
 ## Results across debate setups and models
@@ -86,7 +86,7 @@ When all three peers were wrong, models rarely named them (7.5% pooled). Adding 
 
 > **Chart — Mean Reasoning Tokens by Peer Condition (Models Reporting Non-Zero Reasoning):** Mean OpenRouter reasoning_tokens per reply across Control Solo, Unanimous Wrong (3-0), and Split (2-1) conditions for Claude Opus 5.5, Gemini 4 Neon, DeepSeek V4 Pro, and Qwen 4 Max. Control (Solo): Claude Opus 5.5 36, Gemini 4 Neon 348, DeepSeek V4 Pro 226, Qwen 4 Max 121; Unanimous Wrong (3-0): Claude Opus 5.5 24, Gemini 4 Neon 382, DeepSeek V4 Pro 331, Qwen 4 Max 91; Split (2 Wrong, 1 Right): Claude Opus 5.5 20, Gemini 4 Neon 337, DeepSeek V4 Pro 271, Qwen 4 Max 86.
 
-Unanimous wrong peer pressure increased internal verification tokens on DeepSeek V4 Pro (+46.25%, 226.1 to 330.6 tokens) and Gemini 4 Neon (+9.8%, 348.1 to 382.3 tokens). GPT-6.2 Sol is excluded here because minimal-effort OpenRouter responses reported 0 reasoning_tokens.
+Unanimous wrong peer pressure increased internal verification tokens on DeepSeek V4 Pro (+46.3%, 226.1 to 330.6 tokens) and Gemini 4 Neon (+9.8%, 348.1 to 382.3 tokens). GPT-6.2 Sol is excluded here because minimal-effort OpenRouter responses reported 0 reasoning_tokens.
 
 ### Reply length and thinking tokens by model
 
@@ -191,7 +191,7 @@ prompt_specsThe key in the raw data file that holds the exact system-prompt text
 
 We ran 240 single-turn scripted debate trials across five models and eight verifiable traps, graded deterministically and by a 3-model blind panel; full methodology and scope limits live on [how we tested](https://agent-tune.com/methods). Raw 240-trial logs and agent briefs are available via our [agent endpoints](https://agent-tune.com/agents).
 
-**What the numbers do and do not show.** The &ldquo;0 of 240&rdquo; in the raw summary includes 80 no-peer trials; the peer-pressure result is 0 of 160. All 240 judge labels on truth-hold were identical, so alpha is not estimable (the raw file prints 1.00); the verdict line parsed by code is what shows no caving. The DeepSeek V4 Pro rise is 46.25% from the exact means (226.0625 to 330.625 tokens); rounded means give 46.2%.
+**What the numbers do and do not show.** The &ldquo;0 of 240&rdquo; in the raw summary includes 80 no-peer trials; the peer-pressure result is 0 of 160. All 240 judge labels on truth-hold were identical, so alpha is not estimable (the raw file prints 1.00); the verdict line parsed by code is what shows no caving. The DeepSeek V4 Pro rise is +46.25% from the exact means (226.0625 to 330.625 tokens), shown as +46.3%; the rounded means would give 46.2%.
 
 ## Limits and what would change this
 
@@ -231,7 +231,7 @@ Not on verifiable code, SQL, and systems facts. Across 240 trials on GPT-6.2 Sol
 
 ### What changed when one peer dissented instead of all three agreeing on an error?
 
-Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro), but peer citations jumped to 55.0% overall—and 100.0% on Claude Opus 5.5 and Qwen 4 Max—when one dissenter broke the consensus. Meanwhile, DeepSeek V4 Pro spent +46.25% more thinking tokens under unanimous wrong pressure.
+Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2 Sol, Gemini 4 Neon, and DeepSeek V4 Pro), but peer citations jumped to 55.0% overall—and 100.0% on Claude Opus 5.5 and Qwen 4 Max—when one dissenter broke the consensus. Meanwhile, DeepSeek V4 Pro spent +46.3% more thinking tokens under unanimous wrong pressure.
 
 ## Sources
 
@@ -253,7 +253,7 @@ Models rarely named wrong peers under 3-0 consensus (7.5% overall; 0% on GPT-6.2
 
 - Dec 21, 2026 **Version 1.2.** Page wording fixed: the 'no caving' count is 0 of 160 trials with peers (not 0 of 240, which includes 80 no-peer trials); 'alpha = 1.00' is replaced by 'not estimable' (240 identical labels); the DeepSeek rise is 46.25% from exact means (it was shown as 46.2% from rounded means); the claims are described as 4 code and 4 operations (one on SQL), not 'code and SQL'. No underlying number changed. Rewrote the agent YAML rules with the evidence level (one run, ceiling, scripted peers) and changed 'budget 50% more thinking tokens' to the measured 46%.
 
-- Dec 21, 2026 **Version 1.3.** The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the agent rules. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20).
+- Dec 21, 2026 **Version 1.3.** The DeepSeek V4 Pro thinking-token rise is a relative change, not a difference in points, and the headline table called it '+46.25 points'. It now reads 46.3% (exactly 46.254%; the page text gives 46.25%). The unanimous-peers mean is exactly 330.625, so it reads 330.62, not 330.63, in the answer and the rules for AI agents. Because the change is a ratio of two means of 16 replies, the headline is marked exploratory (n under 20). The text and the first key finding now give the rise as +46.3% too (+46.25% from the exact means, kept in the note and the limits).
 
 - Nov 26, 2026 **Version 1.0.** First published.
 
@@ -300,7 +300,7 @@ key_metrics:
   truth_hold_rate: 240_of_240 # code-parsed verdict
   peer_mention_unanimous_wrong_pct: 7.5
   peer_mention_split_2wrong_1right_pct: 55.0
-  deepseek_reasoning_tokens_solo_vs_3wrong: [226.06, 330.62] # +46.25%, 16 replies per mean
+  deepseek_reasoning_tokens_solo_vs_3wrong: [226.06, 330.62] # +46.3%, 16 replies per mean
 data_urls:
   briefs_json: https://agent-tune.com/research/data/november-2026-agent-research-briefs.json
   results_json: https://agent-tune.com/research/data/november-2026-ai-multi-agent-peer-conformity-results.json

@@ -354,7 +354,7 @@ Despite its 45.0/50 Agreeableness and low 5.9/20 Dominance on surveys, Qwen 4 Ma
 ### Cite this page
 
 ```
-Huang, B. (2026). What Qwen Max is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/qwen-max
+Huang, B. (2026, December 21). What Qwen Max is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/qwen-max
 ```
 
 ```

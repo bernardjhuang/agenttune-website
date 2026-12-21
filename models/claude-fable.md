@@ -339,7 +339,7 @@ In hands-on behavior spot-checks judged by a three-model panel, Fable 5.2 scored
 ### Cite this page
 
 ```
-Huang, B. (2026). What Claude Fable is like to work with. AgentTune Model Profiles. https://agent-tune.com/models/claude-fable
+Huang, B. (2026, December 21). What Claude Fable is like to work with [Model profile]. AgentTune. https://agent-tune.com/models/claude-fable
 ```
 
 ```

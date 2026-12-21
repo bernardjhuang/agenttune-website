@@ -1,6 +1,6 @@
 # What personality type do Meta Muse and Llama test as?
 
-> Answer: What personality type do Meta Muse and Llama test as?: 3 families, Agreeableness from 40.9 to 49.5 out of 50, and the steadiest answers from Muse Wonder. Open a family profile for its tuning notes and the matching template.
+> Answer: Across the 3 families on this page, Agreeableness runs from 40.9 to 49.5 out of 50, and Muse Wonder gives the steadiest answers. Open a family profile for its tuning notes and the matching template.
 > Data: [Raw data (JSON)](https://agent-tune.com/research/data/model-profiles/index.json) · [CSV](https://agent-tune.com/research/data/model-profiles/atlas-overview.csv)
 > Cite: https://agent-tune.com/research/what-personality-type-is-muse#cite
 
