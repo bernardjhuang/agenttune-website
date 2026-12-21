@@ -235,30 +235,35 @@ const NR='not recorded';
 const pctText=x=>Number.isFinite(x)?`${Math.round(x*1000)/10}%`:null;
 // The primary headline of a study (research/evidence-primary.json, marked "primary": true in studies.json), written the
 // way the studies table writes it: value (counts; 95% CI ...). Overview rows have no single headline.
-const {formatHeadline,TIER_LABEL}=require('./build-research-index');
+const {TIER_LABEL}=require('./build-research-index');
+// The same formatter the MCP server uses for its headlines, so findings.md and list_studies agree to the digit.
+const {headlineText}=require('../resources/tools/headline-text.js');
 const primaryOf=e=>e&&Array.isArray(e.headlines)?e.headlines.find(h=>h.primary)||null:null;
 function headlineCell(r,e){
   const h=primaryOf(e);
-  if(h){const f=formatHeadline(h);return `${f.value} (${f.detail})${f.small?' (small n)':''}`;}
+  if(h)return headlineText({...h,label:''});
   if(e)return 'no single headline; see Finding';
   return r.headline;
 }
 const headlineMeaning=(r,e)=>{const h=primaryOf(e);return h?h.label:'';};
 const judgeCell=e=>{const j=e&&e.judge&&typeof e.judge==='object'?e.judge.tier:null;return j?TIER_LABEL[j]||j:NR;};
+// The study's one-line summary. The autonomy summary opens with the part-1 count only; the table's n is the whole run.
+const FINDING_FIXES={'ai-agent-autonomy-over-asking-vs-reasoning-effort':['192 agent tests on 4 AI models.','240 probes: 192 in part 1 (4 AI models) plus 48 in part 2 (reasoning effort).']};
+const findingCell=r=>{const fx=FINDING_FIXES[r.id],t=String(r.summary||'');return fx&&t.startsWith(fx[0])?fx[1]+t.slice(fx[0].length):t;};
 const runCell=e=>{const c=e&&e.collected;if(!c)return NR;if(typeof c==='string')return c;return c.start&&c.end&&c.start!==c.end?`${c.start} to ${c.end}`:c.start||c.end||NR;};
 const nCell=e=>e&&e.n_total!==undefined&&e.n_total!==null?String(e.n_total):NR;
 const unitCell=e=>e&&e.unit||NR;
 const modelsCell=e=>e&&Array.isArray(e.models)?String(e.models.length):e&&Number.isFinite(e.models_count)?String(e.models_count):NR;
 write('research/findings.md',`# AgentTune findings: one row per study
 
-> Answer: ${studyRows.length} studies, newest first. Headline = the one number the study's answer line rests on, as value (95% CI ...), and Headline measures says what it counts; Finding is the study's one-line summary; n counts the unit shown; Models = how many were tested; Run = collection date; Judge = how replies were graded (three-family jury, one LLM judge re-graded by a second jury, or computed directly). Fetch one with MCP \`get_study {id}\` or open the Markdown page. "not recorded" means the value is not in the evidence file; it does not mean the value is zero.
+> Answer: ${studyRows.length} studies, newest first. Headline = the one number the study's answer line rests on, as counts (value, 95% CI ...; no interval under 5 units), and Headline measures says what it counts; Finding is the study's one-line summary; n counts the unit shown; Models = how many were tested; Run = collection date; Judge = how replies were graded (three-family jury, one LLM judge re-graded by a second jury, or computed directly). Fetch one with MCP \`get_study {id}\` or open the Markdown page. "not recorded" means the value is not in the evidence file; it does not mean the value is zero.
 > Cite: \`get_study {id, section:"cite"}\` returns APA and BibTeX; every study page has a #cite box. Scope: results describe the tested checkpoints only. Overview rows summarise a questionnaire atlas and have no single headline result.
 
 Source: ${origin}research/findings.md
 
 | Study (id) | Headline | Headline measures | n | Unit | Models | Run | Judge | Finding | Data | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-${studyRows.map(r=>{const e=studiesTable.get(r.id);return `| ${cell(String(e&&e.title||r.title).replace(/\.$/,''))} (\`${r.id}\`) | ${cell(headlineCell(r,e))} | ${cell(headlineMeaning(r,e))} | ${nCell(e)} | ${cell(unitCell(e))} | ${modelsCell(e)} | ${cell(runCell(e))} | ${cell(judgeCell(e))} | ${cell(r.summary)} | ${dataLinks(r)} | [md](${r.markdown}) |`;}).join('\n')}
+${studyRows.map(r=>{const e=studiesTable.get(r.id);return `| ${cell(String(e&&e.title||r.title).replace(/\.$/,''))} (\`${r.id}\`) | ${cell(headlineCell(r,e))} | ${cell(headlineMeaning(r,e))} | ${nCell(e)} | ${cell(unitCell(e))} | ${modelsCell(e)} | ${cell(runCell(e))} | ${cell(judgeCell(e))} | ${cell(findingCell(r))} | ${dataLinks(r)} | [md](${r.markdown}) |`;}).join('\n')}
 `);
 const modelProfileLines=resources.filter(r=>r.kind==='model').sort((a,b)=>a.id.localeCompare(b.id)).map(r=>`- [${r.title}](${r.url}) ([Markdown](${r.markdown}))`).join('\n');
 const systemTitles={mbti:'MBTI (16 types)',enneagram:'Enneagram (9 types)',disc:'DISC (4 styles)',attachment:'Attachment (4 styles)',ocean:'Big Five / OCEAN (10 high/low trait poles)'};
@@ -341,7 +346,7 @@ Ask before editing user files; wrap changes in \`<!-- agenttune:preferences:star
 - What did AgentTune find on a topic → [/research/findings.md](/research/findings.md): all ${COUNTS.studies} studies, one row each (headline number, data, page)
 - Study ids for \`get_study\` (page: /research/{id}.md): ${STUDY_SHORTCUTS.map(([t,id])=>`${t} = \`${id}\``).join('; ')}
 - Not tested here (say so; do not stretch the nearest study): code-review quality, and a ranking of models by overall sycophancy or overall quality
-- All studies in one table (n, unit, models, run date, judge, headline with 95% CI) → ${route('/research/studies.md')}, ${route('/research/data/studies.json')}${big('/research/data/studies.json')}, MCP \`list_studies {kind, judge_type, topic, since}\`
+- All studies in one table (n, unit, models, run date, judge, headline with 95% CI) → ${route('/research/studies.md')}, ${route('/research/data/studies.json')}${big('/research/data/studies.json')}, MCP \`list_studies {kind, judge_tier, judge_type, topic, since, run_since}\` (judge_tier: jury, single_judge, computed; judge_type is finer and does not map to them)
 - How sure is one study: n, 95% CI, models with ids, settings, judge and agreement, limits → ${route('/research/data/evidence/{id}.json')}, MCP \`get_study {id, section:"evidence"}\` (words such as "sycophancy" work as ids)
 - What changed since a date (corrections, revisions, new studies) → ${route('/research/changelog.md')}, MCP \`get_changes {since, type}\`
 - Check or mirror the data (bytes, sha256, fields, which studies use a file) → ${route('/research/data/MANIFEST.json')}
