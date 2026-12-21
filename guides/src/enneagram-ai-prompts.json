@@ -32,7 +32,7 @@
   "faq": [
     {
       "q": "Which Enneagram types do AI models test as by default?",
-      "a": "Across our 25-model atlas, default AI assistants cluster around Type 1 (Reformer), Type 2 (Helper), and Type 5 (Investigator). See our AI Enneagram study for full scores."
+      "a": "Across 25 AI families, Type 5 (Investigator) has the highest average in 16 and Type 1 (Reformer) in 7, but ties between types are common, so treat a single type as a rough summary. See our AI Enneagram study for full scores."
     },
     {
       "q": "Will these prompts fit in the Free and Go limit of 1,500 characters?",
@@ -65,7 +65,7 @@
     }
   ],
   "published": "2026-07-23",
-  "updated": "2026-12-12",
+  "updated": "2026-12-21",
   "promptModel": "any",
   "sources": [
     {
@@ -77,5 +77,11 @@
     "label": "Free 36-item Enneagram test (wings & ties shown)",
     "href": "/tests/enneagram",
     "kicker": "Next step"
-  }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Matched wording and numbers to the corrected study pages."
+    }
+  ]
 }

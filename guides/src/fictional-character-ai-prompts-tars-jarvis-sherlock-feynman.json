@@ -1,13 +1,13 @@
 {
   "slug": "fictional-character-ai-prompts-tars-jarvis-sherlock-feynman",
   "published": "2026-11-24",
-  "updated": "2026-12-03",
+  "updated": "2026-12-21",
   "title": "TARS, JARVIS, Sherlock & Feynman AI Prompts | AgentTune",
   "h1": "Character AI prompts using the 85/15 rule-plus-voice recipe.",
-  "dek": "16 prompts (TARS, J.A.R.V.I.S., Sherlock, Kim Kitsuragi, GLaDOS, Feynman) using our 85/15 rule-plus-voice recipe for full accuracy and zero asterisk theatrics.",
-  "description": "16 copy-paste character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our 85/15 rule-plus-voice recipe with zero accuracy loss.",
+  "dek": "16 prompts (TARS, J.A.R.V.I.S., Sherlock, Kim Kitsuragi, GLaDOS, Feynman) using our 85/15 rule-plus-voice recipe for answer-first replies and zero asterisk theatrics.",
+  "description": "16 copy-paste character AI prompts (TARS, JARVIS, Sherlock, Kim Kitsuragi, Feynman, GLaDOS) using our 85/15 rule-plus-voice recipe (one test run).",
   "pill": "Templates · Character Voices (85/15)",
-  "lede": "Most \"Act like Sherlock\" prompts get deleted in ten minutes—soon the AI writes <em>*adjusts deerstalker*</em> stage directions and ignores your formatting. In our <a href=\"/research/ai-roleplay-tax-fictional-character-prompts\">300-reply character accuracy test</a> (<a href=\"/methods\">how we tested</a>), full roleplay cut Claude Fable 5.2 accuracy to 85% and tripled word count. Keeping <strong>85% on clear work rules</strong> and <strong>15% on voice</strong> held 100% accuracy.",
+  "lede": "Most \"Act like Sherlock\" prompts get deleted in ten minutes—soon the AI writes <em>*adjusts deerstalker*</em> stage directions and ignores your formatting. In our <a href=\"/research/ai-roleplay-tax-fictional-character-prompts\">300-reply character accuracy test</a> (<a href=\"/methods\">how we tested</a>), full roleplay more than doubled word count (162.7 vs 74.2 words with no prompt) and passed the format check less often (80.0% vs 98.3%). Accuracy was 88.3% vs 93.3%, a gap that may be chance. Keeping <strong>85% on clear work rules</strong> and <strong>15% on voice</strong> scored 100% on the TARS and Feynman prompts (one run, 20 tasks per model).",
   "answer": "Put 85% of your prompt on how the character thinks and works, and cap voice flavor at 15% with zero *asterisk* stage actions. Use the 16 prompts or mixer below, and keep stronger voices inside Projects, Gems, or Meta Muse Soul.md.",
   "scripts": [
     "/resources/tools/character-combo-mixer.js",
@@ -29,7 +29,7 @@
     {
       "id": "why-character-prompts-fail-by-turn-three",
       "h2": "Why plain roleplay prompts fail (the 85/15 fix).",
-      "html": "<p>Prompts like <em>\"Be J.A.R.V.I.S., speak like a British butler\"</em> force acting to compete with your task. Split any character into <strong>85% thinking &amp; work rules</strong> (how they solve problems) plus <strong>15% voice + an escape hatch</strong> (one dry aside max; drop voice on JSON or diffs).</p>"
+      "html": "<p>Prompts like <em>\"Be J.A.R.V.I.S., speak like a British butler\"</em> force acting to compete with your task. The tested TARS prompt is on the <a href=\"/research/ai-roleplay-tax-fictional-character-prompts\">study page</a>; the prompts here are adapted from it and not tested one by one. Split any character into <strong>85% thinking &amp; work rules</strong> (how they solve problems) plus <strong>15% voice + an escape hatch</strong> (one dry aside max; drop voice on JSON or diffs).</p>"
     },
     {
       "id": "three-scope-deployment-playbook",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Which model handled 85/15 character prompts best in testing?",
-      "a": "In our 300-reply character accuracy test, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all scored 100% correctness and 100% format compliance on the 85/15 TARS and Feynman prompts."
+      "a": "In our 300-reply character accuracy test, GPT-6.2 Sol, Claude Fable 5.2, and DeepSeek V4 Pro all scored 100% correctness and 100% format compliance on the 85/15 TARS and Feynman prompts (one run, 20 tasks per model). The study cannot rank the models."
     }
   ],
   "sources": [
@@ -83,5 +83,11 @@
     "label": "20 Meta Muse Soul.md Copy-Paste Templates",
     "href": "/guides/muse-soul-md-templates",
     "kicker": "Next step"
-  }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-21",
+      "note": "Matched wording and numbers to the corrected study pages."
+    }
+  ]
 }
