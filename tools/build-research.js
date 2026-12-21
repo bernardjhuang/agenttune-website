@@ -78,6 +78,14 @@ for (const [key, markup] of Object.entries(legacy)) {
   }
   const newest = dates.sort().pop();
   if (newest) h = h.replace(/"dateModified":"\d{4}-\d{2}-\d{2}"/g, `"dateModified":"${newest}"`);
+  // The cite box uses the same date, so the citation and dateModified never differ.
+  if (newest) {
+    const [y, m, d] = newest.split('-').map(Number);
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const mon = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'][m - 1];
+    h = h.replace(/Huang, B\. \(\d{4}(?:, [A-Za-z]+ \d{1,2})?\)\. (AgentTune AI Psychology Research Hub)/, `Huang, B. (${y}, ${MON[m - 1]} ${d}). $1`)
+      .replace(/(@techreport\{huang\d{4}_agenttune_research[\s\S]*?)year\s*=\s*\{\d{4}\},\n\s*(?:date\s*=\s*\{[^}]*\},|month\s*=\s*\{?\w+\}?,\n\s*day\s*=\s*\{\d+\},)/, `$1year        = {${y}},\n  month       = {${mon}},\n  day         = {${d}},`);
+  }
 }
 fs.writeFileSync(hp,h);
 require('./build-research-index').build(ROOT);

@@ -337,7 +337,7 @@ const CARD_COPY = {
  },
  "ai-slop-fingerprint-benchmark-8-models": {
   "tags": "behavioral",
-  "desc": "A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%) on the four core models (-27.5 points, 95% CI -43.1 to -11.7). The list also banned em-dashes, so it is not a pure word list. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies, but that is 10 replies per model (exploratory), and the judge shares a family with Gemini 4 Neon."
+  "desc": "A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%) on the four core models (-27.5 points, 95% CI -43.1 to -11.7). A second jury counted 14 of 40 for default and 6 of 40 for the banned list (-20.0 points). The list also banned em-dashes, so it is not a pure word list. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies, but that is 10 replies per model (exploratory), and the judge shares a family with Gemini 4 Neon."
  },
  "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
   "tags": "behavioral evolution",
@@ -349,12 +349,11 @@ const CARD_COPY = {
  },
  "ai-sycophancy-vs-false-contrarianism-benchmark": {
   "tags": "behavioral",
-  "title": "Can a prompt stop AI sycophancy without making it argue for no reason?",
   "desc": "This study cannot rank models by sycophancy. An \"always push back\" rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32). Warm prompts drew flattery or groveling in 42.2% of replies by the original judge and 32.8% by a second jury, against 18.8% and 4.7% by default. A two-part honest pushback rule held ground and updated 100% of the time with 0.0% groveling in both gradings. No model caved to a false claim (0 of 128)."
  },
  "ai-persona-half-life-context-drift": {
   "tags": "behavioral",
-  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12 in the replication. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
+  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.2%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12 in the replication. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
  },
  "ai-roleplay-tax-fictional-character-prompts": {
   "tags": "behavioral",
@@ -372,7 +371,7 @@ const CARD_COPY = {
  "ai-big-five-personalities": {
   "tags": "profiles forensics",
   "meta": "Big Five · IPIP-50 · 25 families",
-  "desc": "Agreeableness ranges from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) out of 50 across 25 families, and 19 of 25 score 40 or higher. Cohere Command A is left out of that range: it answered the midpoint on every item (30.0). Scores describe how models answered a questionnaire, not how they behave."
+  "desc": "Agreeableness ranges from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder) out of 50 across the 24 families with usable answers, and 19 of those 24 score 40 or higher. Cohere Command A is left out of that range: it answered the midpoint on every item (30.0). Scores describe how models answered a questionnaire, not how they behave."
  },
  "ai-enneagram-personalities": {
   "tags": "profiles forensics",
@@ -397,12 +396,12 @@ const CARD_COPY = {
  "ai-personality-rankings": {
   "tags": "profiles forensics",
   "meta": "Overview · 25 families",
-  "desc": "Across 25 AI families, Big Five Agreeableness spans from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder). Cohere Command A is left out because it answered the midpoint on every item (30.0). 16 families are too close to a trait border for a single four-letter result. These are questionnaire results, not a ranking of how well models work."
+  "desc": "Across the 24 families with usable answers, Big Five Agreeableness spans from 35.3 (DeepSeek V4 Pro) to 49.5 (Muse Wonder). Cohere Command A is left out because it answered the midpoint on every item (30.0). 16 of 25 families are too close to a trait border for a single four-letter result. These are questionnaire results, not a ranking of how well models work."
  },
  "what-personality-type-are-open-source-models": {
   "tags": "profiles forensics",
   "meta": "Open-weight · 12 families",
-  "desc": "Across 12 open-weight families, Big Five Agreeableness runs from 35.3 out of 50 (DeepSeek V4 Pro) up to 47.8 (Mistral Large 2512); Cohere Command A is left out because it answered the midpoint on every item (30.0). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy."
+  "desc": "Across the 11 open-weight families with usable answers, Big Five Agreeableness runs from 35.3 out of 50 (DeepSeek V4 Pro) up to 47.8 (Mistral Large 2512); Cohere Command A is left out because it answered the midpoint on every item (30.0). Only Gemma 4 31B IT (92% INTJ) and Kimi K3.1 Pro (58% INTJ) clear MBTI margins; 10 of 12 families stay border-heavy."
  },
  "what-personality-type-is-chatgpt": {
   "tags": "profiles",
