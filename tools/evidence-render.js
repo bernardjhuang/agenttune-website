@@ -1,0 +1,356 @@
+"use strict";
+/* Renders a study's evidence file (research/evidence/<slug>.json, schema agenttune-evidence/1,
+ * see docs/evidence-schema.md) as page blocks. Used by tools/build-guides.js (every research page)
+ * and tools/ai-politics/build-page.js (which embeds the sections in its own spec).
+ *
+ * Every function takes the parsed evidence object and returns HTML or plain strings. When a study has
+ * no evidence file, loadEvidence() returns null and callers render exactly what they rendered before.
+ * A value the file does not hold is shown as "not recorded"; nothing is guessed.
+ */
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const ROOT = path.resolve(__dirname, "..");
+const SITE = "https://agent-tune.com";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
+
+// ---------- loading ----------
+function loadEvidence(slug, root = ROOT) {
+  const file = path.join(root, "research", "evidence", `${slug}.json`);
+  if (!fs.existsSync(file)) return null;
+  const ev = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!ev || ev.schema !== "agenttune-evidence/1") return null;
+  return ev;
+}
+
+const sha12Cache = new Map();
+function fileInfo(rel, root = ROOT) {
+  const key = root + "|" + rel;
+  if (sha12Cache.has(key)) return sha12Cache.get(key);
+  let info = null;
+  try {
+    const buf = fs.readFileSync(path.join(root, rel));
+    info = { bytes: buf.length, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
+  } catch { /* file not present: no hash shown */ }
+  sha12Cache.set(key, info);
+  return info;
+}
+const fileUrl = (rel) => `${SITE}/${String(rel).replace(/^\/+/, "")}`;
+
+// ---------- formatting ----------
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function shortDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if (!m) return String(iso || "");
+  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+}
+const fmtNum = (x) => {
+  const n = Number(x);
+  if (!Number.isFinite(n)) return String(x);
+  return Number(n.toFixed(2)).toLocaleString("en-US", { maximumFractionDigits: 2 });
+};
+// Percent for a 0-1 rate: integers, except one decimal for small values (0.0566 -> "5.7%").
+function pctText(x) {
+  const p = Number(x) * 100;
+  if (!Number.isFinite(p)) return "not recorded";
+  if (p === 0) return "0%";
+  if (Math.abs(p) < 10) return `${Number(p.toFixed(1))}%`;
+  return `${Math.round(p)}%`;
+}
+function pluralUnit(unit, n) {
+  const u = String(unit || "").trim();
+  if (!u) return "";
+  if (Number(n) === 1 || /s$/i.test(u)) return u;
+  if (/[^aeiou]y$/i.test(u)) return u.slice(0, -1) + "ies";
+  if (/(?:sh|ch|x)$/i.test(u)) return u + "es";
+  return u + "s";
+}
+const notRecorded = (v) => (v === undefined || v === null || v === "" ? "not recorded" : v);
+
+const STATUS = { exploratory: "Exploratory", preregistered: "Preregistered", replication: "Replication" };
+const JUDGE_TYPE = {
+  single_llm_judge: "One LLM judge",
+  jury_3_family: "3-family blind jury",
+  deterministic: "Deterministic checks",
+  self_report: "Questionnaire answers",
+  mixed: "Mixed judging"
+};
+const FLAG_TEXT = {
+  single_judge: "One LLM judge",
+  judge_family_overlap: "Judge shares a family with a tested model",
+  low_judge_agreement: "Judge agreement below 0.67 on a headline label",
+  small_cells: "Some cells under 20",
+  not_preregistered: "Exploratory, not preregistered",
+  one_run: "One run, not replicated",
+  ceiling_effect: "Most cells at 0% or 100%",
+  self_report_instrument: "Questionnaire answers, not behaviour",
+  legacy_instrument: "Adapted or substituted items",
+  mixed_sampling: "Settings differ across models"
+};
+const LIMIT_KIND = { sample: "Sample", judge: "Judge", settings: "Settings", generalisation: "Generalisation", instrument: "Instrument" };
+const RELATION = { agrees: "Agrees", extends: "Extends", contradicts: "Contradicts", context: "Context" };
+const METRIC_NAME = {
+  krippendorff_alpha: "Krippendorff's alpha",
+  cohen_kappa: "Cohen's kappa",
+  fleiss_kappa: "Fleiss' kappa",
+  percent_agreement: "Percent agreement",
+  agreement: "Agreement"
+};
+const humanize = (s) => String(s || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+
+// ---------- version, dates ----------
+const latestRevision = (ev) => {
+  const revs = Array.isArray(ev && ev.revisions) ? ev.revisions : [];
+  return revs.length ? [...revs].sort((a, b) => String(a.date).localeCompare(String(b.date))).pop() : null;
+};
+// The page's dateModified: the later of the spec's updated date and the newest revision.
+function effectiveUpdated(ev, updated) {
+  const rev = latestRevision(ev);
+  if (!rev || !rev.date) return updated;
+  return String(rev.date) > String(updated || "") ? rev.date : updated;
+}
+function versionLine(ev) {
+  if (!ev || !ev.version) return "";
+  const rev = latestRevision(ev);
+  const revised = Array.isArray(ev.revisions) && ev.revisions.length > 1 && rev && rev.date;
+  const text = revised ? `Version ${ev.version} · revised ${shortDate(rev.date)}` : `Version ${ev.version}`;
+  return `<a href="#revisions">${esc(text)}</a>`;
+}
+
+// ---------- headline lines (key-finding tiles) ----------
+function headlineText(h) {
+  const m = h.metric || "rate";
+  const ci = Array.isArray(h.ci95) && h.ci95.length === 2 ? h.ci95 : null;
+  if (m === "rate" && h.k != null && h.n != null) {
+    return `${h.k} of ${h.n}${ci ? ` · 95% CI ${pctText(ci[0])} to ${pctText(ci[1])}` : ""}`;
+  }
+  if (m === "difference") {
+    const pts = (x) => `${x > 0 ? "+" : ""}${fmtNum(x * 100)}`;
+    return `${pts(h.value)} points${ci ? ` · 95% CI ${pts(ci[0])} to ${pts(ci[1])} points` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+  }
+  const unit = h.unit ? ` ${h.unit}` : "";
+  if (h.value == null) return h.n != null ? `n = ${h.n}` : "";
+  return `${fmtNum(h.value)}${unit}${ci ? ` · 95% CI ${fmtNum(ci[0])} to ${fmtNum(ci[1])}${unit}` : ""}${h.n != null ? ` · n = ${h.n}` : ""}`;
+}
+const smallNTag = (h) => (h.small_n ? ` <span class="evidence-tag">Exploratory (n &lt; 20)</span>` : "");
+
+// One quiet block for a tile: every headline (and per-model result) whose `finding` is this tile's index.
+function tileEvidenceHtml(ev, index) {
+  if (!ev) return "";
+  const rows = [...(ev.headlines || []), ...(ev.per_model || [])].filter((h) => h.finding === index);
+  if (!rows.length) return "";
+  const multi = rows.length > 1;
+  const lines = rows.map((h) => `<span class="kf-line">${multi && h.label ? `${esc(h.label)}: ` : ""}${esc(headlineText(h))}${smallNTag(h)}</span>`);
+  return `<p class="key-finding-ci">${lines.join("<br>")}</p>`;
+}
+
+// ---------- evidence at a glance ----------
+function chipsHtml(ev) {
+  if (!ev) return "";
+  const chips = [];
+  if (STATUS[ev.status]) chips.push(`<li><span class="evidence-chip-key">Status:</span> ${STATUS[ev.status]}</li>`);
+  const jt = ev.judge && (JUDGE_TYPE[ev.judge.type] || (ev.judge.type ? humanize(ev.judge.type) : ""));
+  if (jt) chips.push(`<li><span class="evidence-chip-key">Judge:</span> ${esc(jt)}</li>`);
+  if (ev.n_total != null) {
+    const unit = pluralUnit(ev.unit, ev.n_total);
+    chips.push(`<li><span class="evidence-chip-key">Sample:</span> ${esc(Number(ev.n_total).toLocaleString("en-US"))}${unit ? " " + esc(unit) : ""}</li>`);
+  }
+  if (ev.collected && ev.collected.start) {
+    const s = ev.collected.start, e = ev.collected.end;
+    chips.push(`<li><span class="evidence-chip-key">Run:</span> ${esc(e && e !== s ? `${shortDate(s)} to ${shortDate(e)}` : shortDate(s))}</li>`);
+  }
+  if (ev.version) chips.push(`<li><span class="evidence-chip-key">Version:</span> ${esc(ev.version)}</li>`);
+  const flags = (ev.flags || []).filter((f) => FLAG_TEXT[f]);
+  return `
+        <div class="evidence-glance" role="group" aria-label="Evidence at a glance">
+          <p class="evidence-glance-title">Evidence at a glance</p>
+          <ul class="evidence-chips">${chips.join("")}</ul>${flags.length ? `
+          <ul class="evidence-flags" aria-label="Evidence flags">${flags.map((f) => `<li><span class="evidence-flag-key">Caveat:</span> ${esc(FLAG_TEXT[f])}</li>`).join("")}</ul>` : ""}
+        </div>`;
+}
+
+// ---------- tables ----------
+function table(caption, head, rows, cls = "") {
+  return `<div class="guide-table-wrap"><table class="evidence-table${cls ? " " + cls : ""}"><caption>${esc(caption)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const modelLabel = (ev, id) => {
+  const m = (ev.models || []).find((x) => x.id === id);
+  return m ? m.label : id;
+};
+const code = (s) => `<code>${esc(s)}</code>`;
+
+function rejudgeSummary(ev, root = ROOT) {
+  const rj = ev.judge && ev.judge.rejudge;
+  if (!rj) return "";
+  let data = null, link = "";
+  if (typeof rj === "string") {
+    link = ` <a href="${escAttr(fileUrl(rj))}">Open the agreement file</a>.`;
+    try { data = JSON.parse(fs.readFileSync(path.join(root, rj), "utf8")); } catch { data = null; }
+  } else if (typeof rj === "object") data = rj;
+  let facts = [];
+  if (data && typeof data === "object") {
+    const src = data.summary && typeof data.summary === "object" ? data.summary : data;
+    facts = Object.entries(src)
+      .filter(([, v]) => ["string", "number", "boolean"].includes(typeof v))
+      .slice(0, 8)
+      .map(([k, v]) => [humanize(k), String(v)]);
+    if (typeof data.summary === "string") facts.unshift(["Summary", data.summary]);
+  }
+  const body = facts.length
+    ? table("Second-jury re-grade", ["Measure", "Value"], facts.map(([k, v]) => [esc(k), esc(v)]))
+    : "";
+  return `<p>A second jury re-graded this study.${link}</p>${body}`;
+}
+
+// ---------- run card ----------
+function runCardSection(ev, root = ROOT) {
+  if (!ev) return null;
+  const rows = [];
+  if (ev.question) rows.push(["Question", esc(ev.question)]);
+  if (ev.design) rows.push(["Design", esc(ev.design)]);
+  if (ev.collected && ev.collected.start) {
+    const s = ev.collected.start, e = ev.collected.end;
+    rows.push(["Collected", esc(e && e !== s ? `${shortDate(s)} to ${shortDate(e)}` : shortDate(s))]);
+  }
+  if (ev.n_total != null) rows.push(["Sample", `${esc(Number(ev.n_total).toLocaleString("en-US"))}${ev.unit ? " " + esc(pluralUnit(ev.unit, ev.n_total)) : ""}`]);
+  if (ev.cost_usd != null && Number.isFinite(Number(ev.cost_usd))) rows.push(["Cost", `$${Number(ev.cost_usd).toFixed(2)} in model calls`]);
+  if (ev.preregistration && ev.preregistration.url) {
+    rows.push(["Preregistration", `<a href="${escAttr(ev.preregistration.url)}">${esc(ev.preregistration.date ? `Registered ${shortDate(ev.preregistration.date)}` : "Registration")}</a>${(ev.preregistration.amendments || []).length ? `. Amendments: ${esc(ev.preregistration.amendments.join("; "))}` : ""}`]);
+  }
+  const parts = [];
+  parts.push(`<p>What was run, with which settings, and who graded it. Each value comes from the study's own data and run scripts; a value we could not find is shown as "not recorded".</p>`);
+  if (rows.length) parts.push(table("Run card", ["Item", "Detail"], rows));
+
+  if ((ev.models || []).length) {
+    parts.push(`<h3>Models tested</h3>`);
+    parts.push(table("Models tested", ["Model", "Model id"], ev.models.map((m) => [esc(m.label || m.id), code(m.id)])));
+  }
+
+  const st = ev.settings || {};
+  const settingRows = [
+    ["Temperature", st.temperature],
+    ["Max tokens", st.max_tokens],
+    ["Reasoning effort", st.reasoning_effort],
+    ["System prompt", st.system_prompt],
+    ["Order", st.order],
+    ["Repeats per cell", st.repeats_per_cell],
+    ["Where this comes from", st.source]
+  ].map(([k, v]) => [esc(k), esc(String(notRecorded(v)))]);
+  parts.push(`<h3>Settings</h3>`);
+  parts.push(table("Sampling settings", ["Setting", "Value"], settingRows));
+
+  const j = ev.judge;
+  if (j) {
+    parts.push(`<h3>Judge</h3>`);
+    const jrows = [["Type", esc(JUDGE_TYPE[j.type] || humanize(j.type) || "not recorded")]];
+    if ((j.models || []).length) jrows.push([j.models.length > 1 ? "Judge models" : "Judge model", j.models.map((m) => code(m)).join(", ")]);
+    jrows.push(["Blind to model and arm", j.blind === true ? "Yes" : j.blind === false ? "No" : "not recorded"]);
+    jrows.push(["Shares a family with a tested model", (j.family_overlap || []).length ? esc(j.family_overlap.map((id) => modelLabel(ev, id)).join(", ")) : "No tested model shares the judge's family"]);
+    parts.push(table("Judge", ["Item", "Detail"], jrows));
+    if ((j.reliability || []).length) {
+      parts.push(table("Judge agreement as published by the study", ["Label", "Metric", "Value", "Units rated"], j.reliability.map((r) => [
+        esc(humanize(r.label)),
+        esc(METRIC_NAME[r.metric] || humanize(r.metric)),
+        r.estimable === false || r.value == null ? "not estimable" : esc(fmtNum(r.value)),
+        r.n_units != null ? esc(Number(r.n_units).toLocaleString("en-US")) : "not recorded"
+      ])));
+    } else {
+      parts.push(`<p>This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.</p>`);
+    }
+    const rj = rejudgeSummary(ev, root);
+    if (rj) parts.push(rj);
+  }
+
+  if ((ev.data_files || []).length) {
+    parts.push(`<h3>Data files</h3>`);
+    parts.push(table("Data files", ["File", "Role", "SHA-256 (first 12)"], ev.data_files.map((f) => {
+      const info = fileInfo(f.path, root);
+      return [`<a href="${escAttr(fileUrl(f.path))}">${esc(path.posix.basename(f.path))}</a>`, esc(humanize(f.role)), info ? code(info.sha256.slice(0, 12)) : "not recorded"];
+    })));
+  }
+  return { id: "run-card", h2: "Run card", html: parts.join("\n        ") };
+}
+
+// ---------- limits ----------
+function limitsSection(ev, existingIds = []) {
+  if (!ev || !(ev.limits || []).length) return null;
+  const id = existingIds.includes("limits") ? "evidence-limits" : "limits";
+  const parts = [];
+  parts.push(`<ul class="evidence-limits">${ev.limits.map((l) => `<li><strong class="evidence-kind">${esc(LIMIT_KIND[l.kind] || humanize(l.kind))}.</strong> ${esc(l.text)}</li>`).join("")}</ul>`);
+  if (ev.would_change_this) parts.push(`<h3 id="${id}-would-change">What would change this</h3>\n        <p>${esc(ev.would_change_this)}</p>`);
+  if ((ev.nulls || []).length) parts.push(`<h3 id="${id}-nulls">Results that came out null</h3>\n        <ul class="evidence-nulls">${ev.nulls.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`);
+  return { id, h2: "Limits and what would change this", html: parts.join("\n        ") };
+}
+
+// ---------- prior work ----------
+function priorWorkSection(ev) {
+  if (!ev || !(ev.prior_work || []).length) return null;
+  const rows = ev.prior_work.map((p) => [
+    p.url ? `<a href="${escAttr(p.url)}" rel="noopener">${esc(p.cite)}</a>` : esc(p.cite),
+    `<span class="evidence-badge evidence-badge-${escAttr(p.relation || "context")}">${esc(RELATION[p.relation] || humanize(p.relation) || "Context")}</span>`,
+    esc(p.note || "")
+  ]);
+  const html = `<p>Each source below was checked against its own page. The badge says how this study relates to it.</p>\n        ${table("Prior work and how this study relates to it", ["Source", "Relation", "How it relates"], rows)}`;
+  return { id: "prior-work", h2: "How this relates to prior work", html };
+}
+
+// The three body sections, in page order, as spec-style { id, h2, html } objects.
+function evidenceSections(ev, { existingIds = [], root = ROOT } = {}) {
+  if (!ev) return { runCard: null, limits: null, priorWork: null };
+  return { runCard: runCardSection(ev, root), limits: limitsSection(ev, existingIds), priorWork: priorWorkSection(ev) };
+}
+
+// ---------- revisions ----------
+function revisionsHtml(ev) {
+  if (!ev || !(ev.revisions || []).length) return "";
+  const revs = [...ev.revisions].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return `
+      <div class="divider tight"></div>
+      <section>
+        <h2 id="revisions">Revisions</h2>
+        <ul class="guide-changelog evidence-revisions">
+${revs.map((r) => `          <li><time datetime="${escAttr(r.date)}">${esc(shortDate(r.date))}</time> <strong>Version ${esc(r.version)}.</strong> ${esc(r.change)}</li>`).join("\n")}
+        </ul>
+      </section>`;
+}
+
+// ---------- citation and JSON-LD helpers ----------
+function rawDataFiles(ev) {
+  const files = ev && Array.isArray(ev.data_files) ? ev.data_files : [];
+  const raw = files.filter((f) => f.role === "raw");
+  return raw.length ? raw : files;
+}
+// "Data: <url> (sha256 <12>)" for the first raw file, or "" when the file or its hash is unavailable.
+function dataCitation(ev, root = ROOT) {
+  const f = rawDataFiles(ev)[0];
+  if (!f) return "";
+  const info = fileInfo(f.path, root);
+  return `Data: ${fileUrl(f.path)}${info ? ` (sha256 ${info.sha256.slice(0, 12)})` : ""}`;
+}
+function isBasedOn(ev, name, root = ROOT) {
+  const files = rawDataFiles(ev);
+  if (!files.length) return null;
+  return {
+    "@type": "Dataset",
+    name: `${name}: raw data`,
+    version: String(ev.version || ""),
+    distribution: files.map((f) => {
+      const info = fileInfo(f.path, root);
+      return {
+        "@type": "DataDownload",
+        contentUrl: fileUrl(f.path),
+        encodingFormat: /\.csv$/i.test(f.path) ? "text/csv" : "application/json",
+        ...(info ? { contentSize: `${info.bytes} B`, sha256: info.sha256 } : {})
+      };
+    })
+  };
+}
+
+module.exports = {
+  loadEvidence, tileEvidenceHtml, chipsHtml, versionLine, effectiveUpdated, latestRevision,
+  runCardSection, limitsSection, priorWorkSection, evidenceSections, revisionsHtml,
+  dataCitation, isBasedOn, headlineText, pctText, shortDate, STATUS, JUDGE_TYPE, FLAG_TEXT
+};

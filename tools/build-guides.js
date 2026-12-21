@@ -25,6 +25,7 @@ const OUT = path.join(ROOT, "guides");
 const SITE = "https://agent-tune.com";
 const SITE_FACTS = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "site-facts.json"), "utf8"));
 const STUDY_METHODS = SITE_FACTS.study_methods || {};
+const EV = require("./evidence-render");
 const AUTHOR_PERSON = {
   "@type": "Person",
   name: "Bernard Huang",
@@ -155,11 +156,11 @@ function parseStatStrip(html) {
   return { findings, rest: html.slice(0, start) + html.slice(end) };
 }
 
-function keyFindingsHtml(findings) {
+function keyFindingsHtml(findings, ev = null) {
   if (!findings || !findings.length) return "";
   return `
         <div class="key-findings" role="list" aria-label="Key findings">
-${findings.slice(0, 4).map((f) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p></div>`).join("\n")}
+${findings.slice(0, 4).map((f, i) => `          <div class="key-finding" role="listitem"><p class="key-finding-num">${f.value}</p><p class="key-finding-label">${f.label}${f.note ? ` <span class="key-finding-note">${f.note}</span>` : ""}${f.href ? ` <a class="key-finding-proof" href="${escAttr(f.href)}">${escHtml(f.hrefLabel || "Evidence")}<span aria-hidden="true"> ↓</span></a>` : ""}</p>${ev ? EV.tileEvidenceHtml(ev, i) : ""}</div>`).join("\n")}
         </div>`;
 }
 
@@ -181,19 +182,26 @@ function tryThisHtml(t) {
       </aside>`;
 }
 
-function buildResearchCiteAndTrail(spec, dates, url) {
+function buildResearchCiteAndTrail(spec, dates, url, ev = null) {
   const headline = stripTags(spec.h1).replace(/\.$/, "");
+  // A title that ends in ? or ! takes no extra full stop in APA.
+  const titleEnd = /[?!]$/.test(headline) ? "" : ".";
+  const version = ev && ev.version ? String(ev.version) : "";
+  const dataLine = ev ? EV.dataCitation(ev) : "";
   const year = (dates.updated || dates.published || "2026").slice(0, 4);
   const citeKey = `huang${year}_${spec.slug.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "")}`;
   const summaryLine = stripTags(spec.answer || spec.lede || spec.description);
-  const apa = `Huang, B. (${year}). ${headline}. AgentTune Technical Report. ${url}`;
-  const bibtex = `@techreport{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md}\n}`;
+  const apa = version
+    ? `Huang, B. (${year}). ${headline} (Version ${version}). AgentTune Technical Report. ${url}${dataLine ? `\n${dataLine}` : ""}`
+    : `Huang, B. (${year}). ${headline}${titleEnd} AgentTune Technical Report. ${url}`;
+  const bibtex = `@techreport{${citeKey},\n  author      = {Huang, Bernard},\n  title       = {${headline}},\n  institution = {AgentTune},\n  year        = {${year}},\n  date        = {${dates.updated}},${version ? `\n  version     = {${version}},` : ""}\n  url         = {${url}},\n  note        = {Open dataset and Markdown mirror at ${url}.md${dataLine ? `. ${dataLine}` : ""}}\n}`;
   const csl = JSON.stringify({
     id: citeKey,
     type: "report",
     title: headline,
     author: [{ family: "Huang", given: "Bernard" }],
     publisher: "AgentTune",
+    ...(version ? { version } : {}),
     issued: { "date-parts": [[Number(year), Number(dates.updated.slice(5, 7)), Number(dates.updated.slice(8, 10))]] },
     URL: url
   }, null, 2);
@@ -257,6 +265,9 @@ function buildPage(spec, dates) {
   const route = spec.route || `/guides/${spec.slug}`;
   const section = spec.section || (route.startsWith("/research/") ? "research" : route.startsWith("/models/") ? "models" : "guides");
   const research = section === "research";
+  // Research pages read research/evidence/<slug>.json when it exists; without it they render as before.
+  const ev = research && route.startsWith("/research/") ? EV.loadEvidence(spec.slug) : null;
+  if (ev) dates = { ...dates, updated: EV.effectiveUpdated(ev, dates.updated) };
   const models = section === "models";
   const isMonograph = research || models;
   const sectionDir = models ? "models" : research ? "research" : "guides";
@@ -278,6 +289,11 @@ function buildPage(spec, dates) {
     inLanguage: "en",
     isAccessibleForFree: true
   };
+  if (ev) {
+    if (ev.version) articleSchema.version = String(ev.version);
+    const based = EV.isBasedOn(ev, articleSchema.headline);
+    if (based) articleSchema.isBasedOn = based;
+  }
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -319,6 +335,16 @@ function buildPage(spec, dates) {
         break;
       }
     }
+  }
+  // Evidence blocks: the run card goes before "How we tested" (else after the body), then limits and prior work.
+  // A page that builds its own copies (the politics study) sets spec.evidence_embedded.
+  if (ev && !spec.evidence_embedded) {
+    const ids = (spec.sections || []).map((s) => s.id).filter(Boolean);
+    const blocks = EV.evidenceSections(ev, { existingIds: ids });
+    const at = bodySections.findIndex((s) => /how we tested/i.test(stripTags(s.h2 || "")));
+    const rest = [blocks.limits, blocks.priorWork].filter(Boolean);
+    if (blocks.runCard && at >= 0) bodySections = [...bodySections.slice(0, at), blocks.runCard, ...bodySections.slice(at), ...rest];
+    else bodySections = [...bodySections, ...[blocks.runCard].filter(Boolean), ...rest];
   }
   // Long evidence can sit behind a disclosure: { collapse: "Show all 25 rows", lead: "<p>visible summary</p>" }.
   const sectionBody = (sec) => sec.collapse
@@ -424,6 +450,7 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
     isAccessibleForFree: true,
     datePublished: dates.published,
     dateModified: dates.updated,
+    ...(ev && ev.version ? { version: String(ev.version) } : {}),
     temporalCoverage: (dates.published || "2026-11").slice(0, 7),
     measurementTechnique: studyMethod ? studyMethod.measurementTechnique : "Reproducible LLM psychometric elicitation & behavioral evaluation",
     variableMeasured: studyMethod ? studyMethod.variableMeasured : [
@@ -443,7 +470,8 @@ ${relatedList.map((r) => `          <a href="${escAttr(r.href)}"><span class="gu
     datasetSchema = {
       ...datasetSchema,
       creator: AUTHOR_PERSON,
-      dateModified: datasetSchema.dateModified || dates.updated,
+      dateModified: ev ? dates.updated : datasetSchema.dateModified || dates.updated,
+      ...(ev && ev.version && !datasetSchema.version ? { version: String(ev.version) } : {}),
       ...(studyMethod && !datasetSchema.measurementTechnique ? { measurementTechnique: studyMethod.measurementTechnique } : {}),
       ...(studyMethod && (!datasetSchema.variableMeasured || !datasetSchema.variableMeasured.length) ? { variableMeasured: studyMethod.variableMeasured } : {}),
       ...(studyMethod && !datasetSchema.temporalCoverage ? { temporalCoverage: (dates.published || "2026-11").slice(0, 7) } : {})
@@ -538,8 +566,8 @@ ${focus ? `
       <section class="hero article-hero">
         <p class="page-eyebrow">${escHtml(spec.pill)}</p>
         <h1 class="h-hero h-research-hero">${escHtml(spec.h1)}</h1>
-        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time> <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>
-        <div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.verdict ? escHtml(spec.verdict) : spec.answer ? escHtml(spec.answer) : spec.lede}</div>${keyFindingsHtml(findings)}${actionsHtml}
+        <p class="guide-dateline">By <a href="/about/bernard-huang">Bernard Huang</a> · Updated <time datetime="${dates.updated}">${escHtml(longDate(dates.updated))}</time>${ev && ev.version ? ` · ${EV.versionLine(ev)}` : ""} <span class="guide-readtime">~${estimateReadMinutes(spec)} min read</span></p>
+        ${ev ? EV.chipsHtml(ev) + "\n        " : ""}<div class="guide-tldr" role="note" aria-label="${models ? "Quick summary" : research ? "Summary" : "Quick answer"}"><strong>${tldrLabel}</strong> ${spec.verdict ? escHtml(spec.verdict) : spec.answer ? escHtml(spec.answer) : spec.lede}</div>${keyFindingsHtml(findings, ev)}${actionsHtml}
       </section>${tryThisHtml(spec.tryThis)}<!--action-end-->${isMonograph && dekText ? `
       <p class="lede article-lede">${escHtml(stripTags(dekText))}</p>` : ""}`}
 
@@ -547,7 +575,7 @@ ${sectionsHtml}
 ${faqHtml}
 ${changelogHtml}
 ${sourcesHtml}
-${relatedHtml}${research ? (() => { const { citeHtml, trailHtml } = buildResearchCiteAndTrail(spec, dates, url); return `${citeHtml}\n${trailHtml}`; })() : models ? buildModelCiteDrawer(spec, dates, url) : ""}
+${relatedHtml}${ev ? EV.revisionsHtml(ev) : ""}${research ? (() => { const { citeHtml, trailHtml } = buildResearchCiteAndTrail(spec, dates, url, ev); return `${citeHtml}\n${trailHtml}`; })() : models ? buildModelCiteDrawer(spec, dates, url) : ""}
 
     </main>
 
