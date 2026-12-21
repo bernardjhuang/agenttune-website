@@ -1320,7 +1320,7 @@ function cpsLabelRange(dataset) {
   return `${cps[0].pretty_name || cps[0].label} through ${cps[cps.length - 1].pretty_name || cps[cps.length - 1].label}`;
 }
 
-function buildModelsHub(items, fixtureMode) {
+function buildModelsHub(items, fixtureMode, newestUpdated = '') {
   const { navigation } = require('./navigation');
   // Only attach task evidence where the survey and experiment used the same checkpoint.
   const study = require('../research/data/november-2026-prompt-syntax-results.json');
@@ -1469,15 +1469,18 @@ function buildModelsHub(items, fixtureMode) {
 
   const hubTitle = 'Which AI Model Fits You? 25 Model Profiles | AgentTune';
   const hubDesc = 'Pick an AI model by how steady its answers are and how it handles pushback. Compare up to three of 25 families and get tuning rules for each.';
-  const hubApa = `Huang, B. (2026). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints). AgentTune. ${SITE}/models/`;
-  const hubBibtex = `@dataset{huang2026_model_profiles,\n  author      = {Huang, Bernard},\n  title       = {AgentTune AI Model Personality Profiles (25 Families)},\n  institution = {AgentTune},\n  year        = {2026},\n  url         = {${SITE}/models/},\n  note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at ${SITE}/research/data/model-profiles/index.json}\n}`;
+  // Dated like every other citation on the site: the newest profile update.
+  const hubD = /^(\d{4})-(\d{2})-(\d{2})/.exec(newestUpdated || '');
+  const hubWhen = hubD ? `${hubD[1]}, ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(hubD[2]) - 1]} ${Number(hubD[3])}` : '2026';
+  const hubApa = `Huang, B. (${hubWhen}). AgentTune AI Model Personality Profiles (25 Families, 87 Primary Checkpoints) [Data set]. AgentTune. ${SITE}/models/`;
+  const hubBibtex = `@dataset{huang2026_model_profiles,\n  author      = {Huang, Bernard},\n  title       = {AgentTune AI Model Personality Profiles (25 Families)},\n  institution = {AgentTune},\n  year        = {${hubD ? hubD[1] : 2026}},${hubD ? `\n  date        = {${hubD[0]}},` : ''}\n  url         = {${SITE}/models/},\n  note        = {87 primary checkpoints across 25 families (93 tested including 6 sparse checkpoints); JSON index at ${SITE}/research/data/model-profiles/index.json}\n}`;
   const hubCsl = JSON.stringify({
     id: 'huang2026_model_profiles',
     type: 'dataset',
     title: 'AgentTune AI Model Personality Profiles (25 Families)',
     author: [{ family: 'Huang', given: 'Bernard' }],
     publisher: 'AgentTune',
-    issued: { 'date-parts': [[2026, 11, 26]] },
+    issued: { 'date-parts': [hubD ? [Number(hubD[1]), Number(hubD[2]), Number(hubD[3])] : [2026, 11, 26]] },
     URL: `${SITE}/models/`
   }, null, 2);
 
@@ -1827,6 +1830,7 @@ function buildModels(opts = {}) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const peerDatasets = items.map((i) => i.dataset);
   const builtRoutes = [];
+  let newestUpdated = '';
 
   for (const { spec, dataset, specRelPath } of items) {
     const pageSpec = buildFamilyPageSpec(spec, dataset, peerDatasets);
@@ -1834,6 +1838,7 @@ function buildModels(opts = {}) {
     const gitDates = datesFor({ ...pageSpec, updated: spec.updated }, specRelPath);
     const dataDate = readUpdatedDate(dataset.family_slug);
     const dates = { published: gitDates.published, updated: [gitDates.updated, dataDate].filter(Boolean).sort().pop() };
+    if (dates.updated && dates.updated > newestUpdated) newestUpdated = dates.updated;
     const html = buildPage(pageSpec, dates);
     const outHtml = path.join(OUT_DIR, `${dataset.family_slug}.html`);
     const outMd = path.join(OUT_DIR, `${dataset.family_slug}.md`);
@@ -1855,7 +1860,7 @@ function buildModels(opts = {}) {
         fs.unlinkSync(path.join(OUT_DIR, ent.name));
       }
     }
-    const hubHtml = buildModelsHub(items, fixtureMode);
+    const hubHtml = buildModelsHub(items, fixtureMode, newestUpdated);
     fs.writeFileSync(path.join(OUT_DIR, 'index.html'), hubHtml);
     if (!fixtureMode && !opts.forceFixture) {
       const indexPath = path.join(DATA_DIR, 'index.json');

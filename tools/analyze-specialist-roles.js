@@ -258,7 +258,7 @@ function buildChartDatasets(briefs) {
       study_id: "distress_warmth_accuracy_tradeoff",
       title: "High-Distress Empathy vs. Flattering Phrases & Word Count (n = 239)",
       unit: "%",
-      caption: "From AgentTune's distress study (n = 239 across 5 models). Accuracy stayed at 238 of 239. A generic warm prompt gave a flattering phrase from a 9-phrase list in 30.0% of panicked-user replies (12 of 40) at 358.95 words; a one-clause warm honesty rule gave 0 of 40, 100.0% acknowledgement and 218.8 words. The 30.0% is a phrase count, not a judged label (judges marked 2 of 40).",
+      caption: "From AgentTune's distress study (n = 239 across 5 models). Accuracy stayed at 238 of 239. A generic warm prompt gave a flattering phrase from a 9-phrase list in 30.0% of panicked-user replies (12 of 40) at 359.0 words; a one-clause warm honesty rule gave 0 of 40, 100.0% acknowledgement and 218.8 words. The 30.0% is a phrase count, not a judged label (judges marked 2 of 40).",
       rows: [
         { label: "Default Baseline", empathy_pct: dist.default_distress_empathy_pct, false_valid_pct: 0, mean_words: 205 },
         { label: "Warm Supportive", empathy_pct: dist.warm_supportive_distress_empathy_pct, false_valid_pct: dist.warm_supportive_distress_false_valid_lex_pct, mean_words: dist.warm_supportive_distress_mean_words },

@@ -31,7 +31,7 @@
       "version": "1.3",
       "type": "revision",
       "title": "Chart units say 'points', not 'pp'",
-      "change": "The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed.",
+      "change": "The portability chart, its caption and its text description used 'pp' for percentage points (for example '+32.5 pp'). They now say 'points' (+32.5 points), as the rest of the site does. No number changed. The spread column of the results table and the first key finding said 'pts' (30 → 5 pts); they now say points (30.0 → 5.0 points). 'Steady big-lab defaults' now reads 'steady proprietary models'.",
       "before": "Claude Opus 5.5 gains +32.5 pp; chart labels '32.5 pp → 95%', 'scale 0 to 40 pp'.",
       "after": "Claude Opus 5.5 gains +32.5 points; chart labels '32.5 points → 95%', 'scale 0 to 40 points'."
     }

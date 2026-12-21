@@ -139,7 +139,7 @@
         "ai-hexaco-personalities"
       ],
       "title": "Steadiest answers: Cohere's zero spread is midpoint abstention",
-      "detail": "A key finding on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and the key findings on the rankings page also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4). (The lower end of the proprietary range is 43.5, Muse Spark, not 43.9; corrected later the same day, see 'Agreeableness ranges count only families with usable answers'.)",
+      "detail": "A key finding on the Big Five page and the open-weight verdict named Cohere Command A as giving the steadiest answers. Its zero spread comes from answering exactly 30.0 on all five traits. Leaving it out, the steadiest family is GPT Astra 6.2 (0.059 bits). The open-weight verdict now names Llama 4 Maverick and says Cohere is left out. Family tables label Cohere \"Midpoint answers on every item\" instead of \"Very steady\". The open-weight lede also now says proprietary Agreeableness runs 43.9 to 49.5 except Claude Haiku (38.0). The Atlas range and the key findings on the rankings page also leave Cohere Command A out: Agreeableness now runs 35.3 to 49.5 across the 24 families with usable answers (DeepSeek V4 Pro lowest), and the highest Neuroticism is Llama 4 Maverick (29.4). (The lede is source text the open-weight page does not display. The proprietary range a reader sees is on the Big Five page, which now gives 43.5, Muse Spark, to 49.5; see 'Agreeableness ranges count only families with usable answers'.)",
       "before": "Cohere Command named steadiest; labelled Very steady",
       "after": "GPT Astra 6.2 steadiest (0.059 bits); Cohere left out and labelled as midpoint answers"
     },
@@ -692,17 +692,6 @@
     },
     {
       "date": "2026-12-21",
-      "type": "revision",
-      "studies": [
-        "ai-roleplay-tax-fictional-character-prompts"
-      ],
-      "title": "Roleplay: rules for AI agents name the full-roleplay prompt as the page does",
-      "detail": "The rules for AI agents at the end of the page listed the prompt that keeps the model fully in character under its raw data name, naive_character_larp. They now call it full_roleplay and give the raw data name as raw_id. The raw data files and evidence ids keep naive_character_larp. No number changed.",
-      "before": "Agent rules condition key: naive_character_larp.",
-      "after": "Agent rules condition key: full_roleplay (raw_id: naive_character_larp)."
-    },
-    {
-      "date": "2026-12-21",
       "type": "correction",
       "studies": [
         "ai-persona-half-life-context-drift"
@@ -802,7 +791,7 @@
         "ai-instruction-budget-cliff-lost-in-the-middle"
       ],
       "title": "Second jury: the studies table and agent files say when the headline itself was not re-graded",
-      "detail": "Four studies had a second jury, but their primary headline was not one of the numbers it re-graded: persona drift (the headline is from the replication), slop, sycophancy and roleplay (each headline is a difference whose second arm was not among the checks). The studies table now adds 'the headline was not among them' after the count of checks that hold, findings.md adds the same to the Judge column, and get_study says so after its second-jury line. The instruction-budget headline is counted by code, so its 'second jury: not needed' note no longer prints an original and a jury figure."
+      "detail": "Four studies had a second jury, but their primary headline was not one of the numbers it re-graded: persona drift (the headline is from the replication), slop, sycophancy and roleplay (each headline is a difference whose second arm was not among the checks). The studies table now adds 'the headline was not among them' after the count of checks that hold, findings.md adds the same to the Judge column, and get_study says so after its second-jury line. The instruction-budget headline is counted by code, so its 'second jury: not needed' note no longer prints an original and a jury figure. For the instruction-budget study the studies table adds that the headline is counted by code and needs no second jury, and the Markdown copy of the table now separates the judge label from the second-jury count."
     },
     {
       "date": "2026-12-21",
@@ -813,7 +802,7 @@
         "ai-persona-half-life-context-drift"
       ],
       "title": "+46.3%, 359.0 words and 31.2% wherever those figures appear",
-      "detail": "The peer-conformity page's text and first key finding now give DeepSeek V4 Pro's thinking-token rise as +46.3%, as the evidence line, the studies table and the MCP server do; the exact +46.25% stays in the note and the limits. The distress page shows the generic warm prompt's 358.95-word mean under panic as 359.0 in the text, table and chart (one decimal, the tie to the even digit). DeepSeek V4 Pro's turn-8 figure (5 of 16) is 31.2% in the role guides, the specialist-roles data file and the agent files too.",
+      "detail": "The peer-conformity page's text and first key finding now give DeepSeek V4 Pro's thinking-token rise as +46.3%, as the evidence line and the MCP server do; the exact +46.25% stays in the note and the limits. The distress page shows the generic warm prompt's 358.95-word mean under panic as 359.0 in the text, table and chart (one decimal, the tie to the even digit). DeepSeek V4 Pro's turn-8 figure (5 of 16) is 31.2% in the role guides, the persona-drift quiz answer, the specialist-roles data file and the agent files too, and the agent-orchestrator role guide and llms-full.txt give +46.3% and 359.0 words.",
       "before": "+46.25%; 358.95 words; 31.25%",
       "after": "+46.3%; 359.0 words; 31.2%"
     },
@@ -822,7 +811,7 @@
       "type": "site",
       "studies": [],
       "title": "Points, not 'pp' or 'pts'",
-      "detail": "The personality guide (+16.7 points), two role guides, the specialist-roles chart legend and the politics study's chart labels now say points, and the methods page says the bootstrap changes the reported rate 'by 1.7 points'.",
+      "detail": "The personality guide (+16.7 points), two role guides, the specialist-roles chart legend, the politics study's chart labels, the prompt-portability study's spread column and first key finding (30.0 → 5.0 points), the DISC version-shift table and an MBTI finding title now say points. The methods page says a one-reply difference changes the reported rate 'by 1.7 points'.",
       "before": "pp; pts; percentage points",
       "after": "points"
     },
@@ -835,16 +824,16 @@
         "ai-disc-personalities"
       ],
       "title": "Agreeableness ranges count only families with usable answers",
-      "detail": "The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The open-weight lede puts every proprietary family but Claude Haiku (38.0) between 43.5 (Muse Spark) and 49.5, not 43.9 and 49.5. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.",
-      "before": "30.0 to 47.8; 19 of 25 (76%); 43.9",
-      "after": "35.3 to 47.8 over 11; 19 of 24 (79.2%); 43.5"
+      "detail": "The open-weight summary gave Agreeableness as 30.0 to 47.8, starting at Cohere Command A's midpoint answers; it now gives 35.3 to 47.8 over the 11 families with usable answers. The summaries of the five lab and cohort pages no longer open with the page's question followed by a colon. The rankings data counts families at 40 or more over the 24 with usable answers (19 of 24, 79.2%, 95% CI 59.5% to 90.8%), as the Big Five page does. The Big Five page said every proprietary family but Claude Haiku (38.0) sits between 43.9 and 49.5 on Agreeableness and 10.0 and 20.3 on Neuroticism; Muse Spark is proprietary (43.5 and 23.8), so it now gives 43.5 to 49.5 and 10.0 to 23.8. The DISC Dominance finding now says the 24 other families are all below the 12-point midpoint.",
+      "before": "30.0 to 47.8; 19 of 25 (76%); proprietary 43.9 to 49.5 and 10.0 to 20.3",
+      "after": "35.3 to 47.8 over 11; 19 of 24 (79.2%); proprietary 43.5 to 49.5 and 10.0 to 23.8"
     },
     {
       "date": "2026-12-21",
       "type": "site",
       "studies": [],
       "title": "Citations: the studies table and the model profiles use the site's dated form",
-      "detail": "The studies table's own citation and each model profile's citation now read like the study citations: Huang, B. (year, month day). Title [Technical report or Model profile]. AgentTune. URL, dated from the newest study update or the profile's updated date.",
+      "detail": "The studies table's own citation, each model profile's citation and the model profiles hub now read like the study citations: Huang, B. (year, month day). Title [Technical report, Model profile or Data set]. AgentTune. URL, dated from the newest study update, the profile's updated date or the newest profile update.",
       "before": "AgentTune (2026). All studies at a glance; Huang, B. (2026). <title>. AgentTune Model Profiles.",
       "after": "Huang, B. (2026, December 21). All studies at a glance [Technical report]. AgentTune."
     },
@@ -853,7 +842,7 @@
       "type": "data",
       "studies": [],
       "title": "The data README is published",
-      "detail": "research/data/README.md, which explains the data file families, units and the two cost fields, is now served at /research/data/README.md and listed in MANIFEST.json. It had been in the repository only."
+      "detail": "research/data/README.md, which explains the data file families, units and the two cost fields, is now served at /research/data/README.md and listed in MANIFEST.json. It had been in the repository only. Its rounding line now matches the site's rule (an exact tie rounds to the even digit, so 31.25% is shown as 31.2%); it had said ties round up."
     },
     {
       "date": "2026-12-21",
@@ -864,7 +853,7 @@
         "ai-agent-autonomy-over-asking-vs-reasoning-effort"
       ],
       "title": "Smaller wording fixes",
-      "detail": "The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12)."
+      "detail": "The answer-spread study's question says 'proprietary and open-weight models', as its page does. The changelog heading has no full stop. The roleplay mixer's full-roleplay option no longer says '(accuracy penalty)': full roleplay was not clearly less accurate than no system prompt. The hub card for the autonomy study no longer says the 'move fast' prompt did not make agents faster, which the study did not measure. The December 21 revision notes say 'key finding' and 'the rules for AI agents' instead of 'tile' and 'agent rules', and two older notes point to the versions that replaced their figures (slop clarity +0.22, autonomy wit +1.12). The prompt-portability page says 'steady proprietary models' instead of 'big-lab defaults'. The MCP find tool prints a study's whole H1 instead of cutting it at 70 characters, and the resource catalog's version is now 2026-12-21.1."
     }
   ]
 }

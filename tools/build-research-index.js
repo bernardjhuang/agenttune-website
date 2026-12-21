@@ -461,7 +461,7 @@ function studiesRow(r) {
       : `${r.modelCount} models`)
     : missing();
   const runCell = r.collected ? esc(fmtRange(r.collected)) : missing();
-  const judgeCell = r.judgeTier ? esc(TIER_LABEL[r.judgeTier] || r.judgeTier) + (r.secondJury ? `<span class="rx-hl-ci">Second jury: ${r.secondJury.held} of ${r.secondJury.total} checks hold${r.headline && r.headline.id && !r.headline.secondJury ? '; the headline was not among them' : ''}</span>` : '') : missing();
+  const judgeCell = r.judgeTier ? esc(TIER_LABEL[r.judgeTier] || r.judgeTier) + (r.secondJury ? `<span class="sr-only">. </span><span class="rx-hl-ci">Second jury: ${r.secondJury.held} of ${r.secondJury.total} checks hold${r.headline && r.headline.id && !r.headline.secondJury ? '; the headline was not among them' : r.headline && r.headline.secondJury && r.headline.secondJury.deterministic ? '; the headline is counted by code and needs none' : ''}</span>` : '') : missing();
   const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
   const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
   const data = r.dataFiles.length

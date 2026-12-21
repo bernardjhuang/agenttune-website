@@ -5,7 +5,7 @@
   "question": "What personality scores do Google's three model families give in fresh chats?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-09-25",
@@ -21,6 +21,13 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed. The sample line gave only the 1,209 runs of the latest version of each family; the unit now also gives the ranked-checkpoint total (13 checkpoints, 450 runs)."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "type": "revision",
+      "title": "Summary opens with the families on the page",
+      "change": "The summary opened with the page's question followed by a colon. It now opens 'Across the 3 families on this page, Agreeableness runs from ...' and names the family with the steadiest answers in a sentence. No number changed."
     }
   ],
   "collected": {

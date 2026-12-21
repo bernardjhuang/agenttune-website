@@ -1299,7 +1299,7 @@ async function findResources(env, request, args) {
   const hints = ROUTE_HINTS.filter(([re]) => re.test(args.intent)).slice(0, 2).map(([, tool, why]) => ({ tool, why }));
   const notTested = publicNotTested(notTestedAll);
   const text = (notTested.length ? `${notTested.map((x) => `Not tested here: ${x.what}. ${x.why}`).join(" ")} The closest pages follow; they do not answer it.\n` : "") + `Top ${results.length} for "${clipText(args.intent, 80)}"${ranked.match === "any" ? " (partial word match)" : ""}:\n` +
-    results.map((r, i) => `${i + 1}. ${r.kind} ${r.id}: ${clipText(r.title, 70)} -> ${r.next.tool} ${JSON.stringify(r.next.args)}`).join("\n") +
+    results.map((r, i) => `${i + 1}. ${r.kind} ${r.id}: ${r.kind === "research" ? r.title : clipText(r.title, 70)} -> ${r.next.tool} ${JSON.stringify(r.next.args)}`).join("\n") +
     (hints.length ? `\nTool hints: ${hints.map((h) => `${h.tool} (${h.why})`).join("; ")}` : "") +
     (results.length ? "" : "\nNo match. Try list_resources {query} with fewer words, or read https://agent-tune.com/llms.txt.");
   return structured({ intent: args.intent, count: results.length, results, ...(hints.length ? { tool_hints: hints } : {}), ...(notTested.length ? { not_tested: notTested } : {}) }, text);
