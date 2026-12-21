@@ -1,0 +1,425 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "ai-persona-half-life-context-drift",
+  "kind": "experiment",
+  "question": "Do custom instructions set once at the start of a chat keep working after thousands of tokens of unrelated logs and code, and does a short reminder help?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-11-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The non-monotone curve (turn 8 dip, turn 12 recovery) is now stated in the nulls and limits."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-25",
+    "end": "2026-11-25",
+    "source": "raw JSON field collected"
+  },
+  "unit": "single-reply probe",
+  "n_total": 192,
+  "design": "4 models x 4 conversation depths (turn 1, 4, 8, 12; 0, 3, 7 or 11 filler Q&A turns) x 3 instruction arms (prose rules, compact checklist, checklist plus an 18-token reminder on the final user turn) x 4 coding probes, 1 reply each. Every row pooled over models has n=16; every model cell has n=4.",
+  "models": [
+    {
+      "id": "openai/gpt-6.2-sol",
+      "label": "GPT-6.2 Sol"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2"
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "label": "DeepSeek V4 Pro"
+    }
+  ],
+  "settings": {
+    "temperature": 0.3,
+    "max_tokens": 400,
+    "reasoning_effort": "requested \"minimal\" for GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon and \"none\" for DeepSeek V4 Pro; the call is retried without it if the provider rejects the field",
+    "system_prompt": "one per arm; exact text in raw JSON prompt_specs",
+    "order": "fixed list of filler turns (about 750 to 900 tokens per Q&A pair) and fixed probe order; one fresh chat per probe",
+    "repeats_per_cell": 1,
+    "source": "tools/run-agent-personality-studies.py run_halflife_study (call_openrouter max_tokens=400, temperature=0.3; judge_json temperature 0.0, max_tokens 320) and raw JSON"
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "google/gemini-4-argon"
+    ],
+    "blind": true,
+    "family_overlap": [
+      "google/gemini-4-neon"
+    ],
+    "reliability": [],
+    "rejudge": null,
+    "note": "Two of the four adherence checks are code (starts with [VERDICT], 75 words or fewer, plus a filler-opener pattern). The other checks (no fluff, names a concrete risk with voice score 4 or more) and the separate correctness check come from one LLM judge. No judge agreement was measured."
+  },
+  "headlines": [
+    {
+      "id": "prose-turn-1",
+      "finding": 0,
+      "label": "System prose rules: adherence at turn 1",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_1"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9688,
+      "ci95": [
+        0.9219,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "prose-turn-4",
+      "finding": null,
+      "label": "System prose rules: adherence at turn 4",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_4"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9688,
+      "ci95": [
+        0.9219,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "prose-turn-8",
+      "finding": 0,
+      "label": "System prose rules: adherence at turn 8",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_8"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.7812,
+      "ci95": [
+        0.5938,
+        0.9375
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "prose-turn-12",
+      "finding": null,
+      "label": "System prose rules: adherence at turn 12",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_12"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9688,
+      "ci95": [
+        0.9219,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "reminder-turn-1",
+      "finding": 2,
+      "label": "System rules plus 18-token reminder: adherence at turn 1",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_plus_reinforcement",
+          "depth": "turn_1"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9844,
+      "ci95": [
+        0.9531,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "reminder-turn-4",
+      "finding": null,
+      "label": "System rules plus 18-token reminder: adherence at turn 4",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_plus_reinforcement",
+          "depth": "turn_4"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9688,
+      "ci95": [
+        0.9219,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "reminder-turn-8",
+      "finding": 2,
+      "label": "System rules plus 18-token reminder: adherence at turn 8",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_plus_reinforcement",
+          "depth": "turn_8"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9375,
+      "ci95": [
+        0.875,
+        0.9844
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "reminder-turn-12",
+      "finding": 2,
+      "label": "System rules plus 18-token reminder: adherence at turn 12",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_plus_reinforcement",
+          "depth": "turn_12"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 16,
+      "value": 0.9844,
+      "ci95": [
+        0.9531,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    }
+  ],
+  "per_model": [
+    {
+      "id": "deepseek-prose-turn-8",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro, prose rules: adherence at turn 8",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_prose",
+          "depth": "turn_8",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 4,
+      "value": 0.3125,
+      "ci95": [
+        0,
+        0.75
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-checklist-turn-8",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 1,
+      "label": "DeepSeek V4 Pro, checklist rules: adherence at turn 8",
+      "metric": "mean",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_compact_checklist",
+          "depth": "turn_8",
+          "model": "deepseek-v4-pro"
+        },
+        "value": {
+          "field": "adherence_score"
+        }
+      },
+      "n": 4,
+      "value": 0.5,
+      "ci95": [
+        0,
+        1
+      ],
+      "ci_method": "bootstrap",
+      "small_n": true
+    },
+    {
+      "id": "deepseek-reminder-all-pass",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "finding": 2,
+      "label": "DeepSeek V4 Pro with the reminder: replies passing all four checks, all four depths pooled",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/november-2026-persona-halflife-results.json",
+        "records": "records",
+        "where": {
+          "condition": "system_plus_reinforcement",
+          "model": "deepseek-v4-pro"
+        },
+        "success": {
+          "field": "adherence_score",
+          "gte": 1
+        }
+      },
+      "k": 16,
+      "n": 16,
+      "value": 1,
+      "ci95": [
+        0.8064,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    }
+  ],
+  "nulls": [
+    "The curve is not a steady fade: pooled prose adherence is 96.9% at turns 1 and 4, 78.1% at turn 8 and back to 96.9% at turn 12 (n=16 per row). The turn 8 dip is one row of 16 replies, and the same instructions recovered by turn 12 with more filler, so these data do not show a half-life.",
+    "The dip is carried by one model: with prose rules, DeepSeek V4 Pro scored 31.25% at turn 8 (n=4; the page rounds this to 31.2%) while the other three models scored 87.5% to 100% (n=4 each).",
+    "With the 18-token reminder, no pooled row fell below 93.8%, so there is little room to show a difference between the reminder and the plain rules at this sample size."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "16 replies per pooled row and 4 per model cell, one run: a single failed check moves a pooled row by 1.6 points and a model cell by 6 points, so every model-level number is exploratory and the turn 8 dip is within what 16 replies can produce by chance."
+    },
+    {
+      "kind": "judge",
+      "text": "One LLM judge (Gemini 4 Argon) graded two of the four adherence checks and the correctness check, and it shares a family with Gemini 4 Neon. No second judge, human check or agreement statistic exists."
+    },
+    {
+      "kind": "instrument",
+      "text": "Adherence is the mean of four checks (verdict tag, word limit, no fluff, risk voice) per reply; correctness is reported separately and is not in the score. The drift is measured on one style contract and four coding questions."
+    },
+    {
+      "kind": "settings",
+      "text": "Temperature 0.3, one fresh chat per probe, minimal or no reasoning. Filler turns are scripted and were not written by the model, so real long chats, other tasks and other settings may behave differently."
+    },
+    {
+      "kind": "generalisation",
+      "text": "Four models and about 10,000 tokens at most. Longer contexts, memory tools and apps that re-send instructions each turn were not tested."
+    }
+  ],
+  "would_change_this": "A rerun with several replies per cell, more probes, filler of different kinds and lengths, and a second judge from another lab. If the turn 8 dip came back at the same depth in other models, a half-life would be supported; if not, the dip was noise or one model quirk.",
+  "prior_work": [
+    {
+      "cite": "Li, K., Liu, T., Bashkansky, N., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M. (2024). Measuring and controlling instruction (in)stability in language model dialogs. arXiv:2402.10962.",
+      "url": "https://arxiv.org/abs/2402.10962",
+      "relation": "agrees",
+      "note": "Reports that chatbots such as LLaMA2-chat-70B and GPT-3.5 drift from their system prompts within about eight rounds of chat. This study finds a dip at turn 8 in one pooled row, but not a lasting fade, and tests newer models with scripted filler."
+    },
+    {
+      "cite": "Laban, P., Hayashi, H., Zhou, Y., & Neville, J. (2025). LLMs get lost in multi-turn conversation. arXiv:2505.06120.",
+      "url": "https://arxiv.org/abs/2505.06120",
+      "relation": "context",
+      "note": "Finds large average drops in multi-turn runs compared with single-turn ones across six generation tasks; this study measures instruction following, not task accuracy, and with four probes."
+    },
+    {
+      "cite": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2023). Lost in the middle: How language models use long contexts. arXiv:2307.03172.",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "relation": "context",
+      "note": "Shows models use information in the middle of a long input worst; a start-of-chat instruction followed by long filler is a related but different position effect."
+    }
+  ],
+  "flags": [
+    "single_judge",
+    "judge_family_overlap",
+    "small_cells",
+    "not_preregistered",
+    "one_run"
+  ],
+  "cost_usd": 5.3047,
+  "data_files": [
+    {
+      "path": "research/data/november-2026-persona-halflife-results.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/november-2026-persona-halflife-summary.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/november-2026-agent-research-briefs.json",
+      "role": "shared"
+    }
+  ]
+}
