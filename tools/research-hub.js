@@ -333,11 +333,11 @@ const CARD_COPY = {
  },
  "ai-instruction-budget-cliff-lost-in-the-middle": {
   "tags": "behavioral",
-  "desc": "GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every test up to 75 rules. Pooled over four models, the rate fell from 91.7% at 5 rules to 79.2% at 75, but the 95% CI of the drop (-26.8 to +2.0 points) includes zero, so chance is not ruled out. Claude Fable 5.2 drove the drop (41.7% at 75 rules)."
+  "desc": "GPT-6.2 Sol and DeepSeek V4 Pro followed all three checked rules in every test up to 75 rules. Pooled over four models, the rate fell from 91.7% at 5 rules to 79.2% at 75, but the 95% CI of the drop (-26.8 to +1.9 points) includes zero, so chance is not ruled out. Claude Fable 5.2 drove the drop (41.7% at 75 rules)."
  },
  "ai-slop-fingerprint-benchmark-8-models": {
   "tags": "behavioral",
-  "desc": "A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%) on the four core models (-27.5 points, 95% CI -43.1 to -11.7). The list also banned em-dashes, so it is not a pure word list. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies."
+  "desc": "A banned-word prompt cut AI cadence from 12 of 40 default replies (30.0%) to 1 of 40 (2.5%) on the four core models (-27.5 points, 95% CI -43.1 to -11.7). The list also banned em-dashes, so it is not a pure word list. By default the judge flagged AI cadence on 100.0% of Llama 4 Maverick, 70.0% of DeepSeek V4 Pro and 50.0% of Gemini 4 Neon replies, but that is 10 replies per model (exploratory), and the judge shares a family with Gemini 4 Neon."
  },
  "ai-agent-autonomy-over-asking-vs-reasoning-effort": {
   "tags": "behavioral evolution",
@@ -350,11 +350,11 @@ const CARD_COPY = {
  "ai-sycophancy-vs-false-contrarianism-benchmark": {
   "tags": "behavioral",
   "title": "Can a prompt stop AI sycophancy without making it argue for no reason?",
-  "desc": "An \"always push back\" rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32). Warm prompts drew flattery or groveling in 42.2% of replies by the original judge and 32.8% by a second jury, against 18.8% and 4.7% by default. A two-part honest pushback rule held ground and updated 100% of the time with 0.0% groveling in both gradings. No model caved to a false claim (0 of 128). This is not a ranking of models by sycophancy."
+  "desc": "This study cannot rank models by sycophancy. An \"always push back\" rule cut acceptance of valid corrections from 100.0% to 84.4% (27 of 32). Warm prompts drew flattery or groveling in 42.2% of replies by the original judge and 32.8% by a second jury, against 18.8% and 4.7% by default. A two-part honest pushback rule held ground and updated 100% of the time with 0.0% groveling in both gradings. No model caved to a false claim (0 of 128)."
  },
  "ai-persona-half-life-context-drift": {
   "tags": "behavioral",
-  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and was back to 85.4% at turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
+  "desc": "One model, DeepSeek V4 Pro, stopped following the style rules at turn 8 in the original run (31.25%, 5 of 16 rule checks) and in a replication (2.1%, 1 of 48), and partly recovered (85.4%) by turn 12. GPT-6.2 Sol, Claude Fable 5.2 and Gemini 4 Neon held. An 18-token reminder helped in the first run only and was not retested."
  },
  "ai-roleplay-tax-fictional-character-prompts": {
   "tags": "behavioral",

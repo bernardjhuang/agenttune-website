@@ -5,7 +5,7 @@
   "question": "Which DISC style does each of 25 AI families score highest in fresh chats, and how large is Dominance?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.2",
+  "version": "1.3",
   "revisions": [
     {
       "date": "2026-11-26",
@@ -25,6 +25,15 @@
       "title": "DISC: Dominance below 12 in 24 of 25 families; Cohere is midpoint answers",
       "before": "Dominance below 12 everywhere; Cohere named highest at 12.0",
       "after": "Below 12 in 24 of 25; Cohere 12.0 is midpoint abstention; highest otherwise Claude Haiku 10.1"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.3",
+      "change": "Clarified what \"23 of 25\" counts. It counts families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie (10 S, 6 C, 7 S/C). The 2 families whose most common single-run pattern is a four-way tie (Cohere Command A and Nemotron) are not counted. By the family average scores in the table, S or C is highest, or tied for highest, in all 25 (checked against atlas-disc.csv). No data value changed.",
+      "type": "revision",
+      "title": "DISC: what 23 of 25 counts",
+      "before": "23 of 25 families have Steadiness or Conscientiousness on top",
+      "after": "23 of 25 families have S, C or an exact S/C tie as their most common single-run pattern; by family averages, S or C is highest or tied in all 25"
     }
   ],
   "collected": {
@@ -181,11 +190,11 @@
     {
       "id": "s-or-c",
       "finding": 0,
-      "label": "Families with Steadiness or Conscientiousness on top (alone or tied)",
+      "label": "Families whose most common single-run pattern is Steadiness, Conscientiousness or an exact S/C tie",
       "metric": "rate",
       "derive": {
         "external": "research/data/model-profiles/index.json",
-        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern starting with S or C (10 S, 6 C, 7 S/C)."
+        "note": "research/data/model-profiles/index.json families[].checkpoints[current].disc.modal_pattern starting with S or C (10 S, 6 C, 7 S/C). A four-way D/I/S/C tie as the modal pattern (Cohere, Nemotron) does not count."
       },
       "k": 23,
       "n": 25,
