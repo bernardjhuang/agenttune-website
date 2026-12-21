@@ -77,6 +77,14 @@ export async function onRequest(context) {
   const res = await next();
   const ct = (res.headers.get('content-type') || '').toLowerCase();
 
+  // A missing .md or .json file is a data request: answer in plain text or JSON with a pointer, never the HTML 404 page.
+  if (res.status === 404 && (method === 'GET' || method === 'HEAD') && /\.(?:md|json)$/i.test(url.pathname)) {
+    const isJson = /\.json$/i.test(url.pathname);
+    const body = isJson ? notFoundJson(url.pathname) : notFoundText(url.pathname);
+    const headers = withVaryAccept(new Headers({ 'content-type': isJson ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }));
+    return new Response(method === 'HEAD' ? null : body, { status: 404, headers });
+  }
+
   // A 404 for a client that asked for Markdown gets a short Markdown pointer, not the HTML error page.
   if (res.status === 404 && wantsMarkdown && (method === 'GET' || method === 'HEAD') && !/\.(?:json|csv|xml|js|css|png|svg|ico|woff2?)$/i.test(url.pathname)) {
     const body = notFoundMarkdown(url.pathname);
@@ -112,8 +120,29 @@ export async function onRequest(context) {
   return res;
 }
 
+function safePath(pathname) {
+  return String(pathname).replace(/[^\w\-./~%]/g, '').slice(0, 120);
+}
+
+function notFoundText(pathname) {
+  return `Not found: ${safePath(pathname)}
+There is no file at this path. Start from https://agent-tune.com/llms.txt (ask-to-fetch routes), the MCP server at https://agent-tune.com/mcp (find, list_studies), or https://agent-tune.com/resources/catalog.json.
+`;
+}
+
+function notFoundJson(pathname) {
+  return JSON.stringify({
+    error: 'not_found',
+    path: safePath(pathname),
+    message: 'There is no file at this path.',
+    start_here: 'https://agent-tune.com/llms.txt',
+    mcp: 'https://agent-tune.com/mcp',
+    catalog: 'https://agent-tune.com/resources/catalog.json'
+  }) + '\n';
+}
+
 function notFoundMarkdown(pathname) {
-  const safe = String(pathname).replace(/[^\w\-./~%]/g, '').slice(0, 120);
+  const safe = safePath(pathname);
   return `# Not found
 
 > Answer: There is no page at \`${safe}\`. Start from https://agent-tune.com/llms.txt (ask-to-fetch routes) or search with the MCP \`find {intent}\` tool at https://agent-tune.com/mcp.

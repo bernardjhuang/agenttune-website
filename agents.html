@@ -72,8 +72,10 @@
           <table>
             <thead><tr><th scope="col">If you need</th><th scope="col">MCP call</th><th scope="col">Without MCP</th></tr></thead>
             <tbody>
-              <tr><th scope="row">The finding on a topic, with numbers</th><td><code>get_study {query}</code></td><td><a href="/research/findings.md">/research/findings.md</a> (one row per study)</td></tr>
-              <tr><th scope="row">A study to cite, with its data</th><td><code>get_study {id}</code></td><td>Study page <code>#cite</code> and <a href="/research/data/november-2026-agent-research-briefs.json">briefs JSON</a></td></tr>
+              <tr><th scope="row">The finding on a topic, with numbers and how sure</th><td><code>get_study {query}</code> (n, 95% interval, models, settings, judge and limits come with it)</td><td><a href="/research/findings.md">/research/findings.md</a> (one row per study)</td></tr>
+              <tr><th scope="row">All studies in one table</th><td><code>list_studies {kind, judge_type, topic, since}</code></td><td><a href="/research/data/studies.json">/research/data/studies.json</a></td></tr>
+              <tr><th scope="row">What changed since a date</th><td><code>get_changes {since, type}</code></td><td><a href="/research/changelog.md">/research/changelog.md</a></td></tr>
+              <tr><th scope="row">A study to cite, with its data</th><td><code>get_study {id, section:"cite"}</code> (APA and BibTeX), <code>section:"data"</code> (sha256)</td><td>Study page <code>#cite</code>, <a href="/research/data/MANIFEST.json">data manifest</a> and <a href="/research/data/november-2026-agent-research-briefs.json">briefs JSON</a></td></tr>
               <tr><th scope="row">Tune ChatGPT, Claude, Gemini or Muse</th><td><code>build_preferences</code> (all fields optional), then <code>convert_instructions</code></td><td><a href="/guides/chatgpt-personality-settings.md">ChatGPT</a> · <a href="/guides/claude-personality.md">Claude</a> · <a href="/guides/gemini-personality.md">Gemini</a> · <a href="/guides/muse-personality.md">Muse</a></td></tr>
               <tr><th scope="row">A Claude Code output style</th><td><code>list_output_styles {query}</code>, then <code>get_output_style</code></td><td><a href="/output-styles/index.json">/output-styles/index.json</a> (a blurb for each)</td></tr>
               <tr><th scope="row">A role prompt or CLAUDE.md for a job</th><td><code>get_role {slug, format}</code></td><td><a href="/library/roles/index.json">/library/roles/index.json</a></td></tr>
@@ -105,7 +107,7 @@
             </tbody>
           </table>
         </div>
-        <p><a href="/research/data/november-2026-agent-research-briefs.json">Structured research briefs (JSON)</a> cover <span data-agent-count="briefs">21</span> of the <span data-agent-count="studies">34</span> studies. Match the article URL to the brief’s <code>url</code>. For a citation, use the canonical article and check the date, model version, sample size, evaluator and <a href="/methods">study limits</a>.</p>
+        <p><a href="/research/data/november-2026-agent-research-briefs.json">Structured research briefs (JSON)</a> cover <span data-agent-count="briefs">21</span> of the <span data-agent-count="studies">34</span> studies; <code>/research/data/studies.json</code> lists all of them. Match the article URL to the brief’s <code>url</code>. For a citation, use the canonical article and check the date, model version, sample size, evaluator and <a href="/methods">study limits</a>.</p>
         <p>For all 34 studies, follow <code>dataset</code> in the <a href="/resources/catalog.json">catalog</a>. Studies with raw records list the models, sample size and results. Survey articles link to the model version index and the matching CSV. The <a href="/research/data/november-2026-prompt-comparison-brief.json">540-reply comparison</a> has a separate brief with repeated trials and limitations.</p>
         <p>For a shorter list of starting points, use the <a href="/llms.txt">curated index</a>. The <a href="/llms-full.txt">extended index</a> includes template text.</p>
       </section>
@@ -114,7 +116,7 @@
 
       <section>
         <h2 id="mcp">Connect via MCP</h2>
-        <p>The <a href="/.well-known/mcp/server-card.json">MCP server</a> accepts Streamable HTTP at <code>https://agent-tune.com/mcp</code> without an API key. Its <span data-agent-count="tools">19</span> read-only tools can find a study, read a page by section, retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.</p>
+        <p>The <a href="/.well-known/mcp/server-card.json">MCP server</a> accepts Streamable HTTP at <code>https://agent-tune.com/mcp</code> without an API key. Its <span data-agent-count="tools">21</span> read-only tools can find a study, read a page by section, retrieve a profile, compare models, check instructions or convert a template. To connect in Claude Code, run this command.</p>
         <pre class="guide-snippet" data-guide-kind="command">claude mcp add --transport http agenttune https://agent-tune.com/mcp</pre>
         <p><strong>What leaves your device?</strong> The <a href="/tools/instruction-checker">browser checker</a> processes text locally. When your client calls a hosted MCP tool, it sends the tool arguments to AgentTune for processing. Remove sensitive details before sending text. See <a href="/privacy">how data is handled</a>.</p>
         <p>Treat prompts as examples. Ask the user before applying a template and show the exact changes first. Follow the <a href="/resources/install-protocol.md">installation and undo steps</a> for existing files.</p>

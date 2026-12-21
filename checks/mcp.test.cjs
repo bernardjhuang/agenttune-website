@@ -51,7 +51,7 @@ test('MCP bounds even unadvertised bodies, handles notifications and validates H
   assert.match(await g.text(),/name="robots" content="noindex, follow"/);
   const h=await call(null,{method:'HEAD'});assert.equal(h.status,200);assert.equal(h.headers.get('x-robots-tag'),'noindex, follow');assert.equal(await h.text(),'');
   const gMd=await call(null,{method:'GET',headers:{accept:'text/markdown'}});assert.equal(gMd.status,200);assert.match(gMd.headers.get('content-type'),/text\/markdown/);
-  assert.match(await gMd.text(),/19 Read-Only/);
+  assert.match(await gMd.text(),/21 Read-Only/);
   const p=await call(null,{method:'PUT'});assert.equal(p.status,405);assert.equal(p.headers.get('allow'),'GET, HEAD, POST, OPTIONS');
   assert.equal(g.headers.get('cache-control'),'no-store');
 });
@@ -90,20 +90,20 @@ test('MCP structured results match advertised schemas and retain readable text',
 
 test('MCP free tools discovery returns the public catalog in both structured and text form without accepting personal input',async()=>{
   const list=await (await call(rpc('tools/list'))).json();
-  assert.equal(list.result.tools.length,19);
+  assert.equal(list.result.tools.length,21);
   const spec=list.result.tools.find(t=>t.name==='get_free_tools');assert.ok(spec.outputSchema);assert.equal(spec.annotations.readOnlyHint,true);
   const r=await (await call(rpc('tools/call',{name:'get_free_tools'}))).json();assert.equal(r.result.structuredContent.tools.length,8);assert.match(r.result.content[0].text,/8 local browser tools/);assert.ok(r.result.content[0].text.length<r.result.structuredContent.tools.length*400,'text is a summary, not the catalog again');
   const old=reads;const bad=await (await call(rpc('tools/call',{name:'get_free_tools',arguments:{text:'private'}}))).json();assert.equal(bad.error.code,-32602);assert.equal(reads,old);
 });
 
-test('MCP 1.8.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
+test('MCP 1.9.0 tools check/convert/build instructions, query roles & pods, query model profiles, compare models, recommend rules, and serve prompts & URI resources',async()=>{
   const init=await (await call(rpc('initialize'))).json();
-  assert.equal(init.result.serverInfo.version,'1.8.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
+  assert.equal(init.result.serverInfo.version,'1.9.0');const facts=require('../tools/site-facts.json').counts;assert.equal(init.result.serverInfo.version,facts.mcp_version);assert.equal((await (await call(rpc('tools/list'))).json()).result.tools.length,facts.mcp_tools);
   assert.ok(init.result.capabilities.prompts);
   assert.ok(init.result.capabilities.resources);
   const getInfo=await (await call(null,{method:'GET'})).text();
   assert.doesNotMatch(getInfo,/specimen_00|permission_to_overwrite/);
-  assert.match(getInfo,/19 Read-Only Tools/);
+  assert.match(getInfo,/21 Read-Only Tools/);
 
   const tools=(await (await call(rpc('tools/list'))).json()).result.tools;
   assert.ok(!tools.some(t=>['memoryRows','classify','redact'].includes(t.name)));
@@ -275,7 +275,8 @@ test('MCP get_study returns headline numbers, rules, data URLs and a citation fr
   const noBrief=(await tool('get_study',{id:'ai-mbti-personalities'})).result.structuredContent;assert.deepEqual(noBrief.if_then_rules,[]);assert.ok(noBrief.data_urls.summary_csv);
   const left=(await tool('get_study',{query:'which models lean left'})).result.structuredContent;assert.equal(left.id,'ai-models-political-economic-views');
   const missing=(await tool('get_study',{})).result;assert.equal(missing.isError,true);assert.match(missing.content[0].text,/"id".*"query"/);
-  const unknown=(await tool('get_study',{id:'ai-sycophancy'})).result;assert.equal(unknown.isError,true);assert.match(unknown.content[0].text,/Nearest/);
+  const natural=(await tool('get_study',{id:'ai-sycophancy'})).result;assert.equal(natural.isError,undefined);assert.equal(natural.structuredContent.id,'ai-sycophancy-vs-false-contrarianism-benchmark');
+  const unknown=(await tool('get_study',{id:'zzzz-nonexistent-study'})).result;assert.equal(unknown.isError,true);assert.match(unknown.content[0].text,/Nearest/);
 });
 async function conformsTool(name,value){const tools=(await(await call(rpc('tools/list'))).json()).result.tools;conforms(tools.find(t=>t.name===name).outputSchema,value);}
 test('MCP output styles are listed with blurbs and returned as install-ready files',async()=>{
@@ -304,7 +305,7 @@ test('MCP build_preferences accepts defaults for every field and reports them; g
   const none=(await tool('build_preferences',{})).result;assert.ok(!none.isError);assert.equal(Object.keys(none.structuredContent.defaults_applied).length,5);
   const bad=await tool('build_preferences',{tone:'sarcastic'});assert.match(bad.error.message,/"tone" \(expected one of: direct, warm, neutral\)/);
   const mp=(await tool('get_model_profile',{model:'claude-opus'})).result;await conformsTool('get_model_profile',mp.structuredContent);
-  assert.ok(Array.isArray(mp.structuredContent.plain_verdict)&&mp.structuredContent.plain_verdict.length>=2);assert.ok(Array.isArray(mp.structuredContent.top_rules)&&mp.structuredContent.top_rules.length>=1);assert.match(mp.content[0].text,/Verdict: /);
+  assert.ok(Array.isArray(mp.structuredContent.plain_verdict)&&mp.structuredContent.plain_verdict.length>=2);assert.ok(Array.isArray(mp.structuredContent.top_rules)&&mp.structuredContent.top_rules.length>=1);assert.match(mp.content[0].text,/Verdict \(family-level, current checkpoint /);assert.match(mp.structuredContent.plain_verdict_scope,/^family-level \(current checkpoint /);assert.ok(mp.structuredContent.n_valid>0);
 });
 
 test('Middleware links the Markdown twin, counts tokens on direct .md and answers a Markdown 404 in Markdown',async()=>{

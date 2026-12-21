@@ -2,6 +2,8 @@
   "schema_version": "2026-12-08.1",
   "counts": {
     "studies": 34,
+    "studies_experiments": 22,
+    "studies_surveys": 12,
     "indexed_guides": 39,
     "total_guide_files": 43,
     "model_families": 25,
@@ -14,8 +16,8 @@
     "total_templates": 68,
     "tests": 12,
     "tools": 10,
-    "mcp_version": "1.8.0",
-    "mcp_tools": 19,
+    "mcp_version": "1.9.0",
+    "mcp_tools": 21,
     "behavioral_briefs": 21,
     "study_tiers": {
       "orthogonal_3_family": 12,
