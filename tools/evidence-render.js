@@ -457,11 +457,18 @@ function rawDataFiles(ev) {
   return raw.length ? raw : files;
 }
 // "Data: <url> (sha256 <12>)" for the first raw file, or "" when the file or its hash is unavailable.
+// Up to three raw files are cited one by one; a study built from more (the Atlas pages read one file per model
+// family) cites its evidence file, which lists every data file with its sha256.
 function dataCitation(ev, root = ROOT) {
-  const f = rawDataFiles(ev)[0];
-  if (!f) return "";
-  const info = fileInfo(f.path, root);
-  return `Data: ${fileUrl(f.path)}${info ? ` (sha256 ${info.sha256.slice(0, 12)})` : ""}`;
+  const files = rawDataFiles(ev);
+  if (!files.length) return "";
+  if (files.length > 3 && ev.id) {
+    return `Data: ${files.length} files, each with its sha256, listed in ${SITE}/research/data/evidence/${ev.id}.json`;
+  }
+  return "Data: " + files.map((f) => {
+    const info = fileInfo(f.path, root);
+    return `${fileUrl(f.path)}${info ? ` (sha256 ${info.sha256.slice(0, 12)})` : ""}`;
+  }).join("; ");
 }
 function isBasedOn(ev, name, root = ROOT) {
   const files = rawDataFiles(ev);

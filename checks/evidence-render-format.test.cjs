@@ -35,3 +35,10 @@ test('every run card explains its statistics terms in plain words', () => {
   assert.ok(rc.html.includes('id="how-to-read"'));
   assert.match(rc.html, /<a href="#how-to-read">how to read these numbers<\/a>/);
 });
+
+test('the cite box names every raw data file, or the evidence file when there are many', () => {
+  const drift = EV.dataCitation(EV.loadEvidence('ai-persona-half-life-context-drift'));
+  assert.match(drift, /november-2026-persona-halflife-results\.json \(sha256 [0-9a-f]{12}\); https:\/\/agent-tune\.com\/research\/data\/persona-drift-replication\/results\.json \(sha256 [0-9a-f]{12}\)/);
+  const atlas = EV.dataCitation(EV.loadEvidence('ai-big-five-personalities'));
+  assert.match(atlas, /^Data: \d+ files, each with its sha256, listed in https:\/\/agent-tune\.com\/research\/data\/evidence\/ai-big-five-personalities\.json$/);
+});
