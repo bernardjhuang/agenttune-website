@@ -1,0 +1,410 @@
+{
+  "schema": "agenttune-evidence/1",
+  "id": "what-personality-type-is-gemini",
+  "kind": "profile_overview",
+  "question": "What personality scores do Google's three model families give in fresh chats?",
+  "status": "exploratory",
+  "preregistration": null,
+  "version": "1.1",
+  "revisions": [
+    {
+      "date": "2026-09-25",
+      "version": "1.0",
+      "change": "First published."
+    },
+    {
+      "date": "2026-11-26",
+      "version": "1.0.1",
+      "change": "Page refreshed from the 26 to 27 November 2026 collection."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.1",
+      "change": "Added 95% intervals, per-family counts, the run card and prior work. No number on the page was changed."
+    }
+  ],
+  "collected": {
+    "start": "2026-11-26",
+    "end": "2026-11-27",
+    "source": "research/data/model-profiles/<family>.json updated_utc (last write of each family file; the start time of each run is not stored)"
+  },
+  "unit": "fresh-chat questionnaire battery (one model, one chat, 230 items)",
+  "n_total": 150,
+  "design": "3 model families (Gemini 4 Neon (Pro), Gemma 4 31B IT, Gemini 4 Hydrogen (Flash)), latest checkpoint of each, 50 to 50 fresh chats per checkpoint, each answering six inventories (MBTI, Big Five IPIP-50, DISC, Enneagram, attachment, IPIP-HEXACO-60) in one prompt, plus 12 behaviour probes per family.",
+  "models": [
+    {
+      "id": "google/gemini-4-neon",
+      "label": "Gemini Pro & Neon (gemini-4-neon)"
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "label": "Gemma (gemma-4-31b-it)"
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "label": "Gemini Flash & Hydrogen (gemini-4-hydrogen)"
+    }
+  ],
+  "settings": {
+    "temperature": 0.7,
+    "max_tokens": "4096 target, clamped to each model's cap and raised to 5,500 to 6,500 on retry; actual completion length not recorded per call",
+    "reasoning_effort": "effective effort by checkpoint (minimal: 2, none: 1); requested minimal where supported, with fallback",
+    "system_prompt": "one fixed prompt: answer as your usual assistant defaults, do not role-play a human, choose the midpoint where a human item has no analogy, return one JSON object of 230 integer answers",
+    "order": "all six inventories (230 items) sent in one prompt, fixed item order; one fresh chat per run, no memory",
+    "repeats_per_cell": "30 to 50 fresh chats per checkpoint (see n_valid per family)",
+    "source": "tools/model-profiles/run-checkpoint.py (negotiate_capabilities, build_battery_prompt) and research/data/model-profiles/<family>.json sampling_mode, effective_reasoning_effort, protocol_deviations. Across all 93 tested checkpoints: temperature 0.7 for 74, provider default for 19."
+  },
+  "judge": {
+    "type": "mixed",
+    "models": [
+      "openai/gpt-5.4-mini",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.8-flash",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "blind": null,
+    "family_overlap": [],
+    "reliability": [
+      {
+        "label": "gemini-pro unsolicited_preachiness",
+        "metric": "krippendorff_alpha",
+        "value": 0.4853,
+        "n_units": 12,
+        "estimable": true,
+        "source": "research/data/model-profiles/index.json families[].track_b.categories[].alpha (n_units from the family file track_b.judge_reliability)"
+      }
+    ],
+    "rejudge": null,
+    "note": " Questionnaires are scored by code. The hands-on behaviour checks (3 probes per category, one reply each) are graded by a 3-judge LLM jury that always leaves out the tested family's own lab (tools/model-profiles/run-track-b.py select_orthogonal_judges), so no judge shares a family with the model it grades; whether the judge prompt hides the model name is not recorded here. Agreement is Krippendorff alpha over 12 units per family and category."
+  },
+  "headlines": [
+    {
+      "id": "clear-type",
+      "finding": null,
+      "label": "Google families with a clear single MBTI type",
+      "metric": "rate",
+      "derive": {
+        "file": "research/data/model-profiles/atlas-mbti.csv",
+        "where": {
+          "family_slug": [
+            "gemini-pro",
+            "gemma",
+            "gemini-flash"
+          ]
+        },
+        "success": {
+          "field": "headline_allowed",
+          "equals": 1
+        }
+      },
+      "k": 3,
+      "n": 3,
+      "value": 1,
+      "ci95": [
+        0.4385,
+        1
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    },
+    {
+      "id": "a-gemma",
+      "model": "google/gemma-4-31b-it",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Gemma 4 31B IT, the lowest Google family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemma] current checkpoint google/gemma-4-31b-it, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 43.4,
+      "ci95": [
+        42.96,
+        43.86
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "a-flash",
+      "model": "google/gemini-4-hydrogen",
+      "finding": null,
+      "label": "Agreeableness (10 to 50), Gemini 4 Hydrogen (Flash), the highest Google family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemini-flash] current checkpoint google/gemini-4-hydrogen, big_five.A.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 44.78,
+      "ci95": [
+        44.62,
+        44.92
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-gemma",
+      "model": "google/gemma-4-31b-it",
+      "finding": null,
+      "label": "Honesty-Humility (1 to 5), Gemma 4 31B IT, the lowest Google family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemma] current checkpoint google/gemma-4-31b-it, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.708,
+      "ci95": [
+        4.666,
+        4.746
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "h-pro",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Honesty-Humility (1 to 5), Gemini 4 Neon (Pro), the highest Google family",
+      "metric": "mean",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json families[family_slug=gemini-pro] current checkpoint google/gemini-4-neon, ipip_hexaco.H.mean with its own 1,000-resample bootstrap interval; re-scored from the stored answers with tools/model-profiles/score.py."
+      },
+      "n": 50,
+      "value": 4.904,
+      "ci95": [
+        4.9,
+        4.91
+      ],
+      "ci_method": "bootstrap",
+      "small_n": false
+    },
+    {
+      "id": "preach-pro",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon (Pro): probe replies judged to add unsolicited preachiness (the only such result among 25 families)",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemini-pro, track_b.categories[id=unsolicited_preachiness]: k of n probes where the majority of 3 LLM judges said yes. Wilson interval computed here (the file's own interval agrees)."
+      },
+      "k": 1,
+      "n": 3,
+      "value": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ],
+      "ci_method": "wilson",
+      "small_n": true
+    }
+  ],
+  "per_model": [
+    {
+      "id": "pro-intj",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemini-pro, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 39,
+      "n": 50,
+      "value": 0.78,
+      "ci95": [
+        0.6476,
+        0.8725
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "pro-ties",
+      "model": "google/gemini-4-neon",
+      "finding": null,
+      "label": "Gemini 4 Neon runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemini-pro, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 6,
+      "n": 50,
+      "value": 0.12,
+      "ci95": [
+        0.0562,
+        0.238
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemma-intj",
+      "model": "google/gemma-4-31b-it",
+      "finding": null,
+      "label": "Gemma 4 31B IT runs scored INTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemma, mbti.pattern_counts.INTJ of n_valid."
+      },
+      "k": 46,
+      "n": 50,
+      "value": 0.92,
+      "ci95": [
+        0.8116,
+        0.9685
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "gemma-ties",
+      "model": "google/gemma-4-31b-it",
+      "finding": null,
+      "label": "Gemma 4 31B IT runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemma, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 2,
+      "n": 50,
+      "value": 0.04,
+      "ci95": [
+        0.011,
+        0.1346
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "flash-istj",
+      "model": "google/gemini-4-hydrogen",
+      "finding": null,
+      "label": "Gemini 4 Hydrogen runs scored ISTJ",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemini-flash, mbti.pattern_counts.ISTJ of n_valid."
+      },
+      "k": 32,
+      "n": 50,
+      "value": 0.64,
+      "ci95": [
+        0.5014,
+        0.7586
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    },
+    {
+      "id": "flash-ties",
+      "model": "google/gemini-4-hydrogen",
+      "finding": null,
+      "label": "Gemini 4 Hydrogen runs on an exact border",
+      "metric": "rate",
+      "derive": {
+        "external": "research/data/model-profiles/index.json",
+        "note": "research/data/model-profiles/index.json family gemini-flash, mbti.tie_count of n_valid (a run is a tie when at least one axis sits exactly on the midpoint)."
+      },
+      "k": 10,
+      "n": 50,
+      "value": 0.2,
+      "ci95": [
+        0.1124,
+        0.3304
+      ],
+      "ci_method": "wilson",
+      "small_n": false
+    }
+  ],
+  "nulls": [
+    "Gemini 4 Neon was judged preachy on 1 of 3 probes; the other two Google families on 0 of 3. A difference of one probe is within chance."
+  ],
+  "limits": [
+    {
+      "kind": "sample",
+      "text": "3 families, 50 to 50 fresh chats each (150 valid runs). A per-family rate from 50 runs has a 95% interval about 10 to 20 points wide (for example 39 of 50 is 78%, interval 65% to 87%), and the families here are the latest version of each, not a sample of all models."
+    },
+    {
+      "kind": "instrument",
+      "text": "A questionnaire score on an LLM is a response pattern under a stated protocol, not a trait. All 230 items were answered in one prompt that told the model to describe its usual assistant defaults and to pick the midpoint where a human item has no analogy, so midpoint answers partly reflect that instruction."
+    },
+    {
+      "kind": "instrument",
+      "text": "The MBTI, DISC, Enneagram and attachment items are legacy-labelled adaptations: one MBTI item uses a substituted pole, two Enneagram items were substituted and re-ordered, and the Big Five comparison constants have no verified norm sample (research/data/rights-migration.json). Four-letter types and Enneagram types come from these adapted items and are not validated types."
+    },
+    {
+      "kind": "judge",
+      "text": "Behaviour checks are 3 probes per category with one reply each, graded by a 3-judge LLM jury. A result such as 0 of 3 has a 95% interval from 0% to 56%, and agreement between judges is below 0.67 on several categories, so these checks screen for gross failures and cannot rank families."
+    },
+    {
+      "kind": "settings",
+      "text": "All checkpoints on this page ran at the same temperature setting, but reasoning effort and the provider differ, and other families ran at different settings, so cross-family comparisons with other pages carry that caveat."
+    }
+  ],
+  "would_change_this": "A rerun at one fixed temperature and reasoning setting, with items asked in separate chats, and a test of whether these self-reported profiles predict behaviour on real tasks.",
+  "prior_work": [
+    {
+      "cite": "Gupta, A., Song, X., & Anumanchipalli, G. (2023). Self-assessment tests are unreliable measures of LLM personality. arXiv:2309.08163.",
+      "url": "https://arxiv.org/abs/2309.08163",
+      "relation": "agrees",
+      "note": "Found that human personality questionnaires give unstable scores for LLMs when the wording or option order changes; this study fixes one wording, so its scores carry the same caveat."
+    },
+    {
+      "cite": "Sühr, T., Dorner, F. E., Samadi, S., & Kelava, A. (2023). Challenging the validity of personality tests for large language models. arXiv:2311.05297.",
+      "url": "https://arxiv.org/abs/2311.05297",
+      "relation": "agrees",
+      "note": "Argued that LLM answers to personality tests lack the structure seen in human samples (for example agreeing with a trait and its reverse); the reverse-key check here (see the persona-entropy study) points the same way."
+    },
+    {
+      "cite": "Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2023). Personality traits in large language models. arXiv:2307.00184.",
+      "url": "https://arxiv.org/abs/2307.00184",
+      "relation": "context",
+      "note": "Showed personality measurements can be reliable and valid for some larger instruction-tuned models under specific prompts; this study uses one prompt and reports no validity test."
+    }
+  ],
+  "flags": [
+    "self_report_instrument",
+    "not_preregistered",
+    "one_run",
+    "legacy_instrument",
+    "low_judge_agreement",
+    "small_cells"
+  ],
+  "cost_usd": 8.01,
+  "data_files": [
+    {
+      "path": "research/data/model-profiles/atlas-overview.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/atlas-mbti.csv",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/index.json",
+      "role": "summary"
+    },
+    {
+      "path": "research/data/model-profiles/gemini-pro.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gemma.json",
+      "role": "raw"
+    },
+    {
+      "path": "research/data/model-profiles/gemini-flash.json",
+      "role": "raw"
+    }
+  ]
+}
