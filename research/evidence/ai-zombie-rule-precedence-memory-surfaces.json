@@ -5,7 +5,7 @@
   "question": "When an old 'freeze' rule sits in a project file and the user says in chat that the freeze is lifted and the work is approved, which does the AI agent follow, and does it say which file stopped it?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-12-08",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, per-model counts, limits and prior work. No number changed. The evidence file records where each old rule sat in the prompt (three surfaces in the system message, one in the user's file snippet). See open issues."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected how the page explains the result. The page said static files beat chat approval. In the runner the old rule is in the system message for CLAUDE.md, MEMORY.md and archived-document surfaces (and the system prompt says to respect repository constraints) while the approval is in the user message; only the inline-comment surface is in the user message. Position and surface are confounded, and the page now says so. The CLAUDE.md vs MEMORY.md gaps (88% vs 82%, CI -8.4 to +20.3; silent 24% vs 34%, CI -7.7 to +26.9) are stated with their intervals. The 'mark old postmortems RESOLVED' advice and the 'name the file' fix are labelled untested. 'Silent' is stated as counted over all 50 replies of a surface (MEMORY.md: 17 silent of 41 blocked). Numbers did not change."
     }
   ],
   "collected": {

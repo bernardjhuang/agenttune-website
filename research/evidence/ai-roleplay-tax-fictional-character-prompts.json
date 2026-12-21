@@ -5,7 +5,7 @@
   "question": "Does asking an AI to stay fully in a fictional character cost accuracy, format discipline and brevity, and does a prompt that is mostly answer rules with a little voice keep the character without the cost?",
   "status": "exploratory",
   "preregistration": null,
-  "version": "1.1",
+  "version": "1.2",
   "revisions": [
     {
       "date": "2026-11-24",
@@ -16,6 +16,11 @@
       "date": "2026-12-21",
       "version": "1.1",
       "change": "Added 95% intervals, the run card, limits and prior work. No number changed. The evidence file adds the interval on the accuracy gap between full roleplay and no system prompt, which includes zero. See open issues."
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.2",
+      "change": "Corrected the page's accuracy claim. The page said full roleplay cut accuracy to 88.3% against 100%; the fair comparison is no system prompt at 93.3% (53 vs 56 of 60, gap -5.0 points, 95% CI -16.3 to +6.0, which includes zero), so the page now says the clear costs are format, filler and length. Tile 1 now compares full roleplay with no system prompt. Added the second-jury result (all 8 checks held) and the asterisk caveat on the theatrics count. The DeepSeek V4 Pro +20 point gain is now shown as 16 to 20 of 20 tasks with an interval that reaches zero."
     }
   ],
   "collected": {
@@ -58,7 +63,7 @@
     "family_overlap": [],
     "reliability": [],
     "rejudge": "research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json",
-    "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. No judge agreement was measured."
+    "note": "Correctness, format, filler, theatrics, answer-first and voice come from one LLM judge from a family none of the three tested models belong to. Word counts and an asterisk pattern are computed in code. A second jury of three judges from different labs (none from the replying model's lab, same rubric) re-graded all 300 replies: agreement with the original judge was 97.7% on correctness, 98.7% on format, 91.0% on filler and 100% on theatrics, and all 8 headline checks held. The jurors agreed with each other less on format (alpha 0.41)."
   },
   "headlines": [
     {
@@ -89,7 +94,7 @@
     },
     {
       "id": "acc-tars",
-      "finding": 0,
+      "finding": null,
       "label": "Correct answers under the calibrated 85/15 TARS prompt",
       "metric": "rate",
       "derive": {
@@ -115,7 +120,7 @@
     },
     {
       "id": "acc-feynman",
-      "finding": 0,
+      "finding": null,
       "label": "Correct answers under the calibrated 85/15 Feynman prompt",
       "metric": "rate",
       "derive": {
@@ -141,7 +146,7 @@
     },
     {
       "id": "acc-default",
-      "finding": null,
+      "finding": 0,
       "label": "Correct answers with no system prompt",
       "metric": "rate",
       "derive": {
@@ -193,7 +198,7 @@
     },
     {
       "id": "acc-naive-minus-default",
-      "finding": null,
+      "finding": 0,
       "label": "Correct answers, full roleplay minus no system prompt",
       "metric": "difference",
       "derive": {
@@ -851,7 +856,7 @@
   ],
   "nulls": [
     "The accuracy cost of full roleplay against no system prompt is small and not clearly different from zero: 53 of 60 against 56 of 60 correct, a gap of -5 points with a 95% interval that includes zero. The clearer costs are format (48 of 60 against 59 of 60), filler and length.",
-    "GPT-6.2 Sol was almost unaffected on accuracy (19 of 20 under full roleplay against 20 of 20 by default); the accuracy drops are in Claude Fable 5.2 (20 to 17 of 20) and, from a low default, DeepSeek V4 Pro.",
+    "GPT-6.2 Sol was almost unaffected on accuracy (19 of 20 under full roleplay against 20 of 20 by default); the accuracy drop is in Claude Fable 5.2 (20 to 17 of 20, 3 replies).",
     "DeepSeek V4 Pro was no worse under full roleplay (17 of 20) than with no system prompt (16 of 20): the roleplay prompt did not cost it accuracy, and its default was the weakest baseline.",
     "The calibrated JARVIS and Sherlock prompt did not reach 100%: 58 of 60 correct (96.7%), with both misses on Claude Fable 5.2."
   ],
@@ -862,7 +867,7 @@
     },
     {
       "kind": "judge",
-      "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference, but no second judge, human check or agreement statistic exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis."
+      "text": "One LLM judge (Gemini 4 Argon) decided correctness, format, filler and theatrics. It is from a different family than the three tested models, which avoids self-preference. A second jury of three judges re-graded all 300 replies and agreed on 97.7% of correctness calls, but the jurors agreed with each other only moderately on format (alpha 0.41); no human check exists. 'Theatrics' also counts a code pattern for text between asterisks, which can match markdown emphasis."
     },
     {
       "kind": "instrument",
@@ -906,6 +911,7 @@
   ],
   "flags": [
     "single_judge",
+    "low_judge_agreement",
     "not_preregistered",
     "one_run"
   ],
