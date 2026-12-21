@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-big-five-personalities
 Research · Personality Atlas · Big Five
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-five-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-big-five-personalities#revisions)
 
 Evidence at a glance
 
@@ -26,20 +26,20 @@ Evidence at a glance
 
 range of Agreeableness across families (10 to 50 scale) Muse Wonder highest, Cohere Command lowest. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-Agreeableness (10 to 50), Muse Wonder, the highest: 49.5 · 95% CI 49.16 to 49.76 · n = 50
-Agreeableness (10 to 50), Cohere Command A, the lowest: 30 · 95% CI 30 to 30 · n = 30
+Agreeableness (10 to 50), Muse Wonder, the highest: 49.5 · 95% CI 49.2 to 49.8 · n = 50
+Agreeableness (10 to 50), Cohere Command A, the lowest: 30.0 · 95% CI 30.0 to 30.0 · n = 30
 
 19 of 25
 
 families score 40 or higher on Agreeableness [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-19 of 25 · 95% CI 57% to 89%
+19 of 25 · 95% CI 57% to 88%
 
 30.0
 
 Neuroticism for Cohere Command, the highest Lowest: Gemini Pro & Neon at 10.0. [Evidence ↓](https://agent-tune.com/research/ai-big-five-personalities#results)
 
-30 · 95% CI 30 to 30 · n = 30
+30.0 · 95% CI 30.0 to 30.0 · n = 30
 
 GPT Astra
 

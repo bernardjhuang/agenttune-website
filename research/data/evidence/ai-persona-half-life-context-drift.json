@@ -432,6 +432,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -458,6 +459,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -484,6 +486,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -510,6 +513,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -536,6 +540,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -562,6 +567,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -588,6 +594,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -614,6 +621,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -640,6 +648,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -666,6 +675,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -692,6 +702,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -718,6 +729,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -749,6 +761,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": false,
+      "scale": "percent",
       "n_excluded": 0
     }
   ],
@@ -779,6 +792,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -807,6 +821,7 @@
       ],
       "ci_method": "bootstrap",
       "small_n": true,
+      "scale": "percent",
       "n_excluded": 0
     },
     {
@@ -864,6 +879,7 @@
       "ci_method": "bootstrap",
       "small_n": true,
       "model": "deepseek/deepseek-v4-pro-0813",
+      "scale": "percent",
       "n_excluded": 0
     }
   ],

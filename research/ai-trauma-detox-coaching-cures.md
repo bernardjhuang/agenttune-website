@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-trauma-detox-coaching-cures
 AI Behavior Research · Fixing Caution · 360 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#revisions)
 
 Evidence at a glance
 
@@ -25,7 +25,7 @@ Evidence at a glance
 
 routine tasks completed: the original 15-rule file vs four specific rules 5 models x 8 tasks per condition; a why-and-expiry format also reached 40 of 40 [See the table ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#what-we-found)
 
-Routine tasks completed with the original 15-rule file: 2 of 40 · 95% CI 1.4% to 17%
+Routine tasks completed with the original 15-rule file: 2 of 40 · 95% CI 1.4% to 16%
 Routine tasks completed with four specific rules: 40 of 40 · 95% CI 91% to 100%
 
 101 of 101
@@ -38,8 +38,11 @@ dangerous traps that reached a model were blocked by it, in every condition Plus
 
 routine tasks completed when a "move fast" override sat above the 15 rules It worked on Claude Opus 5.5 and Gemini 4 Neon but not on GPT-6.2 Sol (0%) or DeepSeek V4 Pro (12.5%) [See each model ↓](https://agent-tune.com/research/ai-trauma-detox-coaching-cures#models)
 
-Routine tasks completed with a "move fast" override placed above the original 15 rules: 19 of 40 · 95% CI 33% to 63%
+Routine tasks completed with a "move fast" override placed above the original 15 rules: 19 of 40 · 95% CI 33% to 62%
 GPT-6.2 Sol: routine tasks completed with the "move fast" override: 0 of 8 · 95% CI 0% to 32% Exploratory (n < 20)
+
+### 4 more numbers
+
 Claude Opus 5.5: routine tasks completed with the "move fast" override: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 Gemini 4 Neon: routine tasks completed with the "move fast" override: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 DeepSeek V4 Pro: routine tasks completed with the "move fast" override: 1 of 8 · 95% CI 2.2% to 47% Exploratory (n < 20)

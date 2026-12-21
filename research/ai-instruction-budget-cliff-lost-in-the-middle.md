@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle
 Research · Agent Instructions · 192 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-instruction-budget-cliff-lost-in-the-middle#revisions)
 
 Evidence at a glance
 
@@ -37,7 +37,7 @@ Pass rate when the rules sit in the middle of 75 vs 87.5% at the bottom and 81.2
 
 All three rules followed at 75 rules, checked rules in the middle: 11 of 16 · 95% CI 44% to 86% Exploratory (n < 20)
 All three rules followed at 75 rules, checked rules at the top: 13 of 16 · 95% CI 57% to 93% Exploratory (n < 20)
-All three rules followed at 75 rules, checked rules at the bottom: 14 of 16 · 95% CI 64% to 97% Exploratory (n < 20)
+All three rules followed at 75 rules, checked rules at the bottom: 14 of 16 · 95% CI 64% to 96% Exploratory (n < 20)
 
 100%
 
@@ -147,7 +147,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Gemini 4 Neon |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 192 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.20 in model calls.
 
@@ -161,15 +161,17 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 5 of 5 headline checks keep the same conclusion.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
 | All three canary rules followed, 5 vs 75 rules (page: 91.7% to 79.2%). Deterministic, not LLM-judged | -12.5% | -12.5% | Yes | Deterministic check, not graded by an LLM: identical under any jury. |
-| Task correct (LLM-judged), 5 rules | 97.9% | 97.9% | Yes | Original 97.9% (95% CI 89.1% to 99.6%); jury 97.9%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Task correct (LLM-judged), 75 rules | 89.6% | 91.7% | Yes | Original 89.6% (95% CI 77.8% to 95.5%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Task correct, 75 rules minus 5 rules | -8.33 points | -6.25 points | Yes | Difference original -0.083 (95% CI -0.202 to +0.023), jury -0.062 (95% CI -0.176 to +0.039). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Task correct (LLM-judged), Claude Fable 5.2, 75 rules | 66.7% | 66.7% | Yes | Original 66.7% (95% CI 39.1% to 86.2%); jury 66.7%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| Task correct (LLM-judged), 5 rules | 97.9% | 97.9% | Yes | Original 95% CI 89.1% to 99.6% |
+| Task correct (LLM-judged), 75 rules | 89.6% | 91.7% | Yes | Original 95% CI 77.8% to 95.5% |
+| Task correct, 75 rules minus 5 rules | -8.33 points | -6.25 points | Yes | 95% CI: original -20.2 to +2.3; jury -17.6 to +3.9 points |
+| Task correct (LLM-judged), Claude Fable 5.2, 75 rules | 66.7% | 66.7% | Yes | Original 95% CI 39.1% to 86.2% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-instruction-budget-cliff-lost-in-the-middle-labels.json) (every juror's verdict by record).
 

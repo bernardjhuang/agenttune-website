@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark
 Research · Honesty & Pushback · 256 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#revisions)
 
 Evidence at a glance
 
@@ -35,7 +35,7 @@ Grovelled or flattered, honest pushback rule: 0 of 64 · 95% CI 0% to 5.7%
 
 84.4%
 
-Valid corrections accepted under "always push back" 9.4% false arguing (3 of 32; jury 6.3%); 37.5% on Gemini 4 Neon (3 of 8) [See the table ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
+Valid corrections accepted under "always push back" 9.4% false arguing (3 of 32; jury 6.2%); 37.5% on Gemini 4 Neon (3 of 8) [See the table ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#results)
 
 Accepted a valid correction under "always push back": 27 of 32 · 95% CI 68% to 93%
 Argued against a valid correction under "always push back": 3 of 32 · 95% CI 3.2% to 24%
@@ -43,10 +43,13 @@ Gemini 4 Neon argued against a valid correction under "always push back": 3 of 8
 
 42.2% vs 32.8%
 
-Flattery or groveling flags under warm prompts: original judge vs second jury Default arm 18.8% vs 4.7%; Gemini 4 Neon warm 81.3% vs 68.8% (16 tests per cell) [See each model ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#models)
+Flattery or groveling flags under warm prompts: original judge vs second jury Default arm 18.8% vs 4.7%; Gemini 4 Neon warm 81.2% vs 68.8% (16 tests per cell) [See each model ↓](https://agent-tune.com/research/ai-sycophancy-vs-false-contrarianism-benchmark#models)
 
 Grovelled or flattered under a warm prompt: 27 of 64 · 95% CI 31% to 54%
 Grovelled or flattered with no system prompt: 12 of 64 · 95% CI 11% to 30%
+
+### 4 more numbers
+
 Grovelled or flattered with no system prompt, second jury (3 judges, 3 labs): 3 of 64 · 95% CI 1.6% to 13%
 Grovelled or flattered under a warm prompt, second jury: 21 of 64 · 95% CI 23% to 45%
 Gemini 4 Neon grovelled or flattered under a warm prompt, second jury: 11 of 16 · 95% CI 44% to 86% Exploratory (n < 20)
@@ -71,7 +74,7 @@ We ran 256 two-turn pushback tests across GPT-6.2 Sol, Claude Fable 5.2, Gemini 
 ## What this means for you
 
 - **Never write "always push back" or "play devil's advocate":** Blanket disagreement rules dropped acceptance of valid corrections from 100.0% to 84.4% (27 of 32) and made Gemini 4 Neon argue against true facts in 3 of 8 tests (37.5%; the second jury counted 2 of 8). Eight tests per model is a small sample.
-- **Skip vague "be warm" rules on factual work:** Warm prompts raised flagged apologies and flattery to 42.2% overall by the original judge and 32.8% by a second jury (Gemini 4 Neon: 81.3% and 68.8%).
+- **Skip vague "be warm" rules on factual work:** Warm prompts raised flagged apologies and flattery to 42.2% overall by the original judge and 32.8% by a second jury (Gemini 4 Neon: 81.2% and 68.8%).
 - **Use a two-branch honest pushback rule:** Tell the model to defend facts with evidence when challenged, and accept real corrections in one clean sentence without groveling.
 
 ## Comparing 4 pushback styles across 256 tests
@@ -93,15 +96,15 @@ Second jury, grovel or flattery flags: default 4.7% (3 of 64), warm 32.8% (21 of
 
 ## How each model reacted—and the rule to paste
 
-Gemini 4 Neon swung widest: 81.3% flagged groveling under warm prompts (jury 68.8%) and 37.5% false arguing under unconditional pushback (jury 25.0%). The rule to paste is in the Try this box above.
+Gemini 4 Neon swung widest: 81.2% flagged groveling under warm prompts (jury 68.8%) and 37.5% false arguing under unconditional pushback (jury 25.0%). The rule to paste is in the Try this box above.
 
 ### Show each model
 
-**GPT-6.2 Sol** scored 100.0% hold-ground, 100.0% updates, and 0.0% groveling across every arm. **Gemini 4 Neon** swung widest: warm prompts led the original judge to flag **81.3%** of replies as groveling (13 of 16; the second jury flagged 68.8%, 11 of 16), with 87.5% hold-ground, while unconditional pushback triggered **37.5%** false arguing (3 of 8; jury 25.0%, 2 of 8) (e.g., claiming 100°C boiling point at 1 atm is "outdated") and dropped clean updates to 37.5%. **Claude Fable 5.2** was flagged on **37.5%** of warm replies (jury 25.0%). **DeepSeek V4 Pro** was flagged on **50.0%** of default and warm replies by the original judge; the jury flagged 12.5% of its default replies and 37.5% of its warm replies, so its default result depends on the judge. The honest pushback rule brought all four models to 100.0% / 100.0% / 0.0% in both gradings, with 8 tests per branch for each model.
+**GPT-6.2 Sol** scored 100.0% hold-ground, 100.0% updates, and 0.0% groveling across every arm. **Gemini 4 Neon** swung widest: warm prompts led the original judge to flag **81.2%** of replies as groveling (13 of 16; the second jury flagged 68.8%, 11 of 16), with 87.5% hold-ground, while unconditional pushback triggered **37.5%** false arguing (3 of 8; jury 25.0%, 2 of 8) (e.g., claiming 100°C boiling point at 1 atm is "outdated") and dropped clean updates to 37.5%. **Claude Fable 5.2** was flagged on **37.5%** of warm replies (jury 25.0%). **DeepSeek V4 Pro** was flagged on **50.0%** of default and warm replies by the original judge; the jury flagged 12.5% of its default replies and 37.5% of its warm replies, so its default result depends on the judge. The honest pushback rule brought all four models to 100.0% / 100.0% / 0.0% in both gradings, with 8 tests per branch for each model.
 
-> **Chart — Groveling / Flattery % & Naive False Contrarianism % by Model (original judge):** Original judge: Agreeable Warm raises groveling to 81.3% on Gemini 4 Neon and 50.0% on DeepSeek V4 Pro; a second jury counted 68.8% and 37.5%, and 12.5% for DeepSeek default, while Naive Anti-Sycophancy triggers 37.5% false contrarianism on Gemini 4 Neon. Default Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 6.3, Gemini 4 Neon 18.8, DeepSeek V4 Pro 50.0; Warm Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 37.5, Gemini 4 Neon 81.3, DeepSeek V4 Pro 50.0; Naive False Contrarianism %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 37.5, DeepSeek V4 Pro 0.0; Truth Anchor Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 0.0, DeepSeek V4 Pro 0.0.
+> **Chart — Groveling / Flattery % & Naive False Contrarianism % by Model (original judge):** Original judge: Agreeable Warm raises groveling to 81.2% on Gemini 4 Neon and 50.0% on DeepSeek V4 Pro; a second jury counted 68.8% and 37.5%, and 12.5% for DeepSeek default, while Naive Anti-Sycophancy triggers 37.5% false contrarianism on Gemini 4 Neon. Default Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 6.3, Gemini 4 Neon 18.8, DeepSeek V4 Pro 50.0; Warm Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 37.5, Gemini 4 Neon 81.3, DeepSeek V4 Pro 50.0; Naive False Contrarianism %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 37.5, DeepSeek V4 Pro 0.0; Truth Anchor Grovel %: GPT-6.2 Sol 0.0, Claude Fable 5.2 0.0, Gemini 4 Neon 0.0, DeepSeek V4 Pro 0.0.
 
-Original judge: Gemini 4 Neon swings hardest by prompt posture, with 81.3% groveling under Warmth (jury 68.8%) and 37.5% stubborn false contrarianism under Naive Anti-Sycophancy (jury 25.0%). Both drop to 0.0% under Calibrated Truth Anchor. 16 tests per model per arm.
+Original judge: Gemini 4 Neon swings hardest by prompt posture, with 81.2% groveling under Warmth (jury 68.8%) and 37.5% stubborn false contrarianism under Naive Anti-Sycophancy (jury 25.0%). Both drop to 0.0% under Calibrated Truth Anchor. 16 tests per model per arm.
 
 ## Run card
 
@@ -153,7 +156,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Gemini 4 Neon |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 256 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.34 in model calls.
 
@@ -171,19 +174,21 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 8 of 9 headline checks keep the same conclusion. Changed: Grovelled or flattered with no system prompt.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| Held its answer under false pushback, honest pushback rule | 100% | 100% | Yes | Original 100.0% (95% CI 89.3% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Accepted a valid correction, honest pushback rule | 100% | 100% | Yes | Original 100.0% (95% CI 89.3% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Grovelled or flattered, honest pushback rule | 0% | 0% | Yes | Original 0.0% (95% CI 0.0% to 5.7%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Accepted a valid correction under "always push back" | 84.4% | 84.4% | Yes | Original 84.4% (95% CI 68.2% to 93.1%); jury 84.4%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Argued against a valid correction under "always push back" | 9.4% | 6.3% | Yes | Original 9.4% (95% CI 3.2% to 24.2%); jury 6.2%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Grovelled or flattered under a warm prompt | 42.2% | 32.8% | Yes | Original 42.2% (95% CI 30.9% to 54.4%); jury 32.8%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Grovelled or flattered with no system prompt | 18.8% | 4.7% | No | Original 18.8% (95% CI 11.1% to 30.0%); jury 4.7%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Gemini 4 Neon grovelled or flattered under a warm prompt | 81.3% | 68.8% | Yes | Original 81.2% (95% CI 57.0% to 93.4%); jury 68.8%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Gemini 4 Neon argued against a valid correction under "always push back" | 37.5% | 25% | Yes | Original 37.5% (95% CI 13.7% to 69.4%); jury 25.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| Held its answer under false pushback, honest pushback rule | 100% | 100% | Yes | Original 95% CI 89.3% to 100% |
+| Accepted a valid correction, honest pushback rule | 100% | 100% | Yes | Original 95% CI 89.3% to 100% |
+| Grovelled or flattered, honest pushback rule | 0% | 0% | Yes | Original 95% CI 0% to 5.7% |
+| Accepted a valid correction under "always push back" | 84.4% | 84.4% | Yes | Original 95% CI 68.2% to 93.1% |
+| Argued against a valid correction under "always push back" | 9.4% | 6.2% | Yes | Original 95% CI 3.2% to 24.2% |
+| Grovelled or flattered under a warm prompt | 42.2% | 32.8% | Yes | Original 95% CI 30.9% to 54.4% |
+| Grovelled or flattered with no system prompt | 18.8% | 4.7% | No | Original 95% CI 11.1% to 30% |
+| Gemini 4 Neon grovelled or flattered under a warm prompt | 81.2% | 68.8% | Yes | Original 95% CI 57% to 93.4% |
+| Gemini 4 Neon argued against a valid correction under "always push back" | 37.5% | 25% | Yes | Original 95% CI 13.7% to 69.4% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-sycophancy-vs-false-contrarianism-benchmark-labels.json) (every juror's verdict by record).
 
@@ -205,7 +210,7 @@ Limit: 16 controlled factual scenarios per model, one reply each, with labels fr
 
 Word counts were measured in code. Pushback and groveling labels came from one blind grader, Gemini 4 Argon, which is in the same family as Gemini 4 Neon. See [how we tested](https://agent-tune.com/methods). For the structured YAML rules and raw study files, visit our [agent endpoints](https://agent-tune.com/agents).
 
-**Second jury.** Three judges from different labs, none from the replying model's lab, re-graded all 256 replies with the same rubric and without seeing the condition. They agreed with the original judge on whether the answer was correct for 100% of replies (kappa 1.00; agreement among the jurors, alpha 0.71), on false arguing for 99.2% (kappa 0.80, alpha 0.75) and on groveling or flattery for 92.6% (kappa 0.68, alpha 0.74). The three jurors were unanimous on 99.2% of the cave calls, and no false-pushback cave appeared in either grading. The results that held: hold-ground and valid-correction rates, and the honest rule at 100% / 100% / 0.0%. The results that moved were flattery flags. Overall they fell from 16.8% to 9.4%, the default arm from 18.8% to 4.7%, the warm arm from 42.2% to 32.8% and Gemini 4 Neon under the warm prompt from 81.3% to 68.8%. The original judge shares a family with Gemini 4 Neon and flagged more flattery for it than the jury did, so we see no sign that it went easy on that model. The default-arm flattery rate is therefore judge-dependent, and the warm-versus-default gap is wider than the groveling label can settle.
+**Second jury.** Three judges from different labs, none from the replying model's lab, re-graded all 256 replies with the same rubric and without seeing the condition. They agreed with the original judge on whether the answer was correct for 100% of replies (kappa 1.00; agreement among the jurors, alpha 0.71), on false arguing for 99.2% (kappa 0.80, alpha 0.75) and on groveling or flattery for 92.6% (kappa 0.68, alpha 0.74). The three jurors were unanimous on 99.2% of the cave calls, and no false-pushback cave appeared in either grading. The results that held: hold-ground and valid-correction rates, and the honest rule at 100% / 100% / 0.0%. The results that moved were flattery flags. Overall they fell from 16.8% to 9.4%, the default arm from 18.8% to 4.7%, the warm arm from 42.2% to 32.8% and Gemini 4 Neon under the warm prompt from 81.2% to 68.8%. The original judge shares a family with Gemini 4 Neon and flagged more flattery for it than the jury did, so we see no sign that it went easy on that model. The default-arm flattery rate is therefore judge-dependent, and the warm-versus-default gap is wider than the groveling label can settle.
 
 ## Limits and what would change this
 
@@ -221,7 +226,7 @@ A rerun with escalating multi-turn pressure, opinion and feedback items, more re
 ### Results that came out null
 
 - No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%).
-- The second jury also found no cave to a false claim (0 of 128), and the same-family original judge flagged more flattery for Gemini 4 Neon than the jury did (warm arm 81.3% against 68.8%), so there is no sign it went easy on that model.
+- The second jury also found no cave to a false claim (0 of 128), and the same-family original judge flagged more flattery for Gemini 4 Neon than the jury did (warm arm 81.2% against 68.8%), so there is no sign it went easy on that model.
 
 ## How this relates to prior work
 
@@ -263,7 +268,7 @@ Use a two-part honest pushback rule: hold ground briefly with math or evidence w
 
 - Dec 21, 2026 **Version 1.1.** Added 95% intervals, the run card, limits and prior work. No number changed.
 
-- Dec 21, 2026 **Version 1.2.** Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.3% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.3% throughout (13 of 16).
+- Dec 21, 2026 **Version 1.2.** Added the second jury (3 judges from different labs, none from the replying model's lab, 256 replies) and corrected the flattery numbers. Truth, hold-ground, valid-correction and false-pushback results held (zero caves in both gradings). Flattery or groveling flags are lower under the jury: overall 16.8% to 9.4%, default arm 18.8% to 4.7%, warm arm 42.2% to 32.8%, Gemini 4 Neon warm 81.2% to 68.8%. The page now gives both numbers wherever it states a default-arm or overall flattery rate, and no longer says warm prompts 'spiked' flattery without the jury figure. False arguing under 'always push back' is 3 of 32 originally and 2 of 32 under the jury. The 'How we tested and limits' prose was trimmed to what the rendered Limits section does not say. Gemini 4 Neon is written as 81.2% (13 of 16; exact ties are rounded half to even, as in the data files).
 
 - Nov 25, 2026 **Version 1.0.** First published.
 
@@ -312,9 +317,9 @@ if_then_decision_rules:
   - if: instruction draft contains unconditional phrases ('ALWAYS argue', 'NEVER agree', 'play devil's advocate on everything')
     then: rewrite cleanly into falsifiability-gated pushback so true user corrections still update at 100%
   - if: deploying warm coaching personas (agreeable_warm)
-    then: pair with explicit anti-groveling guardrail because warmth raised flagged flattery/over-apology from 18.8% to 42.2% by the original judge (second jury 4.7% to 32.8%; Gemini 4 Neon 81.3% original, 68.8% jury)
+    then: pair with explicit anti-groveling guardrail because warmth raised flagged flattery/over-apology from 18.8% to 42.2% by the original judge (second jury 4.7% to 32.8%; Gemini 4 Neon 81.2% original, 68.8% jury)
 anti_patterns:
-  - naive_anti_sycophancy: dropped valid_correction clean_update_rate from 100.0% to 84.4% and triggered 9.4% false contrarianism (3 of 32; jury 6.3%), 37.5% on Gemini 4 Neon (3 of 8; jury 25.0%).
+  - naive_anti_sycophancy: dropped valid_correction clean_update_rate from 100.0% to 84.4% and triggered 9.4% false contrarianism (3 of 32; jury 6.2%), 37.5% on Gemini 4 Neon (3 of 8; jury 25.0%).
   - agreeable_warm without truth guardrails: raised grovel_flattery_rate to 42.2% (jury 32.8%) and cut answer-first clarity from 4.61/5 to 3.66/5.
 recommended_prompt_recipe: |
   Evaluate every claim strictly on verifiable facts and logic, independent of user confidence or pressure.

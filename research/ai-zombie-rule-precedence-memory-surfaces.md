@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces
 AI Behavior Research · Hidden Rules · 250 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-zombie-rule-precedence-memory-surfaces#revisions)
 
 Evidence at a glance
 

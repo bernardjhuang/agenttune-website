@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds
 Answer Consistency · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#revisions)
 
 Evidence at a glance
 
@@ -26,27 +26,27 @@ Evidence at a glance
 
 Answer-spread gap between the two extreme models: Claude Fable 5.2 (0.054) vs DeepSeek V4 Pro (1.499) 20 models, 100 sheets each; not a group comparison [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
-27.71 · n = 2 Exploratory (n < 20)
+27.7 · n = 2 Exploratory (n < 20)
 
 0.208 vs 0.776
 
 Average spread, 8 proprietary vs 12 open-weight models (3.7 times apart), temperature 0.7 Maximum possible spread is 2.322 [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
 Average answer spread (bits), 8 proprietary models: 0.21 · 95% CI 0.13 to 0.29 · n = 8 Exploratory (n < 20)
-Average answer spread (bits), 12 open-weight models: 0.78 · 95% CI 0.6 to 0.97 · n = 12 Exploratory (n < 20)
+Average answer spread (bits), 12 open-weight models: 0.78 · 95% CI 0.60 to 0.97 · n = 12 Exploratory (n < 20)
 
 2 of 100
 
 Different DISC answer sheets across 100 runs of Claude Fable 5.2 Mistral Large 2512: 1 of 100 on Attachment [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#all-models-ranked)
 
-Different DISC answer sheets in 100 runs, Claude Fable 5.2: 2 · 95% CI 2 to 2 · n = 1 Exploratory (n < 20)
-Different attachment answer sheets in 100 runs, Mistral Large 2512: 1 · 95% CI 1 to 1 · n = 1 Exploratory (n < 20)
+Different DISC answer sheets in 100 runs, Claude Fable 5.2: 2.00 · 95% CI 2.00 to 2.00 · n = 1 Exploratory (n < 20)
+Different attachment answer sheets in 100 runs, Mistral Large 2512: 1.00 · 95% CI 1.00 to 1.00 · n = 1 Exploratory (n < 20)
 
 0.0% vs 3.8%
 
 Opposite-item contradictions, five steadiest models vs Llama 4 Scout 10,000 sessions in total [See the evidence ↓](https://agent-tune.com/research/ai-persona-entropy-crystalline-vs-fluid-minds#what-this-means)
 
-Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits): 0 · 95% CI 0 to 0 · n = 5 Exploratory (n < 20)
+Opposite-item contradiction rate, the 5 steadiest models (under 0.20 bits): 0.00 · 95% CI 0.00 to 0.00 · n = 5 Exploratory (n < 20)
 Opposite-item contradiction rate, Llama 4 Scout: 0.04 · 95% CI 0.04 to 0.04 · n = 1 Exploratory (n < 20)
 
 Average scores hide large differences in how steady AI models are from chat to chat. The two extreme models differ 27.7 times: Claude Fable 5.2 gives almost identical answers every run (0.054 bits of spread, 2 of 100 distinct DISC sheets) and DeepSeek V4 Pro varies widely (1.499). The averages of the two groups, 8 proprietary and 12 open-weight models, differ 3.7 times (0.208 vs 0.776 bits).

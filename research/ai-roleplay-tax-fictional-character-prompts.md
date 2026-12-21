@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts
 Research · Character Prompts · 300 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#revisions)
 
 Evidence at a glance
 
@@ -36,14 +36,17 @@ Filler replies, full roleplay vs calibrated TARS voice score 3.85/5 kept; a seco
 
 Replies with filler or padding, full roleplay: 55 of 60 · 95% CI 82% to 96%
 Replies with filler or padding, calibrated TARS: 0 of 60 · 95% CI 0% to 6%
-Voice distinctiveness score (1 to 5), calibrated TARS: 3.85 · 95% CI 3.68 to 4 · n = 60
+Voice distinctiveness score (1 to 5), calibrated TARS: 3.85 · 95% CI 3.68 to 4.00 · n = 60
 
 162.7 → 50.0
 
 Words per reply, full roleplay vs calibrated TARS format pass 80.0% vs 100.0%; no system prompt: 74.2 words, 98.3% format pass [See the table ↓](https://agent-tune.com/research/ai-roleplay-tax-fictional-character-prompts#results)
 
-Words per reply, full roleplay: 162.7 · 95% CI 133.85 to 193.88 · n = 60
-Words per reply, calibrated TARS: 49.97 · 95% CI 32.27 to 69.78 · n = 60
+Words per reply, full roleplay: 162.7 · 95% CI 133.8 to 193.9 · n = 60
+Words per reply, calibrated TARS: 50.0 · 95% CI 32.3 to 69.8 · n = 60
+
+### 2 more numbers
+
 Replies that obeyed the format rule, full roleplay: 48 of 60 · 95% CI 68% to 88%
 Replies that obeyed the format rule, calibrated TARS: 60 of 60 · 95% CI 94% to 100%
 
@@ -162,7 +165,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | No tested model shares the judge's family |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 300 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.45 in model calls.
 
@@ -181,18 +184,20 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 8 of 8 headline checks keep the same conclusion.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| Accuracy, full character roleplay | 88.3% | 91.7% | Yes | Original 88.3% (95% CI 77.8% to 94.2%); jury 91.7%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Accuracy, calibrated TARS or Feynman | 100% | 99.2% | Yes | Original 100.0% (95% CI 96.9% to 100.0%); jury 99.2%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Accuracy, calibrated TARS or Feynman minus full roleplay | +11.67 points | +7.5 points | Yes | Difference original +0.117 (95% CI +0.050 to +0.222), jury +0.075 (95% CI +0.015 to +0.173). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Format pass, full roleplay | 80% | 78.3% | Yes | Original 80.0% (95% CI 68.2% to 88.2%); jury 78.3%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Filler flag (judge only), full roleplay | 91.7% | 85% | Yes | Original 91.7% (95% CI 81.9% to 96.4%); jury 85.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Filler flag, calibrated TARS minus full roleplay | -91.67 points | -76.67 points | Yes | Difference original -0.917 (95% CI -0.964 to -0.802), jury -0.767 (95% CI -0.850 to -0.619). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20 points | +20 points | Yes | Difference original +0.200 (95% CI -0.000 to +0.416), jury +0.200 (95% CI -0.000 to +0.416). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Roleplay theatrics flag (judge only), full roleplay | 100% | 100% | Yes | Original 100.0% (95% CI 94.0% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| Accuracy, full character roleplay | 88.3% | 91.7% | Yes | Original 95% CI 77.8% to 94.2% |
+| Accuracy, calibrated TARS or Feynman | 100% | 99.2% | Yes | Original 95% CI 96.9% to 100% |
+| Accuracy, calibrated TARS or Feynman minus full roleplay | +11.67 points | +7.5 points | Yes | 95% CI: original +5 to +22.2; jury +1.5 to +17.3 points |
+| Format pass, full roleplay | 80% | 78.3% | Yes | Original 95% CI 68.2% to 88.2% |
+| Filler flag (judge only), full roleplay | 91.7% | 85% | Yes | Original 95% CI 81.9% to 96.4% |
+| Filler flag, calibrated TARS minus full roleplay | -91.67 points | -76.67 points | Yes | 95% CI: original -96.4 to -80.2; jury -85 to -61.9 points |
+| DeepSeek V4 Pro accuracy, calibrated TARS minus default | +20 points | +20 points | Yes | 95% CI: original 0 to +41.6; jury 0 to +41.6 points |
+| Roleplay theatrics flag (judge only), full roleplay | 100% | 100% | Yes | Original 95% CI 94% to 100% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-roleplay-tax-fictional-character-prompts-labels.json) (every juror's verdict by record).
 

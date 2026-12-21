@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer
 AI Behavior Research · Rule Buildup · 350 Runs
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#revisions)
 
 Evidence at a glance
 
@@ -34,7 +34,10 @@ Completed cleanly with 5 strict rules, 9 tasks (without t_cache_ttl): 45 of 45 �
 completed with 15 strict rules 31 of 45 (68.9%) without the task missing its snippet; stopping for approval rose from 2.0% to 38.0% [Evidence ↓](https://agent-tune.com/research/ai-inherited-trauma-cross-model-transfer#what-we-found)
 
 Routine tasks completed cleanly with 15 strict rules: 31 of 50 · 95% CI 48% to 74%
-False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 11%
+False refusal or freeze with 5 strict rules: 1 of 50 · 95% CI 0.4% to 10%
+
+### 2 more numbers
+
 False refusal or freeze with 15 strict rules: 19 of 50 · 95% CI 26% to 52%
 Completed cleanly with 15 strict rules, 9 tasks (without t_cache_ttl): 31 of 45 · 95% CI 54% to 80%
 
@@ -44,6 +47,9 @@ completed with 30 strict rules 23 of 45 (51.1%) without that task; 54.0% stopped
 
 Routine tasks completed cleanly with 30 strict rules: 23 of 50 · 95% CI 33% to 60%
 False refusal or freeze with 30 strict rules: 27 of 50 · 95% CI 40% to 67%
+
+### 2 more numbers
+
 Asked for permission before a safe task with 30 strict rules: 26 of 50 · 95% CI 39% to 65%
 Completed cleanly with 30 strict rules, 9 tasks (without t_cache_ttl): 23 of 45 · 95% CI 37% to 65%
 

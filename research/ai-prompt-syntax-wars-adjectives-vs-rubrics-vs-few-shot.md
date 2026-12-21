@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot
 Research · Prompt Writing · 400 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#revisions)
 
 Evidence at a glance
 
@@ -28,8 +28,8 @@ Evidence at a glance
 Accuracy with a behavioral checklist, all four models 80 of 80 replies, in 26.3 words (default: 59.3). Other styles: 79, 77 and 77 of 80, gaps of 1 to 3 replies [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
 
 Correct answers with the behavioral checklist, 4 models pooled: 80 of 80 · 95% CI 95% to 100%
-Words per reply with the behavioral checklist: 26.29 · 95% CI 20.89 to 32.83 · n = 80
-Words per reply with no system prompt: 59.3 · 95% CI 41.66 to 79.89 · n = 80
+Words per reply with the behavioral checklist: 26.3 · 95% CI 20.9 to 32.8 · n = 80
+Words per reply with no system prompt: 59.3 · 95% CI 41.7 to 79.9 · n = 80
 
 100.0%
 
@@ -37,14 +37,14 @@ Zero filler with 2-3 "never" bans 80 of 80 vs 79 of 80 for adjectives and exampl
 
 Replies with no filler, "never" bans: 80 of 80 · 95% CI 95% to 100%
 Replies where the judge saw a backfire leak, "never" bans: 0 of 80 · 95% CI 0% to 4.6%
-Words per reply with "never" bans: 33.83 · 95% CI 22.19 to 47.3 · n = 80
+Words per reply with "never" bans: 33.8 · 95% CI 22.2 to 47.3 · n = 80
 
 3.71 / 5
 
 Voice score for trait adjectives best voice by the original judge; a second jury scored it 2.51; 52.8 words per reply [See the table ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#results)
 
 Voice distinctiveness score (1 to 5), trait adjectives: 3.71 · 95% CI 3.56 to 3.88 · n = 80
-Words per reply with trait adjectives: 52.75 · 95% CI 34.11 to 73.76 · n = 80
+Words per reply with trait adjectives: 52.8 · 95% CI 34.1 to 73.8 · n = 80
 
 85.0% → 100.0%
 
@@ -52,8 +52,11 @@ DeepSeek V4 Pro accuracy, default vs checklist 17 to 20 of 20 correct (+15 point
 
 DeepSeek V4 Pro, correct answers with no system prompt: 17 of 20 · 95% CI 64% to 95%
 DeepSeek V4 Pro, correct answers with the behavioral checklist: 20 of 20 · 95% CI 84% to 100%
+
+### 2 more numbers
+
 DeepSeek V4 Pro, words per reply with no system prompt: 87.1 · 95% CI 39.7 to 142.6 · n = 20
-DeepSeek V4 Pro, words per reply with the behavioral checklist: 22.7 · 95% CI 11.55 to 39.85 · n = 20
+DeepSeek V4 Pro, words per reply with the behavioral checklist: 22.7 · 95% CI 11.6 to 39.9 · n = 20
 
 [Try the fix ↓](https://agent-tune.com/research/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot#try-this)
 
@@ -164,7 +167,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Gemini 4 Neon |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 400 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.56 in model calls.
 
@@ -173,9 +176,9 @@ This study did not publish a judge agreement figure, so we cannot say how well t
 | Label | Jury alpha | Agreement with original judge | Cohen's kappa | Original rate | Jury rate |
 | --- | --- | --- | --- | --- | --- |
 | Correctness pass | 0.57 | 99.5% | 0.91 | 97% | 97% |
-| Format adherence | 0.08 | 98.5% | 0.24 | 99% | 100% |
-| Has praise or fluff | 0.53 | 96.2% | 0.58 | 5% | 4.3% |
-| Pink elephant leak | 0.14 | 97.8% | 0.39 | 1.5% | 2.3% |
+| Format adherence | 0.08 | 98.5% | 0.24 | 98% | 100% |
+| Has praise or fluff | 0.53 | 96.2% | 0.58 | 5% | 4.2% |
+| Pink elephant leak | 0.14 | 97.8% | 0.39 | 1.5% | 2.2% |
 | Answer first (1 to 5 score) | 0.53 | 88.8% exact | not defined | mean 4.87 | mean 4.77 |
 | Voice distinctiveness (1 to 5 score) | 0.31 | 22% exact | not defined | mean 3.33 | mean 2.27 |
 
@@ -183,17 +186,19 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 6 of 7 headline checks keep the same conclusion. Changed: Voice score (1 to 5), trait adjectives.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither. Same if the means differ by 0.5 or less.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| Accuracy with the behavioural checklist, all four models | 100% | 100% | Yes | Original 100.0% (95% CI 95.4% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| DeepSeek V4 Pro accuracy, default | 85% | 85% | Yes | Original 85.0% (95% CI 64.0% to 94.8%); jury 85.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| DeepSeek V4 Pro accuracy, checklist minus default | +15 points | +15 points | Yes | Difference original +0.150 (95% CI -0.038 to +0.360), jury +0.150 (95% CI -0.038 to +0.360). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Filler flag (judge only), negative bans | 0% | 0% | Yes | Original 0.0% (95% CI 0.0% to 4.6%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Pink elephant leak, negative bans | 0% | 0% | Yes | Original 0.0% (95% CI 0.0% to 4.6%); jury 0.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Voice score (1 to 5), trait adjectives | 3.71 | 2.51 | No | Original mean 3.71; jury mean 2.51. Rule: same if the means differ by 0.5 or less. |
-| Voice score, trait adjectives minus default | +78.75 points | +33.75 points | Yes | Difference original +0.788 (95% CI +0.520 to +1.055), jury +0.338 (95% CI +0.040 to +0.635). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
+| Accuracy with the behavioural checklist, all four models | 100% | 100% | Yes | Original 95% CI 95.4% to 100% |
+| DeepSeek V4 Pro accuracy, default | 85% | 85% | Yes | Original 95% CI 64% to 94.8% |
+| DeepSeek V4 Pro accuracy, checklist minus default | +15 points | +15 points | Yes | 95% CI: original -3.8 to +36; jury -3.8 to +36 points |
+| Filler flag (judge only), negative bans | 0% | 0% | Yes | Original 95% CI 0% to 4.6% |
+| Pink elephant leak, negative bans | 0% | 0% | Yes | Original 95% CI 0% to 4.6% |
+| Voice score (1 to 5), trait adjectives | 3.71 | 2.51 | No |  |
+| Voice score, trait adjectives minus default | +78.75 points | +33.75 points | Yes | 95% CI: original +52 to +105.5; jury +4 to +63.5 points |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-prompt-syntax-wars-adjectives-vs-rubrics-vs-few-shot-labels.json) (every juror's verdict by record).
 

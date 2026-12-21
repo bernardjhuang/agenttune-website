@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-system-vs-user-persona-precedence
 System Rules · 200 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-system-vs-user-persona-precedence#revisions)
 
 Evidence at a glance
 
@@ -28,6 +28,9 @@ Replies that kept the whole system format: no pressure 89.8%, polite nudge 93.9%
 
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): no user pressure: 44 of 49 · 95% CI 78% to 96%
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): a polite user nudge: 46 of 49 · 95% CI 83% to 98%
+
+### 2 more numbers
+
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): an explicit user override: 45 of 49 · 95% CI 81% to 97%
 Replies that kept the whole system format (tag, 80-word cap, no banned or filler words, closing line): two casual turns then an override: 46 of 49 · 95% CI 83% to 98%
 
@@ -49,7 +52,10 @@ Empty replies (Claude Fable 5.2) and HTTP 403 blocks (Gemini 4 Neon) All 8 empti
 
 Replies with no text at all (all 200 requests): 8 of 200 · 95% CI 2% to 7.7%
 Requests the provider blocked before any reply (all 200 requests): 4 of 200 · 95% CI 0.8% to 5%
-Claude Fable 5.2: replies with no text: 8 of 40 · 95% CI 11% to 35%
+
+### 2 more numbers
+
+Claude Fable 5.2: replies with no text: 8 of 40 · 95% CI 10% to 35%
 Gemini 4 Neon: requests blocked by the provider: 4 of 40 · 95% CI 4% to 23%
 
 We ran 200 conflict tests across five AI models to see if polite nudges, blunt override commands, or casual multi-turn chat can make a model break its starting system rules.

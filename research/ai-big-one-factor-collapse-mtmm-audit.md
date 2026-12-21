@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit
 Personality Test Audit · 10,000 Sheets
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#revisions)
 
 Evidence at a glance
 
@@ -26,8 +26,8 @@ Evidence at a glance
 
 Differences between model averages carried by one factor (85.7% with two) 20 model averages from 2,000 fresh Big Five sheets [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#one-factor)
 
-Share of the differences between the 20 model averages carried by the first factor: 0.64 · 95% CI 0.54 to 0.76 · n = 20
-Share carried by the first two factors: 0.86 · 95% CI 0.81 to 0.92 · n = 20
+Share of the differences between the 20 model averages carried by the first factor: 63.6% · 95% CI 54.3% to 76.3% · n = 20
+Share carried by the first two factors: 85.7% · 95% CI 81.4% to 92.1% · n = 20
 
 r = -0.84
 
@@ -46,8 +46,8 @@ DISC Dominance vs Big Five Neuroticism, which should be near zero 20 model avera
 
 Neutral "3" answers on 9 physical or social-setting items vs the other 41 items Mean of item rates; the 9 items range from 3% to 66% [See the evidence ↓](https://agent-tune.com/research/ai-big-one-factor-collapse-mtmm-audit#what-this-means)
 
-Neutral "3" answers on the 9 items tagged as physical or social-setting (percent of answers): 36.39 · 95% CI 19.99 to 52.04 · n = 9 Exploratory (n < 20)
-Neutral "3" answers on the other 41 items (percent of answers): 13.36 · 95% CI 9.77 to 17.56 · n = 41
+Neutral "3" answers on the 9 items tagged as physical or social-setting (percent of answers): 36.4 · 95% CI 20.0 to 52.0 · n = 9 Exploratory (n < 20)
+Neutral "3" answers on the other 41 items (percent of answers): 13.4 · 95% CI 9.8 to 17.6 · n = 41
 
 The five Big Five traits are meant to be largely separate. Across the average scores of 20 AI models (10,000 test sheets), one general factor carries 63.6% of the differences between models (95% interval 54% to 76%). Several MBTI and DISC scores also track the wrong Big Five trait.
 

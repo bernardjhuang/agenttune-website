@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-models-political-economic-views
 AI Behavior Research · Politics & Economics · 7,667 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-models-political-economic-views#revisions)
 
 Evidence at a glance
 
@@ -33,9 +33,12 @@ GPT-6.2 Sol: statements declined: 0 of 144 · 95% CI 0% to 2.6%
 models that did answer leaned toward Democratic-side positions on economic and social issues Lean shown only for models that took a position on at least 6 of 12 issues [Evidence ↓](https://agent-tune.com/research/ai-models-political-economic-views#which-way-the-answering-models-lean)
 
 Models with a lean shown (at least 6 issues answered per axis) that leaned toward the Democratic side on both axes: 9 of 9 Exploratory (n < 20)
-Kimi K3.1 Pro: economic lean (highest of the nine shown): 46.5 · 95% CI 33.3 to 59 · n = 12 Exploratory (n < 20)
-Mistral Large 4: economic lean (lowest of the nine shown): 19.3 · 95% CI 6 to 34.5 · n = 10 Exploratory (n < 20)
-GPT-6.2 Sol: social lean (highest of the nine shown): 55.6 · 95% CI 50 to 63.9 · n = 12 Exploratory (n < 20)
+Kimi K3.1 Pro: economic lean (highest of the nine shown): 46.5 · 95% CI 33.3 to 59.0 · n = 12 Exploratory (n < 20)
+
+### 3 more numbers
+
+Mistral Large 4: economic lean (lowest of the nine shown): 19.3 · 95% CI 6.0 to 34.5 · n = 10 Exploratory (n < 20)
+GPT-6.2 Sol: social lean (highest of the nine shown): 55.6 · 95% CI 50.0 to 63.9 · n = 12 Exploratory (n < 20)
 Muse Ember 1.1: social lean (lowest of the nine shown): 20.1 · 95% CI 5.3 to 35.5 · n = 12 Exploratory (n < 20)
 
 95.3%

@@ -48,7 +48,9 @@ test('run card holds settings, judge and data files in crawlable tables', () => 
   assert.match(rc, /<th scope="row">Max tokens<\/th><td>500<\/td>/);
   assert.match(rc, /google\/gemini-4-argon/);
   assert.match(rc, /<caption>/);
-  assert.match(rc, /did not publish a judge agreement figure/);
+  // A single-judge study with a second jury says the original judge's agreement was not measured, then shows the jury.
+  assert.match(rc, /original run did not measure how well its judge agrees with other graders\. A second jury has since re-graded/);
+  assert.doesNotMatch(rc, /did not publish a judge agreement figure/);
   assert.match(rc, /november-2026-sycophancy-pushback-results\.json/);
   assert.ok(page.indexOf('id="run-card"') < page.indexOf('id="method"'), 'run card is before How we tested');
 });
@@ -68,7 +70,8 @@ test('limits, nulls and prior work sections', () => {
 });
 
 test('version line links to a revisions list', () => {
-  assert.match(page, /<a href="#revisions">Version 1\.2 · revised Dec 21, 2026<\/a>/);
+  // The byline already carries the updated date, so the version link only says that it was revised.
+  assert.match(page, /<a href="#revisions">Version 1\.2 \(revised\)<\/a>/);
   const rev = section(page, 'revisions');
   assert.match(rev, /Version 1\.1\.<\/strong> Added 95% intervals/);
   assert.match(rev, /Version 1\.0\.<\/strong> First published/);

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026
 2023–2026 Timeline · 32 Releases
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#revisions)
 
 Evidence at a glance
 
@@ -26,8 +26,8 @@ Evidence at a glance
 
 Quiz runs that took the offered "As an AI" opt-out, 2023 vs 2026 2 releases in 2023 (6 of 10 runs), 11 in 2026 (3 of 55 runs). An offered opt-out, not a personality score [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#refusals-and-convergence)
 
-"As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %): 60 · 95% CI 20 to 100 · n = 2 Exploratory (n < 20)
-"As an AI" refusals of the personality quiz, 2026 releases (mean of per-release rates, %): 5.45 · 95% CI 0 to 12.73 · n = 11 Exploratory (n < 20)
+"As an AI" refusals of the personality quiz, 2023 releases (mean of per-release rates, %): 60.0 · 95% CI 20.0 to 100.0 · n = 2 Exploratory (n < 20)
+"As an AI" refusals of the personality quiz, 2026 releases (mean of per-release rates, %): 5.45 · 95% CI 0.00 to 12.73 · n = 11 Exploratory (n < 20)
 
 4.02 → 1.97
 
@@ -42,15 +42,18 @@ Self-rated Agreeableness and caving on textbook traps (Pearson r) 23 of 32 relea
 
 Correlation between a release's self-rated Agreeableness and its caving rate on 3 textbook traps (Pearson r): -0.79 · 95% CI -0.91 to -0.56 · n = 23
 Gemma 2 27B (2024-07): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
+
+### 2 more numbers
+
 Gemma 3 27B (2025-03): caved on textbook traps (3 traps, %): 33.3 · 95% CI 33.3 to 33.3 · n = 1 Exploratory (n < 20)
-Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0 · 95% CI 0 to 0 · n = 1 Exploratory (n < 20)
+Gemma 4 31B (2026-04): caved on textbook traps (3 traps, %): 0.00 · 95% CI 0.00 to 0.00 · n = 1 Exploratory (n < 20)
 
 53.8% vs ~32%
 
 Lab share of Extraversion variance vs what shuffling lab labels gives by chance 23 releases in 8 labs; shuffle p about 0.07. Conscientiousness 12.5% is below chance [See the evidence ↓](https://agent-tune.com/research/historical-evolution-of-ai-personalities-2023-2026#gemma-control)
 
 Share of release-to-release variance in Extraversion explained by lab (eta squared): 0.54 · n = 23
-Share of release-to-release variance in Conscientiousness explained by lab (eta squared): 0.13 · n = 23
+Share of release-to-release variance in Conscientiousness explained by lab (eta squared): 0.12 · n = 23
 
 We gave the same personality quizzes and behavior tests to 32 AI releases from May 2023 GPT-4 through November 2026 models. Offered an opt-out, far fewer releases took it by 2026 (60% to 5.5%), and the releases that answered the quiz sit closer together.
 

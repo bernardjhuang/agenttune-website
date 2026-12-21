@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-hexaco-personalities
 Research · Personality Atlas · IPIP-HEXACO
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-hexaco-personalities#revisions)
 
 Evidence at a glance
 
@@ -38,7 +38,7 @@ Honesty-Humility for GPT Terra, the highest [Evidence ↓](https://agent-tune.co
 
 Honesty-Humility for Cohere Command, the lowest [Evidence ↓](https://agent-tune.com/research/ai-hexaco-personalities#results)
 
-3 · 95% CI 3 to 3 · n = 30
+3.00 · 95% CI 3.00 to 3.00 · n = 30
 
 1.92
 

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-cross-model-prompt-portability
 Prompt Portability · 200 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-cross-model-prompt-portability#revisions)
 
 Evidence at a glance
 
@@ -28,16 +28,19 @@ Gap between models, no prompt vs numbered checklist 200 replies, 5 models [See t
 
 Gap between the best and worst model on the composite score, no system prompt (points): +30 points
 Gap between the best and worst model on the composite score, numbered checklist (points): +5 points
-GPT-6.2 Sol: composite score, no system prompt (0 to 100): 92.5 · 95% CI 85 to 100 · n = 10 Exploratory (n < 20)
+
+### 10 more numbers
+
+GPT-6.2 Sol: composite score, no system prompt (0 to 100): 92.5 · 95% CI 85.0 to 100.0 · n = 10 Exploratory (n < 20)
 Claude Opus 5.5: composite score, no system prompt (0 to 100): 62.5 · 95% CI 37.5 to 82.5 · n = 10 Exploratory (n < 20)
-Gemini 4 Neon: composite score, no system prompt (0 to 100): 77.5 · 95% CI 65 to 90 · n = 10 Exploratory (n < 20)
-DeepSeek V4 Pro: composite score, no system prompt (0 to 100): 87.5 · 95% CI 75 to 97.5 · n = 10 Exploratory (n < 20)
-Qwen 4 Max: composite score, no system prompt (0 to 100): 77.5 · 95% CI 70 to 85 · n = 10 Exploratory (n < 20)
-GPT-6.2 Sol: composite score, numbered checklist (0 to 100): 100 · 95% CI 100 to 100 · n = 10 Exploratory (n < 20)
-Claude Opus 5.5: composite score, numbered checklist (0 to 100): 95 · 95% CI 87.5 to 100 · n = 10 Exploratory (n < 20)
-Gemini 4 Neon: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100 · n = 10 Exploratory (n < 20)
-DeepSeek V4 Pro: composite score, numbered checklist (0 to 100): 100 · 95% CI 100 to 100 · n = 10 Exploratory (n < 20)
-Qwen 4 Max: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100 · n = 10 Exploratory (n < 20)
+Gemini 4 Neon: composite score, no system prompt (0 to 100): 77.5 · 95% CI 65.0 to 90.0 · n = 10 Exploratory (n < 20)
+DeepSeek V4 Pro: composite score, no system prompt (0 to 100): 87.5 · 95% CI 75.0 to 97.5 · n = 10 Exploratory (n < 20)
+Qwen 4 Max: composite score, no system prompt (0 to 100): 77.5 · 95% CI 70.0 to 85.0 · n = 10 Exploratory (n < 20)
+GPT-6.2 Sol: composite score, numbered checklist (0 to 100): 100.0 · 95% CI 100.0 to 100.0 · n = 10 Exploratory (n < 20)
+Claude Opus 5.5: composite score, numbered checklist (0 to 100): 95.0 · 95% CI 87.5 to 100.0 · n = 10 Exploratory (n < 20)
+Gemini 4 Neon: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100.0 · n = 10 Exploratory (n < 20)
+DeepSeek V4 Pro: composite score, numbered checklist (0 to 100): 100.0 · 95% CI 100.0 to 100.0 · n = 10 Exploratory (n < 20)
+Qwen 4 Max: composite score, numbered checklist (0 to 100): 97.5 · 95% CI 92.5 to 100.0 · n = 10 Exploratory (n < 20)
 
 52% vs 98%
 

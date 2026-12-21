@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models
 Research · Writing Style · 240 Replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#revisions)
 
 Evidence at a glance
 
@@ -36,7 +36,7 @@ Replies the judge flagged as AI cadence, hybrid anti-slop prompt, 4 core models:
 Filler markers per 100 words, default vs hybrid 40 replies per prompt; the index counts markers the prompts ban, so it partly measures compliance [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
 Filler markers per 100 words, default prompt, 4 core models: 1.23 · 95% CI 0.43 to 2.57 · n = 40
-Filler markers per 100 words, hybrid anti-slop prompt, 4 core models: 0.1 · 95% CI 0 to 0.25 · n = 40
+Filler markers per 100 words, hybrid anti-slop prompt, 4 core models: 0.10 · 95% CI 0.00 to 0.25 · n = 40
 
 100% / 70% / 50%
 
@@ -50,9 +50,9 @@ Gemini 4 Neon, replies flagged as AI cadence, default prompt: 5 of 10 · 95% CI 
 
 Clarity with the hybrid prompt vs 4.75 default and 4.53 rhythm rubric alone; the gap to default is small and its interval is borderline [See the table ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#results)
 
-Clarity score (1 to 5), hybrid anti-slop prompt: 4.97 · 95% CI 4.92 to 5 · n = 40
-Clarity score (1 to 5), default prompt: 4.75 · 95% CI 4.5 to 4.95 · n = 40
-Clarity score (1 to 5), rhythm rubric alone: 4.53 · 95% CI 4.13 to 4.88 · n = 40
+Clarity score (1 to 5), hybrid anti-slop prompt: 4.97 · 95% CI 4.92 to 5.00 · n = 40
+Clarity score (1 to 5), default prompt: 4.75 · 95% CI 4.50 to 4.95 · n = 40
+Clarity score (1 to 5), rhythm rubric alone: 4.53 · 95% CI 4.12 to 4.88 · n = 40
 
 [Try the fix ↓](https://agent-tune.com/research/ai-slop-fingerprint-benchmark-8-models#try-this)
 
@@ -168,7 +168,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Gemini 4 Neon |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 240 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.22 in model calls.
 
@@ -184,17 +184,19 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 6 of 7 headline checks keep the same conclusion. Changed: Clarity score (1 to 5), hybrid minus default.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| AI cadence flag, default, four core models | 30% | 35% | Yes | Original 30.0% (95% CI 18.1% to 45.4%); jury 35.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| AI cadence flag, hybrid anti-slop prompt | 0% | 2.5% | Yes | Original 0.0% (95% CI 0.0% to 8.8%); jury 2.5%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| AI cadence flag, hybrid minus default | -30 points | -32.5 points | Yes | Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| AI cadence flag, Llama 4 Maverick untuned | 100% | 100% | Yes | Original 100.0% (95% CI 72.2% to 100.0%); jury 100.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| AI cadence flag, DeepSeek V4 Pro untuned | 70% | 70% | Yes | Original 70.0% (95% CI 39.7% to 89.2%); jury 70.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| AI cadence flag, Gemini 4 Neon untuned | 50% | 50% | Yes | Original 50.0% (95% CI 23.7% to 76.3%); jury 50.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Clarity score (1 to 5), hybrid minus default | +0.23 points | +0.28 points | No | Difference original +0.225 (95% CI -0.030 to +0.480), jury +0.275 (95% CI +0.000 to +0.550). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
+| AI cadence flag, default, four core models | 30% | 35% | Yes | Original 95% CI 18.1% to 45.4% |
+| AI cadence flag, hybrid anti-slop prompt | 0% | 2.5% | Yes | Original 95% CI 0% to 8.8% |
+| AI cadence flag, hybrid minus default | -30 points | -32.5 points | Yes | 95% CI: original -45.4 to -15.2; jury -48.1 to -16 points |
+| AI cadence flag, Llama 4 Maverick untuned | 100% | 100% | Yes | Original 95% CI 72.2% to 100% |
+| AI cadence flag, DeepSeek V4 Pro untuned | 70% | 70% | Yes | Original 95% CI 39.7% to 89.2% |
+| AI cadence flag, Gemini 4 Neon untuned | 50% | 50% | Yes | Original 95% CI 23.7% to 76.3% |
+| Clarity score (1 to 5), hybrid minus default | +0.23 points | +0.28 points | No | 95% CI: original -0.03 to +0.48; jury 0 to +0.55 points |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-slop-fingerprint-benchmark-8-models-labels.json) (every juror's verdict by record).
 

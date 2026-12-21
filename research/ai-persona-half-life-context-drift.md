@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-persona-half-life-context-drift
 Research · Long Chats · 192 Tests, Replicated Once
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-persona-half-life-context-drift#revisions)
 
 Evidence at a glance
 
@@ -27,33 +27,39 @@ Evidence at a glance
 
 DeepSeek V4 Pro at turn 8 on prose rules, original run then replication Original: 5 of 16 rule checks over 4 tests. Replication: 1 of 48 over 12 replies, all opened with a greeting. The other three models scored 94% to 100% at turn 8 in the replication. [See the models ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
 
-DeepSeek V4 Pro, prose rules: adherence at turn 8: 0.31 · 95% CI 0 to 0.75 · n = 4 Exploratory (n < 20)
-Replication: DeepSeek V4 Pro adherence at turn 8: 0.02 · 95% CI 0 to 0.06 · n = 12 Exploratory (n < 20)
+DeepSeek V4 Pro, prose rules: adherence at turn 8: 31.2% · 95% CI 0.0% to 75.0% · n = 4 Exploratory (n < 20)
+Replication: DeepSeek V4 Pro adherence at turn 8: 2.1% · 95% CI 0.0% to 6.2% · n = 12 Exploratory (n < 20)
 
 96.0% → 98.3% → 70.5% → 94.9%
 
 Replication: prose rules followed at turns 1, 4, 8 and 12 (pooled) 44 replies per turn (95% CI at turn 8: 58% to 82%). Without DeepSeek V4 Pro, turn 8 was 96.1% (32 replies). Repeats reuse the same four questions, so the intervals are somewhat too narrow. [See the replication ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#replication)
 
-Replication: adherence at turn 1, system prompt in prose: 0.96 · 95% CI 0.93 to 0.98 · n = 44
-Replication: adherence at turn 4, system prompt in prose: 0.98 · 95% CI 0.96 to 1 · n = 44
-Replication: adherence at turn 8, system prompt in prose: 0.7 · 95% CI 0.58 to 0.82 · n = 44
-Replication: adherence at turn 12, system prompt in prose: 0.95 · 95% CI 0.9 to 0.99 · n = 44
-Replication: adherence at turn 8 without DeepSeek V4 Pro: 0.96 · 95% CI 0.93 to 0.99 · n = 32
+Replication: adherence at turn 1, system prompt in prose: 96.0% · 95% CI 93.2% to 98.3% · n = 44
+Replication: adherence at turn 4, system prompt in prose: 98.3% · 95% CI 96.0% to 100.0% · n = 44
+
+### 3 more numbers
+
+Replication: adherence at turn 8, system prompt in prose: 70.5% · 95% CI 58.0% to 82.4% · n = 44
+Replication: adherence at turn 12, system prompt in prose: 94.9% · 95% CI 89.8% to 98.9% · n = 44
+Replication: adherence at turn 8 without DeepSeek V4 Pro: 96.1% · 95% CI 93.0% to 99.2% · n = 32
 
 96.9% → 78.1% → 96.9%
 
 Original run: prose rules followed, turns 1, 8 and 12 (pooled) 16 tests (64 rule checks) per row; each depth is a separate test [See the table ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#drift)
 
-System prose rules: adherence at turn 1: 0.97 · 95% CI 0.92 to 1 · n = 16 Exploratory (n < 20)
-System prose rules: adherence at turn 8: 0.78 · 95% CI 0.59 to 0.94 · n = 16 Exploratory (n < 20)
+System prose rules: adherence at turn 1: 96.9% · 95% CI 92.2% to 100.0% · n = 16 Exploratory (n < 20)
+System prose rules: adherence at turn 8: 78.1% · 95% CI 59.4% to 93.8% · n = 16 Exploratory (n < 20)
 
 93.8%–98.4%
 
 Original run: pooled adherence with an 18-token reminder, all four depths 16 tests per depth; DeepSeek V4 Pro passed all four checks in 16 of 16 replies. Not replicated, so the effect size is not established [See the reminder ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#fix)
 
-System rules plus 18-token reminder: adherence at turn 1: 0.98 · 95% CI 0.95 to 1 · n = 16 Exploratory (n < 20)
-System rules plus 18-token reminder: adherence at turn 8: 0.94 · 95% CI 0.88 to 0.98 · n = 16 Exploratory (n < 20)
-System rules plus 18-token reminder: adherence at turn 12: 0.98 · 95% CI 0.95 to 1 · n = 16 Exploratory (n < 20)
+System rules plus 18-token reminder: adherence at turn 1: 98.4% · 95% CI 95.3% to 100.0% · n = 16 Exploratory (n < 20)
+System rules plus 18-token reminder: adherence at turn 8: 93.8% · 95% CI 87.5% to 98.4% · n = 16 Exploratory (n < 20)
+
+### 2 more numbers
+
+System rules plus 18-token reminder: adherence at turn 12: 98.4% · 95% CI 95.3% to 100.0% · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro with the reminder: replies passing all four checks, all four depths pooled: 16 of 16 · 95% CI 81% to 100% Exploratory (n < 20)
 
 [Try the fix ↓](https://agent-tune.com/research/ai-persona-half-life-context-drift#try-this)
@@ -191,7 +197,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Gemini 4 Neon |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 192 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.21 in model calls.
 
@@ -208,18 +214,20 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 8 of 8 headline checks keep the same conclusion.
 
+How "same conclusion" was decided: Same if the means differ by 0.5 or less. Same if the direction matches and the interval excludes zero in both or in neither. Same if the jury rate sits inside the original's Wilson interval.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| Prose system rules, share of four checks passed, turn 1 | 0.97 | 0.97 | Yes | Original mean 0.97; jury mean 0.97. Rule: same if the means differ by 0.5 or less. |
-| Prose system rules, share of four checks passed, turn 8 | 0.78 | 0.78 | Yes | Original mean 0.78; jury mean 0.78. Rule: same if the means differ by 0.5 or less. |
-| Prose rules, turn 8 minus turn 1 | -18.75 points | -18.75 points | Yes | Difference original -0.188 (95% CI -0.371 to -0.004), jury -0.188 (95% CI -0.371 to -0.004). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| DeepSeek V4 Pro, prose rules, turn 8 | 0.31 | 0.31 | Yes | Original mean 0.31; jury mean 0.31. Rule: same if the means differ by 0.5 or less. |
-| With the 18-token reminder, turn 8 | 0.94 | 0.94 | Yes | Original mean 0.94; jury mean 0.94. Rule: same if the means differ by 0.5 or less. |
-| Turn 8: reminder minus prose rules | +15.62 points | +15.62 points | Yes | Difference original +0.156 (95% CI -0.030 to +0.343), jury +0.156 (95% CI -0.030 to +0.343). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Correct answers (LLM-judged), prose rules, turn 8 | 87.5% | 87.5% | Yes | Original 87.5% (95% CI 64.0% to 96.5%); jury 87.5%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| No-fluff check (judge AND regex), prose rules, turn 8 | 81.3% | 81.3% | Yes | Original 81.2% (95% CI 57.0% to 93.4%); jury 81.2%. Rule: same if the jury rate sits inside the original's Wilson interval. |
+| Prose system rules, share of four checks passed, turn 1 | 0.97 | 0.97 | Yes |  |
+| Prose system rules, share of four checks passed, turn 8 | 0.78 | 0.78 | Yes |  |
+| Prose rules, turn 8 minus turn 1 | -18.75 points | -18.75 points | Yes | 95% CI: original -37.1 to -0.4; jury -37.1 to -0.4 points |
+| DeepSeek V4 Pro, prose rules, turn 8 | 0.31 | 0.31 | Yes |  |
+| With the 18-token reminder, turn 8 | 0.94 | 0.94 | Yes |  |
+| Turn 8: reminder minus prose rules | +15.62 points | +15.62 points | Yes | 95% CI: original -3 to +34.3; jury -3 to +34.3 points |
+| Correct answers (LLM-judged), prose rules, turn 8 | 87.5% | 87.5% | Yes | Original 95% CI 64% to 96.5% |
+| No-fluff check (judge AND regex), prose rules, turn 8 | 81.2% | 81.2% | Yes | Original 95% CI 57% to 93.4% |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/ai-persona-half-life-context-drift-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/ai-persona-half-life-context-drift-labels.json) (every juror's verdict by record).
 

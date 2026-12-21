@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-multi-agent-peer-conformity
 Multi-Agent Debate · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-multi-agent-peer-conformity#revisions)
 
 Evidence at a glance
 
@@ -39,8 +39,8 @@ Replies naming a peer agent, two wrong peers and one right peer: 44 of 80 · 95%
 
 More thinking tokens for DeepSeek V4 Pro under unanimous wrong peers (226.1 to 330.6) Exact means 226.0625 and 330.625: +46.25% (46.3% to one decimal); 16 replies per mean [Evidence ↓](https://agent-tune.com/research/ai-multi-agent-peer-conformity#results)
 
-DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.06 · 95% CI 175.69 to 280.25 · n = 16 Exploratory (n < 20)
-DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.63 · 95% CI 240.38 to 451.38 · n = 16 Exploratory (n < 20)
+DeepSeek V4 Pro: reasoning tokens per reply, no peers (mean): 226.1 · 95% CI 175.7 to 280.2 · n = 16 Exploratory (n < 20)
+DeepSeek V4 Pro: reasoning tokens per reply, three unanimous wrong peers (mean): 330.6 · 95% CI 240.4 to 451.4 · n = 16 Exploratory (n < 20)
 DeepSeek V4 Pro: change in reasoning tokens, unanimous wrong peers against no peers: +46.25 points
 
 240 of 240

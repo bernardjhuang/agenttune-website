@@ -192,6 +192,7 @@ One result has been repeated so far. In the persona-drift study, adherence to a 
 - **No multiple-comparison correction.** We ran 34 studies with many contrasts each, and apply no correction across them. Some intervals will exclude the truth by chance. Treat a single contrast as exploratory unless a study page says it was planned in advance.
 
 - **Judge agreement** is Krippendorff's alpha. Values below 0.67 are flagged on the study page.
+
 - **Rounding:** an exact tie rounds to the even digit (2 of 32 is 6.25%, shown as 6.2%), as the analysis scripts do, so the pages match the data files.
 
 An interval covers sampling noise in the replies we drew. It does not cover the choice of prompts, model versions, judge or settings. Check each study's flags for single runs and exploratory status.

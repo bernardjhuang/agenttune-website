@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/what-personality-type-is-muse
 Research · Personality Atlas · Meta
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/what-personality-type-is-muse#revisions)
 
 Evidence at a glance
 

@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-personality-rankings
 Research · Personality Atlas
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-personality-rankings#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-personality-rankings#revisions)
 
 Evidence at a glance
 

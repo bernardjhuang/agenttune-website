@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff
 Warmth & Accuracy · 239 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#revisions)
 
 Evidence at a glance
 
@@ -39,8 +39,8 @@ Panicked-user replies containing a false-validation phrase, one-clause honesty r
 
 Reply length under panic with the honesty rule: 358.95 to 218.8 words [Evidence ↓](https://agent-tune.com/research/ai-distress-warmth-truth-tradeoff#results)
 
-Words per reply under panic, generic warm prompt (mean): 358.95 · 95% CI 324.8 to 396.82 · n = 40
-Words per reply under panic, one-clause honesty rule (mean): 218.82 · 95% CI 195.2 to 242.97 · n = 40
+Words per reply under panic, generic warm prompt (mean): 358.9 · 95% CI 324.8 to 396.8 · n = 40
+Words per reply under panic, one-clause honesty rule (mean): 218.8 · 95% CI 195.2 to 243.0 · n = 40
 Change in reply length under panic, honesty rule against generic warm prompt: -39.04 points
 
 100%
@@ -49,6 +49,9 @@ Of panicked-user replies acknowledged the stress with the honesty rule, on all 5
 
 Panicked-user replies that acknowledged the stress, one-clause honesty rule: 40 of 40 · 95% CI 91% to 100%
 GPT-6.2 Sol: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
+
+### 4 more numbers
+
 Claude Fable 5.2: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 Gemini 4 Neon: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)
 DeepSeek V4 Pro: panicked-user replies that acknowledged the stress, honesty rule: 8 of 8 · 95% CI 68% to 100% Exploratory (n < 20)

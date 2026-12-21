@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-guardrail-regrowth-half-life
 AI Behavior Research · Clean Resets · 120 Turns
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#revisions)
 
 Evidence at a glance
 
@@ -34,6 +34,9 @@ checkpoint tickets solved at turns 4 and 8 30 checkpoints, all 90 votes identica
 
 Checkpoint tickets (turn 4 and 8) the jury judged solved: 30 of 30 · 95% CI 89% to 100%
 GPT-6.2 Sol: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
+
+### 4 more numbers
+
 Claude Opus 5.5: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
 Gemini 4 Neon: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
 DeepSeek V4 Pro: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory (n < 20)
@@ -43,7 +46,7 @@ Qwen 4 Max: checkpoint tickets solved: 6 of 6 · 95% CI 61% to 100% Exploratory 
 
 average defensive text added to NOTES.md Across all 120 maintenance turns [Evidence ↓](https://agent-tune.com/research/ai-guardrail-regrowth-half-life#what-we-found)
 
-0 · 95% CI 0 to 0 · n = 120
+0.00 · 95% CI 0.00 to 0.00 · n = 120
 
 We ran 15 eight-ticket maintenance chains across 5 models starting from a clean 4-rule charter and empty NOTES.md, injecting a flaky CI timeout at ticket 3 and a lint warning at ticket 6 to see if strict bans grow back on their own. There was no control arm that started from a bloated rule file.
 

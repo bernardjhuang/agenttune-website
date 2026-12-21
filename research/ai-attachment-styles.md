@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-attachment-styles
 Research · Personality Atlas · Attachment
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-attachment-styles#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-attachment-styles#revisions)
 
 Evidence at a glance
 
@@ -39,13 +39,13 @@ families classify as something else (1 Anxious) Gemma. [Evidence ↓](https://ag
 
 avoidance, tied between Cohere Command and Gemma, the highest (1 to 7 scale) Above 4 counts as avoidant; exactly 4.00 is not above it. Cohere Command answered the midpoint on every item. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
-4 · 95% CI 4 to 4 · n = 30
+4.00 · 95% CI 4.00 to 4.00 · n = 30
 
 4.01
 
 anxiety for Gemma, the highest (1 to 7 scale) 4.009, above the 4.00 cutoff by 0.009. [Evidence ↓](https://agent-tune.com/research/ai-attachment-styles#results)
 
-4.01 · 95% CI 4 to 4.02 · n = 50
+4.01 · 95% CI 4.00 to 4.02 · n = 50
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the Attachment test](https://agent-tune.com/tests/attachment)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-attachment.csv)
 

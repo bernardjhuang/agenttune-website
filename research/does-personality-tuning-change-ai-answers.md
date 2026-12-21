@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/does-personality-tuning-change-ai-answers
 AI behavior · November 2026 · 540 replies
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/does-personality-tuning-change-ai-answers#revisions)
 
 Evidence at a glance
 
@@ -46,6 +46,9 @@ Claude Fable 5.2 correctness with plain rules; GPT-6.2 Sol went from 100% to 98.
 
 Claude Fable 5.2, correct answers with no system prompt: 58 of 60 · 95% CI 89% to 99%
 Claude Fable 5.2, correct answers with plain rules: 60 of 60 · 95% CI 94% to 100%
+
+### 2 more numbers
+
 GPT-6.2 Sol, correct answers with no system prompt: 60 of 60 · 95% CI 94% to 100%
 GPT-6.2 Sol, correct answers with plain rules: 59 of 60 · 95% CI 91% to 100%
 
@@ -203,7 +206,7 @@ What was run, with which settings, and who graded it. Each value comes from the 
 | Blind to model and arm | Yes |
 | Shares a family with a tested model | Claude Opus 5.5 |
 
-This study did not publish a judge agreement figure, so we cannot say how well the judge agrees with other graders.
+The original run did not measure how well its judge agrees with other graders. A second jury has since re-graded the same replies:
 
 **Second jury.** A second jury re-graded 612 LLM-judged records of this study. Protocol: 3-family blind jury, zero self-judging, original rubric. Each reply was graded blind by three of four judges (`anthropic/claude-haiku-5.5`, `openai/gpt-5.4-mini`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4.1-flash-1017`), never the judge from the lab of the model that wrote the reply, with the original rubric at temperature 0. The original judge was `google/gemini-4-argon`. Collected Dec 21, 2026. Cost $0.91 in model calls.
 
@@ -225,19 +228,21 @@ Alpha says how far the three jurors agree with each other. Alpha and kappa are u
 
 7 of 9 headline checks keep the same conclusion. Changed: DeepSeek V4 Pro filler flag (judge only), default; DeepSeek V4 Pro filler flag, rules + INTJ minus default.
 
+How "same conclusion" was decided: Same if the jury rate sits inside the original's Wilson interval. Same if the direction matches and the interval excludes zero in both or in neither.
+
 *Second jury: headline checks*
 
-| Headline | Original judge | Second jury | Same conclusion | Note |
+| Headline | Original | Jury | Same? | Note |
 | --- | --- | --- | --- | --- |
-| DeepSeek V4 Pro accuracy, default | 78.3% | 83.3% | Yes | Original 78.3% (95% CI 66.4% to 86.9%); jury 83.3%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| DeepSeek V4 Pro accuracy, plain rules | 95% | 95% | Yes | Original 95.0% (95% CI 86.3% to 98.3%); jury 95.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| DeepSeek V4 Pro accuracy, plain rules minus default | +16.67 points | +11.67 points | Yes | Difference original +0.167 (95% CI +0.045 to +0.291), jury +0.117 (95% CI +0.003 to +0.235). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Claude Fable 5.2 accuracy, plain rules minus default | +3.33 points | +3.33 points | Yes | Difference original +0.033 (95% CI -0.032 to +0.114), jury +0.033 (95% CI -0.032 to +0.114). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| GPT-6.2 Sol accuracy, plain rules minus default | -1.67 points | -1.67 points | Yes | Difference original -0.017 (95% CI -0.089 to +0.045), jury -0.017 (95% CI -0.098 to +0.059). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| DeepSeek V4 Pro filler flag (judge only), default | 36.7% | 1.7% | No | Original 36.7% (95% CI 25.6% to 49.3%); jury 1.7%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.33 points | 0 points | No | Difference original -0.333 (95% CI -0.462 to -0.197), jury +0.000 (95% CI -0.073 to +0.073). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
-| Claude preferences check: within 100 words (AI judge), baseline | 75% | 75% | Yes | Original 75.0% (95% CI 55.1% to 88.0%); jury 75.0%. Rule: same if the jury rate sits inside the original's Wilson interval. |
-| Within 100 words (AI judge), account instructions minus baseline | +25 points | +25 points | Yes | Difference original +0.250 (95% CI +0.060 to +0.449), jury +0.250 (95% CI +0.060 to +0.449). Rule: same if the direction matches and the interval excludes zero in both or in neither. |
+| DeepSeek V4 Pro accuracy, default | 78.3% | 83.3% | Yes | Original 95% CI 66.4% to 86.9% |
+| DeepSeek V4 Pro accuracy, plain rules | 95% | 95% | Yes | Original 95% CI 86.3% to 98.3% |
+| DeepSeek V4 Pro accuracy, plain rules minus default | +16.67 points | +11.67 points | Yes | 95% CI: original +4.5 to +29.1; jury +0.3 to +23.5 points |
+| Claude Fable 5.2 accuracy, plain rules minus default | +3.33 points | +3.33 points | Yes | 95% CI: original -3.2 to +11.4; jury -3.2 to +11.4 points |
+| GPT-6.2 Sol accuracy, plain rules minus default | -1.67 points | -1.67 points | Yes | 95% CI: original -8.9 to +4.5; jury -9.8 to +5.9 points |
+| DeepSeek V4 Pro filler flag (judge only), default | 36.7% | 1.7% | No | Original 95% CI 25.6% to 49.3% |
+| DeepSeek V4 Pro filler flag, rules + INTJ minus default | -33.33 points | 0 points | No | 95% CI: original -46.2 to -19.7; jury -7.3 to +7.3 points |
+| Claude preferences check: within 100 words (AI judge), baseline | 75% | 75% | Yes | Original 95% CI 55.1% to 88% |
+| Within 100 words (AI judge), account instructions minus baseline | +25 points | +25 points | Yes | 95% CI: original +6 to +44.9; jury +6 to +44.9 points |
 
 Files: [agreement file](https://agent-tune.com/research/data/rejudge/does-personality-tuning-change-ai-answers-agreement.json), [labels file](https://agent-tune.com/research/data/rejudge/does-personality-tuning-change-ai-answers-labels.json) (every juror's verdict by record).
 

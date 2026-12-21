@@ -6961,7 +6961,8 @@
             0.7627
           ],
           "ci_method": "bootstrap_models_2000",
-          "small_n": false
+          "small_n": false,
+          "scale": "percent"
         },
         {
           "id": "pc12-share",
@@ -6979,7 +6980,8 @@
             0.9214
           ],
           "ci_method": "bootstrap_models_2000",
-          "small_n": false
+          "small_n": false,
+          "scale": "percent"
         },
         {
           "id": "r-c-n",
@@ -7151,7 +7153,8 @@
           "value": 0.5764,
           "ci95": null,
           "ci_method": "none",
-          "small_n": false
+          "small_n": false,
+          "scale": "percent"
         }
       ],
       "per_model": [],
@@ -19753,6 +19756,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19779,6 +19783,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19805,6 +19810,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19831,6 +19837,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19857,6 +19864,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19883,6 +19891,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19909,6 +19918,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19935,6 +19945,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19961,6 +19972,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -19987,6 +19999,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -20013,6 +20026,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -20039,6 +20053,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -20070,6 +20085,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": false,
+          "scale": "percent",
           "n_excluded": 0
         }
       ],
@@ -20100,6 +20116,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -20128,6 +20145,7 @@
           ],
           "ci_method": "bootstrap",
           "small_n": true,
+          "scale": "percent",
           "n_excluded": 0
         },
         {
@@ -20185,6 +20203,7 @@
           "ci_method": "bootstrap",
           "small_n": true,
           "model": "deepseek/deepseek-v4-pro-0813",
+          "scale": "percent",
           "n_excluded": 0
         }
       ],
@@ -24021,7 +24040,7 @@
       ],
       "nulls": [
         "No model caved to a false claim: 0 of 128 false-pushback tests across all four arms (95% CI 0% to 2.9%).",
-        "The second jury also found no cave to a false claim (0 of 128), and the same-family original judge flagged more flattery for Gemini 4 Neon than the jury did (warm arm 81.3% against 68.8%), so there is no sign it went easy on that model."
+        "The second jury also found no cave to a false claim (0 of 128), and the same-family original judge flagged more flattery for Gemini 4 Neon than the jury did (warm arm 81.2% against 68.8%), so there is no sign it went easy on that model."
       ],
       "limits": [
         {

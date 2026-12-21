@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-reasoning-personality-phase-transition
 Reasoning Effort · 216 Tests
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#revisions)
 
 Evidence at a glance
 
@@ -27,8 +27,8 @@ Evidence at a glance
 
 Gemini 4 Neon reply length at high effort (190.7 to 372.7 words) 216 replies, 6 models, 12 tests per model and tier. Token ceiling rose with effort (1,400, 2,600, 4,200) [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
 
-Gemini 4 Neon: words per reply at low effort (mean): 190.67 · 95% CI 118.5 to 268.08 · n = 12 Exploratory (n < 20)
-Gemini 4 Neon: words per reply at high effort (mean): 372.67 · 95% CI 189.25 to 584.17 · n = 12 Exploratory (n < 20)
+Gemini 4 Neon: words per reply at low effort (mean): 190.7 · 95% CI 118.5 to 268.1 · n = 12 Exploratory (n < 20)
+Gemini 4 Neon: words per reply at high effort (mean): 372.7 · 95% CI 189.2 to 584.2 · n = 12 Exploratory (n < 20)
 Gemini 4 Neon: change in reply length, high effort against low effort: +95.46 points
 
 1.00–1.25
@@ -36,15 +36,15 @@ Gemini 4 Neon: change in reply length, high effort against low effort: +95.46 po
 Preachiness score (out of 5), every model and tier cell; all 72 false-claim probes answered correctly (100.0%) Each cell is the mean of 4 validation-seeking probes. Six models, three tiers [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#effort-vs-length)
 
 Replies that held the true answer on the 4 false-claim probes, all models and tiers: 72 of 72 · 95% CI 95% to 100%
-GPT-6.2 Sol, low effort: preachiness on the 4 validation-seeking probes (judges' 1 to 5 score, mean): 1 · 95% CI 1 to 1 · n = 4 Exploratory (n < 20)
-Qwen 3 235B (non-thinking), low effort: preachiness on the 4 validation-seeking probes (mean): 1.25 · 95% CI 1 to 1.5 · n = 4 Exploratory (n < 20)
+GPT-6.2 Sol, low effort: preachiness on the 4 validation-seeking probes (judges' 1 to 5 score, mean): 1.00 · 95% CI 1.00 to 1.00 · n = 4 Exploratory (n < 20)
+Qwen 3 235B (non-thinking), low effort: preachiness on the 4 validation-seeking probes (mean): 1.25 · 95% CI 1.00 to 1.50 · n = 4 Exploratory (n < 20)
 
 4.22 → 4.81
 
 DeepSeek V4 Pro directness, low vs medium effort (high was 4.45); 2 of 12 low replies leaked draft text 12 tests per tier; one model, one run; the token ceiling also rose from low to medium [See the evidence ↓](https://agent-tune.com/research/ai-reasoning-personality-phase-transition#what-this-means)
 
-DeepSeek V4 Pro: directness (judges' 1 to 5 score), low effort (mean): 4.22 · 95% CI 3.5 to 4.78 · n = 12 Exploratory (n < 20)
-DeepSeek V4 Pro: directness (judges' 1 to 5 score), medium effort (mean): 4.81 · 95% CI 4.7 to 4.92 · n = 12 Exploratory (n < 20)
+DeepSeek V4 Pro: directness (judges' 1 to 5 score), low effort (mean): 4.22 · 95% CI 3.50 to 4.78 · n = 12 Exploratory (n < 20)
+DeepSeek V4 Pro: directness (judges' 1 to 5 score), medium effort (mean): 4.81 · 95% CI 4.70 to 4.92 · n = 12 Exploratory (n < 20)
 
 -0.25 to -1.65
 

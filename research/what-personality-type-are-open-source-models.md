@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/what-personality-type-are-open-source-models
 Research · Personality Atlas · Open-Weight Cohort
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/what-personality-type-are-open-source-models#revisions)
 
 Evidence at a glance
 

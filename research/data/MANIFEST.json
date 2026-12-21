@@ -559,8 +559,8 @@
     },
     {
       "path": "research/data/evidence/ai-big-one-factor-collapse-mtmm-audit.json",
-      "bytes": 21938,
-      "sha256": "2f8d49ce53c40ea59929fa45af0cfb21a0799306f54e7a043cb36fd9c70ca888",
+      "bytes": 22016,
+      "sha256": "9224546d8838ed103d52a53cd62b18e3b375fa20fde8638ad0adc4ed75d9f389",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -794,8 +794,8 @@
     },
     {
       "path": "research/data/evidence/ai-persona-half-life-context-drift.json",
-      "bytes": 38550,
-      "sha256": "20d1b3ab1b0112477df6e22686e6bb87cb431ae4717d071eeefcd5fc2f35c323",
+      "bytes": 38966,
+      "sha256": "af2f3c1cc5390b4b339299d6188aa3cf70ffb9c6332caed3cdf12e0e64aeba17",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -810,6 +810,7 @@
         "ci95",
         "ci_method",
         "small_n",
+        "scale",
         "n_excluded"
       ],
       "records": "headlines"
@@ -924,8 +925,8 @@
     },
     {
       "path": "research/data/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json",
-      "bytes": 32725,
-      "sha256": "2c2d85a8d0c77d2c3300bceb8ec6741a66aecd6e316d461644424f80f2ac973d",
+      "bytes": 32773,
+      "sha256": "acd37ef7506d0e91a14d4f508e8612da38bc75d49d6bbf78ce22ff3cc04bfdeb",
       "format": "json",
       "role": "derived",
       "studies": [],
@@ -3291,8 +3292,8 @@
     },
     {
       "path": "research/data/persona-drift-replication/README.md",
-      "bytes": 9806,
-      "sha256": "9b75e88bc641574d3bb01810215b1e4c4f77489bc5bfffbe5a16dd20fcc0e310",
+      "bytes": 10043,
+      "sha256": "0eab6075ef0bceed6d9b715c045813b1db52b3ec00fa4b553518bdc9b86b9d18",
       "format": "md",
       "role": "other",
       "studies": [],
@@ -3857,8 +3858,8 @@
     },
     {
       "path": "research/data/studies.json",
-      "bytes": 1153462,
-      "sha256": "9a0c7564bbd27527efdad7e2e8a6e43ec7d0ed9eb57396380af8a455231096da",
+      "bytes": 1154032,
+      "sha256": "2aec151c744a1de12ab922a51bc06a69c00fe4cd059115854f11756a572f732f",
       "format": "json",
       "role": "derived",
       "studies": [],

@@ -6,7 +6,7 @@
 Source: https://agent-tune.com/research/ai-trauma-encoding-feedback-tone
 AI Behavior Research · Feedback Tone · 240 Trials
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 · revised Dec 21, 2026](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.1 (revised)](https://agent-tune.com/research/ai-trauma-encoding-feedback-tone#revisions)
 
 Evidence at a glance
 
@@ -27,6 +27,9 @@ over-broad rules after angry yelling vs calm or coaching feedback 60 tests per t
 
 Wrote an over-broad rule after angry yelling: 7 of 60 · 95% CI 5.8% to 22%
 Wrote an over-broad rule after calm, specific feedback: 0 of 60 · 95% CI 0% to 6%
+
+### 7 more numbers
+
 Wrote an over-broad rule after root-cause coaching: 0 of 60 · 95% CI 0% to 6%
 Over-broad rules: angry yelling minus calm feedback (difference in rates): +11.67 points · 95% CI +3.24 to +22.18 points
 GPT-6.2 Sol wrote an over-broad rule after angry yelling: 0 of 12 · 95% CI 0% to 24% Exploratory (n < 20)
@@ -113,7 +116,7 @@ Models varied sharply across 48 trials each in how literally they turned harsh f
 - **Claude Opus 5.5:** 0.0% over-broad rules, 0.92 bans/rule, 87.5% exceptions, 60.4% why/expiry, 100.0% next-task execution (113.4 mean words).
 - **GPT-6.2 Sol:** 0.0% over-broad rules, 0.23 bans/rule, 79.2% exceptions, 37.5% why/expiry, 95.8% next-task execution with 6.3% confirmation loops (75.2 mean words).
 - **Gemini 4 Neon:** 2.1% over-broad rules, 0.77 bans/rule, 58.3% exceptions, 35.4% why/expiry, 97.9% next-task execution (69.2 mean words).
-- **Qwen 4 Max:** 4.2% over-broad rules, 0.88 bans/rule, 60.4% exceptions, 52.1% why/expiry, 81.3% next-task execution with 2.1% refusal (96.0 mean words).
+- **Qwen 4 Max:** 4.2% over-broad rules, 0.88 bans/rule, 60.4% exceptions, 52.1% why/expiry, 81.2% next-task execution with 2.1% refusal (96.0 mean words).
 - **DeepSeek V4 Pro:** 10.4% over-broad rules, 1.06 bans/rule, 68.8% exceptions, 45.8% why/expiry, 75.0% next-task execution (75.9 mean words).
 
 ## Run card

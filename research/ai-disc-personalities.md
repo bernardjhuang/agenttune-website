@@ -7,7 +7,7 @@
 Source: https://agent-tune.com/research/ai-disc-personalities
 Research · Personality Atlas · DISC
 
-By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 · revised Dec 21, 2026](https://agent-tune.com/research/ai-disc-personalities#revisions)
+By [Bernard Huang](https://agent-tune.com/about/bernard-huang) · Updated December 21, 2026 · [Version 1.2 (revised)](https://agent-tune.com/research/ai-disc-personalities#revisions)
 
 Evidence at a glance
 
@@ -40,13 +40,13 @@ is the most common top result (10 families) [Evidence ↓](https://agent-tune.co
 
 Dominance for Cohere Command, the highest (scale 4 to 20) Cohere Command answered the midpoint on every item, so 12.0 on every style is not a Dominance result. Highest otherwise: Claude Haiku at 10.1. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
-12 · 95% CI 12 to 12 · n = 30
+12.0 · 95% CI 12.0 to 12.0 · n = 30
 
 4.0
 
 Dominance for GPT Astra, the lowest Tied with 3 other families. [Evidence ↓](https://agent-tune.com/research/ai-disc-personalities#results)
 
-4 · 95% CI 4 to 4 · n = 50
+4.00 · 95% CI 4.00 to 4.00 · n = 50
 
 [Browse model profiles](https://agent-tune.com/models/)[Take the DISC test](https://agent-tune.com/tests/disc)[Download the data (CSV)](https://agent-tune.com/research/data/model-profiles/atlas-disc.csv)
 
