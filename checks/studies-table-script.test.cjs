@@ -45,17 +45,16 @@ function setup() {
   return { rows, heads, status, el, click: (i) => button(i).fn(), button, order: (col) => rows.map((r) => r.cells[col].getAttribute('data-sort') ?? r.cells[col].textContent) };
 }
 
-test('sorting the Headline column orders rows by its number and says so', () => {
+test('the Headline column has no sort button: its cells mix percents, points, scores and bits', () => {
   const s = setup();
-  s.click(3);
-  assert.equal(s.status.textContent, 'Sorted by headline number and 95% ci, ascending.');
-  const nums = s.order(3).map((v) => (v === '' || isNaN(+v) ? -Infinity : +v));
-  assert.deepEqual(nums, [...nums].sort((a, b) => a - b));
-  assert.ok(new Set(nums).size > 10, 'the headline column carries distinct numeric keys');
-  s.click(3);
-  const desc = s.order(3).map((v) => (v === '' || isNaN(+v) ? -Infinity : +v));
-  assert.deepEqual(desc, [...desc].sort((a, b) => b - a));
-  assert.equal(s.heads[3].getAttribute('aria-sort'), 'descending');
+  assert.ok(s.heads[3].hasAttribute('data-nosort'));
+  assert.equal(s.button(3), undefined, 'no button on Headline');
+  assert.equal(s.heads[3].getAttribute('aria-sort'), null);
+  assert.ok(s.rows.every((r) => r.cells[3].getAttribute('data-sort') === null), 'no headline cell carries a sort key');
+  // Run date sorts on the run's last day, which is what "newest run first" means.
+  s.click(6);
+  const ends = s.order(6);
+  assert.deepEqual(ends, [...ends].sort());
 });
 
 test('Question and Kind sort as text, Study sorts by name, and a column that cannot sort has no button', () => {

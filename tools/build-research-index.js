@@ -22,7 +22,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { roundHalfEven } = require('./evidence-render.js');
+const { roundHalfEven, fixedHalfEven, pctFixed, checkValue } = require('./evidence-render.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://agent-tune.com';
@@ -68,8 +68,8 @@ const FLAG_LABEL = {
   small_cells: 'Some cells under 20', not_preregistered: 'Exploratory, not preregistered', one_run: 'One run, not replicated', ceiling_effect: 'Most cells at 0% or 100%',
   self_report_instrument: 'Questionnaire answers, not behavior', legacy_instrument: 'Adapted or substituted items', mixed_sampling: 'Settings differ across models'
 };
-// "preregistered" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.
-const STATUS_LABEL = { exploratory: 'Exploratory', preregistered: 'Pre-specified (timestamped commit)', replication: 'Replication' };
+// "pre_specified" (politics only) means the plan was committed to the public repo before data collection, not filed with an independent registry.
+const STATUS_LABEL = { exploratory: 'Exploratory', pre_specified: 'Pre-specified (timestamped commit)', replication: 'Replication' };
 // Judge tier (judge.tier in the evidence outputs), the three tiers on /methods. judge.type stays as a secondary descriptor.
 const TIER_LABEL = { jury: 'Three-family jury', single_judge: 'One LLM judge, re-graded by a second jury', computed: 'Computed directly' };
 const TIER_ORDER = ['jury', 'single_judge', 'computed'];
@@ -100,7 +100,7 @@ const ATLAS_FILTER = {
 function formatPct(x) {
   const p = x * 100;
   const dec = (p > 0 && p < 10) || (p > 99 && p < 100) ? 1 : 0;
-  return `${roundHalfEven(p, dec).toFixed(dec)}%`;
+  return `${pctFixed(x, dec)}%`;
 }
 function formatHeadline(h) {
   if (!h) return null;
@@ -112,21 +112,22 @@ function formatHeadline(h) {
   let ciText = null;
   let sort = Number(h.value);
   if (h.metric === 'mean' && h.scale === 'percent') {
-    const p1 = (x) => `${roundHalfEven(Number(x) * 100, 1).toFixed(1)}%`;
+    const p1 = (x) => `${pctFixed(x, 1)}%`;
     value = p1(h.value);
     sort = Number(h.value) * 100;
     if (ci) ciText = `95% CI ${p1(ci[0])} to ${p1(ci[1])}`;
   } else if (h.metric === 'mean') {
     const dp = Math.abs(Number(h.value)) >= 10 ? 1 : 2;
-    const f = (x) => roundHalfEven(Number(x), dp).toFixed(dp);
+    const f = (x) => fixedHalfEven(x, dp);
     value = f(h.value);
     if (ci) ciText = `95% CI ${f(ci[0])} to ${f(ci[1])}`;
   } else if (h.metric === 'difference') {
     const sign = h.value > 0 ? '+' : '';
-    const pt = (x) => roundHalfEven(Number(x) * 100, 1).toFixed(1);
+    const pt = (x) => pctFixed(x, 1);
+    const sg = (x) => (Number(pt(x)) > 0 ? '+' : '') + pt(x);
     value = `${sign}${pt(h.value)} points`;
     sort = Number(h.value) * 100;
-    if (ci) ciText = `95% CI ${pt(ci[0])} to ${pt(ci[1])} points`;
+    if (ci) ciText = `95% CI ${sg(ci[0])} to ${sg(ci[1])} points`;
   } else {
     value = formatPct(h.value);
     sort = Number(h.value) * 100;
@@ -137,10 +138,20 @@ function formatHeadline(h) {
     : tooFew && h.metric === 'mean' ? `n = ${num(h.n)}` : null;
   const ciPart = tooFew ? 'interval not meaningful with fewer than 5 units' : (ciText || (ci ? null : '95% CI not recorded'));
   if (tooFew) ciText = null;
-  return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), ciText, sort: Number.isFinite(sort) ? sort : null };
+  const sj = h.second_jury ? { check_id: h.second_jury.check_id, same: h.second_jury.same_conclusion === true, text: checkValue({ scale: h.second_jury.scale, note: '', description: '' }, h.second_jury.jury) } : null;
+  return { id: h.id || null, label: h.label || '', value, detail: [kn, ciPart].filter(Boolean).join('; '), small: Boolean(h.small_n), nNote: h.n_note || null, secondJury: sj, ciText, sort: Number.isFinite(sort) ? sort : null };
 }
 
-function evidenceToRow(e) {
+// "7 of 9 checks hold" from the second-jury headline checks (an object merged in by the evidence build, or the path to the file).
+function rejudgeSummary(e, root) {
+  const rj = e && e.judge && e.judge.rejudge;
+  if (!rj) return null;
+  const data = typeof rj === 'object' ? rj : readJson(root, rj, null);
+  const hc = data && Array.isArray(data.headline_check) ? data.headline_check : [];
+  return hc.length ? { held: hc.filter((h) => h.same_conclusion === true).length, total: hc.length } : null;
+}
+
+function evidenceToRow(e, root = ROOT) {
   // Only the primary headline (research/evidence-primary.json, marked "primary": true in studies.json) stands for a study.
   const hl = (e.headlines || []).find((h) => h.primary) || (e.headline && e.headline.metric ? e.headline : null);
   const models = (e.models || []).map((m) => (typeof m === 'string' ? { id: m, label: m } : { id: m.id, label: m.label || m.id }));
@@ -157,6 +168,7 @@ function evidenceToRow(e) {
     modelCount: e.model_count != null ? e.model_count : models.length || null,
     judgeType,
     judgeTier: (e.judge && e.judge.tier) || null,
+    secondJury: rejudgeSummary(e, root),
     updated: e.updated || null,
     flags: Array.isArray(e.flags) ? e.flags : null,
     headline: hl ? formatHeadline(hl) : null,
@@ -167,6 +179,8 @@ function evidenceToRow(e) {
   };
 }
 
+// Newest run first means the run's last day: a study that ran Nov 25 to Dec 21 sits with the December work, not the November.
+const runEnd = (r) => (r.collected ? r.collected.end || r.collected.start : r.published) || '';
 const loaded = new Map();
 function loadStudies(root = ROOT) {
   if (loaded.has(root)) return loaded.get(root);
@@ -251,7 +265,7 @@ function loadStudies(root = ROOT) {
     // Layer evidence on top: the evidence file, then the compiled studies.json.
     const ev = readJson(root, `research/evidence/${sp.slug}.json`, null);
     let row = { ...fallback };
-    for (const layer of [ev && evidenceToRow(ev), sjBySlug.has(sp.slug) && evidenceToRow(sjBySlug.get(sp.slug))]) {
+    for (const layer of [ev && evidenceToRow(ev, root), sjBySlug.has(sp.slug) && evidenceToRow(sjBySlug.get(sp.slug), root)]) {
       if (!layer) continue;
       for (const [k, v] of Object.entries(layer)) {
         if (v != null && !(Array.isArray(v) && !v.length && k !== 'revisions')) row[k] = v;
@@ -262,7 +276,9 @@ function loadStudies(root = ROOT) {
     // The table and cards show the primary headline only; a study with none (null in evidence-primary.json) shows its verdict sentence.
     if (ev) {
       const pid = primaryMap[sp.slug];
-      const ph = pid && (ev.headlines || []).find((h) => h.id === pid);
+      // The built studies.json holds the headline at full precision (and its second-jury figure); the source file is the fallback.
+      const built = sjBySlug.get(sp.slug);
+      const ph = pid && ((built && (built.headlines || []).find((h) => h.id === pid)) || (ev.headlines || []).find((h) => h.id === pid));
       row.headline = ph ? formatHeadline(ph) : null;
     }
     if (!row.judgeTier) row.judgeTier = TIER_FROM_JUDGE[row.judgeType] || null;
@@ -273,7 +289,7 @@ function loadStudies(root = ROOT) {
       slug: sp.slug, route: sp.route, title: strip(cardTitle(sp)), h1: strip(sp.h1).replace(/\.$/, ''), description: strip(sp.description || ''),
       verdict: strip(sp.verdict || ''), published: sp.published, topics, atlas, meta: copy.meta || '', ...row, updated
     };
-  }).sort((a, b) => (b.collected ? b.collected.start : b.published).localeCompare(a.collected ? a.collected.start : a.published) || (b.n || 0) - (a.n || 0) || a.slug.localeCompare(b.slug));
+  }).sort((a, b) => runEnd(b).localeCompare(runEnd(a)) || (b.collected ? b.collected.start : b.published).localeCompare(a.collected ? a.collected.start : a.published) || (b.n || 0) - (a.n || 0) || a.slug.localeCompare(b.slug));
   loaded.set(root, rows);
   return rows;
 }
@@ -431,7 +447,7 @@ function studiesRow(r) {
   const kind = r.kind || 'experiment';
   const hl = r.headline;
   const hlCell = hl
-    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ' <span class="rx-exp">exploratory, n under 20</span>' : ''}`
+    ? `<strong class="rx-hl-val">${esc(hl.value)}</strong> <span class="rx-hl-label">${esc(hl.label)}</span> <span class="rx-hl-ci">(${esc(hl.detail)})</span>${hl.small ? ` <span class="rx-exp">exploratory, n under 20${hl.nNote ? `: ${esc(hl.nNote)}` : ''}</span>` : ''}${hl.secondJury ? `<span class="rx-hl-ci">Second jury: ${esc(hl.secondJury.text)}, ${hl.secondJury.same ? 'same conclusion' : 'different conclusion'}</span>` : ''}`
     : r.verdict ? `<span class="rx-verdict">${esc(r.verdict)}</span>` : missing();
   const nCell = r.n != null ? `${num(r.n)} ${r.unit ? esc(pluralUnit(r.unit, r.n)) : missing('unit not recorded')}` : missing();
   const modelsCell = r.modelCount
@@ -440,16 +456,24 @@ function studiesRow(r) {
       : `${r.modelCount} models`)
     : missing();
   const runCell = r.collected ? esc(fmtRange(r.collected)) : missing();
-  const judgeCell = r.judgeTier ? esc(TIER_LABEL[r.judgeTier] || r.judgeTier) : missing();
+  const judgeCell = r.judgeTier ? esc(TIER_LABEL[r.judgeTier] || r.judgeTier) + (r.secondJury ? `<span class="rx-hl-ci">Second jury: ${r.secondJury.held} of ${r.secondJury.total} checks hold</span>` : '') : missing();
   const statusCell = r.status ? esc(STATUS_LABEL[r.status] || r.status) : missing();
   const flagsCell = r.flags ? `<span title="${escAttr(r.flags.map((f) => FLAG_LABEL[f] || f).join('; ') || 'No flags')}">${r.flags.length}</span>` : missing();
   const data = r.dataFiles.length
     ? (() => {
-      // Two files with the same role get numbered labels, so every link on a row reads differently.
+      // Two files with the same role are told apart by what the file holds (Raw data (responses), Raw data (judgments)), else by number.
+      // Every link also names its study for a screen reader, so a list of links reads differently from row to row.
       const roleLabel = (d) => (d.role === 'raw' ? 'Raw data' : d.role === 'summary' ? 'Summary' : d.role === 'shared' ? 'Shared data' : d.role === 'rejudge' ? 'Second jury' : d.role === 'rejudge_labels' ? 'Second jury labels' : d.role === 'replication' ? 'Replication' : 'Data');
+      const holds = (d) => (/(responses|judgments|results|summary|instrument|models|numbers|labels|agreement|explorer|briefs)\.(?:json|csv)$/.exec(String(d.path)) || [])[1] || null;
       const shown = r.dataFiles.slice(0, 3), seen = {};
       const total = shown.reduce((m, d) => { const l = roleLabel(d); m[l] = (m[l] || 0) + 1; return m; }, {});
-      return shown.map((d) => { const l = roleLabel(d); seen[l] = (seen[l] || 0) + 1; return `<a href="/${escAttr(d.path)}">${esc(total[l] > 1 ? `${l} ${seen[l]}` : l)}</a>`; }).join('<br>');
+      const kinds = shown.reduce((m, d) => { const l = roleLabel(d), k = holds(d); (m[l] = m[l] || []).push(k); return m; }, {});
+      const distinct = (l) => kinds[l].every((k) => k) && new Set(kinds[l]).size === kinds[l].length;
+      return shown.map((d) => {
+        const l = roleLabel(d); seen[l] = (seen[l] || 0) + 1;
+        const text = total[l] > 1 ? (distinct(l) ? `${l} (${holds(d)})` : `${l} ${seen[l]}`) : l;
+        return `<a href="/${escAttr(d.path)}">${esc(text)}<span class="sr-only"> for ${esc(r.h1)}</span></a>`;
+      }).join('<br>');
     })()
       + (r.dataFiles.length > 3 ? `<br><a href="/research/${escAttr(r.slug)}#run-card">${r.dataFiles.length - 3} more files</a>` : '')
     : missing();
@@ -458,10 +482,10 @@ function studiesRow(r) {
 <th scope="row" data-sort="${escAttr(r.h1.toLowerCase())}"><a href="${r.route}">${esc(r.h1)}</a></th>
 <td data-sort="${escAttr((KIND_LABEL[kind] || kind).toLowerCase())}">${esc(KIND_LABEL[kind] || kind)}</td>
 <td>${esc(r.question || NOT_RECORDED)}</td>
-<td${hl && hl.sort != null ? ` data-sort="${roundHalfEven(hl.sort, 4)}"` : ''}>${hlCell}</td>
+<td>${hlCell}</td>
 <td data-sort="${r.n != null ? r.n : -1}">${nCell}</td>
 <td class="rx-lo" data-sort="${r.modelCount || 0}">${modelsCell}</td>
-<td data-sort="${r.collected ? r.collected.start : ''}">${runCell}</td>
+<td data-sort="${r.collected ? runEnd(r) : ''}">${runCell}</td>
 <td data-sort="${TIER_ORDER.indexOf(r.judgeTier)}">${judgeCell}</td>
 <td class="rx-lo" data-sort="${escAttr((STATUS_LABEL[r.status] || r.status || '').toLowerCase())}">${statusCell}</td>
 <td class="rx-lo" data-sort="${r.flags ? r.flags.length : -1}">${flagsCell}</td>
@@ -524,8 +548,8 @@ function buildStudiesPage(rows, root = ROOT) {
   const newest = rows.reduce((a, r) => (r.updated > a ? r.updated : a), '');
   const kindText = KIND_ORDER.filter((k) => byKind(k)).map((k) => `${byKind(k)} ${KIND_PLURAL[k]}`).join(', ');
   const select = (id, label, opts) => `<div><label for="${id}">${label}</label><select id="${id}"><option value="">All</option>${opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></div>`;
-  // [heading, extra attributes]: Data holds links only, so it has no sort button; the lo columns are hidden on phones.
-  const heads = [['Study', ''], ['Kind', ''], ['Question', ''], ['Headline number and 95% CI', ''], ['n and unit', ''], ['Models', ' class="rx-lo"'], ['Run date', ''], ['Judge', ''], ['Status', ' class="rx-lo"'], ['Flags', ' class="rx-lo"'], ['Data', ' class="rx-lo" data-nosort="1"']];
+  // [heading, extra attributes]: Data holds links only and Headline mixes percents, points, scores and bits, so neither has a sort button; the lo columns are hidden on phones.
+  const heads = [['Study', ''], ['Kind', ''], ['Question', ''], ['Headline number and 95% CI', ' data-nosort="1"'], ['n and unit', ''], ['Models', ' class="rx-lo"'], ['Run date', ''], ['Judge', ''], ['Status', ' class="rx-lo"'], ['Flags', ' class="rx-lo"'], ['Data', ' class="rx-lo" data-nosort="1"']];
   const body = `
       <section class="rx-intro guide-prose" aria-labelledby="what-counts">
         <h2 id="what-counts">What counts as a study here</h2>
@@ -615,10 +639,13 @@ function loadChangelog(root = ROOT, rows = loadStudies(root)) {
   }
   const byslug = new Map(rows.map((r) => [r.slug, r]));
   for (const r of rows) {
-    // The spec description is today's wording and may describe later events (a second jury, a replication). Use the version 1.0
-    // summary when the evidence file keeps one; otherwise say plainly that the text is the current summary.
+    // The spec description is today's wording and may describe later events (a second jury, a replication, a correction). The
+    // "Published" row must say what was published on that date, so it carries the version 1.0 summary when the evidence file
+    // keeps one. A study that has been revised since and kept no version 1.0 summary says only that it was published; the
+    // current summary belongs to its revision rows.
     const v10 = (r.revisions || []).find((rev) => String(rev.version) === '1.0' && rev.summary);
-    const detail = v10 ? v10.summary : r.version ? `Summary as of version ${r.version}: ${r.description}` : r.description;
+    const revisedSince = r.version && String(r.version) !== '1.0';
+    const detail = v10 ? v10.summary : revisedSince ? 'Published (version 1.0). The summary as first published was not stored. Later changes to this study are listed in its own revision entries.' : r.description;
     entries.push({ date: r.published, type: 'new_study', studies: [r.slug], title: `Published: ${r.h1}`, detail, before: null, after: null, origin: 'spec', id: anchor(r.published, 'new_study', r.slug) });
     for (const rev of r.revisions || []) {
       if (!rev.date || (String(rev.version) === '1.0' && /first published/i.test(rev.change || ''))) continue;

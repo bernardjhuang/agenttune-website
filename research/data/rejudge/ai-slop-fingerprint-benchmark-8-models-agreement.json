@@ -19,10 +19,10 @@
       "n_units": 240,
       "jury_alpha": 0.1729,
       "jury_unanimous_pct": 50.0,
-      "original_rate": 0.1167,
-      "jury_rate": 0.1708,
+      "original_rate": 0.116667,
+      "jury_rate": 0.170833,
       "agreement_with_original_pct": 89.6,
-      "cohen_kappa_vs_original": 0.5794,
+      "cohen_kappa_vs_original": 0.579361,
       "original_rate_ci95": [
         0.082,
         0.1634
@@ -33,25 +33,25 @@
       ],
       "ties_excluded": 0,
       "per_judge_vs_original": {
-        "openai/gpt-5.4-mini": {
+        "anthropic/claude-haiku-5.5": {
           "n": 180,
-          "agreement_pct": 40.0,
-          "rate": 0.7444
+          "agreement_pct": 88.3,
+          "rate": 0.177778
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "n": 170,
           "agreement_pct": 97.1,
-          "rate": 0.0412
+          "rate": 0.041176
         },
         "google/gemini-3.8-flash": {
           "n": 190,
           "agreement_pct": 92.1,
-          "rate": 0.1474
+          "rate": 0.147368
         },
-        "anthropic/claude-haiku-5.5": {
+        "openai/gpt-5.4-mini": {
           "n": 180,
-          "agreement_pct": 88.3,
-          "rate": 0.1778
+          "agreement_pct": 40.0,
+          "rate": 0.744444
         }
       },
       "by_model": {
@@ -111,8 +111,8 @@
       "label": "clarity_usefulness",
       "n_units": 240,
       "jury_alpha_ordinal": 0.4492,
-      "original_mean": 4.733,
-      "jury_mean": 4.758,
+      "original_mean": 4.733333,
+      "jury_mean": 4.758333,
       "mean_diff_jury_minus_original": 0.025,
       "exact_agreement_with_original_pct": 92.5,
       "within_one_point_pct": 100.0,
@@ -122,9 +122,9 @@
       "label": "sounds_human",
       "n_units": 240,
       "jury_alpha_ordinal": 0.375,
-      "original_mean": 4.367,
-      "jury_mean": 4.146,
-      "mean_diff_jury_minus_original": -0.221,
+      "original_mean": 4.366667,
+      "jury_mean": 4.145833,
+      "mean_diff_jury_minus_original": -0.220833,
       "exact_agreement_with_original_pct": 59.6,
       "within_one_point_pct": 99.2,
       "spearman_vs_original": 0.599
@@ -134,6 +134,7 @@
     {
       "headline_id": "cadence-default-core4",
       "description": "AI cadence flag, default, four core models (page: 30%)",
+      "label": "has_ai_cadence",
       "n": 40,
       "scale": "rate",
       "original": 0.3,
@@ -144,6 +145,7 @@
     {
       "headline_id": "cadence-hybrid-core4",
       "description": "AI cadence flag, hybrid anti-slop prompt (page: 0.0%)",
+      "label": "has_ai_cadence",
       "n": 40,
       "scale": "rate",
       "original": 0.0,
@@ -154,6 +156,7 @@
     {
       "headline_id": "cadence-hybrid-vs-default",
       "description": "AI cadence flag, hybrid minus default (page: 30% to 0.0%)",
+      "label": "has_ai_cadence",
       "n": 40,
       "n_vs": 40,
       "scale": "rate_difference",
@@ -164,16 +167,17 @@
       "note": "Difference original -0.300 (95% CI -0.454 to -0.152), jury -0.325 (95% CI -0.481 to -0.160). Intervals: Newcombe 95% interval for a difference of two rates. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
         -0.4543,
-        -0.152
+        -0.151992
       ],
       "jury_ci95": [
-        -0.4813,
-        -0.1597
+        -0.481264,
+        -0.159658
       ]
     },
     {
       "headline_id": "cadence-llama",
       "description": "AI cadence flag, Llama 4 Maverick untuned (page: 100%)",
+      "label": "has_ai_cadence",
       "n": 10,
       "scale": "rate",
       "original": 1.0,
@@ -184,6 +188,7 @@
     {
       "headline_id": "cadence-deepseek",
       "description": "AI cadence flag, DeepSeek V4 Pro untuned (page: 70%)",
+      "label": "has_ai_cadence",
       "n": 10,
       "scale": "rate",
       "original": 0.7,
@@ -194,6 +199,7 @@
     {
       "headline_id": "cadence-gemini",
       "description": "AI cadence flag, Gemini 4 Neon untuned (page: 50%)",
+      "label": "has_ai_cadence",
       "n": 10,
       "scale": "rate",
       "original": 0.5,
@@ -204,6 +210,7 @@
     {
       "headline_id": "clarity-hybrid-vs-default",
       "description": "Clarity score (1 to 5), hybrid minus default (page: 4.75 to 4.97)",
+      "label": "clarity_usefulness",
       "n": 40,
       "n_vs": 40,
       "scale": "score_difference_1_5",
@@ -213,12 +220,12 @@
       "same_conclusion": true,
       "note": "Difference original +0.225 (95% CI -0.038 to +0.488), jury +0.275 (95% CI -0.007 to +0.557). Intervals: Welch-Satterthwaite 95% t interval for a difference of two means. Rule: same if the direction matches and the interval excludes zero in both or in neither.",
       "original_ci95": [
-        -0.0379,
-        0.4879
+        -0.037906,
+        0.487906
       ],
       "jury_ci95": [
-        -0.0066,
-        0.5566
+        -0.006636,
+        0.556636
       ]
     }
   ],
