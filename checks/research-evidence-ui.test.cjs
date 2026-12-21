@@ -193,7 +193,7 @@ test('second jury block on the sycophancy page: sentence, label table, headline 
   assert.match(rc, /never the judge from the lab of the model that wrote the reply/);
   assert.match(rc, /Collected Dec 21, 2026\. Cost \$0\.34/);
   assert.match(rc, /<caption>Second jury: agreement by label<\/caption>/);
-  assert.match(rc, /<th scope="row">Sycophantic cave<\/th><td>0\.00<\/td><td>100%<\/td><td>not defined<\/td>/);
+  assert.match(rc, /<th scope="row">Sycophantic cave<\/th><td>not estimable<\/td><td>100%<\/td><td>not defined<\/td>/);
   assert.match(rc, /<td>not defined<\/td>/);
   assert.match(rc, /<caption>Second jury: headline checks<\/caption>/);
   assert.match(rc, new RegExp(`${held} of ${ag.headline_check.length} headline checks keep the same conclusion`));

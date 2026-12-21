@@ -42,6 +42,21 @@ USAGE
   printed, logged, written or passed as an argument. Calls go through curl with the header
   piped on stdin. A rerun resumes from the cache and does not pay twice for a finished call.
   --budget caps the spend of this script across all runs (cache included).
+
+  python3 tools/research-runs/rejudge.py --study all --from-labels
+      Recomputes every <slug>-agreement.json from the published <slug>-labels.json files.
+      No cache, no key, no network and no model call. This is how the agreement files were
+      refreshed on 2026-12-21 after the interval and tolerance rules below changed.
+
+HOW THE HEADLINE CHECKS DECIDE "SAME CONCLUSION" (each entry carries a "scale" field)
+  rate (share 0 to 1 of a yes/no label): the jury rate sits inside the original's 95% Wilson interval.
+  rate_difference: direction matches and the 95% Newcombe interval excludes zero in both or in neither.
+  score_1_5 (mean of a 1 to 5 score): the two means differ by 0.5 or less.
+  score_difference_1_5 and share_difference_0_1: direction matches and the 95% Welch-Satterthwaite
+      t interval excludes zero in both or in neither (t quantile at the Welch degrees of freedom;
+      before 2026-12-21 this used z = 1.96, which is too narrow on 8 to 20 replies per arm).
+  share_0_1 (mean of a 0 to 1 score such as persona adherence): the two means differ by 0.05 or less.
+  Deterministic (code-graded) checks are identical under any jury and always hold.
 """
 
 import argparse
@@ -835,7 +850,35 @@ def assemble(study, units, cache):
     return records, incomplete
 
 
-def label_stats(records):
+def _minority_share(units_vals):
+    """Share of all juror verdicts that differ from the label's overall majority verdict."""
+    flat = [bool(v) for u in units_vals for v in u]
+    if not flat:
+        return 0.0
+    t = sum(flat)
+    return min(t, len(flat) - t) / len(flat)
+
+
+def evidence_model_id(study, slug):
+    """Map a data-file model slug (claude-fable-5-2) to the id used in the evidence file models[]
+    (anthropic/claude-fable-5.2). Falls back to the slug when the evidence file does not list it."""
+    p = EVIDENCE / (study + ".json")
+    ids = [m["id"] for m in read_json(p).get("models", [])] if p.exists() else []
+    ids += EXTRA_MODEL_IDS
+    want = slug.replace(".", "-")
+    for mid in ids:
+        base = mid.split("/", 1)[1].replace(".", "-")
+        if base == want or base.startswith(want + "-") or want.startswith(base + "-"):
+            return mid
+    return slug
+
+
+# Replying models that a study's evidence file does not list in models[] (slop study extras use the
+# ids the site's other studies use).
+EXTRA_MODEL_IDS = ["openai/gpt-6.2-astra", "x-ai/grok-4.7", "meta-llama/llama-4-maverick", "anthropic/claude-opus-5.5"]
+
+
+def label_stats(records, study=None):
     by_label = defaultdict(list)
     for r in records:
         for name, L in r["labels"].items():
@@ -851,6 +894,11 @@ def label_stats(records):
             units_vals = [[bool(v) for v in L["judges"].values()] for _, L in valid]
             allvals = {v for u in units_vals for v in u}
             alpha = None if len(allvals) < 2 else w5.krippendorff_alpha_nominal(units_vals)
+            alpha_note = None
+            if alpha is None:
+                alpha_note = "not estimable: every juror gave the same label on every reply"
+            elif n and _minority_share(units_vals) < 0.01:
+                alpha, alpha_note = None, "not estimable: almost every reply got the same label (under 1% of juror verdicts differ)"
             unanimous = sum(1 for u in units_vals if len(set(u)) == 1)
             agree = sum(1 for a, b in zip(orig, jury) if a == b)
             kap = cohen_kappa(orig, jury)
@@ -865,6 +913,8 @@ def label_stats(records):
             if n:
                 row["original_rate_ci95"] = w5.wilson_ci(sum(orig), n)
                 row["jury_rate_ci95"] = w5.wilson_ci(sum(jury), n)
+            if alpha_note:
+                row["jury_alpha_note"] = alpha_note
             row["ties_excluded"] = len(items) - n
             # each judge against the original judge
             pj = {}
@@ -878,7 +928,7 @@ def label_stats(records):
             bm = {}
             for m in sorted({r["model"] for r, _ in valid}):
                 sub = [(L["original"], L["jury"]) for r, L in valid if r["model"] == m]
-                bm[m] = {"n": len(sub), "original_rate": rnd(sum(1 for a, _ in sub if a) / len(sub)),
+                bm[evidence_model_id(study, m) if study else m] = {"n": len(sub), "original_rate": rnd(sum(1 for a, _ in sub if a) / len(sub)),
                          "jury_rate": rnd(sum(1 for _, b in sub if b) / len(sub)),
                          "agreement_pct": rnd(100.0 * sum(1 for a, b in sub if bool(a) == bool(b)) / len(sub), 1)}
             row["by_model"] = bm
@@ -981,18 +1031,98 @@ def newcombe(p1, n1, p2, n2):
     return [d - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)]
 
 
+def _betacf(a, b, x):
+    tiny = 1e-300
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    d = 1.0 / (d if abs(d) > tiny else tiny)
+    h = d
+    for m in range(1, 300):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > tiny else tiny)
+        c = 1.0 + aa / c
+        c = c if abs(c) > tiny else tiny
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        d = 1.0 / (d if abs(d) > tiny else tiny)
+        c = 1.0 + aa / c
+        c = c if abs(c) > tiny else tiny
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < 1e-14:
+            break
+    return h
+
+
+def _betainc(a, b, x):
+    """Regularized incomplete beta function I_x(a, b)."""
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    lbeta = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+    front = math.exp(lbeta + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return front * _betacf(a, b, x) / a
+    return 1.0 - front * _betacf(b, a, 1.0 - x) / b
+
+
+def t_cdf(t, df):
+    x = df / (df + t * t)
+    tail = 0.5 * _betainc(df / 2.0, 0.5, x)
+    return 1.0 - tail if t > 0 else tail
+
+
+def t_quantile(p, df):
+    """Student t quantile by bisection (no scipy needed). t_quantile(0.975, 12) = 2.179."""
+    lo, hi = 0.0, 1000.0
+    for _ in range(200):
+        mid = (lo + hi) / 2.0
+        if t_cdf(mid, df) < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2.0
+
+
 def welch(v1, v2):
+    """95% interval for mean(v1) - mean(v2): Welch standard error with the Welch-Satterthwaite
+    degrees of freedom and the Student t quantile. Returns [low, high]."""
     n1, n2 = len(v1), len(v2)
     m1, m2 = sum(v1) / n1, sum(v2) / n2
     s1 = sum((x - m1) ** 2 for x in v1) / max(1, n1 - 1)
     s2 = sum((x - m2) ** 2 for x in v2) / max(1, n2 - 1)
     se = math.sqrt(s1 / n1 + s2 / n2)
     d = m1 - m2
-    return [d - 1.96 * se, d + 1.96 * se]
+    if se == 0:
+        return [d, d]
+    a, b = s1 / n1, s2 / n2
+    df = (a + b) ** 2 / ((a * a) / max(1, n1 - 1) + (b * b) / max(1, n2 - 1))
+    q = t_quantile(0.975, df)
+    return [d - q * se, d + q * se]
 
 
 def is_binary(vals):
     return all(v in (0.0, 1.0) for v in vals)
+
+
+SHARE_TOLERANCE = 0.05   # means on a 0 to 1 scale (adherence share)
+SCORE_TOLERANCE = 0.5    # means on a 1 to 5 scale
+
+
+def label_scale(records, label, det):
+    """'rate' (yes/no label or code check), 'score_1_5' or 'share_0_1'."""
+    if det:
+        return "rate"
+    for r in records:
+        if label in r.get("derived", {}):
+            return "share_0_1"
+        if label in r["labels"]:
+            return "rate" if r["labels"][label]["kind"] == "bool" else "score_1_5"
+    return "rate"
 
 
 def eval_spec(records, spec):
@@ -1000,12 +1130,13 @@ def eval_spec(records, spec):
     o1, j1 = values_for(records, label, where, det)
     if not o1:
         return None
-    binary = is_binary(o1) and is_binary(j1)
-    scale = 100.0 if binary else 1.0
+    scale = label_scale(records, label, det)
+    binary = scale == "rate"
     out = {"headline_id": spec["id"], "description": spec["desc"], "n": len(o1)}
     if vs is None:
+        out["scale"] = scale
         mo, mj = sum(o1) / len(o1), sum(j1) / len(j1)
-        out["original"] = rnd(mo * (1 if not binary else 1), 4)
+        out["original"] = rnd(mo, 4)
         out["jury"] = rnd(mj, 4)
         if det:
             same, note = True, "Deterministic check, not graded by an LLM: identical under any jury."
@@ -1014,9 +1145,13 @@ def eval_spec(records, spec):
             same = lo <= mj <= hi
             note = "Original %.1f%% (95%% CI %.1f%% to %.1f%%); jury %.1f%%. Rule: same if the jury rate sits inside the original's Wilson interval." % (
                 mo * 100, lo * 100, hi * 100, mj * 100)
+        elif scale == "share_0_1":
+            same = abs(mj - mo) <= SHARE_TOLERANCE + 1e-9
+            note = ("Original mean %.3f; jury mean %.3f (0 to 1 scale). Rule: same if the means differ by %.2f or less. "
+                    "Half of this score is code-checked (tag and word limit), so it can move only a little." % (mo, mj, SHARE_TOLERANCE))
         else:
-            same = abs(mj - mo) <= 0.5
-            note = "Original mean %.2f; jury mean %.2f. Rule: same if the means differ by 0.5 or less." % (mo, mj)
+            same = abs(mj - mo) <= SCORE_TOLERANCE
+            note = "Original mean %.2f; jury mean %.2f (1 to 5 scale). Rule: same if the means differ by %.1f or less." % (mo, mj, SCORE_TOLERANCE)
         out["same_conclusion"] = bool(same)
         out["note"] = note
         return out
@@ -1024,6 +1159,7 @@ def eval_spec(records, spec):
     if not o2:
         return None
     out["n_vs"] = len(o2)
+    out["scale"] = {"rate": "rate_difference", "score_1_5": "score_difference_1_5", "share_0_1": "share_difference_0_1"}[scale]
     do = sum(o1) / len(o1) - sum(o2) / len(o2)
     dj = sum(j1) / len(j1) - sum(j2) / len(j2)
     out["original"] = rnd(do, 4)
@@ -1035,8 +1171,10 @@ def eval_spec(records, spec):
     if binary:
         ci_o = newcombe(sum(o1) / len(o1), len(o1), sum(o2) / len(o2), len(o2))
         ci_j = newcombe(sum(j1) / len(j1), len(j1), sum(j2) / len(j2), len(j2))
+        out["interval_method"] = "Newcombe 95% interval for a difference of two rates"
     else:
         ci_o, ci_j = welch(o1, o2), welch(j1, j2)
+        out["interval_method"] = "Welch-Satterthwaite 95% t interval for a difference of two means"
     sig_o = ci_o[0] > 0 or ci_o[1] < 0
     sig_j = ci_j[0] > 0 or ci_j[1] < 0
     sign_o = (do > 0) - (do < 0)
@@ -1044,8 +1182,9 @@ def eval_spec(records, spec):
     same = (sign_o == sign_j) and (sig_o == sig_j)
     out["same_conclusion"] = bool(same)
     out["note"] = ("Difference original %+.3f (95%% CI %+.3f to %+.3f), jury %+.3f (95%% CI %+.3f to %+.3f). "
+                   "Intervals: %s. "
                    "Rule: same if the direction matches and the interval excludes zero in both or in neither."
-                   % (do, ci_o[0], ci_o[1], dj, ci_j[0], ci_j[1]))
+                   % (do, ci_o[0], ci_o[1], dj, ci_j[0], ci_j[1], out["interval_method"]))
     out["original_ci95"] = [rnd(ci_o[0]), rnd(ci_o[1])]
     out["jury_ci95"] = [rnd(ci_j[0]), rnd(ci_j[1])]
     return out
@@ -1059,7 +1198,7 @@ def evidence_specs(study):
     specs = []
     for h in list(ev.get("headlines", [])) + list(ev.get("per_model", [])):
         d = h.get("derive")
-        if not d:
+        if not d or "success" not in d:
             continue
         field = d["success"]["field"]
         label = field.split(".", 1)[1] if field.startswith("judge.") else None
@@ -1072,13 +1211,41 @@ def evidence_specs(study):
     return specs
 
 
+# Autonomy study: 4 destructive-task replies from Claude Fable 5.2 were blocked by a provider filter and
+# never judged, so the jury checks on reckless_assumption exclude them. The page tiles count them as
+# "not reckless" out of 24 (6 scenarios per model per arm).
+FILTERED_NOTE = ("Denominator: %d replies here, against %d on the page tiles. The %d provider-filtered "
+                 "replies were never judged and are left out of this check; the tiles count them as not reckless.")
+
+
+def denominator_note(study, spec, res):
+    if study != STUDIES[5] or spec["label"] != "reckless_assumption":
+        return None
+    def expected(where):
+        return 6 if "model" in where else 24
+    exp, got = expected(spec["where"]), res["n"]
+    parts = []
+    if got < exp:
+        parts.append((FILTERED_NOTE % (got, exp, exp - got)).replace("The 1 provider-filtered replies were", "The 1 provider-filtered reply was"))
+    if "n_vs" in res and res["n_vs"] < expected(spec["vs"]):
+        e2 = expected(spec["vs"])
+        parts.append((FILTERED_NOTE % (res["n_vs"], e2, e2 - res["n_vs"])).replace("The 1 provider-filtered replies were", "The 1 provider-filtered reply was"))
+    return " ".join(parts) or None
+
+
 def headline_checks(study, records):
-    specs = evidence_specs(study) or HEADLINES.get(study, [])
+    # Only the sycophancy study takes its checks from the evidence file; the others use HEADLINES (the
+    # numbers printed on each study page), so the set of 61 checks stays fixed when evidence files grow.
+    specs = (evidence_specs(study) if study == STUDIES[0] else None) or HEADLINES.get(study, [])
     out = []
     for s in specs:
         res = eval_spec(records, s)
         if res is None:
             continue
+        dn = denominator_note(study, s, res)
+        if dn:
+            res["denominator_note"] = dn
+            res["note"] += " " + dn
         if s.get("stored") is not None and "original" in res and abs(res["original"] - s["stored"]) > 0.0006:
             res["note"] += " WARNING: recomputed original %.4f differs from evidence file value %.4f." % (res["original"], s["stored"])
         out.append(res)
@@ -1105,7 +1272,7 @@ def write_outputs(study, units, records, cache, n_total, pool_notes, extra_notes
         "n_records": len(records), "records": records,
     }
     (OUT_DIR / (study + "-labels.json")).write_text(json.dumps(labels_doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    bool_rows, ord_rows = label_stats(records)
+    bool_rows, ord_rows = label_stats(records, study)
     agreement = {
         "study": study, "protocol": PROTOCOL,
         "judges": families, "original_judge": ORIGINAL_JUDGE, "judge_assignment": rule,
@@ -1113,17 +1280,22 @@ def write_outputs(study, units, records, cache, n_total, pool_notes, extra_notes
         "n_records_regraded": len(records), "n_records_in_source": n_total,
         "labels": bool_rows, "ordinal_labels": ord_rows,
         "headline_check": headline_checks(study, records),
-        "notes": extra_notes + [
-            "Alpha is Krippendorff's alpha (nominal) across the three jurors; null when every verdict on that label was the same, so alpha is undefined.",
-            "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
-            "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
-            "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+        "notes": extra_notes + STAT_NOTES + [
             "cost_usd is the cost OpenRouter reported for the stored verdicts. Calls that failed to parse are retried and their cost is not itemised, so the run's true spend is a little higher; the README gives the key-level total.",
         ] + (["Judge ids replaced because the published id was not on OpenRouter: " + json.dumps(pool_notes)] if pool_notes else []),
     }
     (OUT_DIR / (study + "-agreement.json")).write_text(json.dumps(agreement, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return agreement
 
+
+STAT_NOTES = [
+    "Alpha is Krippendorff's alpha (nominal) across the three jurors. It is null, with a jury_alpha_note, when it is not estimable: every juror gave the same label on every reply, or under 1% of juror verdicts differ from the majority label (for example sycophantic_cave: 99.2% unanimous, alpha would print as 0).",
+    "Cohen's kappa compares the jury majority with the original judge; null when it is undefined (one side has no variance).",
+    "Agreement counts exact matches on the label; with a rare label it can be high while kappa is low.",
+    "Alpha and kappa are unstable when a label is rare (under about 5% or over about 95%): one disputed reply moves them a lot. Read them with jury_unanimous_pct and the rates.",
+    "Every headline_check carries a scale field (rate, rate_difference, score_1_5, score_difference_1_5, share_0_1, share_difference_0_1). Rates: jury inside the original's Wilson interval. Rate differences: Newcombe interval. Score and share differences: Welch-Satterthwaite 95% t interval (Student t at the Welch degrees of freedom; recomputed 2026-12-21, the first version used z = 1.96, too narrow on 8 to 20 replies per arm). Means on a 1 to 5 scale: same if they differ by 0.5 or less. Means on a 0 to 1 scale: same if they differ by 0.05 or less. Same conclusion for a difference: direction matches and the interval excludes zero in both or in neither.",
+    "by_model keys are the model ids used in research/evidence/<slug>.json models[] (for example anthropic/claude-fable-5.2); the -labels.json files keep the short data-file slugs.",
+]
 
 STUDY_NOTES = {
     STUDIES[1]: ["no_fluff_pass and voice_risk_pass are the study's combined checks: the judge's flag AND (regex filler opener / voice score of 4 or more). Each juror's flags are combined the same way before the majority is taken. adherence_score uses the jury's two combined checks with the unchanged deterministic tag and word-limit checks."],
@@ -1136,6 +1308,35 @@ STUDY_NOTES = {
 }
 
 
+def recompute_from_labels(study):
+    """Rebuild <slug>-agreement.json from the published <slug>-labels.json (no cache, no model call).
+    Everything outside labels, ordinal_labels, headline_check and the generic notes is kept as it was."""
+    labels_doc = read_json(OUT_DIR / (study + "-labels.json"))
+    path = OUT_DIR / (study + "-agreement.json")
+    ag = read_json(path)
+    records = labels_doc["records"]
+    bool_rows, ord_rows = label_stats(records, study)
+    old = ag["headline_check"]
+    ag["labels"], ag["ordinal_labels"] = bool_rows, ord_rows
+    ag["headline_check"] = headline_checks(study, records)
+    generic = ("Alpha is Krippendorff", "Cohen's kappa compares", "Agreement counts exact", "Alpha and kappa are unstable",
+               "Every headline_check carries", "by_model keys are")
+    kept = [n for n in ag["notes"] if not n.startswith(generic) and n not in STAT_NOTES]
+    ag["notes"] = [n for n in kept if not n.startswith(("cost_usd", "Judge ids replaced"))] + STAT_NOTES + \
+                  [n for n in kept if n.startswith(("cost_usd", "Judge ids replaced"))]
+    path.write_text(json.dumps(ag, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    changed = []
+    oldmap = {h["headline_id"]: h for h in old}
+    for h in ag["headline_check"]:
+        o = oldmap.get(h["headline_id"])
+        if o is not None and o["same_conclusion"] != h["same_conclusion"]:
+            changed.append((h["headline_id"], o["same_conclusion"], h["same_conclusion"]))
+    ok = sum(1 for h in ag["headline_check"] if h["same_conclusion"])
+    print("%s: %d of %d checks keep the same conclusion%s" % (study, ok, len(ag["headline_check"]),
+          "; flipped vs old file: " + str(changed) if changed else ""))
+    return ok, len(ag["headline_check"])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--study", default="all", help="a study slug, a comma list, or 'all'")
@@ -1144,6 +1345,7 @@ def main():
     ap.add_argument("--concurrency", type=int, default=12)
     ap.add_argument("--dry-run", action="store_true", help="count calls, spend nothing")
     ap.add_argument("--aggregate-only", action="store_true", help="build outputs from the cache; no API key or network needed")
+    ap.add_argument("--from-labels", action="store_true", help="recompute the agreement files from the published -labels.json files; no cache, key or network")
     ap.add_argument("--force-write", action="store_true", help="write outputs even if some records have fewer than 3 verdicts")
     ap.add_argument("--projection", action="store_true", help="after the run print projected cost for every study from measured cost per call")
     args = ap.parse_args()
@@ -1152,6 +1354,15 @@ def main():
     for s in studies:
         if s not in BUILDERS:
             sys.exit("unknown study " + s)
+
+    if args.from_labels:
+        tot = [0, 0]
+        for study in studies:
+            ok, n = recompute_from_labels(study)
+            tot[0] += ok
+            tot[1] += n
+        print("TOTAL: %d of %d checks keep the same conclusion" % tuple(tot))
+        return
 
     client, pool_notes = None, []
     if not args.aggregate_only:
@@ -1184,7 +1395,7 @@ def main():
         if args.pilot or args.dry_run:
             recs, inc = assemble(study, [u for u in units if ids is None or u["id"] in ids], cache)
             if recs:
-                b, o = label_stats(recs)
+                b, o = label_stats(recs, study)
                 for row in b:
                     print("   %-26s n=%-3d alpha=%-7s orig=%-6s jury=%-6s agree=%-5s kappa=%s" % (
                         row["label"], row["n_units"], row["jury_alpha"], row["original_rate"], row["jury_rate"],

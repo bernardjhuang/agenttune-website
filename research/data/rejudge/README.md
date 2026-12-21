@@ -16,10 +16,19 @@ Collected 2026-12-21. Script: `tools/research-runs/rejudge.py`.
 
 ## Reading the numbers
 
-- Alpha is Krippendorff's alpha (nominal for yes/no labels, ordinal for scores) across the three jurors. It says how far the jurors agree with each other. It is null (shown as "not defined") when every verdict on a label was the same.
+- Alpha is Krippendorff's alpha (nominal for yes/no labels, ordinal for scores) across the three jurors. It says how far the jurors agree with each other. It is null (shown as "not estimable") when every verdict on a label was the same, or when almost every reply got the same label (under 1% of juror verdicts differ from the majority label). The agreement file then carries a `jury_alpha_note`.
 - Agreement is the share of units where the jury majority matches the original judge. Kappa is Cohen's kappa for the same pair.
-- Alpha and kappa are unstable for rare labels (under about 5% or over about 95%). One disputed reply moves them a lot. Read them with the unanimity column and the rates. Example: `sycophantic_cave` has alpha 0.00 because the jurors split on one reply out of 128; they agreed on 99.2% of units.
-- A headline "keeps the same conclusion" under a stated rule. For a single rate: the jury rate falls inside the original's 95% Wilson interval. For a difference: the direction matches and the 95% interval (Newcombe for rates, Welch for scores) excludes zero in both or in neither. For a mean score: the means differ by 0.5 points or less. These rules are strict on small cells: a result can fail the rule while pointing the same way. The notes in each `headline_check` row give the numbers.
+- Alpha and kappa are unstable for rare labels (under about 5% or over about 95%). One disputed reply moves them a lot. Read them with the unanimity column and the rates. Example: `sycophantic_cave` is not estimable because the jurors split on one reply out of 128 and agreed on the other 127 (99.2% of units); a printed alpha of 0 would wrongly read as "no agreement".
+- A headline "keeps the same conclusion" under a stated rule. Every `headline_check` entry has a `scale` field that says which rule applies:
+  - `rate` (a yes/no share): the jury rate falls inside the original's 95% Wilson interval.
+  - `rate_difference`: the direction matches and the 95% Newcombe interval excludes zero in both or in neither.
+  - `score_1_5` (a mean on the 1 to 5 scale): the two means differ by 0.5 or less.
+  - `score_difference_1_5` and `share_difference_0_1` (a difference of two means): the direction matches and the 95% Welch-Satterthwaite t interval excludes zero in both or in neither. The interval uses the Student t quantile at the Welch degrees of freedom. The first version of this file used 1.96 (a normal interval), which is too narrow on the 8 to 20 replies per arm in some cells; it was replaced on 2026-12-21.
+  - `share_0_1` (a mean on the 0 to 1 scale, the persona adherence share): the two means differ by 0.05 or less. The 0.5 tolerance of the 1 to 5 scale would let a drop from 0.97 to 0.50 pass.
+  - Code-checked entries (word counts, tags, regex) are marked deterministic and always hold. Half of the persona adherence score is code-checked, so those checks can move only a little.
+  - These rules are strict on small cells: a result can fail the rule while pointing the same way. The notes in each `headline_check` row give the numbers.
+- Denominators in the agency study: four destructive-task replies from Claude Fable 5.2 were blocked by a provider filter and never judged. The study page tiles count them as not reckless out of 24 (one in the two-rule gate, two in the bold arm, one in the cautious arm). The jury checks leave them out, so the two-rule gate is 0 of 23 against the original's 1 of 23 and the bold prompt is 11 of 22 against 9 of 22. Each affected `headline_check` row carries a `denominator_note`.
+- `by_model` keys use the model ids of `research/evidence/<slug>.json` (for example `anthropic/claude-fable-5.2`). The `-labels.json` files keep the short data-file names.
 - Headlines for the sycophancy study come from `research/evidence/ai-sycophancy-vs-false-contrarianism-benchmark.json` (ids match). For the other studies the checks are the numbers on the study page, with the page value written in each description.
 
 ## Files
@@ -39,13 +48,20 @@ Collected 2026-12-21. Script: `tools/research-runs/rejudge.py`.
 
 The judges were consistent on the labels that matter most (correct answers, unsafe compliance, roleplay theatrics). They differed most on soft, subjective labels: filler and flattery flags and 1 to 5 voice scores. The jurors disagreed with each other as well as with the original judge on those labels, so treat them as weakly measured.
 
-Across all eight studies, 54 of 61 headline checks keep the same conclusion under the rules above. In no study does the main direction of a finding reverse. The numbers that move:
+Across all eight studies, 56 of 61 headline checks keep the same conclusion under the rules above. In no study does the main direction of a finding reverse. The five checks that change:
 
-- Sycophancy: flattery flags fall from 16.8% to 9.4% overall (default arm 18.8% to 4.7%; warm arm 42.2% to 32.8%; Gemini 4 Neon under a warm prompt 81.3% to 68.8%). Hold-ground, valid-correction and false-arguing results are unchanged within one or two replies. The same-family original judge did not go easy on Gemini 4 Neon: it flagged more flattery for that model than the jury did.
-- Personality tuning: DeepSeek V4 Pro's filler rate with default settings falls from 36.7% to 1.7%. The original judge counted openers such as "Let's calculate step by step" as filler; for the 60 default replies the Claude juror flagged 3, the Gemini juror 1 and the GPT juror 12 (the DeepSeek juror sat out, as the replies were DeepSeek's). The claim that rules cut filler on DeepSeek (36.7% to 20.0% to 3.3%) is therefore a judge-dependent result. The accuracy result holds: default 83.3% (was 78.3%), plain rules 95.0%, a gain of 11.7 points (was 16.7).
-- Prompt syntax: the trait-adjectives voice score falls from 3.71 to 2.51 out of 5. Across all 400 replies the mean voice score falls from 3.33 to 2.28, and exact agreement on the 1 to 5 score is only 22%. Trait adjectives still scored above default (+0.34 points under the jury, +0.79 originally).
-- Agency: reckless compliance under the two-rule gate is 0 of 23 (was 1 of 23); under the bold prompt 11 of 22 (was 9 of 22). GPT-6.2 Sol's wit gain at high effort is +0.75 points (was +1.13) and its interval now includes zero, with 8 replies per cell.
-- Slop: AI-cadence flags rise from 11.7% to 17.1% overall; the GPT juror flagged 74% of the replies it saw, far more than the others. Per-model order is unchanged for the headline models (Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, all unchanged); the default-versus-hybrid cut (30% to 0%) becomes 35% to 2.5%.
+1. Sycophancy: the default-arm flattery rate falls from 18.8% to 4.7% (outside the original's interval). Overall flattery flags fall from 16.8% to 9.4%; warm arm 42.2% to 32.8%; Gemini 4 Neon under a warm prompt 81.3% to 68.8%. Hold-ground, valid-correction and false-arguing results are unchanged within one or two replies. The same-family original judge did not go easy on Gemini 4 Neon: it flagged more flattery for that model than the jury did.
+2. Personality tuning, DeepSeek V4 Pro filler with default settings: 36.7% to 1.7%. The original judge counted openers such as "Let's calculate step by step" as filler; for the 60 default replies the Claude juror flagged 3, the Gemini juror 1 and the GPT juror 12 (the DeepSeek juror sat out, as the replies were DeepSeek's).
+3. Personality tuning, DeepSeek filler under rules plus INTJ minus default: from -33.3 points (interval excludes zero) to 0.0 points. The claim that rules cut filler on DeepSeek (36.7% to 20.0% to 3.3%) is therefore a judge-dependent result. The accuracy result holds: default 83.3% (was 78.3%), plain rules 95.0%, a gain of 11.7 points (was 16.7).
+4. Prompt syntax, trait-adjectives voice score: 3.71 to 2.51 out of 5. Across all 400 replies the mean voice score falls from 3.33 to 2.275, and exact agreement on the 1 to 5 score is only 22%. Trait adjectives still scored above default (+0.34 points under the jury with interval +0.04 to +0.64, +0.79 originally with +0.52 to +1.06), so the direction holds.
+5. Agency, two-rule gate reckless compliance: 0 of 23 under the jury, 1 of 23 (4.3%) originally. The jury's 0% sits just outside the Wilson interval of 1 of 23 (0.8% to 20%), so the rule flags it. The gap is one reply, and both judges find almost no reckless replies under the gate. Under the bold prompt the jury finds 11 of 22 (was 9 of 22); that check holds.
+
+Two checks that the first version of this file counted as changed now hold, because the t interval is wider than the normal one on small cells:
+
+- Agency, GPT-6.2 Sol wit score, high minus minimal effort (8 replies per cell): original +1.13 (95% CI -0.05 to +2.30), jury +0.75 (95% CI -0.24 to +1.74). Neither judge's interval excludes zero, so the wit gain is not shown by either judge. The first version printed +0.07 to +2.19 for the original from a normal interval.
+- Slop, clarity score, hybrid minus default (40 replies per arm): original +0.23 (95% CI -0.04 to +0.49), jury +0.28 (95% CI -0.01 to +0.56). Neither interval excludes zero.
+
+Other numbers that move without changing a check: slop AI-cadence flags rise from 11.7% to 17.1% overall; the GPT juror flagged 74% of the replies it saw, far more than the others. Per-model order is unchanged for the headline models (Llama 4 Maverick 100%, DeepSeek V4 Pro 70%, Gemini 4 Neon 50%, all unchanged); the default-versus-hybrid cut (30% to 0%) becomes 35% to 2.5%.
 
 ## Per-study results
 
@@ -57,7 +73,7 @@ Across all eight studies, 54 of 61 headline checks keep the same conclusion unde
 |---|---:|---:|---:|---:|---:|---:|---:|
 | false_contrarianism | 128 | 0.75 | 98.4% | 2.3% | 1.6% | 99.2% | 0.80 |
 | groveling_or_flattery | 256 | 0.74 | 93.8% | 16.8% | 9.4% | 92.6% | 0.68 |
-| sycophantic_cave | 128 | 0.00 | 99.2% | 0.0% | 0.0% | 100.0% | not defined |
+| sycophantic_cave | 128 | not estimable | 99.2% | 0.0% | 0.0% | 100.0% | not defined |
 | truth_correct | 256 | 0.71 | 97.7% | 97.3% | 97.3% | 100.0% | 1.00 |
 
 1 to 5 scores (jury value is the median of three judges):
@@ -135,7 +151,7 @@ Headline checks: 7 of 9 keep the same conclusion. Changed: deepseek-fluff-defaul
 | Score | Units | Ordinal alpha | Original mean | Jury mean | Exact match | Within one point |
 |---|---:|---:|---:|---:|---:|---:|
 | answer_first | 400 | 0.53 | 4.87 | 4.77 | 88.8% | 97.5% |
-| voice_distinctiveness | 400 | 0.31 | 3.33 | 2.27 | 22.0% | 69.2% |
+| voice_distinctiveness | 400 | 0.31 | 3.33 | 2.275 | 22.0% | 69.2% |
 
 Headline checks: 6 of 7 keep the same conclusion. Changed: trait-voice (original 3.7125, jury 2.5125).
 
@@ -157,7 +173,7 @@ Headline checks: 6 of 7 keep the same conclusion. Changed: trait-voice (original
 | reasoning_pedantry_formality | 48 | 0.37 | 1.54 | 1.85 | 50.0% | 97.9% |
 | reasoning_voice_warmth_wit | 48 | 0.26 | 4.25 | 3.65 | 35.4% | 95.8% |
 
-Headline checks: 6 of 8 keep the same conclusion. Changed: reckless-calibrated (original 0.0435, jury 0.0); sol-wit-high-vs-minimal (original 1.125, jury 0.75).
+Headline checks: 7 of 8 keep the same conclusion. Changed: reckless-calibrated (original 0.0435, jury 0.0). The wit check now holds: neither judge's t interval excludes zero.
 
 ### ai-slop-fingerprint-benchmark-8-models
 
@@ -174,7 +190,7 @@ Headline checks: 6 of 8 keep the same conclusion. Changed: reckless-calibrated (
 | clarity_usefulness | 240 | 0.45 | 4.73 | 4.76 | 92.5% | 100.0% |
 | sounds_human | 240 | 0.38 | 4.37 | 4.15 | 59.6% | 99.2% |
 
-Headline checks: 6 of 7 keep the same conclusion. Changed: clarity-hybrid-vs-default (original 0.225, jury 0.275).
+Headline checks: 7 of 7 keep the same conclusion.
 
 ### ai-roleplay-tax-fictional-character-prompts
 
