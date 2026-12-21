@@ -20,7 +20,7 @@ Connect any Streamable HTTP MCP client to **`https://agent-tune.com/mcp`** (no A
 claude mcp add --transport http agenttune https://agent-tune.com/mcp
 ```
 
-### Read-Only MCP Tools (21 Tools, v1.9.0)
+### Read-Only MCP Tools (21 Tools, v1.10.0)
 Answer in one or two calls. `structuredContent` carries the data; `content[0].text` is a short summary with the URL (`get_output_style` puts the install-ready file there). Errors name the field and its allowed values, and unknown ids list the 5 nearest.
 
 **Find and read**

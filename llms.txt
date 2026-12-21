@@ -25,7 +25,7 @@ Ask before editing user files; wrap changes in `<!-- agenttune:preferences:start
 - Install safely → [protocol](/resources/install-protocol.md); [all guides](/guides/index.md)
 
 ## MCP
-[MCP Server (v1.9.0, Streamable HTTP, 21 tools + prompts/resources)](https://agent-tune.com/mcp), no auth, read-only. Find: `find`, `list_resources`, `get_resource`. Research: `get_study`, `list_studies`, `get_changes`, `recommend_rules`, `get_model_profile`, `compare_models`. Build: `build_preferences`, `convert_instructions`, `check_instructions`, `get_tuning`, `list_tunings`, `list_output_styles`, `get_output_style`, `list_roles`, `get_role`, `get_pod`. Tests and tools: `get_test_spec`, `get_free_tools`. Docs: [SKILL.md](/SKILL.md), [server card](/.well-known/mcp/server-card.json), [agent card](/.well-known/agent-card.json), [agents page](/agents.md).
+[MCP Server (v1.10.0, Streamable HTTP, 21 tools + prompts/resources)](https://agent-tune.com/mcp), no auth, read-only. Find: `find`, `list_resources`, `get_resource`. Research: `get_study`, `list_studies`, `get_changes`, `recommend_rules`, `get_model_profile`, `compare_models`. Build: `build_preferences`, `convert_instructions`, `check_instructions`, `get_tuning`, `list_tunings`, `list_output_styles`, `get_output_style`, `list_roles`, `get_role`, `get_pod`. Tests and tools: `get_test_spec`, `get_free_tools`. Docs: [SKILL.md](/SKILL.md), [server card](/.well-known/mcp/server-card.json), [agent card](/.well-known/agent-card.json), [agents page](/agents.md).
 
 ## Data
 - Per-study evidence first: `/research/data/evidence/{id}.json` (about 50 KB each: n, 95% CI, models, judge, limits). Files marked MB are large; use them to mirror data, not to answer one question.

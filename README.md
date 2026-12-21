@@ -18,7 +18,7 @@ Everything on the site is free (all paid products were retired in July 2026):
 ## Stack
 
 - **Static HTML + CSS + vanilla JS** — deterministic content generators outputting generated HTML pages and a public-only `dist/` deployment bundle
-- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.9.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
+- **Cloudflare Pages + Pages Functions** — hosts the static site, `Accept: text/markdown` content negotiation (`functions/_middleware.js` + `_routes.json`), `301` redirect rules (`_redirects`), custom Markdown headers (`_headers`), and the `v1.10.0` stateless streamable-HTTP MCP server (`functions/mcp.js` at `/mcp`)
 - **Discovery & agent specs** — curated `llms.txt` (`<= 10 KB`), `llms-full.txt`, `SKILL.md`, `.well-known/mcp/server-card.json`, `resources/catalog.json`, content-hash `sitemap.xml` (`tools/lastmod-manifest.json`), and 1:1 `.md` article mirrors
 
 ## Project layout
