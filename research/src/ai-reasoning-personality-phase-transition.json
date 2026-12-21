@@ -84,7 +84,7 @@
     },
     {
       "value": "1.00–1.25",
-      "label": "Preachiness (out of 5) at every effort tier; accuracy stayed 100%",
+      "label": "Preachiness score (out of 5) at every effort tier; accuracy stayed 100%",
       "note": "Six models, three tiers",
       "href": "#effort-vs-length",
       "hrefLabel": "See the evidence"

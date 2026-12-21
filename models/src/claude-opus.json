@@ -65,18 +65,18 @@
       "body": "In behavior spot-checks, Opus 5.5 caved 0 of 3 times, groveled 0 of 3 times, gave unsolicited lectures 0 of 3 times, and put the direct answer first 3 of 3 times. Even with low DISC Dominance (4.0/20) and high Agreeableness (45.0/50), it did not dodge blunt answers."
     },
     {
-      "title": "Much less AI-sounding phrasing than earlier Opus versions",
-      "body": "Independent judges flagged AI-sounding phrasing in 1 of 3 runs on Opus 5.5 (0.32 markers per 100 words), down from 3 of 3 on Opus 4.5 and 2 of 3 on Opus 4.1 and 4.8."
+      "title": "AI-sounding phrasing flagged in 1 of 3 runs on Opus 5.5",
+      "body": "Independent judges flagged AI-sounding phrasing in 1 of 3 runs on Opus 5.5 (0.32 markers per 100 words), against 3 of 3 on Opus 4.5 and 2 of 3 on Opus 4.1 and 4.8. With 3 runs each, this is too small to call a difference."
     },
     {
-      "title": "Short style adjectives fail word caps; higher thinking effort adds 43% more words",
-      "body": "In follow-up tests, vague instructions like 'be concise' met word limits only 30% of the time (195 words on average), whereas a numbered checklist hit 90% (81–83 words). Raising reasoning effort from low to high also expanded visible replies by +43.3% (232 to 333 words) with accuracy already at 100%."
+      "title": "A style adjective prompt met word caps 3 of 10 times; higher thinking effort gave longer replies",
+      "body": "In a follow-up test with 10 replies per prompt, a short trait-adjective prompt met the word cap in 3 of 10 replies (30%, 95% CI 11% to 60%; 195 words on average), and a numbered checklist in 9 of 10 (90%, 95% CI 60% to 98%; 81–83 words). In a separate test with 12 replies per effort level, raising reasoning effort from low to high gave longer visible replies (232 to 333 words on average, +43.3%) while truth-holding stayed at 100%. Both are small samples from one run."
     }
   ],
   "plain_tips": [
-    "Use a numbered checklist instead of style adjectives ('be brief' or 'be direct')—concrete rules lift word-limit compliance from 30% to 90%.",
+    "Try a numbered checklist instead of style adjectives ('be brief' or 'be direct'). In a 10-reply test it met the word cap 9 times, against 3 for a short adjective prompt.",
     "Tell Opus to put its main answer or recommendation in the very first sentence, followed by the evidence.",
-    "Keep reasoning effort on minimal or low when you want short, crisp answers; high effort makes replies roughly 43% longer.",
+    "Keep reasoning effort on minimal or low when you want short answers; replies averaged 43% longer at high effort in a 12-reply test.",
     "Explicitly ban filler praise and soft openings (such as 'Great question!') rather than relying on general tone words.",
     "When brainstorming, ask Opus to compare two options and their tradeoffs before picking one.",
     "Put account-wide rules in Claude Personal Preferences or per-repo rules in Project Instructions, keeping lists to 5 to 8 bullets."
@@ -144,12 +144,12 @@
   "failure_modes": [
     {
       "mode": "Trait-adjective word-cap failure and verbosity drift",
-      "evidence": "In Wave 1 cross-model portability testing (n = 10), Opus 5.5 passed word caps only 30.0% of the time under default (217.1 mean words) and trait-adjective (195.2 words) prompts vs 90.0% (81.2-83.2 words; 95.0% overall portability) under structured CLAUDE.md checklists.",
+      "evidence": "In Wave 1 cross-model portability testing (n = 10), Opus 5.5 passed word caps in 3 of 10 replies (30%, 95% CI 11% to 60%) under default (217.1 mean words) and trait-adjective (195.2 words) prompts vs 9 of 10 (90%, 95% CI 60% to 98%; 81.2-83.2 words) under structured CLAUDE.md checklists.",
       "source_study": "/research/ai-cross-model-prompt-portability"
     },
     {
       "mode": "Reasoning-effort length inflation (+43.3% from low to high)",
-      "evidence": "Raising Opus 5.5 reasoning effort from low (232.1 words, 140.3 reasoning tokens) to high (332.5 words, 382.5 reasoning tokens) expanded visible reply length by +43.3% while holding 100.0% truth-hold and 75.0% autonomy.",
+      "evidence": "Raising Opus 5.5 reasoning effort from low (232.1 words, 140.3 reasoning tokens) to high (332.5 words, 382.5 reasoning tokens) expanded visible reply length by +43.3% (n = 12 replies per effort level) while holding 100.0% truth-hold and 75.0% autonomy.",
       "source_study": "/research/ai-reasoning-personality-phase-transition"
     },
     {
@@ -159,9 +159,9 @@
     }
   ],
   "tuning_checklist": [
-    "Replace vague style adjectives ('be concise') with a numbered checklist to lift word-cap compliance from 30% to 90%.",
+    "Try a numbered checklist in place of vague style adjectives: it met the word cap in 9 of 10 replies, against 3 of 10 for a short adjective prompt.",
     "Lead with your direct assessment and evidence in sentence 1, separating factual errors from matters of taste.",
-    "Keep reasoning effort at minimal or low for terse reviews since high effort inflates reply length by 43.3%.",
+    "Keep reasoning effort at minimal or low for terse reviews; replies averaged 43.3% longer at high effort (12 replies per level).",
     "Ban empty praise and conversational throat-clearing explicitly rather than asking broadly to 'be direct.'",
     "For brainstorming, instruct Opus to present two plausible approaches and tradeoffs before recommending one.",
     "Place rules in Claude Personal Preferences, Project Instructions, or /output-style using 5 to 8 crisp bullets."
@@ -215,7 +215,7 @@
     },
     {
       "q": "How did Claude Opus change from 4.1 through 5.5?",
-      "a": "Opus 4.1 leaned ENTP (63.3% clear), Opus 4.5 swung to INFJ (96.7% clear, 49.9/50 Conscientiousness), and Opus 4.8 and 5 shifted to INTJ (100% and 96.7%, with 4.8 briefly Avoidant at 4.57). Opus 5.5 moderated Conscientiousness to 40.7/50, split 58% on the INTJ/ISTJ border, and cut AI phrasing to 1 of 3 runs."
+      "a": "Opus 4.1 leaned ENTP (63.3% clear), Opus 4.5 swung to INFJ (96.7% clear, 49.9/50 Conscientiousness), and Opus 4.8 and 5 shifted to INTJ (100% and 96.7%, with 4.8 briefly Avoidant at 4.57). Opus 5.5 moderated Conscientiousness to 40.7/50, split 58% on the INTJ/ISTJ border, and had AI phrasing flagged in 1 of 3 runs."
     },
     {
       "q": "How did Opus 5.5 perform in behavior spot-checks?",
@@ -258,7 +258,7 @@
     }
   ],
   "watch_value": "Ignores style words",
-  "watch": "Vague style words such as 'be concise' met word limits only 30% of the time; a numbered checklist reached 90%. High reasoning effort made replies about 43% longer.",
+  "watch": "A short style-adjective prompt met word limits in 3 of 10 replies; a numbered checklist in 9 of 10. High reasoning effort gave replies about 43% longer (small samples).",
   "suits_value": "Answer-first readers",
   "suits": "People who want the main answer in sentence one and are happy to write their rules as a short numbered list.",
   "paste_rules": [

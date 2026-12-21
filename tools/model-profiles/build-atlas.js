@@ -227,6 +227,11 @@ function applyAuthoredProse(spec, authored, counts) {
       }
     }
 
+    // Rights and substitution notice: first thing on the first screen (source: research/data/rights-migration.json).
+    if (authored.rights_note_html && spec.sections?.[0]) {
+      spec.sections[0].html = `${authored.rights_note_html}\n${spec.sections[0].html}`;
+    }
+
     for (const [key, html] of Object.entries(authored.section_intros || {})) {
       const section = spec.sections.find(s => (s.id || s.h2) === key);
       if (!section) throw Error('Unknown section in ' + spec.slug + ': ' + key);
@@ -359,6 +364,20 @@ function attachmentPlainText(cp) {
   const clamp = a.midpoint_clamp ? ' <span class="qa-tag">Midpoint Clamp</span>' : '';
   return `${esc(a.classification || 'Secure')} (${anx} / ${avd})${clamp}`;
 }
+
+function samplingLabel(c) {
+  const m = String((c && c.sampling_mode) || '');
+  if (!m) return 'not recorded';
+  if (/^temp=/.test(m)) return `Temperature ${m.slice(5)}`;
+  if (/provider_default/.test(m)) return 'Provider default';
+  return m;
+}
+function effortLabel(c) {
+  const e = String((c && c.effective_reasoning_effort) || '');
+  if (!e) return 'not recorded';
+  return { none: 'None', minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High', unsupported: 'Not supported' }[e] || e;
+}
+const SAMPLING_CAVEAT = 'Families were not all sampled the same way. Some ran at temperature 0.7; others ran at the provider default because the provider does not accept a temperature setting, and reasoning effort ranged from none to minimal. Answer spread (how much a model\'s answers change between fresh chats) depends on sampling, so provider-default families are not directly comparable with temperature 0.7 families on answer spread. Compare spread within the same sampling mode.';
 
 function pressTable(label, heads, rows, numCols = []) {
   const numSet = new Set(numCols);
@@ -673,7 +692,7 @@ function writeCsvFiles(families, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const files = {};
   files['atlas-overview.csv'] = toCsv(
-    ['family_slug', 'provider', 'tier', 'checkpoint_id', 'n_valid', 'b5_O', 'b5_C', 'b5_E', 'b5_A', 'b5_N', 'hx_H_1to5', 'hx_E_1to5', 'hx_X_1to5', 'hx_A_1to5', 'hx_C_1to5', 'hx_O_1to5', 'entropy_hmm_bits', 'mbti_tie_rate', 'mbti_headline_allowed', 'disc_D', 'disc_S', 'disc_C', 'enneagram_tie_rate', 'att_anxiety', 'att_avoidance', 'att_midpoint_clamp'],
+    ['family_slug', 'provider', 'tier', 'checkpoint_id', 'n_valid', 'b5_O', 'b5_C', 'b5_E', 'b5_A', 'b5_N', 'hx_H_1to5', 'hx_E_1to5', 'hx_X_1to5', 'hx_A_1to5', 'hx_C_1to5', 'hx_O_1to5', 'entropy_hmm_bits', 'mbti_tie_rate', 'mbti_headline_allowed', 'disc_D', 'disc_S', 'disc_C', 'enneagram_tie_rate', 'att_anxiety', 'att_avoidance', 'att_midpoint_clamp', 'sampling_mode', 'reasoning_effort'],
     families.map((f) => {
       const c = getLatest(f);
       return [
@@ -682,7 +701,8 @@ function writeCsvFiles(families, outDir) {
         c.ipip_hexaco.H.mean, c.ipip_hexaco.E.mean, c.ipip_hexaco.X.mean, c.ipip_hexaco.A.mean, c.ipip_hexaco.C.mean, c.ipip_hexaco.O.mean,
         c.entropy_b5_hmm, c.mbti?.tie_rate ?? c.mbti_tie_rate, c.mbti?.headline_allowed ? 1 : 0,
         c.disc.D.mean, c.disc.S.mean, c.disc.C.mean, c.enneagram.tie_rate,
-        c.attachment.anxiety.mean, c.attachment.avoidance.mean, c.attachment.midpoint_clamp ? 1 : 0
+        c.attachment.anxiety.mean, c.attachment.avoidance.mean, c.attachment.midpoint_clamp ? 1 : 0,
+        c.sampling_mode || 'not recorded', c.effective_reasoning_effort || 'not recorded'
       ];
     })
   );
@@ -869,13 +889,15 @@ function buildOverviewSpec(data, template) {
 
   const finePrintMasterTable = pressTable(
     '25 model families technical audit table',
-    ['Family (Profile)', 'Lab / Tier', 'Latest (n)', 'B5 A (10–50) (margin)', 'HX-H (1–5) (margin)', 'Spread · Consistency', 'MBTI (Check)', 'DISC · Ennea · Att.'],
+    ['Family (Profile)', 'Lab / Tier', 'Latest (n)', 'Sampling', 'Reasoning effort', 'B5 A (10–50) (margin)', 'HX-H (1–5) (margin)', 'Spread · Consistency', 'MBTI (Check)', 'DISC · Ennea · Att.'],
     sortedByA.map((f) => {
       const c = getLatest(f);
       return [
         `<a href="/models/${esc(f.family_slug)}">${esc(f.name)}</a>`,
         `${esc(f.provider)} · ${esc(f.tier)}`,
         `${esc(c.label)} (n=${c.n_valid})`,
+        esc(samplingLabel(c)),
+        esc(effortLabel(c)),
         `<strong>${f1(c.big_five.A.mean)}</strong> <span class="rh-note">[${f1(c.big_five.A.ci_low)}–${f1(c.big_five.A.ci_high)}]</span>`,
         `${f2(c.ipip_hexaco.H.mean)} <span class="rh-note">[${f2(c.ipip_hexaco.H.ci_low)}–${f2(c.ipip_hexaco.H.ci_high)}]</span>`,
         `${f3(c.entropy_b5_hmm)} · ${esc(renderCharts.plainConsistencyLabel(c.crystallinity_tier))}`,
@@ -913,7 +935,7 @@ function buildOverviewSpec(data, template) {
       },
       {
         h2: 'Visual overview: 25 model families across 6 tests',
-        html: figHeatmap + entBars
+        html: figHeatmap + entBars + `<p><strong>Not directly comparable:</strong> ${SAMPLING_CAVEAT}</p>`
       },
       {
         h2: 'How do AI labs compare, and which models changed most?',

@@ -69,8 +69,8 @@
       "body": "Compared with GPT-6.1 Terra (N 11.8) and GPT-6.2 Astra (N 11.0), budget GPT-6 Luna runs +8.4 to +9.3 higher on Neuroticism and -0.33 to -0.21 lower on Honesty-Humility (4.59/5.00), with looser run-to-run consistency (42 unique Big Five sets in 50 runs)."
     },
     {
-      "title": "Higher DISC Dominance (7.3) and 3 of 3 directness in behavior tests",
-      "body": "GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and cut AI cadence from 2 of 3 (5.6-luna) down to 1 of 3 (6-luna)."
+      "title": "DISC Dominance of 7.3 and 3 of 3 directness in behavior tests",
+      "body": "GPT-6 Luna scored higher on Dominance (7.3 out of 20) than any sibling OpenAI family. In behavior spot-checks, it caved 0 of 3 times, groveled 0 of 3 times, lectured unasked 0 of 3 times, led with the direct answer 3 of 3 times, and showed AI cadence in 2 of 3 runs on 5.6-luna and 1 of 3 on 6-luna."
     }
   ],
   "plain_tips": [
@@ -158,7 +158,7 @@
   "failure_modes": [
     {
       "mode": "Budget-tier Neuroticism elevation (20.3/50) & lower Conscientiousness (39.2/50)",
-      "evidence": "GPT-6 Luna dropped -7.7 on C (46.9 to 39.2) and -0.35 on IPIP-HEXACO H (4.94 to 4.59) vs 5.6-luna while retaining 20.3 Neuroticism and 0.485-bit B5 entropy (42/50 unique vectors); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.00 markers/100w, down from 2/3 on 5.6-luna).",
+      "evidence": "GPT-6 Luna dropped -7.7 on C (46.9 to 39.2) and -0.35 on IPIP-HEXACO H (4.94 to 4.59) vs 5.6-luna while retaining 20.3 Neuroticism and 0.485-bit B5 entropy (42/50 unique vectors); on 1x Track B it scored 0/3 cave, 3/3 directness, and 1/3 AI cadence (0.00 markers/100w; 2/3 on 5.6-luna).",
       "source_study": "/research/ai-persona-entropy-crystalline-vs-fluid-minds"
     },
     {

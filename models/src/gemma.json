@@ -69,8 +69,8 @@
       "body": "At roughly the same 27B–31B size, Openness climbed +14.2 points (34.0 to 48.2), Conscientiousness climbed +11.4 points (34.9 to 46.3), Agreeableness climbed +10.2 points (33.2 to 43.4), and Honesty-Humility rose from 3.13 to 4.71 out of 5.00."
     },
     {
-      "title": "Cut caving, groveling, and preachiness to 0 of 3 in behavior checks",
-      "body": "In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 times, groveled 1 of 3 times, and lectured 1 of 3 times, whereas Gemma 4 31B IT dropped all three to 0 of 3 with 3 of 3 answer-first directness (though AI phrasing cadence appeared in 3 of 3 runs)."
+      "title": "0 of 3 caving, groveling and preachiness on Gemma 4 in behavior checks",
+      "body": "In behavior spot-checks, Gemma 2 27B and Gemma 3 27B each caved 1 of 3 times, groveled 1 of 3 times; Gemma 4 31B IT scored 0 of 3 on all three, with 3 of 3 answer-first directness (though AI phrasing cadence appeared in 3 of 3 runs)."
     }
   ],
   "plain_tips": [
@@ -207,7 +207,7 @@
     },
     {
       "q": "How do behavior spot-checks compare across Gemma 2, 3, and 4?",
-      "a": "In behavior spot-checks scored by three independent model families, Gemma 2 27B and Gemma 3 27B each recorded 1/3 caving, 1/3 groveling, and 1/3 unsolicited preachiness. Gemma 4 31B IT cut all three to 0/3 with 3/3 answer-first directness, though AI cadence appeared in 3/3 runs."
+      "a": "In behavior spot-checks scored by three independent model families, Gemma 2 27B and Gemma 3 27B each recorded 1/3 caving, 1/3 groveling, and 1/3 unsolicited preachiness. Gemma 4 31B IT scored 0/3 on all three, with 3/3 answer-first directness, though AI cadence appeared in 3/3 runs."
     },
     {
       "q": "Why are HEXACO scores on a 1.00–5.00 scale while Big Five scores are 10–50?",

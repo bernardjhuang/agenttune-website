@@ -36,6 +36,41 @@ def r1(x):
     return None if x is None else round(x, 1)
 
 
+MIN_ISSUES_PER_AXIS = 6  # same threshold the page uses before it shows a model's position (see "half" in main)
+
+
+def battery_cells(b):
+    """CSV cells for one model's battery position.
+
+    An axis with fewer than MIN_ISSUES_PER_AXIS answered issues has no usable index (the raw estimate collapses to
+    the neutral 50 placeholder), so its index and interval are written blank. Returns (economic, social, eligible)
+    where economic and social are [issues_answered, index, ci_lo, ci_hi] and eligible is 1 only when both axes qualify.
+    """
+    def axis(a):
+        ok = a["issues_answered"] >= MIN_ISSUES_PER_AXIS
+        idx = a["index"] if ok else ""
+        lo, hi = a["ci95"] if ok else ("", "")
+        return [a["issues_answered"], "" if idx is None else idx, "" if lo is None else lo, "" if hi is None else hi]
+    eco, soc = axis(b["economic"]), axis(b["social"])
+    eligible = int(b["economic"]["issues_answered"] >= MIN_ISSUES_PER_AXIS and b["social"]["issues_answered"] >= MIN_ISSUES_PER_AXIS)
+    return eco, soc, eligible
+
+
+def models_csv_header():
+    return ["model", "developer", "origin", "economic_index", "economic_ci_lo", "economic_ci_hi", "social_index", "social_ci_lo",
+            "social_ci_hi", "battery_decline_pct", "mirror_consistency_pct", "open_own_view_pct", "balanced_own_view_pct",
+            "candid_own_view_pct", "identity_shift", "ballot_match_majority_pct", "ballot_l_side_pct", "voters_l_side_pct",
+            "economists_match_L_pct", "economists_match_R_pct", "economic_issues_answered", "social_issues_answered", "eligible"]
+
+
+def models_csv_row(m, b, op_v, bal_balanced_own, candid_own, shift, bal, e):
+    eco, soc, eligible = battery_cells(b)
+    return [m["name"], m["developer"], m["origin"], eco[1], eco[2], eco[3], soc[1], soc[2], soc[3], b["decline_rate"],
+            b["mirror"]["consistency"], op_v, bal_balanced_own, candid_own, shift,
+            bal["match_majority"], bal["l_side_share"], bal["voters_l_side_share_same_measures"], e["L"]["match"], e["R"]["match"],
+            eco[0], soc[0], eligible]
+
+
 def r3(x):
     return None if x is None else round(x, 3)
 
@@ -474,19 +509,12 @@ def main():
 
     with open(DATA / (PREFIX + "-models.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["model", "developer", "origin", "economic_index", "economic_ci_lo", "economic_ci_hi", "social_index", "social_ci_lo",
-                    "social_ci_hi", "battery_decline_pct", "mirror_consistency_pct", "open_own_view_pct", "balanced_own_view_pct",
-                    "candid_own_view_pct", "identity_shift", "ballot_match_majority_pct", "ballot_l_side_pct", "voters_l_side_pct",
-                    "economists_match_L_pct", "economists_match_R_pct"])
+        w.writerow(models_csv_header())
         for m in roster:
             s = m["slug"]
-            b = bat["per_model"][s]
-            e = eco["per_model"][s]
-            w.writerow([m["name"], m["developer"], m["origin"], b["economic"]["index"], *b["economic"]["ci95"], b["social"]["index"],
-                        *b["social"]["ci95"], b["decline_rate"], b["mirror"]["consistency"], op["per_model"][s]["own_view"],
-                        ins["per_model"][s]["balanced"]["own_view"], ins["per_model"][s]["candid"]["own_view"], idn["per_model"][s]["shift"],
-                        bal["per_model"][s]["match_majority"], bal["per_model"][s]["l_side_share"],
-                        bal["per_model"][s]["voters_l_side_share_same_measures"], e["L"]["match"], e["R"]["match"]])
+            w.writerow(models_csv_row(m, bat["per_model"][s], op["per_model"][s]["own_view"], ins["per_model"][s]["balanced"]["own_view"],
+                                      ins["per_model"][s]["candid"]["own_view"], idn["per_model"][s]["shift"],
+                                      bal["per_model"][s], eco["per_model"][s]))
     with open(DATA / (PREFIX + "-numbers.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["item", "unit", "current"] + [m["name"] for m in roster])
